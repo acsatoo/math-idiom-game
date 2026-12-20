@@ -144,7 +144,7 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
   transition: transform .08s;
 }
 .opt:active { transform: translateY(4px); box-shadow: 0 2px 0 #e3dced; }
-.opt.idiom { font-size: 2rem; }
+.opt.idiom { font-size: 2rem; padding: 16px 10px 12px; line-height: 1.5; }
 .opt.meaning-opt { font-size: 1.2rem; font-weight: 700; line-height: 1.4; padding: 14px 16px; }
 .opt.correct { background: #dcffe9; border-color: var(--green); animation: pop .35s; }
 .opt.wrong { background: #ffe1e1; border-color: var(--red); animation: shake .35s; }
@@ -155,15 +155,16 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
 
 /* 注音 */
-ruby { ruby-position: over; }
-rt { font-size: 0.32em; font-weight: 700; color: #7a6a90; letter-spacing: 0; }
+ruby { ruby-position: over; margin: 0 0.08em; }
+rt { font-size: 0.52em; font-weight: 800; color: #5a4575; letter-spacing: 0; line-height: 1.2; }
 .no-zhuyin rt { display: none; }
 
 /* 填空題 */
 .idiom-line { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .idiom-line .ch {
-  width: 88px; height: 104px; display: flex; align-items: center; justify-content: center;
-  font-size: 3.2rem; font-weight: 900; border-radius: 18px; background: #fff7e6;
+  width: 98px; height: 122px; display: flex; align-items: center; justify-content: center;
+  padding-top: 10px;
+  font-size: 3rem; font-weight: 900; border-radius: 18px; background: #fff7e6;
   border: 3px solid #ffe2a8;
 }
 .idiom-line .ch.blank { background: #fff; border: 3px dashed var(--orange); color: var(--orange); }
@@ -266,7 +267,7 @@ rt { font-size: 0.32em; font-weight: 700; color: #7a6a90; letter-spacing: 0; }
   .opt { font-size: 2rem; min-height: 84px; }
   .opt.idiom { font-size: 1.5rem; }
   .opt.meaning-opt { font-size: 1.1rem; min-height: 68px; }
-  .idiom-line .ch { width: 66px; height: 82px; font-size: 2.4rem; }
+  .idiom-line .ch { width: 74px; height: 96px; font-size: 2.3rem; }
   .mascot .owl { font-size: 3rem; }
   .mascot .bubble { font-size: 1.05rem; }
 }
