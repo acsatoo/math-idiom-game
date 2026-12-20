@@ -959,6 +959,13 @@
       });
     }
 
+    // 收集所有大班單字＋注音，用來產生每一步的干擾荷葉
+    const allChars = [];
+    items.forEach(it => {
+      const zys = Array.isArray(it.z) ? it.z : [];
+      [...it.w].forEach((ch, i) => allChars.push({ ch, zy: zys[i] || '' }));
+    });
+
     function show() {
       clearTimeout(nextTimer);
       stopSpeech();
@@ -969,8 +976,10 @@
       window.scrollTo(0, 0);
 
       const item = deck[idx];
-      const others = sample(items.filter(x => x.w !== item.w), 2);
-      const options = shuffle([item, ...others]);
+      const chars = [...item.w];
+      const zys = Array.isArray(item.z) ? item.z : [];
+      let stepIdx = 0;
+      let missedThisIdiom = false;
 
       const $listenSub = el('div', { class: 'frog-listen-sub' }, '🗣️ 準備唸題目...');
       const $listenCard = el('button', {
@@ -979,66 +988,118 @@
       },
         el('div', { class: 'frog-listen-ico' }, '🔊'),
         el('div', { class: 'frog-listen-text' },
-          el('div', { class: 'frog-listen-title' }, '聽語音找荷葉！'),
+          el('div', { class: 'frog-listen-title' }, '聽語音，幫小青蛙連跳 4 片荷葉過河！'),
           $listenSub
         )
       );
 
-      const $frog = el('div', { class: 'frog-hero', html: FROG_SVG });
+      const stepNodes = [0, 1, 2, 3].map(i => el('div', { class: 'frog-step' + (i === 0 ? ' now' : '') }, String(i + 1)));
+      const $steps = el('div', { class: 'frog-steps' }, stepNodes);
       const $pads = el('div', { class: 'frog-pads' });
-      let locked = false;
+      const $frog = el('div', { class: 'frog-hero', html: FROG_SVG });
+      const $fb = el('div');
 
-      options.forEach((opt, i) => {
-        const pad = el('button', { class: 'lily-pad' }, rubyWord(opt.w, opt.z));
-        pad.addEventListener('click', () => {
-          if (locked) return;
-          locked = true;
-          stopSpeech();
-          $listenCard.classList.remove('speaking');
-          const allPads = [...$pads.children];
-          allPads.forEach(p => (p.disabled = true));
-
-          const right = opt.w === item.w;
-          if (right) {
-            correct++;
-            pad.classList.add('correct');
-            $frog.classList.add(`hop-${i}`);
-            battle.hitBoss();
-            App.confetti(24);
-          } else {
-            wrong.push(item);
-            pad.classList.add('sink');
-            $frog.classList.add('splash');
-            const ansIdx = options.indexOf(item);
-            if (ansIdx >= 0) allPads[ansIdx].classList.add('correct');
-            battle.hitHero();
-          }
-          updateHud();
-
-          const goNext = () => {
-            if (battle.isHeroDead() || battle.isBossDead()) return finish();
-            idx++; show();
-          };
-          $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
-            right ? '🐸 跳成功了！好厲害！' : `💦 撲通落水了！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)！正確荷葉是：`,
-            right ? null : el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
-            el('div', { style: 'margin-top:10px' },
-              el('button', { class: 'pill-btn on', onclick: goNext },
-                (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一條河 ▶'))
-          ));
-          nextTimer = setTimeout(goNext, right ? 1800 : 3200);
+      function renderStep() {
+        $pads.innerHTML = '';
+        $frog.className = 'frog-hero';
+        stepNodes.forEach((n, i) => {
+          n.classList.toggle('now', i === stepIdx);
         });
-        $pads.appendChild(pad);
-      });
+
+        const target = { ch: chars[stepIdx], zy: zys[stepIdx] || '' };
+        const poolOthers = allChars.filter(c => c.ch !== target.ch);
+        const distractors = [];
+        const usedCh = new Set([target.ch]);
+        for (const cand of shuffle(poolOthers)) {
+          if (distractors.length >= 2) break;
+          if (!usedCh.has(cand.ch)) {
+            usedCh.add(cand.ch);
+            distractors.push(cand);
+          }
+        }
+        const options = shuffle([target, ...distractors]);
+        let locked = false;
+
+        options.forEach((opt, i) => {
+          const pad = el('button', { class: 'lily-pad' }, rubyChar(opt.ch, opt.zy));
+          pad.addEventListener('click', () => {
+            if (locked || pad.disabled) return;
+            const right = opt.ch === target.ch;
+
+            if (right) {
+              locked = true;
+              [...$pads.children].forEach(p => (p.disabled = true));
+              pad.classList.add('correct');
+              $frog.classList.add(`hop-${i}`);
+              App.sfx('good');
+
+              stepNodes[stepIdx].classList.remove('now');
+              stepNodes[stepIdx].classList.add('done');
+              stepNodes[stepIdx].innerHTML = '';
+              stepNodes[stepIdx].appendChild(rubyChar(target.ch, target.zy));
+
+              stepIdx++;
+              if (stepIdx >= 4) {
+                // 4 步全跳完，成功過河！
+                stopSpeech();
+                $listenCard.classList.remove('speaking');
+                correct++;
+                battle.hitBoss();
+                App.confetti(28);
+                updateHud();
+
+                const goNext = () => {
+                  if (battle.isHeroDead() || battle.isBossDead()) return finish();
+                  idx++; show();
+                };
+                $fb.innerHTML = '';
+                $fb.appendChild(el('div', { class: 'feedback good' },
+                  '🐸 連跳 4 步成功過河！',
+                  el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
+                  el('div', { style: 'margin-top:10px' },
+                    el('button', { class: 'pill-btn on', onclick: goNext },
+                      (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一條河 ▶'))
+                ));
+                nextTimer = setTimeout(goNext, 2000);
+              } else {
+                nextTimer = setTimeout(renderStep, 480);
+              }
+            } else {
+              // 踩錯荷葉：該片下沉＋怪獸攻擊，未倒下可繼續選正確那片
+              pad.disabled = true;
+              pad.classList.add('sink');
+              $frog.classList.remove('splash');
+              void $frog.offsetWidth;
+              $frog.classList.add('splash');
+              if (!missedThisIdiom) {
+                missedThisIdiom = true;
+                wrong.push(item);
+              }
+              battle.hitHero();
+              updateHud();
+              if (battle.isHeroDead()) {
+                locked = true;
+                stopSpeech();
+                [...$pads.children].forEach(p => (p.disabled = true));
+                nextTimer = setTimeout(finish, 1100);
+              }
+            }
+          });
+          $pads.appendChild(pad);
+        });
+      }
 
       const $river = el('div', { class: 'frog-river' },
+        $steps,
         $pads,
         el('div', { class: 'frog-bank' }, $frog)
       );
 
       $body.appendChild($listenCard);
       $body.appendChild($river);
+      $body.appendChild($fb);
 
+      renderStep();
       // 一進入題目就自動語音播放 2 次
       speakTwice(item.w, $listenCard, $listenSub);
     }
