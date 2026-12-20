@@ -523,7 +523,8 @@
       el('div', { class: 'menu-grid' },
         card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒，能答幾題？' : '60 秒，能答幾題？'),
         card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'k' ? '找出 6 對算式和答案' : '找出 8 對算式和答案'),
-        card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來')
+        card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
+        card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！')
       ),
       el('div', { class: 'section-title' }, '📜 成語'),
       el('div', { class: 'menu-grid' },

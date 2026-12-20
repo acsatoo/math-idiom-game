@@ -466,7 +466,328 @@
     playRound();
   }
 
+  /* ==================== 算式貪食蛇 ==================== */
+  function startSnake() {
+    const level = App.state.level;
+    const COLS = 13, ROWS = 11, CELL = 44;
+    const STEP_MS = level === 'k' ? 240 : 190;
+    const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0'];
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    let correct = 0, mistakes = 0, paused = false, ended = false;
+    let current = null, lastText = '';
+    let foods = []; // [{ x, y, val, color }]
+    let popFx = null; // { x, y, text, color, until }
+    let timerId = null, endTimer = null;
+
+    // 固定長度 4 格的方塊蛇（不會變長）
+    let snake = [
+      { x: 5, y: 5 },
+      { x: 4, y: 5 },
+      { x: 3, y: 5 },
+      { x: 2, y: 5 }
+    ];
+    let dir = { x: 1, y: 0 };
+    let nextDir = { x: 1, y: 0 };
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $pauseBtn = el('button', {
+      class: 'pill-btn',
+      onclick: () => {
+        if (ended) return;
+        paused = !paused;
+        $pauseBtn.textContent = paused ? '▶️ 繼續' : '⏸️ 暫停';
+        draw();
+      }
+    }, '⏸️ 暫停');
+
+    const $expr = el('div', { class: 'snake-q-expr' });
+    const $qBar = el('div', { class: 'snake-q-bar' },
+      App.speakBtn(() => current && current.speech),
+      $expr
+    );
+
+    const canvas = el('canvas', {
+      class: 'snake-canvas',
+      width: COLS * CELL,
+      height: ROWS * CELL
+    });
+    const ctx = canvas.getContext('2d');
+    const $stage = el('div', { class: 'snake-stage' }, canvas);
+
+    function setDir(dx, dy) {
+      if (ended || paused) return;
+      // 禁止直接 180 度反轉撞回自己
+      if (dx === -dir.x && dy === -dir.y) return;
+      nextDir = { x: dx, y: dy };
+    }
+
+    function dpadBtn(cls, label, dx, dy) {
+      const b = el('button', { class: 'dpad-btn ' + cls, 'aria-label': label }, label);
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        b.classList.add('pressed');
+        setDir(dx, dy);
+      });
+      const release = () => b.classList.remove('pressed');
+      b.addEventListener('pointerup', release);
+      b.addEventListener('pointerleave', release);
+      b.addEventListener('pointercancel', release);
+      return b;
+    }
+
+    const $dpad = el('div', { class: 'dpad' },
+      dpadBtn('dpad-up', '⬆️', 0, -1),
+      dpadBtn('dpad-left', '⬅️', -1, 0),
+      dpadBtn('dpad-down', '⬇️', 0, 1),
+      dpadBtn('dpad-right', '➡️', 1, 0)
+    );
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `⚔️ 吃到 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function spawnQuestion() {
+      do { current = makeProblem(level); } while (current.text === lastText);
+      lastText = current.text;
+      $expr.textContent = `${current.text} = ?`;
+
+      const opts = makeOptions(current.answer, level);
+      const occupied = new Set(snake.map(s => `${s.x},${s.y}`));
+      const head = snake[0];
+      foods = [];
+
+      opts.forEach((val, idx) => {
+        let fx = 0, fy = 0, placed = false;
+        // 優先找離蛇頭至少 3 格遠的空位，避免一換題就誤撞
+        for (let tries = 0; tries < 120; tries++) {
+          const cx = rand(0, COLS - 1);
+          const cy = rand(0, ROWS - 1);
+          const key = `${cx},${cy}`;
+          if (occupied.has(key)) continue;
+          const dist = Math.abs(cx - head.x) + Math.abs(cy - head.y);
+          if (tries < 90 && dist < 3) continue;
+          fx = cx; fy = cy; placed = true;
+          occupied.add(key);
+          break;
+        }
+        if (placed) {
+          foods.push({ x: fx, y: fy, val, color: BLOCK_COLORS[idx % BLOCK_COLORS.length] });
+        }
+      });
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function draw() {
+      // ROBLOX 方塊草地格紋
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#2f5241' : '#284738';
+          ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(c * CELL + 15, r * CELL + 15, 14, 14);
+        }
+      }
+
+      // 畫 4 個答案方塊
+      foods.forEach(f => {
+        const px = f.x * CELL + 3, py = f.y * CELL + 3, sz = CELL - 6;
+        roundRect(px, py, sz, sz, 8);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillRect(px + 4, py + 3, sz - 8, 6);
+
+        ctx.fillStyle = '#1b2230';
+        ctx.font = '900 21px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(f.val), f.x * CELL + CELL / 2, f.y * CELL + CELL / 2 + 1);
+      });
+
+      // 畫固定長度 4 格的方塊蛇（從尾畫到頭）
+      for (let i = snake.length - 1; i >= 0; i--) {
+        const seg = snake[i];
+        const pad = i === 0 ? 2 : 4;
+        const px = seg.x * CELL + pad, py = seg.y * CELL + pad, sz = CELL - pad * 2;
+        roundRect(px, py, sz, sz, i === 0 ? 9 : 7);
+        ctx.fillStyle = i === 0 ? '#00e68a' : (i % 2 === 1 ? '#00b871' : '#009e60');
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
+
+        if (i === 0) {
+          // 眼睛依方向朝前看
+          const cx = seg.x * CELL + CELL / 2;
+          const cy = seg.y * CELL + CELL / 2;
+          const e1x = cx + dir.x * 7 - dir.y * 8;
+          const e1y = cy + dir.y * 7 + dir.x * 8;
+          const e2x = cx + dir.x * 7 + dir.y * 8;
+          const e2y = cy + dir.y * 7 - dir.x * 8;
+          [[e1x, e1y], [e2x, e2y]].forEach(([ex, ey]) => {
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#1b2230';
+            ctx.beginPath(); ctx.arc(ex + dir.x * 2, ey + dir.y * 2, 2.6, 0, Math.PI * 2); ctx.fill();
+          });
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(px + 9, py + 9, sz - 18, sz - 18);
+        }
+      }
+
+      // 吃到答案的短暫文字特效
+      if (popFx && Date.now() < popFx.until) {
+        ctx.font = '900 22px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#1b2230';
+        const tx = Math.max(40, Math.min(COLS * CELL - 40, popFx.x * CELL + CELL / 2));
+        const ty = Math.max(24, popFx.y * CELL - 6);
+        ctx.strokeText(popFx.text, tx, ty);
+        ctx.fillStyle = popFx.color;
+        ctx.fillText(popFx.text, tx, ty);
+      }
+
+      if (paused) {
+        ctx.fillStyle = 'rgba(17, 19, 21, 0.55)';
+        ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+        ctx.fillStyle = '#ffe066';
+        ctx.font = '900 34px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('⏸️ 暫停中', (COLS * CELL) / 2, (ROWS * CELL) / 2);
+      }
+    }
+
+    function step() {
+      if (ended || paused) return;
+      dir = nextDir;
+      // 穿牆環繞（不會撞牆死掉）
+      const nx = (snake[0].x + dir.x + COLS) % COLS;
+      const ny = (snake[0].y + dir.y + ROWS) % ROWS;
+
+      // 固定長度：加新頭、去尾巴
+      snake.unshift({ x: nx, y: ny });
+      snake.pop();
+
+      const hitIdx = foods.findIndex(f => f.x === nx && f.y === ny);
+      if (hitIdx !== -1) {
+        const eaten = foods[hitIdx];
+        if (eaten.val === current.answer) {
+          correct++;
+          popFx = { x: nx, y: ny, text: '⚔️ 答對！', color: '#ffe066', until: Date.now() + 650 };
+          battle.hitBoss();
+          App.confetti(20);
+          updateHud();
+          if (battle.isBossDead()) {
+            ended = true;
+            clearInterval(timerId);
+            draw();
+            endTimer = setTimeout(finish, 800);
+            return;
+          }
+          spawnQuestion();
+        } else {
+          mistakes++;
+          foods.splice(hitIdx, 1);
+          popFx = { x: nx, y: ny, text: '🔥 吃錯了！', color: '#ff6b6b', until: Date.now() + 650 };
+          battle.hitHero();
+          updateHud();
+          if (battle.isHeroDead()) {
+            ended = true;
+            clearInterval(timerId);
+            draw();
+            endTimer = setTimeout(finish, 800);
+            return;
+          }
+        }
+      }
+      draw();
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); setDir(0, -1); }
+      else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); setDir(0, 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); setDir(-1, 0); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setDir(1, 0); }
+    }
+
+    // 支援在棋盤上直接滑動手勢控制方向
+    let swipeStart = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      swipeStart = { x: e.clientX, y: e.clientY };
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!swipeStart) return;
+      const dx = e.clientX - swipeStart.x;
+      const dy = e.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.hypot(dx, dy) < 18) return;
+      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+      else setDir(0, dy > 0 ? 1 : -1);
+    });
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `貪食蛇大勝利！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `吃對 ${correct} / ${battle.bossMaxHp()} 題（吃錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startSnake
+      });
+    }
+
+    spawnQuestion();
+    updateHud();
+    draw();
+
+    window.addEventListener('keydown', onKeyDown);
+    timerId = setInterval(step, STEP_MS);
+
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score, $pauseBtn),
+      battle.el,
+      $qBar,
+      $stage,
+      $dpad
+    ], { title: `${App.levelTitle()}｜算式貪食蛇` });
+
+    App.onCleanup(() => {
+      clearInterval(timerId);
+      clearTimeout(endTimer);
+      window.removeEventListener('keydown', onKeyDown);
+    });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
+  App.games.snake = { start: startSnake };
 })();

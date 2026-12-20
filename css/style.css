@@ -910,6 +910,48 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   margin-top: 10px; text-align: right; font-size: 0.95rem; font-weight: 900; color: #5b6980;
 }
 
+/* ---------- 算式貪食蛇 ---------- */
+.snake-q-bar {
+  background: #fff; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 10px 56px 10px 16px; margin-bottom: 12px;
+  text-align: center; position: relative;
+}
+.snake-q-expr {
+  font-size: clamp(1.9rem, 5.5vw, 2.7rem); font-weight: 900; letter-spacing: 2px;
+  color: var(--ink);
+}
+.snake-stage {
+  background: #1b2230; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 6px; margin: 0 auto 12px; max-width: 560px;
+  touch-action: none;
+}
+.snake-canvas {
+  display: block; width: 100%; height: auto; border-radius: 8px;
+  background: #233044;
+}
+.dpad {
+  display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(2, 58px);
+  gap: 8px; justify-content: center; margin: 6px auto 4px;
+  user-select: none; -webkit-user-select: none;
+}
+.dpad-btn {
+  border-radius: 12px; border: 3px solid #1b2230;
+  background: #fff; box-shadow: 0 5px 0 #1b2230;
+  font-size: 1.65rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation;
+}
+.dpad-btn:active, .dpad-btn.pressed {
+  transform: translateY(3px); box-shadow: 0 2px 0 #1b2230;
+  background: var(--yellow);
+}
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+
 @media (max-width: 520px) {
   .question-card .expr { font-size: 2.8rem; }
   .question-card .meaning-q { font-size: 1.35rem; padding: 8px 36px 4px; }
