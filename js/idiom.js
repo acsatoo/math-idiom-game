@@ -11,6 +11,7 @@
   // 一輪共用流程：依序出 ROUND 題，最後顯示結果
   function runRound({ name, questions, render, retry, speakOnDone = true, delayMs = null }) {
     let idx = 0, correct = 0, timeoutId = null;
+    const wrong = [];
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
     const $body = el('div');
@@ -32,6 +33,7 @@
       window.scrollTo(0, 0);
       render(questions[idx], $body, (isRight, item) => {
         if (isRight) correct++;
+        else wrong.push(item);
         updateHud();
         App.sfx(isRight ? 'good' : 'bad');
         if (isRight) App.confetti(25);
@@ -47,12 +49,51 @@
       });
     }
 
+    function buildWrongModal() {
+      const list = el('div', { class: 'review-list' },
+        wrong.map(item =>
+          el('div', { class: 'review-item' },
+            el('div', { class: 'review-head' },
+              el('span', { class: 'review-word' }, rubyWord(item.w, item.z)),
+              window.speechSynthesis ? el('button', {
+                class: 'review-speak', 'aria-label': '朗讀',
+                onclick: () => App.speak(item.w + '。' + item.m)
+              }, '🔊') : null
+            ),
+            el('div', { class: 'review-meaning' }, item.m)
+          )
+        )
+      );
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+          el('h3', { class: 'modal-title' }, `🦉 答錯成語小複習（${wrong.length} 題）`),
+          list,
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: () => { backdrop.hidden = true; }
+          }, '👍 我看完了')
+        )
+      );
+      backdrop.addEventListener('click', () => { backdrop.hidden = true; });
+      return backdrop;
+    }
+
     function finish() {
       const c = App.cheer(correct / questions.length);
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        modal = buildWrongModal();
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', {
+            class: 'pill-btn on',
+            onclick: () => { modal.hidden = false; }
+          }, `📖 查看答錯的 ${wrong.length} 個成語說明`)
+        );
+      }
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `${questions.length} 題答對 ${correct} 題`,
-        retry
+        retry, extra, modal
       });
     }
 

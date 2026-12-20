@@ -204,18 +204,22 @@
   }
 
   // 結果畫面
-  function showResult({ emoji, title, score, retry }) {
+  function showResult({ emoji, title, score, retry, extra, modal }) {
     sfx('win');
     confetti(100);
-    setScreen(el('div', { class: 'result' },
-      el('div', { class: 'big' }, emoji),
-      el('h2', null, title),
-      el('div', { class: 'score' }, score),
-      el('div', { class: 'btn-row' },
-        el('button', { class: 'action-btn c-orange', onclick: retry }, '🔁 再玩一次'),
-        el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, '🎮 選別的遊戲')
-      )
-    ), { title: `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}` });
+    setScreen([
+      el('div', { class: 'result' },
+        el('div', { class: 'big' }, emoji),
+        el('h2', null, title),
+        el('div', { class: 'score' }, score),
+        extra,
+        el('div', { class: 'btn-row' },
+          el('button', { class: 'action-btn c-orange', onclick: retry }, '🔁 再玩一次'),
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, '🎮 選別的遊戲')
+        )
+      ),
+      modal
+    ], { title: `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}` });
   }
 
   // 依分數給一句鼓勵
