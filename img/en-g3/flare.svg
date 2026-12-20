@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdeef4"/>
+  <circle cx="138" cy="44" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="54" r="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="34" r="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(35 92 114)">
+  <rect x="80" y="74" width="24" height="92" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="4"/>
+  <rect x="80" y="102" width="24" height="22" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="156" width="28" height="14" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="3"/>
+  <rect x="82" y="66" width="20" height="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <polygon points="92,16 100,40 122,26 106,50 128,58 102,64 92,66 82,64 56,58 78,50 62,26 84,40" fill="#ffd166" stroke="#ff7b54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="92,32 98,48 110,44 100,56 92,64 84,56 74,44 86,48" fill="#ffffff" stroke="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="56" cy="52" r="4" fill="#ff922b" stroke="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="86" r="4" fill="#ffd166" stroke="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="34" r="3.5" fill="#ff4d6d" stroke="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

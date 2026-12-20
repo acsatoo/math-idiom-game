@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0db"/>
+  <circle cx="100" cy="96" r="56" fill="#ffe0b5" stroke="none" stroke-width="3.5"/>
+  <path d="M100,122 C86,144 74,162 84,176 C94,164 96,154 100,144 C104,154 108,166 118,176 C126,162 114,144 100,122 Z" fill="#ff6b35" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92,126 C72,140 60,156 64,170 C76,160 84,148 94,136 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108,126 C128,140 140,156 136,170 C124,160 116,148 106,136 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92,98 C66,68 38,52 24,62 C36,74 44,82 30,88 C48,96 58,100 44,108 C64,114 78,112 92,110 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108,98 C134,68 162,52 176,62 C164,74 156,82 170,88 C152,96 142,100 156,108 C136,114 122,112 108,110 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84,96 C66,76 48,68 38,70" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116,96 C134,76 152,68 162,70" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="102" rx="16" ry="26" fill="#f77f00" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M100,84 C92,94 92,112 100,120 C108,112 108,94 100,84 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90,74 C88,58 98,48 110,54 C112,62 108,74 102,80 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92,54 C84,42 78,34 86,28 C92,36 96,42 98,48 C100,36 106,26 112,26 C110,38 106,46 104,54 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="110,56 124,60 110,64" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="58" r="2.5" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdf4"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="14" fill="#bbf7d0"/>
+  <!-- Round cast-iron cocotte dish -->
+  <path d="M 28 112 L 42 152 C 50 164 150 164 158 152 L 172 112 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 26 116 C 14 116 14 132 32 132" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 174 116 C 186 116 186 132 168 132" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="112" rx="72" ry="28" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="112" rx="62" ry="23" fill="#ef4444"/>
+  <!-- Overlapping spiral of eggplant, squash, zucchini, tomato rounds -->
+  <ellipse cx="62" cy="108" rx="14" ry="10" fill="#7e22ce" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="76" cy="98" rx="14" ry="10" fill="#facc15" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="94" cy="94" rx="14" ry="10" fill="#22c55e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="114" cy="96" rx="14" ry="10" fill="#dc2626" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="132" cy="104" rx="14" ry="10" fill="#7e22ce" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="128" cy="118" rx="14" ry="10" fill="#facc15" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="108" cy="122" rx="14" ry="10" fill="#22c55e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="86" cy="120" rx="14" ry="10" fill="#dc2626" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="100" cy="108" rx="12" ry="8" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Herb sprig -->
+  <circle cx="96" cy="106" r="3" fill="#15803d"/>
+  <circle cx="104" cy="108" r="3" fill="#15803d"/>
+</svg>

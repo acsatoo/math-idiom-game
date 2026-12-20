@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9c3"/>
+
+  <ellipse cx="100" cy="158" rx="70" ry="16" fill="#fef08a"/>
+  <!-- Scalloped crust pie shell -->
+  <path d="M 30 98 L 40 144 C 46 158 154 158 160 144 L 170 98 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="98" rx="70" ry="26" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Rich golden custard top -->
+  <ellipse cx="100" cy="98" rx="58" ry="20" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cut wedge gap & highlighted slice -->
+  <polygon points="100,98 154,106 132,118" fill="#ca8a04" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Bacon lardons & green herb flecks -->
+  <rect x="66" y="92" width="10" height="6" rx="2" transform="rotate(-15 71 95)" fill="#e11d48" stroke="#3b2f4a" stroke-width="2"/>
+  <rect x="96" y="84" width="11" height="6" rx="2" transform="rotate(12 101 87)" fill="#e11d48" stroke="#3b2f4a" stroke-width="2"/>
+  <rect x="114" y="94" width="10" height="6" rx="2" transform="rotate(-10 119 97)" fill="#e11d48" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="84" cy="102" r="4" fill="#16a34a" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="104" cy="104" r="3.5" fill="#16a34a" stroke="#3b2f4a" stroke-width="1.5"/>
+  <!-- Fluted crust rim accents -->
+  <path d="M 42 108 L 46 136 M 68 118 L 70 148 M 100 124 L 100 152 M 132 118 L 130 148 M 158 108 L 154 136" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

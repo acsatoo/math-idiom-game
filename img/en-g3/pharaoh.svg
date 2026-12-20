@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3d1"/>
+  <path d="M42,146 C38,94 58,38 100,38 C142,38 162,94 158,146 L132,146 L128,116 L72,116 L68,146 Z" fill="#1d4ed8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52,78 L148,78" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46,96 L154,96" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44,114 L156,114" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43,132 L157,132" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52,146 C64,174 136,174 148,146 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66,148 C76,164 124,164 134,148" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74,68 C74,52 126,52 126,68 L122,106 C120,126 80,126 78,106 Z" fill="#e9a964" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94,122 L106,122 L104,154 L96,154 Z" fill="#1d4ed8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="134" x2="105" y2="134" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="144" x2="104" y2="144" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="84" rx="6" ry="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="112" cy="84" rx="6" ry="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="88" cy="84" r="2.5" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+  <circle cx="112" cy="84" r="2.5" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+  <path d="M100,56 C94,40 94,26 100,22 C108,24 108,34 102,42 L102,56 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="26" r="2.5" fill="#dc2626" stroke="none" stroke-width="3.5"/>
+</svg>

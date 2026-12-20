@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9c3"/>
+
+  <ellipse cx="100" cy="158" rx="72" ry="18" fill="#fef08a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="155" rx="58" ry="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Back golden empanada -->
+  <path d="M 40 124 C 44 74 124 72 132 122 C 110 132 64 132 40 124 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Braided crimped crust bumps -->
+  <circle cx="48" cy="108" r="5" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="62" cy="92" r="5" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="82" cy="84" r="5" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="104" cy="86" r="5" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="120" cy="98" r="5" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Front sliced empanada showing filling -->
+  <path d="M 74 146 C 78 104 152 104 160 144 C 138 152 98 152 74 146 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 74 146 C 74 132 88 124 96 134 C 96 144 86 148 74 146 Z" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="86" cy="136" r="3" fill="#22c55e"/>
+  <circle cx="82" cy="142" r="2.5" fill="#ef4444"/>
+  <!-- Chimichurri bowl -->
+  <ellipse cx="144" cy="70" rx="22" ry="12" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="144" cy="69" rx="16" ry="8" fill="#16a34a" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="140" cy="68" r="2" fill="#ef4444"/>
+</svg>

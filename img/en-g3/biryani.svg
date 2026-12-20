@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+
+  <ellipse cx="100" cy="170" rx="64" ry="12" fill="#ffe0b2"/>
+  <!-- Copper handi pot -->
+  <path d="M 38 96 C 32 146 60 166 100 166 C 140 166 168 146 162 96 Z" fill="#d97236" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 50 116 C 54 146 72 156 96 158" fill="none" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pot handles -->
+  <path d="M 38 106 C 22 106 22 124 39 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 162 106 C 178 106 178 124 161 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pot rim -->
+  <ellipse cx="100" cy="96" rx="62" ry="16" fill="#e78c4e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Saffron & white basmati rice mound -->
+  <path d="M 44 96 C 52 60 148 60 156 96 Z" fill="#fff8e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 88 C 72 68 112 68 132 88 C 118 98 76 98 60 88 Z" fill="#ffb703"/>
+  <path d="M 78 72 C 92 64 114 68 122 78 C 110 84 86 82 78 72 Z" fill="#fb8500"/>
+  <!-- Rice grain textures -->
+  <ellipse cx="70" cy="92" rx="4" ry="1.8" transform="rotate(-20 70 92)" fill="#f4a261"/>
+  <ellipse cx="132" cy="90" rx="4" ry="1.8" transform="rotate(20 132 90)" fill="#f4a261"/>
+  <ellipse cx="96" cy="95" rx="4.5" ry="1.8" fill="#e9c46a"/>
+  <!-- Peas & cashews -->
+  <circle cx="80" cy="84" r="4" fill="#52b788" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="116" cy="86" r="4" fill="#52b788" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="102" cy="76" r="3.5" fill="#52b788" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M 118 76 C 126 70 132 76 126 82" fill="none" stroke="#8d5524" stroke-width="3" stroke-linecap="round"/>
+  <!-- Star anise & mint garnish -->
+  <polygon points="94,65 98,58 102,65 109,64 104,70 107,76 100,72 93,76 96,70 91,64" fill="#6f4e37" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M 74 72 C 64 58 76 52 84 66 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Steam wisps -->
+  <path d="M 78 46 Q 70 36 80 26" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 120 48 Q 128 38 118 28" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9c3"/>
+
+  <!-- Broken concrete chunks -->
+  <polygon points="64,174 82,162 96,176" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="106,176 122,162 138,174" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Impact lines -->
+  <line x1="78" y1="154" x2="64" y2="146" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="122" y1="154" x2="136" y2="146" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Steel moil chisel bit -->
+  <polygon points="94,120 106,120 103,164 100,174 97,164" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Chuck collar -->
+  <rect x="86" y="106" width="28" height="16" rx="3" fill="#475569" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Main yellow pneumatic cylinder -->
+  <rect x="80" y="54" width="40" height="54" rx="6" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="82" y1="68" x2="118" y2="68" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="82" y1="80" x2="118" y2="80" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="82" y1="92" x2="118" y2="92" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Top T-bar & red handles -->
+  <rect x="52" y="34" width="96" height="14" rx="6" fill="#334155" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="46" y="32" width="26" height="18" rx="5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="128" y="32" width="26" height="18" rx="5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="92" y="44" width="16" height="14" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

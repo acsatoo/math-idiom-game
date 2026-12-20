@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fefce8"/>
+
+  <ellipse cx="100" cy="168" rx="72" ry="11" fill="#fef08a"/>
+  <!-- Sturdy timber legs -->
+  <rect x="34" y="92" width="14" height="72" rx="2" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="152" y="92" width="14" height="72" rx="2" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Lower storage shelf -->
+  <rect x="44" y="138" width="112" height="10" rx="2" fill="#b45309" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Red toolbox on lower shelf -->
+  <rect x="68" y="118" width="44" height="20" rx="3" fill="#ef4444" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 82 118 L 82 112 L 98 112 L 98 118" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Thick butcher-block tabletop -->
+  <polygon points="22,82 44,64 176,64 158,82" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="22" y="82" width="136" height="16" rx="2" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="158,82 176,64 176,80 158,98" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bench dog holes -->
+  <circle cx="62" cy="73" r="3" fill="#78350f"/>
+  <circle cx="88" cy="73" r="3" fill="#78350f"/>
+  <circle cx="114" cy="73" r="3" fill="#78350f"/>
+  <!-- Front vise attached to bench apron -->
+  <rect x="34" y="84" width="26" height="18" rx="3" fill="#2563eb" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="26" y1="98" x2="54" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <!-- Hammer resting on top -->
+  <rect x="122" y="58" width="22" height="8" rx="2" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="132" y1="66" x2="148" y2="76" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+</svg>

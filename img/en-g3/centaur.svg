@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e3"/>
+  <ellipse cx="104" cy="168" rx="54" ry="9" fill="#cde6c4" stroke="none" stroke-width="3.5"/>
+  <path d="M148,116 C168,116 174,136 164,154 C156,148 152,138 148,128 Z" fill="#6b3e26" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76,114 C96,108 130,108 148,118 C156,128 150,148 152,164 L140,164 L136,138 C122,142 98,142 84,136 L78,164 L66,164 C66,142 66,124 76,114 Z" fill="#a6633c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72,118 L48,130 L42,146 L52,150 L58,136 L78,128 Z" fill="#a6633c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="65" y="160" width="14" height="6" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <rect x="139" y="160" width="14" height="6" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <path d="M76,114 C72,96 74,78 82,66 L102,66 C108,80 106,98 102,114 Z" fill="#f4bfa0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82" y1="68" x2="100" y2="110" stroke="#6b3e26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="52" r="13" fill="#f4bfa0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M78,48 C78,34 96,32 104,44 C108,52 104,62 98,64 C96,54 90,48 78,48 Z" fill="#5c3317" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="85" cy="52" r="2.2" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+  <path d="M80,74 L48,74" fill="none" stroke="#f4bfa0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48,44 C34,60 34,88 48,104" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="48" y1="44" x2="48" y2="104" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="30" y1="74" x2="72" y2="74" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="30,74 40,69 40,79" fill="#b8c4d0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

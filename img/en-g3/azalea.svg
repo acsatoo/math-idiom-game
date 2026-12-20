@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fcebf3"/>
+  <circle cx="64" cy="108" r="28" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="136" cy="108" r="28" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="136" r="30" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="74" r="28" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="68" r="12" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="86" cy="62" r="12" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="114" cy="62" r="12" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="91" cy="80" r="12" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="109" cy="80" r="12" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="70" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="62" cy="112" r="11" fill="#ff75a0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="48" cy="106" r="11" fill="#ff75a0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="76" cy="106" r="11" fill="#ff75a0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="54" cy="124" r="11" fill="#ff75a0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="70" cy="124" r="11" fill="#ff75a0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="62" cy="114" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="138" cy="112" r="11" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="124" cy="106" r="11" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="152" cy="106" r="11" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="130" cy="124" r="11" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="146" cy="124" r="11" fill="#ff4d8d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="138" cy="114" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M94,166 L94,146 M106,166 L106,146" fill="none" stroke="#6b3e26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

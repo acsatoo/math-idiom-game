@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fffbeb"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="14" fill="#fde68a"/>
+  <!-- Shallow ceramic bowl -->
+  <path d="M 32 108 C 36 146 66 162 100 162 C 134 162 164 146 168 108 Z" fill="#0d9488" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="108" rx="68" ry="26" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Smooth creamy hummus -->
+  <ellipse cx="100" cy="108" rx="58" ry="21" fill="#fde68a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Swirl & olive oil pool -->
+  <path d="M 62 108 C 62 94 136 94 136 108 C 136 120 76 120 76 108 C 76 102 114 102 114 108" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="108" rx="18" ry="7" fill="#eab308"/>
+  <!-- Chickpeas & paprika -->
+  <circle cx="96" cy="108" r="4.5" fill="#fcd34d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="106" cy="106" r="4.5" fill="#fcd34d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="100" cy="113" r="4" fill="#fcd34d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="80" cy="102" r="2.2" fill="#dc2626"/>
+  <circle cx="122" cy="104" r="2.2" fill="#dc2626"/>
+  <!-- Pita triangles on the side -->
+  <polygon points="48,74 74,56 80,86" fill="#f3d5a5" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="120,84 134,52 158,76" fill="#e5b87b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

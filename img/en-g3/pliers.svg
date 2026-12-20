@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+
+  <ellipse cx="100" cy="170" rx="56" ry="10" fill="#fecaca"/>
+  <g transform="rotate(-35 100 100)">
+    <!-- Steel jaws -->
+    <path d="M 88 26 L 98 26 L 98 76 L 82 76 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 102 26 L 112 26 L 118 76 L 102 76 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="94" y1="34" x2="98" y2="34" stroke="#3b2f4a" stroke-width="2"/>
+    <line x1="102" y1="34" x2="106" y2="34" stroke="#3b2f4a" stroke-width="2"/>
+    <!-- Pivot joint -->
+    <circle cx="100" cy="82" r="16" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+    <circle cx="100" cy="82" r="6" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Red insulated rubber handles -->
+    <path d="M 84 94 C 72 120 68 148 74 170 L 88 170 C 86 144 88 118 96 96 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 116 94 C 128 120 132 148 126 170 L 112 170 C 114 144 112 118 104 96 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Grip ridges -->
+    <line x1="76" y1="126" x2="86" y2="128" stroke="#3b2f4a" stroke-width="2.5"/>
+    <line x1="124" y1="126" x2="114" y2="128" stroke="#3b2f4a" stroke-width="2.5"/>
+    <line x1="74" y1="142" x2="84" y2="144" stroke="#3b2f4a" stroke-width="2.5"/>
+    <line x1="126" y1="142" x2="116" y2="144" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

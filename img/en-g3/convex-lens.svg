@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+  <line x1="16" y1="100" x2="184" y2="100" stroke-dasharray="5 5" stroke="#9fa8da" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="20,56 94,56 154,100 94,144 20,144" fill="#fff9c4" opacity="0.5" stroke="none"/>
+  <path d="M 94 34 Q 116 100 94 166 Q 72 100 94 34 Z" fill="#b2ebf2" stroke="#00838f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 52 Q 80 100 88 148" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="20,56 94,56 154,100 180,119" fill="none" stroke="#ff8f00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="48,51 56,56 48,61" fill="none" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#ff8f00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="48,95 56,100 48,105" fill="none" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="20,144 94,144 154,100 180,81" fill="none" stroke="#ff8f00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="48,139 56,144 48,149" fill="none" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="100" r="7" fill="#ff5722" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="100" r="3" fill="#fff59d" stroke="none"/>
+</svg>

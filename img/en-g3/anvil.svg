@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f5f9"/>
+
+  <ellipse cx="100" cy="176" rx="64" ry="10" fill="#cbd5e1"/>
+  <!-- Wooden stump base -->
+  <rect x="64" y="138" width="72" height="36" rx="6" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="80" y1="144" x2="80" y2="170" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="144" x2="120" y2="170" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Heavy steel anvil -->
+  <!-- Base feet -->
+  <path d="M 52 142 L 62 122 L 138 122 L 148 142 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Waist -->
+  <rect x="74" y="96" width="52" height="28" fill="#334155" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Horn & face -->
+  <path d="M 24 72 C 42 66 56 64 72 64 L 160 64 L 160 88 L 134 98 L 68 98 C 52 94 34 86 24 72 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Metallic bevel highlight on face -->
+  <rect x="72" y="64" width="88" height="10" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Hardy hole -->
+  <rect x="136" y="66" width="10" height="5" fill="#1e293b"/>
+  <!-- Highlight line on horn -->
+  <line x1="38" y1="73" x2="64" y2="70" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+</svg>

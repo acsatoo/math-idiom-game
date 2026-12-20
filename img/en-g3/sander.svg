@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+
+  <ellipse cx="100" cy="166" rx="64" ry="11" fill="#a5f3fc"/>
+  <!-- Dust collection bag at back -->
+  <path d="M 46 92 L 22 76 C 14 90 18 112 34 114 L 54 106 Z" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sanding pad disc at bottom -->
+  <rect x="46" y="142" width="108" height="14" rx="4" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="52" y="132" width="96" height="10" rx="2" fill="#1e293b" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Motor housing -->
+  <path d="M 56 132 L 64 90 L 136 90 L 144 132 Z" fill="#06b6d4" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top palm grip -->
+  <path d="M 58 90 C 60 56 140 56 142 90 Z" fill="#0e7490" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Red power switch -->
+  <rect x="116" y="68" width="16" height="10" rx="3" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cooling vents -->
+  <line x1="76" y1="104" x2="76" y2="122" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="88" y1="104" x2="88" y2="122" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="104" x2="100" y2="122" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sawdust swirl puffs -->
+  <circle cx="164" cy="148" r="4" fill="#fde68a" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="174" cy="138" r="3" fill="#fde68a" stroke="#3b2f4a" stroke-width="1.5"/>
+</svg>

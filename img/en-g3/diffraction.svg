@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+  <line x1="28" y1="36" x2="28" y2="164" stroke="#0288d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="48" y1="36" x2="48" y2="164" stroke="#0288d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="36" x2="68" y2="164" stroke="#0288d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="24" width="12" height="62" fill="#455a64" rx="3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="114" width="12" height="62" fill="#455a64" rx="3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 84 A 18 18 0 0 1 98 116" fill="none" stroke="#0288d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 66 A 36 36 0 0 1 98 134" fill="none" stroke="#0288d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 48 A 54 54 0 0 1 98 152" fill="none" stroke="#03a9f4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 30 A 72 72 0 0 1 98 170" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="100" x2="74" y2="100" stroke="#ff7043" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="68,95 76,100 68,105" fill="none" stroke="#ff7043" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#fecaca"/>
+  <!-- White pasta bowl -->
+  <path d="M 28 96 C 32 146 62 164 100 164 C 138 164 168 146 172 96 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="96" rx="72" ry="26" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Rich tomato marinara sauce -->
+  <ellipse cx="100" cy="98" rx="58" ry="18" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Pillowy ribbed gnocchi -->
+  <ellipse cx="72" cy="92" rx="15" ry="10" transform="rotate(-18 72 92)" fill="#fde68a" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="68" y1="84" x2="72" y2="100" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="74" y1="83" x2="78" y2="99" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="122" cy="90" rx="15" ry="10" transform="rotate(20 122 90)" fill="#fde68a" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="118" y1="82" x2="114" y2="98" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="125" y1="84" x2="121" y2="100" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="98" cy="102" rx="16" ry="10" fill="#fef08a" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="93" y1="93" x2="93" y2="111" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="100" y1="93" x2="100" y2="111" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="94" x2="106" y2="110" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Basil leaf & parmesan -->
+  <path d="M 96 86 C 84 68 106 60 112 78 C 106 86 98 86 96 86 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="84" cy="104" r="2.5" fill="#fffbeb"/>
+  <circle cx="116" cy="104" r="2.5" fill="#fffbeb"/>
+</svg>

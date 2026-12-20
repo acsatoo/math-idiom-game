@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+
+  <ellipse cx="100" cy="172" rx="60" ry="10" fill="#fed7aa"/>
+  <!-- Brass nozzle -->
+  <polygon points="134,90 176,98 176,106 134,114" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Pleated leather accordion body -->
+  <polygon points="56,74 134,88 134,116 56,130" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="76" y1="78" x2="76" y2="126" stroke="#451a03" stroke-width="4"/>
+  <line x1="98" y1="82" x2="98" y2="122" stroke="#451a03" stroke-width="4"/>
+  <line x1="118" y1="86" x2="118" y2="118" stroke="#451a03" stroke-width="4"/>
+  <!-- Top wooden paddle & handle -->
+  <path d="M 24 44 L 54 62 C 80 56 122 72 138 88 L 132 94 C 110 82 76 74 52 80 L 20 58 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bottom wooden paddle & handle -->
+  <path d="M 24 160 L 54 142 C 80 148 122 132 138 116 L 132 110 C 110 122 76 130 52 124 L 20 146 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Brass rivets -->
+  <circle cx="62" cy="70" r="3" fill="#fbbf24"/>
+  <circle cx="88" cy="74" r="3" fill="#fbbf24"/>
+  <circle cx="62" cy="134" r="3" fill="#fbbf24"/>
+  <!-- Air puffs -->
+  <path d="M 182 96 Q 190 92 186 84" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 182 108 Q 192 112 186 120" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</svg>

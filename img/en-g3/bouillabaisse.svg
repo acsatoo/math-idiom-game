@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <ellipse cx="100" cy="172" rx="64" ry="11" fill="#b2ebf2"/>
+  <!-- Terracotta bowl -->
+  <path d="M 28 100 C 32 152 62 168 100 168 C 138 168 168 152 172 100 Z" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="100" rx="72" ry="26" fill="#f4f1de" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Saffron broth -->
+  <ellipse cx="100" cy="102" rx="62" ry="20" fill="#f77f00" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Open blue mussel shells -->
+  <ellipse cx="62" cy="94" rx="14" ry="8" transform="rotate(-25 62 94)" fill="#1d3557" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="66" cy="96" rx="8" ry="4" transform="rotate(-25 66 96)" fill="#fcbf49"/>
+  <ellipse cx="136" cy="92" rx="13" ry="8" transform="rotate(20 136 92)" fill="#1d3557" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="132" cy="94" rx="7" ry="4" transform="rotate(20 132 94)" fill="#fcbf49"/>
+  <!-- White/pink fish fillet & shrimp -->
+  <path d="M 78 96 C 84 82 114 82 120 96 C 110 104 88 104 78 96 Z" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 86 108 C 72 108 66 118 82 120 C 92 120 96 112 90 108 Z" fill="#ff758f" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 116 106 C 132 106 136 118 118 118 C 110 118 108 110 116 106 Z" fill="#ff758f" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Golden potato chunk & parsley -->
+  <circle cx="102" cy="112" r="7" fill="#fcbf49" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="96" cy="84" r="5" fill="#52b788" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="104" cy="82" r="4.5" fill="#40916c" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Toasted baguette slice with rouille -->
+  <ellipse cx="144" cy="70" rx="18" ry="11" transform="rotate(25 144 70)" fill="#f4a261" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="144" cy="69" rx="12" ry="6" transform="rotate(25 144 69)" fill="#e76f51"/>
+</svg>

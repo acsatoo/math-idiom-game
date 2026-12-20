@@ -220,7 +220,7 @@
       el('div', { class: 'section-title' }, '🔤 English'),
       el('div', { class: 'menu-grid' },
         card('enPicture', 'c-blue', '🖼️', 'Look & Choose',
-          level === 'k' ? '1000 Illustrated Words' : '400 Advanced Words (Age 10)')
+          level === 'k' ? '1000 Illustrated Words' : '600 Advanced Words (Age 10)')
       )
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+
+  <ellipse cx="100" cy="168" rx="68" ry="10" fill="#fecaca"/>
+  <!-- Bench surface line -->
+  <rect x="22" y="148" width="156" height="16" rx="4" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Fixed rear jaw & anvil horn -->
+  <path d="M 42 148 L 42 100 L 76 100 L 82 56 L 98 56 L 98 148 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sliding front jaw -->
+  <path d="M 118 148 L 118 56 L 136 56 L 140 100 L 154 100 L 154 148 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Serrated steel jaw plates -->
+  <rect x="94" y="56" width="8" height="28" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="114" y="56" width="8" height="28" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Clamped wood block -->
+  <rect x="102" y="48" width="12" height="36" rx="2" fill="#fde68a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Slide beam & lead screw -->
+  <rect x="44" y="114" width="116" height="16" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Vertical chrome tommy bar handle -->
+  <rect x="154" y="110" width="14" height="24" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="158" y="80" width="7" height="72" rx="3" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="161.5" cy="80" r="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="161.5" cy="152" r="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

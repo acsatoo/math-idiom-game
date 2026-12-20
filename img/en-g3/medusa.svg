@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ece6fa"/>
+  <path d="M76,72 C52,58 34,74 36,92 C38,104 48,106 46,96" fill="none" stroke="#52b788" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124,72 C148,58 166,74 164,92 C162,104 152,106 154,96" fill="none" stroke="#52b788" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82,58 C62,36 44,44 46,60" fill="none" stroke="#40916c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118,58 C138,36 156,44 154,60" fill="none" stroke="#40916c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94,50 C84,26 98,18 106,30" fill="none" stroke="#74c69d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106,50 C120,28 134,26 130,42" fill="none" stroke="#52b788" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="94" r="5.5" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="154" cy="94" r="5.5" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="46" cy="60" r="5.5" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="154" cy="60" r="5.5" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="106" cy="30" r="5.5" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="130" cy="42" r="5" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M58,170 C62,144 78,136 100,136 C122,136 138,144 142,170 Z" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72,82 C72,56 128,56 128,82 L124,116 C122,136 78,136 76,116 Z" fill="#d8f3dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="92" rx="6" ry="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="112" cy="92" rx="6" ry="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="88" cy="92" r="2" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+  <circle cx="112" cy="92" r="2" fill="#3b2f4a" stroke="none" stroke-width="3.5"/>
+  <path d="M98,94 L100,106 L103,106" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90,118 Q100,122 110,118" fill="none" stroke="#e63946" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

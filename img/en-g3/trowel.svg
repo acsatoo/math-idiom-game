@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#fed7aa"/>
+  <!-- Brick at bottom right for masonry context -->
+  <rect x="112" y="144" width="52" height="22" rx="3" fill="#dc2626" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="120" y1="150" x2="156" y2="150" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="rotate(-38 100 100)">
+    <!-- Diamond/teardrop flat steel blade -->
+    <polygon points="16,100 64,66 106,84 106,116 64,134" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Highlight & dab of mortar -->
+    <line x1="32" y1="98" x2="86" y2="98" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="62" cy="104" rx="14" ry="9" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2"/>
+    <!-- Curved S-neck steel shank -->
+    <path d="M 106 100 L 122 100 L 128 84 L 140 84" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Brass ferrule & wooden handle -->
+    <rect x="136" y="76" width="10" height="16" rx="2" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3"/>
+    <rect x="146" y="72" width="42" height="24" rx="10" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5"/>
+    <line x1="154" y1="79" x2="180" y2="79" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="180" cy="84" r="3" fill="#fde68a"/>
+  </g>
+</svg>

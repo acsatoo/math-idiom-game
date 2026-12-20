@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1a1635"/>
+  <circle cx="38" cy="42" r="3" fill="#ffffff" opacity="0.85" stroke="none"/>
+  <circle cx="162" cy="48" r="2.5" fill="#ffffff" opacity="0.85" stroke="none"/>
+  <circle cx="48" cy="154" r="2.5" fill="#ffffff" opacity="0.85" stroke="none"/>
+  <circle cx="154" cy="158" r="3" fill="#ffffff" opacity="0.85" stroke="none"/>
+  <path d="M 130 26 Q 130 32 136 32 Q 130 32 130 38 Q 130 32 124 32 Q 130 32 130 26 Z" fill="#fff59d" stroke="none"/>
+  <path d="M 44 91 Q 44 96 49 96 Q 44 96 44 101 Q 44 96 39 96 Q 44 96 44 91 Z" fill="#80deea" stroke="none"/>
+  <path d="M 166 113 Q 166 118 171 118 Q 166 118 166 123 Q 166 118 161 118 Q 166 118 166 113 Z" fill="#fff59d" stroke="none"/>
+  <circle cx="100" cy="100" r="52" fill="#2d2754" stroke="#5c538a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 48 A 52 52 0 1 1 100 152 A 36 52 0 1 0 100 48 Z" fill="#fff176" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="84" r="5" fill="#fdd835" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="114" r="4" fill="#fdd835" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="134" r="3" fill="#fdd835" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

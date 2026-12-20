@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfdf5"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="15" fill="#a7f3d0"/>
+  <!-- Pita pocket half -->
+  <path d="M 38 112 C 42 158 72 164 100 164 C 128 164 158 158 162 112 C 130 98 70 98 38 112 Z" fill="#f3d5a5" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Lettuce & tomato tucked inside -->
+  <path d="M 46 108 Q 58 82 78 96 Q 98 76 122 96 Q 142 82 154 108 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="64" cy="96" r="10" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="136" cy="98" r="10" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Crispy golden-brown falafel balls -->
+  <circle cx="80" cy="84" r="18" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="120" cy="82" r="18" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Halved falafel showing vibrant green herb interior -->
+  <circle cx="100" cy="100" r="19" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="14" fill="#65a30d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="96" cy="96" r="2.5" fill="#d9f99d"/>
+  <circle cx="104" cy="104" r="2" fill="#d9f99d"/>
+  <!-- Creamy tahini drizzle -->
+  <path d="M 56 116 Q 76 130 96 118 Q 116 134 142 118" fill="none" stroke="#fffbeb" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 56 116 Q 76 130 96 118 Q 116 134 142 118" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+</svg>

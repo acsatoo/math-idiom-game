@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1f2"/>
+
+  <ellipse cx="100" cy="168" rx="60" ry="11" fill="#fecdd3"/>
+  <!-- Traditional white porcelain bowl -->
+  <path d="M 36 102 C 38 148 66 164 100 164 C 134 164 162 148 164 102 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="102" rx="64" ry="20" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Vibrant red chili-coated napa cabbage leaves -->
+  <path d="M 46 102 C 48 72 78 66 94 82 C 88 102 62 110 46 102 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 154 102 C 152 72 122 66 106 82 C 112 102 138 110 154 102 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 70 98 C 74 60 126 60 130 98 C 114 110 86 110 70 98 Z" fill="#f87171" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cabbage stem ribs -->
+  <path d="M 88 76 Q 92 92 84 100" fill="none" stroke="#fff1f2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 110 76 Q 108 92 116 100" fill="none" stroke="#fff1f2" stroke-width="4" stroke-linecap="round"/>
+  <!-- Green scallion & chili pepper garnish -->
+  <line x1="84" y1="68" x2="122" y2="54" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="78" y1="58" x2="114" y2="74" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="84" r="2.2" fill="#fef08a"/>
+  <circle cx="106" cy="88" r="2.2" fill="#fef08a"/>
+</svg>

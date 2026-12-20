@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+
+  <ellipse cx="100" cy="166" rx="74" ry="10" fill="#c7d2fe"/>
+  <!-- Lathe bed frame -->
+  <rect x="24" y="132" width="152" height="18" rx="4" fill="#475569" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="30" y="150" width="24" height="12" rx="2" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="146" y="150" width="24" height="12" rx="2" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Headstock motor housing -->
+  <rect x="28" y="76" width="38" height="56" rx="6" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="47" cy="96" r="10" fill="#93c5fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Three-jaw chuck -->
+  <rect x="66" y="84" width="14" height="24" rx="2" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Spinning wooden spindle blank -->
+  <path d="M 80 90 C 96 80 120 80 136 90 L 136 102 C 120 112 96 112 80 102 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tool rest -->
+  <rect x="96" y="114" width="34" height="8" rx="2" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="108" y="122" width="10" height="10" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Tailstock & handwheel -->
+  <polygon points="142,132 142,84 168,94 168,132" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="136" y1="96" x2="142" y2="96" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="174" cy="106" r="10" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

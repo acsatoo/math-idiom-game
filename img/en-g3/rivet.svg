@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f5f9"/>
+
+  <ellipse cx="100" cy="170" rx="68" ry="10" fill="#cbd5e1"/>
+  <!-- Two joined overlapping steel plates -->
+  <rect x="26" y="106" width="148" height="22" rx="4" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="26" y="84" width="148" height="22" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Copper rivets clamped into plates -->
+  <path d="M 52 84 C 52 68 80 68 80 84 Z" fill="#ea580c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 54 128 C 54 140 78 140 78 128 Z" fill="#c2410c" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Standalone hero copper rivet on right -->
+  <rect x="128" y="84" width="16" height="58" rx="3" fill="#ea580c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 114 84 C 114 60 158 60 158 84 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Metallic highlights -->
+  <ellipse cx="62" cy="76" rx="5" ry="2.5" fill="#fed7aa"/>
+  <ellipse cx="128" cy="72" rx="7" ry="3" fill="#fed7aa"/>
+  <line x1="133" y1="92" x2="133" y2="134" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+</svg>

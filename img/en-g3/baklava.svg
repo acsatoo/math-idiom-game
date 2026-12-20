@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e6"/>
+
+  <ellipse cx="100" cy="158" rx="74" ry="18" fill="#4dd0e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="153" rx="60" ry="12" fill="#b2ebf2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & right flaky layered sides -->
+  <polygon points="38,94 100,124 100,152 38,122" fill="#e6a145" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="162,94 100,124 100,152 162,122" fill="#cf8428" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Filo layer lines -->
+  <line x1="40" y1="104" x2="100" y2="133" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="40" y1="113" x2="100" y2="142" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="160" y1="104" x2="100" y2="133" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="160" y1="113" x2="100" y2="142" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Nut filling band -->
+  <polygon points="39,108 100,137 100,141 39,112" fill="#8d5524"/>
+  <polygon points="161,108 100,137 100,141 161,112" fill="#704214"/>
+  <!-- Golden diamond top -->
+  <polygon points="100,64 162,94 100,124 38,94" fill="#ffca58" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Diagonal diamond score cuts -->
+  <line x1="69" y1="79" x2="131" y2="109" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="131" y1="79" x2="69" y2="109" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Honey glaze drips -->
+  <path d="M 62 106 Q 62 122 58 124 Q 54 122 54 102 Z" fill="#ffb300" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M 122 114 Q 122 132 118 134 Q 114 132 114 118 Z" fill="#ffb300" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Crushed pistachio topping -->
+  <ellipse cx="100" cy="92" rx="18" ry="10" fill="#7cb342" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="92" cy="90" r="3" fill="#aed581"/>
+  <circle cx="105" cy="94" r="3.5" fill="#9ccc65"/>
+  <circle cx="100" cy="87" r="2.8" fill="#dce775"/>
+  <circle cx="110" cy="89" r="2.5" fill="#c5e1a5"/>
+</svg>

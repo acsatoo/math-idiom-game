@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2ecfc"/>
+  <path d="M24,42 C72,30 128,50 176,34" fill="none" stroke="#6b3e26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="46" cy="36" rx="12" ry="6" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(-20 46 36)"/>
+  <ellipse cx="96" cy="32" rx="12" ry="6" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(15 96 32)"/>
+  <ellipse cx="146" cy="32" rx="12" ry="6" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(-15 146 32)"/>
+  <circle cx="54" cy="62" r="12" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="64" cy="76" r="11" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="48" cy="82" r="11" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="58" cy="98" r="10" fill="#c77dff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="52" cy="114" r="8" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="56" cy="128" r="6" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="62" r="13" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="112" cy="78" r="12" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="90" cy="82" r="12" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="102" cy="98" r="11" fill="#c77dff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="94" cy="116" r="10" fill="#c77dff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="106" cy="132" r="9" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="98" cy="148" r="7" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="102" cy="162" r="5" fill="#f3d5ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="146" cy="58" r="11" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="138" cy="74" r="10" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="152" cy="82" r="10" fill="#c77dff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="98" r="8" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="146" cy="112" r="6" fill="#e0aaff" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

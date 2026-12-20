@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eff6ff"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="11" fill="#bfdbfe"/>
+  <!-- Serrated steel blade -->
+  <rect x="46" y="122" width="116" height="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 52 132 L 56 136 L 60 132 L 64 136 L 68 132 L 72 136 L 76 132 L 80 136 L 84 132 L 88 136 L 92 132 L 96 136 L 100 132 L 104 136 L 108 132 L 112 136 L 116 132 L 120 136 L 124 132 L 128 136 L 132 132 L 136 136 L 140 132 L 144 136 L 148 132" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Tubular blue bow frame -->
+  <path d="M 46 122 L 46 66 C 46 54 56 48 68 48 L 154 48 C 166 48 172 56 172 68 L 172 128 L 160 128 L 160 66 C 160 62 158 60 152 60 L 68 60 C 62 60 58 64 58 68 L 58 122 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="72" y1="54" x2="148" y2="54" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pistol grip handle -->
+  <path d="M 22 92 L 46 92 L 46 146 L 26 146 C 18 146 16 134 22 92 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="28" y="106" width="10" height="24" rx="4" fill="#eff6ff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Blade mounting pins & wingnut tensioner -->
+  <circle cx="52" cy="127" r="2.5" fill="#475569"/>
+  <circle cx="156" cy="127" r="2.5" fill="#475569"/>
+  <rect x="172" y="120" width="10" height="14" rx="2" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

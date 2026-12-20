@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+
+  <ellipse cx="100" cy="158" rx="74" ry="18" fill="#fed7aa" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="155" rx="60" ry="12" fill="#fffbeb" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Back intact crisp triangular samosa -->
+  <polygon points="88,54 146,126 56,126" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="88,54 114,126 56,126" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Front broken samosa showing potato & pea filling -->
+  <polygon points="116,74 166,144 82,144" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="82,144 104,110 116,138" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="130" r="4" fill="#22c55e" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="108" cy="136" r="3.5" fill="#22c55e" stroke="#3b2f4a" stroke-width="1.5"/>
+  <!-- Mint & tamarind chutney dipping bowls -->
+  <ellipse cx="52" cy="142" rx="18" ry="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="52" cy="141" rx="13" ry="6.5" fill="#16a34a"/>
+  <ellipse cx="144" cy="70" rx="18" ry="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="144" cy="69" rx="13" ry="6.5" fill="#7f1d1d"/>
+</svg>

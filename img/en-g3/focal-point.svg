@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <polygon points="56,42 150,100 56,158" fill="#ffe082" opacity="0.55" stroke="none"/>
+  <path d="M 54 36 Q 76 100 54 164 Q 32 100 54 36 Z" fill="#b2ebf2" stroke="#00838f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="48" x2="54" y2="48" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="48" x2="150" y2="100" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="74" x2="54" y2="74" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="74" x2="150" y2="100" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="126" x2="54" y2="126" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="126" x2="150" y2="100" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="152" x2="54" y2="152" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="152" x2="150" y2="100" stroke="#ff8f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 150 78 Q 150 100 172 100 Q 150 100 150 122 Q 150 100 128 100 Q 150 100 150 78 Z" fill="#ff5722" stroke="none"/>
+  <circle cx="150" cy="100" r="8" fill="#fff59d" stroke="#ff5722" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

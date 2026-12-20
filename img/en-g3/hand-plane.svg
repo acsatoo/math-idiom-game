@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f9ff"/>
+
+  <ellipse cx="100" cy="166" rx="70" ry="11" fill="#bae6fd"/>
+  <!-- Curly wood shaving coming from mouth -->
+  <path d="M 90 112 C 80 86 98 70 112 82 C 122 90 112 104 102 98" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 90 112 C 80 86 98 70 112 82 C 122 90 112 104 102 98" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Cast iron sole & sides -->
+  <path d="M 24 134 L 176 134 L 172 152 L 28 152 Z" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="34" y="142" width="132" height="5" fill="#cbd5e1"/>
+  <!-- Steel plane iron blade sticking out diagonally -->
+  <polygon points="84,134 114,68 130,74 100,134" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Frog & brass wheel -->
+  <circle cx="90" cy="116" r="8" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Front wooden knob -->
+  <path d="M 46 134 L 54 134 L 58 106 C 60 94 40 94 42 106 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="96" r="11" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Rear curved tote handle -->
+  <path d="M 134 134 L 160 134 L 168 92 C 170 80 150 76 146 90 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
