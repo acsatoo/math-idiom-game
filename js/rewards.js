@@ -25,7 +25,9 @@
     CERT_PRICE: 5,              // 1 張獎狀換 5 金幣
     SHOP_PRICE: 100,            // 每日賣場買 1 張字卡 100 金幣
     SELL_PRICE: 10,             // 賣出 1 張字卡換 10 金幣
-    DAILY_SHOP_COUNT: 3         // 每日賣場上架 3 張隨機字卡
+    DAILY_SHOP_COUNT: 3,        // 每日賣場上架 3 張隨機字卡
+    HOURLY_LIMIT: 5,            // 每個遊戲每小時最多玩 5 次
+    HOURLY_WINDOW_MS: 60 * 60 * 1000
   };
 
   // 所有不重複的 15 張字卡
@@ -279,8 +281,10 @@
 
     st.coins -= CONFIG.SHOP_PRICE;
     st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
-    // 只保留最近 3 天購買紀錄，避免 JSON 變大
+    // 只保留今日賣場購買紀錄，並保留 _playLog 遊玩次數紀錄
+    const prevLog = st.shopBought._playLog;
     st.shopBought = { [shop.date]: [...bought, slotIdx] };
+    if (prevLog) st.shopBought._playLog = prevLog;
     pushToSheet(player, st, '賣場買字卡', `花費 ${CONFIG.SHOP_PRICE} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
@@ -318,6 +322,55 @@
     const [removed] = st.vouchers.splice(idx, 1);
     pushToSheet(player, st, '兌換核銷', `已使用並扣除兌換券【${removed.name}】`);
     return { ok: true, voucher: removed, state: st };
+  }
+
+  /* ---------- 每小時遊玩次數限制（每遊戲每小時最多 5 次，隨 Google Sheet 同步） ---------- */
+  function pruneLog(arr, now) {
+    const cutoff = now - CONFIG.HOURLY_WINDOW_MS;
+    return (Array.isArray(arr) ? arr : []).filter(ts => typeof ts === 'number' && ts > cutoff);
+  }
+
+  function getPlayStatus(player, gameKey) {
+    const now = Date.now();
+    const st = loadLocal(player);
+    const logMap = (st.shopBought && st.shopBought._playLog) || {};
+    const list = pruneLog(logMap[gameKey], now);
+    const used = list.length;
+    const limit = CONFIG.HOURLY_LIMIT;
+    const remaining = Math.max(0, limit - used);
+    let waitMin = 0;
+    if (remaining === 0 && list.length > 0) {
+      const oldest = Math.min(...list);
+      waitMin = Math.max(1, Math.ceil((oldest + CONFIG.HOURLY_WINDOW_MS - now) / 60000));
+    }
+    return { used, limit, remaining, waitMin };
+  }
+
+  function recordPlay(player, gameKey, gameName) {
+    if (!gameKey) return;
+    const now = Date.now();
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    if (!st.shopBought._playLog || typeof st.shopBought._playLog !== 'object') st.shopBought._playLog = {};
+    // 清理所有過期紀錄，保持 JSON 精簡
+    for (const k of Object.keys(st.shopBought._playLog)) {
+      const cleaned = pruneLog(st.shopBought._playLog[k], now);
+      if (cleaned.length) st.shopBought._playLog[k] = cleaned;
+      else delete st.shopBought._playLog[k];
+    }
+    const list = st.shopBought._playLog[gameKey] || [];
+    list.push(now);
+    st.shopBought._playLog[gameKey] = list;
+    pushToSheet(player, st, '完成一局', `${gameName || gameKey}（本小時第 ${list.length} 次）`);
+  }
+
+  function resetPlayLimits(player) {
+    const st = loadLocal(player);
+    if (st.shopBought && st.shopBought._playLog) {
+      delete st.shopBought._playLog;
+      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數限制`);
+    }
+    return st;
   }
 
   /* ---------- 獎勵與兌換中心 UI ---------- */
@@ -362,6 +415,16 @@
               class: 'action-btn c-blue',
               onclick: () => backdrop.remove()
             }, '取消')
+          ),
+          el('div', { style: 'border-top:2px dashed #cbd5e1;padding-top:12px;margin-top:4px' },
+            el('button', {
+              class: 'pill-btn',
+              onclick: () => {
+                st = resetPlayLimits(player);
+                backdrop.remove();
+                setToast(`🔄 已重置 ${player} 本小時所有遊戲的次數限制！`, 'good');
+              }
+            }, `🔄 家長重置：清除 ${player} 本小時遊玩次數限制`)
           )
         )
       );
@@ -567,6 +630,9 @@
     buyShopCard,
     fusePrize,
     redeemVoucher,
+    getPlayStatus,
+    recordPlay,
+    resetPlayLimits,
     getApiUrl,
     setApiUrl,
     showHub

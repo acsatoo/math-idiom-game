@@ -18,7 +18,9 @@
   const state = {
     level: null,          // 'k' | 'g3'
     zhuyinG3: false,      // 三年級是否顯示注音
-    sound: true
+    sound: true,
+    currentGameKey: null,
+    currentGameName: ''
   };
 
   let cleanupFn = null;
@@ -513,13 +515,64 @@
     ], { showHome: false, screen: 'home' });
   }
 
+  function showCooldownModal(gameName, waitMin) {
+    sfx('bad');
+    const backdrop = el('div', { class: 'modal-backdrop' },
+      el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+        el('div', { style: 'font-size:3.2rem' }, '⏳'),
+        el('h3', { class: 'modal-title' }, '這個遊戲先休息一下喔！'),
+        el('div', { style: 'font-size:1.05rem;font-weight:800;color:#3a4660;line-height:1.6' },
+          `「${gameName}」這 1 小時已經玩滿 5 次囉！\n大約再等 ${waitMin} 分鐘就可以再玩，先去挑戰別的遊戲吧！`),
+        el('button', {
+          class: 'action-btn c-blue',
+          onclick: () => backdrop.remove()
+        }, '👍 我知道了')
+      )
+    );
+    backdrop.addEventListener('click', () => backdrop.remove());
+    document.body.appendChild(backdrop);
+  }
+
+  function launchGame(key, name) {
+    if (window.Rewards && Rewards.getPlayStatus) {
+      const st = Rewards.getPlayStatus(currentPlayer(), key);
+      if (st.remaining <= 0) {
+        showCooldownModal(name, st.waitMin);
+        return;
+      }
+    }
+    state.currentGameKey = key;
+    state.currentGameName = name;
+    App.games[key].start();
+  }
+
   function showLevel(level) {
     state.level = level;
+    state.currentGameKey = null;
+    state.currentGameName = '';
     const L = LEVELS[level];
-    const G = App.games;
-    const card = (key, cls, emoji, name, sub) =>
-      el('button', { class: 'big-card ' + cls, onclick: () => G[key].start() },
-        el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub));
+    const cardUpdaters = [];
+    const card = (key, cls, emoji, name, sub) => {
+      const $badge = el('span', { class: 'play-badge' });
+      const btn = el('button', { class: 'big-card ' + cls, onclick: () => launchGame(key, name) },
+        el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub), $badge);
+      const refresh = () => {
+        if (!window.Rewards || !Rewards.getPlayStatus) return;
+        const ps = Rewards.getPlayStatus(L.player, key);
+        if (ps.remaining > 0) {
+          btn.classList.remove('locked');
+          $badge.className = 'play-badge';
+          $badge.textContent = `⚡ 剩 ${ps.remaining} / ${ps.limit} 次`;
+        } else {
+          btn.classList.add('locked');
+          $badge.className = 'play-badge full';
+          $badge.textContent = `⏳ 約 ${ps.waitMin} 分後開放`;
+        }
+      };
+      refresh();
+      cardUpdaters.push(refresh);
+      return btn;
+    };
 
     const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
     const cardTotal = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
@@ -540,6 +593,7 @@
       Rewards.syncFromSheet(L.player).then(fresh => {
         const ct = Object.values(fresh.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
         $hubSub.textContent = `🪙 ${fresh.coins} 金幣・🃏 ${ct} 張字卡・📜 ${fresh.certs} 張獎狀・🎟️ ${fresh.vouchers.length} 張兌換券`;
+        cardUpdaters.forEach(fn => fn());
       });
     }
 
@@ -794,6 +848,22 @@
 
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
+    // 打完一局（不管輸贏）都計入該遊戲本小時 1 次
+    const gKey = state.currentGameKey;
+    const gName = state.currentGameName;
+    if (window.Rewards && Rewards.recordPlay && gKey) {
+      Rewards.recordPlay(currentPlayer(), gKey, gName);
+    }
+    const safeRetry = () => {
+      if (window.Rewards && Rewards.getPlayStatus && gKey) {
+        const ps = Rewards.getPlayStatus(currentPlayer(), gKey);
+        if (ps.remaining <= 0) {
+          showCooldownModal(gName || gKey, ps.waitMin);
+          return;
+        }
+      }
+      retry();
+    };
     sfx('win');
     confetti(100);
     setScreen([
@@ -804,7 +874,7 @@
         won ? buildChest(tier, monsterName, perfect) : null,
         extra,
         el('div', { class: 'btn-row' },
-          el('button', { class: 'action-btn c-orange', onclick: retry }, retryLabel),
+          el('button', { class: 'action-btn c-orange', onclick: safeRetry }, retryLabel),
           el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, menuLabel)
         )
       ),

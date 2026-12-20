@@ -1161,6 +1161,19 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   margin-top: 12px; display: flex; flex-direction: column; gap: 10px;
 }
 
+.play-badge {
+  display: inline-block; margin-top: 8px; padding: 3px 10px;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+  background: rgba(255, 255, 255, 0.85); color: #1b2230;
+  border: 2px solid #1b2230;
+}
+.play-badge.full {
+  background: #232527; color: #ffe066; border-color: #111315;
+}
+.big-card.locked {
+  filter: grayscale(0.55); opacity: 0.78;
+}
+
 @media (max-width: 520px) {
   .shop-grid { grid-template-columns: 1fr; }
   .voucher-card { flex-direction: column; align-items: flex-start; }
