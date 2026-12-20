@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaff"/>
+  <ellipse cx="100" cy="176" rx="48" ry="7" fill="#cce8f4"/>
+  <circle cx="40" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="160" cy="144" r="4" fill="#ff8fab"/>
+  <g transform="rotate(-45 100 100)">
+    <!-- Plunger thumb rest & rod -->
+    <rect x="20" y="84" width="10" height="32" rx="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="94" width="32" height="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Finger flange -->
+    <rect x="60" y="76" width="10" height="48" rx="4" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Clear glass/plastic barrel -->
+    <rect x="70" y="84" width="76" height="32" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bright blue medicine inside -->
+    <rect x="74" y="88" width="46" height="24" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Plunger stopper -->
+    <rect x="70" y="86" width="8" height="28" fill="#3b2f4a"/>
+    <!-- Graduation ticks (no numbers!) -->
+    <line x1="88" y1="84" x2="88" y2="94" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="102" y1="84" x2="102" y2="92" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="116" y1="84" x2="116" y2="94" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="130" y1="84" x2="130" y2="92" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Nozzle & needle -->
+    <rect x="146" y="93" width="14" height="14" rx="2" fill="#ced4da" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="160" y1="100" x2="186" y2="100" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tiny cute droplet -->
+    <circle cx="190" cy="100" r="3" fill="#4cc9f0"/>
+  </g>
+</svg>

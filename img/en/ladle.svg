@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5eb"/>
+  <ellipse cx="108" cy="176" rx="46" ry="7" fill="#f5dcc5"/>
+  <circle cx="38" cy="52" r="4" fill="#4ecdc4"/>
+  <circle cx="164" cy="48" r="4" fill="#ffd166"/>
+  <!-- Cute steam curls above soup bowl -->
+  <path d="M94 102 C88 92, 100 84, 94 74" fill="none" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M114 98 C108 88, 120 80, 114 70" fill="none" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Ladle handle rising to top-left -->
+  <path d="M72 134 L46 42 C44 34, 56 30, 58 38 L82 126" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="40" r="3" fill="#fff5eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ladle deep bowl -->
+  <path d="M68 124 C68 164, 146 164, 146 124 Z" fill="#dee2e6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bowl rim & golden soup inside -->
+  <ellipse cx="107" cy="124" rx="39" ry="11" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="107" cy="125" rx="32" ry="7" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny carrot & pea in soup -->
+  <circle cx="96" cy="125" r="3" fill="#ff6b6b"/>
+  <circle cx="116" cy="126" r="2.5" fill="#52b788"/>
+</svg>

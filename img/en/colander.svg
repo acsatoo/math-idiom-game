@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="166" rx="50" ry="8" fill="#d3e5fa"/>
+  <circle cx="40" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="160" cy="52" r="4" fill="#ff6b6b"/>
+  <!-- Left & right side loop handles -->
+  <path d="M40 82 C20 82, 20 104, 42 104" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 82 C20 82, 20 104, 42 104" fill="none" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M160 82 C180 82, 180 104, 158 104" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 82 C180 82, 180 104, 158 104" fill="none" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Colander base foot -->
+  <path d="M72 152 L128 152 L134 164 L66 164 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main colander bowl -->
+  <path d="M40 82 C40 132, 66 154, 100 154 C134 154, 160 132, 160 82 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flared top rim -->
+  <ellipse cx="100" cy="82" rx="64" ry="16" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="82" rx="52" ry="10" fill="#c9184a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strainer holes -->
+  <circle cx="66" cy="112" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="116" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="118" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="116" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="112" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="134" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="138" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="138" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="134" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute water droplets -->
+  <path d="M90 168 C87 174, 87 178, 90 178 C93 178, 93 174, 90 168 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 169 C109 175, 109 179, 112 179 C115 179, 115 175, 112 169 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

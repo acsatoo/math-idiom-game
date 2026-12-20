@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f3ff"/>
+  <!-- Pine twig perch -->
+  <path d="M26 154 Q100 146 174 156" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M26 154 Q100 146 174 156" fill="none" stroke="#8d5b4c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="156" cy="144" r="5" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="166" cy="148" r="4.5" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Tail -->
+  <polygon points="118,122 158,162 142,172 106,134" fill="#d90429" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <path d="M88 136 L88 148 M104 136 L104 148" fill="none" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Bright red body -->
+  <ellipse cx="96" cy="110" rx="32" ry="30" fill="#ef233c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head with tall pointed crest -->
+  <path d="M68 82 Q64 58 84 48 L92 26 L104 48 Q118 60 112 84 Z" fill="#ef233c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic black face mask -->
+  <path d="M66 68 Q78 60 88 70 Q86 86 70 84 Q64 78 66 68 Z" fill="#3b2f4a"/>
+  <!-- Wing -->
+  <path d="M98 96 Q130 96 130 124 Q112 134 94 122 Q90 108 98 96 Z" fill="#c9184a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stout conical orange beak -->
+  <polygon points="68,67 48,74 68,81" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="77" cy="69" r="4.2" fill="#ffffff"/>
+  <circle cx="76.5" cy="69" r="2.6" fill="#3b2f4a"/>
+  <circle cx="75.5" cy="67.8" r="1" fill="#ffffff"/>
+</svg>

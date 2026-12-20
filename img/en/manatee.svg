@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff5fc"/>
+  <!-- water bubbles & seagrass -->
+  <circle cx="42" cy="56" r="6" fill="#ffffff" stroke="#7ec8e3" stroke-width="2.5"/>
+  <circle cx="56" cy="40" r="4" fill="#ffffff" stroke="#7ec8e3" stroke-width="2.5"/>
+  <circle cx="158" cy="48" r="5" fill="#ffffff" stroke="#7ec8e3" stroke-width="2.5"/>
+  <path d="M36 176 Q28 152 40 134 Q46 154 44 176 Z" fill="#63c782" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M164 176 Q172 148 158 130 Q152 152 156 176 Z" fill="#63c782" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- wide rounded paddle tail -->
+  <ellipse cx="44" cy="120" rx="22" ry="16" transform="rotate(-18 44 120)" fill="#8e9eae" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- plump gentle manatee body -->
+  <path d="M46 116 Q56 76 114 76 Q156 76 164 106 Q168 134 134 142 Q82 146 52 128 Z" fill="#9eb0c2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="128" rx="34" ry="12" fill="#c4d1de"/>
+  <!-- wide wrinkled snout -->
+  <ellipse cx="152" cy="108" rx="22" ry="16" fill="#b1c0cf" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- flippers -->
+  <ellipse cx="110" cy="136" rx="14" ry="9" transform="rotate(24 110 136)" fill="#8e9eae" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="136" cy="132" rx="12" ry="8" transform="rotate(-15 136 132)" fill="#9eb0c2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- tiny sweet eyes & rosy cheek -->
+  <circle cx="132" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="133.5" cy="94.5" r="1.5" fill="#ffffff"/>
+  <ellipse cx="126" cy="108" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.7"/>
+  <!-- nostrils, cute smile & snout bristles -->
+  <circle cx="152" cy="98" r="2.2" fill="#3b2f4a"/>
+  <circle cx="161" cy="99" r="2.2" fill="#3b2f4a"/>
+  <path d="M144 114 Q154 120 164 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="144" cy="106" r="1.3" fill="#3b2f4a"/>
+  <circle cx="148" cy="110" r="1.3" fill="#3b2f4a"/>
+  <circle cx="165" cy="108" r="1.3" fill="#3b2f4a"/>
+</svg>

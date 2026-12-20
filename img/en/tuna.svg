@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#def5ff"/>
+  <!-- Bubbles -->
+  <circle cx="32" cy="54" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="44" cy="38" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Bright yellow dorsal fin & tail finlets -->
+  <polygon points="88,74 104,48 116,74" fill="#ffb703" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="122,78 128,68 134,80" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="136,84 142,74 146,88" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Sharp crescent tuna tail -->
+  <path d="M148 100 Q172 90 180 68 Q170 100 180 132 Q170 110 148 106 Z" fill="#1d3557" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Chunky torpedo-shaped metallic blue & silver body -->
+  <path d="M26 102 Q52 64 108 72 Q148 80 152 102 Q148 124 106 132 Q52 138 26 102 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silver belly -->
+  <path d="M34 108 Q88 134 144 110 Q124 130 88 132 Q52 130 34 108 Z" fill="#e2e8f0"/>
+  <!-- Yellow side fin -->
+  <path d="M78 106 Q102 104 100 122 Q82 122 78 106 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Gill line, eye & smile -->
+  <path d="M64 82 Q70 102 62 118" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="46" cy="92" r="4.8" fill="#ffffff"/>
+  <circle cx="45.2" cy="92" r="2.8" fill="#3b2f4a"/>
+  <circle cx="44.2" cy="90.8" r="1" fill="#ffffff"/>
+  <path d="M28 102 Q38 108 48 102" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

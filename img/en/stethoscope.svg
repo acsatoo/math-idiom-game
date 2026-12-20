@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7f8"/>
+  <ellipse cx="100" cy="176" rx="50" ry="7" fill="#cae9eb"/>
+  <circle cx="38" cy="48" r="4" fill="#ff6b6b"/>
+  <circle cx="162" cy="46" r="4" fill="#ffd166"/>
+  <!-- Cute floating heart -->
+  <path d="M148 112 C145 107, 138 108, 138 114 C138 119, 144 123, 148 126 C152 123, 158 119, 158 114 C158 108, 151 107, 148 112 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metal U-frame ear tubes -->
+  <path d="M62 42 C52 72, 62 110, 96 110 C130 110, 140 72, 130 42" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M62 42 C52 72, 62 110, 96 110 C130 110, 140 72, 130 42" fill="none" stroke="#dee2e6" stroke-width="5" stroke-linecap="round"/>
+  <!-- Ear tips -->
+  <circle cx="64" cy="40" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="40" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flexible teal tubing loop -->
+  <path d="M96 110 L96 138 C96 168, 148 168, 148 142 L148 134" fill="none" stroke="#3b2f4a" stroke-width="13" stroke-linecap="round"/>
+  <path d="M96 110 L96 138 C96 168, 148 168, 148 142 L148 134" fill="none" stroke="#4ecdc4" stroke-width="6" stroke-linecap="round"/>
+  <!-- Round metal chestpiece -->
+  <circle cx="148" cy="146" r="18" fill="#ced4da" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="146" r="10" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="146" r="4" fill="#4ecdc4"/>
+</svg>

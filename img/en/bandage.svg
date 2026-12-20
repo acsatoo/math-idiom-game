@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2f2"/>
+  <ellipse cx="100" cy="174" rx="52" ry="8" fill="#f7d6d6"/>
+  <circle cx="42" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="158" cy="46" r="4" fill="#4ecdc4"/>
+  <!-- Back crossed bandage -->
+  <g transform="rotate(42 100 100)">
+    <rect x="34" y="76" width="132" height="48" rx="24" fill="#f7c59f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Front angled bandage -->
+  <g transform="rotate(-42 100 100)">
+    <rect x="34" y="76" width="132" height="48" rx="24" fill="#ffdab9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gauze pad -->
+    <rect x="78" y="80" width="44" height="40" rx="6" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Little heart on gauze -->
+    <path d="M100 96 C97 92, 92 93, 92 98 C92 102, 96 105, 100 108 C104 105, 108 102, 108 98 C108 93, 103 92, 100 96 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Perforation dots on left wing -->
+    <circle cx="52" cy="92" r="2.2" fill="#b5838d"/>
+    <circle cx="62" cy="92" r="2.2" fill="#b5838d"/>
+    <circle cx="52" cy="108" r="2.2" fill="#b5838d"/>
+    <circle cx="62" cy="108" r="2.2" fill="#b5838d"/>
+    <!-- Perforation dots on right wing -->
+    <circle cx="138" cy="92" r="2.2" fill="#b5838d"/>
+    <circle cx="148" cy="92" r="2.2" fill="#b5838d"/>
+    <circle cx="138" cy="108" r="2.2" fill="#b5838d"/>
+    <circle cx="148" cy="108" r="2.2" fill="#b5838d"/>
+  </g>
+</svg>

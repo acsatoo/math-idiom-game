@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8f6"/>
+  <ellipse cx="100" cy="172" rx="68" ry="10" fill="#c2e5df"/>
+  <!-- Plump curved earthy-brown yam tuber -->
+  <path d="M 30 108 C 24 88 46 66 84 62 C 122 58 158 72 164 96 C 170 118 148 138 106 142 C 62 146 36 128 30 108 Z" fill="#a85d3b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shading, creases, and rootlets -->
+  <path d="M 52 84 C 72 74 108 72 134 80" fill="none" stroke="#c97d57" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 62 102 C 74 106 84 104 92 98" fill="none" stroke="#753a20" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 110 110 C 122 114 132 112 140 104" fill="none" stroke="#753a20" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 48 124 L 44 134 M 76 138 L 74 148 M 120 138 L 124 148" fill="none" stroke="#753a20" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cut yam slice showing bright orange interior -->
+  <ellipse cx="136" cy="140" rx="34" ry="22" fill="#8d482a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="136" rx="28" ry="17" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130" cy="133" rx="12" ry="6" fill="#ffc875"/>
+</svg>

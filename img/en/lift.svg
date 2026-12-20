@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcfce7"/>
+  <!-- Legs slightly bent -->
+  <path d="M 80 144 L 74 170" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 80 144 L 74 170" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 120 144 L 126 170" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 120 144 L 126 170" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="70" cy="172" rx="11" ry="6" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="130" cy="172" rx="11" ry="6" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Torso -->
+  <path d="M 74 148 Q 76 106 100 106 Q 124 106 126 148 Z" fill="#facc15" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="84" r="25" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 76 78 Q 84 58 100 60 Q 116 58 124 78 Q 110 68 100 70 Q 90 68 76 78 Z" fill="#7c2d12" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="91" cy="84" r="3.5" fill="#3b2f4a"/>
+  <circle cx="109" cy="84" r="3.5" fill="#3b2f4a"/>
+  <ellipse cx="83" cy="92" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="117" cy="92" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 94 96 Q 100 101 106 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arms lifting barbell overhead -->
+  <path d="M 76 114 Q 60 94 68 54" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 76 114 Q 60 94 68 54" fill="none" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 124 114 Q 140 94 132 54" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 124 114 Q 140 94 132 54" fill="none" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Barbell -->
+  <line x1="40" y1="48" x2="160" y2="48" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+  <rect x="34" y="30" width="14" height="36" rx="5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="152" y="30" width="14" height="36" rx="5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Upward lift arrows -->
+  <path d="M 32 108 L 32 82" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="32,74 25,86 39,86" fill="#16a34a" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 168 108 L 168 82" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="168,74 161,86 175,86" fill="#16a34a" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+</svg>

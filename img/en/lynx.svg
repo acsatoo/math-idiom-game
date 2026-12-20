@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f2fc"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#c7e0f7"/>
+  <!-- short bobbed black-tipped lynx tail -->
+  <path d="M134 150 Q154 146 154 134" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M134 150 Q154 146 154 134" fill="none" stroke="#d9a577" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="154" cy="134" r="5" fill="#3b2f4a"/>
+  <!-- fluffy body -->
+  <ellipse cx="100" cy="144" rx="38" ry="30" fill="#d9a577" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="21" ry="20" fill="#fff3e6"/>
+  <!-- subtle lynx spots -->
+  <circle cx="72" cy="140" r="3" fill="#9c6a43"/>
+  <circle cx="76" cy="152" r="2.8" fill="#9c6a43"/>
+  <circle cx="128" cy="140" r="3" fill="#9c6a43"/>
+  <circle cx="124" cy="152" r="2.8" fill="#9c6a43"/>
+  <!-- pointed ears WITH iconic tall black ear tufts -->
+  <polygon points="62,64 56,30 86,50" fill="#d9a577" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="65,58 60,38 78,51" fill="#ffb5c5"/>
+  <path d="M56 30 L52 16 M56 30 L60 18" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="138,64 144,30 114,50" fill="#d9a577" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="135,58 140,38 122,51" fill="#ffb5c5"/>
+  <path d="M144 30 L148 16 M144 30 L140 18" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- head + flared cheek ruff -->
+  <path d="M58 84 Q56 50 100 50 Q144 50 142 84 L152 96 L132 106 Q100 118 68 106 L48 96 Z" fill="#d9a577" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M58 94 L72 102 L76 92 M142 94 L128 102 L124 92" fill="#fff3e6"/>
+  <ellipse cx="100" cy="96" rx="20" ry="13" fill="#fff3e6"/>
+  <!-- eyes, pink nose & smile -->
+  <circle cx="82" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="80.5" cy="74" r="2" fill="#ffffff"/>
+  <circle cx="118" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="116.5" cy="74" r="2" fill="#ffffff"/>
+  <polygon points="94,88 106,88 100,95" fill="#ff7396" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 100 Q95 105 100 99 Q105 105 110 100" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- huge snowshoe lynx paws -->
+  <ellipse cx="76" cy="170" rx="16" ry="9" fill="#fff3e6" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="124" cy="170" rx="16" ry="9" fill="#fff3e6" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

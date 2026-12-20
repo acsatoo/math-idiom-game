@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e2"/>
+  <!-- Wooden perch -->
+  <path d="M30 156 Q100 148 170 156" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M30 156 Q100 148 170 156" fill="none" stroke="#a47148" stroke-width="5" stroke-linecap="round"/>
+  <!-- Tail -->
+  <polygon points="116,128 148,172 132,178 104,138" fill="#fefae0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <path d="M84 140 L84 152 M102 140 L102 152" fill="none" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Dramatic curved bright yellow sulphur crest -->
+  <path d="M86 52 Q96 20 128 22 Q112 36 104 54 Z" fill="#ffd60a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 54 Q112 28 144 36 Q124 46 108 60 Z" fill="#ffe66d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump white body -->
+  <path d="M68 86 Q64 138 96 142 Q126 142 126 106 Q124 78 96 76 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="88" cy="68" r="24" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing -->
+  <path d="M96 96 Q128 96 128 130 Q110 140 94 126 Q90 108 96 96 Z" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved dark grey parrot beak -->
+  <path d="M66 64 Q48 64 50 82 Q58 76 66 78 Z" fill="#475569" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & rosy cheek -->
+  <circle cx="80" cy="64" r="4.5" fill="#3b2f4a"/>
+  <circle cx="78.6" cy="62.6" r="1.6" fill="#ffffff"/>
+  <ellipse cx="90" cy="74" rx="5.5" ry="3.5" fill="#ffb3c6" opacity="0.85"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f7ff"/>
+  <ellipse cx="100" cy="172" rx="66" ry="10" fill="#c4e3f5"/>
+  <!-- Whole oval ridged walnut shell (left) -->
+  <ellipse cx="74" cy="108" rx="40" ry="50" fill="#c98c4b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 58 L 74 158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 84 C 60 88 64 96 56 104 M 50 118 C 60 122 62 132 54 140 M 96 84 C 88 88 86 96 94 104 M 98 118 C 88 122 86 132 94 140" fill="none" stroke="#9e652b" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="58" cy="84" rx="5" ry="10" transform="rotate(-20 58 84)" fill="#e8b374"/>
+  <!-- Shelled butterfly-shaped brainy walnut kernel (right) -->
+  <path d="M 134 104 C 122 92 104 94 100 110 C 96 122 104 128 108 130 C 102 138 104 154 118 158 C 128 160 134 152 136 146 C 138 152 144 160 154 158 C 168 154 170 138 164 130 C 168 128 176 122 172 110 C 168 94 150 92 138 104 Z" fill="#e8b365" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curvy brain-like lobe folds -->
+  <path d="M 136 104 L 136 146" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 110 C 120 114 122 122 116 126 M 118 138 C 124 138 126 144 122 148" fill="none" stroke="#a86d28" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 158 110 C 152 114 150 122 156 126 M 154 138 C 148 138 146 144 150 148" fill="none" stroke="#a86d28" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="158" cy="48" r="3.5" fill="#ffd32a"/>
+</svg>

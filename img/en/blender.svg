@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8f5"/>
+  <ellipse cx="100" cy="176" rx="46" ry="8" fill="#c7ebe3"/>
+  <circle cx="38" cy="44" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="54" r="4" fill="#ff8fab"/>
+  <!-- Pitcher handle -->
+  <path d="M132 54 C158 54, 158 104, 130 106" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M132 54 C158 54, 158 104, 130 106" fill="none" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+  <!-- Glass pitcher -->
+  <path d="M64 46 L136 46 L126 122 L74 122 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink berry smoothie inside -->
+  <path d="M69 72 Q85 65, 100 72 Q115 79, 131 72 L126 122 L74 122 Z" fill="#ff6b8b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Smoothie bubbles and seeds -->
+  <circle cx="88" cy="90" r="4" fill="#ffccd5"/>
+  <circle cx="112" cy="84" r="3" fill="#ffccd5"/>
+  <circle cx="102" cy="102" r="2.5" fill="#fff0f3"/>
+  <circle cx="84" cy="108" r="2" fill="#3b2f4a"/>
+  <circle cx="115" cy="98" r="2" fill="#3b2f4a"/>
+  <!-- Metal blade collar -->
+  <rect x="70" y="118" width="60" height="10" rx="4" fill="#ced4da" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blender base -->
+  <path d="M66 128 L134 128 L142 168 C142 172, 138 174, 134 174 L66 174 C62 174, 58 172, 58 168 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Base control dial & buttons -->
+  <circle cx="100" cy="150" r="11" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="150" x2="106" y2="144" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="77" cy="150" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="123" cy="150" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red lid & knob -->
+  <path d="M60 46 C60 36, 140 36, 140 46 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="28" width="20" height="10" rx="4" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass shine -->
+  <line x1="74" y1="56" x2="78" y2="86" stroke="#a8dadc" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefbf0"/>
+  <ellipse cx="100" cy="176" rx="58" ry="8" fill="#cdecd2"/>
+  <circle cx="36" cy="42" r="4" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4" fill="#ff6b6b"/>
+  <!-- Wooden cutting board -->
+  <path d="M52 54 L118 54 C128 54, 134 60, 134 70 L134 156 C134 164, 128 170, 118 170 L52 170 C42 170, 36 164, 36 156 L36 70 C36 60, 42 54, 52 54 Z" fill="#e09f5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Board handle tab & hole -->
+  <path d="M72 54 L72 40 C72 34, 98 34, 98 40 L98 54" fill="#e09f5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="85" cy="44" r="4" fill="#eefbf0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner wood border groove -->
+  <rect x="46" y="64" width="78" height="96" rx="10" fill="none" stroke="#c68341" stroke-width="2.5"/>
+  <!-- Bright sliced carrot rounds on board -->
+  <circle cx="72" cy="106" r="12" fill="#ff7b00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="106" r="5" fill="#ffb703"/>
+  <circle cx="96" cy="126" r="12" fill="#ff7b00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="126" r="5" fill="#ffb703"/>
+  <circle cx="70" cy="140" r="10" fill="#ff7b00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="140" r="4" fill="#ffb703"/>
+  <!-- Cute chef knife beside board -->
+  <path d="M144 46 C158 48, 166 76, 164 114 L144 114 Z" fill="#dee2e6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="145" y="114" width="12" height="44" rx="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="151" cy="126" r="2" fill="#fffdf7"/>
+  <circle cx="151" cy="144" r="2" fill="#fffdf7"/>
+</svg>

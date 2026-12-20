@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7f5"/>
+  <!-- calm shallow water ripple -->
+  <ellipse cx="100" cy="166" rx="72" ry="14" fill="#9de0e6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M44 166 Q72 172 100 166 Q128 160 156 166" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <!-- chunky barrel body -->
+  <path d="M38 142 Q34 100 76 94 L124 94 Q158 100 156 140 Q154 162 124 162 L66 162 Q40 162 38 142 Z" fill="#b87649" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- stubby legs -->
+  <rect x="52" y="144" width="16" height="18" rx="6" fill="#9e6037" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="122" y="144" width="16" height="18" rx="6" fill="#9e6037" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- high-set small rounded ears -->
+  <circle cx="114" cy="64" r="9" fill="#9e6037" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="114" cy="64" r="4" fill="#e0a984"/>
+  <!-- iconic blocky flat-snouted head -->
+  <path d="M102 68 Q122 56 154 64 Q172 68 174 88 Q174 108 150 112 L106 110 Q94 90 102 68 Z" fill="#c78352" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- dark nose patch -->
+  <path d="M158 68 Q172 72 173 86 Q164 88 158 82 Z" fill="#6b4431" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- chill happy half-closed eye -->
+  <path d="M126 80 Q134 75 142 80" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="132" cy="92" rx="6" ry="3.5" fill="#ff8fab" opacity="0.75"/>
+  <!-- little yuzu/orange balanced on head (iconic capybara motif) -->
+  <circle cx="134" cy="48" r="13" fill="#ff9f2e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M134 35 Q142 26 148 34 Q140 38 134 35 Z" fill="#5cc264" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- serene smile -->
+  <path d="M150 98 Q160 102 167 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

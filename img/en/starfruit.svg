@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f9ecff"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#e4c7f2"/>
+  <!-- Whole ribbed starfruit angled behind -->
+  <path d="M 88 26 C 96 22 104 28 106 38 C 120 46 130 74 128 108 C 126 138 108 158 90 162 C 66 164 46 140 44 106 C 42 72 56 44 74 36 C 78 28 82 28 88 26 Z" fill="#ffa801" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 32 C 74 62 72 114 88 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 36 C 112 68 110 116 96 158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 42 C 56 72 54 116 68 152" fill="none" stroke="#ffd32a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 92 26 L 94 18" fill="none" stroke="#20bf6b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Foreground 5-pointed star cross-section slice -->
+  <path d="M 134 80 L 146 106 L 174 110 L 154 130 L 158 158 L 134 144 L 110 158 L 114 130 L 94 110 L 122 106 Z" fill="#ffd32a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 90 L 142 110 L 164 113 L 148 128 L 152 150 L 134 138 L 116 150 L 120 128 L 104 113 L 126 110 Z" fill="#fff2a6"/>
+  <!-- Tiny seeds in star center -->
+  <ellipse cx="134" cy="116" rx="2.5" ry="4.5" fill="#8d5524"/>
+  <ellipse cx="126" cy="126" rx="4" ry="2.5" transform="rotate(-25 126 126)" fill="#8d5524"/>
+  <ellipse cx="142" cy="126" rx="4" ry="2.5" transform="rotate(25 142 126)" fill="#8d5524"/>
+  <circle cx="38" cy="48" r="3.5" fill="#ff9ff3"/>
+  <circle cx="164" cy="64" r="3" fill="#ffd32a"/>
+</svg>

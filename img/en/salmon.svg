@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f8f4"/>
+  <!-- Leaping river wave -->
+  <path d="M24 158 Q56 144 88 158 Q120 172 152 158 Q170 150 180 156" fill="none" stroke="#4cc9f0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Dorsal & adipose fins -->
+  <polygon points="88,76 106,52 118,76" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="128,82 138,70 142,86" fill="#457b9d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Forked salmon tail -->
+  <polygon points="142,102 174,76 164,102 174,128" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Streamlined salmon body -->
+  <path d="M28 102 Q54 70 108 74 Q146 78 148 102 Q146 126 106 130 Q54 134 28 102 Z" fill="#68b0ab" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rosy salmon-pink lateral stripe & silver belly -->
+  <path d="M44 102 Q96 94 142 102 Q96 112 44 102 Z" fill="#ff8fa3"/>
+  <path d="M42 112 Q94 128 136 114 Q114 128 84 128 Q56 126 42 112 Z" fill="#e2ece9"/>
+  <!-- Side fin -->
+  <path d="M74 108 Q92 106 94 122 Q78 122 74 108 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Gill curve, eye & hooked smile -->
+  <path d="M62 86 Q68 102 60 116" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="46" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="44.8" cy="92.8" r="1.6" fill="#ffffff"/>
+  <path d="M30 102 Q40 108 48 102" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

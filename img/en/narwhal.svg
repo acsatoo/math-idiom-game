@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#def4ff"/>
+  <!-- little ocean waves & bubbles -->
+  <circle cx="42" cy="52" r="5" fill="#ffffff" stroke="#7dc9eb" stroke-width="2.5"/>
+  <circle cx="56" cy="40" r="3.5" fill="#ffffff" stroke="#7dc9eb" stroke-width="2.5"/>
+  <path d="M26 164 Q64 156 100 164 Q136 172 174 164" fill="none" stroke="#7dc9eb" stroke-width="4" stroke-linecap="round"/>
+  <!-- tail fluke -->
+  <path d="M44 120 Q20 98 22 80 Q40 88 50 108 Q64 92 78 96 Q70 116 54 124 Z" fill="#5aaad9" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- plump whale body -->
+  <path d="M46 116 Q56 76 112 76 Q152 76 154 114 Q154 144 108 144 Q62 144 46 116 Z" fill="#6cc0eb" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M74 134 Q112 146 146 128 Q138 144 106 144 Q82 144 74 134 Z" fill="#dff5ff"/>
+  <!-- subtle narwhal back spots -->
+  <circle cx="84" cy="92" r="4" fill="#4696c4"/>
+  <circle cx="98" cy="88" r="3" fill="#4696c4"/>
+  <circle cx="72" cy="100" r="3" fill="#4696c4"/>
+  <!-- iconic long spiral ivory tusk -->
+  <polygon points="146,84 186,52 152,98" fill="#ffe699" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M156 80 L162 86 M166 71 L171 76 M175 63 L179 67" fill="none" stroke="#d9a541" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cute flipper -->
+  <ellipse cx="108" cy="136" rx="13" ry="8" transform="rotate(20 108 136)" fill="#5aaad9" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- eye, cheek & smile -->
+  <circle cx="132" cy="106" r="5.5" fill="#3b2f4a"/>
+  <circle cx="133.5" cy="104" r="2" fill="#ffffff"/>
+  <ellipse cx="122" cy="116" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.75"/>
+  <path d="M136 120 Q145 125 152 119" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

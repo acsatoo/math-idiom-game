@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcfce7"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="82" cy="178" rx="34" ry="7" fill="#bbf7d0"/>
+  <!-- Standing leg -->
+  <path d="M 80 124 L 78 172" fill="none" stroke="#ffd5b8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 80 124 L 78 172" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="174" rx="10" ry="5.5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kicking leg swung high -->
+  <path d="M 94 120 L 128 112" fill="none" stroke="#ffd5b8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 94 120 L 128 112" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="132" cy="110" rx="10" ry="6" transform="rotate(-20 132 110)" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Balance arms -->
+  <path d="M 72 90 L 44 102" fill="none" stroke="#ffd5b8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 72 90 L 44 102" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 90 L 124 78" fill="none" stroke="#ffd5b8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 102 90 L 124 78" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shorts & Jersey -->
+  <rect x="70" y="110" width="32" height="18" rx="6" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 82 Q 86 76 104 82 L 102 114 L 70 114 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="84" cy="56" r="24" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 50 Q 68 28 86 30 Q 104 28 108 50 Q 94 40 84 42 Q 74 40 62 50 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="79" cy="57" r="3.8" fill="#3b2f4a"/>
+  <circle cx="93" cy="57" r="3.8" fill="#3b2f4a"/>
+  <circle cx="77.8" cy="55.7" r="1.4" fill="#ffffff"/>
+  <circle cx="91.8" cy="55.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="73" cy="63" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="99" cy="63" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 79 67 Q 86 74 93 67" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kick impact burst -->
+  <path d="M 138 96 L 146 88 M 144 104 L 154 102 M 138 118 L 146 124" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <!-- Soccer ball flying right -->
+  <circle cx="164" cy="86" r="18" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="164,78 172,84 169,93 159,93 156,84" fill="#3b2f4a"/>
+  <path d="M 140 72 Q 150 64 160 64" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

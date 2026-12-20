@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e3"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#efe2bc"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="148" rx="68" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="50" ry="14" fill="#edf4fa"/>
+  <!-- Biscuit bottom half -->
+  <path d="M 46 116 L 154 116 L 148 144 C 144 154, 56 154, 52 144 Z" fill="#e8ab4f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Flaky split crumb center -->
+  <path d="M 46 116 C 46 106, 154 106, 154 116 C 146 124, 54 124, 46 116 Z" fill="#fae09e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Melting butter pat -->
+  <path d="M 68 106 L 128 104 L 136 118 C 122 126, 114 134, 108 122 C 98 118, 92 130, 84 120 L 62 118 Z" fill="#ffd93b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Honey/butter drip -->
+  <path d="M 108 120 C 110 138, 120 138, 120 120" fill="#ffb703" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Biscuit golden dome top -->
+  <path d="M 48 102 C 44 64, 156 64, 152 102 C 144 110, 56 110, 48 102 Z" fill="#f0b65b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 68 78 Q 100 70 132 78" fill="none" stroke="#ffd88f" stroke-width="5" stroke-linecap="round"/>
+  <!-- Flaky layer creases -->
+  <path d="M 60 132 Q 76 135 90 132 M 114 134 Q 128 136 140 132" fill="none" stroke="#c7832c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Butter pat on very top -->
+  <polygon points="82,70 112,66 122,74 92,78" fill="#ffe14d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce7f3"/>
+
+  <!-- Floating bright heart above -->
+  <path d="M 100 54 C 92 42 74 44 74 58 C 74 72 100 84 100 84 C 100 84 126 72 126 58 C 126 44 108 42 100 54 Z" fill="#f43f5e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left kid torso & head -->
+  <path d="M 38 184 Q 44 128 78 128 Q 108 128 112 184 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="100" r="26" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 96 Q 52 70 74 72 Q 94 72 98 96 Q 82 82 72 86 Q 60 82 46 96 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Happy closed eyes hugging -->
+  <path d="M 62 98 Q 66 93 70 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 98 Q 82 93 86 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="58" cy="106" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 70 110 Q 76 115 82 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right kid torso & head -->
+  <path d="M 88 184 Q 92 128 122 128 Q 156 128 162 184 Z" fill="#a855f7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="100" r="26" fill="#d99b72" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 96 Q 108 70 128 72 Q 150 72 154 96 Q 140 82 128 86 Q 116 82 102 96 Z" fill="#18181b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 98 Q 118 93 122 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 130 98 Q 134 93 138 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="106" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 118 110 Q 124 115 130 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hugging arms wrapped around each other -->
+  <path d="M 56 146 Q 94 160 132 146" fill="none" stroke="#ffd5b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 56 146 Q 94 160 132 146" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="145" r="7" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 136 Q 106 128 74 140" fill="none" stroke="#d99b72" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 144 136 Q 106 128 74 140" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="141" r="7" fill="#d99b72" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

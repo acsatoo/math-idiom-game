@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9f0"/>
+  <ellipse cx="102" cy="168" rx="64" ry="10" fill="#cde8d3"/>
+  <!-- Leaf & stem -->
+  <path d="M 86 54 C 86 38 92 28 100 24" fill="none" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 86 54 C 86 38 92 28 100 24" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 42 C 110 24 138 28 140 44 C 126 58 104 54 92 42 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 43 C 112 40 124 40 133 43" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole apricot -->
+  <path d="M 86 52 C 52 50 32 76 34 110 C 36 144 62 162 86 160 C 112 162 136 140 136 106 C 136 74 114 50 86 52 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rosy blush -->
+  <path d="M 44 82 C 40 104 46 130 62 144 C 48 128 48 100 56 80 Z" fill="#ff6b6b" opacity="0.65"/>
+  <!-- Cleft crease -->
+  <path d="M 86 56 C 78 86 78 124 86 158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shine -->
+  <ellipse cx="56" cy="78" rx="7" ry="13" transform="rotate(-24 56 78)" fill="#ffd8a8" opacity="0.85"/>
+  <!-- Cut apricot half in front -->
+  <circle cx="132" cy="128" r="36" fill="#ff7f50" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="128" r="28" fill="#ffd384" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="132" cy="129" rx="12" ry="16" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="124" rx="3.5" ry="6" transform="rotate(-18 128 124)" fill="#b0743f"/>
+  <circle cx="38" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="64" r="3" fill="#ffd32a"/>
+</svg>

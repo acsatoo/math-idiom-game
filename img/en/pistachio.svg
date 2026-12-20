@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f5"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#efd0dc"/>
+  <!-- Pistachio 1 (left, split open shell showing green nut) -->
+  <path d="M 78 44 C 52 54 42 86 50 116 C 56 134 72 142 86 140 C 78 116 78 76 78 44 Z" fill="#f7e6c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 44 C 122 54 132 86 124 116 C 118 134 102 142 86 140 C 96 116 96 76 98 44 Z" fill="#e8cfa0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="88" rx="17" ry="28" fill="#55b85c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 64 C 98 70 102 88 96 106 C 92 112 84 112 80 108 C 90 104 94 86 88 64 Z" fill="#c44569" opacity="0.65"/>
+  <ellipse cx="82" cy="80" rx="4" ry="8" transform="rotate(-12 82 80)" fill="#a3f0a8"/>
+  <!-- Pistachio 2 (right angled split open) -->
+  <path d="M 118 88 C 96 102 90 132 104 152 C 116 168 138 168 152 154 C 134 142 124 118 118 88 Z" fill="#e8cfa0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="122" rx="16" ry="25" transform="rotate(24 142 122)" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="116" rx="4" ry="7" transform="rotate(14 138 116)" fill="#c8ffda"/>
+  <path d="M 164 100 C 176 118 174 144 156 156 C 148 160 142 158 138 154 C 154 142 162 120 164 100 Z" fill="#f7e6c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="160" cy="56" r="3" fill="#ffd32a"/>
+</svg>

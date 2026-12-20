@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcfce7"/>
+
+  <!-- Kid torso -->
+  <path d="M 52 184 Q 58 124 100 124 Q 142 124 148 184 Z" fill="#10b981" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="78" r="30" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 72 Q 76 42 100 44 Q 124 42 130 72 Q 114 56 100 60 Q 86 56 70 72 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes & sipping mouth -->
+  <circle cx="88" cy="76" r="3.8" fill="#3b2f4a"/>
+  <circle cx="112" cy="76" r="3.8" fill="#3b2f4a"/>
+  <circle cx="86.8" cy="74.7" r="1.4" fill="#ffffff"/>
+  <circle cx="110.8" cy="74.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="79" cy="86" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="86" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="102" cy="94" r="4" fill="#fb7185" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bendy Straw -->
+  <path d="M 102 94 L 118 94 L 126 128" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass / Cup of orange juice -->
+  <polygon points="104,126 146,126 140,174 110,174" fill="#bae6fd" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="107,138 143,138 139,171 111,171" fill="#fb923c"/>
+  <line x1="104" y1="126" x2="146" y2="126" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hands holding cup -->
+  <circle cx="102" cy="148" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="148" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <!-- Ground line -->
+  <line x1="20" y1="174" x2="180" y2="174" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <!-- Dynamic gliding legs -->
+  <line x1="88" y1="122" x2="66" y2="152" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="88" y1="122" x2="66" y2="152" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="108" y1="122" x2="128" y2="152" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="108" y1="122" x2="128" y2="152" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Roller skates with bright wheels -->
+  <rect x="48" y="148" width="28" height="14" rx="5" fill="#ec4899" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="54" cy="166" r="5" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="70" cy="166" r="5" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="118" y="148" width="28" height="14" rx="5" fill="#ec4899" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="124" cy="166" r="5" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="140" cy="166" r="5" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Arms out for balance -->
+  <path d="M 80 94 L 46 84" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 80 94 L 46 84" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 118 94 L 152 84" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 118 94 L 152 84" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Torso -->
+  <path d="M 78 128 Q 82 86 100 86 Q 118 86 122 128 Z" fill="#facc15" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head with cute helmet -->
+  <circle cx="102" cy="62" r="24" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 76 58 C 76 32 128 32 128 58 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="94" cy="64" r="3.5" fill="#3b2f4a"/>
+  <circle cx="112" cy="64" r="3.5" fill="#3b2f4a"/>
+  <ellipse cx="87" cy="72" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="118" cy="72" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 96 75 Q 103 81 110 75" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Speed swooshes -->
+  <path d="M 24 156 L 42 156" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 28 166 L 42 166" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

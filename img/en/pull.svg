@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dbeafe"/>
+  <!-- Ground line -->
+  <line x1="20" y1="168" x2="180" y2="168" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <!-- Heavy red wagon on right -->
+  <rect x="120" y="122" width="58" height="32" rx="6" fill="#ef4444" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="132" cy="160" r="10" fill="#475569" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="166" cy="160" r="10" fill="#475569" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="132" cy="160" r="3" fill="#e2e8f0"/>
+  <circle cx="166" cy="160" r="3" fill="#e2e8f0"/>
+  <!-- Rope -->
+  <line x1="78" y1="120" x2="122" y2="136" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Kid leaning back pulling -->
+  <line x1="56" y1="138" x2="72" y2="166" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="56" y1="138" x2="72" y2="166" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="38" y1="136" x2="30" y2="166" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="38" y1="136" x2="30" y2="166" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="76" cy="166" rx="10" ry="6" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="28" cy="166" rx="10" ry="6" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Torso leaning backward -->
+  <path d="M 32 138 L 48 98 L 72 108 L 56 144 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head leaning back -->
+  <circle cx="48" cy="72" r="24" fill="#d49b72" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 24 68 Q 28 44 50 44 Q 70 46 72 68 Q 58 56 44 60 Q 34 58 24 68 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 54 68 L 47 72 L 54 76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="82" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 48 86 Q 55 88 60 85" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arms gripping rope -->
+  <line x1="60" y1="112" x2="86" y2="122" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="60" y1="112" x2="86" y2="122" stroke="#d49b72" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Backward pull motion arrow -->
+  <path d="M 164 96 L 128 96" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="120,96 132,89 132,103" fill="#2563eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

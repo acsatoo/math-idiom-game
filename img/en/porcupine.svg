@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3e6"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#f0d5b8"/>
+  <!-- fan of sharp banded quills radiating over back! -->
+  <polygon points="88,88 54,36 74,98" fill="#fff5e0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="74,98 32,56 64,112" fill="#705144" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="64,112 22,86 58,128" fill="#fff5e0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="58,128 20,118 56,144" fill="#705144" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="104,86 84,32 94,94" fill="#705144" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="118,92 114,38 106,98" fill="#fff5e0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="62,144 30,148 64,158" fill="#fff5e0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- plump brown body -->
+  <ellipse cx="96" cy="134" rx="44" ry="30" fill="#8f6246" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- inner quills on body for texture -->
+  <path d="M74 114 L56 102 M68 128 L48 122 M86 110 L74 94" fill="none" stroke="#fff5e0" stroke-width="4" stroke-linecap="round"/>
+  <!-- rounded small ear -->
+  <circle cx="122" cy="96" r="8" fill="#8f6246" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- cute face & rounded snout -->
+  <ellipse cx="140" cy="122" rx="28" ry="24" fill="#a8795b" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="112" r="5.5" fill="#3b2f4a"/>
+  <circle cx="137.5" cy="110.5" r="2" fill="#ffffff"/>
+  <ellipse cx="128" cy="124" rx="5" ry="3" fill="#ff8fab" opacity="0.7"/>
+  <!-- pink nose, whiskers & smile -->
+  <circle cx="164" cy="120" r="5.5" fill="#ff7396" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M148 130 Q156 135 162 128" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- little clawed feet -->
+  <ellipse cx="78" cy="164" rx="12" ry="7" fill="#705144" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="124" cy="164" rx="12" ry="7" fill="#705144" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cffafe"/>
+
+  <!-- Diving board on left -->
+  <rect x="14" y="84" width="54" height="10" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="18" y="94" width="12" height="58" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water at bottom -->
+  <path d="M 0 148 Q 25 138 50 148 T 100 148 T 150 148 T 200 148 L 200 200 L 0 200 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Diving arc motion trail -->
+  <path d="M 60 66 Q 104 34 134 92" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <!-- Kid diving head-first toward water -->
+  <!-- Legs straight up-back -->
+  <path d="M 96 62 L 66 44" fill="none" stroke="#ffd5b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 96 62 L 66 44" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swimsuit torso angled down-right -->
+  <ellipse cx="110" cy="78" rx="22" ry="13" transform="rotate(42 110 78)" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms extended straight down-right into dive -->
+  <path d="M 122 92 L 154 128" fill="none" stroke="#ffd5b8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 122 92 L 154 128" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="155" cy="129" r="5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head tucked between arms -->
+  <circle cx="132" cy="100" r="19" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 90 Q 130 74 146 88 Q 136 88 124 96 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="140" cy="102" r="3" fill="#3b2f4a"/>
+  <path d="M 134 111 Q 140 113 144 109" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water splash drops where hands are about to enter -->
+  <path d="M 140 138 Q 134 128 142 128 Z" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 168 138 Q 174 128 166 128 Z" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

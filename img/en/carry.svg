@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Walking legs -->
+  <line x1="80" y1="142" x2="66" y2="170" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="80" y1="142" x2="66" y2="170" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="142" x2="116" y2="170" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="100" y1="142" x2="116" y2="170" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="64" cy="172" rx="10" ry="6" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="120" cy="172" rx="10" ry="6" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Torso -->
+  <path d="M 68 146 Q 70 100 92 100 Q 114 100 116 146 Z" fill="#10b981" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head looking over books -->
+  <circle cx="88" cy="68" r="27" fill="#f3c6a5" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 62 62 Q 68 38 90 38 Q 112 38 114 62 Q 100 50 86 54 Q 72 52 62 62 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="82" cy="68" r="3.8" fill="#3b2f4a"/>
+  <circle cx="100" cy="68" r="3.8" fill="#3b2f4a"/>
+  <circle cx="80.8" cy="66.8" r="1.3" fill="#ffffff"/>
+  <circle cx="98.8" cy="66.8" r="1.3" fill="#ffffff"/>
+  <ellipse cx="75" cy="76" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 86 80 Q 93 86 100 80" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tall stack of colorful books carried in front -->
+  <rect x="108" y="114" width="48" height="14" rx="4" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="106" y="100" width="52" height="14" rx="4" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="110" y="86" width="46" height="14" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Arms wrapping around stack -->
+  <path d="M 86 116 Q 98 130 130 130" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 86 116 Q 98 130 130 130" fill="none" stroke="#f3c6a5" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Walking motion lines -->
+  <path d="M 40 124 L 54 124" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 36 136 L 52 136" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdecd8"/>
+  <ellipse cx="100" cy="172" rx="62" ry="10" fill="#ecc8a4"/>
+  <!-- bushy dark-tipped tail -->
+  <path d="M126 150 Q168 156 170 124 Q166 112 146 124 Q134 132 126 142 Z" fill="#c79e6d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M162 142 Q170 132 169 124 Q160 122 155 134 Z" fill="#4f4352"/>
+  <!-- sitting coyote body -->
+  <ellipse cx="98" cy="138" rx="34" ry="30" fill="#c79e6d" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- fluffy cream chest ruff -->
+  <path d="M78 118 Q100 112 120 118 Q114 148 98 152 Q82 148 78 118 Z" fill="#fff3e0"/>
+  <!-- front legs -->
+  <path d="M84 134 L82 168" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M84 134 L82 168" fill="none" stroke="#d4ac7b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 134 L114 168" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M112 134 L114 168" fill="none" stroke="#d4ac7b" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="80" cy="168" rx="8" ry="5" fill="#fff3e0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="116" cy="168" rx="8" ry="5" fill="#fff3e0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- tall pointed coyote ears -->
+  <polygon points="68,66 56,30 86,52" fill="#c79e6d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="69,60 61,39 80,53" fill="#f7b7a3"/>
+  <polygon points="130,66 142,30 112,52" fill="#c79e6d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="129,60 137,39 118,53" fill="#f7b7a3"/>
+  <!-- head & narrow pointed muzzle -->
+  <path d="M62 80 Q62 50 99 50 Q136 50 136 80 Q136 104 114 110 L84 110 Q62 104 62 80 Z" fill="#c79e6d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 96 Q99 84 120 96 Q114 112 99 114 Q84 112 78 96 Z" fill="#fff3e0"/>
+  <!-- eyes & nose -->
+  <circle cx="82" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="80.5" cy="76" r="2" fill="#ffffff"/>
+  <circle cx="116" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="114.5" cy="76" r="2" fill="#ffffff"/>
+  <ellipse cx="72" cy="88" rx="5" ry="3" fill="#ff8fab" opacity="0.65"/>
+  <ellipse cx="126" cy="88" rx="5" ry="3" fill="#ff8fab" opacity="0.65"/>
+  <polygon points="92,94 106,94 99,102" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M90 105 Q99 111 108 105" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

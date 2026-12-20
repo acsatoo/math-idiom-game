@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e4"/>
+  <ellipse cx="100" cy="172" rx="68" ry="11" fill="#f5dab8"/>
+  <!-- tail spikes (thagomizer!) -->
+  <polygon points="34,116 20,96 42,108" fill="#fff3d6" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="44,122 36,98 54,114" fill="#fff3d6" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- iconic big coral-orange diamond back plates! -->
+  <polygon points="56,112 52,82 70,80 72,108" fill="#ff7d4d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="74,98 76,60 98,58 98,94" fill="#ff9f4d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="98,94 104,56 126,62 122,98" fill="#ff7d4d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="122,102 132,76 146,84 136,110" fill="#ff9f4d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- arched green body & tail -->
+  <path d="M22 122 Q46 128 60 112 Q84 88 122 96 Q146 102 156 126 Q142 152 100 152 Q54 152 22 122 Z" fill="#5cc276" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 4 sturdy legs -->
+  <rect x="64" y="140" width="16" height="28" rx="6" fill="#46a35e" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="116" y="140" width="16" height="28" rx="6" fill="#46a35e" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="82" y="142" width="16" height="28" rx="6" fill="#5cc276" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="132" y="142" width="15" height="26" rx="6" fill="#5cc276" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- small cute stegosaurus head -->
+  <path d="M142 118 Q156 106 174 114 Q182 122 174 134 L144 134 Z" fill="#6fd188" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="160" cy="118" r="5" fill="#3b2f4a"/>
+  <circle cx="161.5" cy="116.5" r="1.8" fill="#ffffff"/>
+  <ellipse cx="154" cy="126" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.75"/>
+  <path d="M164 128 Q172 131 177 126" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

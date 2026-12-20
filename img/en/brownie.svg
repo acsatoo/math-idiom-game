@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e8"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#eed3c5"/>
+  <!-- Dessert plate -->
+  <ellipse cx="100" cy="148" rx="68" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="148" rx="50" ry="14" fill="#edf4fa"/>
+  <!-- Brownie 3D sides -->
+  <path d="M 46 102 L 104 128 L 154 102 L 154 132 L 104 156 L 46 130 Z" fill="#592e1e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 128 L 154 102 L 154 132 L 104 156 Z" fill="#472215" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brownie crackly top -->
+  <polygon points="46,102 96,76 154,102 104,128" fill="#78422b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy chocolate fudge drizzle -->
+  <path d="M 60 95 Q 80 105 92 94 T 126 95 T 136 112" fill="none" stroke="#36180f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 58 108 L 62 122 M 84 119 L 88 138 M 126 117 L 130 132" fill="none" stroke="#36180f" stroke-width="5" stroke-linecap="round"/>
+  <!-- Walnut chunks -->
+  <ellipse cx="75" cy="96" rx="6" ry="4" transform="rotate(-15 75 96)" fill="#d69c56" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="122" cy="100" rx="6" ry="4" transform="rotate(20 122 100)" fill="#d69c56" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="102" cy="112" rx="5.5" ry="3.5" fill="#e5af6c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Whipped cream dollop -->
+  <path d="M 80 94 C 76 76, 124 76, 120 94 C 122 102, 78 102, 80 94 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 80 C 86 64, 114 64, 114 80 C 110 86, 90 86, 86 80 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red cherry on top -->
+  <circle cx="100" cy="60" r="10" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="96" cy="56" r="2.8" fill="#ffb8bf"/>
+  <path d="M 101 51 Q 108 38 118 36" fill="none" stroke="#45b35d" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Crumbs -->
+  <circle cx="54" cy="150" r="3" fill="#6d3a24"/>
+  <circle cx="144" cy="148" r="2.5" fill="#6d3a24"/>
+</svg>

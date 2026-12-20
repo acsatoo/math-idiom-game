@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8fbf5"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#c6ebdf"/>
+  <!-- Back square cracker -->
+  <g transform="rotate(-14 78 108)">
+    <rect x="34" y="64" width="88" height="88" rx="12" fill="#e6ac4c" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="42" y="72" width="72" height="72" rx="6" fill="none" stroke="#f7ce77" stroke-width="3"/>
+    <circle cx="56" cy="86" r="3" fill="#9c6018"/>
+    <circle cx="78" cy="86" r="3" fill="#9c6018"/>
+    <circle cx="100" cy="86" r="3" fill="#9c6018"/>
+    <circle cx="56" cy="108" r="3" fill="#9c6018"/>
+    <circle cx="78" cy="108" r="3" fill="#9c6018"/>
+    <circle cx="100" cy="108" r="3" fill="#9c6018"/>
+    <circle cx="56" cy="130" r="3" fill="#9c6018"/>
+    <circle cx="78" cy="130" r="3" fill="#9c6018"/>
+    <circle cx="100" cy="130" r="3" fill="#9c6018"/>
+  </g>
+  <!-- Front square cracker -->
+  <g transform="rotate(10 124 114)">
+    <rect x="78" y="68" width="90" height="90" rx="12" fill="#f5c362" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="86" y="76" width="74" height="74" rx="6" fill="none" stroke="#ffe194" stroke-width="3"/>
+    <!-- Cheddar cheese slice on front cracker -->
+    <path d="M 94 94 L 154 88 L 150 134 C 134 138, 114 132, 98 136 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="110" cy="104" r="2.5" fill="#ffd966"/>
+    <circle cx="136" cy="122" r="2.5" fill="#ffd966"/>
+    <!-- Cracker holes visible at edges -->
+    <circle cx="94" cy="84" r="3" fill="#9c6018"/>
+    <circle cx="122" cy="82" r="3" fill="#9c6018"/>
+    <circle cx="150" cy="84" r="3" fill="#9c6018"/>
+    <circle cx="94" cy="142" r="3" fill="#9c6018"/>
+    <circle cx="122" cy="142" r="3" fill="#9c6018"/>
+    <circle cx="150" cy="142" r="3" fill="#9c6018"/>
+  </g>
+  <!-- Cute cherry tomato slice & herb on cheese -->
+  <circle cx="128" cy="108" r="14" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="128" cy="108" r="7" fill="#ff8a97"/>
+  <path d="M 134 94 Q 146 82 152 92 Q 144 100 134 94 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

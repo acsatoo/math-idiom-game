@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#ebe7ff"/>
+  <!-- Fluffy pillow behind head -->
+  <rect x="26" y="88" width="148" height="72" rx="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 186 Q 54 146 100 146 Q 146 146 152 186 Z" fill="#818cf8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="55" cy="106" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="106" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="104" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 92 Q 76 68 100 76 Q 124 68 144 92 Q 138 52 100 52 Q 62 52 56 92 Z" fill="#5c3a21" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cute cozy sleep cap -->
+    <path d="M 58 76 Q 100 28 146 58 Q 132 76 58 76 Z" fill="#a78bfa" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="60" r="8" fill="#fde047" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Drooping closed sleepy eyes -->
+    <path d="M 72 102 Q 82 110 92 102" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 108 102 Q 118 110 128 102" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="70" cy="116" rx="7" ry="4" fill="#ff8fa3" opacity="0.65"/>
+    <ellipse cx="130" cy="116" rx="7" ry="4" fill="#ff8fa3" opacity="0.65"/>
+    <!-- Little peaceful yawn O mouth -->
+    <ellipse cx="100" cy="126" rx="7" ry="8" fill="#e11d48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Golden crescent moon and stars (NO Zzz letters!) -->
+  <path d="M 40 24 C 28 28, 28 46, 42 50 C 34 44, 34 32, 40 24 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 168 28 L 170 35 L 177 37 L 170 39 L 168 46 L 166 39 L 159 37 L 166 35 Z" fill="#fde047" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="152" cy="24" r="3" fill="#fde047"/>
+</svg>

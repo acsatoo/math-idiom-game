@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf2dc"/>
+  <!-- Twig perch -->
+  <path d="M30 152 Q100 144 170 154" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M30 152 Q100 144 170 154" fill="none" stroke="#8d5b4c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Tail -->
+  <polygon points="118,122 152,140 144,152 110,134" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <path d="M88 134 L88 148 M104 134 L104 148" fill="none" stroke="#d4a373" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Chubby round cream-tan body -->
+  <ellipse cx="96" cy="110" rx="33" ry="29" fill="#f3e5d0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black throat bib -->
+  <path d="M68 86 Q84 82 88 102 Q74 106 66 96 Z" fill="#3b2f4a"/>
+  <!-- Streaked brown wing -->
+  <path d="M96 94 Q130 94 130 124 Q112 134 94 122 Q90 106 96 94 Z" fill="#a47148" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 104 L122 108 M104 114 L120 118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Head with chestnut cap -->
+  <circle cx="80" cy="70" r="23" fill="#f3e5d0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 62 Q76 42 100 56 Q104 68 92 66 Q76 62 60 62 Z" fill="#a4503c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stout seed beak -->
+  <polygon points="58,68 44,74 58,80" fill="#64748b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye & cheek -->
+  <circle cx="72" cy="68" r="4.2" fill="#3b2f4a"/>
+  <circle cx="70.8" cy="66.8" r="1.5" fill="#ffffff"/>
+  <ellipse cx="82" cy="76" rx="4.5" ry="3" fill="#ff9ebb" opacity="0.75"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3dc"/>
+  <ellipse cx="100" cy="174" rx="54" ry="9" fill="#efd4a5"/>
+  <!-- tail tripod behind -->
+  <path d="M114 156 Q146 164 152 146" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M114 156 Q146 164 152 146" fill="none" stroke="#d9a86c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="152" cy="146" r="3.5" fill="#3b2f4a"/>
+  <!-- upright slim standing meerkat body -->
+  <ellipse cx="98" cy="128" rx="24" ry="40" fill="#e5b87e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- horizontal meerkat stripes on sides -->
+  <path d="M77 116 L86 116 M75 126 L85 126 M76 136 L86 136 M120 116 L111 116 M122 126 L112 126 M121 136 L111 136" fill="none" stroke="#7d5336" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="98" cy="134" rx="14" ry="26" fill="#fff3db"/>
+  <!-- cute dangling front paws -->
+  <path d="M84 108 Q80 124 88 130" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M84 108 Q80 124 88 130" fill="none" stroke="#e5b87e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 108 Q116 124 108 130" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M112 108 Q116 124 108 130" fill="none" stroke="#e5b87e" stroke-width="4" stroke-linecap="round"/>
+  <!-- hind feet -->
+  <ellipse cx="86" cy="168" rx="11" ry="6" fill="#d9a86c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="110" cy="168" rx="11" ry="6" fill="#d9a86c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- small dark rounded ears on sides of head -->
+  <circle cx="68" cy="64" r="8" fill="#593c2c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="128" cy="64" r="8" fill="#593c2c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- head -->
+  <ellipse cx="98" cy="68" rx="28" ry="25" fill="#fff3db" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M74 58 Q98 40 122 58 Q110 52 98 54 Q86 52 74 58 Z" fill="#e5b87e"/>
+  <!-- iconic dark brown eye-patches! -->
+  <ellipse cx="84" cy="66" rx="9" ry="7.5" fill="#593c2c"/>
+  <ellipse cx="112" cy="66" rx="9" ry="7.5" fill="#593c2c"/>
+  <circle cx="84" cy="66" r="4" fill="#1e1526"/>
+  <circle cx="82.5" cy="64.5" r="1.5" fill="#ffffff"/>
+  <circle cx="112" cy="66" r="4" fill="#1e1526"/>
+  <circle cx="110.5" cy="64.5" r="1.5" fill="#ffffff"/>
+  <!-- dark nose & smile -->
+  <ellipse cx="98" cy="76" rx="4.5" ry="3.5" fill="#3b2f4a"/>
+  <path d="M91 83 Q98 88 105 83" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

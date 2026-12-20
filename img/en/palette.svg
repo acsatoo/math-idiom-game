@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9ec"/>
+  <ellipse cx="100" cy="174" rx="56" ry="8" fill="#efe2c4"/>
+  <circle cx="38" cy="44" r="4" fill="#4ecdc4"/>
+  <circle cx="164" cy="150" r="4" fill="#ff6b6b"/>
+  <!-- Kidney-shaped wooden palette -->
+  <path d="M56 54 C92 34, 152 52, 158 96 C164 140, 128 164, 88 158 C64 154, 64 134, 78 124 C90 116, 86 102, 68 104 C44 106, 30 68, 56 54 Z" fill="#f4d5a6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thumb hole -->
+  <circle cx="62" cy="80" r="9" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Five glossy paint dabs -->
+  <circle cx="96" cy="64" r="10" fill="#ff595e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="74" r="10" fill="#ffca3a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="106" r="10" fill="#8ac926" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="136" r="10" fill="#1982c4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="140" r="9" fill="#6a4c93" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paintbrush across palette -->
+  <g transform="rotate(38 126 78)">
+    <rect x="118" y="18" width="12" height="72" rx="6" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="117" y="84" width="14" height="14" rx="2" fill="#ced4da" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M117 98 L131 98 C132 114, 126 122, 124 124 C122 122, 116 114, 117 98 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

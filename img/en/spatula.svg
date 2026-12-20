@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <ellipse cx="100" cy="176" rx="44" ry="7" fill="#dfd7fb"/>
+  <circle cx="40" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="158" cy="146" r="4" fill="#4ecdc4"/>
+  <g transform="rotate(36 100 100)">
+    <!-- Handle -->
+    <rect x="91" y="22" width="18" height="62" rx="9" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="34" r="3.5" fill="#f3f0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Metal neck -->
+    <rect x="95" y="82" width="10" height="24" fill="#ced4da" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Slotted blade -->
+    <path d="M72 106 L128 106 L132 162 C132 168, 126 172, 120 172 L80 172 C74 172, 68 168, 68 162 Z" fill="#e9ecef" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Three turner slots -->
+    <rect x="81" y="118" width="7" height="38" rx="3.5" fill="#f3f0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="96.5" y="118" width="7" height="38" rx="3.5" fill="#f3f0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="112" y="118" width="7" height="38" rx="3.5" fill="#f3f0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

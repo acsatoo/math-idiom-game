@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="82" cy="178" rx="34" ry="7" fill="#bae6fd"/>
+  <!-- Motion trail behind flying ball -->
+  <path d="M 118 58 L 146 50 M 122 70 L 148 64" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Flying red ball -->
+  <circle cx="164" cy="52" r="14" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 157 44 Q 164 48 160 58" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Legs wide stance -->
+  <path d="M 74 126 L 60 172" fill="none" stroke="#e6b89c" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 74 126 L 60 172" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="58" cy="174" rx="10" ry="5" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 126 L 112 172" fill="none" stroke="#e6b89c" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 94 126 L 112 172" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="174" rx="10" ry="5" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shorts & Shirt -->
+  <rect x="66" y="112" width="36" height="18" rx="6" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 84 Q 84 78 104 84 L 102 116 L 66 116 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back arm for balance -->
+  <path d="M 66 92 L 40 108" fill="none" stroke="#e6b89c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 66 92 L 40 108" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Throwing arm extended forward-up -->
+  <path d="M 98 90 L 122 66" fill="none" stroke="#e6b89c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 98 90 L 122 66" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="64" r="6" fill="#e6b89c" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head with cap -->
+  <circle cx="84" cy="58" r="24" fill="#e6b89c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 52 Q 66 32 86 34 Q 104 34 108 50 L 120 50 L 60 52 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="81" cy="60" r="3.8" fill="#3b2f4a"/>
+  <circle cx="95" cy="60" r="3.8" fill="#3b2f4a"/>
+  <circle cx="79.8" cy="58.7" r="1.4" fill="#ffffff"/>
+  <circle cx="93.8" cy="58.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="75" cy="65" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="101" cy="65" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 81 69 Q 88 76 95 69" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#e6f2ff"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny raincloud overhead -->
+  <path d="M 134 36 C 134 26, 148 24, 152 30 C 160 24, 174 30, 172 40 C 178 44, 174 52, 166 52 L 136 52 C 128 52, 126 42, 134 36 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 58 C 142 58, 138 66, 142 68 C 146 66, 142 58, 142 58 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 158 58 C 158 58, 154 66, 158 68 C 162 66, 158 58, 158 58 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <g>
+    <circle cx="55" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="98" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 86 Q 76 62 100 70 Q 124 62 144 86 Q 138 46 100 46 Q 62 46 56 86 Z" fill="#4a3728" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Drooping eyebrows -->
+    <path d="M 72 82 L 88 76" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 128 82 L 112 76" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Glossy sad eyes -->
+    <circle cx="82" cy="94" r="6" fill="#3b2f4a"/>
+    <circle cx="118" cy="94" r="6" fill="#3b2f4a"/>
+    <circle cx="80" cy="92" r="2.2" fill="#ffffff"/>
+    <circle cx="116" cy="92" r="2.2" fill="#ffffff"/>
+    <!-- Big blue tears -->
+    <path d="M 78 104 C 72 114, 72 122, 78 124 C 84 122, 84 114, 78 104 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+    <path d="M 122 104 C 116 114, 116 122, 122 124 C 128 122, 128 114, 122 104 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+    <!-- Downturned frown -->
+    <path d="M 86 124 Q 100 112 114 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

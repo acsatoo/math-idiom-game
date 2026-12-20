@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef1ff"/>
+  <!-- Soft floating clouds -->
+  <path d="M32 162 Q48 148 68 156 Q84 146 98 162 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M126 50 Q140 38 158 46 Q170 38 178 50 Z" fill="#ffffff" opacity="0.8"/>
+  <!-- Back wing -->
+  <path d="M88 86 Q116 42 152 48 Q144 80 112 96 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail -->
+  <polygon points="120,120 164,132 154,148 112,134" fill="#f8fafc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump pure white body & head -->
+  <path d="M56 106 Q56 138 96 140 Q126 140 128 114 Q112 94 88 94 Q86 72 72 64 Q54 62 52 80 Q52 94 56 106 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front wing -->
+  <path d="M88 98 Q128 74 156 88 Q138 118 96 122 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute pink-orange beak -->
+  <polygon points="52,74 38,79 52,84" fill="#ff9f68" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Olive twig with leaves in beak -->
+  <path d="M42 80 Q28 92 20 108" fill="none" stroke="#8d5b4c" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="28" cy="88" rx="7" ry="4" transform="rotate(-30 28 88)" fill="#52b788" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="22" cy="100" rx="7" ry="4" transform="rotate(20 22 100)" fill="#74c69d" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute eye & blush -->
+  <circle cx="64" cy="75" r="4" fill="#3b2f4a"/>
+  <circle cx="62.8" cy="73.8" r="1.4" fill="#ffffff"/>
+  <ellipse cx="70" cy="83" rx="4.5" ry="2.8" fill="#ffb3c6" opacity="0.8"/>
+</svg>

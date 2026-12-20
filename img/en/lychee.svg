@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf6"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#bfe8df"/>
+  <!-- Branch and long lychee leaves -->
+  <path d="M 98 76 C 102 52 110 38 124 28" fill="none" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 74 86 C 84 64 98 54 106 46" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 110 42 C 128 24 162 24 170 40 C 154 58 126 56 110 42 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 42 L 160 40" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 46 C 84 26 52 26 42 42 C 58 58 88 56 104 46 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 46 L 54 42" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole textured red lychee -->
+  <circle cx="72" cy="116" r="38" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 98 Q 58 92 64 98 M 74 96 Q 80 90 86 96 M 48 116 Q 54 110 60 116 M 68 114 Q 74 108 80 114 M 86 118 Q 92 112 98 118 M 54 134 Q 60 128 66 134 M 74 134 Q 80 128 86 134" fill="none" stroke="#c02938" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="56" cy="96" rx="6" ry="10" transform="rotate(-30 56 96)" fill="#ff8b94" opacity="0.7"/>
+  <!-- Peeled lychee in front showing translucent white flesh & glossy brown seed -->
+  <circle cx="132" cy="128" r="34" fill="#fffdf8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 138 C 108 158 128 166 148 160 C 164 154 170 136 164 122 C 154 136 140 144 122 144 C 112 144 106 142 102 138 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="132" cy="120" rx="14" ry="16" fill="#6f421a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="127" cy="114" rx="4" ry="6" transform="rotate(-25 127 114)" fill="#b37840"/>
+</svg>

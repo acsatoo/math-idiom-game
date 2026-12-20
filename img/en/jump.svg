@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f2ff"/>
+
+  <!-- Ground shadow far below -->
+  <ellipse cx="100" cy="180" rx="34" ry="7" fill="#bfdbfe"/>
+  <!-- Upward motion arcs -->
+  <path d="M 60 156 Q 62 140 72 130" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 140 156 Q 138 140 128 130" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 100 164 L 100 144" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sparkle stars -->
+  <path d="M 38 46 L 42 54 L 50 56 L 42 60 L 38 68 L 34 60 L 26 56 L 34 54 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 162 44 L 165 51 L 172 53 L 165 56 L 162 63 L 159 56 L 152 53 L 159 51 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms raised high -->
+  <path d="M 82 88 Q 58 66 52 44" fill="none" stroke="#f4b98d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 82 88 Q 58 66 52 44" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51" cy="42" r="6" fill="#f4b98d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 88 Q 142 66 148 44" fill="none" stroke="#f4b98d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 118 88 Q 142 66 148 44" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="149" cy="42" r="6" fill="#f4b98d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bent jumping legs -->
+  <path d="M 88 122 L 70 134 L 80 150" fill="none" stroke="#f4b98d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 122 L 70 134 L 80 150" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="153" rx="9" ry="5.5" fill="#22c55e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 122 L 130 134 L 120 150" fill="none" stroke="#f4b98d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 122 L 130 134 L 120 150" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="153" rx="9" ry="5.5" fill="#22c55e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shorts & Shirt -->
+  <rect x="82" y="110" width="36" height="18" rx="6" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 82 Q 100 76 122 82 L 120 114 L 80 114 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="58" r="25" fill="#f4b98d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 52 Q 82 28 100 30 Q 118 28 124 52 Q 112 40 100 42 Q 88 40 76 52 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="90" cy="58" r="3.8" fill="#3b2f4a"/>
+  <circle cx="110" cy="58" r="3.8" fill="#3b2f4a"/>
+  <circle cx="88.8" cy="56.7" r="1.4" fill="#ffffff"/>
+  <circle cx="108.8" cy="56.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="84" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="116" cy="66" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 91 68 Q 100 80 109 68 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#fff4e0"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#ec4899" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="55" cy="104" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="104" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="102" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 90 Q 76 66 100 74 Q 124 66 144 90 Q 138 50 100 50 Q 62 50 56 90 Z" fill="#4a3728" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Big wide eyes with glowing star highlights -->
+    <circle cx="81" cy="94" r="10" fill="#3b2f4a"/>
+    <circle cx="119" cy="94" r="10" fill="#3b2f4a"/>
+    <path d="M 81 86 L 83 92 L 89 94 L 83 96 L 81 102 L 79 96 L 73 94 L 79 92 Z" fill="#fde047"/>
+    <path d="M 119 86 L 121 92 L 127 94 L 121 96 L 119 102 L 117 96 L 111 94 L 117 92 Z" fill="#fde047"/>
+    <ellipse cx="67" cy="110" rx="7.5" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
+    <ellipse cx="133" cy="110" rx="7.5" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
+    <!-- Ecstatic wide open smile -->
+    <path d="M 78 114 Q 100 138 122 114 Z" fill="#e11d48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 88 124 Q 100 118 112 124 Q 100 132 88 124 Z" fill="#ff8fa3"/>
+  </g>
+  <!-- Arms thrown high in celebration -->
+  <circle cx="34" cy="128" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="128" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Confetti & stars bursting around -->
+  <path d="M 38 38 L 41 46 L 49 49 L 41 52 L 38 60 L 35 52 L 27 49 L 35 46 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 162 36 L 165 44 L 173 47 L 165 50 L 162 58 L 159 50 L 151 47 L 159 44 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="66" y="28" width="10" height="6" rx="2" transform="rotate(-25 71 31)" fill="#34d399" stroke="#3b2f4a" stroke-width="2"/>
+  <rect x="128" y="26" width="10" height="6" rx="2" transform="rotate(28 133 29)" fill="#f43f5e" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="28" cy="84" r="5" fill="#a855f7"/>
+  <circle cx="172" cy="84" r="5" fill="#22c55e"/>
+</svg>

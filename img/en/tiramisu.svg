@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2e6"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#eed6c0"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="148" rx="68" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="50" ry="14" fill="#edf4fa"/>
+  <!-- Tiramisu block base (mascarpone + espresso ladyfinger layers) -->
+  <!-- Front face -->
+  <path d="M 48 92 L 106 116 L 106 154 L 48 130 Z" fill="#fff7e2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right side face -->
+  <path d="M 106 116 L 154 92 L 154 130 L 106 154 Z" fill="#f5e7c4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Espresso ladyfinger stripes on front -->
+  <path d="M 50 118 L 104 140 L 104 151 L 50 129 Z" fill="#703b25"/>
+  <path d="M 50 101 L 104 123 L 104 132 L 50 110 Z" fill="#82462c"/>
+  <!-- Espresso ladyfinger stripes on side -->
+  <path d="M 108 140 L 152 118 L 152 129 L 108 151 Z" fill="#592c1b"/>
+  <path d="M 108 123 L 152 101 L 152 110 L 108 132 Z" fill="#6b3722"/>
+  <!-- Re-stroke cube edges cleanly -->
+  <path d="M 48 92 L 106 116 L 154 92 L 154 130 L 106 154 L 48 130 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="106" y1="116" x2="106" y2="154" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cocoa-dusted top -->
+  <polygon points="48,92 96,68 154,92 106,116" fill="#592c1b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cocoa powder dots -->
+  <circle cx="82" cy="88" r="2" fill="#8a4f36"/>
+  <circle cx="118" cy="92" r="2" fill="#8a4f36"/>
+  <circle cx="96" cy="78" r="2" fill="#8a4f36"/>
+  <!-- Cream dollop + mint on top -->
+  <path d="M 86 90 C 84 74, 118 74, 116 90 C 110 96, 92 96, 86 90 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 104 78 Q 116 64 126 74 Q 116 84 104 78 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

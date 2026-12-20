@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef5e4"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#f2d9b1"/>
+  <!-- graceful leaping/standing gazelle legs -->
+  <path d="M62 128 L44 162" fill="none" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M62 128 L44 162" fill="none" stroke="#f0ab67" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 130 L72 170" fill="none" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M74 130 L72 170" fill="none" stroke="#f0ab67" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 130 L122 168" fill="none" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M112 130 L122 168" fill="none" stroke="#f0ab67" stroke-width="3" stroke-linecap="round"/>
+  <path d="M122 126 L146 154" fill="none" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M122 126 L146 154" fill="none" stroke="#f0ab67" stroke-width="3" stroke-linecap="round"/>
+  <!-- short tail -->
+  <path d="M52 114 Q38 110 36 122" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- slender body -->
+  <ellipse cx="90" cy="118" rx="38" ry="20" fill="#f0ab67" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- white belly & unmistakable dark flank stripe -->
+  <path d="M60 126 Q90 140 122 124 Q108 138 74 138 Z" fill="#ffffff"/>
+  <path d="M62 122 Q90 130 118 122" fill="none" stroke="#4f3644" stroke-width="5" stroke-linecap="round"/>
+  <!-- slender neck -->
+  <path d="M112 110 Q118 84 122 66 L138 70 Q134 94 128 118 Z" fill="#f0ab67" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- iconic S-curved ringed gazelle horns -->
+  <path d="M124 54 Q112 36 118 22 Q122 34 130 54 Z" fill="#594a5e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M132 52 Q122 32 130 20 Q132 32 138 54 Z" fill="#6b5970" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- ears -->
+  <ellipse cx="116" cy="56" rx="10" ry="4.5" transform="rotate(-35 116 56)" fill="#f0ab67" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- head & white face markings -->
+  <path d="M118 54 Q134 46 146 56 L164 68 Q164 80 148 82 L122 76 Z" fill="#f0ab67" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 60 L156 70" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 65 L154 74" fill="none" stroke="#4f3644" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="138" cy="60" r="4.8" fill="#3b2f4a"/>
+  <circle cx="139.5" cy="58.5" r="1.7" fill="#ffffff"/>
+  <circle cx="160" cy="70" r="2.8" fill="#3b2f4a"/>
+  <path d="M148 76 Q154 79 159 75" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

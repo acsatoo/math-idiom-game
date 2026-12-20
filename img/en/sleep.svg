@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0e7ff"/>
+
+  <!-- Crescent Moon & Twinkling Stars (no letters!) -->
+  <path d="M 156 30 A 16 16 0 1 0 170 54 A 12 12 0 1 1 156 30 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 38 L 41 44 L 47 46 L 41 48 L 38 54 L 35 48 L 29 46 L 35 44 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="40" r="3" fill="#fbbf24"/>
+  <!-- Bed headboard & Pillow -->
+  <rect x="26" y="76" width="148" height="92" rx="18" fill="#c7d2fe" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="112" rx="34" ry="20" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleeping kid head resting on pillow -->
+  <circle cx="72" cy="106" r="25" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 100 Q 54 78 74 80 Q 94 80 96 100 Q 82 88 72 90 Q 60 88 48 100 Z" fill="#78350f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Closed peaceful eyes -->
+  <path d="M 58 106 Q 63 111 68 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 106 Q 81 111 86 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="114" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="88" cy="114" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="72" cy="118" r="3" fill="#fb7185" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy Polka-dot Blanket -->
+  <path d="M 26 124 Q 100 112 174 124 L 174 164 Q 174 176 160 176 L 40 176 Q 26 176 26 164 Z" fill="#6366f1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 124 Q 100 112 174 124 L 174 136 Q 100 124 26 136 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="154" r="6" fill="#a5b4fc"/>
+  <circle cx="104" cy="148" r="6" fill="#a5b4fc"/>
+  <circle cx="142" cy="156" r="6" fill="#a5b4fc"/>
+
+</svg>

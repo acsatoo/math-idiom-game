@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Kid leaning forward shouting -->
+  <path d="M 32 182 Q 36 124 76 124 Q 116 124 120 182 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="76" cy="86" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 44 78 Q 52 50 76 50 Q 100 50 106 78 Q 92 64 76 68 Q 60 66 44 78 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Expressive eyes & big open shouting mouth -->
+  <circle cx="68" cy="82" r="4" fill="#3b2f4a"/>
+  <circle cx="88" cy="82" r="4" fill="#3b2f4a"/>
+  <circle cx="66.8" cy="80.8" r="1.4" fill="#ffffff"/>
+  <circle cx="86.8" cy="80.8" r="1.4" fill="#ffffff"/>
+  <ellipse cx="82" cy="100" rx="11" ry="12" fill="#9f1239" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="82" cy="106" rx="7" ry="4" fill="#fb7185"/>
+  <!-- Both hands cupped around mouth -->
+  <path d="M 94 108 L 110 92 L 116 112 Z" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 60 116 Q 76 128 96 116" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 60 116 Q 76 128 96 116" fill="none" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Big bold sound waves radiating out -->
+  <path d="M 124 88 Q 138 100 124 114" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 138 76 Q 158 100 138 126" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 154 64 Q 178 100 154 138" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+</svg>

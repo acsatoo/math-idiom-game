@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3ecff"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#dcd0f2"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="148" rx="70" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="52" ry="14" fill="#edf4fa"/>
+  <!-- Back truffle (white/strawberry) -->
+  <circle cx="100" cy="86" r="26" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 82 76 Q 92 86 102 74 T 120 82" fill="none" stroke="#4f2718" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 74 96 L 80 116 L 120 116 L 126 96 Q 100 104 74 96 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Left truffle (dark chocolate) -->
+  <circle cx="68" cy="122" r="26" fill="#4a2316" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 50 112 Q 62 122 72 110 T 88 118" fill="none" stroke="#fff6e0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 42 132 L 48 150 L 88 150 L 94 132 Q 68 140 42 132 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Right truffle (milk chocolate with sprinkles) -->
+  <circle cx="132" cy="122" r="26" fill="#85482c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="122" cy="112" r="3" fill="#ffd166"/>
+  <circle cx="136" cy="108" r="3" fill="#ff8fab"/>
+  <circle cx="144" cy="118" r="3" fill="#fff6e0"/>
+  <circle cx="128" cy="124" r="3" fill="#ffd166"/>
+  <path d="M 106 132 L 112 150 L 152 150 L 158 132 Q 132 140 106 132 Z" fill="#70d6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Paper cup pleats -->
+  <path d="M 60 136 L 62 150 M 76 136 L 74 150 M 124 136 L 126 150 M 140 136 L 138 150" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

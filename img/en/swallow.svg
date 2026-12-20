@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f4ff"/>
+  <!-- Swooping sky motion curves -->
+  <path d="M26 144 Q64 156 106 148" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Deeply forked barn swallow tail -->
+  <polygon points="118,108 178,100 144,116 172,142 114,122" fill="#1d3557" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back pointed wing -->
+  <path d="M88 86 Q116 32 162 28 Q144 64 112 94 Z" fill="#1d3557" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek aerodynamic body -->
+  <path d="M52 102 Q78 82 126 104 Q130 120 104 128 Q68 130 52 114 Z" fill="#fff8eb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 88 Q94 82 124 102 L114 110 Q86 98 68 88 Z" fill="#1d3557"/>
+  <!-- Head with chestnut-red forehead & throat -->
+  <circle cx="58" cy="94" r="18" fill="#1d3557" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 96 Q54 96 62 106 Q50 112 42 102 Z" fill="#e63946"/>
+  <!-- Near sweeping pointed wing -->
+  <path d="M86 104 Q112 132 146 168 Q106 154 72 118 Z" fill="#274c77" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small cute beak -->
+  <polygon points="41,90 28,95 41,100" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="54" cy="90" r="4" fill="#ffffff"/>
+  <circle cx="53.5" cy="90" r="2.4" fill="#3b2f4a"/>
+  <circle cx="52.6" cy="89" r="0.9" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Kid behind bowl -->
+  <path d="M 52 156 Q 56 104 100 104 Q 144 104 148 156 Z" fill="#ec4899" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="68" r="29" fill="#d49b72" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 70 64 Q 76 36 100 36 Q 124 36 130 64 Q 114 52 100 54 Q 86 52 70 64 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="89" cy="69" r="3.8" fill="#3b2f4a"/>
+  <circle cx="111" cy="69" r="3.8" fill="#3b2f4a"/>
+  <circle cx="87.8" cy="67.8" r="1.3" fill="#ffffff"/>
+  <circle cx="109.8" cy="67.8" r="1.3" fill="#ffffff"/>
+  <ellipse cx="80" cy="78" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="120" cy="78" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 92 82 Q 100 89 108 82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Mixing bowl -->
+  <path d="M 52 132 L 148 132 Q 146 178 100 178 Q 54 178 52 132 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="132" rx="48" ry="12" fill="#fde68a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Swirl inside batter -->
+  <path d="M 76 132 Q 92 126 102 132 Q 116 138 124 130" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wooden spoon -->
+  <line x1="100" y1="134" x2="124" y2="96" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+  <!-- Hand holding spoon & bowl -->
+  <ellipse cx="122" cy="100" rx="10" ry="7" fill="#d49b72" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="56" cy="136" rx="10" ry="7" fill="#d49b72" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Stirring circular motion arrow -->
+  <path d="M 74 114 Q 100 102 128 114" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="134,116 123,118 128,108" fill="#ef4444" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+</svg>

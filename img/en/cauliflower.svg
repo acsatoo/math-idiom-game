@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#cdd6f5"/>
+  <!-- Outer ruffled green leaves -->
+  <path d="M 52 126 C 28 112 24 80 42 72 C 56 78 62 94 64 114 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 126 C 172 112 176 80 158 72 C 144 78 138 94 136 114 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Creamy cloud-like cauliflower head -->
+  <path d="M 52 112 C 42 96 48 72 66 64 C 70 46 92 38 106 46 C 122 38 142 50 140 68 C 156 76 158 100 146 114 C 142 132 124 146 100 146 C 76 146 58 132 52 112 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curd texture arcs -->
+  <path d="M 70 76 C 78 66 94 68 98 80" fill="none" stroke="#dcd3be" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 104 68 C 114 60 128 66 128 80" fill="none" stroke="#dcd3be" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 66 102 C 74 92 88 94 92 106" fill="none" stroke="#dcd3be" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 102 104 C 112 94 126 96 130 108" fill="none" stroke="#dcd3be" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 86 122 C 94 112 108 112 114 122" fill="none" stroke="#dcd3be" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Front cradling green leaves -->
+  <path d="M 46 118 C 56 104 82 114 96 138 C 102 152 96 164 82 162 C 60 158 42 138 46 118 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 154 118 C 144 104 118 114 104 138 C 98 152 104 164 118 162 C 140 158 158 138 154 118 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 128 L 88 152 M 140 128 L 112 152" fill="none" stroke="#1e8449" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4efff"/>
+  <ellipse cx="100" cy="172" rx="66" ry="10" fill="#dad0f2"/>
+  <!-- Whole classic hourglass peanut pod -->
+  <path d="M 54 44 C 76 28 104 42 102 66 C 101 76 94 82 96 90 C 98 98 112 102 116 118 C 122 142 100 164 76 160 C 52 156 42 134 50 112 C 54 100 62 96 60 88 C 58 80 42 74 42 58 C 42 50 48 48 54 44 Z" fill="#e6b36a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Waffle shell cross-hatch texture -->
+  <path d="M 58 58 L 86 72 M 54 72 L 88 86 M 66 108 L 100 124 M 60 126 L 100 144" fill="none" stroke="#c78d43" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 84 54 L 58 76 M 88 70 L 62 92 M 98 112 L 64 136 M 102 130 L 74 152" fill="none" stroke="#c78d43" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cracked open peanut shell revealing two plump rosy kernels -->
+  <path d="M 118 82 C 138 72 162 84 162 110 C 162 126 156 134 158 144 C 160 156 146 166 132 162 C 118 158 112 142 116 124 C 118 112 110 92 118 82 Z" fill="#d99f52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="108" rx="14" ry="18" transform="rotate(-8 136 108)" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="131" cy="102" rx="4" ry="6" transform="rotate(-18 131 102)" fill="#f4a28c"/>
+  <ellipse cx="138" cy="140" rx="14" ry="17" transform="rotate(8 138 140)" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="133" cy="134" rx="4" ry="6" transform="rotate(-15 133 134)" fill="#f4a28c"/>
+</svg>

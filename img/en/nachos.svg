@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf6"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#c6eae2"/>
+  <!-- Festive plate/bowl -->
+  <ellipse cx="100" cy="144" rx="74" ry="26" fill="#ff6b57" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="142" rx="60" ry="18" fill="#fff5e6"/>
+  <!-- Back layer tortilla chips -->
+  <polygon points="44,132 74,76 104,132" fill="#f5bd38" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="96,132 126,74 156,132" fill="#f5bd38" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center tall tortilla chip -->
+  <polygon points="68,128 100,64 132,128" fill="#ffd24c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Front left & right chips -->
+  <polygon points="36,140 62,102 88,142" fill="#ffd24c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="112,142 138,102 164,140" fill="#ffd24c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gooey melted cheddar cheese sauce -->
+  <path d="M 56 122 C 62 96, 138 96, 144 122 C 138 134, 128 120, 120 132 C 110 140, 102 124, 92 134 C 82 140, 74 122, 66 130 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Guacamole dollop -->
+  <path d="M 80 108 C 78 90, 122 90, 120 108 Z" fill="#70c94b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Jalapeño & olive rings & diced tomatoes -->
+  <circle cx="78" cy="122" r="5" fill="#38b048" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="122" cy="120" r="5" fill="#38b048" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="98" cy="124" r="4.5" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="64" y="114" width="7" height="7" rx="1.5" fill="#ff4757" stroke="#3b2f4a" stroke-width="2"/>
+  <rect x="130" y="112" width="7" height="7" rx="1.5" fill="#ff4757" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

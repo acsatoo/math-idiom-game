@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9e3"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#eedfa8"/>
+  <!-- Pod 1 (tall whole green okra pod) -->
+  <path d="M 70 46 L 68 30 Q 74 26 80 30 L 82 46 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 54 C 54 44 92 40 94 52 C 98 92 94 142 78 162 C 64 144 58 96 56 54 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 50 C 74 88 76 128 78 158" fill="none" stroke="#1e8449" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 64 54 C 64 88 66 124 72 150" fill="none" stroke="#7bed9f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pod 2 angled -->
+  <path d="M 118 42 L 124 28 Q 130 26 134 32 L 130 46 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 106 44 C 108 34 144 44 142 56 C 134 94 114 140 92 154 C 88 130 96 84 106 44 Z" fill="#26de81" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 46 C 114 82 104 118 94 148" fill="none" stroke="#1e8449" stroke-width="3" stroke-linecap="round"/>
+  <!-- Iconic 5-pointed pentagon okra cross-section slice in front -->
+  <path d="M 140 108 L 166 126 L 156 158 L 124 158 L 114 126 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 140 116 L 158 129 L 150 152 L 130 152 L 122 129 Z" fill="#c7f5a3"/>
+  <!-- 5 round white okra seeds -->
+  <circle cx="140" cy="126" r="3.5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="134" r="3.5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="146" r="3.5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="146" r="3.5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="134" r="3.5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

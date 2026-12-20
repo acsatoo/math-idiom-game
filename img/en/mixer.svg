@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e6"/>
+  <ellipse cx="100" cy="176" rx="56" ry="8" fill="#f2dec4"/>
+  <circle cx="36" cy="48" r="4" fill="#4ecdc4"/>
+  <circle cx="164" cy="42" r="4" fill="#ffd166"/>
+  <!-- Beater shaft & whisk loops -->
+  <line x1="78" y1="82" x2="78" y2="106" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="78" cy="116" rx="12" ry="14" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="78" cy="116" rx="5" ry="14" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stainless mixing bowl -->
+  <path d="M46 114 L112 114 L106 154 C104 162, 54 162, 52 154 Z" fill="#dee2e6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 110 L115 110 C115 116, 43 116, 43 110 Z" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream batter peeking over -->
+  <path d="M54 110 C62 100, 74 102, 78 108 C84 100, 96 102, 102 110 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stand mixer body & base -->
+  <path d="M54 160 L154 160 C158 160, 160 172, 152 172 L54 172 C48 172, 48 160, 54 160 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 160 L122 86 C122 68, 106 54, 84 54 L60 54 C50 54, 46 62, 48 72 C50 80, 62 84, 78 84 L104 84 L112 160 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Motor head dome & accent stripe -->
+  <path d="M54 66 L112 66" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="132" cy="78" r="8" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="78" r="3" fill="#3b2f4a"/>
+  <!-- Speed lever -->
+  <line x1="126" y1="102" x2="146" y2="96" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="95" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

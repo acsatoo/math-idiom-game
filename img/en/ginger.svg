@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e6"/>
+  <ellipse cx="100" cy="170" rx="66" ry="10" fill="#f0d0bc"/>
+  <!-- Knobby branching ginger rhizome -->
+  <path d="M 38 124 C 28 110 34 92 50 92 C 58 92 64 96 70 90 C 66 72 72 52 88 48 C 102 44 114 58 112 74 C 122 68 132 50 148 52 C 164 54 166 76 152 88 C 162 94 168 108 158 120 C 148 132 132 128 120 132 C 106 138 92 152 72 148 C 52 144 46 134 38 124 Z" fill="#e5a95c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Characteristic ginger node rings & highlights -->
+  <path d="M 74 88 C 86 92 98 88 108 78" fill="none" stroke="#a66824" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 118 88 C 130 92 140 88 148 80" fill="none" stroke="#a66824" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 60 116 C 70 118 82 114 90 106" fill="none" stroke="#a66824" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 84 62 C 88 56 96 56 100 62" fill="none" stroke="#f7d594" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 136 62 C 142 58 150 60 152 66" fill="none" stroke="#f7d594" stroke-width="4" stroke-linecap="round"/>
+  <!-- Fresh cut pale-yellow ginger slices in front -->
+  <ellipse cx="118" cy="148" rx="22" ry="15" fill="#e5a95c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="146" rx="18" ry="11" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="156" cy="146" rx="18" ry="13" fill="#e5a95c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="156" cy="144" rx="14" ry="9" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

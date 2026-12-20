@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebf5ff"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#cbe0f5"/>
+  <!-- Pasta plate -->
+  <ellipse cx="100" cy="134" rx="76" ry="36" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="134" rx="60" ry="26" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Ravioli 1 (top) -->
+  <g transform="rotate(-8 100 102)">
+    <path d="M 74 76 L 84 72 L 92 76 L 100 72 L 108 76 L 116 72 L 126 76 L 130 86 L 126 94 L 130 102 L 126 110 L 130 118 L 126 128 L 116 132 L 108 128 L 100 132 L 92 128 L 84 132 L 74 128 L 70 118 L 74 110 L 70 102 L 74 94 L 70 86 Z" fill="#f7cf68" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="82" y="84" width="36" height="36" rx="14" fill="#ffe28a" stroke="#d99b32" stroke-width="3"/>
+  </g>
+  <!-- Ravioli 2 (left) -->
+  <g transform="rotate(14 72 132)">
+    <path d="M 46 106 L 56 102 L 64 106 L 72 102 L 80 106 L 88 102 L 98 106 L 102 116 L 98 124 L 102 132 L 98 140 L 102 148 L 98 158 L 88 162 L 80 158 L 72 162 L 64 158 L 56 162 L 46 158 L 42 148 L 46 140 L 42 132 L 46 124 L 42 116 Z" fill="#f0c152" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="54" y="114" width="36" height="36" rx="14" fill="#ffe28a" stroke="#d99b32" stroke-width="3"/>
+  </g>
+  <!-- Ravioli 3 (right) -->
+  <g transform="rotate(-14 128 134)">
+    <path d="M 102 108 L 112 104 L 120 108 L 128 104 L 136 108 L 144 104 L 154 108 L 158 118 L 154 126 L 158 134 L 154 142 L 158 150 L 154 160 L 144 164 L 136 160 L 128 164 L 120 160 L 112 164 L 102 160 L 98 150 L 102 142 L 98 134 L 102 126 L 98 118 Z" fill="#f7cf68" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="110" y="116" width="36" height="36" rx="14" fill="#ffe28a" stroke="#d99b32" stroke-width="3"/>
+  </g>
+  <!-- Basil leaf & parmesan -->
+  <path d="M 96 122 Q 86 106 102 102 Q 112 112 96 122 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="80" cy="144" r="3" fill="#fff8d6"/>
+  <circle cx="118" cy="112" r="3" fill="#fff8d6"/>
+  <circle cx="136" cy="148" r="2.5" fill="#fff8d6"/>
+</svg>

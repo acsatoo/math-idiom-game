@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#eed0d8"/>
+  <!-- Back leek tilted -->
+  <path d="M 114 146 L 138 76 C 146 52 162 34 170 32 L 154 68 L 176 52 C 174 68 158 84 146 96 L 128 152 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 146 C 110 154 122 160 128 152 L 138 118 L 124 114 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main upright leek leaves fanning out -->
+  <path d="M 74 92 C 58 64 42 42 36 28 C 56 32 76 52 90 78 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 92 C 118 64 134 42 140 28 C 120 32 100 52 86 78 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 86 C 78 56 82 32 88 20 C 98 34 102 58 98 86 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale green transition to creamy white cylindrical stalk -->
+  <path d="M 72 88 L 106 88 L 106 116 L 72 116 Z" fill="#badc58"/>
+  <path d="M 72 88 L 72 148 C 72 160 82 164 89 164 C 96 164 106 160 106 148 L 106 88" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72 88 L 72 114 Q 89 120 106 114 L 106 88 Z" fill="#badc58" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute little root whiskers at base -->
+  <path d="M 78 162 L 74 172 M 86 164 L 84 174 M 93 164 L 94 174 M 100 162 L 104 172" fill="none" stroke="#c8b08a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 82 124 L 82 148" fill="none" stroke="#e6e0d0" stroke-width="3" stroke-linecap="round"/>
+</svg>

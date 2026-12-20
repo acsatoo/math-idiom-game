@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9e8"/>
+  <ellipse cx="100" cy="172" rx="60" ry="10" fill="#d3ecc5"/>
+  <!-- tail -->
+  <path d="M56 122 Q36 126 34 142" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="33" cy="144" rx="5" ry="7" fill="#4f3e5e" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- back legs -->
+  <path d="M68 136 L64 168" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M68 136 L64 168" fill="none" stroke="#d98a43" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M116 136 L112 168" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M116 136 L112 168" fill="none" stroke="#d98a43" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="94" cy="126" rx="38" ry="24" fill="#ef9f52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M68 138 Q94 148 122 136 Q110 150 82 148 Z" fill="#fff5e4"/>
+  <!-- front legs -->
+  <path d="M78 138 L78 170" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M78 138 L78 170" fill="none" stroke="#ef9f52" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M124 136 L128 170" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M124 136 L128 170" fill="none" stroke="#ef9f52" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- hooves -->
+  <rect x="60" y="165" width="8" height="6" rx="2" fill="#3b2f4a"/>
+  <rect x="74" y="167" width="8" height="6" rx="2" fill="#3b2f4a"/>
+  <rect x="108" y="165" width="8" height="6" rx="2" fill="#3b2f4a"/>
+  <rect x="124" y="167" width="8" height="6" rx="2" fill="#3b2f4a"/>
+  <!-- graceful neck -->
+  <path d="M110 118 Q118 88 124 68 L142 74 Q138 102 132 126 Z" fill="#ef9f52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M128 80 Q132 100 128 120 L135 120 Q140 100 138 80 Z" fill="#fff5e4"/>
+  <!-- long swept ringed antelope horns -->
+  <path d="M126 56 Q108 24 80 28 Q98 34 118 60 Z" fill="#6b546e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M134 54 Q120 20 94 20 Q112 28 128 58 Z" fill="#7d6480" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- ears -->
+  <ellipse cx="118" cy="58" rx="10" ry="5" transform="rotate(-30 118 58)" fill="#ef9f52" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- head & muzzle -->
+  <path d="M120 56 Q134 46 148 56 L166 72 Q168 84 152 86 L124 80 Z" fill="#ef9f52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M148 64 L165 73 Q166 83 153 84 L144 79 Z" fill="#fff5e4"/>
+  <!-- dark facial stripe & eye -->
+  <path d="M136 66 L154 72" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="139" cy="63" r="5" fill="#3b2f4a"/>
+  <circle cx="140.5" cy="61.5" r="1.8" fill="#ffffff"/>
+  <circle cx="163" cy="74" r="3" fill="#3b2f4a"/>
+  <ellipse cx="134" cy="73" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.7"/>
+  <path d="M150 80 Q157 83 162 79" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

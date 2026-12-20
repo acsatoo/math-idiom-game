@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8f2ff"/>
+  <!-- Bubbles -->
+  <circle cx="34" cy="46" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="164" cy="144" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Long thin whip tail -->
+  <path d="M132 130 Q156 154 176 168" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Wide diamond wing-like manta body -->
+  <path d="M52 62 Q108 32 172 52 Q144 96 136 132 Q96 136 62 168 Q46 112 52 62 Z" fill="#1d3557" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale sky underbelly / wing markings -->
+  <path d="M62 84 Q96 64 128 74 Q112 96 92 112 Q72 104 62 84 Z" fill="#a8dadc" opacity="0.85"/>
+  <!-- Two iconic curled cephalic horn lobes flanking the front mouth -->
+  <path d="M54 64 Q34 48 26 60 Q36 72 50 74 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 114 Q42 118 40 132 Q54 134 66 122 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eyes & wide gentle smile -->
+  <circle cx="52" cy="74" r="4.2" fill="#ffffff"/>
+  <circle cx="52" cy="74" r="2.4" fill="#3b2f4a"/>
+  <circle cx="64" cy="110" r="4.2" fill="#ffffff"/>
+  <circle cx="64" cy="110" r="2.4" fill="#3b2f4a"/>
+  <path d="M44 90 Q52 96 58 88" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

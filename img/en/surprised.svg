@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#fff1db"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="55" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="98" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 86 Q 76 62 100 70 Q 124 62 144 86 Q 138 46 100 46 Q 62 46 56 86 Z" fill="#6b3e26" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Very high arched eyebrows -->
+    <path d="M 70 72 Q 82 62 92 72" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 108 72 Q 118 62 130 72" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wide round surprised eyes -->
+    <circle cx="82" cy="92" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="118" cy="92" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="82" cy="92" r="5" fill="#3b2f4a"/>
+    <circle cx="118" cy="92" r="5" fill="#3b2f4a"/>
+    <circle cx="80" cy="90" r="2" fill="#ffffff"/>
+    <circle cx="116" cy="90" r="2" fill="#ffffff"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="66" cy="108" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
+    <ellipse cx="134" cy="108" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
+    <!-- Big O mouth -->
+    <ellipse cx="100" cy="120" rx="10" ry="12" fill="#e11d48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Hands up near cheeks -->
+  <circle cx="52" cy="138" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="138" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Visual surprise burst rays (no text/!) -->
+  <line x1="40" y1="42" x2="54" y2="54" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="160" y1="42" x2="146" y2="54" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="22" x2="100" y2="36" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="30" cy="64" r="4.5" fill="#fb7185"/>
+  <circle cx="170" cy="64" r="4.5" fill="#38bdf8"/>
+</svg>

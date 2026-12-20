@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0e7ff"/>
+  <!-- Cozy sleepy stars & crescent moon (zero text/letters) -->
+  <path d="M 42 36 A 14 14 0 1 0 56 54 A 10 10 0 1 1 42 36 Z" fill="#fde047" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="164" cy="42" r="4" fill="#fde047" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="152" cy="58" r="3" fill="#fde047" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Pajamas torso -->
+  <path d="M 54 182 Q 58 124 100 124 Q 142 124 146 182 Z" fill="#60a5fa" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="80" cy="148" r="5" fill="#fef08a"/>
+  <circle cx="122" cy="162" r="5" fill="#fef08a"/>
+  <circle cx="96" cy="170" r="5" fill="#fef08a"/>
+  <!-- Head -->
+  <circle cx="64" cy="90" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="136" cy="90" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="88" r="34" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 66 80 Q 74 52 100 52 Q 126 52 134 80 Q 118 66 100 68 Q 82 66 66 80 Z" fill="#5c4033" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sleepy closed eyes -->
+  <path d="M 80 86 Q 87 92 94 86" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 106 86 Q 113 92 120 86" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="77" cy="96" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="123" cy="96" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Big wide open yawning mouth -->
+  <ellipse cx="100" cy="107" rx="11" ry="13" fill="#be123c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="114" rx="7" ry="4.5" fill="#fb7185"/>
+  <!-- Hand near mouth -->
+  <path d="M 132 146 Q 128 124 114 114" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 132 146 Q 128 124 114 114" fill="none" stroke="#ffd5b8" stroke-width="5" stroke-linecap="round"/>
+</svg>

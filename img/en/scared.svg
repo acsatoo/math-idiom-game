@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#8b5cf6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="55" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="98" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 86 Q 76 62 100 70 Q 124 62 144 86 Q 138 46 100 46 Q 62 46 56 86 Z" fill="#5c3a21" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- High worried eyebrows -->
+    <path d="M 70 76 Q 82 68 92 76" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 108 76 Q 118 68 130 76" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Huge wide scared eyes with tiny pupils -->
+    <circle cx="82" cy="94" r="10.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="118" cy="94" r="10.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="82" cy="95" r="3.5" fill="#3b2f4a"/>
+    <circle cx="118" cy="95" r="3.5" fill="#3b2f4a"/>
+    <!-- Wavy trembling mouth -->
+    <path d="M 85 120 Q 92 112 100 120 Q 108 128 115 120 Q 108 132 100 128 Q 92 132 85 120 Z" fill="#3b2f4a"/>
+    <!-- Sweat drop on temple -->
+    <path d="M 134 74 C 130 82, 130 88, 134 90 C 138 88, 138 82, 134 74 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+  <!-- Hands raised in fright -->
+  <circle cx="54" cy="134" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="134" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tremble shake lines -->
+  <path d="M 32 84 Q 26 96 32 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 168 84 Q 174 96 168 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

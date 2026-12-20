@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0ea"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#edd0c4"/>
+  <!-- Wide pasta bowl -->
+  <path d="M 26 112 C 26 164, 174 164, 174 112 Z" fill="#63b8a8" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="112" rx="74" ry="26" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Creamy saffron risotto mound -->
+  <path d="M 38 112 C 44 82, 156 82, 162 112 C 148 128, 52 128, 38 112 Z" fill="#ffe38a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rice grain speckles -->
+  <ellipse cx="64" cy="110" rx="4" ry="2" fill="#e6b84c"/>
+  <ellipse cx="88" cy="116" rx="4" ry="2" fill="#e6b84c"/>
+  <ellipse cx="116" cy="114" rx="4" ry="2" fill="#e6b84c"/>
+  <ellipse cx="138" cy="108" rx="4" ry="2" fill="#e6b84c"/>
+  <ellipse cx="102" cy="100" rx="4" ry="2" fill="#e6b84c"/>
+  <!-- Mushroom slices -->
+  <path d="M 68 98 C 66 86, 86 86, 84 98 L 78 104 L 72 104 Z" fill="#b57a4e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 114 96 C 112 84, 132 84, 130 96 L 124 102 L 118 102 Z" fill="#b57a4e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Green peas -->
+  <circle cx="94" cy="106" r="5" fill="#52b755" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="108" cy="108" r="5" fill="#52b755" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="80" cy="112" r="4.5" fill="#52b755" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Parsley & steam -->
+  <path d="M 98 92 Q 92 78 104 76 Q 112 84 98 92 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 80 68 C 76 58, 86 50, 82 40" fill="none" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 122 66 C 118 56, 128 48, 124 38" fill="none" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

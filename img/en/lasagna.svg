@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f8eb"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#d2e4c8"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="148" rx="70" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="52" ry="14" fill="#edf4fa"/>
+  <!-- Lasagna block -->
+  <path d="M 46 90 L 106 116 L 106 154 L 46 128 Z" fill="#e04134" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 106 116 L 154 90 L 154 128 L 106 154 Z" fill="#c73226" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Wavy pasta sheets & ricotta layers -->
+  <path d="M 48 118 Q 62 128 76 128 T 104 142" fill="none" stroke="#ffd257" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 48 104 Q 62 114 76 114 T 104 128" fill="none" stroke="#fff7df" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 108 142 Q 122 132 134 132 T 152 118" fill="none" stroke="#f0be42" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 108 128 Q 122 118 134 118 T 152 104" fill="none" stroke="#f5ebd1" stroke-width="5" stroke-linecap="round"/>
+  <!-- Melted bubbling cheese blanket top & drips -->
+  <path d="M 44 90 L 94 66 L 156 90 L 146 106 C 140 116, 132 102, 124 114 C 116 124, 110 114, 106 122 C 98 126, 92 110, 82 116 C 72 122, 64 104, 52 108 Z" fill="#ffd257" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Golden toasted cheese spots -->
+  <ellipse cx="86" cy="86" rx="7" ry="4" fill="#d9822b"/>
+  <ellipse cx="118" cy="88" rx="6" ry="3.5" fill="#d9822b"/>
+  <ellipse cx="102" cy="98" rx="5" ry="3" fill="#d9822b"/>
+  <!-- Fresh green basil leaves on top -->
+  <path d="M 98 84 Q 82 68 96 60 Q 108 68 98 84 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 102 84 Q 116 68 124 78 Q 114 90 102 84 Z" fill="#3aa84d" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

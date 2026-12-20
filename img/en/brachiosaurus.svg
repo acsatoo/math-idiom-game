@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8e6"/>
+  <ellipse cx="100" cy="174" rx="66" ry="10" fill="#cbeac2"/>
+  <!-- long tapering tail -->
+  <path d="M68 140 Q32 146 22 126 Q38 134 72 126 Z" fill="#5da9f0" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- back legs (shorter) & front legs (taller classic brachiosaurus stance!) -->
+  <rect x="64" y="144" width="15" height="26" rx="6" fill="#468fd4" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="108" y="138" width="16" height="32" rx="6" fill="#468fd4" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="80" y="146" width="15" height="26" rx="6" fill="#5da9f0" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="122" y="138" width="16" height="34" rx="6" fill="#5da9f0" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- sloping body + towering super-long neck -->
+  <path d="M60 132 Q62 108 102 104 Q112 64 114 34 L132 38 Q132 80 138 122 Q138 148 100 148 Q64 150 60 132 Z" fill="#6cb6f7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cute spots on back -->
+  <circle cx="88" cy="120" r="6" fill="#3f82c4"/>
+  <circle cx="104" cy="126" r="4.5" fill="#3f82c4"/>
+  <circle cx="122" cy="84" r="4" fill="#3f82c4"/>
+  <!-- small crested brachiosaurus head high up! -->
+  <path d="M110 34 Q116 18 134 22 L156 30 Q162 40 150 46 L118 46 Z" fill="#6cb6f7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cute green leaf snack -->
+  <path d="M154 40 Q172 34 176 46 Q164 52 154 40 Z" fill="#5cc264" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- eye, cheek & smile -->
+  <circle cx="132" cy="30" r="5" fill="#3b2f4a"/>
+  <circle cx="133.5" cy="28.5" r="1.8" fill="#ffffff"/>
+  <ellipse cx="126" cy="39" rx="4.5" ry="2.6" fill="#ff8fab" opacity="0.75"/>
+  <path d="M142 40 Q150 43 155 38" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

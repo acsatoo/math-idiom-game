@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f7f0ff"/>
+  <ellipse cx="100" cy="172" rx="68" ry="10" fill="#dfd0f5"/>
+  <!-- iconic heavy bony club tail! -->
+  <path d="M56 132 L28 124" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M56 132 L28 124" fill="none" stroke="#5db888" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="26" cy="122" rx="13" ry="11" fill="#e8b85b" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- sturdy squat legs -->
+  <rect x="64" y="140" width="16" height="26" rx="6" fill="#46996d" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="116" y="140" width="16" height="26" rx="6" fill="#46996d" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="82" y="142" width="16" height="26" rx="6" fill="#5db888" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="130" y="142" width="15" height="24" rx="6" fill="#5db888" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- armored spiky shell back -->
+  <polygon points="62,102 52,86 72,92" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="84,92 82,72 98,86" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="108,90 114,72 124,90" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M50 130 Q54 88 98 86 Q140 86 146 126 Q144 150 98 150 Q52 150 50 130 Z" fill="#5db888" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- armor plates on body -->
+  <ellipse cx="82" cy="116" rx="10" ry="6" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="110" cy="114" rx="11" ry="6" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="96" cy="132" rx="10" ry="5.5" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- horned head -->
+  <polygon points="140,104 134,88 150,96" fill="#e8b85b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M134 114 Q146 98 168 106 Q180 116 172 134 L138 134 Z" fill="#6cc997" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- eye, cheek & cute smile -->
+  <circle cx="156" cy="114" r="5.5" fill="#3b2f4a"/>
+  <circle cx="157.5" cy="112.5" r="2" fill="#ffffff"/>
+  <ellipse cx="150" cy="124" rx="5" ry="3" fill="#ff8fab" opacity="0.75"/>
+  <path d="M160 126 Q168 129 174 124" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

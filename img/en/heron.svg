@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f7f5"/>
+  <!-- Shallow water ripple -->
+  <ellipse cx="98" cy="172" rx="64" ry="10" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Reeds -->
+  <path d="M156 172 Q160 132 152 106 M166 172 Q172 140 176 116" fill="none" stroke="#52b788" stroke-width="4" stroke-linecap="round"/>
+  <!-- Long thin stilt legs -->
+  <path d="M92 126 L90 170 M106 126 L112 150 L98 156" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Graceful S-curved neck -->
+  <path d="M84 106 Q62 84 78 62 Q90 46 84 38" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 106 Q62 84 78 62 Q90 46 84 38" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sleek blue-grey body & tail -->
+  <path d="M74 104 Q102 88 136 110 Q148 122 134 132 Q96 138 74 118 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Folded wing -->
+  <path d="M92 102 Q124 98 142 122 Q118 132 90 118 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & trailing dark crest plume -->
+  <path d="M90 32 Q114 28 126 38 Q112 40 94 40 Z" fill="#3b2f4a"/>
+  <circle cx="84" cy="40" r="14" fill="#f8fafc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long sharp yellow dagger beak -->
+  <polygon points="71,36 28,42 71,46" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="80" cy="38" r="3.6" fill="#3b2f4a"/>
+  <circle cx="79" cy="37" r="1.2" fill="#ffffff"/>
+</svg>

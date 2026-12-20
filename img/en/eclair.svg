@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf2"/>
+  <ellipse cx="100" cy="164" rx="68" ry="13" fill="#cbead9"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="144" rx="74" ry="24" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="144" rx="56" ry="15" fill="#edf4fa"/>
+  <!-- Pastry bottom -->
+  <rect x="34" y="88" width="132" height="48" rx="24" fill="#e6a84c" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Vanilla cream filling peeking out -->
+  <path d="M 40 112 Q 60 119 80 112 T 120 112 T 160 112" fill="none" stroke="#fff4cc" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 40 112 Q 60 119 80 112 T 120 112 T 160 112" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Glossy chocolate glaze top -->
+  <path d="M 36 102 C 36 74, 164 74, 164 102 C 154 108, 144 98, 134 105 C 122 110, 112 98, 100 105 C 88 110, 78 98, 66 105 C 54 110, 44 100, 36 102 Z" fill="#4f2718" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy glaze shine -->
+  <path d="M 52 88 C 76 80, 116 80, 144 86" fill="none" stroke="#8c523b" stroke-width="5" stroke-linecap="round"/>
+  <!-- White icing squiggle -->
+  <path d="M 54 94 Q 64 84 74 94 T 94 94 T 114 94 T 134 94 T 148 92" fill="none" stroke="#fff7e6" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cute sprinkles -->
+  <circle cx="72" cy="84" r="2.5" fill="#ff7597"/>
+  <circle cx="104" cy="83" r="2.5" fill="#ffd32a"/>
+  <circle cx="132" cy="85" r="2.5" fill="#70d6ff"/>
+</svg>

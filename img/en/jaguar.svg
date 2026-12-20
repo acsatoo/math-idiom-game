@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7fae8"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#c3ecc7"/>
+  <!-- curled tail -->
+  <path d="M136 156 Q174 156 170 120" fill="none" stroke="#3b2f4a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M136 156 Q174 156 170 120" fill="none" stroke="#f7a828" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="170" cy="120" r="4" fill="#3b2f4a"/>
+  <!-- sturdy jaguar body -->
+  <ellipse cx="100" cy="146" rx="40" ry="32" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="150" rx="20" ry="20" fill="#fff3d6"/>
+  <!-- unmistakable jaguar rosettes (rings with center dots!) -->
+  <circle cx="72" cy="142" r="6" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="6 3"/>
+  <circle cx="72" cy="142" r="2" fill="#3b2f4a"/>
+  <circle cx="128" cy="142" r="6" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="6 3"/>
+  <circle cx="128" cy="142" r="2" fill="#3b2f4a"/>
+  <circle cx="76" cy="160" r="5" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-dasharray="5 3"/>
+  <circle cx="124" cy="160" r="5" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-dasharray="5 3"/>
+  <!-- round ears -->
+  <circle cx="62" cy="52" r="14" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="62" cy="52" r="7" fill="#fff3d6"/>
+  <circle cx="138" cy="52" r="14" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="138" cy="52" r="7" fill="#fff3d6"/>
+  <!-- broad jaguar head -->
+  <ellipse cx="100" cy="84" rx="44" ry="36" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- forehead rosettes -->
+  <circle cx="100" cy="58" r="4.5" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-dasharray="4 2.5"/>
+  <circle cx="84" cy="62" r="4" fill="#3b2f4a"/>
+  <circle cx="116" cy="62" r="4" fill="#3b2f4a"/>
+  <!-- cream muzzle -->
+  <ellipse cx="100" cy="98" rx="22" ry="15" fill="#fff3d6"/>
+  <!-- eyes -->
+  <circle cx="80" cy="78" r="6" fill="#3b2f4a"/>
+  <circle cx="78.5" cy="76" r="2.2" fill="#ffffff"/>
+  <circle cx="120" cy="78" r="6" fill="#3b2f4a"/>
+  <circle cx="118.5" cy="76" r="2.2" fill="#ffffff"/>
+  <ellipse cx="68" cy="88" rx="5.5" ry="3.2" fill="#ff7396" opacity="0.65"/>
+  <ellipse cx="132" cy="88" rx="5.5" ry="3.2" fill="#ff7396" opacity="0.65"/>
+  <!-- pink nose, smile & whiskers -->
+  <polygon points="93,89 107,89 100,97" fill="#ff7396" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M89 101 Q95 107 100 100 Q105 107 111 101" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 96 L54 93 M74 102 L55 105 M126 96 L146 93 M126 102 L145 105" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- paws -->
+  <ellipse cx="76" cy="172" rx="14" ry="8" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="124" cy="172" rx="14" ry="8" fill="#f7a828" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

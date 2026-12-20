@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2eb"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#f0d2c2"/>
+  <!-- Stem & leaf -->
+  <path d="M 80 56 C 78 40 84 28 94 24" fill="none" stroke="#20bf6b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 80 56 C 78 40 84 28 94 24" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 84 42 C 102 26 130 30 132 46 C 118 58 96 54 84 42 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole deep purple passionfruit -->
+  <circle cx="80" cy="110" r="46" fill="#8e44ad" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 106 74 C 118 88 122 114 114 134 C 106 146 92 152 80 154 C 102 148 114 130 114 106 C 114 90 110 80 106 74 Z" fill="#6c2c87"/>
+  <circle cx="80" cy="110" r="46" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="88" rx="8" ry="14" transform="rotate(-28 56 88)" fill="#c98ae6" opacity="0.75"/>
+  <!-- Cut half in front -->
+  <circle cx="132" cy="128" r="38" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="128" r="31" fill="#fff0f5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="128" r="24" fill="#ffa502"/>
+  <!-- Seeds -->
+  <ellipse cx="122" cy="118" rx="3" ry="4" transform="rotate(-20 122 118)" fill="#3b2f4a"/>
+  <ellipse cx="136" cy="115" rx="3" ry="4" transform="rotate(15 136 115)" fill="#3b2f4a"/>
+  <ellipse cx="144" cy="126" rx="3" ry="4" transform="rotate(40 144 126)" fill="#3b2f4a"/>
+  <ellipse cx="138" cy="140" rx="3" ry="4" transform="rotate(-15 138 140)" fill="#3b2f4a"/>
+  <ellipse cx="122" cy="138" rx="3" ry="4" transform="rotate(20 122 138)" fill="#3b2f4a"/>
+  <ellipse cx="118" cy="128" rx="3" ry="4" fill="#3b2f4a"/>
+  <ellipse cx="131" cy="128" rx="3" ry="4" transform="rotate(10 131 128)" fill="#3b2f4a"/>
+  <circle cx="126" cy="122" r="2" fill="#ffd32a"/>
+  <circle cx="138" cy="132" r="2" fill="#ffd32a"/>
+</svg>

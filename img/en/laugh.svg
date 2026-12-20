@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef08a"/>
+
+  <!-- Laughter burst lines around head -->
+  <path d="M 40 60 L 54 66 M 36 82 L 50 82 M 160 60 L 146 66 M 164 82 L 150 82" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Kid torso -->
+  <path d="M 52 184 Q 58 124 100 124 Q 142 124 148 184 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hands holding belly laughing -->
+  <path d="M 60 156 Q 76 164 88 158" fill="none" stroke="#ffd5b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 60 156 Q 76 164 88 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 140 156 Q 124 164 112 158" fill="none" stroke="#ffd5b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 140 156 Q 124 164 112 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="80" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 72 Q 74 42 100 44 Q 126 42 132 72 Q 116 56 100 60 Q 84 56 68 72 Z" fill="#c2410c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Squeezed-shut laughing ^ ^ eyes -->
+  <path d="M 80 78 Q 86 70 92 78" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 78 Q 114 70 120 78" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="76" cy="88" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.8"/>
+  <ellipse cx="124" cy="88" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.8"/>
+  <!-- Big wide open laughing mouth -->
+  <path d="M 82 90 Q 100 116 118 90 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 91 L 112 91" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="101" rx="7" ry="4" fill="#fb7185"/>
+  <!-- Happy tears -->
+  <circle cx="71" cy="82" r="3" fill="#38bdf8"/>
+  <circle cx="129" cy="82" r="3" fill="#38bdf8"/>
+
+</svg>

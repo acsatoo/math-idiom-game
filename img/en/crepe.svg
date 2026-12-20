@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4eeff"/>
+  <ellipse cx="100" cy="166" rx="68" ry="13" fill="#ded0f5"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="148" rx="70" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="148" rx="52" ry="14" fill="#eef3fa"/>
+  <!-- Whipped cream & berries peeking from crepe pocket -->
+  <path d="M 52 104 C 46 86, 70 80, 78 90 C 86 76, 114 76, 120 90 C 132 82, 152 92, 146 108 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="74" cy="86" r="10" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="122" cy="86" r="10" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="98" cy="76" r="8" fill="#4361ee" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="110" cy="96" r="7" fill="#4361ee" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Crepe back fold -->
+  <path d="M 42 104 L 100 156 L 158 104 Q 100 116 42 104 Z" fill="#e6ae53" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crepe left & right folded flaps -->
+  <path d="M 42 104 L 100 156 L 128 112 Q 82 122 42 104 Z" fill="#f5c973" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 158 104 L 100 156 L 112 114 Q 138 116 158 104 Z" fill="#f0bd60" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crepe golden toasted spots -->
+  <circle cx="80" cy="126" r="3" fill="#c98834"/>
+  <circle cx="102" cy="138" r="2.5" fill="#c98834"/>
+  <circle cx="128" cy="124" r="3" fill="#c98834"/>
+  <!-- Chocolate drizzle across crepe -->
+  <path d="M 64 114 Q 82 126 100 122 T 134 118" fill="none" stroke="#592e1e" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Mint leaf -->
+  <path d="M 88 70 Q 76 58 92 54 Q 102 62 88 70 Z" fill="#46c25b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

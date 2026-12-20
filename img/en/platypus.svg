@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f7f2"/>
+  <ellipse cx="100" cy="170" rx="68" ry="12" fill="#a8e3d9"/>
+  <!-- wide flat beaver-like tail -->
+  <ellipse cx="42" cy="134" rx="24" ry="12" transform="rotate(-14 42 134)" fill="#8c5a3c" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M26 136 L52 130 M32 140 L54 135" fill="none" stroke="#6b422b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- plump furry body -->
+  <ellipse cx="96" cy="126" rx="42" ry="30" fill="#a66d46" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="98" cy="134" rx="26" ry="18" fill="#d9a47c"/>
+  <!-- webbed feet -->
+  <path d="M62 152 L50 166 L66 164 L74 168 L78 152 Z" fill="#5e768c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M114 152 L112 168 L124 164 L136 166 L128 152 Z" fill="#5e768c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- head -->
+  <ellipse cx="128" cy="96" rx="28" ry="24" fill="#a66d46" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- unmistakable wide flat slate-blue duck bill! -->
+  <path d="M142 94 Q178 90 182 106 Q182 122 144 118 Q134 114 138 100 Z" fill="#67829c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="164" cy="100" r="2" fill="#3b2f4a"/>
+  <circle cx="172" cy="101" r="2" fill="#3b2f4a"/>
+  <path d="M146 112 Q162 116 176 110" fill="none" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- cute eye & rosy cheek -->
+  <circle cx="126" cy="88" r="5.5" fill="#3b2f4a"/>
+  <circle cx="127.5" cy="86.5" r="2" fill="#ffffff"/>
+  <ellipse cx="118" cy="100" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.75"/>
+</svg>

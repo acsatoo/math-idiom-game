@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef6e2"/>
+  <ellipse cx="100" cy="172" rx="56" ry="10" fill="#f2deb2"/>
+  <!-- bushy upright tail with dark stripe -->
+  <path d="M126 148 Q170 144 166 96 Q162 70 142 78 Q128 84 134 110 Q138 126 122 136 Z" fill="#c96f32" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M156 122 Q160 98 148 86" fill="none" stroke="#4f2d1b" stroke-width="6" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="94" cy="134" rx="34" ry="30" fill="#d97d3a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- bold chipmunk back stripes -->
+  <path d="M108 110 Q122 126 116 148" fill="none" stroke="#4f2d1b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114 112 Q128 126 122 146" fill="none" stroke="#fff3db" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 116 Q132 128 126 144" fill="none" stroke="#4f2d1b" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="86" cy="138" rx="18" ry="20" fill="#fff3db"/>
+  <!-- rounded ears -->
+  <ellipse cx="74" cy="54" rx="10" ry="13" transform="rotate(-15 74 54)" fill="#d97d3a" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="118" cy="54" rx="10" ry="13" transform="rotate(15 118 54)" fill="#d97d3a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- head with chubby cheeks -->
+  <path d="M62 84 Q62 56 96 56 Q130 56 130 84 Q134 106 112 110 L80 110 Q58 106 62 84 Z" fill="#d97d3a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- puffy cream cheeks -->
+  <circle cx="75" cy="96" r="12" fill="#fff3db" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="117" cy="96" r="12" fill="#fff3db" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- face stripes (classic chipmunk look) -->
+  <path d="M66 76 L80 80 M66 84 L78 86 M126 76 L112 80 M126 84 L114 86" fill="none" stroke="#4f2d1b" stroke-width="4" stroke-linecap="round"/>
+  <!-- cute eyes & pink nose -->
+  <circle cx="82" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="80.5" cy="76.5" r="2" fill="#ffffff"/>
+  <circle cx="110" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="108.5" cy="76.5" r="2" fill="#ffffff"/>
+  <ellipse cx="96" cy="88" rx="5" ry="3.8" fill="#ff7396" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M89 96 Q96 102 103 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- little acorn held in paws -->
+  <ellipse cx="96" cy="144" rx="10" ry="12" fill="#c98838" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M84 138 Q96 128 108 138 Z" fill="#6b4423" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="83" cy="140" rx="6" ry="5" fill="#d97d3a" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="109" cy="140" rx="6" ry="5" fill="#d97d3a" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="78" cy="166" rx="11" ry="6" fill="#d97d3a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="112" cy="166" rx="11" ry="6" fill="#d97d3a" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

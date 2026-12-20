@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#ffeef6"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#f472b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-6 100 98)">
+    <circle cx="55" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="100" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="98" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 86 Q 76 62 100 70 Q 124 62 144 86 Q 138 46 100 46 Q 62 46 56 86 Z" fill="#6b3e26" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bashful curved brows -->
+    <path d="M 70 82 Q 80 77 90 82" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 110 82 Q 120 77 130 82" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Side-glancing shy eyes -->
+    <circle cx="80" cy="96" r="6" fill="#3b2f4a"/>
+    <circle cx="116" cy="96" r="6" fill="#3b2f4a"/>
+    <circle cx="78" cy="94" r="2.2" fill="#ffffff"/>
+    <circle cx="114" cy="94" r="2.2" fill="#ffffff"/>
+    <!-- Big glowing rosy blush cheeks -->
+    <ellipse cx="68" cy="110" rx="11" ry="6.5" fill="#ff7597" opacity="0.85"/>
+    <ellipse cx="132" cy="110" rx="11" ry="6.5" fill="#ff7597" opacity="0.85"/>
+    <line x1="63" y1="112" x2="67" y2="107" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <line x1="69" y1="112" x2="73" y2="107" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <line x1="127" y1="112" x2="131" y2="107" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <line x1="133" y1="112" x2="137" y2="107" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <!-- Tiny sweet smile -->
+    <path d="M 92 117 Q 100 123 108 117" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Hands tucked shyly up near chin -->
+  <circle cx="74" cy="138" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="138" r="11" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating pink heart -->
+  <path d="M 156 54 C 156 46, 166 44, 168 52 C 170 44, 180 46, 180 54 C 180 62, 168 70, 168 70 C 168 70, 156 62, 156 54 Z" fill="#fb7185" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

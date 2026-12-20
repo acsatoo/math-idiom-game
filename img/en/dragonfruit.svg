@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#f0dfb8"/>
+  <!-- Back scales/fins on whole dragonfruit -->
+  <path d="M 44 74 C 30 56 32 38 48 44 C 50 56 54 64 60 66 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 44 C 78 24 94 20 98 34 C 94 42 94 48 92 52 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 58 C 128 40 144 46 138 62 C 130 66 122 68 116 70 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole dragonfruit body -->
+  <ellipse cx="82" cy="108" rx="44" ry="56" transform="rotate(-8 82 108)" fill="#ff3f8e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42 104 C 32 94 26 78 36 74 C 44 82 48 92 52 102" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 134 C 34 132 28 120 38 114 C 46 120 52 126 56 132" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 82 C 74 70 84 68 92 78" fill="none" stroke="#ff85b8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 62 114 C 70 104 82 104 88 114" fill="none" stroke="#ff85b8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cut dragonfruit half in front -->
+  <ellipse cx="130" cy="128" rx="40" ry="44" transform="rotate(10 130 128)" fill="#ff3f8e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 96 C 170 84 180 94 170 108" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130" cy="128" rx="31" ry="35" transform="rotate(10 130 128)" fill="#fffdf9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black seeds -->
+  <circle cx="122" cy="112" r="2.5" fill="#3b2f4a"/>
+  <circle cx="138" cy="114" r="2.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="128" r="2.5" fill="#3b2f4a"/>
+  <circle cx="130" cy="126" r="2.5" fill="#3b2f4a"/>
+  <circle cx="144" cy="130" r="2.5" fill="#3b2f4a"/>
+  <circle cx="122" cy="142" r="2.5" fill="#3b2f4a"/>
+  <circle cx="136" cy="145" r="2.5" fill="#3b2f4a"/>
+  <circle cx="148" cy="118" r="2.2" fill="#3b2f4a"/>
+  <circle cx="114" cy="140" r="2.2" fill="#3b2f4a"/>
+</svg>

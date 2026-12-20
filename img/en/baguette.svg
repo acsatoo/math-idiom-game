@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f4ff"/>
+  <ellipse cx="100" cy="168" rx="64" ry="12" fill="#c7e0f5"/>
+  <!-- Back baguette -->
+  <g transform="rotate(-38 92 94)">
+    <rect x="26" y="72" width="136" height="38" rx="19" fill="#dfa042" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M 48 80 Q 60 88 54 98 M 78 80 Q 90 88 84 98 M 108 80 Q 120 88 114 98 M 134 82 Q 142 88 138 96" fill="none" stroke="#fff0c2" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <!-- Front baguette -->
+  <g transform="rotate(-38 112 110)">
+    <rect x="40" y="92" width="138" height="40" rx="20" fill="#edb353" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M 58 98 Q 100 94 148 98" fill="none" stroke="#ffd885" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 62 100 Q 74 109 68 120 M 92 100 Q 104 109 98 120 M 122 100 Q 134 109 128 120 M 148 102 Q 156 109 152 118" fill="none" stroke="#fff3cf" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <!-- Cute bakery paper sleeve around bottom -->
+  <path d="M 46 116 L 106 162 L 62 174 L 30 144 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 56 124 L 40 154 M 74 138 L 54 166 M 92 152 L 74 170" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <circle cx="152" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="48" cy="60" r="3" fill="#ff7597"/>
+</svg>

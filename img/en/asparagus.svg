@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e2"/>
+  <ellipse cx="100" cy="172" rx="52" ry="9" fill="#eddcb0"/>
+  <!-- 4 asparagus stalks -->
+  <path d="M 62 162 L 68 58 C 70 46 76 42 80 58 L 78 162 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 162 L 118 58 C 120 46 126 42 130 58 L 138 162 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 164 L 84 48 C 88 34 96 34 98 48 L 96 164 Z" fill="#58b847" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 164 L 104 44 C 108 30 116 30 118 44 L 118 164 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spear tips & triangular scale bracts -->
+  <path d="M 67 60 C 70 40 78 40 80 60 L 74 56 Z" fill="#5f4b8b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 83 52 C 88 30 96 30 98 52 L 90 48 Z" fill="#5f4b8b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 103 48 C 108 26 116 26 118 48 L 110 44 Z" fill="#5f4b8b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 60 C 121 40 129 40 131 60 L 124 56 Z" fill="#5f4b8b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 67 74 L 74 68 L 79 74 M 84 68 L 91 62 L 97 68 M 104 66 L 111 60 L 117 66 M 119 76 L 126 70 L 132 76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute red ribbon tying bundle -->
+  <rect x="62" y="114" width="76" height="14" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 118 C 84 102 72 108 78 120 C 84 126 94 124 98 120 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 118 C 116 102 128 108 122 120 C 116 126 106 124 102 120 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="121" r="6" fill="#ff8b94" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

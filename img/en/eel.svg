@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ddf6f2"/>
+  <!-- Bubbles -->
+  <circle cx="38" cy="54" r="5.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="52" cy="38" r="3.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Wavy dorsal fin ridge along back -->
+  <path d="M74 68 Q94 48 112 68 Q134 90 156 80 Q174 72 178 96 Q162 122 142 114 Q112 102 92 126 Q72 148 48 124" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sinuous curvy eel body -->
+  <path d="M46 94 Q68 62 94 84 Q120 106 144 92 Q166 80 170 104 Q166 128 138 118 Q108 106 86 128 Q62 148 42 116 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute spots along eel body -->
+  <circle cx="96" cy="94" r="4" fill="#cbf3f0"/>
+  <circle cx="118" cy="102" r="4.5" fill="#cbf3f0"/>
+  <circle cx="146" cy="102" r="3.8" fill="#cbf3f0"/>
+  <!-- Cute rounded eel head -->
+  <circle cx="54" cy="96" r="20" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye, rosy cheek & happy smile -->
+  <circle cx="48" cy="90" r="4.8" fill="#3b2f4a"/>
+  <circle cx="46.6" cy="88.6" r="1.7" fill="#ffffff"/>
+  <ellipse cx="56" cy="99" rx="5" ry="3" fill="#ff9ebb" opacity="0.85"/>
+  <path d="M38 102 Q48 110 58 102" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

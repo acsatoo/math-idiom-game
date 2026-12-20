@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#ffe6e6"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="55" cy="100" r="10" fill="#ffcab0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145" cy="100" r="10" fill="#ffcab0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="98" r="45" fill="#ffcab0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 56 86 Q 76 62 100 70 Q 124 62 144 86 Q 138 46 100 46 Q 62 46 56 86 Z" fill="#3b271c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Flushed cheeks -->
+    <ellipse cx="70" cy="108" rx="9" ry="6" fill="#ff5a67" opacity="0.75"/>
+    <ellipse cx="130" cy="108" rx="9" ry="6" fill="#ff5a67" opacity="0.75"/>
+    <!-- Furrowed V-brows -->
+    <path d="M 68 80 L 90 90" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 132 80 L 110 90" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fierce eyes -->
+    <circle cx="82" cy="97" r="5" fill="#3b2f4a"/>
+    <circle cx="118" cy="97" r="5" fill="#3b2f4a"/>
+    <circle cx="81" cy="95.5" r="1.8" fill="#ffffff"/>
+    <circle cx="117" cy="95.5" r="1.8" fill="#ffffff"/>
+    <!-- Grumpy frown -->
+    <path d="M 82 122 Q 100 108 118 122" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Steam puffs shooting out both sides -->
+  <path d="M 48 90 C 32 84, 22 68, 34 58 C 44 50, 54 62, 46 72" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="48" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 152 90 C 168 84, 178 68, 166 58 C 156 50, 146 62, 154 72" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="48" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clenched fists -->
+  <circle cx="52" cy="158" r="11" fill="#ffcab0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="158" r="11" fill="#ffcab0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

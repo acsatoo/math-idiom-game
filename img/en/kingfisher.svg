@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#def7f9"/>
+  <!-- Branch over water -->
+  <path d="M36 150 Q104 142 172 152" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M36 150 Q104 142 172 152" fill="none" stroke="#8d5b4c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Water splash below -->
+  <path d="M40 174 Q72 164 104 174 Q136 184 166 174" fill="none" stroke="#4cc9f0" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Short stubby blue tail -->
+  <polygon points="120,122 146,136 138,146 112,132" fill="#0077b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Orange feet -->
+  <path d="M92 134 L92 146 M108 134 L108 146" fill="none" stroke="#ff7b00" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Bright fiery orange belly -->
+  <ellipse cx="98" cy="108" rx="30" ry="29" fill="#ff7b00" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White throat patch -->
+  <path d="M74 82 Q88 78 96 90 Q86 98 72 94 Z" fill="#ffffff"/>
+  <!-- Electric blue wing -->
+  <path d="M102 90 Q134 90 134 124 Q114 134 98 120 Q94 102 102 90 Z" fill="#0096c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oversized kingfisher blue head -->
+  <circle cx="90" cy="64" r="25" fill="#0096c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Orange cheek patch -->
+  <ellipse cx="96" cy="70" rx="8" ry="6" fill="#ff7b00"/>
+  <!-- Long straight dark dagger beak -->
+  <polygon points="68,58 22,64 68,72" fill="#334155" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye -->
+  <circle cx="80" cy="60" r="4.5" fill="#3b2f4a"/>
+  <circle cx="78.6" cy="58.6" r="1.6" fill="#ffffff"/>
+</svg>

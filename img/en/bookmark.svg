@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf6ec"/>
+  <ellipse cx="100" cy="176" rx="54" ry="8" fill="#ede0cb"/>
+  <circle cx="36" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="48" r="4" fill="#4ecdc4"/>
+  <!-- Cozy closed book base -->
+  <rect x="44" y="92" width="112" height="76" rx="10" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="92" width="22" height="76" rx="6" fill="#38b6ad" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Book pages edge at top -->
+  <path d="M66 92 L150 92 L150 104 L66 104 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribbon bookmark tucked into book -->
+  <path d="M84 44 L128 44 L128 148 L106 132 L84 148 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative star & stripe on bookmark -->
+  <polygon points="106,68 110,77 120,78 112,84 114,94 106,89 98,94 100,84 92,78 102,77" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="110" x2="120" y2="110" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top punched hole & golden tassel cord -->
+  <circle cx="106" cy="54" r="4.5" fill="#fdf6ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 50 C106 32, 134 26, 144 44" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M144 44 L138 62 L150 62 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

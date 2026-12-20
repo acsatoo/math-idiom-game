@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5ebff"/>
+  <ellipse cx="100" cy="172" rx="56" ry="10" fill="#dfc7f7"/>
+  <!-- huge fluffy curled tail -->
+  <path d="M126 154 Q174 152 172 110 Q170 86 150 92 Q138 96 144 114 Q148 128 130 136 Z" fill="#9da7b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- plump round chinchilla body -->
+  <ellipse cx="96" cy="134" rx="40" ry="34" fill="#b4bece" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="94" cy="140" rx="24" ry="22" fill="#f2f5fa"/>
+  <!-- huge round pink-lined ears -->
+  <ellipse cx="64" cy="52" rx="18" ry="24" transform="rotate(-22 64 52)" fill="#b4bece" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="64" cy="54" rx="10" ry="15" transform="rotate(-22 64 54)" fill="#ffb5c5"/>
+  <ellipse cx="132" cy="52" rx="18" ry="24" transform="rotate(22 132 52)" fill="#b4bece" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="132" cy="54" rx="10" ry="15" transform="rotate(22 132 54)" fill="#ffb5c5"/>
+  <!-- round fluffy head -->
+  <ellipse cx="98" cy="88" rx="38" ry="32" fill="#c3ccd9" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- big sparkling dark eyes -->
+  <circle cx="80" cy="82" r="7" fill="#3b2f4a"/>
+  <circle cx="78" cy="79.5" r="2.5" fill="#ffffff"/>
+  <circle cx="116" cy="82" r="7" fill="#3b2f4a"/>
+  <circle cx="114" cy="79.5" r="2.5" fill="#ffffff"/>
+  <!-- rosy cheeks & pink nose -->
+  <ellipse cx="70" cy="94" rx="6" ry="3.5" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="126" cy="94" rx="6" ry="3.5" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="98" cy="93" rx="5.5" ry="4" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M90 101 Q98 107 106 101" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- long delicate whiskers -->
+  <path d="M74 94 L42 88 M74 100 L42 103 M122 94 L154 88 M122 100 L154 103" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- tiny paws & feet -->
+  <ellipse cx="82" cy="134" rx="7" ry="5" fill="#f7c8d2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="110" cy="134" rx="7" ry="5" fill="#f7c8d2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="76" cy="166" rx="12" ry="6" fill="#f7c8d2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="114" cy="166" rx="12" ry="6" fill="#f7c8d2" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

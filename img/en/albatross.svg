@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff2ff"/>
+  <!-- Soft ocean waves at bottom -->
+  <path d="M16 164 Q42 152 68 164 Q94 176 120 164 Q146 152 172 164 Q184 170 188 166" fill="none" stroke="#6ec6ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 178 Q52 168 80 178 Q108 188 136 178 Q162 168 182 178" fill="none" stroke="#9be0ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Far long narrow wing -->
+  <path d="M96 92 Q132 42 184 36 Q168 68 124 96 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 44 Q170 39 184 36 Q174 54 160 66 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail -->
+  <polygon points="122,108 158,122 148,132 114,118" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Streamlined white body -->
+  <path d="M56 102 Q84 82 128 102 Q138 118 112 126 Q72 132 54 114 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & neck -->
+  <circle cx="62" cy="96" r="18" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long hooked yellow seabird beak with tube ridge -->
+  <path d="M46 92 L20 96 Q16 104 24 108 L48 104 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 96 Q16 101 22 108 L29 102 Z" fill="#ff9f68" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="34" y1="94" x2="46" y2="94" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Near long sweeping wing -->
+  <path d="M88 104 Q112 120 156 146 Q116 144 74 118 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 128 Q144 139 156 146 Q138 145 120 138 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & rosy cheek -->
+  <circle cx="58" cy="92" r="4" fill="#3b2f4a"/>
+  <circle cx="56.8" cy="90.8" r="1.4" fill="#ffffff"/>
+  <ellipse cx="64" cy="101" rx="4.5" ry="2.8" fill="#ffb3c6" opacity="0.8"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebf5ff"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#c8dff5"/>
+  <!-- Woody cranberry sprig & small dark green oval leaves -->
+  <path d="M 46 114 C 78 90 120 62 154 34" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="74" cy="64" rx="10" ry="18" transform="rotate(-35 74 64)" fill="#218c54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="48" rx="10" ry="18" transform="rotate(-15 114 48)" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="152" cy="70" rx="10" ry="18" transform="rotate(42 152 70)" fill="#218c54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="48" cy="96" rx="9" ry="16" transform="rotate(-65 48 96)" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cluster of glossy ruby-red cranberries -->
+  <circle cx="88" cy="92" r="24" fill="#e82c4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="78" cy="82" rx="5" ry="8" transform="rotate(-25 78 82)" fill="#ff8b94"/>
+  <circle cx="130" cy="96" r="24" fill="#d9213f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="86" rx="5" ry="8" transform="rotate(-25 120 86)" fill="#ff8b94"/>
+  <circle cx="64" cy="134" r="25" fill="#ff3b5c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="54" cy="124" rx="5" ry="9" transform="rotate(-25 54 124)" fill="#ff9aa8"/>
+  <circle cx="106" cy="138" r="25" fill="#e82c4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="128" rx="5" ry="9" transform="rotate(-25 96 128)" fill="#ff8b94"/>
+  <!-- Cut cranberry half showing 4 pale air-pocket chambers -->
+  <circle cx="146" cy="138" r="23" fill="#e82c4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="138" r="17" fill="#fff0f3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="140" cy="132" r="3.5" fill="#ffb3c1"/>
+  <circle cx="152" cy="132" r="3.5" fill="#ffb3c1"/>
+  <circle cx="140" cy="144" r="3.5" fill="#ffb3c1"/>
+  <circle cx="152" cy="144" r="3.5" fill="#ffb3c1"/>
+</svg>

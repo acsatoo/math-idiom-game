@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf4ff"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#c6dcf5"/>
+  <!-- Fresh green almond leaves behind -->
+  <path d="M 96 64 C 82 40 54 34 46 48 C 56 66 78 68 96 64 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 64 C 118 40 146 34 154 48 C 144 66 122 68 104 64 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Almond 1 (vertical teardrop left) -->
+  <path d="M 74 52 C 52 72 42 104 46 128 C 50 152 68 162 84 158 C 102 154 110 134 106 110 C 102 86 90 66 74 52 Z" fill="#c98242" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 74 C 60 96 58 120 66 144" fill="none" stroke="#9c5d27" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 84 82 C 92 102 92 126 84 146" fill="none" stroke="#9c5d27" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="64" cy="96" rx="4" ry="9" transform="rotate(-10 64 96)" fill="#e8aa6b"/>
+  <!-- Almond 2 (angled right) -->
+  <path d="M 148 76 C 122 82 96 102 90 124 C 84 146 98 162 118 162 C 140 162 158 144 162 120 C 166 98 160 84 148 76 Z" fill="#d99654" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 94 C 126 106 114 122 108 144" fill="none" stroke="#9c5d27" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 150 112 C 144 128 134 142 122 152" fill="none" stroke="#9c5d27" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="122" cy="112" r="2.2" fill="#9c5d27"/>
+  <circle cx="136" cy="128" r="2.2" fill="#9c5d27"/>
+  <circle cx="76" cy="124" r="2.2" fill="#9c5d27"/>
+</svg>

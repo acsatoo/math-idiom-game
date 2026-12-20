@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe4e6"/>
+  <!-- Ground line -->
+  <line x1="20" y1="168" x2="180" y2="168" stroke="#fb7185" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <!-- Big heavy crate on right -->
+  <rect x="114" y="94" width="64" height="72" rx="8" fill="#e9c46a" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="118" y1="98" x2="174" y2="162" stroke="#b45309" stroke-width="4"/>
+  <line x1="174" y1="98" x2="118" y2="162" stroke="#b45309" stroke-width="4"/>
+  <!-- Kid leaning forward pushing -->
+  <line x1="48" y1="138" x2="28" y2="164" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="48" y1="138" x2="28" y2="164" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="68" y1="136" x2="72" y2="166" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="68" y1="136" x2="72" y2="166" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="26" cy="166" rx="10" ry="6" fill="#22c55e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="76" cy="166" rx="10" ry="6" fill="#22c55e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Leaning torso -->
+  <path d="M 42 138 L 68 98 L 92 110 L 66 144 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Head leaning forward -->
+  <circle cx="80" cy="74" r="24" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 56 70 Q 62 46 84 48 Q 102 48 104 70 Q 90 58 76 62 Q 66 60 56 70 Z" fill="#4b3621" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 80 71 L 87 75 L 80 79" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="84" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 78 89 Q 86 91 92 88" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arms pushing box -->
+  <line x1="80" y1="108" x2="112" y2="112" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="80" y1="108" x2="112" y2="112" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="76" y1="120" x2="112" y2="124" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="76" y1="120" x2="112" y2="124" stroke="#ffd5b8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Effort drops & forward motion arrow -->
+  <path d="M 60 44 Q 54 38 60 32 Q 66 38 60 44 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 130 74 L 164 74" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="172,74 160,67 160,81" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="28" fill="#fff4e5"/>
+  <path d="M 48 186 Q 54 138 100 138 Q 146 138 152 186 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 139 Q 100 152 118 139" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <circle cx="41" cy="110" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="131" cy="110" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="108" r="45" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 42 96 Q 62 72 86 80 Q 110 72 130 96 Q 124 56 86 56 Q 48 56 42 96 Z" fill="#6b3e26" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Eager shiny eyes -->
+    <circle cx="68" cy="102" r="6" fill="#3b2f4a"/>
+    <circle cx="104" cy="102" r="6" fill="#3b2f4a"/>
+    <circle cx="66" cy="99.5" r="2.2" fill="#ffffff"/>
+    <circle cx="102" cy="99.5" r="2.2" fill="#ffffff"/>
+    <ellipse cx="56" cy="116" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.7"/>
+    <ellipse cx="116" cy="116" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.7"/>
+    <!-- Happy mouth with licking tongue -->
+    <path d="M 70 122 Q 86 134 102 122" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 92 125 C 94 138, 108 136, 104 123 Z" fill="#ff6b8b" stroke="#3b2f4a" stroke-width="3"/>
+  </g>
+  <!-- Fork in hand -->
+  <rect x="29" y="146" width="6" height="38" rx="3" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 25 133 L 25 147 M 32 133 L 32 147 M 39 133 L 39 147 M 25 147 Q 32 152 39 147" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="32" cy="168" r="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Food thought bubble (pizza slice) -->
+  <circle cx="126" cy="76" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="136" cy="64" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="158" cy="40" rx="30" ry="24" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="146,32 174,36 154,56" fill="#fde047" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 145 31 Q 160 27 175 35" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="156" cy="40" r="3.5" fill="#ef4444"/>
+</svg>

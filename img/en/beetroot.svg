@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf0"/>
+  <ellipse cx="100" cy="174" rx="56" ry="9" fill="#c4e8d2"/>
+  <!-- Red-veined beet leaves -->
+  <path d="M 88 76 C 74 54 48 44 46 28 C 60 22 82 38 92 72 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 36 L 88 72" fill="none" stroke="#e84393" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 108 76 C 122 54 148 44 150 28 C 136 22 114 38 104 72 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 36 L 108 72" fill="none" stroke="#e84393" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 98 74 C 90 46 86 24 98 18 C 112 24 108 46 100 74 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 99 28 L 99 72" fill="none" stroke="#e84393" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Plump magenta-purple beetroot bulb with taproot -->
+  <path d="M 98 68 C 62 68 44 92 48 122 C 52 146 82 154 96 172 C 102 162 102 156 106 152 C 126 146 146 138 148 118 C 152 90 134 68 98 68 Z" fill="#b3246b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="98" rx="7" ry="13" transform="rotate(-20 70 98)" fill="#f368e0" opacity="0.55"/>
+  <!-- Concentric sliced beetroot piece in front -->
+  <circle cx="144" cy="140" r="28" fill="#8e1852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="140" r="21" fill="#e84393"/>
+  <circle cx="144" cy="140" r="13" fill="#ff9ff3"/>
+  <circle cx="144" cy="140" r="6" fill="#d63384"/>
+</svg>

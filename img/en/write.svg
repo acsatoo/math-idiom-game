@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3ebff"/>
+
+  <!-- Desk surface -->
+  <rect x="20" y="146" width="160" height="36" rx="10" fill="#e9d5ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kid behind desk -->
+  <path d="M 56 146 Q 62 104 100 104 Q 138 104 144 146 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="70" r="28" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72 66 Q 76 38 100 40 Q 124 38 128 66 Q 114 50 100 54 Q 86 50 72 66 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="91" cy="72" r="3.8" fill="#3b2f4a"/>
+  <circle cx="109" cy="72" r="3.8" fill="#3b2f4a"/>
+  <circle cx="89.8" cy="70.7" r="1.4" fill="#ffffff"/>
+  <circle cx="107.8" cy="70.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="84" cy="79" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="116" cy="79" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 93 83 Q 100 90 107 83" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Notebook paper on desk -->
+  <polygon points="56,136 132,136 144,174 44,174" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wavy scribble lines (no letters!) -->
+  <path d="M 62 146 Q 72 142 82 146 T 102 146" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 60 156 Q 70 152 80 156 T 104 156" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 58 166 Q 68 162 78 166" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left hand steadying paper -->
+  <circle cx="58" cy="148" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chunky Yellow Pencil -->
+  <polygon points="104,158 112,146 146,112 154,120 120,154" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="104,158 112,146 120,154" fill="#fde68a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="105" cy="157" r="2.2" fill="#3b2f4a"/>
+  <rect x="145" y="106" width="12" height="10" rx="3" transform="rotate(45 151 111)" fill="#f472b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right hand holding pencil -->
+  <circle cx="128" cy="138" r="9" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

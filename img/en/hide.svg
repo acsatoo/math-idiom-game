@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcfce7"/>
+  <!-- Big tree trunk on left -->
+  <path d="M 36 180 L 42 40 L 84 40 L 90 180 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 56 86 Q 64 114 58 148" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Kid peeking from behind the tree -->
+  <circle cx="104" cy="96" r="27" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 82 88 Q 92 66 114 68 Q 128 72 130 92 Q 116 78 102 82 Q 92 80 82 88 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Peeking eyes & cute grin -->
+  <circle cx="100" cy="96" r="4" fill="#3b2f4a"/>
+  <circle cx="118" cy="96" r="4" fill="#3b2f4a"/>
+  <circle cx="98.8" cy="94.5" r="1.4" fill="#ffffff"/>
+  <circle cx="116.8" cy="94.5" r="1.4" fill="#ffffff"/>
+  <ellipse cx="94" cy="105" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 102 108 Q 110 114 118 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hands gripping side of tree trunk -->
+  <ellipse cx="86" cy="126" rx="10" ry="7" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="86" cy="144" rx="10" ry="7" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Leafy bush in front bottom -->
+  <path d="M 84 180 C 78 158 96 146 112 154 C 122 140 144 142 150 156 C 166 154 176 168 168 180 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tree canopy top -->
+  <circle cx="54" cy="36" r="24" fill="#16a34a" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="88" cy="34" r="20" fill="#22c55e" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f9f0"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#c4ebd6"/>
+  <!-- Leaves on whole tangerine -->
+  <path d="M 88 56 C 98 32 128 28 136 42 C 124 58 102 58 88 56 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 52 L 126 42" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 84 56 C 70 38 48 38 44 50 C 56 62 72 60 84 56 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole round tangerine -->
+  <ellipse cx="84" cy="110" rx="48" ry="44" fill="#ff7f11" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 78 C 126 92 128 118 118 136 C 110 146 96 150 84 152 C 106 146 118 128 118 106 C 118 92 116 84 114 78 Z" fill="#e55d00"/>
+  <ellipse cx="84" cy="110" rx="48" ry="44" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Peel dimples & highlight -->
+  <ellipse cx="60" cy="90" rx="8" ry="13" transform="rotate(-24 60 90)" fill="#ffb366" opacity="0.8"/>
+  <circle cx="52" cy="114" r="2.2" fill="#c94b00"/>
+  <circle cx="64" cy="126" r="2.2" fill="#c94b00"/>
+  <circle cx="76" cy="118" r="2.2" fill="#c94b00"/>
+  <circle cx="94" cy="84" r="2.2" fill="#c94b00"/>
+  <!-- Peeled tangerine segment in front -->
+  <path d="M 104 148 C 116 120 146 112 168 128 C 166 154 134 170 104 148 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 146 C 124 126 146 122 160 132" fill="none" stroke="#fff3d6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 128 140 L 132 154 M 144 134 L 146 150" fill="none" stroke="#e56b00" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

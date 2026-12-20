@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeef0"/>
+  <ellipse cx="100" cy="170" rx="62" ry="11" fill="#f0cdd2"/>
+  <!-- Chopsticks lifting noodles -->
+  <line x1="122" y1="74" x2="174" y2="34" stroke="#8c5432" stroke-width="6" stroke-linecap="round"/>
+  <line x1="128" y1="82" x2="178" y2="48" stroke="#8c5432" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bowl foot & body -->
+  <rect x="78" y="154" width="44" height="12" rx="4" fill="#d63b4e" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 32 102 C 32 162, 168 162, 168 102 Z" fill="#e8485b" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 52 130 Q 100 144 148 130" fill="none" stroke="#ff96a3" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="102" rx="68" ry="22" fill="#fff7e6" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Broth -->
+  <ellipse cx="100" cy="103" rx="60" ry="17" fill="#f5a623"/>
+  <!-- Nori seaweed sheet at back -->
+  <polygon points="56,74 82,68 86,96 58,98" fill="#274736" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Soft-boiled egg half -->
+  <ellipse cx="128" cy="96" rx="16" ry="12" transform="rotate(-12 128 96)" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="128" cy="97" r="7" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Narutomaki pink swirl fishcake -->
+  <circle cx="72" cy="104" r="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 72 104 C 72 100, 77 100, 77 104 C 77 110, 67 110, 67 104 C 67 96, 80 96, 80 104" fill="none" stroke="#ff7597" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wavy golden ramen noodles -->
+  <path d="M 58 110 Q 72 102 86 112 T 114 112 T 136 108" fill="none" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 66 116 Q 82 108 98 116 T 128 114" fill="none" stroke="#ffea85" stroke-width="4" stroke-linecap="round"/>
+  <!-- Green scallions -->
+  <circle cx="96" cy="96" r="4" fill="#46c25b" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="106" cy="102" r="4" fill="#46c25b" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

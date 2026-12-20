@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e4"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#eed5b5"/>
+  <!-- Spiky green chestnut burr peeking behind -->
+  <path d="M 118 32 L 128 46 L 146 38 L 142 54 L 160 58 L 148 70 L 164 82 L 146 88 L 154 104 L 136 102 L 128 118 L 116 102 L 100 108 L 100 90 L 84 86 L 96 72 L 88 56 L 104 56 L 106 38 L 118 46 Z" fill="#88b04b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main plump glossy chestnut -->
+  <path d="M 90 48 C 94 42 100 42 104 48 C 122 68 138 92 138 116 C 138 146 118 162 96 162 C 74 162 54 146 54 116 C 54 92 70 68 90 48 Z" fill="#8b3e22" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fuzzy pointy tip -->
+  <path d="M 90 48 C 94 40 100 40 104 48 L 97 56 Z" fill="#e6c89c"/>
+  <!-- Iconic pale-tan broad base patch (hilum) -->
+  <path d="M 60 132 C 72 122 120 122 132 132 C 126 152 112 162 96 162 C 80 162 66 152 60 132 Z" fill="#e8c496" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy shine -->
+  <ellipse cx="74" cy="96" rx="7" ry="15" transform="rotate(18 74 96)" fill="#c96b45" opacity="0.75"/>
+  <!-- Smaller chestnut leaning right -->
+  <path d="M 140 94 C 144 88 148 88 152 94 C 164 108 174 126 172 142 C 170 158 156 166 142 166 C 128 166 116 156 118 140 C 120 124 128 108 140 94 Z" fill="#a34c2b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 93 C 145 87 149 87 152 93 L 147 99 Z" fill="#e6c89c"/>
+  <path d="M 120 148 C 132 142 158 142 168 148 C 164 160 154 166 142 166 C 130 166 122 160 120 148 Z" fill="#e8c496" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="122" rx="5" ry="10" transform="rotate(14 134 122)" fill="#d47a55" opacity="0.7"/>
+  <circle cx="40" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="108" r="3" fill="#ffd32a"/>
+</svg>

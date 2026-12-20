@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e4"/>
+  <ellipse cx="100" cy="166" rx="64" ry="12" fill="#ecd5c0"/>
+  <!-- Spoon handle sticking out -->
+  <path d="M 134 92 L 164 46 C 170 38, 180 46, 174 54 L 146 98 Z" fill="#d9e4ec" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ceramic bowl -->
+  <path d="M 30 98 C 30 162, 170 162, 170 98 Z" fill="#5da6d6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 42 126 Q 100 144 158 126" fill="none" stroke="#a3d5f5" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="98" rx="70" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Warm creamy oatmeal -->
+  <ellipse cx="100" cy="100" rx="60" ry="16" fill="#f5e3be" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Banana slices -->
+  <ellipse cx="70" cy="98" rx="11" ry="7" fill="#fff29c" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="86" cy="90" rx="11" ry="7" fill="#fff29c" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="70" cy="98" r="2" fill="#d4b455"/>
+  <circle cx="86" cy="90" r="2" fill="#d4b455"/>
+  <!-- Strawberry slices -->
+  <path d="M 108 94 C 106 80, 128 80, 126 94 C 122 102, 112 102, 108 94 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 122 102 C 120 88, 142 88, 140 102 C 136 110, 126 110, 122 102 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Blueberries -->
+  <circle cx="98" cy="104" r="7" fill="#4361ee" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="114" cy="106" r="6" fill="#3a52c9" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="76" cy="108" r="6.5" fill="#4361ee" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Golden honey drizzle -->
+  <path d="M 64 102 Q 86 110 106 98 T 136 102" fill="none" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>
+  <!-- Steam wisps -->
+  <path d="M 74 68 C 70 58, 80 50, 76 40" fill="none" stroke="#f7b267" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 106 64 C 102 54, 112 46, 108 36" fill="none" stroke="#f7b267" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

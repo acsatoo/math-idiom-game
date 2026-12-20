@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1ebff"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#d8caf7"/>
+  <!-- sleek curled tail -->
+  <path d="M134 156 Q172 156 168 118" fill="none" stroke="#241c30" stroke-width="14" stroke-linecap="round"/>
+  <path d="M134 156 Q172 156 168 118" fill="none" stroke="#453959" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- sleek deep-indigo panther body -->
+  <ellipse cx="100" cy="146" rx="37" ry="31" fill="#453959" stroke="#241c30" stroke-width="4"/>
+  <ellipse cx="100" cy="150" rx="20" ry="20" fill="#594b70"/>
+  <!-- rounded ears -->
+  <circle cx="64" cy="52" r="14" fill="#453959" stroke="#241c30" stroke-width="4"/>
+  <circle cx="64" cy="52" r="7" fill="#ff9bb3"/>
+  <circle cx="136" cy="52" r="14" fill="#453959" stroke="#241c30" stroke-width="4"/>
+  <circle cx="136" cy="52" r="7" fill="#ff9bb3"/>
+  <!-- head -->
+  <ellipse cx="100" cy="84" rx="43" ry="36" fill="#453959" stroke="#241c30" stroke-width="4"/>
+  <!-- muzzle highlight -->
+  <ellipse cx="100" cy="98" rx="21" ry="14" fill="#5d4f75"/>
+  <!-- glowing emerald-gold panther eyes -->
+  <circle cx="81" cy="78" r="7.5" fill="#7cf288"/>
+  <circle cx="81" cy="78" r="4" fill="#1e1526"/>
+  <circle cx="79" cy="76" r="1.8" fill="#ffffff"/>
+  <circle cx="119" cy="78" r="7.5" fill="#7cf288"/>
+  <circle cx="119" cy="78" r="4" fill="#1e1526"/>
+  <circle cx="117" cy="76" r="1.8" fill="#ffffff"/>
+  <!-- pink nose, cute smile & whiskers -->
+  <polygon points="93,90 107,90 100,97" fill="#ff7aa2" stroke="#241c30" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M90 101 Q95 106 100 100 Q105 106 110 101" fill="none" stroke="#f2e8ff" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M74 96 L52 93 M74 102 L53 105 M126 96 L148 93 M126 102 L147 105" fill="none" stroke="#b9a8d6" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- paws -->
+  <ellipse cx="76" cy="172" rx="14" ry="8" fill="#453959" stroke="#241c30" stroke-width="4"/>
+  <ellipse cx="124" cy="172" rx="14" ry="8" fill="#453959" stroke="#241c30" stroke-width="4"/>
+</svg>

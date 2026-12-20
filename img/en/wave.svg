@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d1fae5"/>
+
+  <!-- Kid torso -->
+  <path d="M 52 184 Q 58 124 100 124 Q 142 124 148 184 Z" fill="#06b6d4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left arm resting at side -->
+  <path d="M 60 140 L 46 168" fill="none" stroke="#f4b98d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 60 140 L 46 168" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right arm raised high waving -->
+  <path d="M 136 138 Q 154 114 156 84" fill="none" stroke="#f4b98d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 136 138 Q 154 114 156 84" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open waving hand with fingers -->
+  <ellipse cx="158" cy="76" rx="10" ry="12" transform="rotate(14 158 76)" fill="#f4b98d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="68" x2="147" y2="58" stroke="#f4b98d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="158" y1="64" x2="159" y2="54" stroke="#f4b98d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="165" y1="68" x2="170" y2="58" stroke="#f4b98d" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wave motion arcs around hand -->
+  <path d="M 134 62 Q 130 74 136 86" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 178 62 Q 184 74 178 86" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="96" cy="80" r="30" fill="#f4b98d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 66 74 Q 72 44 96 46 Q 120 44 126 74 Q 110 58 96 62 Q 82 58 66 74 Z" fill="#18181b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="80" r="3.8" fill="#3b2f4a"/>
+  <circle cx="106" cy="80" r="3.8" fill="#3b2f4a"/>
+  <circle cx="84.8" cy="78.7" r="1.4" fill="#ffffff"/>
+  <circle cx="104.8" cy="78.7" r="1.4" fill="#ffffff"/>
+  <ellipse cx="80" cy="88" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="112" cy="88" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 87 90 Q 96 102 105 90 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

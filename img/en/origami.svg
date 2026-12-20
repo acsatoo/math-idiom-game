@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <ellipse cx="100" cy="174" rx="52" ry="8" fill="#d0e4f7"/>
+  <circle cx="38" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="162" cy="44" r="4" fill="#ff8fab"/>
+  <!-- Origami paper crane -->
+  <!-- Far wing -->
+  <polygon points="88,98 118,40 128,88" fill="#48cae4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body center diamond -->
+  <polygon points="62,118 102,94 134,118 100,144" fill="#90e0ef" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck & head -->
+  <polygon points="62,118 52,58 76,106" fill="#48cae4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="52,58 32,70 56,74" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail -->
+  <polygon points="134,118 170,66 120,108" fill="#48cae4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near wing -->
+  <polygon points="74,112 106,100 122,162" fill="#caf0f8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fold crease line -->
+  <line x1="62" y1="118" x2="134" y2="118" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

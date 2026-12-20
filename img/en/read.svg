@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+
+  <!-- Cozy torso -->
+  <path d="M 52 178 Q 58 122 100 122 Q 142 122 148 178 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head tilted slightly down -->
+  <circle cx="100" cy="78" r="30" fill="#e6b89c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pigtails / Hair -->
+  <circle cx="68" cy="64" r="11" fill="#5b21b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="64" r="11" fill="#5b21b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 72 Q 76 44 100 46 Q 124 44 130 72 Q 114 58 100 62 Q 86 58 70 72 Z" fill="#5b21b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes looking down at book + cute round glasses -->
+  <circle cx="88" cy="80" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="80" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="80" x2="104" y2="80" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="82" r="3.2" fill="#3b2f4a"/>
+  <circle cx="112" cy="82" r="3.2" fill="#3b2f4a"/>
+  <ellipse cx="78" cy="91" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="122" cy="91" rx="4.5" ry="2.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 94 96 Q 100 101 106 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open Book -->
+  <path d="M 44 126 Q 72 118 100 130 Q 128 118 156 126 L 152 174 Q 126 166 100 176 Q 74 166 48 174 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 49 124 Q 74 114 100 128 L 100 170 Q 74 160 52 168 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 151 124 Q 126 114 100 128 L 100 170 Q 126 160 148 168 Z" fill="#fffbeb" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Squiggly lines & tiny picture on pages (NO letters!) -->
+  <path d="M 60 136 Q 74 132 88 138 M 60 146 Q 74 142 88 148 M 60 156 Q 74 152 88 158" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="124" cy="144" r="8" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 158 Q 126 154 138 158" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hands holding book edges -->
+  <circle cx="48" cy="148" r="8" fill="#e6b89c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="148" r="8" fill="#e6b89c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

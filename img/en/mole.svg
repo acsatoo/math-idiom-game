@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9dc"/>
+  <!-- dirt mound -->
+  <path d="M28 172 Q46 124 100 124 Q154 124 172 172 Z" fill="#9c6a43" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="56" cy="154" r="4" fill="#784e2e"/>
+  <circle cx="144" cy="156" r="5" fill="#784e2e"/>
+  <circle cx="122" cy="162" r="3" fill="#784e2e"/>
+  <!-- round velvety dark charcoal mole emerging from mound -->
+  <path d="M56 142 Q56 68 100 68 Q144 68 144 142 Z" fill="#595266" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- soft lighter muzzle/belly area -->
+  <ellipse cx="100" cy="106" rx="22" ry="16" fill="#7c738a"/>
+  <!-- tiny happy squinty eyes -->
+  <path d="M76 86 Q82 81 88 86" fill="none" stroke="#1e1526" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M112 86 Q118 81 124 86" fill="none" stroke="#1e1526" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="96" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="128" cy="96" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.7"/>
+  <!-- iconic pink star/fleshy mole nose -->
+  <circle cx="100" cy="98" r="8" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="93" cy="94" r="3.5" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="107" cy="94" r="3.5" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="100" cy="90" r="3.5" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- happy smile -->
+  <path d="M92 110 Q100 116 108 110" fill="none" stroke="#1e1526" stroke-width="3" stroke-linecap="round"/>
+  <!-- big pink digging paws with claws -->
+  <ellipse cx="64" cy="134" rx="16" ry="12" transform="rotate(-15 64 134)" fill="#ffb5c5" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M52 124 L48 116 M62 122 L60 113 M72 124 L72 115" fill="none" stroke="#fff3e0" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="136" cy="134" rx="16" ry="12" transform="rotate(15 136 134)" fill="#ffb5c5" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M128 124 L128 115 M138 122 L140 113 M148 124 L152 116" fill="none" stroke="#fff3e0" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

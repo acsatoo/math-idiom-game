@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e8"/>
+  <ellipse cx="100" cy="176" rx="48" ry="7" fill="#f0dfc0"/>
+  <circle cx="38" cy="48" r="4" fill="#4ecdc4"/>
+  <circle cx="162" cy="52" r="4" fill="#ff6b6b"/>
+  <!-- Side wooden pillars -->
+  <line x1="62" y1="42" x2="62" y2="158" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="62" y1="42" x2="62" y2="158" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="138" y1="42" x2="138" y2="158" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="138" y1="42" x2="138" y2="158" stroke="#d4a373" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pinched glass bulbs -->
+  <path d="M70 44 L130 44 C130 78, 108 92, 106 100 C108 108, 130 122, 130 156 L70 156 C70 122, 92 108, 94 100 C92 92, 70 78, 70 44 Z" fill="#e8f8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Remaining sand in top bulb -->
+  <path d="M78 72 Q100 78, 122 72 C116 88, 104 94, 100 98 C96 94, 84 88, 78 72 Z" fill="#ffb703"/>
+  <!-- Falling sand stream -->
+  <line x1="100" y1="100" x2="100" y2="136" stroke="#ffb703" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sand cone in bottom bulb -->
+  <path d="M74 154 C78 138, 94 128, 100 128 C106 128, 122 138, 126 154 Z" fill="#ffb703"/>
+  <!-- Top & bottom wooden caps -->
+  <rect x="52" y="30" width="96" height="16" rx="7" fill="#e09f5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="154" width="96" height="16" rx="7" fill="#e09f5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

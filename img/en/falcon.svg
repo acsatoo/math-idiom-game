@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4d8"/>
+  <!-- Rock perch -->
+  <path d="M46 168 Q72 146 116 148 Q144 150 156 168 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail with dark bands -->
+  <polygon points="116,126 148,166 132,172 104,136" fill="#475569" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow talons -->
+  <path d="M84 138 L84 150 M102 138 L102 150" fill="none" stroke="#ffbe0b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Streamlined chest with cream & speckles -->
+  <ellipse cx="94" cy="108" rx="30" ry="34" fill="#fef3c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 106 L86 106 M92 114 L100 114 M76 122 L84 122" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Swept-back slate-blue wing -->
+  <path d="M98 86 Q134 90 134 134 Q112 142 94 124 Q88 102 98 86 Z" fill="#475569" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head with slate hood & peregrine mustache stripe -->
+  <circle cx="88" cy="64" r="23" fill="#fef3c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67 58 Q74 40 94 42 Q112 46 110 66 Q96 58 84 62 L78 76 L72 64 Z" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hooked falcon beak -->
+  <path d="M66 60 Q50 60 52 74 Q58 69 66 71 Z" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sharp-cute eye -->
+  <circle cx="79" cy="59" r="4.2" fill="#ffffff"/>
+  <circle cx="78.5" cy="59" r="2.6" fill="#3b2f4a"/>
+  <circle cx="77.5" cy="57.8" r="1" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f9f8"/>
+  <ellipse cx="100" cy="176" rx="44" ry="7" fill="#d2ede9"/>
+  <circle cx="42" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="158" cy="54" r="4" fill="#ff8fab"/>
+  <circle cx="46" cy="148" r="3.5" fill="#4ecdc4"/>
+  <g transform="rotate(32 100 100)">
+    <!-- Hanging loop -->
+    <circle cx="100" cy="24" r="6" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Colorful handle -->
+    <rect x="90" y="28" width="20" height="62" rx="10" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="96" y1="40" x2="96" y2="74" stroke="#a8f0ea" stroke-width="3" stroke-linecap="round"/>
+    <!-- Silver collar -->
+    <rect x="88" y="86" width="24" height="12" rx="4" fill="#ced4da" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Overlapping balloon wire loops -->
+    <path d="M94 98 C56 126, 62 174, 100 174 C138 174, 144 126, 106 98" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M96 98 C70 128, 74 174, 100 174 C126 174, 130 128, 104 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M98 98 C84 130, 86 174, 100 174 C114 174, 116 130, 102 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="100" y1="98" x2="100" y2="174" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
