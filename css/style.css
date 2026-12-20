@@ -1184,7 +1184,18 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   display: flex; align-items: center; justify-content: center; gap: 3px;
 }
 
+.question-card .word-problem-q {
+  font-size: 1.5rem; font-weight: 800; line-height: 1.75;
+  text-align: left; padding: 10px 44px 6px 10px;
+  color: var(--ink);
+}
+.wp-explain {
+  display: block; font-size: 1.05rem; font-weight: 800;
+  margin-top: 6px; color: #1e3a8a;
+}
+
 @media (max-width: 520px) {
+  .question-card .word-problem-q { font-size: 1.22rem; padding: 8px 40px 4px 4px; }
   .shop-grid { grid-template-columns: 1fr; }
   .voucher-card { flex-direction: column; align-items: flex-start; }
   .question-card .expr { font-size: 2.8rem; }

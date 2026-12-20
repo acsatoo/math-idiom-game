@@ -813,8 +813,241 @@
     });
   }
 
+  /* ==================== 數學應用題（國小 1~2 年級 & 三年級文字題） ==================== */
+  function makeWordProblem(level) {
+    const kids = ['小明', '小華', '珊珊', 'Vic', 'Ollie', '小美', '阿寶', '琪琪'];
+    const pick = (arr) => arr[rand(0, arr.length - 1)];
+    const kid = pick(kids);
+    let q = '', ans = 0, unit = '', explain = '';
+
+    if (level === 'g12') {
+      // 國小 1～2 年級：100 以內加減、兩步驟加減、基礎 2~5 乘法、買賣找錢、比較多幾個
+      const t = rand(0, 9);
+      if (t === 0) {
+        const item = pick(['顆糖果', '張貼紙', '塊積木', '顆彈珠', '張遊戲卡']);
+        const a = rand(12, 48), b = rand(8, 35);
+        ans = a + b; unit = item.slice(0, 1);
+        q = `${kid}原本有 ${a} ${item}，媽媽又送給他 ${b} ${item}，請問現在一共有幾${unit}？`;
+        explain = `${a} + ${b} = ${ans}`;
+      } else if (t === 1) {
+        const item = pick(['顆草莓', '塊餅乾', '顆蘋果', '張畫紙', '枝鉛筆']);
+        const a = rand(25, 78), b = rand(7, Math.min(35, a - 5));
+        ans = a - b; unit = item.slice(0, 1);
+        q = `桌上原本有 ${a} ${item}，分給同學 ${b} ${item}後，還剩下幾${unit}？`;
+        explain = `${a} − ${b} = ${ans}`;
+      } else if (t === 2) {
+        const a = rand(10, 32), b = rand(5, 18), c = rand(4, a + b - 5);
+        ans = a + b - c; unit = '人';
+        q = `公車上原本有 ${a} 人，到站後上來 ${b} 人，又下去 ${c} 人，現在公車上有幾人？`;
+        explain = `${a} + ${b} − ${c} = ${ans}`;
+      } else if (t === 3) {
+        const item = pick(['橡皮擦', '彩色筆', '筆記本', '小貼紙', '方塊吊飾']);
+        const price = rand(12, 68), pay = price <= 50 ? 50 : 100;
+        ans = pay - price; unit = '元';
+        q = `${kid}買了一個 ${price} 元的${item}，拿一張 ${pay} 元付錢，老闆要找回幾元？`;
+        explain = `${pay} − ${price} = ${ans}`;
+      } else if (t === 4) {
+        const a = rand(2, 5), b = rand(3, 9);
+        const item = pick(['顆橘子', '塊蛋糕', '顆蛋', '枝冰棒', '本故事書']);
+        ans = a * b; unit = item.slice(0, 1);
+        q = `每一盒裡面有 ${b} ${item}，爸爸買了 ${a} 盒，總共有幾${unit}？`;
+        explain = `${b} × ${a} = ${ans}`;
+      } else if (t === 5) {
+        const a = rand(18, 45), diff = rand(6, 22);
+        ans = a + diff; unit = '張';
+        q = `哥哥有 ${a} 張寶可夢卡，${kid}比哥哥多 ${diff} 張，請問${kid}有幾張卡片？`;
+        explain = `${a} + ${diff} = ${ans}`;
+      } else if (t === 6) {
+        const a = rand(28, 75), diff = rand(5, 20);
+        ans = a - diff; unit = '顆';
+        q = `籃子裡有 ${a} 顆紅球，藍球比紅球少 ${diff} 顆，請問藍球有幾顆？`;
+        explain = `${a} − ${diff} = ${ans}`;
+      } else if (t === 7) {
+        const a = rand(15, 38), b = rand(12, 35);
+        ans = a + b; unit = '元';
+        q = `一枝鉛筆 ${a} 元，一個鉛筆盒 ${b} 元，各買一個總共要付多少元？`;
+        explain = `${a} + ${b} = ${ans}`;
+      } else if (t === 8) {
+        const legs = pick([{ name: '小狗', n: 4 }, { name: '小鴨', n: 2 }, { name: '方塊小貓', n: 4 }]);
+        const cnt = rand(2, 5);
+        ans = legs.n * cnt; unit = '隻';
+        q = `草地上有 ${cnt} 隻${legs.name}，每隻有 ${legs.n} 隻腳，牠們全部一共有幾隻腳？`;
+        explain = `${legs.n} × ${cnt} = ${ans}`;
+      } else {
+        const a = rand(25, 65), b = rand(5, 18), c = rand(4, 15);
+        const total = Math.max(a, b + c + 5);
+        ans = total - b - c; unit = '頁';
+        q = `一本繪本共有 ${total} 頁，${kid}昨天看了 ${b} 頁，今天又看了 ${c} 頁，還剩幾頁沒看？`;
+        explain = `${total} − ${b} − ${c} = ${ans}`;
+      }
+    } else {
+      // 國小三年級：九九乘法、整除平分、兩步驟四則混合、找零、倍數、時間、周長
+      const t = rand(0, 11);
+      if (t === 0) {
+        const per = rand(4, 9), boxes = rand(3, 8), eat = rand(3, per * boxes - 5);
+        ans = per * boxes - eat; unit = '顆';
+        q = `一盒巧克力有 ${per} 顆，${kid}買了 ${boxes} 盒，吃掉 ${eat} 顆之後，還剩下幾顆？`;
+        explain = `${per} × ${boxes} − ${eat} = ${ans}`;
+      } else if (t === 1) {
+        const per = rand(3, 9), groups = rand(3, 9), total = per * groups;
+        ans = per; unit = '顆';
+        q = `老師把 ${total} 顆糖果平分給 ${groups} 位小朋友，請問每個人可以分到幾顆？`;
+        explain = `${total} ÷ ${groups} = ${ans}`;
+      } else if (t === 2) {
+        const price = rand(12, 35), cnt = rand(3, 6), cost = price * cnt;
+        const pay = cost <= 100 ? 100 : (cost <= 200 ? 200 : 500);
+        ans = pay - cost; unit = '元';
+        q = `一本筆記本賣 ${price} 元，${kid}買了 ${cnt} 本，付給老闆 ${pay} 元，應該找回幾元？`;
+        explain = `${pay} − (${price} × ${cnt}) = ${ans}`;
+      } else if (t === 3) {
+        const a = rand(6, 15), times = rand(3, 7), extra = rand(4, 18);
+        ans = a * times + extra; unit = '元';
+        q = `弟弟存了 ${a} 元，${kid}存的錢是弟弟的 ${times} 倍又多 ${extra} 元，請問${kid}存了多少元？`;
+        explain = `${a} × ${times} + ${extra} = ${ans}`;
+      } else if (t === 4) {
+        const w = rand(5, 18), h = rand(4, 15);
+        ans = (w + h) * 2; unit = '公分';
+        q = `一個長方形方塊積木的長是 ${w} 公分、寬是 ${h} 公分，請問它的周長是多少公分？`;
+        explain = `(${w} + ${h}) × 2 = ${ans}`;
+      } else if (t === 5) {
+        const side = rand(6, 25);
+        ans = side * 4; unit = '公分';
+        q = `一張正方形卡片每條邊長都是 ${side} 公分，請問這張卡片的周長是多少公分？`;
+        explain = `${side} × 4 = ${ans}`;
+      } else if (t === 6) {
+        const per = rand(4, 9), rows = rand(4, 9), extra = rand(5, 18);
+        ans = per * rows + extra; unit = '張';
+        q = `禮堂裡排了 ${rows} 排椅子，每排有 ${per} 張，旁邊又多放了 ${extra} 張備用椅，總共有幾張椅子？`;
+        explain = `${per} × ${rows} + ${extra} = ${ans}`;
+      } else if (t === 7) {
+        const per = rand(4, 8), bags = rand(4, 9), total = per * bags;
+        ans = bags; unit = '袋';
+        q = `水果攤有 ${total} 顆蘋果，每 ${per} 顆裝成一袋，全部可以裝成幾袋？`;
+        explain = `${total} ÷ ${per} = ${ans}`;
+      } else if (t === 8) {
+        const h1 = rand(1, 5), m1 = rand(10, 40), addM = rand(15, 45);
+        ans = addM; unit = '分鐘';
+        const totalMin = h1 * 60 + m1 + addM;
+        const h2 = Math.floor(totalMin / 60), m2 = totalMin % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        q = `${kid}下午 ${h1}:${pad(m1)} 開始寫作業，寫到下午 ${h2}:${pad(m2)} 完成，請問一共花了幾分鐘？`;
+        explain = `${h2}:${pad(m2)} − ${h1}:${pad(m1)} = ${ans} 分鐘`;
+      } else if (t === 9) {
+        const a = rand(120, 380), b = rand(85, 260), c = rand(40, 150);
+        ans = a + b - c; unit = '元';
+        q = `${kid}原本有 ${a} 元，爸爸給了他 ${b} 元零用錢，買玩具花掉 ${c} 元後，還剩下幾元？`;
+        explain = `${a} + ${b} − ${c} = ${ans}`;
+      } else if (t === 10) {
+        const each = rand(6, 15), people = rand(3, 6), total = each * people;
+        const share = rand(2, 5);
+        ans = each - share; unit = '張';
+        q = `${total} 張貼紙平分給 ${people} 個人，${kid}拿到自己的份之後，又送給妹妹 ${share} 張，還剩幾張？`;
+        explain = `${total} ÷ ${people} − ${share} = ${ans}`;
+      } else {
+        const p1 = rand(25, 65), p2 = rand(18, 45), cnt = rand(2, 4);
+        ans = p1 + p2 * cnt; unit = '元';
+        q = `一個漢堡 ${p1} 元，一杯紅茶 ${p2} 元，買 1 個漢堡和 ${cnt} 杯紅茶，總共要付幾元？`;
+        explain = `${p1} + ${p2} × ${cnt} = ${ans}`;
+      }
+    }
+
+    return { q, answer: ans, unit, explain };
+  }
+
+  function startWordProblem() {
+    const level = App.state.level;
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    let correct = 0, answered = 0, locked = false, timeoutId = null, current = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜數學應用題` });
+    App.onCleanup(() => clearTimeout(timeoutId));
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `⚔️ 砍中 ${correct} / ${battle.bossMaxHp()} 刀`;
+    }
+
+    function show() {
+      clearTimeout(timeoutId);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+
+      current = makeWordProblem(level);
+      const opts = makeOptions(current.answer, level);
+
+      $body.appendChild(el('div', { class: 'question-card' },
+        App.speakBtn(() => current.q),
+        el('div', { class: 'prompt' }, '仔細讀題目，選出正確答案！'),
+        el('div', { class: 'word-problem-q' }, current.q)
+      ));
+
+      const $opts = el('div', { class: 'options' });
+      opts.forEach(v => {
+        const btn = el('button', { class: 'opt' }, `${v} ${current.unit}`);
+        btn.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          answered++;
+          const buttons = [...$opts.children];
+          buttons.forEach(b => (b.disabled = true));
+          const right = v === current.answer;
+          btn.classList.add(right ? 'correct' : 'wrong');
+          if (!right) buttons[opts.indexOf(current.answer)].classList.add('correct');
+
+          if (right) {
+            correct++;
+            battle.hitBoss();
+            App.confetti(22);
+          } else {
+            battle.hitHero();
+          }
+          updateHud();
+
+          const goNext = () => (battle.isHeroDead() || battle.isBossDead() ? finish() : show());
+          $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
+            right
+              ? `⚔️ 答對了！答案是 ${current.answer} ${current.unit}`
+              : `🔥 被 ${monster.zh} 攻擊 -${battle.bossAtk()} ❤️！正確答案：${current.answer} ${current.unit}`,
+            el('span', { class: 'wp-explain' }, `💡 解法：${current.explain} ${current.unit}`),
+            el('div', { style: 'margin-top:12px' },
+              el('button', { class: 'pill-btn on', onclick: goNext },
+                (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一題 ▶'))
+          ));
+          timeoutId = setTimeout(goNext, right ? 2200 : 4200);
+        });
+        $opts.appendChild(btn);
+      });
+      $body.appendChild($opts);
+    }
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `應用題大師！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `答對 ${correct} / ${battle.bossMaxHp()} 題（共答 ${answered} 題・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startWordProblem
+      });
+    }
+
+    show();
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
   App.games.snake = { start: startSnake };
+  App.games.wordProblem = { start: startWordProblem };
 })();

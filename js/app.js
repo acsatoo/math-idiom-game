@@ -524,7 +524,7 @@
           el('span', { class: 'sub' }, '國小 1～2 年級・100 以內加減＆基礎乘法・成語・英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
-          el('span', { class: 'sub' }, '九九乘法・加減乘除・150 成語・進階英文'))
+          el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文'))
       )
     ], { showHome: false, screen: 'home' });
   }
@@ -623,7 +623,10 @@
         card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐')),
         card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'g3' ? '找出 8 對算式和答案' : '找出 6 對算式和答案'),
         card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
-        card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！')
+        card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！'),
+        level !== 'k'
+          ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
+          : null
       ),
       el('div', { class: 'section-title' }, '📜 成語'),
       el('div', { class: 'menu-grid' },
