@@ -862,9 +862,247 @@
     });
   }
 
+  /* ---------- 5. 青蛙過河（Ollie 專屬：純語音播 2 次，跳上大注音荷葉） ---------- */
+  function startFrogRiver() {
+    const FROG_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="34" width="60" height="44" rx="14" fill="#4ade80" stroke="#1b2230" stroke-width="4.5"/>
+      <rect x="28" y="54" width="44" height="20" rx="8" fill="#fef08a" stroke="#1b2230" stroke-width="3"/>
+      <circle cx="32" cy="30" r="14" fill="#4ade80" stroke="#1b2230" stroke-width="4.5"/>
+      <circle cx="68" cy="30" r="14" fill="#4ade80" stroke="#1b2230" stroke-width="4.5"/>
+      <circle cx="32" cy="29" r="7" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <circle cx="68" cy="29" r="7" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <circle cx="33" cy="29" r="3.5" fill="#1b2230"/>
+      <circle cx="69" cy="29" r="3.5" fill="#1b2230"/>
+      <path d="M36 47 Q50 56 64 47" fill="none" stroke="#1b2230" stroke-width="4" stroke-linecap="round"/>
+      <rect x="12" y="72" width="22" height="14" rx="6" fill="#22c55e" stroke="#1b2230" stroke-width="4"/>
+      <rect x="66" y="72" width="22" height="14" rx="6" fill="#22c55e" stroke="#1b2230" stroke-width="4"/>
+    </svg>`;
+
+    const items = window.IDIOMS_K || [];
+    let deck = shuffle(items);
+    let idx = 0, correct = 0, nextTimer = null, speakTimer = null, speakGen = 0;
+    const wrong = [];
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜青蛙過河` });
+
+    function stopSpeech() {
+      speakGen++;
+      clearTimeout(speakTimer);
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+
+    App.onCleanup(() => {
+      clearTimeout(nextTimer);
+      stopSpeech();
+    });
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🐸 跳過 ${correct} / ${battle.bossMaxHp()} 關`;
+    }
+
+    // 播放語音 2 次（不顯示題目文字）
+    function speakTwice(text, $card, $sub) {
+      stopSpeech();
+      const myGen = speakGen;
+      const synth = window.speechSynthesis;
+      if (!synth) {
+        $sub.textContent = '（此瀏覽器不支援語音播放）';
+        return;
+      }
+
+      const voices = synth.getVoices();
+      const zhVoice =
+        voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+        voices.find(v => /zh[-_](HK|Hant)/i.test(v.lang)) ||
+        voices.find(v => /^zh/i.test(v.lang)) || null;
+
+      function sayOnce(round, onDone) {
+        if (myGen !== speakGen) return;
+        $card.classList.add('speaking');
+        $sub.textContent = round === 1 ? '🗣️ 正在唸第 1 次，仔細聽喔...' : '🗣️ 正在唸第 2 次，仔細聽喔...';
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = zhVoice ? zhVoice.lang : 'zh-TW';
+        if (zhVoice) u.voice = zhVoice;
+        u.rate = 0.78;
+        let finished = false;
+        const done = () => {
+          if (finished || myGen !== speakGen) return;
+          finished = true;
+          clearTimeout(speakTimer);
+          onDone();
+        };
+        u.onend = done;
+        u.onerror = done;
+        synth.speak(u);
+        // 安全保底：避免部分行動裝置沒觸發 onend
+        speakTimer = setTimeout(done, 2600);
+      }
+
+      sayOnce(1, () => {
+        if (myGen !== speakGen) return;
+        speakTimer = setTimeout(() => {
+          sayOnce(2, () => {
+            if (myGen !== speakGen) return;
+            $card.classList.remove('speaking');
+            $sub.textContent = '🐸 聽完了！點一片荷葉跳過去吧（點這裡可再聽 2 次）';
+          });
+        }, 550);
+      });
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      stopSpeech();
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(items));
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+
+      const item = deck[idx];
+      const others = sample(items.filter(x => x.w !== item.w), 2);
+      const options = shuffle([item, ...others]);
+
+      const $listenSub = el('div', { class: 'frog-listen-sub' }, '🗣️ 準備唸題目...');
+      const $listenCard = el('button', {
+        class: 'frog-listen-card',
+        onclick: () => speakTwice(item.w, $listenCard, $listenSub)
+      },
+        el('div', { class: 'frog-listen-ico' }, '🔊'),
+        el('div', { class: 'frog-listen-text' },
+          el('div', { class: 'frog-listen-title' }, '聽語音找荷葉！'),
+          $listenSub
+        )
+      );
+
+      const $frog = el('div', { class: 'frog-hero', html: FROG_SVG });
+      const $pads = el('div', { class: 'frog-pads' });
+      let locked = false;
+
+      options.forEach((opt, i) => {
+        const pad = el('button', { class: 'lily-pad' }, rubyWord(opt.w, opt.z));
+        pad.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          stopSpeech();
+          $listenCard.classList.remove('speaking');
+          const allPads = [...$pads.children];
+          allPads.forEach(p => (p.disabled = true));
+
+          const right = opt.w === item.w;
+          if (right) {
+            correct++;
+            pad.classList.add('correct');
+            $frog.classList.add(`hop-${i}`);
+            battle.hitBoss();
+            App.confetti(24);
+          } else {
+            wrong.push(item);
+            pad.classList.add('sink');
+            $frog.classList.add('splash');
+            const ansIdx = options.indexOf(item);
+            if (ansIdx >= 0) allPads[ansIdx].classList.add('correct');
+            battle.hitHero();
+          }
+          updateHud();
+
+          const goNext = () => {
+            if (battle.isHeroDead() || battle.isBossDead()) return finish();
+            idx++; show();
+          };
+          $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
+            right ? '🐸 跳成功了！好厲害！' : `💦 撲通落水了！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)！正確荷葉是：`,
+            right ? null : el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
+            el('div', { style: 'margin-top:10px' },
+              el('button', { class: 'pill-btn on', onclick: goNext },
+                (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一條河 ▶'))
+          ));
+          nextTimer = setTimeout(goNext, right ? 1800 : 3200);
+        });
+        $pads.appendChild(pad);
+      });
+
+      const $river = el('div', { class: 'frog-river' },
+        $pads,
+        el('div', { class: 'frog-bank' }, $frog)
+      );
+
+      $body.appendChild($listenCard);
+      $body.appendChild($river);
+
+      // 一進入題目就自動語音播放 2 次
+      speakTwice(item.w, $listenCard, $listenSub);
+    }
+
+    function buildWrongModal() {
+      const list = el('div', { class: 'review-list' },
+        wrong.map(item =>
+          el('div', { class: 'review-item' },
+            el('div', { class: 'review-head' },
+              el('span', { class: 'review-word' }, rubyWord(item.w, item.z)),
+              window.speechSynthesis ? el('button', {
+                class: 'review-speak', 'aria-label': '朗讀',
+                onclick: () => App.speak(item.w + '。' + item.m)
+              }, '🔊') : null
+            ),
+            el('div', { class: 'review-meaning' }, item.m)
+          )
+        )
+      );
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+          el('h3', { class: 'modal-title' }, `🐸 沒跳過的成語小複習（${wrong.length} 題）`),
+          list,
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: () => { backdrop.hidden = true; }
+          }, '👍 我看完了')
+        )
+      );
+      backdrop.addEventListener('click', () => { backdrop.hidden = true; });
+      return backdrop;
+    }
+
+    function finish() {
+      stopSpeech();
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `青蛙成功過河！打倒 LV.${monster.tier} ${monster.zh}！` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        modal = buildWrongModal();
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', {
+            class: 'pill-btn on',
+            onclick: () => { modal.hidden = false; }
+          }, `📖 查看沒跳過的 ${wrong.length} 個成語`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `跳過 ${correct} / ${battle.bossMaxHp()} 片荷葉・剩餘血量 ${battle.heroHp()} ❤️`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startFrogRiver, extra, modal
+      });
+    }
+
+    show();
+  }
+
   App.games.picture = { start: startPicture };
   App.games.meaning = { start: startMeaning };
   App.games.blank = { start: startBlank };
   App.games.context = { start: startContext };
   App.games.search = { start: startSearch };
+  App.games.frogRiver = { start: startFrogRiver };
 })();

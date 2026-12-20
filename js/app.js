@@ -635,6 +635,9 @@
           ? card('meaning', 'c-green', '📖', '看說明猜成語', '看說明選成語・看成語選說明')
           : null,
         card('blank', 'c-pink', '✏️', '成語填空', level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字'),
+        level === 'k'
+          ? card('frogRiver', 'c-green', '🐸', '青蛙過河', '聽語音唸 2 次，跳上正確的大注音荷葉！')
+          : null,
         level === 'g3'
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null,

@@ -1209,6 +1209,94 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   text-align: center; font-size: 0.92rem; font-weight: 800; color: var(--muted);
 }
 
+/* ---------- 青蛙過河（Ollie 專屬純語音成語遊戲） ---------- */
+.frog-listen-card {
+  background: linear-gradient(180deg, #fff9d6 0%, #ffe066 100%);
+  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px 18px; margin-bottom: 14px; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  cursor: pointer; width: 100%; transition: transform .1s;
+}
+.frog-listen-card:active { transform: translateY(3px); box-shadow: 0 3px 0 #1b2230; }
+.frog-listen-ico {
+  font-size: 2.8rem; line-height: 1;
+  transition: transform .2s;
+}
+.frog-listen-card.speaking .frog-listen-ico {
+  animation: speakerPulse .6s ease-in-out infinite alternate;
+}
+@keyframes speakerPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.22); }
+}
+.frog-listen-text { text-align: left; }
+.frog-listen-title { font-size: 1.3rem; font-weight: 900; color: #1b2230; }
+.frog-listen-sub { font-size: 0.96rem; font-weight: 800; color: #6e4500; margin-top: 2px; }
+
+.frog-river {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  padding: 18px 14px 20px;
+  background:
+    radial-gradient(rgba(255,255,255,0.22) 14%, transparent 18%) 0 0 / 26px 26px,
+    linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
+}
+.frog-pads {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  position: relative; z-index: 2; margin-bottom: 18px;
+}
+.lily-pad {
+  position: relative; min-height: 128px; padding: 18px 8px 14px;
+  border-radius: 50% / 44%;
+  border: 4px solid #1b2230; box-shadow: 0 7px 0 #14532d, inset 0 6px 0 rgba(255,255,255,0.25);
+  background: radial-gradient(circle at 35% 30%, #86efac 0%, #22c55e 60%, #15803d 100%);
+  color: #1b2230; font-size: 1.75rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform .15s, opacity .25s;
+}
+.lily-pad:hover:not(:disabled) { transform: translateY(-4px) scale(1.03); }
+.lily-pad:active:not(:disabled) { transform: translateY(3px); }
+.lily-pad ruby { margin: 0 0.06em; }
+.lily-pad rt {
+  font-size: 0.68em; font-weight: 900; color: #0f172a;
+  line-height: 1.15;
+}
+.lily-pad.correct {
+  background: radial-gradient(circle at 35% 30%, #fef08a 0%, #4ade80 65%, #16a34a 100%);
+  box-shadow: 0 0 0 4px #ffe066, 0 7px 0 #14532d;
+  transform: scale(1.06);
+}
+.lily-pad.sink {
+  background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 70%, #991b1b 100%);
+  transform: translateY(14px) scale(0.88);
+  opacity: 0.6;
+}
+.lily-pad:disabled { cursor: default; }
+
+.frog-bank {
+  position: relative; z-index: 3; height: 74px;
+  border-radius: 14px; border: 3px solid #1b2230;
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.frog-hero {
+  width: 68px; height: 68px; position: relative;
+  transition: transform .42s cubic-bezier(.22,1.35,.36,1);
+}
+.frog-hero svg { width: 100%; height: 100%; display: block; }
+.frog-hero.hop-0 { transform: translate(-170px, -110px) scale(1.08); }
+.frog-hero.hop-1 { transform: translate(0px, -110px) scale(1.08); }
+.frog-hero.hop-2 { transform: translate(170px, -110px) scale(1.08); }
+.frog-hero.splash { animation: shake .4s ease; }
+
+@media (max-width: 620px) {
+  .frog-pads { grid-template-columns: 1fr; gap: 10px; }
+  .lily-pad { min-height: 92px; border-radius: 999px; font-size: 1.95rem; padding: 14px 12px 10px; }
+  .frog-hero.hop-0 { transform: translate(0, -290px) scale(1.05); }
+  .frog-hero.hop-1 { transform: translate(0, -195px) scale(1.05); }
+  .frog-hero.hop-2 { transform: translate(0, -95px) scale(1.05); }
+}
+
 @media (max-width: 520px) {
   .question-card .word-problem-q { font-size: 1.22rem; padding: 8px 40px 4px 4px; }
   .shop-grid { grid-template-columns: 1fr; }
