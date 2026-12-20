@@ -995,8 +995,9 @@
       const item = deck[idx];
       const chars = [...item.w];
       const zys = Array.isArray(item.z) ? item.z : [];
-      let stepIdx = 0;
+      let stepIdx = 0; // 0 = 最下方第 1 排 ... 3 = 最上方第 4 排
       let missedThisIdiom = false;
+      let finishedRound = false;
 
       const $listenSub = el('div', { class: 'frog-listen-sub' }, '🗣️ 準備唸題目...');
       const $listenCard = el('button', {
@@ -1005,29 +1006,42 @@
       },
         el('div', { class: 'frog-listen-ico' }, '🔊'),
         el('div', { class: 'frog-listen-text' },
-          el('div', { class: 'frog-listen-title' }, '聽語音，幫小青蛙連跳 4 片荷葉過河！'),
+          el('div', { class: 'frog-listen-title' }, '聽語音，從下往上連跳 4 排荷葉過河！'),
           $listenSub
         )
       );
 
-      const stepNodes = [0, 1, 2, 3].map(i => el('div', { class: 'frog-step' + (i === 0 ? ' now' : '') }, String(i + 1)));
-      const $steps = el('div', { class: 'frog-steps' }, stepNodes);
-      const $pads = el('div', { class: 'frog-pads' });
+      const $goal = el('div', { class: 'frog-goal' }, '🏁 終點對岸');
+      const $bank = el('div', { class: 'frog-bank' }, '起點岸邊');
       const $frog = el('div', { class: 'frog-hero', html: FROG_SVG });
+      const $board = el('div', { class: 'frog-board' });
       const $fb = el('div');
 
-      function renderStep() {
-        $pads.innerHTML = '';
-        $frog.className = 'frog-hero';
-        stepNodes.forEach((n, i) => {
-          n.classList.toggle('now', i === stepIdx);
-        });
+      const $river = el('div', { class: 'frog-river' },
+        $goal,
+        $board,
+        $bank,
+        $frog
+      );
 
-        const target = { ch: chars[stepIdx], zy: zys[stepIdx] || '' };
-        const poolOthers = allChars.filter(c => c.ch !== target.ch);
-        const distractors = [];
+      let lastSafeEl = $bank;
+      function moveFrogTo(targetEl) {
+        const rRect = $river.getBoundingClientRect();
+        const tRect = targetEl.getBoundingClientRect();
+        const fw = $frog.offsetWidth || 60;
+        const fh = $frog.offsetHeight || 60;
+        const x = (tRect.left - rRect.left) + (tRect.width - fw) / 2;
+        const y = (tRect.top - rRect.top) + (tRect.height - fh) / 2;
+        $frog.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      }
+
+      // 同時產生 4 排 × 3 片荷葉（畫面由上到下為第 4 排 → 第 3 排 → 第 2 排 → 第 1 排）
+      const rowNodes = [];
+      for (let step = 3; step >= 0; step--) {
+        const target = { ch: chars[step], zy: zys[step] || '' };
         const usedCh = new Set([target.ch]);
-        for (const cand of shuffle(poolOthers)) {
+        const distractors = [];
+        for (const cand of shuffle(allChars)) {
           if (distractors.length >= 2) break;
           if (!usedCh.has(cand.ch)) {
             usedCh.add(cand.ch);
@@ -1035,35 +1049,33 @@
           }
         }
         const options = shuffle([target, ...distractors]);
-        let locked = false;
+        const $row = el('div', { class: 'frog-row' });
 
-        options.forEach((opt, i) => {
+        options.forEach(opt => {
           const pad = el('button', { class: 'lily-pad' }, rubyChar(opt.ch, opt.zy));
           pad.addEventListener('click', () => {
-            if (locked || pad.disabled) return;
+            if (finishedRound || step !== stepIdx || pad.disabled) return;
             const right = opt.ch === target.ch;
 
             if (right) {
-              locked = true;
-              [...$pads.children].forEach(p => (p.disabled = true));
               pad.classList.add('correct');
-              $frog.classList.add(`hop-${i}`);
+              [...$row.children].forEach(p => (p.disabled = true));
+              lastSafeEl = pad;
+              moveFrogTo(pad);
               App.sfx('good');
 
-              stepNodes[stepIdx].classList.remove('now');
-              stepNodes[stepIdx].classList.add('done');
-              stepNodes[stepIdx].innerHTML = '';
-              stepNodes[stepIdx].appendChild(rubyChar(target.ch, target.zy));
-
               stepIdx++;
+              syncRows();
+
               if (stepIdx >= 4) {
-                // 4 步全跳完，成功過河！
+                finishedRound = true;
                 stopSpeech();
                 $listenCard.classList.remove('speaking');
                 correct++;
                 battle.hitBoss();
                 App.confetti(28);
                 updateHud();
+                setTimeout(() => moveFrogTo($goal), 360);
 
                 const goNext = () => {
                   if (battle.isHeroDead() || battle.isBossDead()) return finish();
@@ -1071,29 +1083,24 @@
                 };
                 $fb.innerHTML = '';
                 $fb.appendChild(el('div', { class: 'feedback good' },
-                  '🐸 連跳 4 步成功過河！',
+                  '🐸 成功跳過 4 排荷葉上岸了！',
                   el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
                   el('div', { style: 'margin-top:10px' },
                     el('button', { class: 'pill-btn on', onclick: goNext },
                       (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一條河 ▶'))
                 ));
-                nextTimer = setTimeout(goNext, 2000);
-              } else {
-                nextTimer = setTimeout(renderStep, 480);
+                nextTimer = setTimeout(goNext, 2100);
               }
             } else {
-              // 踩錯荷葉：鱷魚衝出水面一口吃掉！
+              // 跳錯荷葉：青蛙跳過去立刻被衝出的鱷魚吃掉！
               pad.disabled = true;
               pad.classList.add('sink');
+              moveFrogTo(pad);
               pad.appendChild(el('div', { class: 'croc-pop' },
                 el('div', { html: CROC_SVG }),
                 el('div', { class: 'croc-tag' }, '🐊 被鱷魚吃掉了！')
               ));
-              $frog.classList.remove('splash');
-              void $frog.offsetWidth;
-              $frog.classList.add('splash');
-              $frog.style.opacity = '0.25';
-              setTimeout(() => { if (!battle.isHeroDead()) $frog.style.opacity = '1'; }, 850);
+              $frog.classList.add('eaten');
               if (!missedThisIdiom) {
                 missedThisIdiom = true;
                 wrong.push(item);
@@ -1102,30 +1109,48 @@
               updateHud();
               $fb.innerHTML = '';
               $fb.appendChild(el('div', { class: 'feedback bad' },
-                `🐊 啊呀！跳錯荷葉被鱷魚吃掉了！扣 ${battle.bossAtk()} ❤️（再試試看別片荷葉！）`));
+                `🐊 啊呀！跳錯荷葉被鱷魚吃掉了！扣 ${battle.bossAtk()} ❤️（再試試看這排別片荷葉！）`));
+
               if (battle.isHeroDead()) {
-                locked = true;
+                finishedRound = true;
                 stopSpeech();
-                [...$pads.children].forEach(p => (p.disabled = true));
+                rowNodes.forEach(r => [...r.children].forEach(p => (p.disabled = true)));
                 nextTimer = setTimeout(finish, 1100);
+              } else {
+                setTimeout(() => {
+                  if (finishedRound) return;
+                  $frog.classList.remove('eaten');
+                  moveFrogTo(lastSafeEl);
+                }, 750);
               }
             }
           });
-          $pads.appendChild(pad);
+          $row.appendChild(pad);
         });
+
+        rowNodes[step] = $row;
+        $board.appendChild($row);
       }
 
-      const $river = el('div', { class: 'frog-river' },
-        $steps,
-        $pads,
-        el('div', { class: 'frog-bank' }, $frog)
-      );
+      function syncRows() {
+        for (let s = 0; s < 4; s++) {
+          const r = rowNodes[s];
+          r.classList.toggle('row-done', s < stepIdx);
+          r.classList.toggle('row-active', s === stepIdx);
+          r.classList.toggle('row-future', s > stepIdx);
+          [...r.children].forEach(p => {
+            if (s !== stepIdx) p.disabled = true;
+            else if (!p.classList.contains('sink') && !p.classList.contains('correct')) p.disabled = false;
+          });
+        }
+      }
 
       $body.appendChild($listenCard);
       $body.appendChild($river);
       $body.appendChild($fb);
 
-      renderStep();
+      syncRows();
+      requestAnimationFrame(() => moveFrogTo($bank));
       // 一進入題目就自動語音播放 2 次
       speakTwice(item.w, $listenCard, $listenSub);
     }

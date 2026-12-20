@@ -1236,107 +1236,99 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .frog-river {
   position: relative; overflow: hidden;
   border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
-  padding: 18px 14px 20px;
+  padding: 12px 12px 14px;
   background:
     radial-gradient(rgba(255,255,255,0.22) 14%, transparent 18%) 0 0 / 26px 26px,
     linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
 }
-.frog-steps {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  margin-bottom: 14px; position: relative; z-index: 2;
-}
-.frog-step {
-  width: 68px; height: 76px; border-radius: 14px;
-  border: 3px dashed rgba(255,255,255,0.75);
-  background: rgba(255,255,255,0.22);
-  color: rgba(255,255,255,0.85);
-  font-size: 1.9rem; font-weight: 900;
+.frog-goal {
+  position: relative; z-index: 2; height: 48px; margin-bottom: 10px;
+  border-radius: 12px; border: 3px solid #1b2230;
+  background: linear-gradient(180deg, #fde047 0%, #86efac 100%);
   display: flex; align-items: center; justify-content: center;
-  padding-top: 6px; transition: transform .2s, background .2s;
+  font-size: 1.05rem; font-weight: 900; color: #1b2230;
 }
-.frog-step rt { font-size: 0.52em; color: #0f172a; }
-.frog-step.now {
-  border-style: solid; border-color: #ffe066; background: rgba(255, 240, 138, 0.35);
-  box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.5);
-  transform: scale(1.08);
+.frog-board {
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; z-index: 2; margin-bottom: 12px;
 }
-.frog-step.done {
-  border-style: solid; border-color: #1b2230;
-  background: #dcfce7; color: #1b2230;
-  box-shadow: 0 4px 0 #1b2230;
+.frog-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  padding: 4px; border-radius: 16px;
+  transition: background .2s, opacity .2s;
 }
-.frog-pads {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  position: relative; z-index: 2; margin-bottom: 16px;
+.frog-row.row-future { opacity: 0.78; }
+.frog-row.row-active {
+  background: rgba(255, 240, 138, 0.28);
+  box-shadow: 0 0 0 3px rgba(255, 224, 102, 0.85);
 }
+.frog-row.row-done { opacity: 0.9; }
+
 .lily-pad {
-  position: relative; min-height: 146px; padding: 20px 10px 12px;
+  position: relative; min-height: 92px; padding: 14px 6px 8px;
   border-radius: 50% / 44%;
-  border: 4px solid #1b2230; box-shadow: 0 7px 0 #14532d, inset 0 6px 0 rgba(255,255,255,0.25);
+  border: 3.5px solid #1b2230; box-shadow: 0 6px 0 #14532d, inset 0 5px 0 rgba(255,255,255,0.25);
   background: radial-gradient(circle at 35% 30%, #86efac 0%, #22c55e 60%, #15803d 100%);
-  color: #1b2230; font-size: 2.8rem; font-weight: 900;
+  color: #1b2230; font-size: 2.15rem; font-weight: 900;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: transform .15s, opacity .25s;
 }
-.lily-pad:hover:not(:disabled) { transform: translateY(-4px) scale(1.03); }
+.lily-pad:hover:not(:disabled) { transform: translateY(-3px) scale(1.03); }
 .lily-pad:active:not(:disabled) { transform: translateY(3px); }
 .lily-pad ruby { margin: 0; }
 .lily-pad rt {
-  font-size: 0.62em; font-weight: 900; color: #0f172a;
-  line-height: 1.15;
+  font-size: 0.65em; font-weight: 900; color: #0f172a;
+  line-height: 1.1;
 }
 .lily-pad.correct {
   background: radial-gradient(circle at 35% 30%, #fef08a 0%, #4ade80 65%, #16a34a 100%);
-  box-shadow: 0 0 0 4px #ffe066, 0 7px 0 #14532d;
-  transform: scale(1.06);
+  box-shadow: 0 0 0 4px #ffe066, 0 6px 0 #14532d;
 }
 .lily-pad.sink {
   background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 70%, #991b1b 100%);
-  transform: translateY(14px) scale(0.88);
-  opacity: 0.72;
+  transform: translateY(10px) scale(0.9);
+  opacity: 0.78;
 }
+.lily-pad:disabled { cursor: default; }
+
 .croc-pop {
-  position: absolute; inset: -16px -6px -6px;
+  position: absolute; inset: -14px -4px -4px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   pointer-events: none; z-index: 6;
   animation: crocBite .7s cubic-bezier(.22,1.4,.36,1) forwards;
 }
-.croc-pop svg { width: 92px; height: 92px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45)); }
+.croc-pop svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45)); }
 .croc-tag {
-  margin-top: -8px; padding: 2px 8px; border-radius: 999px;
-  background: #e03c31; color: #fff; font-size: 0.78rem; font-weight: 900;
+  margin-top: -8px; padding: 2px 7px; border-radius: 999px;
+  background: #e03c31; color: #fff; font-size: 0.72rem; font-weight: 900;
   border: 2px solid #1b2230; white-space: nowrap;
 }
 @keyframes crocBite {
-  0% { opacity: 0; transform: translateY(36px) scale(0.45) rotate(-8deg); }
-  45% { opacity: 1; transform: translateY(-10px) scale(1.18) rotate(5deg); }
+  0% { opacity: 0; transform: translateY(30px) scale(0.45) rotate(-8deg); }
+  45% { opacity: 1; transform: translateY(-8px) scale(1.15) rotate(5deg); }
   75% { opacity: 1; transform: translateY(0) scale(1.02) rotate(-2deg); }
   100% { opacity: 1; transform: translateY(2px) scale(1) rotate(0deg); }
 }
-.lily-pad:disabled { cursor: default; }
 
 .frog-bank {
-  position: relative; z-index: 3; height: 74px;
-  border-radius: 14px; border: 3px solid #1b2230;
+  position: relative; z-index: 2; height: 58px;
+  border-radius: 12px; border: 3px solid #1b2230;
   background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
   display: flex; align-items: center; justify-content: center;
+  font-size: 0.92rem; font-weight: 900; color: #14532d;
 }
 .frog-hero {
-  width: 68px; height: 68px; position: relative;
-  transition: transform .42s cubic-bezier(.22,1.35,.36,1);
+  position: absolute; left: 0; top: 0; width: 62px; height: 62px;
+  z-index: 5; pointer-events: none;
+  transition: transform .42s cubic-bezier(.22,1.35,.36,1), opacity .2s;
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35));
 }
 .frog-hero svg { width: 100%; height: 100%; display: block; }
-.frog-hero.hop-0 { transform: translate(-170px, -110px) scale(1.08); }
-.frog-hero.hop-1 { transform: translate(0px, -110px) scale(1.08); }
-.frog-hero.hop-2 { transform: translate(170px, -110px) scale(1.08); }
-.frog-hero.splash { animation: shake .4s ease; }
+.frog-hero.eaten { opacity: 0.15; }
 
-@media (max-width: 620px) {
-  .frog-pads { grid-template-columns: 1fr; gap: 10px; }
-  .lily-pad { min-height: 92px; border-radius: 999px; font-size: 1.95rem; padding: 14px 12px 10px; }
-  .frog-hero.hop-0 { transform: translate(0, -290px) scale(1.05); }
-  .frog-hero.hop-1 { transform: translate(0, -195px) scale(1.05); }
-  .frog-hero.hop-2 { transform: translate(0, -95px) scale(1.05); }
+@media (max-width: 520px) {
+  .lily-pad { min-height: 82px; font-size: 1.85rem; padding: 12px 4px 6px; }
+  .frog-hero { width: 54px; height: 54px; }
 }
 
 @media (max-width: 520px) {
