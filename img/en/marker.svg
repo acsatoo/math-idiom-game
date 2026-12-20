@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9e6"/>
+  <circle cx="34" cy="40" r="4.5" fill="#4ecdc4"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff6b6b"/>
+  <ellipse cx="100" cy="172" rx="58" ry="8" fill="#efe2bd"/>
+  <!-- Color swoosh drawn by marker -->
+  <path d="M36 156 Q72 142 114 156" fill="none" stroke="#ff6b6b" stroke-width="9" stroke-linecap="round"/>
+  <!-- Uncapped cap resting on right -->
+  <g transform="rotate(14 148 136)">
+    <rect x="134" y="108" width="28" height="44" rx="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="132" y="144" width="32" height="10" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Chunky marker tilted -->
+  <g transform="rotate(36 86 96)">
+    <!-- Top end plug -->
+    <rect x="74" y="26" width="28" height="16" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- White barrel -->
+    <rect x="70" y="40" width="36" height="84" rx="8" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Bright color band on barrel -->
+    <rect x="70" y="56" width="36" height="46" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="78" y="68" width="20" height="14" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Neck collar -->
+    <polygon points="72,124 104,124 98,138 78,138" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Chisel felt tip -->
+    <polygon points="81,138 95,138 93,154 83,150" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+</svg>

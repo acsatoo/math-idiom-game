@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faef"/>
+  <!-- Plaza Ground -->
+  <rect x="16" y="150" width="168" height="32" rx="12" fill="#d8f5a2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Water Spray Jets -->
+  <path d="M96 68 Q78 24 54 68" fill="none" stroke="#4ea8de" stroke-width="5" stroke-linecap="round"/>
+  <path d="M104 68 Q122 24 146 68" fill="none" stroke="#4ea8de" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 66 L100 32" fill="none" stroke="#74c0fc" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="86" cy="34" r="4" fill="#74c0fc" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="114" cy="34" r="4" fill="#74c0fc" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="100" cy="24" r="4.5" fill="#74c0fc" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Cascades from Top Bowl -->
+  <path d="M74 86 Q66 106 66 126" fill="none" stroke="#74c0fc" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M126 86 Q134 106 134 126" fill="none" stroke="#74c0fc" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Central Pedestal -->
+  <rect x="88" y="84" width="24" height="52" fill="#f1f3f5" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top Basin Bowl -->
+  <path d="M64 76 L136 76 Q128 96 100 96 Q72 96 64 76 Z" fill="#e9ecef" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Main Lower Basin -->
+  <ellipse cx="100" cy="128" rx="64" ry="14" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M36 128 L36 154 Q100 170 164 154 L164 128 Q100 144 36 128 Z" fill="#dee2e6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Water Ripples -->
+  <path d="M56 126 Q72 132 88 126" fill="none" stroke="#d0ebff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M114 126 Q130 132 146 126" fill="none" stroke="#d0ebff" stroke-width="3" stroke-linecap="round"/>
+</svg>

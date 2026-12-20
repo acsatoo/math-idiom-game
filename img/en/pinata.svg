@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2eb"/>
+  <!-- Hanging String -->
+  <line x1="100" y1="12" x2="100" y2="54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Donkey Pinata Legs -->
+  <rect x="64" y="130" width="16" height="36" rx="6" fill="#4895ef" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="116" y="130" width="16" height="36" rx="6" fill="#9b5de5" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Tail -->
+  <path d="M52 100 Q34 106 38 124" fill="none" stroke="#ff595e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M52 100 Q34 106 38 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pinata Body (Rainbow horizontal bands) -->
+  <rect x="52" y="88" width="90" height="48" rx="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M54 102 H140" stroke="#ff595e" stroke-width="10"/>
+  <path d="M54 116 H140" stroke="#4cd964" stroke-width="10"/>
+  <path d="M54 128 H138" stroke="#4895ef" stroke-width="8"/>
+  <rect x="52" y="88" width="90" height="48" rx="18" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Neck & Head -->
+  <path d="M116 94 L126 54 C130 46, 152 46, 162 56 L168 72 C170 80, 158 88, 146 84 L138 98 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <polygon points="126,50 122,28 136,44" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="138,48 142,26 150,48" fill="#4cd964" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Eye & Cute Smile -->
+  <circle cx="144" cy="64" r="4" fill="#3b2f4a"/>
+  <path d="M154 74 Q160 78 164 72" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Falling Candy/Confetti -->
+  <circle cx="44" cy="158" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="150" y="152" width="12" height="8" rx="3" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

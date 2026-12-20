@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9e2"/>
+  <!-- Chalkboard behind -->
+  <rect x="20" y="24" width="160" height="96" rx="8" fill="#2d6a4f" stroke="#a47148" stroke-width="6"/>
+  <!-- Geometric shapes on chalkboard (no letters/numbers) -->
+  <polygon points="38,54 48,36 58,54" fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="156" cy="48" r="10" fill="none" stroke="#a9def9" stroke-width="3"/>
+  <rect x="146" y="72" width="16" height="16" fill="none" stroke="#ff9ebb" stroke-width="3"/>
+  <!-- Teacher sweater & collar -->
+  <path d="M 50 184 Q 56 130 100 130 Q 144 130 150 184 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="84,130 100,146 116,130" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Hair bun -->
+  <circle cx="100" cy="42" r="16" fill="#4a3728" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Ears -->
+  <circle cx="64" cy="94" r="8" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="94" r="8" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="92" r="35" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair bangs -->
+  <path d="M 65 82 Q 82 64 100 68 Q 118 64 135 82 Q 130 52 100 52 Q 70 52 65 82 Z" fill="#4a3728" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Round glasses -->
+  <circle cx="84" cy="92" r="11" fill="#ffffff" fill-opacity="0.35" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="116" cy="92" r="11" fill="#ffffff" fill-opacity="0.35" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="95" y1="92" x2="105" y2="92" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Eyes & smile -->
+  <circle cx="84" cy="92" r="4" fill="#3b2f4a"/>
+  <circle cx="116" cy="92" r="4" fill="#3b2f4a"/>
+  <ellipse cx="74" cy="105" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="126" cy="105" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 109 Q 100 116 110 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Shiny red apple -->
+  <circle cx="156" cy="166" r="14" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 156 152 Q 158 144 162 142" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="163" cy="146" rx="6" ry="3.5" transform="rotate(-25 163 146)" fill="#22c55e" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6e9ff"/>
+  <!-- Flowing starry wizard robe -->
+  <path d="M 52 184 Q 58 130 100 130 Q 142 130 148 184 Z" fill="#4f46e5" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="80" cy="164" r="3" fill="#fde047"/>
+  <circle cx="120" cy="168" r="3.5" fill="#fde047"/>
+  <!-- Ears -->
+  <circle cx="66" cy="102" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="134" cy="102" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="100" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Long fluffy white wizard beard -->
+  <path d="M 68 106 Q 66 144 100 154 Q 134 144 132 106 Q 116 116 100 116 Q 84 116 68 106 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tall pointed wizard hat -->
+  <path d="M 66 76 L 106 16 L 134 76 Z" fill="#4f46e5" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="76" rx="50" ry="10" fill="#4338ca" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Stars on hat -->
+  <polygon points="102,42 105,48 111,49 106,53 108,59 102,55 96,59 98,53 93,49 99,48" fill="#fde047"/>
+  <circle cx="86" cy="64" r="3" fill="#fde047"/>
+  <!-- Eyes & smile -->
+  <circle cx="87" cy="96" r="4.2" fill="#3b2f4a"/>
+  <circle cx="113" cy="96" r="4.2" fill="#3b2f4a"/>
+  <circle cx="85.8" cy="94.8" r="1.5" fill="#ffffff"/>
+  <circle cx="111.8" cy="94.8" r="1.5" fill="#ffffff"/>
+  <path d="M 92 110 Q 100 116 108 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wooden staff with glowing crystal orb -->
+  <line x1="158" y1="182" x2="158" y2="106" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="158" cy="96" r="12" fill="#fde047" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="154" cy="92" r="3.5" fill="#ffffff" opacity="0.8"/>
+</svg>

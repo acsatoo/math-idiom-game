@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6eb"/>
+  <ellipse cx="100" cy="166" rx="68" ry="9" fill="#eedbc4"/>
+  <!-- Diagonal Hand Saw -->
+  <g transform="rotate(-32 100 100)">
+    <!-- Steel blade with crisp zigzag teeth along bottom edge -->
+    <path d="M20 96 L138 78 L138 118 L128 112 L120 120 L110 113 L102 121 L92 114 L84 122 L74 115 L66 123 L56 116 L48 124 L38 117 L30 125 L20 116 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Blade shine line -->
+    <line x1="34" y1="102" x2="122" y2="88" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Wooden/orange D-grip handle -->
+    <path d="M134 72 H174 C182 72 186 78 186 88 V116 C186 126 180 130 170 130 H134 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Inner grip cutout -->
+    <rect x="150" y="86" width="22" height="30" rx="8" fill="#fff6eb" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Brass rivets -->
+    <circle cx="142" cy="84" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+    <circle cx="142" cy="100" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+    <circle cx="142" cy="116" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  </g>
+  <!-- Cute flying wood chips -->
+  <polygon points="44,142 54,138 50,148" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="68" cy="150" r="3.5" fill="#e9b872"/>
+  <circle cx="36" cy="126" r="3" fill="#ffd166"/>
+</svg>

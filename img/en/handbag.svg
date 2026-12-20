@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f6"/>
+  <circle cx="34" cy="44" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#4ecdc4"/>
+  <ellipse cx="100" cy="172" rx="56" ry="8" fill="#f0d3e0"/>
+  <!-- Top arch handles -->
+  <path d="M72 78 C72 34 128 34 128 78" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M72 78 C72 34 128 34 128 78" fill="none" stroke="#ff8fab" stroke-width="5" stroke-linecap="round"/>
+  <!-- Main handbag trapezoid body -->
+  <path d="M44 78 L156 78 L166 154 C166 160 160 164 154 164 L46 164 C40 164 34 160 34 154 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Front top flap -->
+  <path d="M44 78 L156 78 L148 118 Q100 128 52 118 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gold clasp -->
+  <rect x="90" y="110" width="20" height="18" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="119" r="3" fill="#3b2f4a"/>
+  <!-- Handle rings -->
+  <circle cx="72" cy="80" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="128" cy="80" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute hanging heart charm -->
+  <line x1="138" y1="84" x2="146" y2="104" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M148 104 C145 100 140 101 140 106 C140 110 145 113 148 116 C151 113 156 110 156 106 C156 101 151 100 148 104 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

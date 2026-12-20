@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9e7ff"/>
+  <!-- Launch trails -->
+  <path d="M100 184 Q96 130 100 84" fill="none" stroke="#9b5de5" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>
+  <path d="M56 184 Q50 156 54 126" fill="none" stroke="#4895ef" stroke-width="3.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+  <!-- Main Big Coral/Gold Burst (Center-Top) -->
+  <line x1="100" y1="84" x2="100" y2="32" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="100" y2="136" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="48" y2="84" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="152" y2="84" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="64" y2="48" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="136" y2="48" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="64" y2="120" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="84" x2="136" y2="120" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Burst tip stars/dots -->
+  <circle cx="100" cy="28" r="5.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="156" cy="84" r="5.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="44" cy="84" r="5.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="60" cy="44" r="5.5" fill="#4cd964" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="140" cy="44" r="5.5" fill="#4cd964" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="84" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Secondary Cyan Burst (Bottom Left) -->
+  <line x1="54" y1="126" x2="32" y2="112" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <line x1="54" y1="126" x2="34" y2="144" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <line x1="54" y1="126" x2="74" y2="144" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="54" cy="126" r="7" fill="#90e0ef" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Secondary Magenta Burst (Bottom Right) -->
+  <line x1="152" y1="138" x2="152" y2="116" stroke="#f15bb5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="152" y1="138" x2="174" y2="132" stroke="#f15bb5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="152" y1="138" x2="168" y2="158" stroke="#f15bb5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="152" y1="138" x2="134" y2="154" stroke="#f15bb5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="152" cy="138" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

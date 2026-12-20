@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8f0"/>
+  <ellipse cx="94" cy="170" rx="60" ry="9" fill="#c7e8d6"/>
+  <!-- Big curved top/back handle -->
+  <path d="M56 76 C56 42 108 38 114 66" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M56 76 C56 42 108 38 114 66" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <path d="M56 144 C30 144 26 94 56 84" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M56 144 C30 144 26 94 56 84" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <!-- Long spout -->
+  <polygon points="112,134 156,76 164,84 122,150" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sprinkler rose head -->
+  <ellipse cx="163" cy="77" rx="10" ry="15" transform="rotate(-40 163 77)" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Main plump watering can body -->
+  <path d="M54 76 H124 L130 156 C130 162 122 164 114 164 H64 C56 164 48 162 48 156 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top half-covered rim -->
+  <ellipse cx="89" cy="76" rx="35" ry="9" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute flower emblem on body -->
+  <circle cx="89" cy="112" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="89" cy="126" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="82" cy="119" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="96" cy="119" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="89" cy="119" r="5" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Sprinkling water drops -->
+  <path d="M174 96 C174 96 180 104 174 108 C168 104 174 96 174 96 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M162 110 C162 110 168 118 162 122 C156 118 162 110 162 110 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M176 122 C176 122 182 130 176 134 C170 130 176 122 176 122 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

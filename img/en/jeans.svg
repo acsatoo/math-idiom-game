@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e8"/>
+  <circle cx="34" cy="40" r="4.5" fill="#4ecdc4"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="178" rx="48" ry="7" fill="#efe2c4"/>
+  <!-- Denim pants body -->
+  <path d="M58 36 L142 36 L148 168 L112 168 L100 94 L88 168 L52 168 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Waistband -->
+  <rect x="56" y="30" width="88" height="16" rx="4" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Belt loops -->
+  <rect x="68" y="29" width="7" height="18" rx="2" fill="#60a5fa" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="125" y="29" width="7" height="18" rx="2" fill="#60a5fa" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Top button -->
+  <circle cx="100" cy="38" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Fly stitching -->
+  <path d="M100 46 L100 72 Q100 78 93 78" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <!-- Front curved pockets -->
+  <path d="M58 52 Q78 58 78 78" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <path d="M142 52 Q122 58 122 78" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <!-- Coin pocket -->
+  <rect x="122" y="54" width="12" height="10" rx="2" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Rolled denim cuffs -->
+  <rect x="50" y="158" width="38" height="12" rx="3" fill="#90e0ef" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="112" y="158" width="38" height="12" rx="3" fill="#90e0ef" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

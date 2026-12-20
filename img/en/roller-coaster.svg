@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f6ff"/>
+  <path d="M26 42 Q32 32 42 34 Q50 26 60 34 Q68 34 70 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M134 48 Q140 38 150 40 Q158 32 168 40 Q176 40 178 48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Support Struts -->
+  <line x1="40" y1="126" x2="40" y2="162" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="74" y1="100" x2="74" y2="162" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="124" y1="100" x2="124" y2="162" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="164" y1="118" x2="164" y2="162" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Grass Base -->
+  <rect x="14" y="156" width="172" height="26" rx="10" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Looping Coaster Track -->
+  <path d="M20 132 Q48 134 68 106 C84 82 66 44 100 44 C134 44 116 82 132 106 Q152 134 180 112" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M20 132 Q48 134 68 106 C84 82 66 44 100 44 C134 44 116 82 132 106 Q152 134 180 112" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute Coaster Cars on Top of Loop -->
+  <rect x="86" y="32" width="28" height="14" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="94" cy="28" r="5" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="106" cy="28" r="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Second Coaster Car Entering Climb -->
+  <rect x="146" y="102" width="26" height="14" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(-18 159 109)"/>
+  <circle cx="155" cy="96" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

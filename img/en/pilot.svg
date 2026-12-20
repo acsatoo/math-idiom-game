@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf2ff"/>
+  <!-- Fluffy clouds -->
+  <path d="M 20 56 Q 28 44 40 48 Q 52 42 58 56 Z" fill="#ffffff"/>
+  <path d="M 142 46 Q 150 34 162 38 Q 174 32 180 46 Z" fill="#ffffff"/>
+  <!-- Jacket -->
+  <path d="M 48 184 Q 54 128 100 128 Q 146 128 152 184 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- White shirt & tie -->
+  <polygon points="84,128 100,152 116,128" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="96,138 104,138 105,168 100,174 95,168" fill="#0f172a"/>
+  <!-- Gold pilot wings pin -->
+  <path d="M 116 152 L 140 148 L 136 156 L 116 156 Z" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="116" cy="154" r="4" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- White flying scarf -->
+  <path d="M 76 126 Q 100 138 124 126 Q 126 138 100 142 Q 74 138 76 126 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Ears -->
+  <circle cx="64" cy="92" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="92" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="92" r="35" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Aviator/Captain Cap & Goggles -->
+  <path d="M 56 64 L 48 42 Q 100 28 152 42 L 144 64 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 60 66 Q 100 76 140 66 Q 134 58 100 60 Q 66 58 60 66 Z" fill="#0f172a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gold wings on cap -->
+  <path d="M 80 46 L 120 46 L 114 52 L 86 52 Z" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="48" r="5" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Aviator sunglasses/eyes -->
+  <circle cx="85" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="75" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="125" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 109 Q 100 117 110 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

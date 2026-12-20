@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9e8"/>
+  <ellipse cx="106" cy="168" rx="68" ry="8" fill="#cde8be"/>
+  <!-- Handle curving to the left -->
+  <path d="M52 126 L26 84 Q20 74 30 68" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="30" cy="68" rx="10" ry="6" transform="rotate(-35 30 68)" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wagon Body -->
+  <path d="M48 92 L166 92 L156 138 L58 138 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rim / top lip -->
+  <rect x="44" y="84" width="126" height="12" rx="6" fill="#ff8589" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Decorative wooden rail / star on side -->
+  <polygon points="107,102 111,111 121,111 113,117 116,126 107,120 98,126 101,117 93,111 103,111" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Axle bar -->
+  <rect x="64" y="138" width="86" height="8" rx="4" fill="#6c757d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Wheels -->
+  <circle cx="72" cy="148" r="20" fill="#3b2f4a"/>
+  <circle cx="72" cy="148" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="72" cy="148" r="4" fill="#ffffff"/>
+  <circle cx="144" cy="148" r="20" fill="#3b2f4a"/>
+  <circle cx="144" cy="148" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="144" cy="148" r="4" fill="#ffffff"/>
+  <circle cx="164" cy="50" r="4" fill="#ff9f1c"/>
+</svg>

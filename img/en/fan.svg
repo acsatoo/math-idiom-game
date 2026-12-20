@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8f5"/>
+  <ellipse cx="100" cy="176" rx="54" ry="8" fill="#c7ebe3"/>
+  <!-- Stand neck and base -->
+  <rect x="92" y="124" width="16" height="32" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M58 170 C58 156 72 150 100 150 C128 150 142 156 142 170 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 3 speed buttons (dots only) -->
+  <circle cx="84" cy="161" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="161" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="116" cy="161" r="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Outer fan cage -->
+  <circle cx="100" cy="82" r="52" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="82" r="44" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- 4 colorful fan blades -->
+  <path d="M100 82 C88 64 90 46 104 46 C116 46 114 66 100 82 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 82 C118 70 136 72 136 86 C136 98 116 96 100 82 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 82 C112 100 110 118 96 118 C84 118 86 98 100 82 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 82 C82 94 64 92 64 78 C64 66 84 68 100 82 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Center hub cap -->
+  <circle cx="100" cy="82" r="11" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gentle breeze swirls -->
+  <path d="M162 66 Q178 66 178 56 Q178 48 168 50" fill="none" stroke="#6ec6ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M160 88 H182" fill="none" stroke="#6ec6ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

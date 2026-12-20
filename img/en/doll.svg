@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeaf2"/>
+  <ellipse cx="100" cy="178" rx="44" ry="8" fill="#f7c8da"/>
+  <!-- Pigtails -->
+  <circle cx="52" cy="70" r="18" fill="#ffb703" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="148" cy="70" r="18" fill="#ffb703" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="44" cy="90" r="12" fill="#ffb703" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="156" cy="90" r="12" fill="#ffb703" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair ties -->
+  <circle cx="67" cy="64" r="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="133" cy="64" r="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Legs & Shoes -->
+  <rect x="78" y="146" width="12" height="22" rx="6" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="110" y="146" width="12" height="22" rx="6" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="82" cy="170" rx="13" ry="8" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="118" cy="170" rx="13" ry="8" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Arms -->
+  <path d="M72 106 Q50 116 48 130" fill="none" stroke="#ffd6ba" stroke-width="12" stroke-linecap="round"/>
+  <path d="M72 106 Q50 116 48 130" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="132" r="7" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M128 106 Q150 116 152 130" fill="none" stroke="#ffd6ba" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 106 Q150 116 152 130" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="153" cy="132" r="7" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Dress -->
+  <path d="M76 98 L124 98 L142 152 Q100 160 58 152 Z" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M63 144 Q100 152 137 144" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 98 Q100 110 116 98" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="126" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="100" cy="68" r="34" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Bangs -->
+  <path d="M67 62 Q76 34 100 34 Q124 34 133 62 Q118 48 100 54 Q82 48 67 62 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Eyes, blush, smile -->
+  <circle cx="86" cy="70" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="70" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="68.5" r="1.5" fill="#ffffff"/>
+  <circle cx="112.5" cy="68.5" r="1.5" fill="#ffffff"/>
+  <ellipse cx="77" cy="79" rx="6" ry="3.5" fill="#ff8fa3"/>
+  <ellipse cx="123" cy="79" rx="6" ry="3.5" fill="#ff8fa3"/>
+  <path d="M92 81 Q100 89 108 81" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Crown/Bow on top -->
+  <polygon points="88,36 100,26 112,36" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

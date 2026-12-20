@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0eb"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#f7d3c6"/>
+  <!-- Back Die (Red) -->
+  <g transform="rotate(-14 70 86)">
+    <rect x="34" y="48" width="72" height="72" rx="14" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+    <circle cx="52" cy="66" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="88" cy="66" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="70" cy="84" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="52" cy="102" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="88" cy="102" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+  <!-- Front Die (Cream) -->
+  <g transform="rotate(10 128 122)">
+    <rect x="88" y="84" width="78" height="78" rx="16" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M98 95 H118" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="108" cy="104" r="6.5" fill="#3b2f4a"/>
+    <circle cx="146" cy="104" r="6.5" fill="#3b2f4a"/>
+    <circle cx="108" cy="123" r="6.5" fill="#3b2f4a"/>
+    <circle cx="146" cy="123" r="6.5" fill="#3b2f4a"/>
+    <circle cx="108" cy="142" r="6.5" fill="#3b2f4a"/>
+    <circle cx="146" cy="142" r="6.5" fill="#3b2f4a"/>
+  </g>
+  <circle cx="160" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="36" cy="146" r="4" fill="#4895ef"/>
+</svg>

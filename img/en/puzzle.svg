@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3eeff"/>
+  <ellipse cx="100" cy="176" rx="62" ry="8" fill="#ddd2f7"/>
+  <!-- Top-left Red Piece -->
+  <path d="M40 44 H96 V64 A11 11 0 1 1 96 84 V100 H80 A11 11 0 1 0 60 100 H40 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Bottom-left Blue Piece -->
+  <path d="M40 100 H60 A11 11 0 1 1 80 100 H96 V120 A11 11 0 1 0 96 140 V160 H40 Z" fill="#4895ef" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Bottom-right Green Piece -->
+  <path d="M96 100 H116 A11 11 0 1 0 136 100 H156 V160 H96 V140 A11 11 0 1 1 96 120 Z" fill="#4cd964" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top-right Yellow Piece (popped out slightly) -->
+  <g transform="translate(10,-10) rotate(8 134 66)">
+    <path d="M102 40 H158 V96 H140 A11 11 0 1 1 120 96 H102 V80 A11 11 0 1 0 102 60 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M114 52 H132" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Highlights -->
+  <path d="M52 56 H70" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 114 V134" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="140" cy="144" r="4" fill="#a8f0b4"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3ecff"/>
+  <rect x="14" y="156" width="172" height="26" rx="10" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- A-frame Stand -->
+  <line x1="100" y1="90" x2="66" y2="162" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="100" y1="90" x2="134" y2="162" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="100" y1="90" x2="66" y2="162" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="100" y1="90" x2="134" y2="162" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Spokes -->
+  <line x1="100" y1="34" x2="100" y2="146" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="44" y1="90" x2="156" y2="90" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="60" y1="50" x2="140" y2="130" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="140" y1="50" x2="60" y2="130" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Wheel Rim -->
+  <circle cx="100" cy="90" r="56" fill="none" stroke="#3b2f4a" stroke-width="7"/>
+  <circle cx="100" cy="90" r="56" fill="none" stroke="#ffd166" stroke-width="3.5"/>
+  <!-- 8 Colorful Gondolas -->
+  <rect x="91" y="24" width="18" height="16" rx="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="132" y="42" width="18" height="16" rx="6" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="148" y="82" width="18" height="16" rx="6" fill="#8ac926" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="132" y="122" width="18" height="16" rx="6" fill="#ff924c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="91" y="138" width="18" height="16" rx="6" fill="#b5179e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="50" y="122" width="18" height="16" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="34" y="82" width="18" height="16" rx="6" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="50" y="42" width="18" height="16" rx="6" fill="#ff70a6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Hub -->
+  <circle cx="100" cy="90" r="11" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="90" r="4" fill="#ffd166"/>
+</svg>

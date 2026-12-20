@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e6"/>
+  <ellipse cx="100" cy="174" rx="56" ry="9" fill="#efe0c0"/>
+  <!-- Speaker feet -->
+  <rect x="62" y="162" width="14" height="10" rx="4" fill="#3b2f4a"/>
+  <rect x="124" y="162" width="14" height="10" rx="4" fill="#3b2f4a"/>
+  <!-- Outer wooden/yellow cabinet -->
+  <rect x="52" y="28" width="96" height="136" rx="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner teal baffle panel -->
+  <rect x="62" y="38" width="76" height="116" rx="12" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Top tweeter -->
+  <circle cx="100" cy="60" r="14" fill="#3b2f4a"/>
+  <circle cx="100" cy="60" r="7" fill="#ff7b89" stroke="#fffdf7" stroke-width="2.5"/>
+  <!-- Bottom large woofer cone -->
+  <circle cx="100" cy="116" r="28" fill="#3b2f4a"/>
+  <circle cx="100" cy="116" r="20" fill="#64748b" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="100" cy="116" r="9" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="96" cy="112" r="3" fill="#ffffff"/>
+  <!-- Sound waves pulsing out -->
+  <path d="M36 96 Q26 116 36 136" fill="none" stroke="#ff7b89" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 84 Q12 116 24 148" fill="none" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M164 96 Q174 116 164 136" fill="none" stroke="#ff7b89" stroke-width="4" stroke-linecap="round"/>
+  <path d="M176 84 Q188 116 176 148" fill="none" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+</svg>

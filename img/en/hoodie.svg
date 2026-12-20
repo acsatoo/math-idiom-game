@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <circle cx="34" cy="44" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="175" rx="54" ry="8" fill="#d3e6f8"/>
+  <!-- Hood back & outer shape -->
+  <path d="M68 62 C62 30 82 22 100 22 C118 22 138 30 132 62 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="52" rx="18" ry="13" fill="#2b9b94" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Sleeves -->
+  <path d="M58 64 L26 108 L42 122 L62 96 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 64 L174 108 L158 122 L138 96 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cuffs -->
+  <path d="M24 110 L40 124 L46 117 L30 103 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 110 L160 124 L154 117 L170 103 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main hoodie body -->
+  <path d="M58 64 L142 64 L142 158 L58 158 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom hem -->
+  <rect x="56" y="152" width="88" height="14" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Kangaroo pocket -->
+  <path d="M74 118 L126 118 L132 146 L68 146 Z" fill="#38b6ad" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="76" y1="126" x2="72" y2="142" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="124" y1="126" x2="128" y2="142" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Drawstrings -->
+  <path d="M90 64 Q87 86 90 100" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 64 Q113 86 110 100" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 64 Q87 86 90 100" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M110 64 Q113 86 110 100" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="90" cy="102" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="110" cy="102" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

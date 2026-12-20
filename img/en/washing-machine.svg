@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf5ff"/>
+  <ellipse cx="100" cy="174" rx="64" ry="9" fill="#cfe2f7"/>
+  <!-- Machine feet -->
+  <rect x="48" y="162" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <rect x="138" y="162" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <!-- Outer body -->
+  <rect x="40" y="30" width="120" height="134" rx="14" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top control panel -->
+  <path d="M40 44 C40 34 46 30 54 30 H146 C154 30 160 34 160 44 V60 H40 Z" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Detergent drawer & dial & indicator dots -->
+  <rect x="50" y="38" width="32" height="14" rx="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="45" r="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="128" cy="45" r="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="142" cy="45" r="4" fill="#34d399" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Big porthole door outer ring -->
+  <circle cx="100" cy="112" r="38" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="112" r="28" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Swishing water & bubbles inside drum -->
+  <path d="M74 114 Q88 104 100 114 Q112 124 126 114 A27 27 0 0 1 74 114 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="88" cy="100" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="110" cy="96" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="102" cy="124" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Door latch handle -->
+  <rect x="130" y="104" width="10" height="16" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

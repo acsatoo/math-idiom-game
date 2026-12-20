@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4.5" fill="#ff6b6b"/>
+  <ellipse cx="100" cy="174" rx="46" ry="8" fill="#cbe8f6"/>
+  <!-- Shoulder straps -->
+  <path d="M72 34 L72 64" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M72 34 L72 64" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 34 L128 64" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M128 34 L128 64" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Swimsuit body -->
+  <path d="M68 58 Q100 68 132 58 C134 86 142 108 144 128 C126 134 114 150 108 164 L92 164 C86 150 74 134 56 128 C58 108 66 86 68 58 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheerful aqua stripes -->
+  <path d="M64 84 Q100 92 136 84" fill="none" stroke="#4ecdc4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M60 104 Q100 112 140 104" fill="none" stroke="#fffdf7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 122 Q100 130 142 122" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <!-- Cute sun/starfish badge -->
+  <circle cx="100" cy="84" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="96" cy="83" r="1.8" fill="#3b2f4a"/>
+  <circle cx="104" cy="83" r="1.8" fill="#3b2f4a"/>
+  <path d="M97 87 Q100 90 103 87" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Cute bow on hip -->
+  <circle cx="136" cy="126" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf2f8"/>
+  <ellipse cx="96" cy="170" rx="74" ry="9" fill="#f3d5e5"/>
+  <!-- Flexible hose arching from canister to wand -->
+  <path d="M74 96 C74 52 132 42 138 78" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M74 96 C74 52 132 42 138 78" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Canister body -->
+  <path d="M30 150 C28 112 46 88 80 88 C110 88 124 114 122 150 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top carry handle -->
+  <path d="M52 94 C54 80 70 76 80 86" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Big rear wheel -->
+  <circle cx="52" cy="144" r="22" fill="#475569" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="52" cy="144" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Front small caster wheel -->
+  <circle cx="106" cy="156" r="8" fill="#475569" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Metallic wand & floor nozzle -->
+  <line x1="138" y1="78" x2="154" y2="148" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="138" y1="78" x2="154" y2="148" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="128" y="68" width="16" height="14" rx="5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M132 162 L144 146 H166 L176 162 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sparkles showing clean floor -->
+  <path d="M168 120 L171 113 L174 120 L181 123 L174 126 L171 133 L168 126 L161 123 Z" fill="#ffd166"/>
+  <circle cx="118" cy="128" r="3.5" fill="#6ec6ff"/>
+</svg>

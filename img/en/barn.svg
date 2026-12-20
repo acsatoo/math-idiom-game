@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5df"/>
+  <circle cx="40" cy="40" r="14" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M124 44 Q130 34 140 36 Q148 28 160 36 Q168 36 170 44 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Silo -->
+  <rect x="132" y="72" width="32" height="86" fill="#e9ecef" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 72 Q148 48 164 72 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="132" y1="98" x2="164" y2="98" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="132" y1="124" x2="164" y2="124" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Green Hill -->
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Barn Body & Gambrel Roof -->
+  <polygon points="34,158 34,104 48,74 86,52 124,74 138,104 138,158" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polyline points="28,106 46,72 86,48 126,72 144,106" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="28,106 46,72 86,48 126,72 144,106" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hayloft Window -->
+  <rect x="74" y="74" width="24" height="22" rx="3" fill="#ffe066" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="74" y1="85" x2="98" y2="85" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="86" y1="74" x2="86" y2="96" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- X-braced Barn Doors -->
+  <rect x="56" y="112" width="60" height="46" rx="3" fill="#e03131" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="54" y="110" width="64" height="50" rx="3" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="86" y1="112" x2="86" y2="158" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="58" y1="114" x2="84" y2="156" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="84" y1="114" x2="58" y2="156" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="88" y1="114" x2="114" y2="156" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="114" y1="114" x2="88" y2="156" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

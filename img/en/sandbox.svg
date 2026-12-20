@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9ff"/>
+  <circle cx="158" cy="40" r="13" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Grass Base -->
+  <rect x="14" y="138" width="172" height="44" rx="14" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Back Wooden Frame -->
+  <polygon points="32,126 52,102 148,102 168,126" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sand Mound Inside -->
+  <path d="M36 130 Q74 106 104 114 Q138 106 164 130 L164 150 L36 150 Z" fill="#ffe066" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sandcastle -->
+  <rect x="82" y="88" width="36" height="36" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="78" y="82" width="10" height="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="95" y="82" width="10" height="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="112" y="82" width="10" height="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M94 124 L94 110 Q100 104 106 110 L106 124 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="100" y1="68" x2="100" y2="82" stroke="#3b2f4a" stroke-width="3"/>
+  <polygon points="100,68 114,73 100,78" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Red Bucket & Yellow Shovel -->
+  <polygon points="48,118 68,118 65,138 51,138" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="138" y1="104" x2="148" y2="128" stroke="#4ea8de" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="149" cy="132" rx="7" ry="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Front Wooden Frame -->
+  <rect x="28" y="136" width="144" height="22" rx="4" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="24" y="128" width="152" height="10" rx="4" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

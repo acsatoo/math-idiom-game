@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8fbe5"/>
+  <ellipse cx="100" cy="124" rx="82" ry="48" fill="#74d66d" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="126" rx="68" ry="34" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="128" rx="48" ry="20" fill="#90e0ef"/>
+  <line x1="40" y1="112" x2="40" y2="54" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="36" y="54" width="8" height="22" rx="4" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="54" y1="108" x2="54" y2="62" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="50" y="62" width="8" height="18" rx="4" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 76 122 L 90 116 A 16 10 0 1 1 72 114 Z" fill="#52d17c" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 124 134 L 138 128 A 18 11 0 1 1 118 126 Z" fill="#38b000" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="122,126 112,114 122,118 126,108 130,118 140,114 130,126" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="154" cy="96" rx="12" ry="7" fill="#b8c4cc" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="136" cy="84" rx="9" ry="5.5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 56 138 Q 70 142 84 138" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

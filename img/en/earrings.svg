@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f7f0ff"/>
+  <circle cx="34" cy="42" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#4ecdc4"/>
+  <ellipse cx="100" cy="170" rx="54" ry="8" fill="#e2d4f5"/>
+  <!-- Left earring -->
+  <path d="M68 62 C68 40 50 40 50 56" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M68 62 C68 40 50 40 50 56" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="68" cy="70" r="9" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="68" y1="79" x2="68" y2="92" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M68 92 L92 124 L68 156 L44 124 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M68 104 L82 124 L68 144 L54 124 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Right earring -->
+  <path d="M132 62 C132 40 150 40 150 56" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 62 C132 40 150 40 150 56" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="132" cy="70" r="9" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="132" y1="79" x2="132" y2="92" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M132 92 L156 124 L132 156 L108 124 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 104 L146 124 L132 144 L118 124 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Gem sparkles -->
+  <circle cx="63" cy="116" r="3" fill="#fffdf7"/>
+  <circle cx="127" cy="116" r="3" fill="#fffdf7"/>
+</svg>

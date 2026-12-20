@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffedf5"/>
+  <!-- Top Flag & Finial -->
+  <line x1="100" y1="18" x2="100" y2="34" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="100,18 122,24 100,30" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Poles -->
+  <line x1="60" y1="74" x2="60" y2="146" stroke="#ffd166" stroke-width="4"/>
+  <line x1="100" y1="74" x2="100" y2="146" stroke="#ffd166" stroke-width="5"/>
+  <line x1="140" y1="74" x2="140" y2="146" stroke="#ffd166" stroke-width="4"/>
+  <!-- Carousel Horses (Cute Stylized Silhouettes) -->
+  <!-- Left Horse (Sky Blue) -->
+  <path d="M46 116 Q50 104 60 106 L70 102 L72 110 Q66 116 68 126 L50 126 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="52" y1="126" x2="48" y2="136" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="66" y1="126" x2="70" y2="136" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right Horse (Mint/Gold) -->
+  <path d="M126 118 Q130 106 140 108 L150 104 L152 112 Q146 118 148 128 L130 128 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="132" y1="128" x2="128" y2="138" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="146" y1="128" x2="150" y2="138" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Center Horse (Pink) -->
+  <path d="M84 122 Q88 108 100 110 L112 106 L114 114 Q108 122 110 132 L90 132 Z" fill="#ff70a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="92" y1="132" x2="88" y2="142" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="108" y1="132" x2="112" y2="142" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Platform Base -->
+  <rect x="30" y="146" width="140" height="16" rx="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="24" y="160" width="152" height="12" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Striped Canopy Roof -->
+  <polygon points="30,72 100,32 170,72" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="62,72 100,32 138,72" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="84,72 100,32 116,72" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Scalloped Trim -->
+  <rect x="26" y="70" width="148" height="14" rx="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

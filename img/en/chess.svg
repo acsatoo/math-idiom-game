@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf4ff"/>
+  <!-- Mini Checkered Board Base -->
+  <polygon points="28,154 172,154 184,174 16,174" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="56,154 88,154 82,174 44,174" fill="#4895ef" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="116,154 148,154 154,174 118,174" fill="#4895ef" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- White/Cream Knight Piece -->
+  <path d="M52 152 L106 152 L100 136 L58 136 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 136 C56 112, 60 90, 56 76 C50 64, 58 46, 74 40 L78 28 L88 40 C104 42, 114 58, 110 74 C104 82, 92 80, 86 76 C88 94, 96 114, 98 136 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M68 54 C60 72, 62 104, 68 130" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="84" cy="54" r="4" fill="#3b2f4a"/>
+  <!-- Dark/Coral Pawn Piece -->
+  <path d="M116 152 L160 152 L154 138 L122 138 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M126 138 C128 122, 130 112, 128 104 L148 104 C146 112, 148 122, 150 138 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="102" rx="14" ry="5" fill="#ff8589" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="138" cy="84" r="16" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M130 78 Q134 73 140 73" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

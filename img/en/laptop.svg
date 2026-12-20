@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <ellipse cx="100" cy="166" rx="76" ry="10" fill="#dcd6f7"/>
+  <!-- Screen lid -->
+  <rect x="34" y="34" width="132" height="88" rx="12" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner screen -->
+  <rect x="42" y="44" width="116" height="70" rx="6" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Webcam dot -->
+  <circle cx="100" cy="39" r="2.5" fill="#3b2f4a"/>
+  <!-- Cute landscape picture on screen -->
+  <circle cx="132" cy="62" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M44 112 Q72 82 100 100 Q126 78 156 112 Z" fill="#6ee7b7" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="54" y="54" width="38" height="24" rx="5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="63" cy="62" r="3" fill="#ff7b89"/>
+  <line x1="70" y1="62" x2="85" y2="62" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="60" y1="70" x2="82" y2="70" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Keyboard base (perspective trapezoid) -->
+  <polygon points="34,122 166,122 182,154 18,154" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Front lip -->
+  <path d="M18 154 H182 V158 C182 162 178 164 172 164 H28 C22 164 18 162 18 158 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Keyboard key rows -->
+  <line x1="42" y1="130" x2="158" y2="130" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6"/>
+  <line x1="36" y1="138" x2="164" y2="138" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6"/>
+  <!-- Trackpad -->
+  <rect x="80" y="144" width="40" height="7" rx="3" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Sparkle -->
+  <circle cx="28" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="176" cy="58" r="3.5" fill="#ff8fab"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <circle cx="162" cy="36" r="13" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M24 44 Q30 34 40 36 Q48 28 58 36 Q66 36 68 44 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Flagpole -->
+  <line x1="100" y1="22" x2="100" y2="44" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="100,22 120,28 100,34" fill="#ff595e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Bell Tower -->
+  <rect x="80" y="54" width="40" height="40" rx="4" fill="#ffe599" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="74,56 100,36 126,56" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M90 86 L90 70 Q100 60 110 70 L110 86 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M94 82 Q94 72 100 72 Q106 72 106 82 L108 85 L92 85 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main School Building -->
+  <rect x="34" y="98" width="132" height="58" rx="6" fill="#fff3c4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="24,102 52,78 148,78 176,102" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center Pediment & Clock (hands only, no numbers) -->
+  <polygon points="72,102 100,76 128,102" fill="#ffe599" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="9" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <polyline points="100,86 100,92 105,92" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Windows -->
+  <rect x="46" y="114" width="22" height="24" rx="4" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="57" y1="114" x2="57" y2="138" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="46" y1="126" x2="68" y2="126" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="132" y="114" width="22" height="24" rx="4" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="143" y1="114" x2="143" y2="138" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="132" y1="126" x2="154" y2="126" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Arched Double Door & Steps -->
+  <path d="M84 156 L84 124 Q100 112 116 124 L116 156 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="100" y1="118" x2="100" y2="156" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="78" y="156" width="44" height="8" rx="3" fill="#dee2e6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Bushes -->
+  <path d="M24 156 Q24 142 36 144 Q44 138 50 156 Z" fill="#51cf66" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M150 156 Q156 138 164 144 Q176 142 176 156 Z" fill="#51cf66" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

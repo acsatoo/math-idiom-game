@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f5ff"/>
+  <path d="M26 42 Q32 32 42 34 Q50 26 60 34 Q68 34 70 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Green Hills -->
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Windmill Tower -->
+  <polygon points="70,158 82,76 118,76 130,158" fill="#fff0d6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 78 Q100 48 122 78 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Door & Window -->
+  <path d="M90 158 L90 138 Q100 130 110 138 L110 158 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="112" r="8" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Windmill Blades (4 diagonal sails) -->
+  <polygon points="100,82 54,36 46,44 92,90" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,82 146,36 154,44 108,90" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,82 54,128 46,120 92,74" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,82 146,128 154,120 108,74" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="48" y1="38" x2="152" y2="126" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="152" y1="38" x2="48" y2="126" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="82" r="8" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Little Tulips -->
+  <circle cx="42" cy="158" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="158" cy="158" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefcf7"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="176" rx="52" ry="7" fill="#d0ece2"/>
+  <!-- Left & right fabric tape (peeling open at top) -->
+  <path d="M40 34 L76 34 L94 94 L94 168 L68 168 L68 96 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M160 34 L124 34 L106 94 L106 168 L132 168 L132 96 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Zipper teeth (open top) -->
+  <rect x="64" y="42" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(-14 70 45)"/>
+  <rect x="70" y="56" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(-14 76 59)"/>
+  <rect x="76" y="70" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(-14 82 73)"/>
+  <rect x="124" y="42" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(14 130 45)"/>
+  <rect x="118" y="56" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(14 124 59)"/>
+  <rect x="112" y="70" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(14 118 73)"/>
+  <!-- Zipper teeth (closed bottom) -->
+  <rect x="90" y="108" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="98" y="116" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="90" y="124" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="98" y="132" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="90" y="140" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="98" y="148" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="90" y="156" width="12" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Zipper slider -->
+  <path d="M84 82 L116 82 L112 106 L88 106 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Zipper pull tab -->
+  <path d="M92 102 L108 102 L110 134 C110 138 106 140 100 140 C94 140 90 138 90 134 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="128" r="4" fill="#3b2f4a"/>
+</svg>

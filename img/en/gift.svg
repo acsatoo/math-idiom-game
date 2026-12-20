@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f5"/>
+  <ellipse cx="100" cy="176" rx="58" ry="8" fill="#f7cfe0"/>
+  <!-- Ribbon Bow Loops -->
+  <path d="M100 62 C72 30, 44 46, 56 66 C66 78, 86 72, 100 62 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 62 C128 30, 156 46, 144 66 C134 78, 114 72, 100 62 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="62" r="10" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Box Body -->
+  <rect x="44" y="84" width="112" height="84" rx="10" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Polka Dots on Box -->
+  <circle cx="62" cy="112" r="6" fill="#ff8589"/>
+  <circle cx="68" cy="146" r="6" fill="#ff8589"/>
+  <circle cx="138" cy="114" r="6" fill="#ff8589"/>
+  <circle cx="132" cy="148" r="6" fill="#ff8589"/>
+  <!-- Vertical Ribbon -->
+  <rect x="88" y="84" width="24" height="84" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Horizontal Ribbon -->
+  <rect x="44" y="118" width="112" height="20" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Box Lid -->
+  <rect x="36" y="64" width="128" height="26" rx="8" fill="#ff758f" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="88" y="64" width="24" height="26" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Sparkles -->
+  <polygon points="36,42 39,49 46,52 39,55 36,62 33,55 26,52 33,49" fill="#4895ef"/>
+  <polygon points="164,38 167,44 173,47 167,50 164,56 161,50 155,47 161,44" fill="#4cd964"/>
+</svg>

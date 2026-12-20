@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3efff"/>
+  <circle cx="32" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="168" cy="42" r="4" fill="#ff8fab"/>
+  <ellipse cx="100" cy="178" rx="58" ry="7" fill="#dfd5f7"/>
+  <!-- Pajama pants (slightly behind/lower) -->
+  <path d="M74 96 L142 96 L148 168 L118 168 L108 126 L98 168 L68 168 Z" fill="#a78bfa" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="72" y="92" width="72" height="12" rx="4" fill="#8b5cf6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Pajama top (upper left-center) -->
+  <path d="M52 44 L30 74 L44 86 L56 68 L56 122 L124 122 L124 68 L136 86 L150 74 L128 44 Q114 36 90 36 Q66 36 52 44 Z" fill="#c4b5fd" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Collar lapels -->
+  <polygon points="74,36 90,56 66,54" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="106,36 90,56 114,54" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Center placket & buttons -->
+  <line x1="90" y1="56" x2="90" y2="122" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="90" cy="68" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="90" cy="86" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="90" cy="104" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Pocket & sleepy stars -->
+  <rect x="100" y="72" width="16" height="18" rx="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="70,74 72,79 77,79 73,82 74,87 70,84 66,87 67,82 63,79 68,79" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="130,136 132,141 137,141 133,144 134,149 130,146 126,149 127,144 123,141 128,141" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M84 140 A6 6 0 1 0 92 148 A5 5 0 1 1 84 140 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

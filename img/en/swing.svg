@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ff"/>
+  <circle cx="160" cy="38" r="13" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Left & Right A-Frame Legs -->
+  <line x1="46" y1="54" x2="26" y2="154" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="46" y1="54" x2="58" y2="154" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="46" y1="54" x2="26" y2="154" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="46" y1="54" x2="58" y2="154" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="54" x2="142" y2="154" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="154" y1="54" x2="174" y2="154" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="154" y1="54" x2="142" y2="154" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="54" x2="174" y2="154" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top Crossbar -->
+  <line x1="42" y1="54" x2="158" y2="54" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="42" y1="54" x2="158" y2="54" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Left Swing (Straight) -->
+  <line x1="68" y1="56" x2="68" y2="128" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="92" y1="56" x2="92" y2="128" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="64" y="126" width="32" height="9" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Right Swing (Swinging Forward!) -->
+  <line x1="112" y1="56" x2="126" y2="114" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="134" y1="56" x2="148" y2="114" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="122" y="112" width="32" height="9" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(-12 138 116)"/>
+</svg>

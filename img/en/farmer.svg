@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfae5"/>
+  <!-- Plaid shirt -->
+  <path d="M 48 184 Q 54 130 100 130 Q 146 130 152 184 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Blue denim overalls -->
+  <path d="M 68 184 L 68 144 L 84 144 L 84 156 L 116 156 L 116 144 L 132 144 L 132 184 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="76" cy="154" r="4" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="124" cy="154" r="4" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Ears -->
+  <circle cx="64" cy="96" r="8" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="96" r="8" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="94" r="35" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Straw sun hat -->
+  <path d="M 70 64 Q 76 32 100 32 Q 124 32 130 64 Z" fill="#fcd34d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 70 60 L 130 60" stroke="#ef4444" stroke-width="6"/>
+  <ellipse cx="100" cy="66" rx="56" ry="12" fill="#fde68a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Eyes, freckles & smile -->
+  <circle cx="85" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="75" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="125" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 88 109 Q 100 118 112 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Carrot prop -->
+  <polygon points="148,142 162,146 146,178" fill="#fb923c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 155 144 Q 154 130 148 128 M 156 144 Q 164 130 168 134" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f2ff"/>
+  <rect x="14" y="150" width="172" height="24" rx="10" fill="#9fb0c0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="54" width="14" height="12" rx="3" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="100" y="54" width="14" height="12" rx="3" fill="#3a86ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="84" y1="42" x2="90" y2="48" stroke="#ff4757" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="116" y1="42" x2="110" y2="48" stroke="#3a86ff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M24 114 Q24 102 36 98 L54 96 L70 72 Q76 66 86 66 L122 66 Q132 66 138 74 L152 96 L168 100 Q176 102 176 114 L176 136 Q176 144 168 144 L32 144 Q24 144 24 136 Z" fill="#2c2a4a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 96 L138 96 L138 142 L62 142 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M62 96 L75 74 Q79 72 86 72 L98 72 L98 96 Z" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M106 72 L122 72 Q128 72 132 76 L144 96 L106 96 Z" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,104 104,112 112,113 106,119 108,127 100,123 92,127 94,119 88,113 96,112" fill="#ffd147" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="168" cy="116" r="6" fill="#fff59d" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="24" y="114" width="8" height="10" rx="3" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="58" cy="144" r="18" fill="#4e465c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="58" cy="144" r="7" fill="#e8edf2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="142" cy="144" r="18" fill="#4e465c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="142" cy="144" r="7" fill="#e8edf2" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

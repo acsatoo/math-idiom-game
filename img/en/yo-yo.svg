@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f7ff"/>
+  <ellipse cx="104" cy="176" rx="44" ry="8" fill="#cce7f5"/>
+  <!-- String -->
+  <path d="M104 114 C118 84, 152 72, 148 44 C145 26, 122 24, 118 38 C115 48, 128 54, 138 48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back disc -->
+  <ellipse cx="96" cy="126" rx="46" ry="46" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Groove / center axle -->
+  <ellipse cx="90" cy="126" rx="34" ry="34" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Front disc -->
+  <circle cx="80" cy="128" r="44" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="80" cy="128" r="30" fill="#ff8589" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Star emblem on yo-yo -->
+  <polygon points="80,106 86,120 101,120 89,129 94,143 80,134 66,143 71,129 59,120 74,120" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glossy shine -->
+  <path d="M52 104 Q60 92 74 90" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Motion arcs -->
+  <path d="M30 108 Q24 128 32 148" fill="none" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 144 Q146 130 144 114" fill="none" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="94" r="4" fill="#ff595e"/>
+</svg>

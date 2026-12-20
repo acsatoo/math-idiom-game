@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeef7"/>
+  <!-- Flowing golden hair back -->
+  <path d="M 56 82 Q 44 134 58 164 L 142 164 Q 156 134 144 82 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Puffy pink gown -->
+  <path d="M 46 184 Q 56 130 100 130 Q 144 130 154 184 Z" fill="#f472b6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Puffy sleeves & bodice detail -->
+  <circle cx="64" cy="140" r="13" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="136" cy="140" r="13" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="84,132 100,158 116,132" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Neck & Ears -->
+  <rect x="92" y="118" width="16" height="14" rx="6" fill="#ffe0bd" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="65" cy="96" r="8" fill="#ffe0bd" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="135" cy="96" r="8" fill="#ffe0bd" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="94" r="34" fill="#ffe0bd" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Golden hair bangs -->
+  <path d="M 66 86 Q 84 66 100 72 Q 116 66 134 86 Q 130 56 100 56 Q 70 56 66 86 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute Princess Tiara -->
+  <polygon points="78,62 84,42 93,52 100,34 107,52 116,42 122,62" fill="#ffd84d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="52" r="4" fill="#ec4899" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Eyes & smile -->
+  <circle cx="86" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <circle cx="112.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="76" cy="106" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="124" cy="106" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 91 110 Q 100 117 109 110" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <polygon points="36,52 39,58 45,59 40,63 41,69 36,66 31,69 32,63 27,59 33,58" fill="#ffd84d"/>
+  <polygon points="164,46 166,51 171,52 167,55 168,60 164,57 160,60 161,55 157,52 162,51" fill="#ffd84d"/>
+</svg>

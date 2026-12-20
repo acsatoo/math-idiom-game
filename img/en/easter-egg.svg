@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf9f0"/>
+  <ellipse cx="100" cy="174" rx="58" ry="8" fill="#c7ebd5"/>
+  <!-- Egg Shape -->
+  <path d="M100 28 C134 28, 152 84, 152 118 C152 152, 128 170, 100 170 C72 170, 48 152, 48 118 C48 84, 66 28, 100 28 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Pink Band -->
+  <path d="M52 96 Q100 112 148 96 L151 116 Q100 132 49 116 Z" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Blue Wavy Band -->
+  <path d="M54 134 L70 124 L86 134 L102 124 L118 134 L134 124 L146 134 L142 150 Q100 166 58 150 Z" fill="#4895ef" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top Polka Dots -->
+  <circle cx="84" cy="60" r="7" fill="#4cd964" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="116" cy="62" r="7" fill="#9b5de5" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="80" r="7" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- White Shine -->
+  <path d="M68 68 Q74 50 86 42" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Spring Grass & Small Flower at Base -->
+  <path d="M44 172 L52 148 L62 168 L72 152 L80 172 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M122 172 L132 150 L142 168 L152 148 L158 172 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="152" cy="144" r="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="152" cy="144" r="2.5" fill="#ffd166"/>
+</svg>

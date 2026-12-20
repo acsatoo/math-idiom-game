@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ec"/>
+  <circle cx="34" cy="40" r="4.5" fill="#4ecdc4"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="172" rx="54" ry="8" fill="#f0dec5"/>
+  <!-- Inner cord circle -->
+  <circle cx="100" cy="94" r="48" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Pastel beads arranged around the circle -->
+  <circle cx="100" cy="46" r="12" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="124" cy="52" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="142" cy="70" r="12" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="148" cy="94" r="12" fill="#a78bfa" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="142" cy="118" r="12" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="124" cy="136" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="142" r="12" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="76" cy="136" r="12" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="58" cy="118" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="52" cy="94" r="12" fill="#a78bfa" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="58" cy="70" r="12" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="76" cy="52" r="12" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute hanging star charm at bottom -->
+  <line x1="100" y1="154" x2="100" y2="162" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="100,156 105,166 116,167 108,174 110,185 100,180 90,185 92,174 84,167 95,166" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e8"/>
+  <ellipse cx="96" cy="172" rx="68" ry="10" fill="#f2d9c2"/>
+  <!-- Tablet outer frame -->
+  <rect x="26" y="34" width="136" height="128" rx="18" fill="#8b5cf6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner screen -->
+  <rect x="38" y="44" width="112" height="108" rx="10" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Camera dot & home button -->
+  <circle cx="32" cy="98" r="2.5" fill="#3b2f4a"/>
+  <circle cx="156" cy="98" r="4" fill="#e9d8fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cute drawing on screen: rainbow & star -->
+  <path d="M56 124 A38 38 0 0 1 132 124" fill="none" stroke="#ff7b89" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 124 A30 30 0 0 1 124 124" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+  <path d="M72 124 A22 22 0 0 1 116 124" fill="none" stroke="#4ecdc4" stroke-width="8" stroke-linecap="round"/>
+  <!-- Little paint dots palette -->
+  <circle cx="56" cy="64" r="6" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="74" cy="64" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="92" cy="64" r="6" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Stylus pen resting on right -->
+  <g transform="rotate(20 166 96)">
+    <rect x="160" y="34" width="12" height="114" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+    <polygon points="160,144 172,144 166,160" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="166" cy="158" r="2.5" fill="#3b2f4a"/>
+  </g>
+  <circle cx="140" cy="24" r="4" fill="#4ecdc4"/>
+</svg>

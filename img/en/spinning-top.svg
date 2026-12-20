@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e5"/>
+  <ellipse cx="100" cy="174" rx="46" ry="8" fill="#f2dfc0"/>
+  <!-- Motion swirl around base -->
+  <path d="M44 148 Q28 164 62 170" fill="none" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <path d="M156 148 Q172 164 138 170" fill="none" stroke="#4895ef" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 96 Q24 110 34 126" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M164 96 Q176 110 166 126" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bottom metal tip -->
+  <polygon points="91,152 109,152 100,172" fill="#adb5bd" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top body (cone) -->
+  <path d="M42 98 C42 74, 158 74, 158 98 C158 124, 122 154, 100 156 C78 154, 42 124, 42 98 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Yellow middle stripe -->
+  <path d="M48 112 Q100 128 152 112 Q144 130 132 138 Q100 150 68 138 Q56 130 48 112 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Blue upper cap -->
+  <ellipse cx="100" cy="94" rx="56" ry="18" fill="#4895ef" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Handle stem -->
+  <rect x="91" y="40" width="18" height="46" rx="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="40" rx="14" ry="8" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Shine -->
+  <path d="M62 88 Q78 82 96 82" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="44" cy="48" r="4" fill="#ff595e"/>
+  <circle cx="158" cy="52" r="4" fill="#4cd964"/>
+</svg>

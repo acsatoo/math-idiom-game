@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f4ff"/>
+  <path d="M28 42 Q34 32 44 34 Q52 26 62 34 Q70 34 72 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="158" cy="40" r="13" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Grass Base -->
+  <rect x="14" y="150" width="172" height="32" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wooden Post -->
+  <rect x="92" y="104" width="18" height="56" rx="3" fill="#d48b52" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="80" y="96" width="42" height="10" rx="4" fill="#b06b3b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Mailbox Body (3/4 View) -->
+  <path d="M56 98 L56 68 Q56 46 80 46 L128 46 Q146 46 146 68 L146 98 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Open Front Compartment -->
+  <path d="M56 98 L56 68 Q56 46 76 46 Q96 46 96 68 L96 98 Z" fill="#1c7ed6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Envelope Peeking Out -->
+  <polygon points="44,88 76,68 92,86 60,104" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polyline points="44,88 68,86 76,68" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="67" cy="84" r="3.5" fill="#ff595e"/>
+  <!-- Open Mailbox Door Flap -->
+  <path d="M54 98 L36 112 Q52 122 72 114 L92 98 Z" fill="#74c0fc" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Raised Red Flag -->
+  <line x1="126" y1="40" x2="126" y2="74" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="126" y="38" width="20" height="14" rx="3" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="126" cy="74" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

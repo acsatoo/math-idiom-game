@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6eb"/>
+  <circle cx="34" cy="42" r="4.5" fill="#4ecdc4"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="166" rx="64" ry="8" fill="#eedbc2"/>
+  <!-- Tape strip pulled across to cutter -->
+  <polygon points="84,54 166,110 156,118 76,66" fill="#bde0fe" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Tape roll inside dispenser -->
+  <circle cx="80" cy="100" r="46" fill="#a2d2ff" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="80" cy="100" r="24" fill="#fff6eb" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Dispenser body -->
+  <path d="M36 112 C36 92 52 80 76 80 L96 80 C116 80 124 98 134 110 L166 110 L168 150 C168 156 164 158 156 158 L46 158 C38 158 36 154 36 146 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center spool hub -->
+  <circle cx="80" cy="100" r="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Serrated metal cutter -->
+  <polygon points="154,106 168,106 168,118 162,114 158,118 154,114" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Shine on dispenser -->
+  <line x1="50" y1="142" x2="112" y2="142" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+</svg>

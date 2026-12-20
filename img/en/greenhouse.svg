@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaf0"/>
+  <circle cx="158" cy="38" r="14" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Grass Base -->
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Glass Greenhouse Body -->
+  <polygon points="36,154 36,92 100,48 164,92 164,154" fill="#c5f0ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Plants Visible Inside Through Glass -->
+  <circle cx="58" cy="134" r="11" fill="#51cf66" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="56" cy="130" r="3" fill="#ff595e"/>
+  <circle cx="142" cy="132" r="12" fill="#51cf66" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="144" cy="128" r="3.5" fill="#ffd166"/>
+  <path d="M100 120 Q90 104 82 110 Q90 122 100 120 Z" fill="#40c057" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M100 120 Q110 104 118 110 Q110 122 100 120 Z" fill="#40c057" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Brick/Wood Knee Wall -->
+  <rect x="36" y="140" width="128" height="16" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Glass Mullion Grid -->
+  <line x1="68" y1="70" x2="68" y2="140" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="132" y1="70" x2="132" y2="140" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="36" y1="92" x2="164" y2="92" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="36" y1="116" x2="164" y2="116" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Glass Shine Streaks -->
+  <line x1="48" y1="100" x2="56" y2="110" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="142" y1="100" x2="150" y2="110" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Center Glass Door -->
+  <rect x="84" y="106" width="32" height="50" rx="3" fill="#a5e3ff" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="100" y1="106" x2="100" y2="156" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

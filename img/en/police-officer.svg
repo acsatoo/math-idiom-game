@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f3ff"/>
+  <!-- Uniform shirt -->
+  <path d="M 50 184 Q 54 130 100 130 Q 146 130 150 184 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Navy tie & collar -->
+  <polygon points="84,130 100,144 116,130" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="95,142 105,142 107,172 100,180 93,172" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Gold chest badge -->
+  <polygon points="124,146 127,153 135,153 129,158 131,165 124,161 117,165 119,158 113,153 121,153" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="64" cy="94" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="94" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="92" r="35" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Police peaked cap -->
+  <path d="M 58 64 L 50 42 Q 100 28 150 42 L 142 64 Z" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="62" y="60" width="76" height="10" rx="3" fill="#1e40af" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 62 70 Q 100 80 138 70 Q 134 64 100 66 Q 66 64 62 70 Z" fill="#0f172a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cap gold badge -->
+  <circle cx="100" cy="48" r="9" fill="#ffd84d" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="48" r="3" fill="#3b82f6"/>
+  <!-- Eyes & smile -->
+  <circle cx="85" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="75" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="125" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 109 Q 100 116 110 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

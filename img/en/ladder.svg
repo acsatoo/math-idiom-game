@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf5ff"/>
+  <ellipse cx="100" cy="174" rx="64" ry="9" fill="#cfe2f7"/>
+  <!-- Back support rails of A-frame stepladder -->
+  <line x1="106" y1="36" x2="146" y2="168" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="106" y1="36" x2="146" y2="168" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="126" y1="36" x2="158" y2="158" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="126" y1="36" x2="158" y2="158" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Center spreader brace -->
+  <line x1="76" y1="112" x2="132" y2="112" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Front main rails -->
+  <line x1="88" y1="36" x2="46" y2="170" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="88" y1="36" x2="46" y2="170" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <line x1="116" y1="36" x2="86" y2="170" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="116" y1="36" x2="86" y2="170" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <!-- Flat wide steps -->
+  <rect x="74" y="62" width="38" height="10" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="64" y="92" width="42" height="10" rx="4" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="54" y="122" width="44" height="10" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="44" y="150" width="46" height="10" rx="4" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Top platform cap -->
+  <rect x="82" y="28" width="50" height="12" rx="5" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute sparkle -->
+  <path d="M44 52 L47 45 L50 52 L57 55 L50 58 L47 65 L44 58 L37 55 Z" fill="#ffd166"/>
+</svg>

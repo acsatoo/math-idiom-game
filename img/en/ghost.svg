@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9e7ff"/>
+  <!-- Little stars around -->
+  <polygon points="36,48 39,54 45,55 40,59 42,65 36,62 30,65 32,59 27,55 33,54" fill="#fde047"/>
+  <polygon points="164,54 166,59 171,60 167,63 168,68 164,65 160,68 161,63 157,60 162,59" fill="#fde047"/>
+  <circle cx="42" cy="148" r="4" fill="#c4b5fd"/>
+  <circle cx="160" cy="144" r="5" fill="#c4b5fd"/>
+  <!-- Soft shadow underneath -->
+  <ellipse cx="100" cy="178" rx="38" ry="7" fill="#c4b5fd" opacity="0.6"/>
+  <!-- Cute wavy ghost body -->
+  <path d="M 54 114 Q 32 104 42 88 Q 52 84 60 94 Q 62 38 100 38 Q 138 38 140 94 Q 148 84 158 88 Q 168 104 146 114 L 146 158 Q 136 168 126 156 Q 114 168 100 156 Q 86 168 74 156 Q 64 168 54 158 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Big cute shiny eyes -->
+  <circle cx="84" cy="88" r="7" fill="#3b2f4a"/>
+  <circle cx="116" cy="88" r="7" fill="#3b2f4a"/>
+  <circle cx="81.5" cy="85.5" r="2.5" fill="#ffffff"/>
+  <circle cx="113.5" cy="85.5" r="2.5" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="70" cy="100" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.75"/>
+  <ellipse cx="130" cy="100" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.75"/>
+  <!-- Happy "ooo" mouth -->
+  <ellipse cx="100" cy="106" rx="7" ry="9" fill="#ff758f" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

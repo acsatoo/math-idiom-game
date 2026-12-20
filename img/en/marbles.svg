@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="166" rx="68" ry="12" fill="#cfe2f7"/>
+  <!-- Top-back Green Marble -->
+  <circle cx="98" cy="72" r="32" fill="#4cd964" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M74 66 Q98 56 122 76 Q104 92 78 82 Z" fill="#2aa844"/>
+  <path d="M80 56 Q90 48 102 50" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Left Coral/Orange Marble -->
+  <circle cx="64" cy="122" r="34" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M40 124 Q64 102 90 122 Q68 144 44 134 Z" fill="#ffd166"/>
+  <path d="M46 104 Q56 96 68 98" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Right Purple Marble -->
+  <circle cx="138" cy="120" r="30" fill="#9b5de5" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M116 116 Q138 134 160 112 Q144 98 122 108 Z" fill="#f15bb5"/>
+  <path d="M122 102 Q132 95 144 97" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Front Center Blue Marble -->
+  <circle cx="102" cy="134" r="34" fill="#4895ef" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M76 132 C90 114, 114 148, 128 130 C118 152, 88 154, 76 132 Z" fill="#90e0ef"/>
+  <path d="M84 114 Q94 106 106 108" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="158" cy="54" r="4" fill="#ffd166"/>
+  <circle cx="42" cy="58" r="4" fill="#4895ef"/>
+</svg>

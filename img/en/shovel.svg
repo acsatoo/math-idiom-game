@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef5eb"/>
+  <ellipse cx="100" cy="172" rx="64" ry="9" fill="#eedbc4"/>
+  <!-- Cute mound of soil with tiny green sprout -->
+  <path d="M48 168 C58 144 82 140 100 140 C118 140 142 144 152 168 Z" fill="#9c6644" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 146 Q134 132 144 128" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="146" cy="126" rx="6" ry="4" fill="#4ade80" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Shovel rotated slightly -->
+  <g transform="rotate(24 100 102)">
+    <!-- D-grip handle at top -->
+    <path d="M84 24 H116 C120 24 122 28 122 34 V46 C122 52 114 54 100 54 C86 54 78 52 78 46 V34 C78 28 80 24 84 24 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="88" y="32" width="24" height="12" rx="4" fill="#fef5eb" stroke="#3b2f4a" stroke-width="3"/>
+    <!-- Wooden shaft -->
+    <rect x="94" y="54" width="12" height="58" fill="#e9a96b" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Metal collar & spade blade -->
+    <rect x="92" y="106" width="16" height="18" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+    <path d="M72 118 H128 V142 C128 158 112 168 100 174 C88 168 72 158 72 142 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Blade shine -->
+    <line x1="82" y1="126" x2="82" y2="148" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

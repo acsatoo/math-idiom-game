@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9e6"/>
+  <!-- Party Popper Cone -->
+  <polygon points="34,166 64,96 104,136" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M52 124 L76 148" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+  <path d="M52 124 L76 148" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="84" cy="116" rx="28" ry="10" transform="rotate(45 84 116)" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Bursting Curled Streamers -->
+  <path d="M96 98 C108 72, 96 52, 118 36" fill="none" stroke="#4895ef" stroke-width="6" stroke-linecap="round"/>
+  <path d="M108 110 C134 94, 148 108, 170 88" fill="none" stroke="#4cd964" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114 126 C140 128, 152 146, 172 140" fill="none" stroke="#9b5de5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M84 90 C78 64, 58 54, 62 34" fill="none" stroke="#ff595e" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Confetti Stars, Diamonds, Circles, Triangles -->
+  <polygon points="142,40 146,50 156,50 148,56 151,66 142,60 133,66 136,56 128,50 138,50" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="164,108 176,118 164,128 156,118" fill="#ff595e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="44,72 58,64 56,80" fill="#4cd964" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="122" y="72" width="14" height="10" rx="3" transform="rotate(-25 129 77)" fill="#4895ef" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="130" y="148" width="14" height="10" rx="3" transform="rotate(20 137 153)" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="88" cy="48" r="6" fill="#9b5de5" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="170" cy="64" r="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="110" cy="156" r="5" fill="#4895ef" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

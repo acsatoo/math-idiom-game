@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4.5" fill="#4ecdc4"/>
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#f3d5de"/>
+  <!-- Left & right sleeves -->
+  <path d="M58 58 L26 98 L40 116 L62 92 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 58 L174 98 L160 116 L138 92 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cuffs -->
+  <path d="M24 100 L38 118 L45 112 L31 94 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 100 L162 118 L155 112 L169 94 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main torso -->
+  <path d="M58 58 Q100 68 142 58 L142 156 L58 156 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy chest stripe & zigzag -->
+  <rect x="60" y="84" width="80" height="24" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polyline points="62,96 72,86 82,96 92,86 102,96 112,86 122,96 132,86 138,93" fill="none" stroke="#4ecdc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute heart center -->
+  <path d="M100 124 C96 117 86 118 86 126 C86 134 95 139 100 144 C105 139 114 134 114 126 C114 118 104 117 100 124 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Ribbed collar -->
+  <path d="M74 52 Q100 72 126 52 Q124 42 100 44 Q76 42 74 52 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="47" x2="88" y2="59" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="100" y1="46" x2="100" y2="61" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="112" y1="47" x2="112" y2="59" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Ribbed bottom hem -->
+  <rect x="56" y="152" width="88" height="14" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="72" y1="154" x2="72" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="154" x2="90" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="110" y1="154" x2="110" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="128" y1="154" x2="128" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

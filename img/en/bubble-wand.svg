@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebf8ff"/>
+  <!-- Wand handle (diagonal) -->
+  <path d="M40 164 L96 108" fill="none" stroke="#ff595e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M40 164 L96 108" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="44" y="132" width="38" height="12" rx="6" transform="rotate(-45 63 138)" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wand ring -->
+  <circle cx="110" cy="94" r="24" fill="#b8f2ff" fill-opacity="0.5" stroke="#9b5de5" stroke-width="8"/>
+  <circle cx="110" cy="94" r="24" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="110" cy="94" r="16" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Floating Bubbles -->
+  <circle cx="150" cy="54" r="24" fill="#c8f4ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M138 44 Q146 36 156 38" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="158" cy="64" r="3.5" fill="#ff85c0"/>
+  <circle cx="90" cy="44" r="16" fill="#ffd6f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M82 38 Q88 33 94 34" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="156" cy="118" r="14" fill="#d9f9d9" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M149 112 Q154 108 160 109" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="74" r="10" fill="#c8f4ff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="130" cy="152" r="8" fill="#ffe8c8" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

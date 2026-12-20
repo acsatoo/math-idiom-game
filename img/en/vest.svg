@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e5"/>
+  <circle cx="34" cy="40" r="4.5" fill="#4ecdc4"/>
+  <circle cx="164" cy="44" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="174" rx="50" ry="8" fill="#edd9b8"/>
+  <!-- Back collar -->
+  <path d="M76 42 Q100 32 124 42 L118 58 L82 58 Z" fill="#e09f3e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Left & right panels -->
+  <path d="M74 42 L56 48 C56 76 48 92 44 100 L44 158 C44 162 48 164 54 164 L100 164 L100 72 L76 42 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 42 L144 48 C144 76 152 92 156 100 L156 158 C156 162 152 164 146 164 L100 164 L100 72 L124 42 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- V-neck inner shirt hint -->
+  <polygon points="78,44 100,76 122,44 114,56 100,52 86,56" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Quilted horizontal lines -->
+  <line x1="48" y1="98" x2="96" y2="98" stroke="#e09f3e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="104" y1="98" x2="152" y2="98" stroke="#e09f3e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="46" y1="126" x2="96" y2="126" stroke="#e09f3e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="104" y1="126" x2="154" y2="126" stroke="#e09f3e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Side pockets -->
+  <path d="M54 134 L86 134 L86 152 C86 155 83 156 80 156 L60 156 C57 156 54 155 54 152 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M114 134 L146 134 L146 152 C146 155 143 156 140 156 L120 156 C117 156 114 155 114 152 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Front buttons -->
+  <circle cx="100" cy="86" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="112" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="138" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

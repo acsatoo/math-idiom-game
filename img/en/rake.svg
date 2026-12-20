@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e8"/>
+  <ellipse cx="104" cy="172" rx="64" ry="9" fill="#eedbc2"/>
+  <!-- Cute fallen autumn leaves -->
+  <ellipse cx="46" cy="162" rx="10" ry="6" transform="rotate(-20 46 162)" fill="#fb923c" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="156" cy="158" rx="10" ry="6" transform="rotate(18 156 158)" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Diagonal Rake -->
+  <g transform="rotate(28 100 100)">
+    <!-- Long wooden handle -->
+    <rect x="94" y="20" width="12" height="104" rx="6" fill="#e9a96b" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Red handle grip cap -->
+    <rect x="92" y="18" width="16" height="20" rx="6" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Triangular metal fan collar -->
+    <polygon points="94,116 106,116 132,140 68,140" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Cross brace bar -->
+    <line x1="66" y1="140" x2="134" y2="140" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+    <!-- 7 crisp rake tines -->
+    <line x1="68" y1="140" x2="62" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="79" y1="140" x2="76" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="90" y1="140" x2="88" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="100" y1="140" x2="100" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="110" y1="140" x2="112" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="121" y1="140" x2="124" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="132" y1="140" x2="138" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

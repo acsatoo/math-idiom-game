@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e5"/>
+  <!-- Chef coat body -->
+  <path d="M 52 184 Q 56 134 100 134 Q 144 134 148 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Double-breasted flap & buttons -->
+  <line x1="100" y1="142" x2="100" y2="184" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="88" cy="154" r="3" fill="#3b2f4a"/>
+  <circle cx="88" cy="168" r="3" fill="#3b2f4a"/>
+  <circle cx="112" cy="154" r="3" fill="#3b2f4a"/>
+  <circle cx="112" cy="168" r="3" fill="#3b2f4a"/>
+  <!-- Red neckerchief -->
+  <path d="M 80 132 Q 100 146 120 132 L 108 148 L 100 142 L 92 148 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="64" cy="96" r="8" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="96" r="8" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="96" r="35" fill="#ffcfb3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Puffy Chef Hat (toque) -->
+  <path d="M 68 70 Q 52 54 66 38 Q 76 22 100 24 Q 124 22 134 38 Q 148 54 132 70 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="68" y="64" width="64" height="14" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="86" y1="42" x2="86" y2="62" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="38" x2="100" y2="62" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="114" y1="42" x2="114" y2="62" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="85" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="75" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="125" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Cute curled mustache & smile -->
+  <path d="M 100 105 Q 90 100 82 106 Q 90 112 100 108 Q 110 112 118 106 Q 110 100 100 105 Z" fill="#6d4c3d" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 92 114 Q 100 121 108 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wooden spoon -->
+  <path d="M 148 134 L 160 176" stroke="#c68642" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 148 134 L 160 176" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+  <ellipse cx="145" cy="126" rx="9" ry="13" transform="rotate(-18 145 126)" fill="#d49a5a" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

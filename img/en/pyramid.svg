@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3d6"/>
+  <circle cx="154" cy="44" r="16" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M26 48 Q32 38 42 40 Q50 32 60 40 Q68 40 70 48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Back Smaller Pyramid -->
+  <polygon points="116,144 150,86 180,144" fill="#f4a261" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="150,86 164,144 180,144" fill="#e76f51" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sand Dunes -->
+  <path d="M14 146 Q60 132 110 144 Q150 152 186 142 L186 180 L14 180 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Main Pyramid -->
+  <polygon points="24,152 88,52 126,158" fill="#ffe066" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="88,52 156,148 126,158" fill="#f4a261" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Stone Course Lines -->
+  <line x1="72" y1="78" x2="96" y2="78" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="56" y1="102" x2="104" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="42" y1="126" x2="112" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="96" y1="78" x2="108" y2="82" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="104" y1="102" x2="124" y2="108" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="112" y1="126" x2="140" y2="132" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Entrance -->
+  <polygon points="74,154 82,136 90,154" fill="#3b2f4a"/>
+</svg>

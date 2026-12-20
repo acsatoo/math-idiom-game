@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e6"/>
+  <path d="M28 46 Q34 36 44 38 Q52 30 62 38 Q70 38 72 46 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="156" cy="40" r="14" fill="#ffd95e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Grass Base -->
+  <rect x="14" y="148" width="172" height="34" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Central Fulcrum Triangle -->
+  <polygon points="78,154 100,114 122,154" fill="#748ffc" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tilted Seesaw Plank & Seats & Handles -->
+  <g transform="rotate(-16 100 116)">
+    <rect x="26" y="110" width="148" height="12" rx="6" fill="#ff922b" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Left Seat & Handle -->
+    <rect x="30" y="102" width="24" height="8" rx="4" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+    <path d="M52 110 L52 94 Q52 88 58 88" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+    <!-- Right Seat & Handle -->
+    <rect x="146" y="102" width="24" height="8" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3"/>
+    <path d="M148 110 L148 94 Q148 88 142 88" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Pivot Bolt -->
+  <circle cx="100" cy="116" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute Flowers -->
+  <circle cx="42" cy="160" r="4" fill="#ff70a6" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="158" cy="160" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

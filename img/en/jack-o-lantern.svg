@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2ecff"/>
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#d9cef5"/>
+  <!-- Stem & Curly Vine -->
+  <path d="M114 48 C128 38, 140 46, 134 56 C128 64, 144 68, 150 58" fill="none" stroke="#2ed573" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M90 56 C90 36, 98 26, 112 24 L118 32 C108 38, 108 46, 110 56 Z" fill="#4cd964" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Pumpkin Outer Ribs -->
+  <ellipse cx="100" cy="112" rx="68" ry="56" fill="#ff7f2a" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="112" rx="44" ry="56" fill="#ff9442" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="112" rx="22" ry="56" fill="#ffa85c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Glowing Eyes (Triangles) -->
+  <polygon points="62,98 76,78 88,98" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="112,98 124,78 138,98" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glowing Nose -->
+  <polygon points="94,116 100,104 106,116" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Glowing Grin with cute tooth -->
+  <path d="M64 128 Q100 154 136 128 Q128 148 100 148 Q72 148 64 128 Z" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="94" y="132" width="12" height="9" fill="#ff9442" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Sparkles -->
+  <circle cx="38" cy="52" r="4" fill="#9b5de5"/>
+  <circle cx="164" cy="48" r="4" fill="#ff9f1c"/>
+</svg>

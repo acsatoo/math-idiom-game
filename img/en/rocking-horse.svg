@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e9"/>
+  <ellipse cx="100" cy="174" rx="68" ry="8" fill="#f0dcc5"/>
+  <!-- Tail -->
+  <path d="M46 102 C28 98, 22 118, 32 132 C40 124, 44 114, 48 108 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Back & Front Legs -->
+  <path d="M58 122 L46 156 L62 158 L74 124 Z" fill="#d48c55" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M120 122 L134 158 L150 156 L136 120 Z" fill="#d48c55" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Body -->
+  <path d="M48 104 C48 86, 124 86, 134 102 C142 116, 134 130, 118 130 L64 130 C50 130, 44 118, 48 104 Z" fill="#e6a16c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck & Head -->
+  <path d="M112 96 L124 52 C128 40, 146 38, 154 48 L168 68 C172 76, 162 86, 152 82 L140 76 L136 108 Z" fill="#e6a16c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ear -->
+  <polygon points="130,44 136,28 144,42" fill="#e6a16c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Mane -->
+  <path d="M126 46 C112 52, 108 66, 114 78 C104 82, 104 94, 114 98" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Saddle -->
+  <path d="M72 90 Q92 98 112 90 L114 110 Q92 116 70 110 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Eye & Blush -->
+  <circle cx="144" cy="58" r="4" fill="#3b2f4a"/>
+  <ellipse cx="144" cy="68" rx="5" ry="3" fill="#ff8fa3"/>
+  <!-- Rocking Runner -->
+  <path d="M26 146 Q100 182 174 146" fill="none" stroke="#4895ef" stroke-width="10" stroke-linecap="round"/>
+  <path d="M26 146 Q100 182 174 146" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9ff"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="172" rx="58" ry="8" fill="#d3ebf7"/>
+  <!-- Connecting string -->
+  <path d="M66 154 C66 180 134 180 134 154" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Left mitten -->
+  <g transform="rotate(-10 64 106)">
+    <path d="M40 94 C40 62 84 62 84 94 L84 106 C94 98 102 104 98 116 C94 126 84 130 84 136 L40 136 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="36" y="132" width="52" height="18" rx="7" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <line x1="50" y1="134" x2="50" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="62" y1="134" x2="62" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="74" y1="134" x2="74" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="62" cy="96" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+  <!-- Right mitten -->
+  <g transform="rotate(10 136 106)">
+    <path d="M160 94 C160 62 116 62 116 94 L116 106 C106 98 98 104 102 116 C106 126 116 130 116 136 L160 136 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="112" y="132" width="52" height="18" rx="7" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <line x1="126" y1="134" x2="126" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="138" y1="134" x2="138" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="150" y1="134" x2="150" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="138" cy="96" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

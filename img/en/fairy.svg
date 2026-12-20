@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8fff4"/>
+  <!-- Translucent fairy wings -->
+  <ellipse cx="52" cy="96" rx="34" ry="22" transform="rotate(-24 52 96)" fill="#a5f3fc" fill-opacity="0.85" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="148" cy="96" rx="34" ry="22" transform="rotate(24 148 96)" fill="#a5f3fc" fill-opacity="0.85" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="60" cy="128" rx="26" ry="16" transform="rotate(18 60 128)" fill="#fbcfe8" fill-opacity="0.85" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="140" cy="128" rx="26" ry="16" transform="rotate(-18 140 128)" fill="#fbcfe8" fill-opacity="0.85" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Petal dress -->
+  <path d="M 74 128 L 58 176 Q 78 166 100 178 Q 122 166 142 176 L 126 128 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hair back -->
+  <circle cx="62" cy="84" r="14" fill="#f472b6" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="138" cy="84" r="14" fill="#f472b6" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="88" r="32" fill="#ffe0bd" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair bangs -->
+  <path d="M 68 80 Q 84 62 100 68 Q 116 62 132 80 Q 128 52 100 52 Q 72 52 68 80 Z" fill="#f472b6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Flower crown -->
+  <circle cx="82" cy="56" r="7" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="52" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="52" r="3" fill="#fde047"/>
+  <circle cx="118" cy="56" r="7" fill="#a78bfa" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Eyes & smile -->
+  <circle cx="87" cy="90" r="4.2" fill="#3b2f4a"/>
+  <circle cx="113" cy="90" r="4.2" fill="#3b2f4a"/>
+  <circle cx="85.8" cy="88.8" r="1.5" fill="#ffffff"/>
+  <circle cx="111.8" cy="88.8" r="1.5" fill="#ffffff"/>
+  <ellipse cx="78" cy="100" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="122" cy="100" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 92 103 Q 100 110 108 103" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Star wand -->
+  <line x1="138" y1="164" x2="164" y2="112" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="166,94 170,104 180,105 172,112 175,122 166,116 157,122 160,112 152,105 162,104" fill="#fde047" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

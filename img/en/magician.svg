@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eee6ff"/>
+  <!-- Red-lined cape -->
+  <path d="M 38 184 Q 48 126 100 126 Q 152 126 162 184 Z" fill="#7c3aed" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tuxedo vest & shirt -->
+  <path d="M 62 184 Q 64 134 100 134 Q 136 134 138 184 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="84,134 100,164 116,134" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Red bowtie -->
+  <polygon points="100,136 86,128 86,144" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="100,136 114,128 114,144" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="100" cy="136" r="4" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Ears -->
+  <circle cx="64" cy="98" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="98" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="98" r="34" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Top Hat -->
+  <path d="M 70 68 L 76 22 L 124 22 L 130 68 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="71" y="54" width="58" height="10" fill="#ef4444" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="100" cy="68" rx="48" ry="8" fill="#1e293b" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Eyes & smile -->
+  <circle cx="86" cy="98" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="98" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="96.5" r="1.6" fill="#ffffff"/>
+  <circle cx="112.5" cy="96.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="76" cy="108" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="124" cy="108" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 113 Q 100 120 110 113" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Magic wand & stars -->
+  <line x1="138" y1="168" x2="168" y2="122" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <line x1="161" y1="133" x2="168" y2="122" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="168,100 171,107 178,108 172,113 174,120 168,116 162,120 164,113 158,108 165,107" fill="#fde047" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="146" cy="108" r="3" fill="#fde047"/>
+</svg>

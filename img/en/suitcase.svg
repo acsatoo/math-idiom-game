@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="176" rx="50" ry="7" fill="#d3e3f5"/>
+  <!-- Telescoping pull handle -->
+  <path d="M80 62 L80 28 L120 28 L120 62" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 62 L80 28 L120 28 L120 62" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="22" width="52" height="12" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Wheels -->
+  <circle cx="68" cy="166" r="8" fill="#3b2f4a"/>
+  <circle cx="68" cy="166" r="3" fill="#ffd166"/>
+  <circle cx="132" cy="166" r="8" fill="#3b2f4a"/>
+  <circle cx="132" cy="166" r="3" fill="#ffd166"/>
+  <!-- Main suitcase shell -->
+  <rect x="52" y="60" width="96" height="102" rx="16" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Vertical grooves -->
+  <line x1="74" y1="74" x2="74" y2="148" stroke="#2ec4b6" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="74" x2="100" y2="148" stroke="#2ec4b6" stroke-width="5" stroke-linecap="round"/>
+  <line x1="126" y1="74" x2="126" y2="148" stroke="#2ec4b6" stroke-width="5" stroke-linecap="round"/>
+  <!-- Buckle belt strap -->
+  <rect x="52" y="104" width="96" height="14" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="92" y="101" width="16" height="20" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute travel stickers (shapes only) -->
+  <polygon points="74,80 76,86 82,86 77,90 79,96 74,92 69,96 71,90 66,86 72,86" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="126" cy="136" r="9" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="126" cy="136" r="3.5" fill="#fffdf7"/>
+</svg>

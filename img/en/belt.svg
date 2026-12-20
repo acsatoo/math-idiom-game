@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e6"/>
+  <circle cx="34" cy="42" r="4.5" fill="#4ecdc4"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="162" rx="64" ry="9" fill="#eed9bd"/>
+  <!-- Back loop of coiled belt -->
+  <path d="M40 84 C40 50 160 50 160 84 L160 110 C160 78 40 78 40 110 Z" fill="#9c6644" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Front strap -->
+  <path d="M40 84 C40 124 160 124 160 84 L160 116 C160 156 40 156 40 116 Z" fill="#c68b59" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Belt tip extending to right -->
+  <path d="M108 110 L172 110 C180 110 184 118 184 126 C184 134 180 142 172 142 L108 142 Z" fill="#c68b59" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Stitching on tip -->
+  <line x1="118" y1="117" x2="170" y2="117" stroke="#f5ebe0" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <line x1="118" y1="135" x2="170" y2="135" stroke="#f5ebe0" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <!-- Belt holes -->
+  <circle cx="136" cy="126" r="3" fill="#3b2f4a"/>
+  <circle cx="150" cy="126" r="3" fill="#3b2f4a"/>
+  <circle cx="164" cy="126" r="3" fill="#3b2f4a"/>
+  <!-- Leather keeper loop -->
+  <rect x="114" y="106" width="12" height="40" rx="4" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gold buckle -->
+  <rect x="64" y="102" width="44" height="46" rx="8" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linejoin="round"/>
+  <rect x="64" y="102" width="44" height="46" rx="8" fill="none" stroke="#ffd166" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Buckle prong -->
+  <line x1="82" y1="125" x2="108" y2="125" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="82" y1="125" x2="106" y2="125" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

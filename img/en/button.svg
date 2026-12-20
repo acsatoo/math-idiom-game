@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef0f5"/>
+  <circle cx="34" cy="42" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#4ecdc4"/>
+  <ellipse cx="100" cy="172" rx="50" ry="8" fill="#f1d3df"/>
+  <!-- Wavy thread tail -->
+  <path d="M114 86 C152 60 174 88 156 118 C144 138 164 156 174 148" fill="none" stroke="#ff8fab" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M114 86 C152 60 174 88 156 118 C144 138 164 156 174 148" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Big cute round button -->
+  <circle cx="100" cy="100" r="60" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4.5"/>
+  <circle cx="100" cy="100" r="46" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gloss highlight -->
+  <path d="M68 72 A38 38 0 0 1 104 60" fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>
+  <!-- 4 button holes -->
+  <circle cx="86" cy="86" r="7" fill="#3b2f4a"/>
+  <circle cx="114" cy="86" r="7" fill="#3b2f4a"/>
+  <circle cx="86" cy="114" r="7" fill="#3b2f4a"/>
+  <circle cx="114" cy="114" r="7" fill="#3b2f4a"/>
+  <!-- Criss-cross thread -->
+  <line x1="86" y1="86" x2="114" y2="114" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <line x1="114" y1="86" x2="86" y2="114" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <line x1="86" y1="86" x2="114" y2="114" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="114" y1="86" x2="86" y2="114" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+</svg>

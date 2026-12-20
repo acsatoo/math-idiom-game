@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <circle cx="34" cy="40" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4.5" fill="#ff8fab"/>
+  <ellipse cx="100" cy="162" rx="64" ry="8" fill="#d1ddf2"/>
+  <!-- Metal base rail & anvil -->
+  <rect x="34" y="138" width="132" height="16" rx="7" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="44" y="134" width="22" height="6" rx="2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Inner staple magazine track -->
+  <polygon points="48,104 146,118 144,128 46,114" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top colorful stapler arm -->
+  <path d="M34 86 C34 72 52 68 82 74 L152 92 C164 95 168 106 164 118 L156 140 L132 140 L136 118 L40 100 C34 98 34 92 34 86 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hinge rivet -->
+  <circle cx="148" cy="126" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Shine on top -->
+  <path d="M48 84 L124 100" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute loose metal staples nearby -->
+  <path d="M36 162 L36 154 L52 154 L52 162" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 164 L62 156 L78 156 L78 164" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

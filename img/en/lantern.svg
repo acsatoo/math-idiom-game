@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e6"/>
+  <!-- Soft golden glow behind lantern -->
+  <circle cx="100" cy="94" r="64" fill="#ffe6b3"/>
+  <!-- Hanging string -->
+  <line x1="100" y1="14" x2="100" y2="34" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Tassel at bottom -->
+  <line x1="100" y1="142" x2="100" y2="160" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="156" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M92 162 L88 184 M100 162 L100 186 M108 162 L112 184" stroke="#ff595e" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Lantern Body -->
+  <ellipse cx="100" cy="90" rx="52" ry="46" fill="#ff595e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Ribs -->
+  <ellipse cx="100" cy="90" rx="32" ry="46" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="90" rx="14" ry="46" fill="#ff757a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Top & Bottom Gold Caps -->
+  <rect x="74" y="36" width="52" height="12" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="74" y="132" width="52" height="12" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Shine -->
+  <path d="M64 72 Q70 60 80 56" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="38" cy="54" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="126" r="4" fill="#ff9f1c"/>
+</svg>

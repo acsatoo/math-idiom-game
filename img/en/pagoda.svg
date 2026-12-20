@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeff5"/>
+  <!-- Floating Blossom Petals -->
+  <circle cx="38" cy="48" r="5" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="158" cy="40" r="6" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="166" cy="74" r="4" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Ground -->
+  <rect x="14" y="154" width="172" height="28" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Finial Spire -->
+  <line x1="100" y1="24" x2="100" y2="46" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="30" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Tier 3 (Top) -->
+  <rect x="82" y="64" width="36" height="20" fill="#fff3c4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M62 64 Q80 56 100 42 Q120 56 138 64 Q130 68 122 64 L78 64 Q70 68 62 64 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tier 2 (Middle) -->
+  <rect x="72" y="96" width="56" height="24" fill="#fff3c4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="93" y="102" width="14" height="14" rx="2" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M50 96 Q74 88 100 76 Q126 88 150 96 Q142 102 130 96 L70 96 Q58 102 50 96 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Tier 1 (Bottom) -->
+  <rect x="58" y="132" width="84" height="28" fill="#fff3c4" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M90 160 L90 140 Q100 132 110 140 L110 160 Z" fill="#d9480f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="68" y="140" width="12" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="120" y="140" width="12" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M36 132 Q66 122 100 112 Q134 122 164 132 Q154 138 142 132 L58 132 Q46 138 36 132 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+</svg>

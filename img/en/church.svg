@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef0ff"/>
+  <path d="M26 42 Q32 32 42 34 Q50 26 60 34 Q68 34 70 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="150" width="172" height="32" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cross on Spire -->
+  <line x1="100" y1="20" x2="100" y2="36" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="93" y1="26" x2="107" y2="26" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Steeple & Spire -->
+  <polygon points="84,66 100,34 116,66" fill="#748ffc" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="82" y="66" width="36" height="30" fill="#fff9eb" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Side Roofs & Body -->
+  <rect x="38" y="112" width="124" height="46" rx="4" fill="#fff9eb" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="30,114 66,86 134,86 170,114" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center Gable -->
+  <polygon points="70,114 100,82 130,114" fill="#fff9eb" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rose Window -->
+  <circle cx="100" cy="102" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="102" r="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Side Arched Windows -->
+  <path d="M50 144 L50 128 Q57 120 64 128 L64 144 Z" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M136 144 L136 128 Q143 120 150 128 L150 144 Z" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Arched Front Doors -->
+  <path d="M84 158 L84 132 Q100 118 116 132 L116 158 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="100" y1="125" x2="100" y2="158" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

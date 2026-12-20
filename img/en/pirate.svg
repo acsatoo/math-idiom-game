@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f7fa"/>
+  <!-- Pirate coat & striped shirt -->
+  <path d="M 50 184 Q 54 132 100 132 Q 146 132 150 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 60 152 L 140 152 M 54 168 L 146 168" stroke="#ef4444" stroke-width="7"/>
+  <!-- Brown shoulder baldric/vest -->
+  <path d="M 68 134 L 122 184 L 136 184 L 82 134 Z" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Gold hoop earring -->
+  <circle cx="62" cy="108" r="6" fill="none" stroke="#ffd84d" stroke-width="3.5"/>
+  <!-- Ears -->
+  <circle cx="64" cy="96" r="8" fill="#ffcba4" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="136" cy="96" r="8" fill="#ffcba4" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="100" cy="96" r="34" fill="#ffcba4" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Red bandana under hat -->
+  <path d="M 66 80 Q 100 70 134 80 L 134 68 L 66 68 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Tricorn pirate hat -->
+  <path d="M 46 66 Q 66 24 100 28 Q 134 24 154 66 Q 100 76 46 66 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Friendly skull emblem on hat -->
+  <circle cx="100" cy="48" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="97" cy="47" r="1.8" fill="#3b2f4a"/>
+  <circle cx="103" cy="47" r="1.8" fill="#3b2f4a"/>
+  <!-- Eye & eye patch -->
+  <line x1="68" y1="78" x2="132" y2="96" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="85" cy="94" r="9" fill="#1e293b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="115" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="124" cy="105" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Friendly pirate grin -->
+  <path d="M 88 110 Q 100 119 112 110" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eff8ff"/>
+  <ellipse cx="100" cy="162" rx="74" ry="10" fill="#cfe2f7"/>
+  <!-- Cute steam puffs rising on the left -->
+  <circle cx="38" cy="104" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="48" cy="86" r="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="34" cy="70" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Open handle arch -->
+  <path d="M62 104 L82 64 C86 56 94 52 106 52 H150 C162 52 168 62 164 76 L154 118" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 104 L82 64 C86 56 94 52 106 52 H150 C162 52 168 62 164 76 L154 118" fill="none" stroke="#4ecdc4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Temperature dial under handle -->
+  <circle cx="114" cy="96" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Sleek iron main body -->
+  <path d="M28 140 C42 104 72 96 116 96 H154 C166 96 172 106 168 122 L162 140 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Water window & highlight -->
+  <path d="M64 112 H102 C108 112 110 124 102 124 H56 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Metal soleplate base -->
+  <path d="M24 140 H168 L164 152 H28 C22 152 20 146 24 140 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Steam button on handle -->
+  <rect x="86" y="46" width="16" height="8" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f0ff"/>
+  <!-- Snowflakes / Stars -->
+  <circle cx="42" cy="40" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="156" cy="46" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="136" cy="30" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="66" cy="32" r="2.5" fill="#ffffff"/>
+  <!-- Snowy Ground -->
+  <rect x="14" y="142" width="172" height="40" rx="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Igloo Dome -->
+  <path d="M30 148 C30 74 166 74 166 148 Z" fill="#d0ebff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ice Block Rows -->
+  <path d="M40 124 Q98 116 156 124" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M54 102 Q98 96 142 102" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M74 84 Q98 80 122 84" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="64" y1="122" x2="62" y2="148" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="138" y1="122" x2="142" y2="148" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="74" y1="100" x2="72" y2="120" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="104" y1="98" x2="104" y2="119" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="128" y1="100" x2="132" y2="120" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="90" y1="82" x2="88" y2="99" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="112" y1="82" x2="114" y2="99" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Entrance Tunnel -->
+  <path d="M74 152 L74 126 Q98 106 122 126 L122 152 Z" fill="#a5d8ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M84 152 L84 132 Q98 118 112 132 L112 152 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="98" cy="142" r="5" fill="#ffd166"/>
+</svg>

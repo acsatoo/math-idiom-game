@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9f2"/>
+  <!-- Lush Evergreen Base Ring -->
+  <circle cx="100" cy="100" r="56" fill="none" stroke="#2eb85c" stroke-width="34"/>
+  <circle cx="100" cy="100" r="73" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="100" r="39" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Leafy scallops / accents -->
+  <circle cx="100" cy="40" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="58" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="160" cy="100" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="142" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="56" cy="58" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="40" cy="100" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="56" cy="142" r="14" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Red Holly Berries & Gold Bells -->
+  <circle cx="62" cy="64" r="6" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="72" cy="56" r="6" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="142" cy="70" r="6" fill="#ff4757" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="152" cy="112" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="46" cy="112" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Big Red Bow at Bottom -->
+  <path d="M100 150 L82 184 L96 176 L100 186 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M100 150 L118 184 L104 176 L100 186 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M100 146 C76 126, 56 142, 68 158 C78 168, 92 156, 100 146 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 146 C124 126, 144 142, 132 158 C122 168, 108 156, 100 146 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="146" r="9" fill="#ff6b81" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9f5"/>
+  <!-- Torso / Teal scrubs -->
+  <path d="M 52 184 Q 54 130 100 130 Q 146 130 148 184 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White lab coat -->
+  <path d="M 48 184 Q 50 128 84 128 L 100 156 L 116 128 Q 150 128 152 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coat lapels -->
+  <polygon points="84,128 74,148 88,158 100,156" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="116,128 126,148 112,158 100,156" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Coat pocket & red cross badge -->
+  <rect x="115" y="154" width="22" height="20" rx="4" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 126 159 L 126 169 M 121 164 L 131 164" fill="none" stroke="#ff595e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Stethoscope tubing -->
+  <path d="M 74 126 Q 68 156 96 158 Q 124 158 122 126" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 96 158 L 96 172" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="175" r="8" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="96" cy="175" r="3" fill="#64748b"/>
+  <!-- Neck & Ears -->
+  <rect x="90" y="114" width="20" height="18" rx="6" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="62" cy="84" r="9" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="138" cy="84" r="9" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair back -->
+  <path d="M 60 80 Q 58 34 100 34 Q 142 34 140 80" fill="#5c4033" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="82" r="37" fill="#ffd1b3" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair bangs -->
+  <path d="M 64 74 Q 76 50 102 54 Q 126 48 136 74 Q 128 40 100 40 Q 72 40 64 74 Z" fill="#5c4033" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Headband & head mirror -->
+  <path d="M 65 62 Q 100 54 135 62" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="54" r="13" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="54" r="5" fill="#94a3b8"/>
+  <!-- Face -->
+  <circle cx="85" cy="84" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="84" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="82.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="82.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="75" cy="94" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="125" cy="94" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 98 Q 100 107 110 98" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

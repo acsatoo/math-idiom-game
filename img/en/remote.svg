@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <ellipse cx="100" cy="176" rx="44" ry="8" fill="#dcd6f7"/>
+  <!-- Infrared signal arcs at top -->
+  <path d="M84 26 Q100 14 116 26" fill="none" stroke="#ff7b89" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 34 Q100 26 110 34" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <!-- Remote body -->
+  <rect x="64" y="40" width="72" height="134" rx="22" fill="#475569" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Power button -->
+  <circle cx="84" cy="60" r="8" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="116" cy="60" r="6" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- D-pad ring & center button -->
+  <circle cx="100" cy="96" r="22" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="96" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="80" r="2.5" fill="#3b2f4a"/>
+  <circle cx="100" cy="112" r="2.5" fill="#3b2f4a"/>
+  <circle cx="84" cy="96" r="2.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="96" r="2.5" fill="#3b2f4a"/>
+  <!-- Colorful button grid (dots/pills only, NO numbers!) -->
+  <rect x="76" y="128" width="12" height="10" rx="4" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="94" y="128" width="12" height="10" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="112" y="128" width="12" height="10" rx="4" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="76" y="146" width="12" height="10" rx="4" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="94" y="146" width="12" height="10" rx="4" fill="#c4b5fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="112" y="146" width="12" height="10" rx="4" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

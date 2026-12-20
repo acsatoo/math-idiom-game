@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf0f6"/>
+  <ellipse cx="100" cy="172" rx="58" ry="9" fill="#f2d5e4"/>
+  <!-- Outer headband -->
+  <path d="M40 112 V94 A60 60 0 0 1 160 94 V112" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M40 112 V94 A60 60 0 0 1 160 94 V112" fill="none" stroke="#4ecdc4" stroke-width="11" stroke-linecap="round"/>
+  <!-- Plush top headband cushion -->
+  <path d="M68 44 A44 44 0 0 1 132 44" fill="none" stroke="#ff7b89" stroke-width="14" stroke-linecap="round"/>
+  <path d="M68 44 A44 44 0 0 1 132 44" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Earcup brackets -->
+  <rect x="34" y="96" width="12" height="20" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="154" y="96" width="12" height="20" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Left earcup outer + cushion -->
+  <rect x="24" y="106" width="32" height="54" rx="16" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="46" y="110" width="18" height="46" rx="9" fill="#3b2f4a"/>
+  <!-- Right earcup outer + cushion -->
+  <rect x="144" y="106" width="32" height="54" rx="16" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="136" y="110" width="18" height="46" rx="9" fill="#3b2f4a"/>
+  <!-- Highlights on earcups -->
+  <line x1="34" y1="118" x2="34" y2="144" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="166" y1="118" x2="166" y2="144" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute music note in middle -->
+  <circle cx="92" cy="122" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="114" cy="116" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M98 122 V92 L120 86 V116" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

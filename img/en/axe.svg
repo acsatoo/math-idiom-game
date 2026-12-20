@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9f0"/>
+  <ellipse cx="104" cy="172" rx="58" ry="9" fill="#cde8d3"/>
+  <!-- Cute wood log stump at bottom right -->
+  <path d="M126 144 H168 V164 C168 168 126 168 126 164 Z" fill="#b47b4e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="147" cy="144" rx="21" ry="7" fill="#f3cfa4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="147" cy="144" rx="11" ry="3.5" fill="none" stroke="#b47b4e" stroke-width="2"/>
+  <line x1="138" y1="152" x2="138" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="154" y1="154" x2="154" y2="164" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Diagonal Axe -->
+  <g transform="rotate(-35 96 100)">
+    <!-- Curved wooden handle -->
+    <path d="M90 34 H104 V144 C104 156 108 164 114 168 C102 172 88 166 88 152 V34 Z" fill="#e9a96b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Wood grain accent -->
+    <line x1="96" y1="84" x2="96" y2="146" stroke="#b47b4e" stroke-width="3" stroke-linecap="round"/>
+    <!-- Axe metal head -->
+    <path d="M108 42 H80 C66 42 52 34 44 30 C38 48 38 74 44 92 C52 88 66 80 80 80 H108 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Bright sharpened blade edge -->
+    <path d="M54 36 C48 52 48 70 54 86 L44 92 C38 74 38 48 44 30 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Handle wedge collar -->
+    <rect x="88" y="54" width="16" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+  <!-- Cute flying wood chip & sparkle -->
+  <polygon points="104,158 116,154 112,165" fill="#f3cfa4" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M40 58 L43 51 L46 58 L53 61 L46 64 L43 71 L40 64 L33 61 Z" fill="#ffd166"/>
+</svg>

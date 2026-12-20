@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e6"/>
+  <ellipse cx="100" cy="166" rx="70" ry="10" fill="#f0dcc3"/>
+  <!-- Shutter button & top viewfinder bump -->
+  <rect x="44" y="48" width="22" height="12" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M74 60 L82 44 H118 L126 60 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="90" y="49" width="20" height="8" rx="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Camera body -->
+  <rect x="28" y="60" width="144" height="96" rx="18" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cream middle stripe -->
+  <rect x="28" y="88" width="144" height="40" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Coral left grip strip -->
+  <rect x="28" y="60" width="22" height="96" rx="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Flash window -->
+  <rect x="138" y="70" width="20" height="14" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Big outer lens ring -->
+  <circle cx="102" cy="108" r="36" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="102" cy="108" r="27" fill="#3b2f4a"/>
+  <circle cx="102" cy="108" r="19" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="102" cy="108" r="9" fill="#1e293b"/>
+  <!-- Lens glass reflections -->
+  <circle cx="94" cy="99" r="5" fill="#ffffff"/>
+  <circle cx="111" cy="116" r="2.5" fill="#bae6fd"/>
+  <!-- Cute flash sparkle -->
+  <path d="M166 44 L169 36 L172 44 L180 47 L172 50 L169 58 L166 50 L158 47 Z" fill="#ffd166"/>
+</svg>

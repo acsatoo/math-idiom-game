@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f9ee"/>
+  <rect x="14" y="154" width="172" height="28" rx="12" fill="#8ce99a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Tree Trunk & Branches -->
+  <path d="M74 162 Q84 128 84 96 L116 96 Q116 128 126 162 Z" fill="#b06b3b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Foliage Canopy Behind -->
+  <circle cx="52" cy="74" r="28" fill="#51cf66" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="148" cy="76" r="28" fill="#51cf66" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="48" r="32" fill="#69db7c" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wooden Platform -->
+  <rect x="52" y="102" width="96" height="10" rx="4" fill="#d48b52" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Treehouse Cabin -->
+  <rect x="68" y="64" width="64" height="38" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,68 100,40 142,68" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="82" r="10" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="100" y1="72" x2="100" y2="92" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="90" y1="82" x2="110" y2="82" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Rope Ladder -->
+  <line x1="64" y1="112" x2="64" y2="156" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="80" y1="112" x2="80" y2="156" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="64" y1="124" x2="80" y2="124" stroke="#d48b52" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="138" x2="80" y2="138" stroke="#d48b52" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="152" x2="80" y2="152" stroke="#d48b52" stroke-width="4" stroke-linecap="round"/>
+</svg>

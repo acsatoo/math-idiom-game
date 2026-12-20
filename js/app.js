@@ -219,7 +219,7 @@
       ),
       level === 'k' ? el('div', { class: 'section-title' }, '🔤 English') : null,
       level === 'k' ? el('div', { class: 'menu-grid' },
-        card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '400 Illustrated Words')
+        card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '600 Illustrated Words')
       ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }

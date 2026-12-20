@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <circle cx="34" cy="42" r="4.5" fill="#ffd166"/>
+  <circle cx="166" cy="40" r="4.5" fill="#4ecdc4"/>
+  <ellipse cx="102" cy="172" rx="56" ry="8" fill="#f0d3dc"/>
+  <!-- Lipstick cap resting on right -->
+  <rect x="128" y="114" width="34" height="52" rx="6" fill="#ff8fab" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="128" y="152" width="34" height="14" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Main lipstick bullet -->
+  <path d="M62 76 L62 42 C62 32 88 24 88 38 L88 76 Z" fill="#ef233c" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="36" rx="10" ry="4" transform="rotate(-22 75 36)" fill="#ff758f"/>
+  <!-- Gold inner collar -->
+  <rect x="58" y="76" width="34" height="34" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="65" y1="82" x2="65" y2="104" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>
+  <!-- Outer base tube -->
+  <rect x="54" y="110" width="42" height="56" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="54" y="152" width="42" height="14" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute heart accent -->
+  <path d="M75 126 C72 122 67 123 67 127 C67 131 72 134 75 137 C78 134 83 131 83 127 C83 123 78 122 75 126 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

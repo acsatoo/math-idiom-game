@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebf8ef"/>
+  <!-- Hanging loop -->
+  <path d="M68 38 C54 22, 74 14, 80 34" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Candy cane peeking out -->
+  <path d="M108 62 L108 38 C108 24, 128 24, 128 38" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M108 62 L108 38 C108 24, 128 24, 128 38" fill="none" stroke="#ff4757" stroke-width="14" stroke-dasharray="7 7" stroke-linecap="butt"/>
+  <path d="M108 62 L108 38 C108 24, 128 24, 128 38" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Stocking Body -->
+  <path d="M66 56 H124 V116 C124 128, 152 130, 156 150 C160 172, 134 180, 112 174 L74 162 C62 158, 66 140, 66 126 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Green Heel & Toe Patches -->
+  <path d="M66 124 C84 124, 92 142, 78 162 L66 158 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M132 136 C148 136, 158 144, 156 156 C154 168, 140 176, 126 174 C132 162, 136 148, 132 136 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Cute Gold Star on Stocking -->
+  <polygon points="96,94 100,103 110,103 102,109 105,118 96,112 87,118 90,109 82,103 92,103" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Fluffy White Cuff -->
+  <rect x="58" y="38" width="74" height="28" rx="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="42" cy="84" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="96" r="4" fill="#ff595e"/>
+</svg>

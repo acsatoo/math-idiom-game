@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaefff"/>
+  <!-- Red plume on helmet -->
+  <path d="M 100 42 Q 112 16 134 26 Q 124 38 112 44 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Armor body -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Shoulder pauldrons -->
+  <ellipse cx="60" cy="140" rx="14" ry="11" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="140" cy="140" rx="14" ry="11" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Helmet & open visor -->
+  <circle cx="100" cy="86" r="40" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="70" y="66" width="60" height="44" rx="16" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Raised silver visor brow -->
+  <path d="M 62 72 Q 100 56 138 72 L 136 56 Q 100 44 64 56 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Eyes & smile -->
+  <circle cx="86" cy="86" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="86" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="84.5" r="1.6" fill="#ffffff"/>
+  <circle cx="112.5" cy="84.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="77" cy="96" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="123" cy="96" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 91 99 Q 100 106 109 99" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Kite shield -->
+  <path d="M 128 134 L 166 134 L 166 158 Q 166 176 147 184 Q 128 176 128 158 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="147,144 156,154 147,168 138,154" fill="#ffd84d" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Toy sword -->
+  <rect x="40" y="114" width="10" height="44" rx="5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="33" y="154" width="24" height="7" rx="3" fill="#ffd84d" stroke="#3b2f4a" stroke-width="3"/>
+</svg>
