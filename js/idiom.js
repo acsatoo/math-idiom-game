@@ -378,6 +378,8 @@
     }
 
     // 產生方格盤面（橫向左→右、直向上→下）
+    const toZys = (z) => (Array.isArray(z) ? z : (typeof z === 'string' ? z.split(' ') : []));
+
     function buildBoard() {
       let best = null;
       for (let attempt = 0; attempt < 6; attempt++) {
@@ -387,7 +389,7 @@
         for (const item of candidates) {
           if (placed.length >= targetCount) break;
           const chars = [...item.w];
-          const zys = (item.z || '').split(' ');
+          const zys = toZys(item.z);
           const preferVert = placed.length % 2 === 1;
           const dirs = preferVert ? [[1, 0], [0, 1]] : [[0, 1], [1, 0]];
           let ok = false;
@@ -419,13 +421,13 @@
       const fillerPool = [];
       all4.forEach(item => {
         if (!usedSet.has(item.w)) {
-          const zys = (item.z || '').split(' ');
+          const zys = toZys(item.z);
           [...item.w].forEach((ch, i) => fillerPool.push({ ch, zy: zys[i] || '' }));
         }
       });
       if (fillerPool.length < 20) {
         all4.forEach(item => {
-          const zys = (item.z || '').split(' ');
+          const zys = toZys(item.z);
           [...item.w].forEach((ch, i) => fillerPool.push({ ch, zy: zys[i] || '' }));
         });
       }
