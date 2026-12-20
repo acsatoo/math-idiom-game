@@ -203,6 +203,246 @@
     App.onCleanup(() => clearTimeout(waitId));
   }
 
+  /* ==================== 算式連連看 ==================== */
+  function startConnect() {
+    const level = App.state.level;
+    const ROUNDS = 3;
+    const PAIRS = 5;
+    const COLORS = ['#ff7aa2', '#ff9f43', '#45c486', '#4fb0f5', '#9a7bff'];
+
+    let round = 0, totalMatched = 0, mistakes = 0, nextId = null;
+    const $roundChip = el('div', { class: 'chip' });
+    const $scoreChip = el('div', { class: 'chip' });
+    const $stageWrap = el('div');
+
+    App.setScreen([
+      App.mascot('點一下或用手指拖曳，把左邊算式和右邊答案連起來！'),
+      el('div', { class: 'hud' }, $roundChip, $scoreChip),
+      $stageWrap
+    ], { title: `${App.levelTitle()}｜算式連連看` });
+
+    let activeResize = null;
+    App.onCleanup(() => {
+      clearTimeout(nextId);
+      if (activeResize) window.removeEventListener('resize', activeResize);
+    });
+
+    function makeRoundProblems() {
+      const list = [];
+      const used = new Set();
+      let guard = 0;
+      while (list.length < PAIRS && guard++ < 1000) {
+        const p = makeProblem(level);
+        if (used.has(p.answer)) continue;
+        used.add(p.answer);
+        list.push(p);
+      }
+      return list;
+    }
+
+    function updateHud() {
+      $roundChip.textContent = `🔗 第 ${round + 1} / ${ROUNDS} 關`;
+      $scoreChip.textContent = `⭐ 已連對 ${totalMatched} / ${ROUNDS * PAIRS}`;
+    }
+
+    function playRound() {
+      if (activeResize) { window.removeEventListener('resize', activeResize); activeResize = null; }
+      if (round >= ROUNDS) return finish();
+      updateHud();
+      $stageWrap.innerHTML = '';
+
+      const problems = makeRoundProblems();
+      const leftItems = problems.map((p, i) => ({ id: i, label: p.text, color: COLORS[i % COLORS.length] }));
+      const rightItems = shuffle(problems.map((p, i) => ({ id: i, label: String(p.answer) })));
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'connect-svg');
+
+      const $leftCol = el('div', { class: 'connect-col' });
+      const $rightCol = el('div', { class: 'connect-col' });
+      const $arena = el('div', { class: 'connect-arena' }, svg, $leftCol, $rightCol);
+      $stageWrap.appendChild($arena);
+
+      const leftBtns = new Map();
+      const rightBtns = new Map();
+      const matchedPairs = []; // [{ leftBtn, rightBtn, color }]
+      let selected = null; // { side: 'L'|'R', id, btn }
+      let dragging = null; // { side, id, btn, path }
+      let roundMatched = 0;
+
+      function anchorPoint(btn, side) {
+        const ar = $arena.getBoundingClientRect();
+        const r = btn.getBoundingClientRect();
+        return {
+          x: (side === 'L' ? r.right : r.left) - ar.left,
+          y: r.top + r.height / 2 - ar.top
+        };
+      }
+
+      function curveD(a, b) {
+        const dx = Math.max(36, Math.abs(b.x - a.x) * 0.45);
+        const dir = b.x >= a.x ? 1 : -1;
+        return `M ${a.x} ${a.y} C ${a.x + dx * dir} ${a.y}, ${b.x - dx * dir} ${b.y}, ${b.x} ${b.y}`;
+      }
+
+      function redrawLines() {
+        const ar = $arena.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${ar.width} ${ar.height}`);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        matchedPairs.forEach(({ leftBtn, rightBtn, color }) => {
+          const p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('d', curveD(anchorPoint(leftBtn, 'L'), anchorPoint(rightBtn, 'R')));
+          p.setAttribute('stroke', color);
+          p.setAttribute('stroke-width', '7');
+          p.setAttribute('stroke-linecap', 'round');
+          p.setAttribute('fill', 'none');
+          svg.appendChild(p);
+        });
+      }
+
+      function clearSelection() {
+        if (selected) { selected.btn.classList.remove('selected'); selected = null; }
+      }
+
+      function tryMatch(lId, lBtn, rId, rBtn) {
+        clearSelection();
+        if (lBtn.classList.contains('matched') || rBtn.classList.contains('matched')) return;
+        if (lId === rId) {
+          const color = leftItems[lId].color;
+          lBtn.classList.add('matched');
+          rBtn.classList.add('matched');
+          lBtn.style.borderColor = color;
+          rBtn.style.borderColor = color;
+          matchedPairs.push({ leftBtn: lBtn, rightBtn: rBtn, color });
+          redrawLines();
+          roundMatched++;
+          totalMatched++;
+          updateHud();
+          App.sfx('good');
+          if (roundMatched === PAIRS) {
+            App.confetti(35);
+            nextId = setTimeout(() => { round++; playRound(); }, 950);
+          }
+        } else {
+          mistakes++;
+          App.sfx('bad');
+          lBtn.classList.add('wrong');
+          rBtn.classList.add('wrong');
+          setTimeout(() => {
+            lBtn.classList.remove('wrong');
+            rBtn.classList.remove('wrong');
+          }, 450);
+        }
+      }
+
+      function attachTileEvents(btn, side, id) {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('matched')) return;
+          if (!selected) {
+            selected = { side, id, btn };
+            btn.classList.add('selected');
+            App.sfx('flip');
+          } else if (selected.btn === btn) {
+            clearSelection();
+          } else if (selected.side === side) {
+            clearSelection();
+            selected = { side, id, btn };
+            btn.classList.add('selected');
+            App.sfx('flip');
+          } else {
+            if (side === 'R') tryMatch(selected.id, selected.btn, id, btn);
+            else tryMatch(id, btn, selected.id, selected.btn);
+          }
+        });
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (btn.classList.contains('matched')) return;
+          const ar = $arena.getBoundingClientRect();
+          svg.setAttribute('viewBox', `0 0 ${ar.width} ${ar.height}`);
+          const start = anchorPoint(btn, side);
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('stroke', '#ff9f43');
+          path.setAttribute('stroke-width', '6');
+          path.setAttribute('stroke-dasharray', '10 8');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('d', curveD(start, start));
+          dragging = { side, id, btn, start, path, moved: false };
+        });
+      }
+
+      $arena.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const ar = $arena.getBoundingClientRect();
+        const pt = { x: e.clientX - ar.left, y: e.clientY - ar.top };
+        if (!dragging.moved && Math.hypot(pt.x - dragging.start.x, pt.y - dragging.start.y) > 14) {
+          dragging.moved = true;
+          clearSelection();
+          dragging.btn.classList.add('selected');
+          svg.appendChild(dragging.path);
+        }
+        if (dragging.moved) {
+          dragging.path.setAttribute('d', curveD(dragging.start, pt));
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        const d = dragging;
+        dragging = null;
+        if (d.path.parentNode) d.path.remove();
+        if (!d.moved) return;
+        d.btn.classList.remove('selected');
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const target = hit && hit.closest('.connect-tile');
+        if (target && !target.classList.contains('matched') && target.dataset.side !== d.side) {
+          const tid = Number(target.dataset.id);
+          if (d.side === 'L') tryMatch(d.id, d.btn, tid, target);
+          else tryMatch(tid, target, d.id, d.btn);
+        }
+      };
+      $arena.addEventListener('pointerup', endDrag);
+      $arena.addEventListener('pointercancel', endDrag);
+
+      leftItems.forEach(item => {
+        const btn = el('button', {
+          class: 'connect-tile left', 'data-side': 'L', 'data-id': item.id
+        }, item.label, el('span', { class: 'dot' }));
+        leftBtns.set(item.id, btn);
+        attachTileEvents(btn, 'L', item.id);
+        $leftCol.appendChild(btn);
+      });
+
+      rightItems.forEach(item => {
+        const btn = el('button', {
+          class: 'connect-tile right', 'data-side': 'R', 'data-id': item.id
+        }, el('span', { class: 'dot' }), item.label);
+        rightBtns.set(item.id, btn);
+        attachTileEvents(btn, 'R', item.id);
+        $rightCol.appendChild(btn);
+      });
+
+      activeResize = redrawLines;
+      window.addEventListener('resize', redrawLines);
+      requestAnimationFrame(redrawLines);
+    }
+
+    function finish() {
+      const total = ROUNDS * PAIRS;
+      const ratio = total / (total + mistakes);
+      const c = App.cheer(ratio);
+      App.showResult({
+        emoji: c.emoji, title: '全部連對了！' + c.title,
+        score: `完成 ${total} 組連連看（答錯 ${mistakes} 次）`,
+        retry: startConnect
+      });
+    }
+
+    playRound();
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
+  App.games.connect = { start: startConnect };
 })();
