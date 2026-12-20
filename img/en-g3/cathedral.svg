@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4efff"/>
+  <rect x="20" y="164" width="160" height="12" rx="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flying buttress wings -->
+  <polygon points="28,164 48,116 54,116 54,164" fill="#e9dcc3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="172,164 152,116 146,116 146,164" fill="#e9dcc3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main cathedral central nave & twin towers -->
+  <rect x="52" y="64" width="28" height="100" fill="#f8f0dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="64" width="28" height="100" fill="#f8f0dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="80,82 100,56 120,82 120,164 80,164" fill="#fff7e6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall pointed Gothic spires -->
+  <polygon points="50,64 66,22 82,64" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="118,64 134,22 150,64" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stained-glass rose window -->
+  <circle cx="100" cy="100" r="14" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="86" x2="100" y2="114" stroke="#ff6b6b" stroke-width="2.5"/>
+  <line x1="86" y1="100" x2="114" y2="100" stroke="#ff6b6b" stroke-width="2.5"/>
+  <!-- Three pointed arched portals -->
+  <path d="M58 164 V140 Q66 130 74 140 V164 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 164 V134 Q100 120 112 134 V164 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 164 V140 Q134 130 142 140 V164 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall narrow lancet windows -->
+  <rect x="62" y="78" width="8" height="22" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="78" width="8" height="22" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

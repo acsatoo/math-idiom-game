@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe6d0"/>
+  <circle cx="44" cy="44" r="15" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Desert ground -->
+  <path d="M 16 144 Q 100 136 184 144 L 184 178 L 16 178 Z" fill="#f4d58d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flat-topped mesa (medium-wide table rock) -->
+  <polygon points="42,144 58,76 142,76 158,144" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sedimentary rock layers -->
+  <polygon points="54,94 146,94 150,110 50,110" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="47,122 153,122 156,134 44,134" fill="#c85a3d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flat table top cap -->
+  <polygon points="56,76 62,68 138,68 144,76" fill="#b5482e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Saguaro cactus left -->
+  <path d="M 28 156 L 28 122 M 28 138 L 20 138 L 20 128 M 28 132 L 36 132 L 36 122" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 156 L 28 122 M 28 138 L 20 138 L 20 128 M 28 132 L 36 132 L 36 122" fill="none" stroke="#52b788" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Saguaro cactus right -->
+  <path d="M 172 158 L 172 128 M 172 142 L 164 142 L 164 134" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 172 158 L 172 128 M 172 142 L 164 142 L 164 134" fill="none" stroke="#52b788" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

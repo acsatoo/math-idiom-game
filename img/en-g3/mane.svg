@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <!-- Fluffy majestic layered Lion Mane -->
+  <path d="M 100 24 C 116 24 128 34 136 32 C 150 32 158 46 160 58 C 174 64 178 80 170 94 C 180 108 174 126 160 134 C 162 150 148 164 132 162 C 122 176 104 178 100 174 C 96 178 78 176 68 162 C 52 164 38 150 40 134 C 26 126 20 108 30 94 C 22 80 26 64 40 58 C 42 46 50 32 64 32 C 72 34 84 24 100 24 Z" fill="#e65100" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner mane ring -->
+  <circle cx="100" cy="102" r="54" fill="#fb8c00"/>
+  <!-- Round lion ears peeking out -->
+  <circle cx="64" cy="64" r="11" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="64" r="11" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="5" fill="#8d6e63"/>
+  <circle cx="136" cy="64" r="5" fill="#8d6e63"/>
+  <!-- Lion face -->
+  <circle cx="100" cy="104" r="38" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Muzzle -->
+  <ellipse cx="90" cy="116" rx="11" ry="9" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="116" rx="11" ry="9" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose -->
+  <polygon points="92,106 108,106 100,115" fill="#5d4037" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="84" cy="94" r="4" fill="#3b2f4a"/>
+  <circle cx="116" cy="94" r="4" fill="#3b2f4a"/>
+  <circle cx="83" cy="92.5" r="1.4" fill="#ffffff"/>
+  <circle cx="115" cy="92.5" r="1.4" fill="#ffffff"/>
+  <!-- Smile & whiskers -->
+  <path d="M 94 122 Q 100 126 106 122" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="112" x2="54" y2="108" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="118" x2="54" y2="120" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="112" x2="146" y2="108" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="118" x2="146" y2="120" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

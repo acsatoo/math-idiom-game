@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f4ea"/>
+  <!-- Green grassy hilltop intact -->
+  <path d="M8 38 Q48 26 84 44 L84 180 L8 180 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Exposed jagged red-brown cliff face where earth tore away -->
+  <path d="M62 42 L94 64 L106 94 L126 118 L152 156 L8 180 L8 96 Q36 74 62 42 Z" fill="#b5653d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mudslide tongue flowing down onto valley -->
+  <path d="M74 96 Q116 114 146 146 Q172 160 186 172 Q178 188 148 188 L64 188 Q60 144 74 96 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Valley floor & road -->
+  <path d="M8 176 L192 176 L192 184 Q192 192 180 192 L20 192 Q8 192 8 184 Z" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tilted trees sliding down -->
+  <line x1="34" y1="36" x2="34" y2="20" stroke="#5c3a21" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="34" cy="18" r="9" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="106" x2="122" y2="88" stroke="#5c3a21" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="124" cy="86" r="10" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tumbling boulders & rocks -->
+  <polygon points="88,74 100,70 104,82 90,86" fill="#6c757d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="122,126 136,122 140,136 124,138" fill="#6c757d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="152" r="8" fill="#8d99ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="166" r="6" fill="#6c757d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Motion arcs -->
+  <path d="M104 66 Q116 74 122 86" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <path d="M142 114 Q154 124 162 138" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+</svg>

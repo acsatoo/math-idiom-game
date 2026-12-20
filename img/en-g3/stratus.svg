@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#b8cbe0"/>
+  <!-- Muted pale sun veiled above cloud blanket -->
+  <circle cx="144" cy="44" r="16" fill="#ffe699" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rolling hills below low stratus deck -->
+  <path d="M8 156 Q62 136 118 152 Q158 140 192 154 L192 182 Q192 192 180 192 L20 192 Q8 192 8 182 Z" fill="#70a288" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flat horizontal stratus cloud layers stretching edge-to-edge -->
+  <rect x="10" y="54" width="180" height="22" rx="11" fill="#e2ebf5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="82" width="180" height="26" rx="13" fill="#cfdce9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="114" width="180" height="22" rx="11" fill="#b6c7d9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle horizontal stratification lines -->
+  <line x1="28" y1="65" x2="96" y2="65" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="118" y1="65" x2="172" y2="65" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="24" y1="95" x2="132" y2="95" stroke="#eef4fb" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="125" x2="168" y2="125" stroke="#dce6f2" stroke-width="3" stroke-linecap="round"/>
+</svg>

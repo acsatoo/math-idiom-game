@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f4ff"/>
+  <rect x="16" y="158" width="168" height="16" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stone castle wall & oak gate on right -->
+  <rect x="144" y="42" width="38" height="118" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 158 V94 A16 16 0 0 1 176 94 V158 Z" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="160" y1="78" x2="160" y2="158" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wheeled wooden siege shed -->
+  <rect x="26" y="80" width="96" height="68" fill="#f2e2d2" fill-opacity="0.4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="18,82 74,48 130,82" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="82" width="10" height="66" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="82" width="10" height="66" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="142" width="100" height="12" rx="3" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chains suspending the ram log -->
+  <line x1="56" y1="82" x2="56" y2="110" stroke="#475569" stroke-width="3.5" stroke-dasharray="4,3"/>
+  <line x1="94" y1="82" x2="94" y2="110" stroke="#475569" stroke-width="3.5" stroke-dasharray="4,3"/>
+  <!-- Heavy timber log -->
+  <rect x="36" y="108" width="84" height="20" rx="6" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bronze/gold ram head -->
+  <path d="M116 106 L138 110 L142 122 L116 128 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 112 C118 102 112 112 120 118" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="115" r="2" fill="#3b2f4a"/>
+  <!-- Wheels -->
+  <circle cx="44" cy="158" r="14" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="158" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="158" r="14" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="158" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

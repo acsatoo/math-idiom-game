@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Soft ocean/sand base -->
+  <ellipse cx="100" cy="166" rx="70" ry="12" fill="#b2ebf2"/>
+  <!-- Turtle flippers/legs & tail -->
+  <path d="M 48 134 L 32 142 L 48 144 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 134 C 46 146 46 158 56 160 C 68 160 74 148 72 136 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 136 C 122 152 136 162 152 158 C 160 154 150 138 134 132 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Turtle head peeking right -->
+  <path d="M 142 118 C 156 112 174 108 180 120 C 184 130 170 138 156 134 L 140 132 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="168" cy="119" r="3" fill="#3b2f4a"/>
+  <path d="M 170 128 Q 176 128 179 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plastron (flat bottom rim of shell) -->
+  <path d="M 44 130 Q 98 144 150 130 L 146 138 Q 98 150 48 138 Z" fill="#fff59d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Prominent Domed Carapace (Upper Shell) -->
+  <path d="M 42 130 C 42 74 74 54 100 54 C 128 54 154 76 152 130 Q 98 142 42 130 Z" fill="#43a047" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Geometric Carapace Scutes (hexagonal plates) -->
+  <polygon points="82,72 112,72 122,94 108,114 84,114 72,94" fill="#ffb300" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="97" y1="54" x2="97" y2="72" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="72" y1="94" x2="48" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="122" y1="94" x2="146" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="84" y1="114" x2="72" y2="132" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="114" x2="122" y2="132" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight curve on dome -->
+  <path d="M 62 82 Q 76 64 102 64" fill="none" stroke="#c8e6c9" stroke-width="4" stroke-linecap="round"/>
+</svg>

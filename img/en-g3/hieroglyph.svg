@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e6"/>
+  <!-- Carved sandstone tablet -->
+  <rect x="26" y="22" width="148" height="156" rx="14" fill="#f5deb3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="30" width="132" height="140" rx="9" fill="#faedcd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful Egyptian decorative frieze bar -->
+  <rect x="42" y="38" width="28" height="10" rx="2" fill="#3a86ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="38" width="24" height="10" rx="2" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="38" width="24" height="10" rx="2" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="38" width="28" height="10" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central Cartouche border -->
+  <rect x="50" y="58" width="100" height="98" rx="34" fill="#fff7e2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Symbol 1: Eye of Horus (top) -->
+  <path d="M68 86 Q100 68 132 86 Q100 100 68 86 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="84" r="6" fill="#3a86ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 94 L84 106" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 94 C112 104 122 104 122 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Symbol 2: Ankh (bottom left) -->
+  <ellipse cx="78" cy="118" rx="7" ry="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="130" x2="88" y2="130" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78" y1="127" x2="78" y2="146" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Symbol 3: Stylized Scarab / Sun Beetle (bottom right) -->
+  <ellipse cx="122" cy="128" rx="10" ry="12" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="113" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 124 L104 120 M112 132 L104 136 M132 124 L140 120 M132 132 L140 136" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Symbol 4: Wavy water lines at bottom -->
+  <path d="M68 148 L74 143 L80 148 L86 143 L92 148 L98 143 L104 148 L110 143 L116 148 L122 143 L128 148" fill="none" stroke="#3a86ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

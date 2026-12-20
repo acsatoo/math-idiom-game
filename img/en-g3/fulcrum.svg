@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2fbf4"/>
+  <ellipse cx="100" cy="166" rx="68" ry="8" fill="#d6eedc"/>
+  <!-- Spotlight ring highlighting the fulcrum -->
+  <circle cx="100" cy="128" r="38" fill="#fff4d6" stroke="#ffd166" stroke-width="3.5" stroke-dasharray="7 5"/>
+  <!-- Balanced plank -->
+  <rect x="26" y="88" width="148" height="14" rx="6" fill="#e09f5a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Equal balanced blocks -->
+  <rect x="34" y="62" width="26" height="26" rx="5" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="140" y="62" width="26" height="26" rx="5" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Prominent triangular fulcrum -->
+  <polygon points="100,102 68,160 132,160" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,118 82,152 118,152" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Support arrows pointing to fulcrum tip -->
+  <line x1="48" y1="146" x2="68" y2="128" stroke="#6bcb77" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="75,121 61,124 70,134" fill="#6bcb77" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="152" y1="146" x2="132" y2="128" stroke="#6bcb77" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="125,121 139,124 130,134" fill="#6bcb77" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

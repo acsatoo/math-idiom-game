@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffefe0"/>
+  <!-- Soft sunrise glow & clouds -->
+  <circle cx="100" cy="110" r="44" fill="#ffe5b4"/>
+  <!-- Rolling green meadow -->
+  <path d="M14 148 Q100 132 186 148 L186 178 L14 178 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left trilithon -->
+  <rect x="34" y="84" width="16" height="62" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="58" y="84" width="16" height="62" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="70" width="52" height="16" rx="4" fill="#a8a29e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center tall trilithon -->
+  <rect x="82" y="66" width="16" height="74" rx="3" fill="#788496" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="66" width="16" height="74" rx="3" fill="#788496" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="50" width="50" height="18" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right trilithon -->
+  <rect x="130" y="86" width="16" height="60" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="86" width="16" height="60" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="72" width="50" height="16" rx="4" fill="#a8a29e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Foreground smaller bluestone & fallen stone -->
+  <rect x="56" y="132" width="12" height="24" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="146" width="32" height="12" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

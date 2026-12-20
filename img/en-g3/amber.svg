@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e1"/>
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="174" rx="52" ry="9" fill="#ffe0b2"/>
+  <!-- Translucent golden-orange fossilized tree resin (Amber) -->
+  <path d="M 100 28 C 138 30 162 66 156 112 C 152 148 128 168 98 168 C 66 168 44 142 44 108 C 44 64 68 28 100 28 Z" fill="#ff9800" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner glowing golden facet -->
+  <path d="M 100 42 C 128 44 144 72 140 108 C 136 138 118 154 98 154 C 74 154 58 134 58 106 C 58 72 76 42 100 42 Z" fill="#ffca28"/>
+  <!-- Preserved prehistoric mosquito/insect inside amber -->
+  <ellipse cx="98" cy="100" rx="16" ry="7" transform="rotate(-35 98 100)" fill="#fffde7" opacity="0.8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="96" rx="14" ry="6" transform="rotate(-10 110 96)" fill="#fffde7" opacity="0.8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="112" rx="11" ry="6" transform="rotate(-25 96 112)" fill="#5d4037" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="106" r="5" fill="#4e342e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate insect legs & proboscis -->
+  <path d="M 94 116 L 84 128 L 76 134 M 102 114 L 106 130 L 102 138 M 112 110 L 122 120 L 126 130" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="112" y1="104" x2="124" y2="96" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Glossy resin shine highlights & sparkles -->
+  <path d="M 64 76 C 68 56 80 46 92 44" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="62" cy="90" r="3" fill="#ffffff"/>
+  <path d="M 150 42 L 150 54 M 144 48 L 156 48" stroke="#ffb300" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9db"/>
+  <ellipse cx="100" cy="174" rx="60" ry="7" fill="#efe2ad"/>
+  <!-- Sketch pad -->
+  <rect x="38" y="24" width="124" height="146" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny exaggerated body & bowtie -->
+  <path d="M82 162 Q100 144 118 162 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="90,144 100,149 90,154" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="110,144 100,149 110,154" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Giant exaggerated head -->
+  <ellipse cx="100" cy="96" rx="40" ry="44" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny tall hat on huge head -->
+  <rect x="86" y="34" width="28" height="20" rx="3" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="52" width="44" height="6" rx="3" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wild hair tufts -->
+  <path d="M62 76 Q50 64 68 62" fill="#e07a5f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 76 Q150 64 132 62" fill="#e07a5f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge glasses -->
+  <circle cx="82" cy="84" r="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="84" r="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="84" x2="104" y2="84" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="84" cy="84" r="4" fill="#3b2f4a"/>
+  <circle cx="116" cy="84" r="4" fill="#3b2f4a"/>
+  <!-- Big bulbous nose & huge toothy grin -->
+  <ellipse cx="100" cy="100" rx="10" ry="12" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 114 Q100 136 126 114 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="90" y1="116" x2="90" y2="124" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="100" y1="117" x2="100" y2="126" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="110" y1="116" x2="110" y2="124" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Sketch pencil -->
+  <g transform="rotate(35 156 144)">
+    <rect x="150" y="114" width="10" height="44" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="150,114 155,102 160,114" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

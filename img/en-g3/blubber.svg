@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+  <!-- Icy Arctic water & floating ice -->
+  <path d="M 0 138 Q 50 130 100 138 Q 150 146 200 138 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#4fc3f7"/>
+  <polygon points="18,142 54,132 68,144 30,150" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="148,146 184,136 190,148 156,154" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump Whale/Seal body in icy water -->
+  <path d="M 152 104 L 182 84 C 184 96 180 106 170 110 C 180 116 182 128 176 136 L 150 120 Z" fill="#546e7a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 114 C 24 72 64 56 108 62 C 138 66 154 88 156 112 C 154 132 132 142 96 142 C 52 142 24 134 24 114 Z" fill="#607d8b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whale eye & smile -->
+  <circle cx="44" cy="108" r="3.5" fill="#3b2f4a"/>
+  <circle cx="43" cy="106.5" r="1.2" fill="#ffffff"/>
+  <path d="M 28 120 Q 42 124 54 118" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Encyclopedia cutaway window showing THICK YELLOW BLUBBER LAYER! -->
+  <ellipse cx="98" cy="102" rx="34" ry="26" fill="#37474f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thick creamy-yellow blubber layer -->
+  <ellipse cx="98" cy="102" rx="29" ry="21" fill="#fff176" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner red/pink muscle core inside blubber -->
+  <ellipse cx="98" cy="102" rx="16" ry="10" fill="#ef9a9a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snowflakes showing freezing cold environment -->
+  <path d="M 38 38 L 38 54 M 31 42 L 45 50 M 45 42 L 31 50" stroke="#81d4fa" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 156 36 L 156 50 M 150 40 L 162 46 M 162 40 L 150 46" stroke="#81d4fa" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

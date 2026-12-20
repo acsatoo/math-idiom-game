@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe5d9"/>
+  <!-- Warm golden sun low on horizon -->
+  <circle cx="146" cy="122" r="24" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Distant rolling hills & lake -->
+  <path d="M 16 142 Q 66 116 122 140 Q 156 128 184 142 L 184 172 Q 184 184 172 184 L 28 184 Q 16 184 16 172 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 160 Q 100 150 184 162 L 184 172 Q 184 184 172 184 L 28 184 Q 16 184 16 172 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Autumn tree silhouette on left hill -->
+  <path d="M 38 144 L 38 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="116" r="12" fill="#e76f51" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sweeping migration flight path arrow -->
+  <path d="M 28 98 Q 92 66 156 54" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <polygon points="164,52 152,48 155,59" fill="#e63946" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Lead goose (front-right of V) -->
+  <path d="M 122 44 L 138 44 L 146 38 L 154 42 L 144 46 L 132 52 Z" fill="#6c584c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 44 L 126 28 L 140 40" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper V birds -->
+  <path d="M 88 32 Q 96 24 104 34 Q 112 24 120 32" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 26 Q 64 18 72 28 Q 80 18 88 26" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower V birds -->
+  <path d="M 86 64 Q 94 56 102 66 Q 110 56 118 64" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 72 Q 60 64 68 74 Q 76 64 84 72" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 80 Q 32 74 38 82 Q 44 74 50 80" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

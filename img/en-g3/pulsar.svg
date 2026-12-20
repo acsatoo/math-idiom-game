@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#0f172a"/>
+  <!-- Stars -->
+  <circle cx="32" cy="34" r="2.5" fill="#ffffff"/>
+  <circle cx="166" cy="166" r="2.5" fill="#ffffff"/>
+  <circle cx="36" cy="164" r="2.5" fill="#ffd166"/>
+  <!-- Dipole magnetic field loops -->
+  <path d="M100 84 Q42 38 42 100 Q42 162 100 116" fill="none" stroke="#9d4edd" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <path d="M100 84 Q158 38 158 100 Q158 162 100 116" fill="none" stroke="#9d4edd" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <path d="M100 88 Q66 64 66 100 Q66 136 100 112" fill="none" stroke="#48bfe3" stroke-width="3"/>
+  <path d="M100 88 Q134 64 134 100 Q134 136 100 112" fill="none" stroke="#48bfe3" stroke-width="3"/>
+  <!-- Two opposite lighthouse radiation beam cones shooting diagonally -->
+  <polygon points="100,100 144,18 178,42" fill="#72efdd" opacity="0.85" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,100 56,182 22,158" fill="#72efdd" opacity="0.85" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright inner beam rays -->
+  <line x1="100" y1="100" x2="160" y2="30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="40" y2="170" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Rapidly spinning neutron star core -->
+  <circle cx="100" cy="100" r="16" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="8" fill="#ffffff"/>
+  <!-- Spin arrows showing lighthouse sweep -->
+  <path d="M74 44 Q98 34 122 44" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="120,38 130,46 116,49" fill="#ffd166"/>
+</svg>

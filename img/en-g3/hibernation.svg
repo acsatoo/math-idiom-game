@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dbeafe"/>
+  <!-- Snowflakes in cold winter sky -->
+  <path d="M 38 30 L 38 44 M 31 37 L 45 37 M 33 32 L 43 42 M 43 32 L 33 42" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 158 26 L 158 40 M 151 33 L 165 33 M 153 28 L 163 38 M 163 28 L 153 38" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="96" cy="28" r="3" fill="#ffffff"/>
+  <circle cx="128" cy="42" r="2.5" fill="#ffffff"/>
+  <!-- Bare winter tree branch on left -->
+  <path d="M 36 86 L 36 52 M 36 68 L 22 56 M 36 62 L 50 50" fill="none" stroke="#6c584c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Snowy hill covering den -->
+  <path d="M 16 96 Q 100 54 184 96 L 184 174 Q 184 184 172 184 L 28 184 Q 16 184 16 174 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snow cap on top of hill -->
+  <path d="M 16 96 Q 100 54 184 96 Q 158 106 138 96 Q 100 84 62 96 Q 38 106 16 96 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy dark burrow interior -->
+  <ellipse cx="102" cy="140" rx="64" ry="34" fill="#4a2c18" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm leafy bedding -->
+  <path d="M 48 156 Q 102 174 156 156 Q 132 164 102 162 Q 72 164 48 156 Z" fill="#e09f3e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Sleeping brown bear curled up -->
+  <ellipse cx="106" cy="140" rx="42" ry="24" fill="#b07d56" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bear head tucked on paws -->
+  <circle cx="76" cy="140" r="18" fill="#c6936c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="126" r="6" fill="#b07d56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="125" r="6" fill="#b07d56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Closed peaceful eyes & nose -->
+  <path d="M 67 140 Q 71 144 75 140" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 79 140 Q 83 144 87 140" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="77" cy="148" rx="4" ry="3" fill="#3b2f4a"/>
+  <!-- Bear paw tucked -->
+  <ellipse cx="96" cy="154" rx="10" ry="6" fill="#b07d56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

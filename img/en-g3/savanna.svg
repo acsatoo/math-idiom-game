@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffedd2"/>
+  <circle cx="144" cy="58" r="22" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Distant rolling savanna horizon -->
+  <path d="M 16 134 Q 96 122 184 134 L 184 180 L 16 180 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 148 Q 108 138 184 152 L 184 180 L 16 180 Z" fill="#f4d35e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flat-topped Acacia tree -->
+  <path d="M 64 146 L 68 94 M 67 110 L 50 94 M 67 104 L 88 90" fill="none" stroke="#6f4518" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 64 146 L 68 94 M 67 110 L 50 94 M 67 104 L 88 90" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="68" cy="84" rx="44" ry="12" fill="#588157" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="80" rx="22" ry="8" fill="#84a98c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="80" rx="20" ry="8" fill="#84a98c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Little giraffe in savanna grass -->
+  <path d="M 134 144 L 134 128 L 146 128 L 146 144 M 144 128 L 150 102 L 156 102" fill="none" stroke="#bc6c25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="140" cy="128" rx="8" ry="5" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="102" r="3.5" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall golden grass clumps -->
+  <path d="M 28 168 L 24 152 M 28 168 L 30 150 M 28 168 L 36 154" fill="none" stroke="#bc6c25" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 102 170 L 98 154 M 102 170 L 104 152 M 102 170 L 110 156" fill="none" stroke="#bc6c25" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 164 168 L 160 154 M 164 168 L 166 152 M 164 168 L 172 156" fill="none" stroke="#bc6c25" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

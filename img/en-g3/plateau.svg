@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0d4"/>
+  <circle cx="156" cy="44" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 34 48 C 28 48 26 38 34 36 C 38 28 52 28 56 36 C 64 36 64 48 56 48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide flat-topped plateau cliff body -->
+  <polygon points="16,144 36,78 164,78 184,144" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rock strata bands -->
+  <line x1="30" y1="98" x2="170" y2="98" stroke="#f2cc8f" stroke-width="4" stroke-linecap="round"/>
+  <line x1="24" y1="118" x2="176" y2="118" stroke="#c85a3d" stroke-width="4" stroke-linecap="round"/>
+  <!-- Broad flat grassy top of plateau -->
+  <polygon points="36,78 46,66 154,66 164,78" fill="#70e000" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 78 L 164 78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lower green plain & river below plateau -->
+  <rect x="16" y="140" width="168" height="40" rx="14" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 140 Q 98 156 80 180 L 112 180 Q 124 156 98 140 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny bushes on plateau top for scale -->
+  <circle cx="70" cy="64" r="5" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="64" r="6" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

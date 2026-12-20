@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <ellipse cx="100" cy="172" rx="64" ry="7" fill="#cbd8f0"/>
+  <!-- Frame -->
+  <rect x="34" y="28" width="132" height="132" rx="14" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="38" width="112" height="112" rx="6" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mosaic tiles grid (sky, sun, hills) -->
+  <rect x="48" y="42" width="23" height="23" rx="3" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="75" y="42" width="23" height="23" rx="3" fill="#4895ef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="42" width="23" height="23" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="129" y="42" width="23" height="23" rx="3" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="48" y="69" width="23" height="23" rx="3" fill="#4895ef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="75" y="69" width="23" height="23" rx="3" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="69" width="23" height="23" rx="3" fill="#ffca3a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="129" y="69" width="23" height="23" rx="3" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="48" y="96" width="23" height="23" rx="3" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="75" y="96" width="23" height="23" rx="3" fill="#8ac926" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="96" width="23" height="23" rx="3" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="129" y="96" width="23" height="23" rx="3" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="48" y="123" width="23" height="23" rx="3" fill="#1982c4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="75" y="123" width="23" height="23" rx="3" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="123" width="23" height="23" rx="3" fill="#8ac926" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="129" y="123" width="23" height="23" rx="3" fill="#1982c4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Loose tiles -->
+  <rect x="26" y="150" width="16" height="16" rx="3" transform="rotate(-14 34 158)" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="156" y="148" width="16" height="16" rx="3" transform="rotate(18 164 156)" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="136" y="158" width="14" height="14" rx="3" transform="rotate(-8 143 165)" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

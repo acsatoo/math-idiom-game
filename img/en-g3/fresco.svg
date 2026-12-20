@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e5"/>
+  <ellipse cx="100" cy="172" rx="68" ry="8" fill="#f2d0b6"/>
+  <!-- Brick wall behind -->
+  <rect x="28" y="34" width="144" height="126" rx="10" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="28" y1="64" x2="172" y2="64" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="28" y1="94" x2="172" y2="94" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="28" y1="124" x2="172" y2="124" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="72" y1="34" x2="72" y2="64" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="128" y1="34" x2="128" y2="64" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="54" y1="124" x2="54" y2="160" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="144" y1="124" x2="144" y2="160" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Irregular wet plaster patch with mural painting -->
+  <path d="M46 48 Q98 38 152 50 Q162 96 148 136 Q100 144 48 134 Q38 92 46 48 Z" fill="#fdf6ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Painted mural inside plaster -->
+  <path d="M54 58 Q100 50 144 60 L144 108 L54 108 Z" fill="#8ecae6"/>
+  <circle cx="122" cy="74" r="11" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 108 Q78 86 102 104 Q124 90 144 108 L144 128 L54 128 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 128 L62 100 L70 90 L78 100 L78 128 Z" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Masonry trowel + brush -->
+  <polygon points="118,154 148,136 158,156 126,164" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="148" y1="148" x2="174" y2="164" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+  <line x1="148" y1="148" x2="174" y2="164" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Paintbrush -->
+  <line x1="36" y1="164" x2="66" y2="132" stroke="#d4a373" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="62,128 72,118 78,125 68,135" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

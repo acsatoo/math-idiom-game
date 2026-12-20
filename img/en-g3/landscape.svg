@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf1"/>
+  <ellipse cx="100" cy="176" rx="64" ry="7" fill="#c7ead6"/>
+  <!-- Wooden easel legs -->
+  <line x1="100" y1="24" x2="62" y2="172" stroke="#b5651d" stroke-width="7" stroke-linecap="round"/>
+  <line x1="100" y1="24" x2="138" y2="172" stroke="#b5651d" stroke-width="7" stroke-linecap="round"/>
+  <line x1="100" y1="24" x2="100" y2="162" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+  <!-- Canvas frame -->
+  <rect x="26" y="42" width="148" height="100" rx="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="50" width="132" height="84" rx="2" fill="#8ecae6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sun & cloud -->
+  <circle cx="58" cy="68" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 68 Q114 58 124 62 Q132 54 142 64 Q148 64 146 72 L108 72 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mountains -->
+  <polygon points="34,108 72,72 106,108" fill="#6d597a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="86,108 122,66 166,108" fill="#4a4e69" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="113,76 122,66 132,76 125,79 120,75" fill="#ffffff"/>
+  <!-- Rolling hills & winding river -->
+  <path d="M34 106 Q72 94 114 108 Q144 98 166 106 L166 134 L34 134 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 106 Q92 116 106 122 Q116 128 96 134 L76 134 Q96 126 88 120 Q80 112 98 106 Z" fill="#4cc9f0"/>
+  <!-- Easel ledge -->
+  <rect x="22" y="140" width="156" height="9" rx="4" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

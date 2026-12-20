@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1b263b"/>
+  <!-- Stars -->
+  <circle cx="28" cy="30" r="2.5" fill="#ffffff"/>
+  <circle cx="170" cy="34" r="2.5" fill="#ffd166"/>
+  <circle cx="172" cy="166" r="2.5" fill="#ffffff"/>
+  <!-- Gravity well warped grid lines below Earth -->
+  <path d="M20 144 Q100 184 180 144" fill="none" stroke="#48bfe3" stroke-width="2.5"/>
+  <path d="M32 160 Q100 194 168 160" fill="none" stroke="#5390d9" stroke-width="2.5"/>
+  <path d="M56 132 Q100 164 144 132" fill="none" stroke="#72efdd" stroke-width="2.5"/>
+  <!-- Planet Earth in center -->
+  <circle cx="100" cy="108" r="34" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 92 Q96 86 102 98 Q96 112 82 110 Z" fill="#8ac926" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 104 Q122 100 124 116 Q114 126 106 118 Z" fill="#8ac926" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falling red apple pulled toward Earth -->
+  <circle cx="52" cy="48" r="11" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 37 Q54 30 58 28" fill="none" stroke="#8ac926" stroke-width="3" stroke-linecap="round"/>
+  <!-- Orbiting Moon pulled toward Earth -->
+  <circle cx="156" cy="54" r="11" fill="#e9ecef" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="153" cy="51" r="2.5" fill="#adb5bd"/>
+  <!-- Inward yellow gravity force arrows pointing toward Earth's center -->
+  <line x1="62" y1="60" x2="74" y2="74" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="78,78 66,76 76,66" fill="#ffd166"/>
+  <line x1="142" y1="66" x2="128" y2="78" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="124,82 128,70 136,78" fill="#ffd166"/>
+  <line x1="100" y1="42" x2="100" y2="62" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="100,68 93,56 107,56" fill="#ffd166"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5eb"/>
+  <ellipse cx="100" cy="172" rx="64" ry="8" fill="#f3dfc9"/>
+  <!-- Stand legs & base -->
+  <line x1="60" y1="36" x2="44" y2="162" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <line x1="60" y1="36" x2="44" y2="162" stroke="#c68341" stroke-width="5" stroke-linecap="round"/>
+  <line x1="140" y1="36" x2="156" y2="162" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <line x1="140" y1="36" x2="156" y2="162" stroke="#c68341" stroke-width="5" stroke-linecap="round"/>
+  <rect x="36" y="156" width="128" height="14" rx="6" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Top crossbar -->
+  <rect x="46" y="28" width="108" height="12" rx="6" fill="#e09f5a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Ghost left pendulum -->
+  <line x1="100" y1="40" x2="62" y2="122" stroke="#9b8bb4" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <circle cx="62" cy="122" r="15" fill="#ffe3a3" stroke="#9b8bb4" stroke-width="3" stroke-dasharray="5 4"/>
+  <!-- Swing arc & arrow -->
+  <path d="M68,125 Q100,144 132,125" fill="none" stroke="#ff6b6b" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polygon points="73,131 65,123 76,120" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Active right pendulum -->
+  <line x1="100" y1="40" x2="138" y2="122" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="40" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="138" cy="122" r="17" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="132" cy="116" r="4.5" fill="#ffffff"/>
+</svg>

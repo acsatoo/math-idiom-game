@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ed"/>
+  <!-- Dusty rocky terrain base -->
+  <path d="M 16 92 Q 100 84 184 92 L 184 180 L 16 180 Z" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Raised circular crater rim outer slopes -->
+  <path d="M 24 126 C 36 96 64 84 100 84 C 136 84 164 96 176 126 C 166 156 136 168 100 168 C 64 168 34 156 24 126 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner shadowed crater bowl -->
+  <ellipse cx="100" cy="122" rx="58" ry="30" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deeper bowl floor -->
+  <ellipse cx="100" cy="128" rx="34" ry="15" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight crest on front rim -->
+  <path d="M 44 134 C 66 156 134 156 156 134" fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Scattered rim rocks & radial ejecta rays -->
+  <circle cx="42" cy="108" r="6" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="106" r="5" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="158" r="5" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="34" y1="154" x2="22" y2="164" stroke="#a98467" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="166" y1="154" x2="178" y2="164" stroke="#a98467" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

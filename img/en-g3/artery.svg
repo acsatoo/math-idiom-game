@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1f2"/>
+
+  <!-- Main crimson Y-branching artery cutaway -->
+  <!-- Outer muscular wall -->
+  <path d="M26 114 L92 104 L144 50 L170 72 L120 124 L170 144 L154 172 L96 144 L34 152 Z" fill="#ff99a4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner bright red blood channel (lumen) -->
+  <path d="M30 123 L95 113 L149 58 L163 70 L110 124 L163 148 L153 163 L96 135 L33 142 Z" fill="#e62e3d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cutaway tube rings at openings -->
+  <ellipse cx="30" cy="133" rx="7" ry="19" fill="#ff7582" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="30" cy="133" rx="3.5" ry="10" fill="#a81623"/>
+  <ellipse cx="157" cy="61" rx="7" ry="15" transform="rotate(-42 157 61)" fill="#ff7582" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="157" cy="61" rx="3.5" ry="8" transform="rotate(-42 157 61)" fill="#a81623"/>
+  <ellipse cx="162" cy="158" rx="7" ry="16" transform="rotate(28 162 158)" fill="#ff7582" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="162" cy="158" rx="3.5" ry="8" transform="rotate(28 162 158)" fill="#a81623"/>
+  <!-- Red blood cells flowing forward -->
+  <ellipse cx="56" cy="131" rx="9" ry="6" transform="rotate(-8 56 131)" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="131" rx="4" ry="2.2" transform="rotate(-8 56 131)" fill="#b31b27"/>
+  <ellipse cx="86" cy="126" rx="9" ry="6" transform="rotate(-12 86 126)" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="126" rx="4" ry="2.2" transform="rotate(-12 86 126)" fill="#b31b27"/>
+  <ellipse cx="122" cy="96" rx="8" ry="5.5" transform="rotate(-44 122 96)" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="135" cy="144" rx="8" ry="5.5" transform="rotate(22 135 144)" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flow chevron arrows (no text) -->
+  <path d="M104 111 L113 107 L110 116" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 134 L126 136 L120 144" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

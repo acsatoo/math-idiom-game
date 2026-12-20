@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2f1"/>
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="176" rx="56" ry="10" fill="#b2dfdb"/>
+  <!-- 6 Armored jointed beetle legs -->
+  <path d="M 74 84 L 46 68 L 36 52" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 108 L 38 112 L 32 132" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 134 L 46 148 L 40 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 84 L 154 68 L 164 52" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 130 108 L 162 112 L 168 132" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 124 134 L 154 148 L 160 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stag beetle mandibles (hard outer armor) -->
+  <path d="M 86 58 C 72 42 74 24 90 22 C 86 34 88 44 94 54 Z" fill="#00897b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 58 C 128 42 126 24 110 22 C 114 34 112 44 106 54 Z" fill="#00897b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head shield -->
+  <path d="M 78 66 C 78 52 122 52 122 66 L 118 78 L 82 78 Z" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="64" r="4" fill="#3b2f4a"/>
+  <circle cx="120" cy="64" r="4" fill="#3b2f4a"/>
+  <!-- Hard thorax plate -->
+  <path d="M 68 84 C 68 72 132 72 132 84 L 130 104 L 70 104 Z" fill="#00bfa5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hard armored elytra (wing-cases) -->
+  <path d="M 66 104 L 134 104 C 138 142 122 168 100 172 C 78 168 62 142 66 104 Z" fill="#26c6da" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center seam between armor plates -->
+  <line x1="100" y1="104" x2="100" y2="172" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy armor sheen highlights -->
+  <path d="M 78 114 C 76 132 82 148 90 158" fill="none" stroke="#b2ebf2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 80 86 L 106 86" fill="none" stroke="#b2dfdb" stroke-width="4" stroke-linecap="round"/>
+</svg>

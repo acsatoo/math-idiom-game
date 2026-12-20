@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e6"/>
+  <rect x="20" y="164" width="160" height="12" rx="5" fill="#d8f3dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright courtyard sky seen through the archway -->
+  <path d="M62 164 V92 A38 38 0 0 1 138 92 V164 Z" fill="#bde0fe" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Distant hill & path inside arch -->
+  <path d="M62 150 Q100 138 138 150 V164 H62 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & right stone piers -->
+  <rect x="38" y="92" width="24" height="72" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="92" width="24" height="72" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="86" width="32" height="10" rx="2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="134" y="86" width="32" height="10" rx="2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Voussoir arch ring -->
+  <path d="M38 86 A62 62 0 0 1 162 86 L138 86 A38 38 0 0 0 62 86 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Radial stone joints -->
+  <line x1="48" y1="54" x2="68" y2="68" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="72" y1="34" x2="84" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128" y1="34" x2="116" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="152" y1="54" x2="132" y2="68" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Contrasting golden-terracotta keystone at top center -->
+  <polygon points="88,24 112,24 107,56 93,56" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8ecff"/>
+  <!-- Distant pale mountain peak -->
+  <polygon points="88,150 144,44 192,150" fill="#89a8c9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main steep mountain slope -->
+  <polygon points="8,180 8,40 42,24 166,180" fill="#5e7a99" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snow cap on upper peak -->
+  <polygon points="8,40 42,24 72,62 48,58 34,72 8,66" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Massive cascading billowing avalanche cloud -->
+  <path d="M46 66 Q70 60 82 78 Q104 78 112 98 Q134 98 142 120 Q164 122 168 144 Q174 164 150 174 Q124 182 104 168 Q84 168 74 148 Q56 140 54 118 Q38 104 46 66 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ice blue shading swirls inside avalanche -->
+  <path d="M64 88 Q84 90 92 106" fill="none" stroke="#90e0ef" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 116 Q114 118 122 136" fill="none" stroke="#90e0ef" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 144 Q140 144 148 160" fill="none" stroke="#90e0ef" stroke-width="4" stroke-linecap="round"/>
+  <!-- Flying snow chunks -->
+  <circle cx="116" cy="82" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="104" r="6" fill="#e0f4ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="126" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snow-covered valley & pine trees at bottom -->
+  <path d="M8 164 L192 164 L192 182 Q192 192 180 192 L20 192 Q8 192 8 182 Z" fill="#eef7ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="154,174 164,146 174,174" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="172,174 180,152 188,174" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Motion speed lines -->
+  <line x1="58" y1="54" x2="78" y2="68" stroke="#48cae4" stroke-width="3" stroke-linecap="round"/>
+  <line x1="88" y1="68" x2="108" y2="82" stroke="#48cae4" stroke-width="3" stroke-linecap="round"/>
+</svg>

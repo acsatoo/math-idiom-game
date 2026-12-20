@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f2ff"/>
+  <!-- Fluffy background clouds -->
+  <path d="M20 56 Q20 44 34 44 Q42 32 56 38 Q68 38 68 50 Q76 54 70 62 L24 62 Q18 62 20 56 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Peaked house roof at bottom -->
+  <polygon points="18,186 100,136 182,186" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="128" width="16" height="14" rx="2" fill="#8d99ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vertical iron mast -->
+  <line x1="100" y1="128" x2="100" y2="52" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Compass crossbars with arrows only (NO N/E/S/W letters!) -->
+  <line x1="56" y1="106" x2="144" y2="106" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="52,106 62,101 62,111" fill="#3b2f4a"/>
+  <polygon points="148,106 138,101 138,111" fill="#3b2f4a"/>
+  <line x1="72" y1="116" x2="128" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="106" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main rotating wind arrow -->
+  <line x1="42" y1="68" x2="154" y2="68" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36,68 52,60 52,76" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="146,68 164,58 158,68 164,78" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rooster silhouette perched on top -->
+  <path d="M90 68 Q84 54 92 44 Q98 34 108 38 Q112 28 106 24 Q116 24 118 32 Q124 32 122 40 Q126 44 120 48 Q126 56 116 64 L108 68 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wind gusts blowing from left -->
+  <path d="M16 84 Q34 78 52 84" fill="none" stroke="#4ea8de" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M18 96 Q32 90 46 96" fill="none" stroke="#4ea8de" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

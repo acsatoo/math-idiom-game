@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <!-- 5 Musical staff lines -->
+  <line x1="22" y1="68" x2="178" y2="68" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="84" x2="178" y2="84" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="100" x2="178" y2="100" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="116" x2="178" y2="116" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="132" x2="178" y2="132" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <!-- Treble Clef (G Clef) sculpted stroke -->
+  <path d="M90 112 C90 98, 108 98, 108 112 C108 128, 76 130, 76 106 C76 76, 114 66, 110 38 C108 24, 92 24, 90 42 L94 148 C94 164, 74 166, 72 152" fill="none" stroke="#3b2f4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 112 C90 98, 108 98, 108 112 C108 128, 76 130, 76 106 C76 76, 114 66, 110 38 C108 24, 92 24, 90 42 L94 148 C94 164, 74 166, 72 152" fill="none" stroke="#7209b7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="152" r="6" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Companion musical notes on staff -->
+  <ellipse cx="142" cy="116" rx="9" ry="7" transform="rotate(-20 142 116)" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="114" x2="150" y2="74" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="164" cy="100" rx="9" ry="7" transform="rotate(-20 164 100)" fill="#ffca3a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="172" y1="98" x2="172" y2="58" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

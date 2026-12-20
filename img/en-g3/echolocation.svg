@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede7f6"/>
+  <!-- Night crescent -->
+  <path d="M 164 26 A 14 14 0 1 0 176 46 A 10 10 0 1 1 164 26 Z" fill="#ffd54f"/>
+  <!-- Bat on left emitting sound waves -->
+  <path d="M 52 94 C 36 66 18 72 18 96 C 28 96 34 100 40 106 C 46 102 52 102 56 106 Z" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 94 C 78 66 92 74 88 96 C 80 96 74 100 68 106 Z" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="100" rx="14" ry="18" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bat ears -->
+  <polygon points="46,84 44,68 54,82" fill="#7e57c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="66,84 68,68 58,82" fill="#7e57c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="94" r="2.2" fill="#fff59d"/>
+  <circle cx="62" cy="94" r="2.2" fill="#fff59d"/>
+  <!-- Outgoing sound wave arcs (blue-teal) -->
+  <path d="M 80 92 Q 88 102 80 112" fill="none" stroke="#29b6f6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 94 84 Q 106 102 94 120" fill="none" stroke="#29b6f6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 108 74 Q 124 102 108 130" fill="none" stroke="#29b6f6" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Returning echo wave arcs (dashed coral/orange) -->
+  <path d="M 134 86 Q 124 102 134 118" fill="none" stroke="#ff7043" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M 118 124 Q 104 138 90 132" fill="none" stroke="#ff7043" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <!-- Moth / insect target on right -->
+  <ellipse cx="158" cy="100" rx="12" ry="8" transform="rotate(-30 158 100)" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="158" cy="112" rx="11" ry="7" transform="rotate(30 158 112)" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="106" rx="5" ry="12" fill="#8d6e63" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 94 Q 144 86 138 86 M 152 94 Q 156 86 162 86" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ground bushes -->
+  <path d="M 20 176 Q 60 156 100 176 Q 140 156 180 176 Z" fill="#9575cd" opacity="0.35"/>
+</svg>

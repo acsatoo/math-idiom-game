@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3eb"/>
+  <ellipse cx="100" cy="174" rx="64" ry="9" fill="#ebd8c8"/>
+  <!-- Background secondary pillar for structural hall feel -->
+  <rect x="136" y="54" width="22" height="106" fill="#e9b88a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="156" width="30" height="10" fill="#d99b66" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy horizontal stone lintel beam on top -->
+  <rect x="24" y="28" width="152" height="22" rx="4" fill="#c68341" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Foreground stout stone pier / pillar -->
+  <rect x="48" y="156" width="76" height="14" rx="3" fill="#b57134" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56" y="144" width="60" height="12" rx="2" fill="#d99b66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main square pier shaft with stone courses -->
+  <rect x="64" y="64" width="44" height="80" fill="#e09f5a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="64" width="16" height="80" fill="#cf8b48" stroke="none"/>
+  <rect x="64" y="64" width="44" height="80" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="84" x2="108" y2="84" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="104" x2="108" y2="104" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="124" x2="108" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy corbelled capital block -->
+  <polygon points="56,50 116,50 108,64 64,64" fill="#d99b66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

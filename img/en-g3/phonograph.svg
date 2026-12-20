@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f6f3"/>
+  <ellipse cx="100" cy="174" rx="68" ry="7" fill="#c2e4dc"/>
+  <!-- Edison wooden base -->
+  <rect x="34" y="138" width="124" height="30" rx="6" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metal frame & exposed flywheel -->
+  <rect x="46" y="106" width="12" height="32" rx="2" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="106" width="12" height="32" rx="2" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="126" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="126" r="5" fill="#3b2f4a"/>
+  <!-- Horizontal rotating wax cylinder on mandrel -->
+  <line x1="42" y1="114" x2="138" y2="114" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="60" y="100" width="58" height="28" rx="6" fill="#3d348b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="72" y1="100" x2="72" y2="128" stroke="#7678ed" stroke-width="2"/>
+  <line x1="88" y1="100" x2="88" y2="128" stroke="#7678ed" stroke-width="2"/>
+  <line x1="104" y1="100" x2="104" y2="128" stroke="#7678ed" stroke-width="2"/>
+  <!-- Reproducer carriage on top of wax cylinder -->
+  <rect x="82" y="88" width="16" height="12" rx="3" fill="#ced4da" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Straight conical brass horn -->
+  <polygon points="88,88 94,96 158,56 138,30" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="148" cy="43" rx="12" ry="20" transform="rotate(-38 148 43)" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sound waves -->
+  <path d="M164 28 Q174 36 168 48" fill="none" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M174 22 Q186 36 178 54" fill="none" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

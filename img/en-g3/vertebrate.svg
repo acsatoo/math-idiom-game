@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+  <!-- Soft translucent fish/animal body showing internal skeleton -->
+  <path d="M 142 100 L 176 72 C 180 88 180 112 176 128 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 62 Q 96 36 122 58" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 138 Q 104 156 120 136" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 100 C 32 66 76 54 114 64 C 134 70 144 86 148 100 C 144 114 134 130 114 136 C 76 146 32 134 22 100 Z" fill="#81d4fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="44" cy="92" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="92" r="3" fill="#3b2f4a"/>
+  <!-- Highlighted glowing backbone (vertebrae + skull + ribs) -->
+  <!-- Skull -->
+  <path d="M 30 96 C 32 82 54 78 62 90 C 64 102 58 114 44 112 C 34 110 30 104 30 96 Z" fill="#fffde7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="92" r="4" fill="#81d4fa" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spine line -->
+  <line x1="62" y1="98" x2="144" y2="100" stroke="#fffde7" stroke-width="6" stroke-linecap="round"/>
+  <!-- Individual vertebrae blocks -->
+  <rect x="66" y="92" width="10" height="12" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="92" width="10" height="12" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="92" width="10" height="12" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="92" width="10" height="12" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="93" width="9" height="11" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="135" y="94" width="8" height="10" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribs attached to vertebrae -->
+  <path d="M 71 92 Q 74 74 80 72 M 71 104 Q 74 122 80 124" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 85 92 Q 88 72 94 70 M 85 104 Q 88 124 94 126" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 99 92 Q 102 74 108 74 M 99 104 Q 102 122 108 122" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 113 92 Q 116 78 122 78 M 113 104 Q 116 118 122 118" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#4aa3f0"/>
+  <!-- Upper atmosphere horizon glow -->
+  <path d="M8 164 Q100 144 192 164 L192 182 Q192 192 180 192 L20 192 Q8 192 8 182 Z" fill="#89c9ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- High-altitude wispy horse-tail cirrus streaks -->
+  <path d="M24 68 Q68 58 108 42 Q128 34 144 26 Q128 42 104 54 Q66 72 24 68 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 96 Q96 86 142 64 Q162 54 176 44 Q156 66 128 80 Q86 100 44 96 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 124 Q74 118 118 102 Q138 94 152 86 Q134 104 106 116 Q66 130 28 124 Z" fill="#eef7ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate feathery tail curves -->
+  <path d="M114 48 Q138 46 154 38" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M132 76 Q158 72 174 62" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M68 134 Q104 134 136 120" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny ice crystal stars representing high altitude -->
+  <line x1="36" y1="36" x2="36" y2="46" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="31" y1="41" x2="41" y2="41" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="166" y1="108" x2="166" y2="118" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="161" y1="113" x2="171" y2="113" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="164" cy="140" r="2.5" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eceff1"/>
+  <!-- Stone matrix slab behind trilobite -->
+  <path d="M 36 46 L 96 28 L 164 46 L 174 118 L 152 168 L 54 172 L 26 116 Z" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trilobite outer body oval -->
+  <path d="M 100 42 C 134 42 150 68 148 106 C 146 138 128 160 100 160 C 72 160 54 138 52 106 C 50 68 66 42 100 42 Z" fill="#a1887f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head shield (Cephalon) & lateral genal spines -->
+  <path d="M 54 88 C 54 52 76 42 100 42 C 124 42 146 52 146 88 L 152 102 L 138 88 L 62 88 L 48 102 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crescent compound eyes on cephalon -->
+  <path d="M 72 64 C 66 68 66 78 74 80" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 64 C 134 68 134 78 126 80" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 3 Lobes: Central Axial Lobe + Two Side Pleural Lobes! -->
+  <!-- Horizontal thoracic segments -->
+  <line x1="54" y1="100" x2="146" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="112" x2="146" y2="112" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="124" x2="144" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="62" y1="136" x2="138" y2="136" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="72" y1="148" x2="128" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central raised axial lobe -->
+  <path d="M 86 52 C 86 46 114 46 114 52 L 112 152 C 112 158 88 158 88 152 Z" fill="#bcaaa4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="88" x2="112" y2="88" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="100" x2="112" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="112" x2="112" y2="112" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="124" x2="112" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="136" x2="112" y2="136" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

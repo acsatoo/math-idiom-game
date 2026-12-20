@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf8"/>
+  <!-- Rolling green hills -->
+  <path d="M10,164 Q60,140 112,158 Q154,172 190,154 L190,178 Q190,188 180,188 L20,188 Q10,188 10,178 Z" fill="#6bcb77" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Wind breeze swirls -->
+  <path d="M24,62 L62,62 Q72,62 72,53 Q72,45 63,46" fill="none" stroke="#45b7d1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M28,84 L54,84 Q63,84 63,92 Q63,99 55,98" fill="none" stroke="#72d6ff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M142,46 L170,46 Q178,46 178,38 Q178,31 170,32" fill="none" stroke="#45b7d1" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Tapered tower -->
+  <polygon points="94,76 106,76 112,162 88,162" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="96" y="144" width="8" height="18" rx="3" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- 3 Rotor blades rotated around hub (100, 76) -->
+  <g transform="translate(100 76) rotate(14)">
+    <path d="M-5,-6 L-3,-52 Q0,-59 4,-52 L6,-6 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M-5,-6 L-3,-52 Q0,-59 4,-52 L6,-6 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round" transform="rotate(120)"/>
+    <path d="M-5,-6 L-3,-52 Q0,-59 4,-52 L6,-6 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round" transform="rotate(240)"/>
+    <line x1="0" y1="-12" x2="0" y2="-44" stroke="#4ecdc4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-12" x2="0" y2="-44" stroke="#4ecdc4" stroke-width="3" stroke-linecap="round" transform="rotate(120)"/>
+    <line x1="0" y1="-12" x2="0" y2="-44" stroke="#4ecdc4" stroke-width="3" stroke-linecap="round" transform="rotate(240)"/>
+  </g>
+  <!-- Center hub -->
+  <circle cx="100" cy="76" r="10" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="98" cy="74" r="3" fill="#ffffff"/>
+</svg>

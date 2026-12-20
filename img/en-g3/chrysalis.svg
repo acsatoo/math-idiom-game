@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8e6"/>
+  <!-- Diagonal woody branch -->
+  <path d="M 18 48 Q 95 40 182 32" fill="none" stroke="#7f4f24" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 18 48 Q 95 40 182 32" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Branch leaves -->
+  <path d="M 136 36 C 148 18 174 18 178 36 C 168 48 146 46 136 36 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 46 C 32 28 52 18 66 32 C 58 44 46 48 38 46 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silk button & cremaster stem -->
+  <ellipse cx="98" cy="43" rx="9" ry="4" fill="#fff3b0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 46 L 98 58" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Jade green chrysalis body -->
+  <path d="M 98 58 C 122 60 132 82 126 116 C 120 148 108 168 98 174 C 88 168 76 148 70 116 C 64 82 74 60 98 58 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight and segmented bands -->
+  <path d="M 73 94 Q 98 100 123 94" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 74 114 Q 98 122 122 114" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 79 134 Q 98 140 117 134" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 86 152 Q 98 156 110 152" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Iconic monarch gold spots -->
+  <circle cx="84" cy="76" r="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="112" cy="76" r="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="98" cy="84" r="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="1.5"/>
+  <!-- Glossy sheen -->
+  <path d="M 82 104 C 80 118 82 132 86 144" fill="none" stroke="#95d5b2" stroke-width="4" stroke-linecap="round"/>
+</svg>

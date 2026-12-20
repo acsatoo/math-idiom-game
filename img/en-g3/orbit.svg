@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#141b41"/>
+  <!-- Background stars -->
+  <circle cx="30" cy="34" r="2.5" fill="#ffffff"/>
+  <circle cx="168" cy="32" r="3" fill="#ffd166"/>
+  <circle cx="174" cy="166" r="2.5" fill="#ffffff"/>
+  <circle cx="28" cy="164" r="3" fill="#a2d2ff"/>
+  <circle cx="60" cy="24" r="2" fill="#ffffff"/>
+  <!-- Tilted elliptical orbit paths -->
+  <ellipse cx="100" cy="100" rx="76" ry="42" transform="rotate(-22 100 100)" fill="none" stroke="#72efdd" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <ellipse cx="100" cy="100" rx="48" ry="26" transform="rotate(-22 100 100)" fill="none" stroke="#a2d2ff" stroke-width="2.5"/>
+  <!-- Bright Sun in center -->
+  <circle cx="100" cy="100" r="22" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="14" fill="#ff9f1c"/>
+  <!-- Inner planet (coral) on inner orbit -->
+  <circle cx="136" cy="70" r="9" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer planet (Earth-like blue/green) + tiny moon on outer orbit -->
+  <circle cx="34" cy="126" r="12" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 122 Q34 118 38 124 Q34 132 28 128 Z" fill="#8ac926"/>
+  <circle cx="52" cy="112" r="4" fill="#e9ecef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Directional orbit arrow on outer path -->
+  <polygon points="154,60 166,64 156,74" fill="#72efdd"/>
+  <polygon points="56,142 44,138 54,128" fill="#72efdd"/>
+</svg>

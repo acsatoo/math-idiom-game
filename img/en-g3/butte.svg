@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe3dc"/>
+  <circle cx="154" cy="44" r="14" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 54 C 24 54 22 44 30 42 C 34 34 48 34 52 42 C 60 42 60 54 52 54 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Desert plain -->
+  <path d="M 16 148 Q 100 142 184 148 L 184 178 L 16 178 Z" fill="#f6bd60" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall narrow flat-topped butte spire -->
+  <polygon points="56,150 76,112 80,44 120,44 124,112 144,150" fill="#d95f39" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vertical shadow face & horizontal rock layers -->
+  <polygon points="104,44 120,44 124,112 144,150 112,150 106,112" fill="#b54426" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="79" y1="68" x2="121" y2="68" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="77" y1="92" x2="123" y2="92" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="68" y1="126" x2="132" y2="126" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Flat small cap on top -->
+  <polygon points="78,44 82,38 118,38 122,44" fill="#9b341c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Desert pebbles & scrub -->
+  <ellipse cx="38" cy="162" rx="7" ry="4" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="164" rx="9" ry="4.5" fill="#a98467" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 152 150 L 148 140 M 152 150 L 152 138 M 152 150 L 157 141" fill="none" stroke="#52b788" stroke-width="3" stroke-linecap="round"/>
+</svg>

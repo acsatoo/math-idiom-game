@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff6ff"/>
+  <circle cx="154" cy="42" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open flooded treeless water -->
+  <path d="M 16 108 Q 100 100 184 108 L 184 180 L 16 180 Z" fill="#48cae4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Distant flat grassy edge (no trees) -->
+  <path d="M 16 108 Q 52 98 88 108 Q 136 98 184 108" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <!-- Water ripples -->
+  <path d="M 68 138 Q 92 132 116 138" fill="none" stroke="#a6f0ff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 48 164 Q 78 158 108 164" fill="none" stroke="#a6f0ff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lily pad & cute green frog -->
+  <ellipse cx="102" cy="152" rx="16" ry="7" fill="#70e000" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="144" r="6" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall reeds & brown cattails left -->
+  <path d="M 34 164 L 30 88 M 44 168 L 44 74 M 54 164 L 58 92" fill="none" stroke="#40916c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="40" y="80" width="8" height="20" rx="4" fill="#6f4518" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="96" width="8" height="18" rx="4" fill="#6f4518" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall reeds & brown cattails right -->
+  <path d="M 144 166 L 140 88 M 156 168 L 156 72 M 168 164 L 172 90" fill="none" stroke="#40916c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="152" y="78" width="8" height="22" rx="4" fill="#6f4518" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="166" y="96" width="8" height="18" rx="4" fill="#6f4518" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -187,7 +187,7 @@
           el('span', { class: 'sub' }, '100 以內加減・簡單成語・生活英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🎒'), '小學三年級',
-          el('span', { class: 'sub' }, '九九乘法・二位數加減・除法・150 個成語'))
+          el('span', { class: 'sub' }, '九九乘法・二位數加減・除法・150 成語・進階英文'))
       )
     ], { showHome: false, screen: 'home' });
   }
@@ -217,10 +217,11 @@
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null
       ),
-      level === 'k' ? el('div', { class: 'section-title' }, '🔤 English') : null,
-      level === 'k' ? el('div', { class: 'menu-grid' },
-        card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '1000 Illustrated Words')
-      ) : null
+      el('div', { class: 'section-title' }, '🔤 English'),
+      el('div', { class: 'menu-grid' },
+        card('enPicture', 'c-blue', '🖼️', 'Look & Choose',
+          level === 'k' ? '1000 Illustrated Words' : '200 Advanced Words (Age 10)')
+      )
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+
+  <ellipse cx="100" cy="176" rx="52" ry="8" fill="#f3e5c0"/>
+  <!-- J-shaped Stomach -->
+  <path d="M78 30 L98 30 L98 58 C122 50, 154 64, 158 98 C162 136, 130 164, 92 162 C58 160, 42 136, 48 114 C52 100, 68 100, 74 110 C78 118, 72 130, 64 134 C56 138, 48 144, 46 156 L30 150 C34 126, 52 118, 66 112 C78 107, 82 92, 78 66 Z" fill="#ff8c7a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Smooth cutaway inside stomach -->
+  <path d="M96 70 C118 66, 144 76, 146 102 C148 128, 122 150, 92 148 C74 147, 66 138, 72 126 C78 116, 92 116, 94 102 Z" fill="#ffa899" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pool of golden gastric juice -->
+  <path d="M73 128 C96 124, 118 130, 139 124 C134 140, 114 149, 92 148 C76 147, 68 139, 73 128 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner stomach folds (rugae) -->
+  <path d="M100 84 Q116 80 128 88" fill="none" stroke="#d9534f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M102 98 Q120 94 134 102" fill="none" stroke="#d9534f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M98 112 Q114 108 130 114" fill="none" stroke="#d9534f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Digestion bubbles -->
+  <circle cx="98" cy="138" r="3.5" fill="#fff7d6"/>
+  <circle cx="112" cy="134" r="2.5" fill="#fff7d6"/>
+  <circle cx="122" cy="139" r="3" fill="#fff7d6"/>
+  <!-- Esophagus opening ring -->
+  <ellipse cx="88" cy="30" rx="10" ry="4" fill="#ffb8ad" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

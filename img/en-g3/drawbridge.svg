@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <!-- Moat water -->
+  <path d="M16 146 H184 V178 H16 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="162" x2="118" y2="162" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="128" y1="170" x2="152" y2="170" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Grassy right bank -->
+  <path d="M148 136 H186 V154 H144 Z" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stone castle gatehouse -->
+  <rect x="24" y="42" width="76" height="114" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Battlements on gatehouse -->
+  <path d="M24 42 V28 H40 V42 H54 V28 H70 V42 H84 V28 H100 V42 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arched gateway & portcullis teeth -->
+  <path d="M38 140 V94 A24 24 0 0 1 86 94 V140 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 92 L52 102 L58 92 L64 102 L70 92 L76 102 L82 92" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hinged wooden drawbridge lowered across water -->
+  <polygon points="82,138 164,138 156,152 74,152" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="138" x2="94" y2="152" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="138" x2="114" y2="152" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="140" y1="138" x2="134" y2="152" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iron lifting chains -->
+  <line x1="94" y1="68" x2="156" y2="138" stroke="#475569" stroke-width="3.5" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <line x1="88" y1="74" x2="134" y2="146" stroke="#475569" stroke-width="3.5" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <circle cx="94" cy="68" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

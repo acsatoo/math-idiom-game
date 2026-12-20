@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8fbf7"/>
+  <!-- Water surface band -->
+  <path d="M16,96 Q44,86 72,96 T128,96 T184,96 L184,182 Q184,188 178,188 L22,188 Q16,188 16,182 Z" fill="#cdeef7"/>
+  <path d="M16,96 Q44,86 72,96 T128,96 T184,96" fill="none" stroke="#45b7d1" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cutaway periscope body -->
+  <path d="M84,36 L146,36 L146,66 L116,66 L116,162 L46,162 L46,132 L84,132 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hollow inner light channel -->
+  <path d="M90,42 L144,42 L144,60 L110,60 L110,156 L48,156 L48,138 L90,138 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Top 45-degree mirror -->
+  <line x1="88" y1="62" x2="112" y2="38" stroke="#4ecdc4" stroke-width="7" stroke-linecap="round"/>
+  <line x1="88" y1="62" x2="112" y2="38" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bottom 45-degree mirror -->
+  <line x1="88" y1="158" x2="112" y2="134" stroke="#4ecdc4" stroke-width="7" stroke-linecap="round"/>
+  <line x1="88" y1="158" x2="112" y2="134" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bouncing light ray path -->
+  <polyline points="172,51 100,51 100,147 44,147" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="158,51 168,45 168,57" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="52,147 62,141 62,153" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Peeking eye at eyepiece -->
+  <path d="M16,147 Q28,134 40,147 Q28,160 16,147 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="28" cy="147" r="5" fill="#45b7d1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="28" cy="147" r="2" fill="#3b2f4a"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede7f6"/>
+  <!-- Dark cavern frame -->
+  <rect x="16" y="20" width="168" height="160" rx="24" fill="#433d5c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plain rocky cave ceiling -->
+  <path d="M 16 42 Q 100 34 184 42 L 184 20 L 16 20 Z" fill="#5c5770" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cave floor -->
+  <path d="M 16 154 Q 100 148 184 154 L 184 180 L 16 180 Z" fill="#6d6875" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stalagmites growing UP from cave floor -->
+  <path d="M 32 154 L 40 104 C 42 96 48 96 50 104 L 58 154 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 154 L 72 82 C 74 74 82 74 84 82 L 94 154 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 154 L 104 68 C 106 58 114 58 116 68 L 126 154 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 154 L 136 92 C 138 84 144 84 146 92 L 154 154 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 152 154 L 158 114 C 160 106 166 106 168 114 L 174 154 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight ridges & mineral drip rings -->
+  <line x1="109" y1="74" x2="106" y2="140" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/>
+  <line x1="77" y1="88" x2="74" y2="140" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <!-- Falling water droplet from above landing onto tallest stalagmite -->
+  <path d="M 110 42 C 106 48 106 54 110 54 C 114 54 114 48 110 42 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 56 L 96 52 M 120 56 L 124 52" fill="none" stroke="#90e0ef" stroke-width="3" stroke-linecap="round"/>
+</svg>

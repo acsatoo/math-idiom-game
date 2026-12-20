@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f5db"/>
+  <!-- Terracotta pot / mossy base -->
+  <path d="M 60 152 L 140 152 L 132 182 L 68 182 Z" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="142" width="92" height="14" rx="5" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Leaf petioles -->
+  <path d="M 96 142 Q 74 124 68 96" fill="none" stroke="#52b788" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 96 142 Q 74 124 68 96" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 142 Q 126 122 134 102" fill="none" stroke="#40916c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 104 142 Q 126 122 134 102" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Secondary smaller closed trap on right -->
+  <path d="M 122 102 C 134 84 158 84 162 102 C 150 112 132 112 122 102 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 132 90 L 130 82 M 144 86 L 144 78 M 154 90 L 158 82" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hero Open Trap (left-center) with red interior & spiky teeth -->
+  <!-- Back green lobe -->
+  <path d="M 38 76 C 48 48 88 48 98 76 C 88 100 48 100 38 76 Z" fill="#ff758f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front green outer lobe -->
+  <path d="M 38 78 C 48 108 88 108 98 78 C 84 86 52 86 38 78 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Interlocking marginal teeth -->
+  <path d="M 42 66 L 34 56 M 54 58 L 50 46 M 68 56 L 68 44 M 82 58 L 86 46 M 94 66 L 102 56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 44 84 L 38 94 M 58 88 L 54 100 M 72 88 L 74 100 M 86 84 L 92 94" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Trigger hairs inside red trap -->
+  <path d="M 60 72 L 62 66 M 74 72 L 72 66" fill="none" stroke="#fff3b0" stroke-width="2" stroke-linecap="round"/>
+  <!-- Little buzzing fly above trap -->
+  <ellipse cx="116" cy="46" rx="7" ry="5" fill="#495057" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="38" rx="4" ry="6" transform="rotate(-20 114 38)" fill="#caf0f8" stroke="#3b2f4a" stroke-width="1.5"/>
+  <ellipse cx="120" cy="38" rx="4" ry="6" transform="rotate(20 120 38)" fill="#caf0f8" stroke="#3b2f4a" stroke-width="1.5"/>
+  <path d="M 102 50 Q 94 54 88 60" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="3 3"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#caf0f8"/>
+  <!-- Sandy seabed -->
+  <path d="M 16 158 Q 100 148 184 158 L 184 174 Q 184 184 172 184 L 28 184 Q 16 184 16 174 Z" fill="#f4d58d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sea anemone base & waving pink/coral tentacles -->
+  <path d="M 46 164 Q 36 122 50 96 Q 58 84 62 98 Q 58 124 64 142 Q 70 96 76 74 Q 84 64 88 78 Q 84 112 90 134 Q 100 84 106 66 Q 114 58 118 72 Q 112 110 116 136 Q 128 88 136 78 Q 144 74 144 88 Q 134 116 136 142 Q 152 106 160 102 Q 168 102 162 118 Q 148 144 150 164 Z" fill="#ff758f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright tentacle tips -->
+  <circle cx="54" cy="92" r="4.5" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="80" cy="70" r="4.5" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="110" cy="64" r="4.5" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="139" cy="80" r="4.5" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="161" cy="107" r="4.5" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Cute clownfish nestled safely inside anemone -->
+  <path d="M 74 128 C 86 112 116 112 128 126 C 116 142 86 142 74 128 Z" fill="#ff7b00" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail fin -->
+  <path d="M 74 128 L 58 118 L 60 138 Z" fill="#ff7b00" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White clownfish bands -->
+  <path d="M 90 116 Q 94 128 90 138" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 110 116 Q 114 128 110 138" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="119" cy="124" r="2.5" fill="#3b2f4a"/>
+  <!-- Heart symbol showing mutual benefit -->
+  <path d="M 100 44 C 100 36 88 34 88 44 C 88 52 100 58 100 58 C 100 58 112 52 112 44 C 112 34 100 36 100 44 Z" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ocean bubbles -->
+  <circle cx="40" cy="52" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="48" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

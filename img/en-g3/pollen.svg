@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e7"/>
+  <!-- Small flower anther corner bottom-left -->
+  <path d="M 28 176 Q 42 150 56 132" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="58" cy="126" rx="12" ry="18" transform="rotate(30 58 126)" fill="#fb8500" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny yellow dust drifting up toward magnifying lens -->
+  <circle cx="72" cy="110" r="3" fill="#ffb703"/>
+  <circle cx="84" cy="96" r="3.5" fill="#ffb703"/>
+  <circle cx="64" cy="98" r="2.5" fill="#fb8500"/>
+  <!-- Large circular magnifying lens showing spiky pollen grains -->
+  <circle cx="118" cy="86" r="56" fill="#fefae0" stroke="#3b2f4a" stroke-width="5"/>
+  <path d="M 158 126 L 178 152" fill="none" stroke="#6c584c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 158 126 L 178 152" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hero spiky golden pollen grain inside lens -->
+  <circle cx="112" cy="86" r="22" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spikes around pollen grain -->
+  <path d="M 112 64 L 112 56 M 112 108 L 112 116 M 90 86 L 82 86 M 134 86 L 142 86 M 96 70 L 90 64 M 128 70 L 134 64 M 96 102 L 90 108 M 128 102 L 134 108" fill="none" stroke="#e07a00" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pores on pollen sphere -->
+  <circle cx="106" cy="80" r="3.5" fill="#fb8500"/>
+  <circle cx="120" cy="90" r="4" fill="#fb8500"/>
+  <circle cx="104" cy="94" r="3" fill="#fb8500"/>
+  <!-- Second smaller pollen grain in lens -->
+  <circle cx="144" cy="60" r="11" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 49 L 144 44 M 144 71 L 144 76 M 133 60 L 128 60 M 155 60 L 160 60" fill="none" stroke="#e07a00" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <!-- Terracotta pot -->
+  <path d="M 54 126 L 146 126 L 134 176 L 66 176 Z" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="114" width="104" height="16" rx="6" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer fleshy succulent rosette leaves -->
+  <path d="M 64 114 C 34 108 26 84 46 68 C 66 76 76 96 76 114 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 114 C 166 108 174 84 154 68 C 134 76 124 96 124 114 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 112 C 62 84 62 56 82 46 C 98 62 100 88 94 112 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 112 C 138 84 138 56 118 46 C 102 62 100 88 106 112 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center plump rosette leaves -->
+  <path d="M 88 114 C 84 82 92 60 100 50 C 108 60 116 82 112 114 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 58 114 C 52 94 64 78 78 82 C 88 92 86 106 80 114 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 114 C 148 94 136 78 122 82 C 112 92 114 106 120 114 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink-blushed tips -->
+  <circle cx="44" cy="70" r="4" fill="#ff758f"/>
+  <circle cx="156" cy="70" r="4" fill="#ff758f"/>
+  <circle cx="100" cy="52" r="4" fill="#ff758f"/>
+  <!-- Water drop icon showing water storage in plump leaves -->
+  <path d="M 152 46 C 152 38 160 28 160 28 C 160 28 168 38 168 46 A 8 8 0 1 1 152 46 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

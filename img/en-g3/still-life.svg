@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3efff"/>
+  <!-- Table surface -->
+  <rect x="20" y="138" width="160" height="36" rx="8" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Draped cloth -->
+  <path d="M30 138 L94 138 L108 168 Q78 174 52 162 L30 172 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall ceramic pitcher -->
+  <path d="M112 140 C98 122, 98 92, 114 78 L112 52 L138 52 L136 78 C152 92, 152 122, 138 140 Z" fill="#48cae4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 64 C160 62, 162 96, 144 104" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="125" cy="52" rx="14" ry="4" fill="#0096c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fruit bowl -->
+  <path d="M44 126 L112 126 C108 144, 94 150, 78 150 C62 150, 48 144, 44 126 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Apples, pear & grapes -->
+  <circle cx="62" cy="116" r="12" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 104 Q66 96 72 98" fill="none" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 96 C76 96, 74 114, 78 124 L94 124 C98 114, 92 96, 84 96 Z" fill="#8ac926" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="110" r="6" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="114" r="6" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="99" cy="119" r="6" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lemon on table -->
+  <ellipse cx="152" cy="144" rx="14" ry="10" fill="#ffea00" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

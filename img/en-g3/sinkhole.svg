@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f6ff"/>
+  <!-- Earth cutaway block -->
+  <polygon points="18,96 182,96 182,174 18,174" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Limestone rock layer in middle of cutaway -->
+  <rect x="18" y="130" width="164" height="44" rx="8" fill="#8d99ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green grassy top surface left and right of collapsed pit -->
+  <path d="M 18 96 L 62 96 L 66 106 L 18 106 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 138 96 L 182 96 L 182 106 L 134 106 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deep dark collapsed sinkhole cavity -->
+  <path d="M 62 96 L 138 96 L 146 128 L 130 174 L 70 174 L 54 128 Z" fill="#2b2d42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Underground water pool at bottom of sinkhole -->
+  <ellipse cx="100" cy="164" rx="30" ry="9" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tilted / leaning tree falling toward the sinkhole edge -->
+  <path d="M 48 96 L 58 76" fill="none" stroke="#6f4518" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="70" r="10" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falling rocks & cracked edge -->
+  <circle cx="88" cy="126" r="5" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="138" r="4" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 104 L 62 114 M 148 104 L 138 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

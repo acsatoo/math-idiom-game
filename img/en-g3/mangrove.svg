@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0fbfc"/>
+  <!-- Turquoise coastal water -->
+  <path d="M 16 128 Q 58 122 100 128 Q 142 134 184 128 L 184 172 Q 184 184 172 184 L 28 184 Q 16 184 16 172 Z" fill="#48cae4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sandy underwater bottom -->
+  <path d="M 16 168 Q 100 160 184 168 L 184 172 Q 184 184 172 184 L 28 184 Q 16 184 16 172 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tangled arching stilt/prop roots -->
+  <path d="M 100 84 Q 68 104 48 168" fill="none" stroke="#7f4f24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 100 84 Q 68 104 48 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 84 Q 82 114 74 168" fill="none" stroke="#9c6644" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 100 84 Q 82 114 74 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 84 Q 118 114 126 168" fill="none" stroke="#9c6644" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 100 84 Q 118 114 126 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 84 Q 134 104 152 168" fill="none" stroke="#7f4f24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 100 84 Q 134 104 152 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main trunk -->
+  <path d="M 94 86 L 94 64 L 106 64 L 106 86 Z" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lush green mangrove canopy -->
+  <circle cx="72" cy="56" r="24" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="56" r="24" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="44" r="28" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny fish sheltering among underwater roots -->
+  <ellipse cx="98" cy="148" rx="8" ry="4.5" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="89,148 83,144 83,152" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="146" cy="144" rx="7" ry="4" fill="#ff758f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

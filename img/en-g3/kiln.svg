@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e1"/>
+  <ellipse cx="100" cy="172" rx="70" ry="8" fill="#efe0b4"/>
+  <!-- Chimney & smoke -->
+  <rect x="88" y="34" width="24" height="28" rx="3" fill="#c95d42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="30" width="32" height="8" rx="3" fill="#e07a5f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="20" r="7" fill="#e9ecef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="15" r="5" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brick dome kiln body -->
+  <path d="M40 166 L40 112 C40 66, 160 66, 160 112 L160 166 Z" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brick lines -->
+  <path d="M50 100 Q100 94 150 100" fill="none" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M42 126 Q62 124 72 126" fill="none" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M128 126 Q138 124 158 126" fill="none" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Glowing fire arch opening -->
+  <path d="M74 166 L74 132 C74 112, 126 112, 126 132 L126 166 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 164 C84 148, 92 140, 100 132 C108 140, 116 148, 116 164 Z" fill="#ffea00"/>
+  <!-- Ceramic vase silhouette baking inside -->
+  <path d="M93 158 C88 150, 90 142, 96 138 L104 138 C110 142, 112 150, 107 158 Z" fill="#9b2226" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pots beside kiln -->
+  <path d="M150 168 C144 156, 146 146, 154 142 L166 142 C174 146, 176 156, 170 168 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="142" rx="8" ry="3" fill="#e76f51" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

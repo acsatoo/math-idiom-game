@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f9ee"/>
+  <path d="M 136 46 C 128 46 126 36 134 34 C 138 26 152 26 156 34 C 164 34 164 46 156 46 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lush green horizon bank -->
+  <path d="M 16 102 Q 100 92 184 102 L 184 180 L 16 180 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mossy wet islets weaving through water -->
+  <path d="M 16 98 C 46 90 76 96 86 112 C 62 120 34 118 16 114 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 108 C 138 96 164 96 184 108 L 184 128 C 154 130 124 124 114 108 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 152 C 52 140 90 144 102 162 C 74 174 40 172 24 152 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 154 C 146 142 172 146 184 158 L 184 178 L 120 178 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Reeds & marsh shrubs -->
+  <path d="M 42 102 L 38 72 M 46 102 L 48 68 M 50 102 L 56 76" fill="none" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 150 108 L 146 76 M 154 108 L 156 72 M 158 108 L 164 80" fill="none" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Water lily pad & flower -->
+  <ellipse cx="96" cy="134" rx="14" ry="7" fill="#70e000" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="128" r="5" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 132 Q 68 126 84 132" fill="none" stroke="#a6f0ff" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3eb"/>
+
+  <ellipse cx="100" cy="172" rx="58" ry="9" fill="#f3dccd"/>
+  <!-- Emerald green gallbladder tucked underneath -->
+  <path d="M98 122 C106 122, 114 132, 110 144 C106 154, 90 154, 86 142 C84 132, 90 122, 98 122 Z" fill="#4cd964" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 124 L118 116" fill="none" stroke="#4cd964" stroke-width="5" stroke-linecap="round"/>
+  <path d="M106 124 L118 116" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large wedge-shaped reddish-brown liver -->
+  <path d="M36 92 C36 62, 66 50, 98 54 C122 57, 152 64, 166 76 C172 82, 166 96, 150 104 C126 116, 102 126, 76 138 C52 148, 36 130, 36 92 Z" fill="#c95248" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falciform ligament separating left and right lobes -->
+  <path d="M102 55 C100 78, 96 102, 94 128" fill="none" stroke="#fff3eb" stroke-width="6" stroke-linecap="round"/>
+  <path d="M102 55 C100 78, 96 102, 94 128" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy highlights -->
+  <path d="M50 86 C54 70, 72 64, 86 64" fill="none" stroke="#e87a70" stroke-width="5" stroke-linecap="round"/>
+  <path d="M116 68 C132 70, 146 74, 154 80" fill="none" stroke="#e87a70" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

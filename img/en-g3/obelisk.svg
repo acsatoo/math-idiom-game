@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e9f7ff"/>
+  <!-- Desert dunes -->
+  <g clip-path="url(#c)">
+    <path d="M0 162 Q52 146 110 160 Q160 170 200 154 L200 200 L0 200 Z" fill="#f6d38d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Small palm on left -->
+  <path d="M38 164 Q44 134 38 108" fill="none" stroke="#8d5b4c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38 108 Q20 100 16 114 Q28 112 38 108 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 108 Q54 98 62 110 Q48 110 38 108 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 108 Q38 88 26 90 Q34 98 38 108 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pedestal -->
+  <rect x="66" y="160" width="68" height="14" rx="3" fill="#d8c3a5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="146" width="48" height="14" rx="2" fill="#e6d5bc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Obelisk shaft -->
+  <polygon points="82,146 88,48 112,48 118,146" fill="#f2b880" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="82,146 88,48 96,48 94,146" fill="#f9cfa0" stroke="none"/>
+  <line x1="95" y1="48" x2="94" y2="146" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold pyramidion tip -->
+  <polygon points="88,48 100,22 112,48" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Picture carvings (NO letters) -->
+  <circle cx="103" cy="68" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="103" cy="86" r="4" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="103" y1="90" x2="103" y2="101" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="98" y1="94" x2="108" y2="94" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 114 L100 110 L104 114 L108 110" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 124 L100 120 L104 124 L108 120" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

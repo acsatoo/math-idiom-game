@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0eb"/>
+  <ellipse cx="100" cy="170" rx="64" ry="7" fill="#f3d2c8"/>
+  <!-- Swooshing beat motion arcs -->
+  <path d="M40 76 C58 32, 134 28, 162 66" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <path d="M118 42 Q156 46 168 84" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Conducting baton (cork handle + slender white shaft) -->
+  <g transform="rotate(-38 100 100)">
+    <!-- White tapered shaft -->
+    <polygon points="82,97 182,98.5 182,101.5 82,103" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cork grip -->
+    <ellipse cx="58" cy="100" rx="24" ry="9" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="48" y1="92" x2="48" y2="108" stroke="#b5651d" stroke-width="2.5"/>
+    <line x1="64" y1="92" x2="64" y2="108" stroke="#b5651d" stroke-width="2.5"/>
+  </g>
+  <!-- Sparkles & floating music notes -->
+  <polygon points="154,34 157,42 165,45 157,48 154,56 151,48 143,45 151,42" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="142" r="7" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="52" y1="142" x2="52" y2="118" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M52 118 Q64 114 66 126" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="144" cy="146" r="7" fill="#7209b7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="146" x2="150" y2="122" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

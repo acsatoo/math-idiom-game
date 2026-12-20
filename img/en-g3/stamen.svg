@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <!-- Soft background flower petals -->
+  <path d="M 100 176 C 52 162 28 112 52 76 C 68 94 78 134 100 176 Z" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 176 C 148 162 172 112 148 76 C 132 94 122 134 100 176 Z" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green receptacle base -->
+  <path d="M 84 176 Q 100 154 116 176 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center muted pistil behind so stamens stand out -->
+  <path d="M 96 162 L 96 112 Q 100 104 104 112 L 104 162 Z" fill="#d8f3dc" stroke="#95a5a6" stroke-width="2"/>
+  <!-- Hero Stamens (Filaments + Bright Golden Anthers) -->
+  <!-- Left Stamen -->
+  <path d="M 92 162 Q 68 116 66 72" fill="none" stroke="#74c69d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 92 162 Q 68 116 66 72" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="64" rx="8" ry="14" transform="rotate(-18 60 64)" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="64" rx="8" ry="14" transform="rotate(10 70 64)" fill="#fb8500" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Stamen -->
+  <path d="M 108 162 Q 132 116 134 72" fill="none" stroke="#74c69d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 108 162 Q 132 116 134 72" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130" cy="64" rx="8" ry="14" transform="rotate(-10 130 64)" fill="#fb8500" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="140" cy="64" rx="8" ry="14" transform="rotate(18 140 64)" fill="#ffb703" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden pollen dust bursting from anthers -->
+  <circle cx="48" cy="46" r="4" fill="#ffb703" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="64" cy="40" r="3.5" fill="#fb8500" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="136" cy="40" r="4" fill="#ffb703" stroke="#3b2f4a" stroke-width="1.5"/>
+  <circle cx="152" cy="48" r="3.5" fill="#fb8500" stroke="#3b2f4a" stroke-width="1.5"/>
+  <!-- Highlight ring around right anther -->
+  <circle cx="135" cy="64" r="24" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="6 4"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf5"/>
+  <ellipse cx="100" cy="174" rx="58" ry="8" fill="#cdeee2"/>
+  <!-- Bonds -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="98" x2="54" y2="58" stroke="#3b2f4a" stroke-width="11"/>
+    <line x1="100" y1="98" x2="54" y2="58" stroke="#dce5ef" stroke-width="4.5"/>
+    <line x1="100" y1="98" x2="146" y2="60" stroke="#3b2f4a" stroke-width="11"/>
+    <line x1="100" y1="98" x2="146" y2="60" stroke="#dce5ef" stroke-width="4.5"/>
+    <line x1="100" y1="98" x2="58" y2="144" stroke="#3b2f4a" stroke-width="11"/>
+    <line x1="100" y1="98" x2="58" y2="144" stroke="#dce5ef" stroke-width="4.5"/>
+    <line x1="100" y1="98" x2="144" y2="138" stroke="#3b2f4a" stroke-width="11"/>
+    <line x1="100" y1="98" x2="144" y2="138" stroke="#dce5ef" stroke-width="4.5"/>
+    <line x1="144" y1="138" x2="168" y2="104" stroke="#3b2f4a" stroke-width="10"/>
+    <line x1="144" y1="138" x2="168" y2="104" stroke="#dce5ef" stroke-width="4"/>
+  </g>
+  <!-- Atoms -->
+  <circle cx="54" cy="58" r="17" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="48" cy="52" r="4.5" fill="#ffffff"/>
+  <circle cx="146" cy="60" r="16" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="141" cy="54" r="4" fill="#ffffff"/>
+  <circle cx="58" cy="144" r="16" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="53" cy="138" r="4" fill="#ffffff"/>
+  <circle cx="168" cy="104" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="164" cy="100" r="3" fill="#ffffff"/>
+  <circle cx="144" cy="138" r="18" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="138" cy="131" r="4.5" fill="#ffffff"/>
+  <!-- Center atom -->
+  <circle cx="100" cy="98" r="24" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="92" cy="89" r="6" fill="#ffffff"/>
+</svg>

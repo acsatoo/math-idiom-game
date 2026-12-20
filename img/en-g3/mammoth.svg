@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+  <!-- Snowy ice-age ground -->
+  <path d="M 0 156 Q 50 148 100 156 Q 150 164 200 156 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#ffffff"/>
+  <!-- Shaggy legs -->
+  <rect x="64" y="132" width="18" height="36" rx="6" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="132" width="18" height="36" rx="6" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shaggy Woolly Mammoth Body with high domed shoulder & head -->
+  <path d="M 46 118 C 44 84 72 64 96 64 C 102 44 128 36 144 50 C 156 62 152 84 148 104 C 152 122 158 134 168 136 C 174 138 172 148 162 146 C 146 144 138 128 134 114 C 132 134 118 144 96 144 C 72 144 48 138 46 118 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shaggy fur tufts on belly & hump -->
+  <path d="M 60 138 L 66 146 L 74 138 L 82 146 L 90 138 L 98 146 L 106 138" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 106 50 L 116 42 L 122 50" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small ear & eye -->
+  <ellipse cx="114" cy="74" rx="8" ry="11" fill="#6d4c41" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="70" r="3.5" fill="#3b2f4a"/>
+  <!-- Giant Long Curved Ivory Tusks! -->
+  <path d="M 134 94 C 148 118 174 120 184 96 C 186 88 182 84 178 92 C 170 108 152 104 142 88 Z" fill="#fffde7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 96 C 132 122 156 126 168 106" fill="none" stroke="#fffde7" stroke-width="5" stroke-linecap="round"/>
+  <!-- Snowflakes -->
+  <circle cx="38" cy="44" r="3" fill="#81d4fa"/>
+  <circle cx="72" cy="34" r="2.5" fill="#81d4fa"/>
+  <circle cx="166" cy="42" r="3" fill="#81d4fa"/>
+</svg>

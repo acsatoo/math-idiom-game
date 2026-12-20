@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e6"/>
+  <ellipse cx="100" cy="180" rx="34" ry="7" fill="#efe0c8"/>
+  <!-- Spinal cord glow behind -->
+  <path d="M98 28 C108 55, 86 100, 96 145 C100 160, 102 168, 102 174" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+  <path d="M107 34 L123 40 L121 46 L107 42 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="83" y="32" width="26" height="11" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="85" y="43" width="24" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M111 51 L127 57 L125 63 L111 59 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="85" y="49" width="28" height="11" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="85" y="60" width="26" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 68 L126 74 L124 80 L110 77 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="66" width="30" height="12" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="78" width="28" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 86 L122 92 L120 98 L106 95 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="84" width="32" height="12" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="75" y="96" width="30" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 104 L120 110 L118 116 L104 114 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="102" width="34" height="13" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="115" width="32" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M107 123 L123 129 L121 135 L107 133 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="73" y="121" width="36" height="13" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="134" width="34" height="5" rx="2.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M113 142 L129 148 L127 154 L113 153 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="77" y="140" width="38" height="14" rx="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 156 L116 156 C114 168, 108 176, 102 179 C95 176, 84 168, 78 156 Z" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

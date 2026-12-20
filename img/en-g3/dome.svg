@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+  <rect x="24" y="164" width="152" height="12" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower pillared portico base -->
+  <rect x="36" y="122" width="128" height="42" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="128" width="12" height="36" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="128" width="12" height="36" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="128" width="12" height="36" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="128" width="12" height="36" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 164 V140 A8 8 0 0 1 108 140 V164 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drum with arched windows -->
+  <rect x="48" y="96" width="104" height="26" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="60" y="102" width="10" height="16" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="102" width="10" height="16" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="102" width="10" height="16" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="102" width="10" height="16" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Grand ribbed hemispherical dome -->
+  <path d="M46 96 C46 42 154 42 154 96 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 96 C72 52 96 42 100 42" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M128 96 C128 52 104 42 100 42" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="100" y1="42" x2="100" y2="96" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cupola lantern & finial -->
+  <rect x="90" y="28" width="20" height="16" rx="2" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88,28 100,16 112,28" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

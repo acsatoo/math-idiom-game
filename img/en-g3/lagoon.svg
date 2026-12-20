@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf4ff"/>
+  <circle cx="44" cy="44" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deep wavy ocean on back/right -->
+  <path d="M 16 96 L 184 96 L 184 180 L 16 180 Z" fill="#1e88e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 112 Q 138 104 154 112 Q 168 120 180 112" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 134 134 Q 150 126 166 134" fill="none" stroke="#90e0ef" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Calm shallow turquoise lagoon enclosed on left/front -->
+  <path d="M 16 100 L 122 100 C 138 124 128 158 96 180 L 16 180 Z" fill="#56cfe1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sandy barrier spit separating lagoon from deep ocean -->
+  <path d="M 16 106 C 52 96 104 94 128 110 C 148 124 138 158 110 180 L 80 180 C 108 158 118 130 104 118 C 84 106 48 112 16 122 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Palm tree on sandy barrier bar -->
+  <path d="M 106 106 Q 104 84 116 66 L 122 68 Q 112 86 114 106 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 66 C 100 54 84 58 78 70 C 92 66 104 68 118 70 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 66 C 136 54 152 60 156 72 C 142 66 130 68 118 70 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 68 C 102 72 92 80 88 92 C 98 82 108 76 118 72 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Calm lagoon ripples & starfish in shallow clear lagoon -->
+  <path d="M 30 140 Q 48 134 66 140" fill="none" stroke="#c8f7ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="158" r="6" fill="#ff758f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="166" r="4" fill="#ff758f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

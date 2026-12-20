@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1faee"/>
+  <!-- Big granite boulder -->
+  <path d="M 24 168 C 22 114 48 64 102 64 C 154 64 178 114 176 168 Z" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 168 C 52 136 74 114 114 114" fill="none" stroke="#6c757d" stroke-width="3" stroke-linecap="round"/>
+  <!-- Ruffled foliose chartreuse-green lichen patch -->
+  <path d="M 48 104 C 42 86 64 78 76 90 C 86 76 106 84 102 102 C 114 112 102 128 84 122 C 74 134 52 126 56 112 C 44 114 44 108 48 104 Z" fill="#b5e48c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="104" r="5" fill="#76c893" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="108" r="4" fill="#76c893" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright orange crustose lichen patch -->
+  <path d="M 110 132 C 106 116 126 110 136 120 C 148 116 158 132 146 144 C 138 154 116 150 110 132 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="132" r="4.5" fill="#e76f51" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Magnified inset showing fungus + algae partnership -->
+  <circle cx="146" cy="54" r="30" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 52 Q 144 38 164 52 M 128 62 Q 148 54 164 66" fill="none" stroke="#6c757d" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="136" cy="48" r="5.5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="48" r="5.5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="60" r="5.5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 94 L 122 68" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

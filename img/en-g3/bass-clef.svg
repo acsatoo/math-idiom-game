@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7f8"/>
+  <!-- 5 Musical staff lines -->
+  <line x1="22" y1="68" x2="178" y2="68" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="84" x2="178" y2="84" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="100" x2="178" y2="100" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="116" x2="178" y2="116" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="132" x2="178" y2="132" stroke="#8d99ae" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bass Clef (F Clef) big curve + 2 signature dots straddling 4th line (y=84) -->
+  <path d="M56 84 C56 60, 108 58, 108 92 C108 118, 76 138, 48 148" fill="none" stroke="#3b2f4a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M56 84 C56 60, 108 58, 108 92 C108 118, 76 138, 48 148" fill="none" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="58" cy="88" r="10" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two dots straddling 4th line -->
+  <circle cx="122" cy="76" r="6" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="92" r="6" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Low-register notes on staff -->
+  <ellipse cx="152" cy="124" rx="9" ry="7" transform="rotate(-20 152 124)" fill="#1982c4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="160" y1="122" x2="160" y2="82" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="48" cy="148" r="4" fill="#e63946"/>
+</svg>

@@ -12,7 +12,9 @@
   }
 
   function startEnPicture() {
-    const all = window.ENGLISH_K || [];
+    const isG3 = App.state.level === 'g3';
+    const all = isG3 ? (window.ENGLISH_G3 || []) : (window.ENGLISH_K || []);
+    const imgDir = isG3 ? 'img/en-g3' : 'img/en';
     const questions = sample(all, Math.min(ROUND, all.length));
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
@@ -22,7 +24,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
-      { title: '🧸 English｜Look & Choose' });
+      { title: isG3 ? '🎒 English｜Look & Choose' : '🧸 English｜Look & Choose' });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -54,7 +56,7 @@
         el('div', { class: 'prompt' }, `${item.cat} · What is this?`),
         el('img', {
           class: 'illus en-illus',
-          src: `img/en/${item.img}.svg?v=${IMG_VER}`,
+          src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
           alt: 'Illustration'
         })));
 
@@ -82,9 +84,10 @@
           $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
             right ? '🎉 Great job!' : 'Correct answer:',
             el('span', { class: 'en-ans' }, ` ${item.w}`),
+            item.def ? el('span', { class: 'meaning' }, item.def) : null,
             el('div', { style: 'margin-top:12px' },
               el('button', { class: 'pill-btn on', onclick: goNext }, 'Next ▶'))));
-          timeoutId = setTimeout(goNext, 2200);
+          timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
         });
         $opts.appendChild(btn);
       });
@@ -97,12 +100,12 @@
           el('div', { class: 'review-item review-en-row' },
             el('img', {
               class: 'review-thumb',
-              src: `img/en/${item.img}.svg?v=${IMG_VER}`,
+              src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
               alt: item.w
             }),
             el('div', { class: 'review-en-info' },
               el('div', { class: 'review-word' }, item.w),
-              el('div', { class: 'review-meaning' }, item.cat)
+              el('div', { class: 'review-meaning' }, item.def || item.cat)
             ),
             window.speechSynthesis ? el('button', {
               class: 'review-speak', 'aria-label': 'Listen',

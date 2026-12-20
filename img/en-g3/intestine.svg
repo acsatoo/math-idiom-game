@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefbf2"/>
+
+  <ellipse cx="100" cy="176" rx="54" ry="8" fill="#cdeedd"/>
+  <!-- Small intestine coiled loops in center -->
+  <path d="M68 82 C68 68, 132 68, 132 84 C132 98, 70 92, 70 106 C70 120, 132 114, 132 128 C132 142, 74 138, 78 150" fill="none" stroke="#3b2f4a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 82 C68 68, 132 68, 132 84 C132 98, 70 92, 70 106 C70 120, 132 114, 132 128 C132 142, 74 138, 78 150" fill="none" stroke="#ff9aa2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 80 C84 74, 114 74, 124 81" fill="none" stroke="#ffc2c7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Large intestine (segmented colon frame) -->
+  <!-- Draw bumpy haustra segments around outer U-frame -->
+  <g fill="#69c9a8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="52" cy="144" r="14"/>
+    <circle cx="48" cy="122" r="14"/>
+    <circle cx="46" cy="98" r="14"/>
+    <circle cx="48" cy="74" r="14"/>
+    <circle cx="62" cy="54" r="14"/>
+    <circle cx="84" cy="48" r="14"/>
+    <circle cx="108" cy="48" r="14"/>
+    <circle cx="132" cy="52" r="14"/>
+    <circle cx="150" cy="68" r="14"/>
+    <circle cx="154" cy="92" r="14"/>
+    <circle cx="152" cy="116" r="14"/>
+    <circle cx="146" cy="138" r="14"/>
+    <path d="M138 142 C122 146, 102 148, 100 166 L116 168 C118 158, 132 158, 144 152 Z"/>
+  </g>
+  <!-- Cute small appendix tail on bottom-left -->
+  <path d="M52 156 C50 166, 40 168, 38 162" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M52 156 C50 166, 40 168, 38 162" fill="none" stroke="#69c9a8" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

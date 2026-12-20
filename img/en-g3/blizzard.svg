@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#4a6fa5"/>
+  <!-- Storm cloud bank -->
+  <path d="M16 42 Q20 22 46 24 Q64 12 90 22 Q114 14 136 24 Q166 18 182 38 L182 54 L16 54 Z" fill="#7c98b3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deep snowdrifts on ground -->
+  <path d="M8 146 Q54 126 104 142 Q148 156 192 134 L192 184 Q192 192 180 192 L20 192 Q8 192 8 184 Z" fill="#edf6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wind-bent snowy pine tree -->
+  <polygon points="44,142 62,102 74,142" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="48,118 64,84 74,118" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 100 Q62 94 70 104" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Half-buried cabin -->
+  <rect x="114" y="118" width="46" height="32" fill="#d48c5a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="108,120 137,96 166,120" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thick snow cap on cabin roof -->
+  <path d="M108 118 L137 94 L166 118 Q154 124 144 118 Q134 124 124 118 Q114 124 108 118 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="128" width="14" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sweeping wind & blizzard gusts -->
+  <path d="M18 76 Q74 62 126 78 Q144 82 140 70 Q136 62 126 68" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 98 Q88 86 154 96 Q172 98 170 86" fill="none" stroke="#cce3ff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Diagonal blowing snow streaks & snowflakes -->
+  <line x1="36" y1="62" x2="22" y2="70" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="94" y1="58" x2="78" y2="66" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="166" y1="60" x2="150" y2="68" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="102" y1="110" x2="86" y2="118" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="84" r="3.5" fill="#ffffff"/>
+  <circle cx="112" cy="84" r="3.5" fill="#ffffff"/>
+  <circle cx="172" cy="112" r="3.5" fill="#ffffff"/>
+  <circle cx="88" cy="158" r="3" fill="#bde0fe"/>
+</svg>

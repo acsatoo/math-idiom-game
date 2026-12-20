@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f0"/>
+
+  <!-- Soft thigh silhouette behind -->
+  <path d="M36 44 C56 26, 94 34, 108 56 L160 132 C172 152, 154 178, 130 166 L66 102 C44 82, 24 60, 36 44 Z" fill="#ffd9df" opacity="0.65"/>
+  <!-- Femur bone angled diagonally -->
+  <!-- Shaft + Neck + Condyles -->
+  <path d="M62 66 C56 62, 48 64, 46 58 C44 50, 50 40, 59 38 C68 36, 76 42, 77 50 C78 56, 84 54, 90 60 C95 65, 92 73, 94 79 L140 134 C146 141, 154 140, 158 147 C163 155, 156 167, 146 166 C141 166, 138 162, 134 164 C130 166, 127 172, 120 170 C111 168, 110 156, 117 148 C120 144, 120 139, 116 134 L73 83 C67 76, 67 69, 62 66 Z" fill="#fff9ec" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Greater trochanter ridge -->
+  <path d="M84 58 C92 61, 96 72, 87 77" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight line along shaft -->
+  <line x1="88" y1="88" x2="128" y2="136" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cartilage caps on ball head & knee condyles -->
+  <path d="M47 54 C46 45, 55 37, 65 39" fill="none" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M122 169 C130 170, 134 163, 140 164 C146 166, 155 164, 157 156" fill="none" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bone marrow cutaway window in middle of shaft -->
+  <ellipse cx="107" cy="110" rx="6" ry="13" transform="rotate(-40 107 110)" fill="#ff858d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="107" cy="110" rx="2.5" ry="7" transform="rotate(-40 107 110)" fill="#ffd166"/>
+  <!-- Spongy bone dots inside femoral head & knee condyle -->
+  <circle cx="59" cy="49" r="3" fill="#efe3cb"/>
+  <circle cx="66" cy="45" r="2" fill="#efe3cb"/>
+  <circle cx="144" cy="153" r="3" fill="#efe3cb"/>
+  <circle cx="123" cy="157" r="2.5" fill="#efe3cb"/>
+
+</svg>

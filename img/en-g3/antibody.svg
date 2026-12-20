@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+
+  <!-- Background helper antibodies -->
+  <path d="M36 44 L44 56 L52 44 M44 56 L44 72" fill="none" stroke="#85d7ce" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 134 L156 146 L164 134 M156 146 L156 162" fill="none" stroke="#85d7ce" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hero Y-shaped Antibody Heavy Chain -->
+  <path d="M88 164 L88 112 L50 68 L62 56 L100 98 L138 56 L150 68 L112 112 L112 164 Z" fill="#38c9b9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Light Chains hugging outer sides of the Y arms -->
+  <path d="M38 78 L64 106 L74 96 L48 68 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 78 L136 106 L126 96 L152 68 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center hinge bars -->
+  <line x1="92" y1="124" x2="108" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="138" x2="108" y2="138" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="104" x2="100" y2="160" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Antigen germ ball locking into the left antibody tip -->
+  <circle cx="44" cy="52" r="14" fill="#ff5c77" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33" cy="40" r="4" fill="#ff5c77" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="36" r="4" fill="#ff5c77" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30" cy="56" r="4" fill="#ff5c77" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

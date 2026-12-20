@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#0077b6"/>
+  <!-- Giant circular microscope lens showing microscopic ocean plankton -->
+  <circle cx="100" cy="100" r="76" fill="#00b4d8" stroke="#caf0f8" stroke-width="6"/>
+  <circle cx="100" cy="100" r="76" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Geometric green diatom (phytoplankton) -->
+  <polygon points="62,56 80,68 80,90 62,102 44,90 44,68" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="62,65 72,72 72,86 62,93 52,86 52,72" fill="#40916c"/>
+  <!-- Star-shaped diatom -->
+  <polygon points="136,52 142,66 156,66 144,76 148,90 136,82 124,90 128,76 116,66 130,66" fill="#d8f3dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spiral green algae -->
+  <path d="M 48 128 Q 58 118 68 128 Q 78 138 88 128" fill="none" stroke="#b5e48c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute copepod / shrimp-like zooplankton -->
+  <ellipse cx="104" cy="120" rx="16" ry="9" fill="#ffb3c1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 118 Q 76 106 70 112 M 88 122 Q 76 132 70 126" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 120 L 134 116 M 120 120 L 134 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="95" cy="119" r="2" fill="#3b2f4a"/>
+  <!-- Tiny translucent jellyfish medusa -->
+  <path d="M 128 144 C 128 128 152 128 152 144 Z" fill="#ffd6ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 144 L 132 158 M 140 144 L 140 160 M 146 144 L 148 158" fill="none" stroke="#e0aaff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Tiny water bubbles -->
+  <circle cx="100" cy="54" r="4" fill="#caf0f8"/>
+  <circle cx="64" cy="150" r="3" fill="#caf0f8"/>
+</svg>

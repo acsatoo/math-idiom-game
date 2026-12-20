@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="170" rx="60" ry="8" fill="#d3e3f8"/>
+  <!-- Wire leads -->
+  <line x1="20" y1="100" x2="72" y2="100" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="20" y1="100" x2="72" y2="100" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="128" y1="100" x2="180" y2="100" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="128" y1="100" x2="180" y2="100" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <!-- Dielectric insulating slab in center -->
+  <rect x="88" y="54" width="24" height="92" rx="6" fill="#95e1d3" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Electric field lines across dielectric -->
+  <line x1="92" y1="74" x2="108" y2="74" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92" y1="100" x2="108" y2="100" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92" y1="126" x2="108" y2="126" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Parallel conductive plates -->
+  <rect x="70" y="44" width="16" height="112" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="114" y="44" width="16" height="112" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Opposite stored charge orbs on left and right plates -->
+  <circle cx="52" cy="66" r="7.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="52" cy="134" r="7.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="148" cy="66" r="7.5" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="148" cy="134" r="7.5" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#161b33"/>
+  <!-- Starry sky -->
+  <circle cx="30" cy="36" r="2.5" fill="#ffffff"/>
+  <circle cx="88" cy="28" r="2" fill="#ffffff"/>
+  <circle cx="174" cy="154" r="2.5" fill="#ffffff"/>
+  <circle cx="28" cy="166" r="2.5" fill="#a2d2ff"/>
+  <!-- Distant host star (glowing orange-red dwarf) -->
+  <circle cx="152" cy="48" r="24" fill="#ff9f1c" opacity="0.3"/>
+  <circle cx="152" cy="48" r="16" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="48" r="9" fill="#ffd166"/>
+  <!-- Orbit arc behind foreground exoplanet -->
+  <path d="M22 152 Q96 112 174 56" fill="none" stroke="#72efdd" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Distant small sister planet -->
+  <circle cx="136" cy="96" r="8" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Foreground alien exoplanet (vivid teal & violet bands + tilted ring) -->
+  <ellipse cx="80" cy="118" rx="58" ry="16" transform="rotate(-18 80 118)" fill="none" stroke="#ffd166" stroke-width="6"/>
+  <circle cx="80" cy="118" r="36" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Atmospheric bands on exoplanet -->
+  <path d="M48 106 Q80 98 112 106" fill="none" stroke="#9d4edd" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 124 Q80 132 114 124" fill="none" stroke="#72efdd" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="68" cy="108" r="6" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front half of ring wrapping in front -->
+  <path d="M25 136 Q86 144 135 100" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+</svg>

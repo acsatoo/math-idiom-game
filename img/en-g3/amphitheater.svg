@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9f0"/>
+  <!-- Green hillside surrounding -->
+  <path d="M18 112 Q100 22 182 112 L182 174 H18 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer curved stone tier -->
+  <path d="M24 128 A76 68 0 0 1 176 128 L156 128 A56 48 0 0 0 44 128 Z" fill="#e8dcc8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle curved stone tier -->
+  <path d="M40 128 A60 52 0 0 1 160 128 L142 128 A42 36 0 0 0 58 128 Z" fill="#f5ebe0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner curved stone tier -->
+  <path d="M56 128 A44 38 0 0 1 144 128 L128 128 A28 24 0 0 0 72 128 Z" fill="#e8dcc8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Radial stairway aisles -->
+  <line x1="100" y1="60" x2="100" y2="104" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="48" y1="84" x2="78" y2="110" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="152" y1="84" x2="122" y2="110" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Semicircular orchestra floor & stage -->
+  <ellipse cx="100" cy="128" rx="30" ry="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage backdrop wall (skene) -->
+  <rect x="38" y="128" width="124" height="28" rx="3" fill="#d8c3a5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 156 V142 A6 6 0 0 1 72 142 V156 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 156 V140 A6 6 0 0 1 106 140 V156 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 156 V142 A6 6 0 0 1 140 142 V156 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

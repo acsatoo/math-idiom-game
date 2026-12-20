@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Sandy seabed -->
+  <path d="M 0 148 Q 50 140 100 148 Q 150 156 200 148 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#ffe0b2"/>
+  <!-- Bubbles -->
+  <circle cx="38" cy="48" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="32" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="44" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Walking legs (3 pairs + 1 pair = 8 walking legs) -->
+  <path d="M 66 112 L 42 106 L 28 120" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 66 112 L 42 106 L 28 120" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 122 L 38 122 L 26 138" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 122 L 38 122 L 26 138" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 132 L 44 138 L 34 156" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 132 L 44 138 L 34 156" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 140 L 56 152 L 50 168" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 140 L 56 152 L 50 168" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 134 112 L 158 106 L 172 120" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 112 L 158 106 L 172 120" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 122 L 162 122 L 174 138" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 122 L 162 122 L 174 138" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 132 132 L 156 138 L 166 156" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 132 132 L 156 138 L 166 156" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 140 L 144 152 L 150 168" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 140 L 144 152 L 150 168" fill="none" stroke="#ff6f61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Big pincer arms -->
+  <path d="M 74 104 C 60 92 56 78 62 68" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 74 104 C 60 92 56 78 62 68" fill="none" stroke="#ff6f61" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 62 72 C 44 64 42 40 58 34 C 58 46 62 54 68 56 C 68 46 74 36 80 42 C 84 54 78 68 62 72 Z" fill="#ff5252" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 126 104 C 140 92 144 78 138 68" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 126 104 C 140 92 144 78 138 68" fill="none" stroke="#ff6f61" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 138 72 C 156 64 158 40 142 34 C 142 46 138 54 132 56 C 132 46 126 36 120 42 C 116 54 122 68 138 72 Z" fill="#ff5252" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Eye stalks & antennae -->
+  <line x1="88" y1="92" x2="84" y2="74" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="92" x2="116" y2="74" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="72" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="72" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="72" r="3" fill="#3b2f4a"/>
+  <circle cx="116" cy="72" r="3" fill="#3b2f4a"/>
+
+  <!-- Hard segmented crab shell -->
+  <path d="M 60 116 C 60 92 80 86 100 86 C 120 86 140 92 140 116 C 140 138 122 148 100 148 C 78 148 60 138 60 116 Z" fill="#ff6f61" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 102 Q 100 94 126 102" fill="none" stroke="#ffa494" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 88 128 Q 100 136 112 128" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

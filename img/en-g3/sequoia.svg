@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff2fe"/>
+  <!-- Soft distant clouds -->
+  <circle cx="38" cy="44" r="10" fill="#ffffff"/>
+  <circle cx="50" cy="44" r="12" fill="#ffffff"/>
+  <!-- Forest floor -->
+  <path d="M 16 168 Q 100 160 184 168 L 184 174 Q 184 184 172 184 L 28 184 Q 16 184 16 174 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Massive cinnamon-reddish Sequoia trunk -->
+  <path d="M 74 172 L 82 58 L 118 58 L 126 172 Z" fill="#a44a3f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vertical furrowed bark lines -->
+  <path d="M 88 168 L 92 74 M 102 170 L 102 68 M 114 168 L 110 82" fill="none" stroke="#6b2d26" stroke-width="3" stroke-linecap="round"/>
+  <!-- High evergreen foliage boughs -->
+  <path d="M 52 72 Q 100 44 148 72 Q 100 84 52 72 Z" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 58 54 Q 100 26 142 54 Q 100 64 58 54 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 36 Q 100 14 130 36 Q 100 44 70 36 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny regular pine tree on left for massive scale -->
+  <path d="M 38 168 L 38 158" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="38,132 26,158 50,158" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny deer/hiker silhouette on right for scale -->
+  <circle cx="152" cy="148" r="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 152 152 L 152 162 L 148 168 M 152 162 L 156 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+  <!-- Leafy tree branch on right -->
+  <path d="M 186 64 C 156 64 134 74 118 86" fill="none" stroke="#8d6e63" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 122 80 C 108 66 122 50 136 62 C 138 74 130 82 122 80 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 66 C 136 46 156 38 164 56 C 160 66 150 70 142 66 Z" fill="#4caf50" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 78 C 166 64 184 74 176 88 C 168 92 158 88 156 78 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 88 C 144 76 162 84 154 98 C 144 102 136 96 136 88 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gentle giraffe reaching up to munch green leaves -->
+  <!-- Neck -->
+  <path d="M 46 184 L 58 90 L 82 94 L 78 184 Z" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spots on neck -->
+  <ellipse cx="64" cy="116" rx="6" ry="8" fill="#d8823c"/>
+  <ellipse cx="70" cy="142" rx="7" ry="9" fill="#d8823c"/>
+  <ellipse cx="58" cy="164" rx="6" ry="8" fill="#d8823c"/>
+  <!-- Ossicones (horns) & ears -->
+  <line x1="64" y1="62" x2="60" y2="44" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="76" y1="60" x2="76" y2="42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60" cy="42" r="4" fill="#8d6e63" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="40" r="4" fill="#8d6e63" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="68" rx="10" ry="5" transform="rotate(-24 50 68)" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Giraffe head -->
+  <path d="M 56 68 C 58 56 78 54 88 64 L 112 72 C 118 74 118 86 110 88 L 84 94 C 66 96 54 84 56 68 Z" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Muzzle & eye -->
+  <path d="M 96 68 L 112 72 C 118 74 118 86 110 88 L 96 91 Z" fill="#ffe0b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="70" r="3.5" fill="#3b2f4a"/>
+  <circle cx="110" cy="78" r="2.2" fill="#3b2f4a"/>
+  <!-- Leaf right in its mouth! -->
+  <path d="M 112 82 C 122 76 132 82 126 92 C 118 94 112 88 112 82 Z" fill="#4caf50" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Extra leafy sprouts at bottom -->
+  <path d="M 140 180 C 134 162 146 150 156 164 C 166 150 178 162 172 180 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

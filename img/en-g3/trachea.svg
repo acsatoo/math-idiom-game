@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ff"/>
+
+  <ellipse cx="100" cy="176" rx="56" ry="8" fill="#c7e8f7"/>
+  <!-- Soft pink lung hints at bottom left & right -->
+  <path d="M72 130 C44 134, 34 156, 38 170 L78 170 Z" fill="#ffb8c0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 130 C156 134, 166 156, 162 170 L122 170 Z" fill="#ffb8c0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner pink windpipe tube splitting into bronchi -->
+  <path d="M84 44 L116 44 L116 118 L146 148 L134 162 L100 132 L66 162 L54 148 L84 118 Z" fill="#ff8b94" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Larynx (voice box) at top -->
+  <path d="M78 30 C92 24, 108 24, 122 30 L118 52 C106 56, 94 56, 82 52 Z" fill="#d9f2ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="30" x2="100" y2="52" stroke="#9ad9f5" stroke-width="3" stroke-linecap="round"/>
+  <!-- C-shaped cartilage rings down the trachea -->
+  <rect x="81" y="60" width="38" height="9" rx="4.5" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="81" y="75" width="38" height="9" rx="4.5" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="81" y="90" width="38" height="9" rx="4.5" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="81" y="105" width="38" height="9" rx="4.5" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rings on bronchi -->
+  <rect x="65" y="128" width="22" height="8" rx="4" transform="rotate(-42 76 132)" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="113" y="128" width="22" height="8" rx="4" transform="rotate(42 124 132)" fill="#e6f7ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

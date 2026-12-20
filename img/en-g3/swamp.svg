@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f2ea"/>
+  <!-- Murky swamp water filling lower half -->
+  <rect x="16" y="116" width="168" height="64" rx="18" fill="#4d908e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cypress tree 1 standing IN water with flared buttress base -->
+  <path d="M 36 144 C 44 128 46 102 44 74 L 58 74 C 56 102 58 128 66 144 Z" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cypress tree 2 standing IN water -->
+  <path d="M 124 146 C 132 130 134 100 132 68 L 148 68 C 146 100 148 130 158 146 Z" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Leafy swamp canopies -->
+  <path d="M 20 78 C 18 50 42 36 60 44 C 76 38 92 54 84 74 C 76 84 26 84 20 78 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 74 C 98 46 124 30 144 40 C 166 34 184 52 176 74 C 164 82 110 82 102 74 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hanging Spanish moss drapes -->
+  <path d="M 30 78 Q 28 96 32 106 M 42 80 Q 40 98 44 108 M 74 78 Q 76 96 72 106" fill="none" stroke="#a7c957" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 114 76 Q 112 96 116 108 M 158 76 Q 160 96 156 108 M 170 76 Q 172 92 168 102" fill="none" stroke="#a7c957" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute alligator peeking out of swamp water -->
+  <ellipse cx="96" cy="156" rx="22" ry="8" fill="#70e000" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="148" r="5" fill="#70e000" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="148" r="5" fill="#70e000" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="148" r="2" fill="#3b2f4a"/>
+  <circle cx="98" cy="148" r="2" fill="#3b2f4a"/>
+  <!-- Swamp water ripples & lily pad -->
+  <ellipse cx="44" cy="162" rx="12" ry="5" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 164 Q 152 158 170 164" fill="none" stroke="#90e0ef" stroke-width="3" stroke-linecap="round"/>
+</svg>

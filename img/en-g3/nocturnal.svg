@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#312e59"/>
+  <!-- Twinkling stars & glowing crescent moon -->
+  <path d="M 152 34 A 24 24 0 1 0 172 68 A 18 18 0 1 1 152 34 Z" fill="#fff176" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44,36 47,44 55,44 49,49 51,57 44,52 37,57 39,49 33,44 41,44" fill="#fff59d"/>
+  <circle cx="88" cy="34" r="3" fill="#fff59d"/>
+  <circle cx="116" cy="52" r="2.5" fill="#fff59d"/>
+  <circle cx="34" cy="84" r="2.5" fill="#fff59d"/>
+  <!-- Flying bat in night sky -->
+  <path d="M 134 94 C 122 84 108 86 104 96 C 112 96 118 98 122 102 C 126 98 130 98 134 102 C 138 98 142 98 146 102 C 150 98 156 96 164 96 C 160 86 146 84 134 94 Z" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tree branch -->
+  <path d="M 18 156 Q 90 144 182 160" fill="none" stroke="#6d4c41" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 142 152 L 166 134" fill="none" stroke="#6d4c41" stroke-width="6" stroke-linecap="round"/>
+  <!-- Wide-awake Owl on branch -->
+  <!-- Owl body -->
+  <ellipse cx="82" cy="116" rx="30" ry="34" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="124" rx="18" ry="22" fill="#ffe0b2"/>
+  <path d="M 74 118 Q 78 122 82 118 Q 86 122 90 118" fill="none" stroke="#8d6e63" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 76 130 Q 82 134 88 130" fill="none" stroke="#8d6e63" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Ear tufts -->
+  <polygon points="56,92 52,72 70,84" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="108,92 112,72 94,84" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big bright nocturnal eyes -->
+  <circle cx="70" cy="96" r="13" fill="#fff59d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="96" r="13" fill="#fff59d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="96" r="6" fill="#3b2f4a"/>
+  <circle cx="94" cy="96" r="6" fill="#3b2f4a"/>
+  <circle cx="68" cy="94" r="2" fill="#ffffff"/>
+  <circle cx="92" cy="94" r="2" fill="#ffffff"/>
+  <!-- Beak & talons -->
+  <polygon points="78,102 86,102 82,110" fill="#ffb300" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 148 L 66 156 M 73 148 L 73 156 M 90 148 L 90 156 M 95 148 L 97 156" stroke="#ffb300" stroke-width="4" stroke-linecap="round"/>
+</svg>

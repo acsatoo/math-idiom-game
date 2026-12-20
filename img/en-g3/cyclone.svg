@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dfe7f2"/>
+  <!-- Ground horizon -->
+  <path d="M12 162 Q100 152 188 162 L188 184 Q188 192 178 192 L22 192 Q12 192 12 184 Z" fill="#8ac926" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dark storm clouds at top -->
+  <path d="M22 52 Q18 32 42 28 Q56 14 82 22 Q102 12 126 22 Q152 14 166 30 Q186 34 180 54 Q176 66 156 66 L44 66 Q24 66 22 52 Z" fill="#5c6b8a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swirling funnel column -->
+  <path d="M54 66 Q72 96 86 118 Q96 140 94 162 L106 162 Q108 136 120 114 Q134 90 146 66 Z" fill="#8d99ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Concentric spinning wind bands around funnel -->
+  <path d="M44 78 Q100 94 156 76" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 98 Q100 112 142 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M70 118 Q100 130 130 116" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M80 138 Q100 146 120 136" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Outer wind swirl arrows -->
+  <path d="M36 96 Q24 114 48 124" fill="none" stroke="#4ea8de" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="48,118 56,126 44,129" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 94 Q176 112 152 122" fill="none" stroke="#4ea8de" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="152,116 144,124 156,127" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swirling dust cloud at base & flying leaves -->
+  <ellipse cx="100" cy="164" rx="28" ry="8" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 142 Q54 134 58 142 Q52 148 46 142 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 134 Q156 128 160 136 Q152 142 148 134 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 78 L128 96 L138 96 L130 112" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

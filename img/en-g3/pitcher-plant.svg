@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+  <!-- Trailing vine & green leaf -->
+  <path d="M 38 28 Q 52 72 48 118 Q 48 158 76 168" fill="none" stroke="#40916c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 38 28 Q 52 72 48 118 Q 48 158 76 168" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 60 C 20 50 18 28 42 26 C 54 32 54 48 46 60 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pitcher body (crimson & lime green gradient feel via layered shapes) -->
+  <path d="M 76 168 C 68 152 68 122 80 76 L 132 76 C 142 122 138 158 110 172 C 94 178 82 174 76 168 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 134 C 78 156 88 172 108 170 C 128 164 134 140 132 114 Q 104 126 78 134 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Digestive liquid pool visible inside cutaway window -->
+  <ellipse cx="105" cy="144" rx="18" ry="12" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flared rolled peristome rim -->
+  <ellipse cx="106" cy="74" rx="30" ry="10" fill="#d62828" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="74" rx="20" ry="5" fill="#4a2c18"/>
+  <!-- Overhanging leafy hood / lid -->
+  <path d="M 88 68 C 76 40 112 26 134 42 C 142 52 126 62 112 64 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 58 Q 112 48 126 46" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Tiny bug perched on slippery rim -->
+  <circle cx="136" cy="66" r="4.5" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="60" rx="3" ry="4" fill="#caf0f8" stroke="#3b2f4a" stroke-width="1.5"/>
+</svg>

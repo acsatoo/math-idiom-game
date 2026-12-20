@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf2fb"/>
+  <ellipse cx="100" cy="174" rx="60" ry="7" fill="#ccd8ee"/>
+  <!-- Ornate gold picture frame -->
+  <rect x="38" y="24" width="124" height="146" rx="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="38" width="96" height="118" rx="4" fill="#a8dadc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Painted torso & jacket -->
+  <path d="M62 156 C64 128, 78 120, 100 120 C122 120, 136 128, 138 156 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88,120 100,134 112,120" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck & head -->
+  <rect x="92" y="106" width="16" height="16" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="86" r="24" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hair & stylish beret -->
+  <path d="M76 80 C76 62, 124 62, 124 80" fill="#6d4c41" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="104" cy="60" rx="28" ry="12" transform="rotate(-10 104 60)" fill="#457b9d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="106" y1="48" x2="108" y2="42" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Friendly painted face -->
+  <circle cx="91" cy="85" r="3" fill="#3b2f4a"/>
+  <circle cx="109" cy="85" r="3" fill="#3b2f4a"/>
+  <circle cx="85" cy="93" r="4" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="115" cy="93" r="4" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M93 96 Q100 102 107 96" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

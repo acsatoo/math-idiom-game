@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <!-- Cycle ring arrows (4 curved arcs clockwise) -->
+  <path d="M 74 42 Q 100 28 122 40" fill="none" stroke="#5e60ce" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="126,43 116,44 121,34" fill="#5e60ce"/>
+  <path d="M 158 76 Q 170 100 158 122" fill="none" stroke="#5e60ce" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="155,126 154,116 164,121" fill="#5e60ce"/>
+  <path d="M 124 158 Q 100 172 76 158" fill="none" stroke="#5e60ce" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="72,155 82,154 77,164" fill="#5e60ce"/>
+  <path d="M 42 124 Q 30 100 42 76" fill="none" stroke="#5e60ce" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="45,72 46,82 36,77" fill="#5e60ce"/>
+
+  <!-- Stage 1 (Top-Left): Leaf + Eggs -->
+  <path d="M 26 60 C 32 38 56 32 68 46 C 58 64 38 68 26 60 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="48" r="4.5" fill="#fff3b0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="50" r="4" fill="#fff3b0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2 (Top-Right): Caterpillar -->
+  <circle cx="132" cy="56" r="7" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="141" cy="54" r="7.5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="151" cy="54" r="7.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="161" cy="56" r="8" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="54" r="1.8" fill="#3b2f4a"/>
+  <path d="M 164 48 L 168 42 M 160 48 L 161 42" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Stage 3 (Bottom-Right): Chrysalis on twig -->
+  <path d="M 134 128 L 170 128" fill="none" stroke="#7f4f24" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 152 128 C 162 134 162 152 152 164 C 142 152 142 134 152 128 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="149" cy="140" r="1.8" fill="#ffd166"/>
+  <circle cx="155" cy="140" r="1.8" fill="#ffd166"/>
+
+  <!-- Stage 4 (Bottom-Left): Butterfly -->
+  <path d="M 48 144 C 30 126 24 142 38 152 C 26 156 30 172 48 156 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 144 C 70 126 76 142 62 152 C 74 156 70 172 52 156 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="150" rx="3.5" ry="12" fill="#3b2f4a"/>
+  <path d="M 49 138 L 44 130 M 51 138 L 56 130" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <ellipse cx="100" cy="174" rx="64" ry="8" fill="#f5d5dc"/>
+  <!-- Battery power source -->
+  <rect x="26" y="128" width="38" height="36" rx="7" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="26" y="128" width="15" height="36" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Wires from battery to coil -->
+  <path d="M36,128 L36,92 L72,92" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36,128 L36,92 L72,92" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56,128 L56,112 L134,112 L134,92" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56,128 L56,112 L134,112 L134,92" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iron bolt/nail core -->
+  <rect x="52" y="54" width="10" height="44" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="62,67 146,67 166,76 146,85 62,85" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Copper coil windings -->
+  <rect x="74" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="85" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="96" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="107" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="118" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="129" y="61" width="9" height="30" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Magnetic field waves -->
+  <path d="M150,48 Q174,48 174,76 Q174,104 150,104" fill="none" stroke="#b388eb" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- Attracted steel paperclips -->
+  <rect x="136" y="124" width="24" height="10" rx="5" transform="rotate(-32 148 129)" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="156" y="142" width="24" height="10" rx="5" transform="rotate(-58 168 147)" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="118" y="148" width="22" height="9" rx="4.5" transform="rotate(-15 129 152)" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

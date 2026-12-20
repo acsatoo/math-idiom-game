@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Ground vibration waves -->
+  <polyline points="20,174 36,168 48,178 62,168 74,176" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="126,174 140,168 152,178 166,168 180,176" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sturdy seismograph base & upright L-frame -->
+  <rect x="24" y="148" width="152" height="16" rx="5" fill="#6c757d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="42" width="14" height="106" rx="3" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="34" width="76" height="12" rx="4" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spring & heavy suspended pendulum weight -->
+  <polyline points="94,46 88,54 100,62 88,70 100,78 94,84" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="100" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pen arm reaching to rotating paper drum -->
+  <line x1="100" y1="100" x2="122" y2="108" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rotating cylindrical paper drum -->
+  <rect x="116" y="72" width="52" height="68" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="168" cy="106" rx="6" ry="34" fill="#e9ecef" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red jagged earthquake waveform recorded on paper -->
+  <polyline points="118,108 124,108 128,92 132,124 136,82 140,130 144,94 148,118 152,102 156,112 162,108" fill="none" stroke="#ff4d6d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drum stand -->
+  <rect x="136" y="140" width="12" height="8" fill="#495057" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

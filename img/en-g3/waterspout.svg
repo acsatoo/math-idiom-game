@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cde8f6"/>
+  <!-- Dark storm cloud overhead -->
+  <path d="M20 46 Q20 26 48 24 Q68 10 98 20 Q124 10 148 24 Q176 22 180 44 Q182 58 160 60 L40 60 Q20 60 20 46 Z" fill="#546e7a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ocean surface -->
+  <path d="M8 148 Q46 140 82 148 Q122 156 160 146 Q178 142 192 148 L192 182 Q192 192 180 192 L20 192 Q8 192 8 182 Z" fill="#118ab2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Funnel column of water connecting cloud and sea -->
+  <path d="M74 60 Q88 94 90 120 Q92 138 88 152 L112 152 Q108 136 112 116 Q116 90 130 60 Z" fill="#48cae4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner spiral water rings -->
+  <path d="M80 74 Q100 82 122 72" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 96 Q100 104 116 94" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 118 Q100 124 110 116" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Frothy spray collar at ocean surface -->
+  <path d="M68 150 Q76 136 90 144 Q100 132 110 144 Q124 136 132 150 Q116 158 100 156 Q84 158 68 150 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water spray droplets -->
+  <circle cx="62" cy="134" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="134" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="122" r="2.5" fill="#90e0ef"/>
+  <circle cx="128" cy="122" r="2.5" fill="#90e0ef"/>
+  <!-- Wave lines on sea -->
+  <path d="M26 172 Q46 164 66 172" fill="none" stroke="#90e0ef" stroke-width="3" stroke-linecap="round"/>
+  <path d="M134 174 Q154 166 174 174" fill="none" stroke="#90e0ef" stroke-width="3" stroke-linecap="round"/>
+</svg>

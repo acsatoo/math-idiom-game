@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e0"/>
+  <!-- Red stage curtains -->
+  <path d="M20 20 L180 20 L180 56 Q140 42 100 56 Q60 42 20 56 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Semicircular tiered stage -->
+  <path d="M22 150 C22 108, 178 108, 178 150 L178 172 L22 172 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 150 C40 120, 160 120, 160 150" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Back row: timpani & brass -->
+  <ellipse cx="100" cy="96" rx="14" ry="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 96 L88 112 L112 112 L114 96 Z" fill="#c68b59" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="92" r="8" fill="#2b2d42"/>
+  <path d="M52 114 C52 102, 76 102, 76 114 Z" fill="#2b2d42"/>
+  <circle cx="136" cy="92" r="8" fill="#2b2d42"/>
+  <path d="M124 114 C124 102, 148 102, 148 114 Z" fill="#2b2d42"/>
+  <!-- Brass horn shine -->
+  <polygon points="144,98 160,88 160,104" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front row: violinists & cellist -->
+  <circle cx="50" cy="126" r="8" fill="#2b2d42"/>
+  <path d="M38 148 C38 136, 62 136, 62 148 Z" fill="#2b2d42"/>
+  <ellipse cx="64" cy="134" rx="7" ry="10" transform="rotate(20 64 134)" fill="#b5651d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="126" r="8" fill="#2b2d42"/>
+  <path d="M138 148 C138 136, 162 136, 162 148 Z" fill="#2b2d42"/>
+  <ellipse cx="136" cy="134" rx="7" ry="10" transform="rotate(-20 136 134)" fill="#b5651d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Conductor in front center -->
+  <rect x="86" y="158" width="28" height="14" rx="3" fill="#9d0208" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="136" r="8" fill="#2b2d42"/>
+  <path d="M88 158 C88 146, 112 146, 112 158 Z" fill="#2b2d42"/>
+  <line x1="112" y1="146" x2="124" y2="128" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Floating music notes -->
+  <circle cx="42" cy="68" r="4" fill="#7209b7"/>
+  <line x1="46" y1="68" x2="46" y2="54" stroke="#7209b7" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="158" cy="68" r="4" fill="#3a86ff"/>
+  <line x1="162" y1="68" x2="162" y2="54" stroke="#3a86ff" stroke-width="3" stroke-linecap="round"/>
+</svg>

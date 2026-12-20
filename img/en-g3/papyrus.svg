@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaf3"/>
+  <ellipse cx="100" cy="168" rx="68" ry="9" fill="#d0ebd9"/>
+  <!-- Papyrus reeds behind/right -->
+  <line x1="158" y1="154" x2="158" y2="62" stroke="#40916c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M158 64 Q138 40 134 58 Q146 62 158 64 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 64 Q158 34 170 46 Q164 56 158 64 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 64 Q178 44 182 60 Q170 62 158 64 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scroll wooden rod ends -->
+  <rect x="26" y="48" width="12" height="106" rx="6" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="44" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="158" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Unrolled papyrus sheet -->
+  <path d="M38 56 H142 C152 56 152 146 142 146 H38 Z" fill="#fcefb4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right curled edge -->
+  <path d="M142 56 C134 56 134 146 142 146 C150 146 150 56 142 56 Z" fill="#ebd284" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Reed fiber texture lines -->
+  <line x1="48" y1="68" x2="128" y2="68" stroke="#e0c375" stroke-width="2" stroke-linecap="round"/>
+  <line x1="48" y1="134" x2="128" y2="134" stroke="#e0c375" stroke-width="2" stroke-linecap="round"/>
+  <!-- Picture illustration on scroll: Sun, Lotus & Water (NO text) -->
+  <circle cx="90" cy="88" r="10" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 114 L90 96 L106 114 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 122 L66 117 L74 122 L82 117 L90 122 L98 117 L106 122 L114 117 L122 122" fill="none" stroke="#3a86ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

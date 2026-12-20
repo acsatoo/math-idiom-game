@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5eb"/>
+  <path d="M14 166 Q100 156 186 166 L186 180 L14 180 Z" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trajectory arc -->
+  <path d="M150 56 Q166 28 182 32" fill="none" stroke="#4ea8de" stroke-width="3.5" stroke-dasharray="6,6" stroke-linecap="round"/>
+  <!-- Timber base sill & A-frame tower -->
+  <rect x="40" y="150" width="118" height="12" rx="4" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="56,150 96,64 106,64 138,150 124,150 100,84 70,150" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="126" x2="124" y2="126" stroke="#a47148" stroke-width="7" stroke-linecap="round"/>
+  <line x1="74" y1="126" x2="124" y2="126" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long pivoted throwing beam -->
+  <line x1="56" y1="88" x2="152" y2="48" stroke="#8d5b4c" stroke-width="8" stroke-linecap="round"/>
+  <line x1="56" y1="88" x2="152" y2="48" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pivot pin -->
+  <circle cx="101" cy="69" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy hanging counterweight box (left short arm) -->
+  <line x1="58" y1="88" x2="58" y2="108" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="40,108 76,108 82,138 34,138" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="122" x2="76" y2="122" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sling pouch & stone boulder (right long arm) -->
+  <path d="M152 48 Q166 72 156 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="100" r="10" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

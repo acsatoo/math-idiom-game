@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1d2d50"/>
+  <!-- Stars -->
+  <circle cx="172" cy="30" r="2.5" fill="#ffffff"/>
+  <circle cx="174" cy="168" r="2.5" fill="#ffffff"/>
+  <circle cx="86" cy="26" r="2" fill="#ffd166"/>
+  <!-- Sun on left -->
+  <circle cx="24" cy="100" r="26" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="100" r="16" fill="#ff9f1c"/>
+  <!-- Sunbeams hitting tilted Earth -->
+  <line x1="56" y1="68" x2="90" y2="68" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="88,63 96,68 88,73" fill="#ffd166"/>
+  <line x1="56" y1="96" x2="84" y2="96" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="82,91 90,96 82,101" fill="#ffd166"/>
+  <line x1="56" y1="124" x2="88" y2="124" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="86,119 94,124 86,129" fill="#ffd166"/>
+  <!-- Earth sphere: Left half sunlit, Right half night -->
+  <path d="M132 58 A42 42 0 0 0 132 142 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 58 A42 42 0 0 1 132 142 Z" fill="#1b3b6f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green land on sunlit northern side -->
+  <path d="M104 78 Q118 74 122 86 Q114 96 102 92 Z" fill="#8ac926"/>
+  <!-- Tilted axis leaning strongly TOWARD the Sun (top pole tilted left into full sunlight!) -->
+  <line x1="110" y1="42" x2="154" y2="158" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sunlit North Pole highlight dot -->
+  <circle cx="116" cy="58" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tilted Equator tilted toward sun -->
+  <line x1="92" y1="116" x2="172" y2="84" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <!-- Vertical day/night terminator showing North Pole in full day, South Pole in shadow -->
+  <line x1="132" y1="58" x2="132" y2="142" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 4"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Left & Right Multi-branched Antlers -->
+  <path d="M 84 88 C 66 72 52 54 44 26" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 84 88 C 66 72 52 54 44 26" fill="none" stroke="#d7ccc8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 68 72 C 74 52 72 38 68 28" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 68 72 C 74 52 72 38 68 28" fill="none" stroke="#d7ccc8" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 56 54 C 42 52 32 46 26 36" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 56 54 C 42 52 32 46 26 36" fill="none" stroke="#d7ccc8" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M 116 88 C 134 72 148 54 156 26" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 116 88 C 134 72 148 54 156 26" fill="none" stroke="#d7ccc8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 132 72 C 126 52 128 38 132 28" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 132 72 C 126 52 128 38 132 28" fill="none" stroke="#d7ccc8" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 144 54 C 158 52 168 46 174 36" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 144 54 C 158 52 168 46 174 36" fill="none" stroke="#d7ccc8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Deer neck -->
+  <path d="M 74 142 L 66 184 L 134 184 L 126 142 Z" fill="#c88a55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 150 L 100 184 L 112 150 Z" fill="#fff3e0"/>
+  <!-- Deer ears -->
+  <ellipse cx="64" cy="100" rx="14" ry="7" transform="rotate(-24 64 100)" fill="#c88a55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="100" rx="14" ry="7" transform="rotate(24 136 100)" fill="#c88a55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deer head -->
+  <path d="M 74 96 C 74 82 126 82 126 96 C 126 116 116 138 106 148 C 102 152 98 152 94 148 C 84 138 74 116 74 96 Z" fill="#d99b66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes & nose -->
+  <circle cx="86" cy="112" r="3.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="112" r="3.5" fill="#3b2f4a"/>
+  <ellipse cx="100" cy="142" rx="7" ry="5" fill="#3b2f4a"/>
+</svg>

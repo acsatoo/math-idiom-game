@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8f5"/>
+  <!-- Outer bean membrane -->
+  <ellipse cx="100" cy="106" rx="76" ry="52" transform="rotate(-12 100 106)" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner membrane & stroma -->
+  <ellipse cx="100" cy="106" rx="64" ry="40" transform="rotate(-12 100 106)" fill="#b7e4c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stroma lamellae bridges -->
+  <path d="M 52 110 L 148 94 M 62 122 L 138 108" fill="none" stroke="#40916c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Granum stack 1 (left) -->
+  <ellipse cx="64" cy="116" rx="14" ry="5" fill="#1b4332" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="109" rx="14" ry="5" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="102" rx="14" ry="5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="95" rx="14" ry="5" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Granum stack 2 (center) -->
+  <ellipse cx="100" cy="114" rx="15" ry="5" fill="#1b4332" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="107" rx="15" ry="5" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="100" rx="15" ry="5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="93" rx="15" ry="5" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="86" rx="15" ry="5" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Granum stack 3 (right) -->
+  <ellipse cx="136" cy="104" rx="14" ry="5" fill="#1b4332" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="97" rx="14" ry="5" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="90" rx="14" ry="5" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sunlight arrow entering chloroplast -->
+  <circle cx="34" cy="34" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 46 L 76 74" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="81,79 70,76 78,68" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

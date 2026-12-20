@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f4ff"/>
+  <rect x="16" y="20" width="168" height="160" rx="24" fill="#38b6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water waves above and below narrow strip -->
+  <path d="M 74 52 Q 90 46 106 52 Q 118 56 128 52" fill="none" stroke="#90e0ef" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 78 70 Q 94 64 110 70" fill="none" stroke="#90e0ef" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 72 136 Q 90 130 108 136 Q 120 140 130 136" fill="none" stroke="#90e0ef" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 80 156 Q 98 150 116 156" fill="none" stroke="#90e0ef" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sandy coast outline connecting two big landmasses via narrow bridge -->
+  <path d="M 16 28 L 62 28 C 72 48 66 84 82 88 L 118 88 C 134 84 128 48 138 28 L 184 28 L 184 172 L 138 172 C 128 152 134 116 118 112 L 82 112 C 66 116 72 152 62 172 L 16 172 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green landmasses + narrow isthmus neck -->
+  <path d="M 16 34 L 54 34 C 62 56 58 90 78 94 L 122 94 C 142 90 138 56 146 34 L 184 34 L 184 166 L 146 166 C 138 144 142 110 122 106 L 78 106 C 58 110 62 144 54 166 L 16 166 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trail across narrow isthmus -->
+  <path d="M 48 100 Q 100 96 152 100" fill="none" stroke="#f4d58d" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <!-- Hills and trees on left & right landmasses -->
+  <circle cx="38" cy="64" r="12" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="134" r="11" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="68" r="11" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="136" r="12" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

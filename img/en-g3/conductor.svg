@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede7f6"/>
+  <!-- Spotlight rays -->
+  <polygon points="100,16 34,174 166,174" fill="#fff9c4" opacity="0.65"/>
+  <!-- Podium -->
+  <rect x="54" y="156" width="92" height="18" rx="4" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Music stand -->
+  <line x1="100" y1="118" x2="100" y2="156" stroke="#3b2f4a" stroke-width="4"/>
+  <polygon points="72,96 128,96 122,120 78,120" fill="#4a4e69" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="98" width="44" height="16" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Conductor figure in tuxedo -->
+  <path d="M84 156 L84 128 L76 146 L94 146 L100 132 L106 146 L124 146 L116 128 L116 156 Z" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 88 C78 76, 122 76, 122 88 L118 128 L82 128 Z" fill="#2b2d42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White collar & bowtie -->
+  <polygon points="92,82 100,90 108,82" fill="#ffffff"/>
+  <!-- Head -->
+  <circle cx="100" cy="62" r="16" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 58 C84 42, 116 42, 116 58 Q100 50 84 58 Z" fill="#3b2f4a"/>
+  <!-- Raised arms + baton -->
+  <path d="M80 86 L48 64" stroke="#2b2d42" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="46" cy="62" r="5" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 86 L148 60" stroke="#2b2d42" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="150" cy="58" r="5" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="152" y1="56" x2="176" y2="28" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="152" y1="56" x2="176" y2="28" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Beat motion arc -->
+  <path d="M158 26 Q178 24 180 42" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+</svg>

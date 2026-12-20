@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e6"/>
+  <ellipse cx="100" cy="166" rx="76" ry="12" fill="#e6ccb2"/>
+  <!-- Inner back wall & arena rim -->
+  <path d="M36 92 C36 62 164 62 164 92 L164 134 C164 150 36 150 36 134 Z" fill="#c98f56" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="128" rx="54" ry="16" fill="#ffe5b4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer curved stepped facade (broken high on left, lower on right) -->
+  <path d="M24 62 C55 48 92 48 122 52 L122 72 L152 72 L152 92 L176 92 L176 146 C176 168 24 168 24 146 Z" fill="#f3c68f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Horizontal cornice bands -->
+  <path d="M24 90 C60 100 124 100 176 92" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 120 C60 130 140 130 176 120" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top row arches -->
+  <path d="M34 86 V70 A7 7 0 0 1 48 70 V86 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 88 V72 A7 7 0 0 1 72 72 V88 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 90 V74 A7 7 0 0 1 98 74 V90 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 90 V74 A6 6 0 0 1 120 74 V90 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle row arches -->
+  <path d="M34 116 V100 A7 7 0 0 1 48 100 V116 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 119 V103 A7 7 0 0 1 72 103 V119 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 121 V105 A7 7 0 0 1 98 105 V121 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 121 V105 A7 7 0 0 1 124 105 V121 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 119 V103 A7 7 0 0 1 150 103 V119 Z" fill="#5e496e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom row arches -->
+  <path d="M34 148 V132 A7 7 0 0 1 48 132 V148 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 152 V136 A7 7 0 0 1 72 136 V152 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 155 V139 A7 7 0 0 1 98 139 V155 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 155 V139 A7 7 0 0 1 124 139 V155 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 152 V136 A7 7 0 0 1 150 136 V152 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 148 V132 A6 6 0 0 1 168 132 V148 Z" fill="#4a3b5c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

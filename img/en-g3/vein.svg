@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+
+  <!-- Thin-walled cobalt-blue vein vertical cutaway -->
+  <path d="M68 172 L68 100 L38 50 L62 36 L98 92 L134 36 L158 50 L128 100 L128 172 Z" fill="#8cb4ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner deep blue channel -->
+  <path d="M77 170 L77 98 L46 46 L59 39 L98 102 L137 39 L150 46 L119 98 L119 170 Z" fill="#3a6be0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- One-way vein valves (V-shaped pocket flaps) -->
+  <path d="M77 148 Q91 140 96 126" fill="none" stroke="#dce8ff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M119 148 Q105 140 100 126" fill="none" stroke="#dce8ff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M77 148 Q91 140 96 126" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M119 148 Q105 140 100 126" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top openings -->
+  <ellipse cx="98" cy="172" rx="30" ry="7" fill="#6d9eff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="172" rx="20" ry="4" fill="#2348a8"/>
+  <ellipse cx="50" cy="43" rx="14" ry="6" transform="rotate(-30 50 43)" fill="#6d9eff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="146" cy="43" rx="14" ry="6" transform="rotate(30 146 43)" fill="#6d9eff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Blood cells moving upward through valve -->
+  <ellipse cx="98" cy="154" rx="8" ry="5.5" fill="#d94862" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="116" rx="8" ry="5.5" fill="#d94862" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="78" rx="7.5" ry="5" transform="rotate(-55 75 78)" fill="#d94862" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="74" rx="7.5" ry="5" transform="rotate(55 122 74)" fill="#d94862" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upward flow chevron -->
+  <path d="M91 139 L98 131 L105 139" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Soft flower petals pulled open -->
+  <path d="M 100 176 C 46 164 26 112 46 72 C 66 94 80 134 100 176 Z" fill="#f4acb7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 176 C 154 164 174 112 154 72 C 134 94 120 134 100 176 Z" fill="#f4acb7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stem below -->
+  <path d="M 100 170 L 100 186" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central Pistil: Stigma + Style + Swollen Ovary -->
+  <path d="M 80 46 Q 100 36 120 46 Q 124 58 108 62 L 108 118 C 128 124 134 156 114 168 L 86 168 C 66 156 72 124 92 118 L 92 62 Q 76 58 80 46 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cutaway inside Ovary showing Ovules -->
+  <ellipse cx="100" cy="144" rx="18" ry="20" fill="#d8f3dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="136" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="136" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="150" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="150" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sticky stigma cushion & pollen grains landing on top -->
+  <ellipse cx="100" cy="46" rx="18" ry="7" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="36" r="4" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="38" r="3.5" fill="#fb8500" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dotted pollen tube going down style -->
+  <path d="M 100 54 L 100 124" fill="none" stroke="#ff7b00" stroke-width="2.5" stroke-dasharray="4 4"/>
+</svg>

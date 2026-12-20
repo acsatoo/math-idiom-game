@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+  <!-- Soft stone slab -->
+  <path d="M 30 56 L 86 28 L 160 40 L 176 112 L 146 170 L 48 168 L 24 114 Z" fill="#d7ccc8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fossilized coiled Ammonite shell -->
+  <circle cx="102" cy="102" r="52" fill="#ffcc80" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribbed fossil ridges radiating around spiral -->
+  <line x1="102" y1="50" x2="102" y2="74" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128" y1="56" x2="116" y2="78" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="146" y1="76" x2="126" y2="88" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="154" y1="102" x2="128" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="146" y1="128" x2="126" y2="116" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128" y1="146" x2="116" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="102" y1="154" x2="102" y2="128" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="76" y1="146" x2="88" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="128" x2="78" y2="116" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="50" y1="102" x2="74" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="76" x2="78" y2="88" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="76" y1="56" x2="88" y2="78" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner spiral suture curve -->
+  <path d="M 102 102 m -34 0 a 34 34 0 1 0 68 0 a 26 26 0 1 0 -52 0 a 16 16 0 1 0 32 0 a 8 8 0 1 0 -16 0" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stone highlight -->
+  <circle cx="102" cy="102" r="5" fill="#ffb74d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

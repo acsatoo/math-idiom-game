@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef1ff"/>
+
+  <!-- Dendrite branches on left -->
+  <path d="M58 76 L34 54 M44 63 L48 44 M34 54 L22 58" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 88 L26 88 M38 88 L28 74" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 102 L34 126 M44 116 L46 136 M34 126 L22 122" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 68 L74 42 M73 52 L88 42" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 112 L68 140 M69 128 L84 140" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Long Axon wire -->
+  <path d="M84 92 Q118 96 146 112" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 92 Q118 96 146 112" fill="none" stroke="#b388eb" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Axon terminals on right -->
+  <path d="M146 112 L168 94 M160 100 L174 108" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 112 L172 122" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 112 L164 142 M156 128 L148 146" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing synapse sparks -->
+  <circle cx="172" cy="92" r="4.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="176" cy="123" r="4.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="144" r="4.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Myelin sheath segments along axon -->
+  <rect x="92" y="85" width="16" height="14" rx="7" transform="rotate(8 100 92)" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="89" width="16" height="14" rx="7" transform="rotate(14 120 96)" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="131" y="96" width="16" height="14" rx="7" transform="rotate(24 139 103)" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Star-shaped Soma (cell body) -->
+  <path d="M68 64 C78 72, 86 76, 94 84 C88 94, 88 100, 82 110 C72 108, 66 114, 58 112 C58 100, 52 94, 48 86 C56 80, 62 72, 68 64 Z" fill="#9b5de5" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nucleus -->
+  <circle cx="70" cy="89" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="89" r="4" fill="#ff6b6b"/>
+
+</svg>

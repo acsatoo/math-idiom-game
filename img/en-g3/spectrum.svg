@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9eb"/>
+  <ellipse cx="100" cy="172" rx="64" ry="8" fill="#f3e5c7"/>
+  <!-- Spectrum color bar -->
+  <rect x="24" y="34" width="26" height="44" fill="#ff6b6b"/>
+  <rect x="50" y="34" width="25" height="44" fill="#ff9f1c"/>
+  <rect x="75" y="34" width="25" height="44" fill="#ffd166"/>
+  <rect x="100" y="34" width="25" height="44" fill="#6bcb77"/>
+  <rect x="125" y="34" width="25" height="44" fill="#45b7d1"/>
+  <rect x="150" y="34" width="26" height="44" fill="#b388eb"/>
+  <rect x="24" y="34" width="152" height="44" rx="10" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Long red wavelength -->
+  <path d="M26,102 Q45,86 64,102 T102,102 T140,102 T174,102" fill="none" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M26,102 Q45,86 64,102 T102,102 T140,102 T174,102" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Medium green wavelength -->
+  <path d="M26,128 Q38,112 50,128 T74,128 T98,128 T122,128 T146,128 T170,128" fill="none" stroke="#6bcb77" stroke-width="6" stroke-linecap="round"/>
+  <path d="M26,128 Q38,112 50,128 T74,128 T98,128 T122,128 T146,128 T170,128" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Short violet wavelength -->
+  <path d="M26,154 Q32,140 38,154 T50,154 T62,154 T74,154 T86,154 T98,154 T110,154 T122,154 T134,154 T146,154 T158,154 T170,154" fill="none" stroke="#b388eb" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M26,154 Q32,140 38,154 T50,154 T62,154 T74,154 T86,154 T98,154 T110,154 T122,154 T134,154 T146,154 T158,154 T170,154" fill="none" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

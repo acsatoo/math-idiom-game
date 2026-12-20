@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfbff"/>
+  <ellipse cx="100" cy="174" rx="58" ry="8" fill="#cdeef7"/>
+  <!-- Outer turbine housing ring -->
+  <circle cx="100" cy="100" r="64" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="52" fill="#3b2f4a"/>
+  <!-- Housing bolts -->
+  <circle cx="100" cy="42" r="3" fill="#e2e8f0"/>
+  <circle cx="158" cy="100" r="3" fill="#e2e8f0"/>
+  <circle cx="100" cy="158" r="3" fill="#e2e8f0"/>
+  <circle cx="42" cy="100" r="3" fill="#e2e8f0"/>
+  <!-- Curved turbine rotor blades -->
+  <g transform="translate(100 100)">
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(45)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(90)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(135)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(180)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(225)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(270)"/>
+    <path d="M0,-14 Q20,-22 14,-50 Q2,-50 -6,-20 Z" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round" transform="rotate(315)"/>
+  </g>
+  <!-- Central nose cone hub -->
+  <circle cx="100" cy="100" r="17" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Airflow spin arrows -->
+  <path d="M26,70 A76,76 0 0,1 66,28" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="75,24 61,23 67,35" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M174,130 A76,76 0 0,1 134,172" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="125,176 139,177 133,165" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

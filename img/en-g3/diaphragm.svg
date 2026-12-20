@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+
+  <!-- Trachea -->
+  <rect x="92" y="24" width="16" height="38" rx="4" fill="#a8e6ef" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lungs resting above the dome -->
+  <path d="M88 46 C58 46, 38 78, 40 120 C58 106, 78 100, 92 100 L92 52 Z" fill="#ff99a4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 46 C142 46, 162 78, 160 120 C142 106, 122 100, 108 100 L108 52 Z" fill="#ff99a4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Prominent dome-shaped Diaphragm muscle sheet -->
+  <path d="M32 134 C54 98, 146 98, 168 134 L162 148 C138 118, 62 118, 38 148 Z" fill="#ff5263" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Muscle fiber lines along dome -->
+  <path d="M46 134 C72 112, 128 112, 154 134" fill="none" stroke="#ffb3ba" stroke-width="3" stroke-linecap="round"/>
+  <!-- Up/Down contraction motion arrows below diaphragm -->
+  <path d="M100 138 L100 172" fill="none" stroke="#4ecdc4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M92 146 L100 136 L108 146" fill="none" stroke="#4ecdc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 164 L100 174 L108 164" fill="none" stroke="#4ecdc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 152 L54 166" fill="none" stroke="#4ecdc4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M138 152 L146 166" fill="none" stroke="#4ecdc4" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

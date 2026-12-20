@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e5"/>
+  <!-- Courtyard arched roof base -->
+  <rect x="34" y="144" width="132" height="32" rx="4" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 176 V158 A10 10 0 0 1 72 158 V176 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 176 V158 A10 10 0 0 1 148 158 V176 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slender sandstone minaret shaft -->
+  <rect x="82" y="64" width="36" height="92" fill="#f7e1b5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Turquoise decorative tile bands -->
+  <rect x="82" y="114" width="36" height="10" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="138" width="36" height="10" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Corbelled balcony (sherefe) -->
+  <polygon points="72,64 128,64 122,74 78,74" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="54" width="60" height="10" rx="2" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper lantern tier -->
+  <rect x="88" y="36" width="24" height="18" fill="#f7e1b5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="40" width="8" height="12" rx="4" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointed dome & crescent finial -->
+  <path d="M84 36 Q100 14 116 36 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="20" x2="100" y2="12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 10 A5 5 0 1 0 104 18 A4 4 0 1 1 104 10 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

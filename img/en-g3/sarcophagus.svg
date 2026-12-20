@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3efff"/>
+  <ellipse cx="100" cy="174" rx="50" ry="8" fill="#ded6f2"/>
+  <!-- Stone base plinth -->
+  <rect x="64" y="162" width="72" height="12" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden mummy-shaped sarcophagus body -->
+  <path d="M100 24 C122 24 134 42 134 62 C134 74 128 84 126 96 L120 162 H80 L74 96 C72 84 66 74 66 62 C66 42 78 24 100 24 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blue nemes headdress & stripes -->
+  <path d="M100 24 C120 24 130 40 130 58 L120 72 H80 L70 58 C70 40 80 24 100 24 Z" fill="#3a86ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="73" y1="46" x2="84" y2="46" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <line x1="116" y1="46" x2="127" y2="46" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <!-- Golden face mask -->
+  <ellipse cx="100" cy="52" rx="14" ry="17" fill="#ffe08a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="49" r="2" fill="#3b2f4a"/>
+  <circle cx="106" cy="49" r="2" fill="#3b2f4a"/>
+  <path d="M96 58 Q100 61 104 58" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="97" y="68" width="6" height="12" rx="2" fill="#3a86ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Broad beaded collar -->
+  <path d="M76 80 Q100 96 124 80" fill="none" stroke="#4ecdc4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M78 88 Q100 104 122 88" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Winged chest emblem -->
+  <path d="M78 112 L94 116 L94 124 L78 122 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 112 L106 116 L106 124 L122 122 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="119" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower decorative horizontal bands -->
+  <line x1="80" y1="138" x2="120" y2="138" stroke="#3a86ff" stroke-width="4"/>
+  <line x1="81" y1="150" x2="119" y2="150" stroke="#4ecdc4" stroke-width="4"/>
+</svg>

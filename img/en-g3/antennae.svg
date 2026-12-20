@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce4ec"/>
+  <!-- Soft pastel glow circle highlighting the antennae! -->
+  <circle cx="100" cy="66" r="50" fill="#fff9c4" stroke="#fbc02d" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Butterfly wings peeking behind -->
+  <path d="M 86 130 C 44 104 22 126 32 158 C 40 178 72 174 88 156 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 130 C 156 104 178 126 168 158 C 160 178 128 174 112 156 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="146" r="8" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="146" r="8" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Insect thorax & abdomen -->
+  <ellipse cx="100" cy="154" rx="14" ry="26" fill="#5d4037" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="116" r="22" fill="#6d4c41" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large compound eyes -->
+  <ellipse cx="82" cy="114" rx="9" ry="12" fill="#29b6f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="114" rx="9" ry="12" fill="#29b6f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coiled proboscis -->
+  <path d="M 100 132 C 100 144 112 144 110 136" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Prominent long segmented/clubbed antennae! -->
+  <path d="M 92 98 C 82 68 68 46 52 38" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 92 98 C 82 68 68 46 52 38" fill="none" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="48" cy="36" rx="7" ry="5" transform="rotate(-30 48 36)" fill="#ffb300" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 108 98 C 118 68 132 46 148 38" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 108 98 C 118 68 132 46 148 38" fill="none" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="152" cy="36" rx="7" ry="5" transform="rotate(30 152 36)" fill="#ffb300" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sensory signal arcs around antenna tips -->
+  <path d="M 38 26 Q 32 34 38 44" fill="none" stroke="#ec407a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 162 26 Q 168 34 162 44" fill="none" stroke="#ec407a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

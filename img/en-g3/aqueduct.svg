@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <path d="M0 154 Q50 136 105 152 Q155 166 200 146 L200 176 Q140 198 60 198 L0 198 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 174 Q65 160 120 174 Q165 186 200 170 L200 200 L0 200 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Lower stone tier -->
+  <path d="M22 104 H178 V164 H158 V136 A14 14 0 0 0 130 136 V164 H114 V136 A14 14 0 0 0 86 136 V164 H70 V136 A14 14 0 0 0 42 136 V164 H22 Z" fill="#e9b872" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mid stone ledge -->
+  <rect x="18" y="96" width="164" height="10" rx="3" fill="#d99b52" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper stone tier with 5 arches -->
+  <path d="M22 56 H178 V96 H166 V78 A8 8 0 0 0 150 78 V96 H138 V78 A8 8 0 0 0 122 78 V96 H110 V78 A8 8 0 0 0 94 78 V96 H82 V78 A8 8 0 0 0 66 78 V96 H54 V78 A8 8 0 0 0 38 78 V96 H22 Z" fill="#f4cb89" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water channel at top -->
+  <rect x="16" y="44" width="168" height="14" rx="4" fill="#d99b52" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="18" y="38" width="164" height="8" rx="3" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water flow ripples & splash -->
+  <line x1="34" y1="42" x2="62" y2="42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="88" y1="42" x2="118" y2="42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="138" y1="42" x2="164" y2="42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M180 42 Q190 48 188 64" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="187" cy="72" r="3" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="30" y1="112" x2="50" y2="112" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="130" y1="112" x2="152" y2="112" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

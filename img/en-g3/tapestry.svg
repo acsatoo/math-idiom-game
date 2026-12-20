@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5f0ff"/>
+  <ellipse cx="100" cy="176" rx="54" ry="6" fill="#dfd3f5"/>
+  <!-- Hanging cord -->
+  <polyline points="48,44 100,20 152,44" fill="none" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="20" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Woven tapestry cloth -->
+  <polygon points="48,44 152,44 152,150 135,160 118,150 100,160 82,150 65,160 48,150" fill="#264653" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner border -->
+  <rect x="58" y="54" width="84" height="86" rx="4" fill="#e9c46a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="60" width="72" height="74" fill="#3a86ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Woven castle & sun motif -->
+  <circle cx="118" cy="76" r="10" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 114 Q86 100 106 112 Q122 102 136 114 L136 134 L64 134 Z" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="88" width="28" height="32" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="75,88 92,70 109,88" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 120 L88 108 C88 104, 96 104, 96 108 L96 120 Z" fill="#264653"/>
+  <!-- Wooden rod & finials -->
+  <rect x="34" y="38" width="132" height="10" rx="5" fill="#b5651d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="43" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="168" cy="43" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom tassels -->
+  <line x1="65" y1="160" x2="65" y2="172" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="160" x2="100" y2="172" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+  <line x1="135" y1="160" x2="135" y2="172" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#d9e4fa"/>
+  <!-- Orbits (soft glow + crisp outline) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="100" cy="100" rx="68" ry="26" stroke="#b9d6ff" stroke-width="7"/>
+    <ellipse cx="100" cy="100" rx="68" ry="26" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="100" cy="100" rx="68" ry="26" transform="rotate(60 100 100)" stroke="#b9d6ff" stroke-width="7"/>
+    <ellipse cx="100" cy="100" rx="68" ry="26" transform="rotate(60 100 100)" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="100" cy="100" rx="68" ry="26" transform="rotate(-60 100 100)" stroke="#b9d6ff" stroke-width="7"/>
+    <ellipse cx="100" cy="100" rx="68" ry="26" transform="rotate(-60 100 100)" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Nucleus cluster -->
+  <circle cx="91" cy="92" r="9.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="109" cy="92" r="9.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="91" cy="108" r="9.5" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="109" cy="108" r="9.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="86" r="8.5" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="113" r="8.5" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="10" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="97" cy="96" r="2.8" fill="#ffffff"/>
+  <!-- Electrons -->
+  <circle cx="163" cy="110" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="160" cy="107" r="2.5" fill="#ffffff"/>
+  <circle cx="66" cy="41" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="63" cy="38" r="2.5" fill="#ffffff"/>
+  <circle cx="66" cy="159" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="63" cy="156" r="2.5" fill="#ffffff"/>
+</svg>

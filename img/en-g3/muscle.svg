@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6eb"/>
+
+  <ellipse cx="100" cy="176" rx="56" ry="8" fill="#f3dfc6"/>
+  <!-- Flexed arm silhouette -->
+  <path d="M36 112 C32 132, 45 152, 74 152 L134 150 C152 149, 160 135, 155 119 L144 82 C148 76, 153 66, 146 58 C139 51, 127 56, 124 66 L124 106 L94 114 C80 100, 44 94, 36 112 Z" fill="#ffd2b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cutaway / prominent bicep muscle belly -->
+  <path d="M52 114 C64 82, 108 82, 120 112 C110 134, 68 136, 52 114 Z" fill="#ff5c6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Muscle fiber striations -->
+  <path d="M62 110 C75 96, 98 96, 111 110" fill="none" stroke="#c92a3b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M60 116 C75 107, 98 107, 112 116" fill="none" stroke="#c92a3b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M66 122 C79 118, 95 118, 107 122" fill="none" stroke="#c92a3b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M72 99 C82 94, 93 94, 102 99" fill="none" stroke="#ff9aa2" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- White tendons at both ends of muscle -->
+  <path d="M44 118 C49 110, 56 110, 60 116 C55 121, 48 122, 44 118 Z" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 114 C120 110, 127 112, 130 119 C124 123, 117 121, 114 114 Z" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flex motion lines above bicep -->
+  <path d="M68 74 L63 63" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M86 70 L86 57" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M104 74 L109 63" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

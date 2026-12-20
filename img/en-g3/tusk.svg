@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Soft savanna ground -->
+  <ellipse cx="100" cy="176" rx="68" ry="10" fill="#c8e6c9"/>
+  <!-- Large Elephant Ears -->
+  <path d="M 64 56 C 26 48 16 96 34 126 C 48 144 68 132 72 108 Z" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 56 C 174 48 184 96 166 126 C 152 144 132 132 128 108 Z" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 68 C 36 66 32 98 44 116" fill="none" stroke="#cfd8dc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 144 68 C 164 66 168 98 156 116" fill="none" stroke="#cfd8dc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Elephant Head & Trunk -->
+  <path d="M 60 76 C 60 40 140 40 140 76 C 140 100 128 118 112 126 C 110 144 114 156 124 162 C 130 166 124 176 112 172 C 94 164 88 144 88 126 C 72 118 60 100 60 76 Z" fill="#b0bec5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wrinkles on trunk -->
+  <path d="M 94 128 Q 100 130 106 128 M 94 140 Q 100 142 106 140" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="82" r="4" fill="#3b2f4a"/>
+  <circle cx="120" cy="82" r="4" fill="#3b2f4a"/>
+  <circle cx="79" cy="80.5" r="1.4" fill="#ffffff"/>
+  <circle cx="119" cy="80.5" r="1.4" fill="#ffffff"/>
+  <!-- Two Prominent Curved Ivory Tusks! -->
+  <path d="M 80 110 C 66 128 48 148 34 140 C 46 160 76 154 88 122 Z" fill="#fffde7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 110 C 134 128 152 148 166 140 C 154 160 124 154 112 122 Z" fill="#fffde7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ivory shine lines -->
+  <path d="M 74 128 C 66 138 56 144 46 144" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 126 128 C 134 138 144 144 154 144" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

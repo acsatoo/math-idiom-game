@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede7f6"/>
+  <!-- Delicate web in background -->
+  <g stroke="#c5cae9" stroke-width="2" fill="none">
+    <line x1="20" y1="20" x2="180" y2="180"/>
+    <line x1="180" y1="20" x2="20" y2="180"/>
+    <line x1="100" y1="12" x2="100" y2="188"/>
+    <line x1="12" y1="100" x2="188" y2="100"/>
+    <circle cx="100" cy="100" r="36"/>
+    <circle cx="100" cy="100" r="64"/>
+    <circle cx="100" cy="100" r="88"/>
+  </g>
+  <!-- 8 Jointed Spider Legs (4 left, 4 right) -->
+  <path d="M 82 106 L 54 78 L 32 94" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 112 L 46 98 L 24 120" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 120 L 48 128 L 30 154" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 126 L 62 152 L 50 176" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 106 L 146 78 L 168 94" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 112 L 154 98 L 176 120" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 120 L 152 128 L 170 154" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 126 L 138 152 L 150 176" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Abdomen (back segment) -->
+  <ellipse cx="100" cy="76" rx="28" ry="30" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pattern on abdomen -->
+  <path d="M 92 64 L 100 54 L 108 64 L 100 76 Z" fill="#ffb74d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="84" r="4" fill="#ffb74d"/>
+  <!-- Cephalothorax (front segment) -->
+  <ellipse cx="100" cy="116" rx="20" ry="18" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chelicerae / pedipalps -->
+  <path d="M 90 132 Q 86 142 92 144" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 132 Q 114 142 108 144" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Multiple spider eyes! -->
+  <circle cx="93" cy="122" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="107" cy="122" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93" cy="122" r="1.8" fill="#3b2f4a"/>
+  <circle cx="107" cy="122" r="1.8" fill="#3b2f4a"/>
+  <circle cx="85" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="115" cy="118" r="2.2" fill="#ffffff"/>
+  <circle cx="88" cy="112" r="1.8" fill="#ffffff"/>
+  <circle cx="112" cy="112" r="1.8" fill="#ffffff"/>
+</svg>

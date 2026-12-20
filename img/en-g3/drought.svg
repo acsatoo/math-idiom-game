@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffefd6"/>
+  <!-- Blazing hot sun -->
+  <circle cx="148" cy="46" r="22" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="46" r="14" fill="#ffd166"/>
+  <line x1="148" y1="14" x2="148" y2="20" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="178" y1="46" x2="184" y2="46" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="126" y1="24" x2="130" y2="28" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="170" y1="24" x2="166" y2="28" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="126" y1="68" x2="130" y2="64" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="170" y1="68" x2="166" y2="64" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Heat shimmer waves -->
+  <path d="M26 76 Q38 68 50 76 Q62 84 74 76" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M114 90 Q126 82 138 90 Q150 98 162 90" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Distant dry hills -->
+  <path d="M8 126 Q54 104 106 120 Q150 108 192 126 L192 140 L8 140 Z" fill="#e9b872" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cracked parched earth foreground -->
+  <path d="M8 134 L192 134 L192 180 Q192 192 178 192 L22 192 Q8 192 8 180 Z" fill="#d48c46" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mud cracks -->
+  <polyline points="28,142 52,154 44,174 62,188" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="52,154 84,150 102,168 92,188" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="102,168 136,162 152,184" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="122,138 144,148 176,144" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="144" y1="148" x2="136" y2="162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Leafless dead tree -->
+  <path d="M64 138 L64 96 Q64 82 48 70 M64 104 Q76 92 86 82 M64 86 Q68 72 62 62" fill="none" stroke="#6c4631" stroke-width="5" stroke-linecap="round"/>
+  <!-- Wilting dry grass tuft -->
+  <path d="M156 134 Q150 120 144 126 M156 134 Q162 118 168 126" fill="none" stroke="#8d6e42" stroke-width="3" stroke-linecap="round"/>
+</svg>

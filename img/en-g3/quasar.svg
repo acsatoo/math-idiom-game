@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#120d31"/>
+  <!-- Background stars -->
+  <circle cx="26" cy="36" r="2.5" fill="#ffffff"/>
+  <circle cx="174" cy="40" r="2.5" fill="#ffffff"/>
+  <circle cx="30" cy="166" r="2.5" fill="#ffd166"/>
+  <circle cx="168" cy="162" r="2.5" fill="#72efdd"/>
+  <!-- Two huge relativistic energy jets blasting from poles -->
+  <polygon points="94,96 82,16 118,16 106,96" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="94,104 82,184 118,184 106,104" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="18" x2="100" y2="182" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Swirling outer fiery accretion disk -->
+  <ellipse cx="100" cy="100" rx="74" ry="22" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="100" rx="54" ry="15" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="100" rx="34" ry="9" fill="#fff3b0"/>
+  <!-- Supermassive black hole core -->
+  <circle cx="100" cy="100" r="14" fill="#0b090a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing front arc of disk wrapping over black hole -->
+  <path d="M46 104 Q100 120 154 104" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+
+  <ellipse cx="100" cy="182" rx="44" ry="7" fill="#d5e2fa"/>
+  <!-- Spine behind -->
+  <line x1="100" y1="54" x2="100" y2="112" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="100" y1="54" x2="100" y2="112" stroke="#fff9ec" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pelvis -->
+  <path d="M80 108 C72 108, 69 122, 79 126 C87 129, 95 123, 100 120 C105 123, 113 129, 121 126 C131 122, 128 108, 120 108 C113 108, 106 113, 100 113 C94 113, 87 108, 80 108 Z" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="119" r="3" fill="#d5e2fa"/>
+  <circle cx="116" cy="119" r="3" fill="#d5e2fa"/>
+  <!-- Legs -->
+  <line x1="80" y1="126" x2="74" y2="152" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="80" y1="126" x2="74" y2="152" stroke="#fff9ec" stroke-width="4" stroke-linecap="round"/>
+  <line x1="74" y1="154" x2="72" y2="177" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="74" y1="154" x2="72" y2="177" stroke="#fff9ec" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="67" cy="179" rx="9" ry="4" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="74" cy="153" r="4" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <line x1="120" y1="126" x2="126" y2="152" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="120" y1="126" x2="126" y2="152" stroke="#fff9ec" stroke-width="4" stroke-linecap="round"/>
+  <line x1="126" y1="154" x2="128" y2="177" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="126" y1="154" x2="128" y2="177" stroke="#fff9ec" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="133" cy="179" rx="9" ry="4" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="153" r="4" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Arms -->
+  <line x1="72" y1="64" x2="56" y2="89" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="72" y1="64" x2="56" y2="89" stroke="#fff9ec" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="56" y1="91" x2="48" y2="115" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="56" y1="91" x2="48" y2="115" stroke="#fff9ec" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="120" r="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="90" r="3.5" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <line x1="128" y1="64" x2="144" y2="89" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="128" y1="64" x2="144" y2="89" stroke="#fff9ec" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="144" y1="91" x2="152" y2="115" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="144" y1="91" x2="152" y2="115" stroke="#fff9ec" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="154" cy="120" r="5" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="90" r="3.5" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ribcage & Clavicles -->
+  <path d="M72 64 Q86 58 100 62 Q114 58 128 64" fill="none" stroke="#3b2f4a" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M72 64 Q86 58 100 62 Q114 58 128 64" fill="none" stroke="#fff9ec" stroke-width="3" stroke-linecap="round"/>
+  <path d="M79 67 C71 76, 73 97, 86 99 C93 100, 97 96, 100 94 C103 96, 107 100, 114 99 C127 97, 129 76, 121 67 Z" fill="#efe3cb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M79 73 Q100 77 121 73" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 82 Q100 86 123 82" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 91 Q100 95 120 91" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="97" y="64" width="6" height="27" rx="3" fill="#fff9ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Skull -->
+  <path d="M80 35 C80 20, 120 20, 120 35 C120 43, 115 47, 113 50 L113 56 C113 58, 87 58, 87 56 L87 50 C85 47, 80 43, 80 35 Z" fill="#fff9ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="37" r="4.5" fill="#3b2f4a"/>
+  <circle cx="109" cy="37" r="4.5" fill="#3b2f4a"/>
+  <path d="M98 46 L100 42 L102 46 Z" fill="#3b2f4a"/>
+  <line x1="91" y1="53" x2="109" y2="53" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="51" x2="96" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="51" x2="100" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="104" y1="51" x2="104" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

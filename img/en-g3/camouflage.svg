@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f5db"/>
+  <!-- Leafy branch background -->
+  <path d="M 18 148 Q 95 124 184 114" fill="none" stroke="#6c584c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 18 148 Q 95 124 184 114" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cluster of matching green leaves behind -->
+  <path d="M 32 108 C 22 72 56 50 84 72 C 74 102 52 114 32 108 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 74 C 118 40 156 36 168 64 C 150 88 126 88 110 74 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 76 C 68 42 108 38 118 66 C 102 90 78 90 62 76 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chameleon perched on branch blending in with identical leaf green & stripes -->
+  <path d="M 64 128 C 52 140 42 128 50 116 C 58 108 64 118 58 124" fill="none" stroke="#52b788" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 64 128 C 52 140 42 128 50 116 C 58 108 64 118 58 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Chameleon body -->
+  <path d="M 64 126 C 68 90 104 78 134 92 L 154 96 C 160 98 162 108 154 112 L 132 116 C 114 124 88 128 64 126 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Matching leaf-vein / camo stripes on chameleon -->
+  <path d="M 86 92 Q 90 106 86 122 M 102 88 Q 106 104 102 120 M 118 90 Q 122 104 118 116" fill="none" stroke="#95d5b2" stroke-width="5" stroke-linecap="round"/>
+  <!-- Chameleon legs gripping branch -->
+  <path d="M 84 124 L 82 134 M 120 118 L 122 126" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Turret eye -->
+  <circle cx="142" cy="100" r="7" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="143" cy="100" r="2.5" fill="#3b2f4a"/>
+  <!-- Magnifying glass highlighting camo pattern -->
+  <circle cx="102" cy="104" r="26" fill="none" stroke="#ff9f1c" stroke-width="4.5"/>
+  <path d="M 121 123 L 146 154" fill="none" stroke="#ff9f1c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 121 123 L 146 154" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

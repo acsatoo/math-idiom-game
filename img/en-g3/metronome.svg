@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f9f1"/>
+  <ellipse cx="100" cy="174" rx="56" ry="7" fill="#c3ebd7"/>
+  <!-- Side winding key -->
+  <rect x="136" y="132" width="14" height="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="135" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pyramid wooden body -->
+  <polygon points="84,26 116,26 146,166 54,166" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="156" width="104" height="14" rx="4" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Recessed cream gauge face -->
+  <polygon points="90,42 110,42 124,148 76,148" fill="#fff8e7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tick marks (no numbers) -->
+  <line x1="94" y1="56" x2="106" y2="56" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="92" y1="74" x2="108" y2="74" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="90" y1="92" x2="110" y2="92" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="88" y1="110" x2="112" y2="110" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Pendulum arm swung right -->
+  <line x1="100" y1="142" x2="146" y2="48" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="122,78 134,84 128,96 116,90" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="142" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tick-tock swing arcs -->
+  <path d="M72 48 Q100 32 128 48" fill="none" stroke="#ff595e" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+</svg>

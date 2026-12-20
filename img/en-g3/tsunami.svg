@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d9f2ff"/>
+  <!-- Sun & distant clouds -->
+  <circle cx="162" cy="36" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 42 Q32 32 44 34 Q52 24 64 30 Q74 32 74 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sandy beach & shore -->
+  <path d="M100 176 L192 152 L192 178 Q192 192 178 192 L95 192 Z" fill="#f7d08a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny coastal house on shore -->
+  <rect x="148" y="138" width="24" height="18" rx="2" fill="#ffe6a7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="144,139 160,124 176,139" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="157" y="146" width="6" height="10" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bent palm tree on shore -->
+  <path d="M132 162 Q128 144 134 130" fill="none" stroke="#8d5b4c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M134 130 Q120 124 114 132 M134 130 Q138 116 148 122 M134 130 Q146 132 146 140" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
+  <!-- Giant towering tsunami wave -->
+  <path d="M8 158 L8 186 Q8 192 22 192 L134 192 Q126 174 112 168 Q84 156 82 128 Q80 96 106 84 Q124 76 132 94 Q112 88 106 102 Q102 114 118 118 Q138 120 144 96 Q152 64 120 46 Q84 26 44 48 Q12 66 8 116 Z" fill="#1b9aaa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lighter inner curl -->
+  <path d="M18 134 Q36 74 88 64 Q108 60 120 72 Q90 68 74 96 Q60 122 86 154" fill="none" stroke="#72efdd" stroke-width="5" stroke-linecap="round"/>
+  <!-- White foam crest & droplets -->
+  <path d="M126 48 Q144 52 148 68 Q156 76 146 92 Q140 106 126 112 Q132 98 126 88 Q116 82 106 90 Q114 74 128 74 Q134 62 126 48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="84" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="98" r="3" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="116" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Foreground sea swirl -->
+  <path d="M22 174 Q48 164 74 174 Q94 182 118 176" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

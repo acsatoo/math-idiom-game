@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf7ff"/>
+  <ellipse cx="126" cy="174" rx="34" ry="7" fill="#d3e8f8"/>
+  <!-- Overhead beam -->
+  <rect x="34" y="24" width="132" height="14" rx="6" fill="#e09f5a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Rope over pulley -->
+  <path d="M74,150 L74,74 A26,26 0 0,1 126,74 L126,120" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74,150 L74,74 A26,26 0 0,1 126,74 L126,120" fill="none" stroke="#f7d794" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pulley wheel -->
+  <circle cx="100" cy="74" r="24" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="74" r="15" fill="#95e1d3" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Mounting bracket & axle -->
+  <rect x="93" y="38" width="14" height="36" rx="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="74" r="6.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Left pull handle & down arrow -->
+  <rect x="63" y="148" width="22" height="11" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="48" y1="108" x2="48" y2="142" stroke="#6bcb77" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="48,152 40,138 56,138" fill="#6bcb77" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Heavy weight block & up arrow -->
+  <rect x="106" y="120" width="40" height="40" rx="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="116" y1="130" x2="136" y2="130" stroke="#ff9b9b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="160" y1="150" x2="160" y2="118" stroke="#45b7d1" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="160,108 152,122 168,122" fill="#45b7d1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

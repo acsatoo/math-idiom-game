@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#18122b"/>
+  <!-- Distant stars -->
+  <circle cx="28" cy="34" r="2.5" fill="#ffffff"/>
+  <circle cx="172" cy="38" r="2.5" fill="#ffd166"/>
+  <circle cx="32" cy="168" r="2.5" fill="#72efdd"/>
+  <circle cx="168" cy="166" r="2.5" fill="#ffffff"/>
+  <!-- Expanding shockwave rings -->
+  <circle cx="100" cy="100" r="72" fill="none" stroke="#9d4edd" stroke-width="4" stroke-dasharray="10 6"/>
+  <circle cx="100" cy="100" r="52" fill="#ff4d6d" opacity="0.35"/>
+  <!-- Outer explosive star burst polygon -->
+  <polygon points="100,18 114,68 158,38 130,82 182,100 130,118 158,162 114,132 100,182 86,132 42,162 70,118 18,100 70,82 42,38 86,68" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner bright orange-yellow explosion -->
+  <polygon points="100,42 112,80 148,62 122,92 158,100 122,108 148,138 112,120 100,158 88,120 52,138 78,108 42,100 78,92 52,62 88,80" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blinding white core -->
+  <circle cx="100" cy="100" r="18" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flying debris sparks -->
+  <circle cx="52" cy="48" r="4" fill="#72efdd"/>
+  <circle cx="152" cy="52" r="4" fill="#72efdd"/>
+  <circle cx="48" cy="148" r="4" fill="#ffd166"/>
+  <circle cx="150" cy="150" r="4" fill="#ffd166"/>
+</svg>

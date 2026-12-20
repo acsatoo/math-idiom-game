@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <ellipse cx="100" cy="166" rx="56" ry="8" fill="#e1daf8"/>
+  <!-- Rainbow beams exiting right -->
+  <polygon points="118,90 184,64 184,78 121,95" fill="#ff6b6b"/>
+  <polygon points="121,95 184,78 184,92 123,100" fill="#ff9f1c"/>
+  <polygon points="123,100 184,92 184,106 126,106" fill="#ffd166"/>
+  <polygon points="126,106 184,106 184,120 128,112" fill="#6bcb77"/>
+  <polygon points="128,112 184,120 184,134 131,117" fill="#45b7d1"/>
+  <polygon points="131,117 184,134 184,148 134,122" fill="#b388eb"/>
+  <polyline points="118,90 184,64 184,148 134,122" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Incoming white light beam -->
+  <polygon points="16,116 74,94 78,104 16,128" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Prism 3D side facet -->
+  <polygon points="94,42 108,38 156,144 142,150" fill="#9be7ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Prism front face -->
+  <polygon points="94,42 44,150 142,150" fill="#d9f7ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Internal dispersion wedge -->
+  <polygon points="71,94 118,90 134,122 74,104" fill="#ffffff" opacity="0.75"/>
+  <!-- Glass highlight -->
+  <line x1="91" y1="56" x2="62" y2="124" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

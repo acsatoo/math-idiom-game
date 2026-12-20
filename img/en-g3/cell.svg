@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf5"/>
+
+  <ellipse cx="100" cy="176" rx="58" ry="8" fill="#c6ede2"/>
+  <!-- Outer Cell Membrane -->
+  <ellipse cx="100" cy="100" rx="68" ry="62" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner Cytoplasm Cutaway -->
+  <ellipse cx="100" cy="96" rx="59" ry="52" fill="#b8f2e6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nucleus + Nucleolus -->
+  <circle cx="90" cy="92" r="22" fill="#9b5de5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="92" r="9" fill="#5e2ca5"/>
+  <circle cx="84" cy="84" r="3" fill="#e0c3fc"/>
+  <!-- Folded Endoplasmic Reticulum -->
+  <path d="M62 80 C56 90, 58 104, 68 112" fill="none" stroke="#ff9671" stroke-width="5" stroke-linecap="round"/>
+  <path d="M55 86 C50 96, 54 108, 62 116" fill="none" stroke="#ff9671" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mitochondria (bean with zigzag cristae) -->
+  <ellipse cx="132" cy="76" rx="14" ry="8" transform="rotate(-28 132 76)" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M123 80 L128 74 L132 79 L137 72 L141 75" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="74" cy="128" rx="13" ry="7.5" transform="rotate(18 74 128)" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 126 L71 130 L75 125 L80 130" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+  <!-- Golgi apparatus stacked pancakes -->
+  <path d="M112 118 Q128 114 142 122" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <path d="M114 127 Q128 124 140 130" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <path d="M118 135 Q128 133 136 138" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Ribosome / Vesicle dots -->
+  <circle cx="104" cy="58" r="4" fill="#ff9671" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="64" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="102" r="4.5" fill="#5cd675" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

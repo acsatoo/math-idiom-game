@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#7ec8ff"/>
+  <!-- Warm sun peeking behind cloud -->
+  <circle cx="152" cy="54" r="20" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="152" y1="22" x2="152" y2="28" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <line x1="180" y1="54" x2="186" y2="54" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <line x1="172" y1="34" x2="177" y2="29" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <!-- Rolling green hills at bottom -->
+  <path d="M8 166 Q64 146 124 164 Q162 152 192 164 L192 182 Q192 192 180 192 L20 192 Q8 192 8 182 Z" fill="#8ac926" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small background cumulus puff -->
+  <path d="M22 130 Q18 118 32 114 Q38 102 52 108 Q64 106 66 118 Q74 122 68 130 Z" fill="#eef7ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main tall cauliflower-top flat-bottom cumulus cloud -->
+  <path d="M40 124 Q24 124 24 106 Q24 88 42 86 Q44 64 66 60 Q76 38 102 40 Q126 42 134 64 Q156 66 160 88 Q176 92 174 110 Q172 124 156 124 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft blue-gray flat base shadow -->
+  <path d="M42 118 L154 118" stroke="#b8d8f8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Puffy inner contour arcs -->
+  <path d="M58 84 Q68 72 82 76" fill="none" stroke="#cde7ff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M112 72 Q126 70 132 84" fill="none" stroke="#cde7ff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

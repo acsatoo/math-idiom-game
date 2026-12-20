@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f5db"/>
+  <!-- Sun glow top-right -->
+  <circle cx="164" cy="36" r="16" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 36 L 134 36 M 164 58 L 164 66 M 148 52 L 142 58" fill="none" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Soil cross-section -->
+  <path d="M 16 120 Q 58 114 100 120 Q 142 126 184 118 L 184 172 Q 184 184 172 184 L 28 184 Q 16 184 16 172 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 134 L 176 134" fill="none" stroke="#6f4118" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- Soil pebbles -->
+  <circle cx="44" cy="154" r="4" fill="#6f4118"/>
+  <circle cx="152" cy="162" r="5" fill="#6f4118"/>
+  <circle cx="132" cy="144" r="3.5" fill="#6f4118"/>
+  <!-- Growing roots below seed -->
+  <path d="M 98 136 Q 94 156 82 174 M 98 148 Q 108 162 118 175 M 92 158 L 72 164 M 106 156 L 124 154" fill="none" stroke="#faedcd" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cracked seed coat in soil -->
+  <ellipse cx="98" cy="128" rx="18" ry="13" transform="rotate(-12 98 128)" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 116 L 98 126 L 94 134" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arching green stem pushing out -->
+  <path d="M 98 118 C 96 92 98 70 100 54" fill="none" stroke="#40916c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 98 118 C 96 92 98 70 100 54" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left unfurling cotyledon leaf -->
+  <path d="M 99 64 C 76 52 54 58 58 76 C 64 90 88 86 99 64 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 66 L 70 70" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right unfurling cotyledon leaf -->
+  <path d="M 101 58 C 122 42 146 46 142 64 C 138 78 114 78 101 58 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 59 L 128 58" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny sprout bud at top -->
+  <path d="M 100 54 C 95 42 105 38 104 52 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water droplets near top-left -->
+  <path d="M 38 76 C 38 69 44 61 44 61 C 44 61 50 69 50 76 A 6 6 0 1 1 38 76 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

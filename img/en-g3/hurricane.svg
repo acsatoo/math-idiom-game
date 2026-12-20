@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1d4e89"/>
+  <!-- Ocean ripples -->
+  <path d="M24 34 Q38 28 52 34" fill="none" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+  <path d="M148 168 Q164 162 178 168" fill="none" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 160 Q34 154 48 160" fill="none" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+  <!-- Outer spiral rainbands -->
+  <path d="M40 44 Q100 14 152 54 Q180 78 172 118 Q166 146 138 158 Q154 126 146 98 Q138 68 106 60 Q72 52 40 44 Z" fill="#a2d2ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 156 Q100 186 48 146 Q20 122 28 82 Q34 54 62 42 Q46 74 54 102 Q62 132 94 140 Q128 148 160 156 Z" fill="#a2d2ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main bright white swirling cloud arms -->
+  <path d="M56 36 Q116 20 152 68 Q170 96 154 130 Q140 100 124 88 Q106 74 82 82 Q98 62 120 66 Q94 46 56 36 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 164 Q84 180 48 132 Q30 104 46 70 Q60 100 76 112 Q94 126 118 118 Q102 138 80 134 Q106 154 144 164 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner dense cloud ring -->
+  <circle cx="100" cy="100" r="34" fill="#e2f1ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clear dark-blue eye of the hurricane -->
+  <circle cx="100" cy="100" r="14" fill="#0d3b66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved rotation wind arrows -->
+  <path d="M64 46 Q46 62 40 84" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="35,80 46,84 38,94" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 154 Q154 138 160 116" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="165,120 154,116 162,106" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rain streaks -->
+  <line x1="158" y1="32" x2="152" y2="42" stroke="#72efdd" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="42" x2="164" y2="52" stroke="#72efdd" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="152" x2="30" y2="162" stroke="#72efdd" stroke-width="3" stroke-linecap="round"/>
+</svg>
