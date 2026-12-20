@@ -197,7 +197,9 @@
       ),
       el('div', { class: 'section-title' }, '📜 成語'),
       el('div', { class: 'menu-grid' },
-        card('picture', 'c-green', '🖼️', '看圖猜成語', '看圖片，選出正確的成語'),
+        level === 'k'
+          ? card('picture', 'c-green', '🖼️', '看圖猜成語', '看圖片，選出正確的成語')
+          : card('meaning', 'c-green', '📖', '成語意思挑戰', '看解釋選成語・看成語選解釋'),
         card('blank', 'c-pink', '✏️', '成語填空', level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字')
       )
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });

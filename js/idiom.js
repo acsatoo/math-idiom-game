@@ -241,6 +241,52 @@
     });
   }
 
+  /* ==================== 成語意思挑戰（三年級） ==================== */
+  function startMeaning() {
+    const all = pool();
+    const questions = sample(all, ROUND);
+
+    runRound({
+      name: '成語意思挑戰',
+      questions,
+      retry: startMeaning,
+      render(item, $body, done) {
+        const others = sample(all.filter(i => i.w !== item.w), 3);
+        const options = shuffle([item, ...others]);
+        const askIdiom = Math.random() < 0.5; // true: 看解釋選成語; false: 看成語選解釋
+
+        const promptText = askIdiom ? '這個解釋是哪一個成語？' : '這個成語是什麼意思？';
+        const mainNode = askIdiom
+          ? el('div', { class: 'meaning-q' }, item.m)
+          : el('div', { class: 'idiom-big' }, rubyWord(item.w, item.z));
+
+        $body.appendChild(el('div', { class: 'question-card' },
+          App.speakBtn(() => (askIdiom ? item.m : item.w)),
+          el('div', { class: 'prompt' }, promptText),
+          mainNode));
+
+        const $opts = el('div', { class: askIdiom ? 'options' : 'options meaning-grid' });
+        options.forEach(o => {
+          const btn = askIdiom
+            ? el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z))
+            : el('button', { class: 'opt meaning-opt' }, o.m);
+          btn.addEventListener('click', () => {
+            if ($opts.dataset.locked) return;
+            $opts.dataset.locked = '1';
+            [...$opts.children].forEach(b => (b.disabled = true));
+            const right = o.w === item.w;
+            btn.classList.add(right ? 'correct' : 'wrong');
+            if (!right) $opts.children[options.indexOf(item)].classList.add('correct');
+            done(right, item);
+          });
+          $opts.appendChild(btn);
+        });
+        $body.appendChild($opts);
+      }
+    });
+  }
+
   App.games.picture = { start: startPicture };
+  App.games.meaning = { start: startMeaning };
   App.games.blank = { start: startBlank };
 })();
