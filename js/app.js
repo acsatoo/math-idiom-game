@@ -7,9 +7,13 @@
   const $sound = document.getElementById('btn-sound');
 
   const LEVELS = {
-    k: { name: '大班', emoji: '🧸' },
-    g3: { name: '三年級', emoji: '🎒' }
+    k: { name: "I'm Ollie", player: 'Ollie', emoji: '🧒' },
+    g3: { name: "I'm Vic", player: 'Vic', emoji: '🧑' }
   };
+
+  function currentPlayer() {
+    return (LEVELS[state.level] && LEVELS[state.level].player) || 'Ollie';
+  }
 
   const state = {
     level: null,          // 'k' | 'g3'
@@ -497,14 +501,14 @@
   function showHome() {
     state.level = null;
     setScreen([
-      mascot('嗨！我是方塊騎士！選好年級，一起去打倒噴火巨龍吧！'),
+      mascot('嗨！我是方塊騎士！先選你是誰，一起去打怪獸集字換大獎吧！'),
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
-          el('span', { class: 'emoji' }, '🧸'), '幼兒園大班',
-          el('span', { class: 'sub' }, '100 以內加減・簡單成語・生活英文')),
+          el('span', { class: 'emoji' }, '🧒'), "I'm Ollie",
+          el('span', { class: 'sub' }, '20 以內加減・簡單成語・生活英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
-          el('span', { class: 'emoji' }, '🎒'), '小學三年級',
-          el('span', { class: 'sub' }, '九九乘法・二位數加減・除法・150 成語・進階英文'))
+          el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
+          el('span', { class: 'sub' }, '九九乘法・加減乘除・150 成語・進階英文'))
       )
     ], { showHome: false, screen: 'home' });
   }
@@ -517,8 +521,31 @@
       el('button', { class: 'big-card ' + cls, onclick: () => G[key].start() },
         el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub));
 
+    const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
+    const cardTotal = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const $hubSub = el('div', { class: 'hub-banner-sub' },
+      `🪙 ${st.coins} 金幣・🃏 ${cardTotal} 張字卡・📜 ${st.certs} 張獎狀・🎟️ ${st.vouchers.length} 張兌換券`);
+    const $hubBanner = el('button', {
+      class: 'hub-banner',
+      onclick: () => window.Rewards && Rewards.showHub(L.player)
+    },
+      el('div', null,
+        el('div', { class: 'hub-banner-title' }, `🎁 ${L.player} 的獎勵與兌換中心`),
+        $hubSub
+      ),
+      el('div', { class: 'hub-banner-go' }, '前往 ▶')
+    );
+
+    if (window.Rewards && Rewards.getApiUrl()) {
+      Rewards.syncFromSheet(L.player).then(fresh => {
+        const ct = Object.values(fresh.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        $hubSub.textContent = `🪙 ${fresh.coins} 金幣・🃏 ${ct} 張字卡・📜 ${fresh.certs} 張獎狀・🎟️ ${fresh.vouchers.length} 張兌換券`;
+      });
+    }
+
     setScreen([
-      mascot(level === 'k' ? '今天想玩什麼呢？點一下就開始囉！' : '選一個遊戲來挑戰吧！'),
+      mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以開寶箱喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
+      $hubBanner,
       el('div', { class: 'section-title' }, '🔢 數學'),
       el('div', { class: 'menu-grid' },
         card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒，能答幾題？' : '60 秒，能答幾題？'),
@@ -606,18 +633,14 @@
 
   function buildChest(tier, monsterName, perfect = false) {
     const lv = Math.max(1, Math.min(5, Number(tier) || 1));
-    const baseChance = lv * 4; // LV.1 = 4% ... LV.5 = 20%
-    const chance = perfect ? baseChance * 2 : baseChance; // 全對無傷 8% ~ 40%
+    const player = currentPlayer();
     const area = el('div', { class: 'chest-area' });
     let opened = false;
 
     const btn = el('button', { class: 'chest-btn' },
       el('div', { class: 'chest-svg-wrap', html: CHEST_SVG }),
-      el('div', { class: 'chest-title' }, perfect ? '✨ 無傷完美寶箱！點擊開啟！' : '🎁 點擊開啟勝利寶箱！'),
-      el('div', { class: 'chest-sub' },
-        perfect
-          ? `🔥 全對無傷！機率翻倍 ${baseChance}% → ${chance}%`
-          : `LV.${lv} 戰利品寶箱・大獎機率 ${chance}%`)
+      el('div', { class: 'chest-title' }, perfect ? '✨ 無傷完美通關！點我開寶箱！' : '🎁 點擊開啟勝利寶箱！'),
+      el('div', { class: 'chest-sub' }, `LV.${lv} 戰利品寶箱・有機會開出字卡 / 金幣 / 獎狀`)
     );
 
     btn.addEventListener('click', () => {
@@ -627,30 +650,57 @@
       sfx('flip');
 
       setTimeout(() => {
-        const hit = Math.random() * 100 < chance;
         area.innerHTML = '';
-        if (hit) {
-          const prize = GRAND_PRIZES[rand(0, GRAND_PRIZES.length - 1)];
-          const now = new Date();
-          const stamp = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const drop = window.Rewards
+          ? Rewards.rollChest(player, monsterName)
+          : { type: 'cert', totalCerts: 1 };
+
+        if (drop.type === 'card') {
+          const prizeList = (drop.prizes || []).map(p => `${p.emoji}${p.name}`).join(' ／ ');
           sfx('ko');
-          confetti(140);
+          confetti(130);
           area.appendChild(el('div', { class: 'reward-card jackpot' },
-            el('div', { class: 'reward-badge' }, `🎉 歐皇降臨！${chance}% 超級大獎 🎉`),
-            el('div', { class: 'reward-prize' }, `${prize.emoji} ${prize.name}`),
-            el('div', { style: 'font-weight:800;color:#3d2a00' }, prize.desc),
-            el('div', { class: 'reward-note' }, `🏅 討伐 LV.${lv} ${monsterName || '大怪獸'} 獲得・${stamp}（請截圖兌換）`)
+            el('div', { class: 'reward-badge' }, '🃏 獲得大獎字卡碎片！'),
+            el('div', { class: 'chest-reveal-tile' }, drop.ch),
+            el('div', { style: 'font-size:1.15rem;font-weight:900;color:#1b2230;margin:4px 0' },
+              `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
+            el('div', { style: 'font-size:0.92rem;font-weight:800;color:#6e3b00' },
+              `可用於融合：${prizeList}`),
+            el('div', { style: 'margin-top:12px' },
+              el('button', {
+                class: 'pill-btn on',
+                onclick: () => Rewards.showHub(player)
+              }, `🎁 前往 ${player} 的獎勵中心`))
+          ));
+        } else if (drop.type === 'coin') {
+          sfx('win');
+          confetti(70);
+          area.appendChild(el('div', { class: 'reward-card coin-card' },
+            el('div', { class: 'reward-badge', style: 'background:#0074bd' }, '🪙 獲得 ROBLOX 金幣！'),
+            el('div', { class: 'reward-prize' }, `🪙 +${drop.amount} 金幣`),
+            el('div', { style: 'font-weight:800;color:#3d2a00' },
+              `${player} 目前共有 ${drop.totalCoins} 金幣（100 金幣可在每日賣場買字卡！）`),
+            el('div', { style: 'margin-top:12px' },
+              el('button', {
+                class: 'pill-btn on',
+                onclick: () => Rewards.showHub(player)
+              }, '🛒 去每日字卡賣場逛逛'))
           ));
         } else {
           const tpl = THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
           sfx('good');
           area.appendChild(el('div', { class: 'reward-card letter' },
             el('div', { class: 'letter-head' },
-              el('span', null, '📜 ROBLOX 世界感謝函'),
-              el('span', { style: 'font-size:0.82rem;color:#66758c' }, 'OFFICIAL')
+              el('span', null, '📜 ROBLOX 世界感謝函（獎狀 +1）'),
+              el('span', { style: 'font-size:0.82rem;color:#0074bd' }, `共 ${drop.totalCerts} 張`)
             ),
             el('div', { class: 'letter-body' }, tpl.body),
-            el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`)
+            el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`),
+            el('div', { style: 'margin-top:12px;text-align:center' },
+              el('button', {
+                class: 'pill-btn on',
+                onclick: () => Rewards.showHub(player)
+              }, '🪙 去獎勵中心換 5 金幣'))
           ));
         }
       }, 520);
