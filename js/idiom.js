@@ -9,7 +9,7 @@
   }
 
   // 一輪共用流程：依序出 ROUND 題，最後顯示結果
-  function runRound({ name, questions, render, retry }) {
+  function runRound({ name, questions, render, retry, speakOnDone = true, delayMs = null }) {
     let idx = 0, correct = 0, timeoutId = null;
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -35,7 +35,7 @@
         updateHud();
         App.sfx(isRight ? 'good' : 'bad');
         if (isRight) App.confetti(25);
-        App.speak(item.w + '。' + item.m);
+        if (speakOnDone) App.speak(item.w + '。' + item.m);
         const goNext = () => { idx++; show(); };
         $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
           isRight ? '🎉 答對了！' : '正確答案是：',
@@ -43,7 +43,7 @@
           el('span', { class: 'meaning' }, '意思：' + item.m),
           el('div', { style: 'margin-top:12px' },
             el('button', { class: 'pill-btn on', onclick: goNext }, '下一題 ▶'))));
-        timeoutId = setTimeout(goNext, isRight ? 3500 : 5000);
+        timeoutId = setTimeout(goNext, delayMs != null ? delayMs : (isRight ? 3500 : 5000));
       });
     }
 
@@ -124,6 +124,8 @@
       name: '成語填空',
       questions,
       retry: startBlank,
+      speakOnDone: false,
+      delayMs: 2000,
       render(item, $body, done) {
         const chars = [...item.w];
         let b, options;
