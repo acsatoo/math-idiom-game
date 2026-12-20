@@ -112,7 +112,7 @@
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `砍中 ${correct} / ${battle.bossMaxHp()} 刀・剩餘血量 ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
         retry, extra, modal
       });
     }
@@ -814,7 +814,7 @@
         emoji: lost ? '💀' : '🏆',
         title: lost ? `被 LV.${monster.tier} ${monster.zh} 打敗了！` : `全部圈出來了！打倒 LV.${monster.tier} ${monster.zh}！`,
         score: `共圈出 ${foundCount} / ${placed.length} 個成語・使用提示 ${hintsUsed} 次・剩餘血量 ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
         retry: startSearch,
         extra, modal
       });

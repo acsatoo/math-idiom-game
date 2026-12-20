@@ -441,6 +441,7 @@
       bossAtk: () => bAtk,
       heroHp: () => heroHp,
       bossHp: () => bossHp,
+      isPerfect: () => heroHp === hMax,
       slainCount: () => slain,
       isHeroDead: () => heroHp <= 0,
       isBossDead: () => !endlessBoss && bossHp <= 0
@@ -602,16 +603,20 @@
     })
   ];
 
-  function buildChest(tier, monsterName) {
+  function buildChest(tier, monsterName, perfect = false) {
     const lv = Math.max(1, Math.min(5, Number(tier) || 1));
-    const chance = lv; // LV.1 = 1% ... LV.5 = 5%
+    const baseChance = lv; // LV.1 = 1% ... LV.5 = 5%
+    const chance = perfect ? baseChance * 2 : baseChance;
     const area = el('div', { class: 'chest-area' });
     let opened = false;
 
     const btn = el('button', { class: 'chest-btn' },
       el('div', { class: 'chest-svg-wrap', html: CHEST_SVG }),
-      el('div', { class: 'chest-title' }, '🎁 點擊開啟勝利寶箱！'),
-      el('div', { class: 'chest-sub' }, `LV.${lv} 戰利品寶箱・大獎機率 ${chance}%`)
+      el('div', { class: 'chest-title' }, perfect ? '✨ 無傷完美寶箱！點擊開啟！' : '🎁 點擊開啟勝利寶箱！'),
+      el('div', { class: 'chest-sub' },
+        perfect
+          ? `🔥 全對無傷！機率翻倍 ${baseChance}% → ${chance}%`
+          : `LV.${lv} 戰利品寶箱・大獎機率 ${chance}%`)
     );
 
     btn.addEventListener('click', () => {
@@ -655,7 +660,7 @@
   }
 
   // 結果畫面
-  function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
+  function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     sfx('win');
     confetti(100);
     setScreen([
@@ -663,7 +668,7 @@
         el('div', { class: 'big' }, emoji),
         el('h2', null, title),
         el('div', { class: 'score' }, score),
-        won ? buildChest(tier, monsterName) : null,
+        won ? buildChest(tier, monsterName, perfect) : null,
         extra,
         el('div', { class: 'btn-row' },
           el('button', { class: 'action-btn c-orange', onclick: retry }, retryLabel),
