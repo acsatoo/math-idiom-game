@@ -5,7 +5,10 @@
 
   function pool() {
     const k = window.IDIOMS_K || [];
-    return App.state.level === 'k' ? k : k.concat(window.IDIOMS_G3 || []);
+    const g3 = window.IDIOMS_G3 || [];
+    if (App.state.level === 'k') return k;
+    if (App.state.level === 'g12') return k.concat(g3.slice(0, 50));
+    return k.concat(g3);
   }
 
   // 一輪共用流程：隨機出現一隻怪獸，一路出題打到怪獸或騎士倒下為止

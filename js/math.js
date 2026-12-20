@@ -13,6 +13,15 @@
       } else {
         op = '−'; a = rand(2, 20); b = rand(1, a); ans = a - b;
       }
+    } else if (level === 'g12') {
+      const r = Math.random();
+      if (r < 0.4) {
+        op = '+'; a = rand(5, 65); b = rand(3, Math.min(35, 100 - a)); ans = a + b;
+      } else if (r < 0.8) {
+        op = '−'; a = rand(12, 95); b = rand(3, Math.min(45, a - 1)); ans = a - b;
+      } else {
+        op = '×'; a = rand(2, 5); b = rand(1, 9); ans = a * b;
+      }
     } else {
       const t = rand(0, 3);
       if (t === 0) { op = '×'; a = rand(2, 9); b = rand(1, 9); ans = a * b; }
@@ -49,7 +58,7 @@
     const level = App.state.level;
     const battle = App.createBattle();
     const m = battle.monster();
-    const baseTime = level === 'k' ? 90 : 60;
+    const baseTime = level === 'k' ? 90 : (level === 'g12' ? 75 : 60);
     const TOTAL = baseTime + (m.tier - 1) * 5;
     let left = TOTAL, correct = 0, answered = 0, locked = false, ended = false, lastText = '';
     let timerId = null, nextId = null, current = null;
@@ -151,7 +160,7 @@
   /* ==================== 數字配對翻牌 ==================== */
   function startCards() {
     const level = App.state.level;
-    const PAIRS = level === 'k' ? 6 : 8;
+    const PAIRS = level === 'g3' ? 8 : 6;
 
     // 產生答案不重複的算式
     const problems = [];
@@ -174,7 +183,7 @@
     const $flips = el('div', { class: 'chip' }, '🃏 翻了 0 次');
     const $pairs = el('div', { class: 'chip' }, `✅ 0 / ${PAIRS} 對`);
     const battle = App.createBattle({ heroMaxHp: 12, bossMaxHp: PAIRS });
-    const $board = el('div', { class: 'board ' + (level === 'k' ? 'cols-3' : 'cols-4') });
+    const $board = el('div', { class: 'board ' + (level === 'g3' ? 'cols-4' : 'cols-3') });
 
     cards.forEach(c => {
       const btn = el('button', { class: 'flip', 'aria-label': '翻牌' },
@@ -488,7 +497,7 @@
   function startSnake() {
     const level = App.state.level;
     const COLS = 13, ROWS = 11, CELL = 44;
-    const STEP_MS = level === 'k' ? 267 : 211;
+    const STEP_MS = level === 'k' ? 267 : (level === 'g12' ? 235 : 211);
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0'];
 
     const battle = App.createBattle();

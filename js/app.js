@@ -7,8 +7,9 @@
   const $sound = document.getElementById('btn-sound');
 
   const LEVELS = {
-    k: { name: "I'm Ollie", player: 'Ollie', emoji: '🧒' },
-    g3: { name: "I'm Vic", player: 'Vic', emoji: '🧑' }
+    k:   { name: "I'm Ollie", player: 'Ollie', emoji: '🧒' },
+    g12: { name: "I'm 珊珊",  player: '珊珊',  emoji: '👧' },
+    g3:  { name: "I'm Vic",   player: 'Vic',   emoji: '🧑' }
   };
 
   function currentPlayer() {
@@ -504,7 +505,7 @@
   function onCleanup(fn) { cleanupFn = fn; }
 
   function applyZhuyin() {
-    const show = state.level === 'k' || state.zhuyinG3;
+    const show = state.level === 'k' || state.level === 'g12' || state.zhuyinG3;
     document.body.classList.toggle('no-zhuyin', !show);
     $zhuyin.textContent = 'ㄅ 注音：' + (state.zhuyinG3 ? '開' : '關');
     $zhuyin.classList.toggle('on', state.zhuyinG3);
@@ -518,6 +519,9 @@
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
           el('span', { class: 'emoji' }, '🧒'), "I'm Ollie",
           el('span', { class: 'sub' }, '20 以內加減・簡單成語・生活英文')),
+        el('button', { class: 'big-card c-orange', onclick: () => showLevel('g12') },
+          el('span', { class: 'emoji' }, '👧'), "I'm 珊珊",
+          el('span', { class: 'sub' }, '國小 1～2 年級・100 以內加減＆基礎乘法・成語・英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
           el('span', { class: 'sub' }, '九九乘法・加減乘除・150 成語・進階英文'))
@@ -612,12 +616,12 @@
     }
 
     setScreen([
-      mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以開寶箱喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
+      mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
       $hubBanner,
       el('div', { class: 'section-title' }, '🔢 數學'),
       el('div', { class: 'menu-grid' },
-        card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐'),
-        card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'k' ? '找出 6 對算式和答案' : '找出 8 對算式和答案'),
+        card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐')),
+        card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'g3' ? '找出 8 對算式和答案' : '找出 6 對算式和答案'),
         card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
         card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！')
       ),
