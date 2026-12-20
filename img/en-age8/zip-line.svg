@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f9f5"/>
+  <path d="M 126.4 44.4 H 161.6 A 8.0 8.0 0 0 0 160.0 30.0 A 10.4 10.4 0 0 0 140.8 26.8 A 8.8 8.8 0 0 0 126.4 44.4 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="18" y="34" width="14" height="148" rx="6" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="168" y="74" width="14" height="108" rx="6" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="25" y1="48" x2="175" y2="92" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="92" y="58" width="22" height="16" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="66" r="3" fill="#3b2f4a"/>
+  <circle cx="108" cy="66" r="3" fill="#3b2f4a"/>
+  <line x1="103" y1="74" x2="103" y2="88" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="88" x2="118" y2="88" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="88" x2="96" y2="108" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="114" y1="88" x2="110" y2="108" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="108" width="22" height="24" rx="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="97" r="12" fill="#ffd6ba" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="99.0" cy="97.0" r="2" fill="#3b2f4a"/>
+  <circle cx="109.0" cy="97.0" r="2" fill="#3b2f4a"/>
+  <circle cx="96.0" cy="100.0" r="2.5" fill="#ff9eb5" stroke="none"/>
+  <circle cx="112.0" cy="100.0" r="2.5" fill="#ff9eb5" stroke="none"/>
+  <path d="M 100.0 103.0 Q 104.0 107.0 108.0 103.0" fill="none" stroke="#3b2f4a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 98 132 L 88 152" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 132 L 100 152" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="50" y1="90" x2="72" y2="96" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+  <line x1="44" y1="104" x2="66" y2="110" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+</svg>

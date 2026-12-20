@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7dc"/>
+  <g stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="100" cy="166" rx="68" ry="8" fill="#c9c2d4" stroke="none" opacity="0.45"/>
+    <path d="M22,130 C32,148 168,148 178,130 L166,118 L34,118 Z" fill="#d63031"/>
+    <path d="M46,120 C46,66 68,40 100,40 C132,40 154,66 154,120 Z" fill="#ff4757"/>
+    <path d="M88,38 L112,38 L108,82 L92,82 Z" fill="#d63031"/>
+    <path d="M74,64 L126,64 L120,118 L100,126 L80,118 Z" fill="#ffd94a"/>
+    <path d="M100,76 C92,86 90,96 100,108 C110,96 108,86 100,76 Z" fill="#ff6b6b"/>
+    <rect x="46" y="114" width="108" height="10" rx="4" fill="#ffeaa7"/>
+    <polygon points="49.0,56.0 43.7,57.7 42.0,63.0 40.3,57.7 35.0,56.0 40.3,54.3 42.0,49.0 43.7,54.3" fill="#ffd94a" stroke="#3b2f4a" stroke-width="2.2"/>
+    <polygon points="165.0,54.0 159.7,55.7 158.0,61.0 156.3,55.7 151.0,54.0 156.3,52.3 158.0,47.0 159.7,52.3" fill="#ffd94a" stroke="#3b2f4a" stroke-width="2.2"/>
+    
+  </g>
+</svg>

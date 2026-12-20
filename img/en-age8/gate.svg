@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#e9f6ec"/>
+  <g clip-path="url(#cardClip)">
+  <rect x="0" y="146" width="200" height="54" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 200 C84 166 108 156 128 148 L104 148 C84 156 60 168 48 200 Z" fill="#e6ccb2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="54" width="22" height="106" rx="4" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="152" y="54" width="22" height="106" rx="4" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="48" r="10" fill="#ddb892" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="163" cy="48" r="10" fill="#ddb892" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(48,0) skewY(-10)">
+    <rect x="2" y="88" width="90" height="12" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="2" y="128" width="90" height="12" fill="#f8f9fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 154 L6 78 L16 64 L26 78 L26 154 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 154 L36 78 L46 64 L56 78 L56 154 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 154 L66 78 L76 64 L86 78 L86 154 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="46" y="84" width="12" height="8" rx="2" fill="#4a4e69" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="124" width="12" height="8" rx="2" fill="#4a4e69" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="100" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+</svg>

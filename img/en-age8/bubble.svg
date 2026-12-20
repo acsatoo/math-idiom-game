@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#ebf4ff"/>
+  <line x1="34" y1="180" x2="62" y2="146" stroke="#f72585" stroke-width="7" stroke-linecap="round"/>
+  <line x1="34" y1="180" x2="62" y2="146" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="68" cy="138" rx="12" ry="16" transform="rotate(-38 68 138)" fill="#a2d2ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="72" r="38" fill="#bde0fe" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93.1 62.5 A24.7 24.7 0 0 1 110.2 49.2" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="60" cy="108" r="22" fill="#ffc8dd" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47.9 102.5 A14.3 14.3 0 0 1 57.8 94.8" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="152" cy="118" r="18" fill="#cdb4db" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142.1 113.5 A11.7 11.7 0 0 1 150.2 107.2" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="132" cy="152" r="13" fill="#a2d2ff" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124.8 148.8 A8.5 8.5 0 0 1 130.7 144.2" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="82" cy="42" r="12" fill="#ffc8dd" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M75.4 39.0 A7.8 7.8 0 0 1 80.8 34.8" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="164" cy="46" r="10" fill="#bde0fe" fill-opacity="0.55" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158.5 43.5 A6.5 6.5 0 0 1 163.0 40.0" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

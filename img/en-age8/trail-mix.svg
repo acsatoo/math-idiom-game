@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2e6"/>
+  <path d="M 60 88 Q 52 72 68 70 Q 82 72 74 88 Q 66 96 60 88 Z" fill="none" stroke="#c67d46" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 60 88 Q 52 72 68 70 Q 82 72 74 88 Q 66 96 60 88 Z" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="76" rx="14" ry="8" transform="rotate(-18 96 76)" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="84" rx="13" ry="8" transform="rotate(24 136 84)" fill="#a47148" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="96" rx="9" ry="7" fill="#5e548e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="74" rx="8" ry="6" fill="#5e548e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="92" r="9" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="100" r="8" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="102" r="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="98" r="8" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 34 104 L 166 104 Q 160 158 100 160 Q 40 158 34 104 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="98" width="144" height="12" rx="6" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="158" width="52" height="8" rx="4" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

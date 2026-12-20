@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff4ff"/>
+  <g stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="100" cy="166" rx="62" ry="8" fill="#c9c2d4" stroke="none" opacity="0.45"/>
+    <path d="M56,98 L56,130 C56,144 144,144 144,130 L144,98 Z" fill="#2c3e6b"/>
+    <polygon points="100,52 174,84 100,116 26,84" fill="#3a539b"/>
+    <polygon points="100,58 158,84 100,110 42,84" fill="#4b6bc4" stroke="none"/>
+    <path d="M100,84 L148,104 L148,136" fill="none" stroke="#ffd94a" stroke-width="5"/>
+    <circle cx="100" cy="84" r="6" fill="#ffd94a"/>
+    <polygon points="148,132 140,158 156,158" fill="#ffd94a"/>
+    <polygon points="46.0,37.0 48.4,42.8 54.6,43.2 49.8,47.2 51.3,53.3 46.0,50.0 40.7,53.3 42.2,47.2 37.4,43.2 43.6,42.8" fill="#ffd94a" stroke="#3b2f4a" stroke-width="2.2"/>
+    <polygon points="158.0,36.0 160.1,41.2 165.6,41.5 161.3,45.1 162.7,50.5 158.0,47.5 153.3,50.5 154.7,45.1 150.4,41.5 155.9,41.2" fill="#ffd94a" stroke="#3b2f4a" stroke-width="2.2"/>
+    <polygon points="174.0,126.0 169.5,127.5 168.0,132.0 166.5,127.5 162.0,126.0 166.5,124.5 168.0,120.0 169.5,124.5" fill="#ff7675" stroke="#3b2f4a" stroke-width="2.2"/>
+    
+  </g>
+</svg>

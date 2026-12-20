@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#f5f0fc"/>
+  <circle cx="100" cy="28" r="8" fill="none" stroke="#f4a261" stroke-width="4"/>
+  <path d="M52 162 L52 84 A48 48 0 0 1 148 84 L148 162 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="44" x2="74" y2="156" stroke="#f4a261" stroke-width="3"/>
+  <line x1="100" y1="36" x2="100" y2="156" stroke="#f4a261" stroke-width="3"/>
+  <line x1="126" y1="44" x2="126" y2="156" stroke="#f4a261" stroke-width="3"/>
+  <line x1="52" y1="88" x2="148" y2="88" stroke="#f4a261" stroke-width="3"/>
+  <line x1="68" y1="132" x2="132" y2="132" stroke="#9c6644" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="116" r="14" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="104" r="9" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="118,103 125,105 118,108" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="102" r="2" fill="#3b2f4a"/>
+  <rect x="46" y="156" width="108" height="16" rx="6" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

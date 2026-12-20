@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#e6f5fc"/>
+  <g clip-path="url(#cardClip)">
+  <rect x="0" y="92" width="200" height="108" fill="#8d5b4c"/>
+  <path d="M0 92 Q50 86 100 92 Q150 98 200 92" fill="none" stroke="#52b788" stroke-width="10" stroke-linecap="round"/>
+  <path d="M0 92 Q50 86 100 92 Q150 98 200 92" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 90 Q100 62 100 42" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 66 C74 62 62 46 72 34 C86 34 96 48 100 64 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 66 C126 62 138 46 128 34 C114 34 104 48 100 64 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 50 C90 34 94 22 100 20 C106 22 110 34 100 50 Z" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 94 Q98 134 102 174" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M100 94 Q98 134 102 174" fill="none" stroke="#f3d5b5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M99 112 Q74 128 52 152 M72 132 Q52 134 40 128 M62 142 Q64 162 54 176" fill="none" stroke="#f3d5b5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 116 Q126 130 148 156 M124 134 Q146 132 160 124 M136 144 Q138 164 148 178" fill="none" stroke="#f3d5b5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 146 Q84 162 78 178 M101 150 Q116 164 122 178" fill="none" stroke="#f3d5b5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="38" cy="160" r="4" fill="#6f4538"/>
+  <circle cx="164" cy="158" r="5" fill="#6f4538"/>
+  </g>
+
+</svg>

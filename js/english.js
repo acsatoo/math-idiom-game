@@ -2,7 +2,16 @@
 (function () {
   const { el, shuffle, sample } = App;
   const ROUND = 25;
-  const IMG_VER = '8';
+  const IMG_VER = '20';
+
+  function getDeck(tier) {
+    if (tier === 'age8') return { all: window.ENGLISH_AGE8 || [], imgDir: 'img/en-age8', badge: '🎒 English (Age 8)', harder: true };
+    if (tier === 'age10') return { all: window.ENGLISH_G3 || [], imgDir: 'img/en-g3', badge: '🔥 English (Age 10)', harder: true };
+    return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
+  }
+  function imgSrc(item, imgDir) {
+    return `${item.src || (imgDir + '/' + item.img + '.svg')}?v=${IMG_VER}`;
+  }
 
   function cheerEn(ratio) {
     if (ratio >= 0.9) return { emoji: '🏆', title: 'Amazing!' };
@@ -11,10 +20,9 @@
     return { emoji: '💪', title: 'Keep practicing!' };
   }
 
-  function startEnPicture() {
-    const isG3 = App.state.level === 'g3';
-    const all = isG3 ? (window.ENGLISH_G3 || []) : (window.ENGLISH_K || []);
-    const imgDir = isG3 ? 'img/en-g3' : 'img/en';
+  function startEnPicture(tier) {
+    const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
+    const { all, imgDir, badge } = getDeck(t);
     const questions = sample(all, Math.min(ROUND, all.length));
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
@@ -24,7 +32,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
-      { title: isG3 ? '🎒 English｜Look & Choose' : '🧸 English｜Look & Choose' });
+      { title: `${badge}｜Look & Choose` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -56,7 +64,7 @@
         el('div', { class: 'prompt' }, `${item.cat} · What is this?`),
         el('img', {
           class: 'illus en-illus',
-          src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+          src: imgSrc(item, imgDir),
           alt: 'Illustration'
         })));
 
@@ -100,7 +108,7 @@
           el('div', { class: 'review-item review-en-row' },
             el('img', {
               class: 'review-thumb',
-              src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+              src: imgSrc(item, imgDir),
               alt: item.w
             }),
             el('div', { class: 'review-en-info' },
@@ -144,7 +152,7 @@
         emoji: c.emoji,
         title: c.title,
         score: `Score: ${correct} / ${questions.length}`,
-        retry: startEnPicture,
+        retry: () => startEnPicture(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
         extra, modal
@@ -155,10 +163,10 @@
   }
 
   /* ==================== Complete the Word (1–3 missing letters) ==================== */
-  function startEnSpell() {
-    const isG3 = App.state.level === 'g3';
-    const all = isG3 ? (window.ENGLISH_G3 || []) : (window.ENGLISH_K || []);
-    const imgDir = isG3 ? 'img/en-g3' : 'img/en';
+  function startEnSpell(tier) {
+    const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
+    const { all, imgDir, badge, harder } = getDeck(t);
+    const isG3 = harder;
     const questions = sample(all, Math.min(ROUND, all.length));
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
@@ -168,7 +176,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
-      { title: isG3 ? '🎒 English｜Complete the Word' : '🧸 English｜Complete the Word' });
+      { title: `${badge}｜Complete the Word` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -233,7 +241,7 @@
         el('div', { class: 'prompt' }, `${item.cat} · Tap the missing letter${blanks.length > 1 ? 's' : ''}!`),
         el('img', {
           class: 'illus en-illus',
-          src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+          src: imgSrc(item, imgDir),
           alt: 'Illustration'
         }),
         el('div', { class: 'spell-word' }, tiles)));
@@ -306,7 +314,7 @@
           el('div', { class: 'review-item review-en-row' },
             el('img', {
               class: 'review-thumb',
-              src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+              src: imgSrc(item, imgDir),
               alt: item.w
             }),
             el('div', { class: 'review-en-info' },
@@ -350,7 +358,7 @@
         emoji: c.emoji,
         title: c.title,
         score: `Score: ${correct} / ${questions.length}`,
-        retry: startEnSpell,
+        retry: () => startEnSpell(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
         extra, modal
@@ -360,6 +368,8 @@
     show();
   }
 
-  App.games.enPicture = { start: startEnPicture };
-  App.games.enSpell = { start: startEnSpell };
+  App.games.enPicture = { start: () => startEnPicture() };
+  App.games.enSpell = { start: () => startEnSpell() };
+  App.games.enPicture8 = { start: () => startEnPicture('age8') };
+  App.games.enSpell8 = { start: () => startEnSpell('age8') };
 })();

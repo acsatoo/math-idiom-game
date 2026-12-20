@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4e2ff"/>
+  <rect x="16" y="16" width="168" height="168" rx="20" fill="#5e548e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 154 Q 100 136 184 154 L 184 184 L 16 184 Z" fill="#4ea8de" stroke="none"/>
+  <path d="M 16 154 Q 100 136 184 154 L 184 170 Q 184 184 170 184 L 30 184 Q 16 184 16 170 Z" fill="#3a86ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 34 A 20 20 0 1 0 74 58 A 15 15 0 1 1 52 34 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="138.0,35.0 140.8,42.1 148.5,42.6 142.6,47.5 144.5,54.9 138.0,50.8 131.5,54.9 133.4,47.5 127.5,42.6 135.2,42.1" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="102.0,31.0 103.9,35.4 108.7,35.8 105.0,39.0 106.1,43.7 102.0,41.2 97.9,43.7 99.0,39.0 95.3,35.8 100.1,35.4" fill="#ffe66d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="160.0,67.0 161.9,71.4 166.7,71.8 163.0,75.0 164.1,79.7 160.0,77.2 155.9,79.7 157.0,75.0 153.3,71.8 158.1,71.4" fill="#ffe66d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42.0 77.0 Q 42.0 82.0 47.0 82.0 Q 42.0 82.0 42.0 87.0 Q 42.0 82.0 37.0 82.0 Q 42.0 82.0 42.0 77.0 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="94" y1="122" x2="72" y2="162" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <line x1="94" y1="122" x2="72" y2="162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="98" y1="122" x2="120" y2="162" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <line x1="98" y1="122" x2="120" y2="162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-34 96 112)">
+    <rect x="64" y="102" width="68" height="18" rx="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="128" y="99" width="12" height="24" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="106" width="14" height="10" rx="3" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="96" cy="118" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

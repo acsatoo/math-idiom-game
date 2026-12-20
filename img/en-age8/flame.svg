@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#ffece8"/>
+  <ellipse cx="100" cy="166" rx="48" ry="12" fill="#ffd6cc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 28 C126 58 152 88 148 124 C144 152 124 166 100 166 C76 166 56 152 52 124 C48 92 70 74 78 52 C84 72 94 74 96 62 C98 48 96 36 100 28 Z" fill="#f72585" opacity="0.15"/>
+  <path d="M100 30 C130 62 150 92 146 124 C142 152 124 166 100 166 C76 166 58 152 54 124 C50 94 68 74 76 54 C80 74 90 78 94 66 C98 52 96 40 100 30 Z" fill="#f94144" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 66 C122 90 132 112 128 134 C124 154 114 164 100 164 C86 164 76 154 72 134 C68 112 80 90 100 66 Z" fill="#f8961e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 102 C112 118 116 132 114 146 C112 158 106 162 100 162 C94 162 88 158 86 146 C84 132 88 118 100 102 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="64" r="4.5" fill="#f8961e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="54" r="5" fill="#f94144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="34" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="66" cy="40" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

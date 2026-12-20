@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e8"/>
+  <rect x="14" y="14" width="172" height="172" rx="18" fill="#efe7dc" stroke="none"/>
+  <line x1="20" y1="168" x2="180" y2="168" stroke="#d3c7b8" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="80" y="138" width="40" height="30" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="58" y="106" width="40" height="30" rx="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="106" width="40" height="30" rx="5" fill="#7bdff2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="74" width="40" height="30" rx="5" fill="#9bf6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="58" y="42" width="40" height="30" rx="5" fill="#caffbf" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="42" width="40" height="30" rx="5" fill="#bdb2ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 40 A 26 24 0 0 1 126 40 Z" fill="#ffc6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="153" r="4" fill="#fff8e8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="121" r="4" fill="#fff8e8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="121" r="4" fill="#fff8e8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="57" r="4" fill="#fff8e8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="57" r="4" fill="#fff8e8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100.0,22.0 101.9,26.4 106.7,26.8 103.0,30.0 104.1,34.7 100.0,32.2 95.9,34.7 97.0,30.0 93.3,26.8 98.1,26.4" fill="#ffe066" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="89" y="81" width="22" height="16" rx="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 146 135 Q 148 122 158 122 L 166 131 L 178 133 Q 184 134 184 140 L 146 140 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="145" y="139" width="40" height="6" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 152 Q 158 158 172 152" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round"/>
+</svg>

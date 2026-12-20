@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#d8f3dc"/>
+  <g clip-path="url(#cardClip)">
+  <path d="M0 78 Q100 66 200 78 L200 200 L0 200 Z" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 78 Q100 66 200 78" fill="none" stroke="#52b788" stroke-width="12" stroke-linecap="round"/>
+  <path d="M0 78 Q100 66 200 78" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 74 C36 60 54 60 58 72 L64 114 C72 126 106 116 128 116 C158 116 172 148 152 168 C134 184 82 182 70 164 C58 148 64 128 48 116 Z" fill="#e6ccb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="47" cy="74" rx="14" ry="8" fill="#3b2f4a"/>
+  <ellipse cx="116" cy="154" rx="18" ry="13" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="148" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="136" rx="4" ry="9" transform="rotate(14 106 136)" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="137" rx="4" ry="9" transform="rotate(28 114 137)" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="154" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="99" cy="147" r="1.8" fill="#3b2f4a"/>
+  <circle cx="152" cy="54" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="100" r="4" fill="#6f4538"/>
+  <circle cx="34" cy="152" r="5" fill="#6f4538"/>
+  </g>
+
+</svg>

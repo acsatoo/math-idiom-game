@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+  <path d="M 12 138 Q 36 130 60 138 T 108 138 T 156 138 T 188 138 L 188 186 L 12 186 Z" fill="#4cc9f0" stroke="none"/>
+  <path d="M 16 138 Q 38 130 60 138 T 108 138 T 156 138 T 184 138" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="106" width="54" height="58" rx="6" fill="#e9ecef" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="92" width="18" height="16" rx="3" fill="#4361ee" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 106 L 22 72 Q 22 64 32 64 L 58 64 L 58 92" fill="none" stroke="#adb5bd" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 22 106 L 22 72 Q 22 64 32 64 L 58 64 L 58 92" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="88" width="126" height="11" rx="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="130" y1="89" x2="130" y2="98" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138" y1="89" x2="138" y2="98" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 74 Q 148 68 160 76" fill="none" stroke="#ff595e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 136 108 Q 148 114 160 106" fill="none" stroke="#ff595e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="152" cy="126" r="4" fill="#90e0ef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="120" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 162 Q 100 156 120 162" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 130 172 Q 148 167 166 172" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

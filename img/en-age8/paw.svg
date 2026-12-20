@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect width="200" height="200" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#fff0e2"/>
+  <path d="M58 182 L64 146 C44 134 40 104 54 88 C68 72 132 72 146 88 C160 104 156 134 136 146 L142 182 Z" fill="#dda15e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="74" rx="14" ry="18" transform="rotate(-22 52 74)" fill="#dda15e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="52" rx="14" ry="20" transform="rotate(-8 82 52)" fill="#dda15e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="52" rx="14" ry="20" transform="rotate(8 118 52)" fill="#dda15e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="148" cy="74" rx="14" ry="18" transform="rotate(22 148 74)" fill="#dda15e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="53" cy="76" rx="8" ry="11" transform="rotate(-22 53 76)" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="54" rx="8" ry="12" transform="rotate(-8 82 54)" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="54" rx="8" ry="12" transform="rotate(8 118 54)" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="147" cy="76" rx="8" ry="11" transform="rotate(22 147 76)" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 94 C122 94 132 114 124 128 C118 138 106 136 100 132 C94 136 82 138 76 128 C68 114 78 94 100 94 Z" fill="#ff758f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="40" r="4" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="42" r="4" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

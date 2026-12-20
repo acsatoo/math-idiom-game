@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7dc"/>
+  <g stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="100" cy="174" rx="62" ry="8" fill="#c9c2d4" stroke="none" opacity="0.45"/>
+    <rect x="44" y="28" width="112" height="142" rx="10" fill="#3a9bdc"/>
+    <rect x="44" y="28" width="24" height="142" rx="6" fill="#257ab8"/>
+    <rect x="148" y="42" width="16" height="24" rx="4" fill="#ff6b6b"/>
+    <rect x="148" y="74" width="16" height="24" rx="4" fill="#ffd94a"/>
+    <rect x="148" y="106" width="16" height="24" rx="4" fill="#5cd68d"/>
+    <rect x="68" y="38" width="80" height="122" rx="4" fill="#ffffff"/>
+    <line x1="80" y1="56" x2="136" y2="56" stroke="#b5d3e7" stroke-width="2.5"/>
+    <line x1="80" y1="74" x2="136" y2="74" stroke="#b5d3e7" stroke-width="2.5"/>
+    <line x1="80" y1="92" x2="136" y2="92" stroke="#b5d3e7" stroke-width="2.5"/>
+    <line x1="80" y1="110" x2="124" y2="110" stroke="#b5d3e7" stroke-width="2.5"/>
+    <line x1="80" y1="128" x2="132" y2="128" stroke="#b5d3e7" stroke-width="2.5"/>
+    <path d="M56,56 C44,56 44,68 58,68 L74,68" fill="none" stroke="#dce5ed" stroke-width="5"/>
+    <path d="M56,99 C44,99 44,111 58,111 L74,111" fill="none" stroke="#dce5ed" stroke-width="5"/>
+    <path d="M56,142 C44,142 44,154 58,154 L74,154" fill="none" stroke="#dce5ed" stroke-width="5"/>
+    <path d="M56,56 C44,56 44,68 58,68 L74,68" fill="none" stroke="#3b2f4a" stroke-width="2"/>
+    <path d="M56,99 C44,99 44,111 58,111 L74,111" fill="none" stroke="#3b2f4a" stroke-width="2"/>
+    <path d="M56,142 C44,142 44,154 58,154 L74,154" fill="none" stroke="#3b2f4a" stroke-width="2"/>
+    <polygon points="114.0,128.0 117.2,135.6 125.4,136.3 119.2,141.7 121.1,149.7 114.0,145.5 106.9,149.7 108.8,141.7 102.6,136.3 110.8,135.6" fill="#ffd94a" stroke="#3b2f4a" stroke-width="2.5"/>
+    
+  </g>
+</svg>

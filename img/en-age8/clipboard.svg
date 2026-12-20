@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf7ea"/>
+  <g stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="100" cy="176" rx="56" ry="8" fill="#c9c2d4" stroke="none" opacity="0.45"/>
+    <rect x="46" y="34" width="108" height="138" rx="12" fill="#d48c54"/>
+    <rect x="52" y="40" width="96" height="126" rx="8" fill="#e5a36c" stroke="none"/>
+    <rect x="58" y="46" width="84" height="114" rx="4" fill="#ffffff"/>
+    <circle cx="100" cy="24" r="9" fill="#cfd8e3"/>
+    <circle cx="100" cy="24" r="4" fill="#dcf7ea"/>
+    <rect x="74" y="28" width="52" height="20" rx="6" fill="#bfc9d6"/>
+    <rect x="82" y="32" width="36" height="6" rx="3" fill="#eef3f8" stroke="none"/>
+    <polyline points="70,74 75,79 84,68" fill="none" stroke="#45c47a" stroke-width="3.5"/>
+    <line x1="92" y1="74" x2="130" y2="74" stroke="#9aa7b8"/>
+    <polyline points="70,98 75,103 84,92" fill="none" stroke="#45c47a" stroke-width="3.5"/>
+    <line x1="92" y1="98" x2="130" y2="98" stroke="#9aa7b8"/>
+    <rect x="70" y="116" width="12" height="12" rx="2" fill="#ffeaa7"/>
+    <line x1="92" y1="122" x2="126" y2="122" stroke="#9aa7b8"/>
+    <rect x="70" y="136" width="12" height="12" rx="2" fill="#ffeaa7"/>
+    <line x1="92" y1="142" x2="118" y2="142" stroke="#9aa7b8"/>
+    
+  </g>
+</svg>
