@@ -470,7 +470,7 @@
   function startSnake() {
     const level = App.state.level;
     const COLS = 13, ROWS = 11, CELL = 44;
-    const STEP_MS = level === 'k' ? 240 : 190;
+    const STEP_MS = level === 'k' ? 267 : 211;
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0'];
 
     const battle = App.createBattle();
