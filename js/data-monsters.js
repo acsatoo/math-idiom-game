@@ -1,10 +1,10 @@
 // 30 隻 ROBLOX 方塊怪獸（分成 5 個等級：不同血量與攻擊力）
 window.MONSTER_TIERS = {
   1: { hp: 8,  atk: 1, heroHp: 10, stars: '⭐',         zh: '初級', en: 'Common', color: '#00b06f' },
-  2: { hp: 12, atk: 2, heroHp: 10, stars: '⭐⭐',       zh: '中級', en: 'Rare',   color: '#0074bd' },
-  3: { hp: 16, atk: 2, heroHp: 10, stars: '⭐⭐⭐',     zh: '高級', en: 'Epic',   color: '#7b4dff' },
-  4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐',   zh: '傳說', en: 'Legend', color: '#f5821f' },
-  5: { hp: 25, atk: 4, heroHp: 12, stars: '⭐⭐⭐⭐⭐', zh: '魔王', en: 'Mythic', color: '#e03c31' }
+  2: { hp: 11, atk: 2, heroHp: 10, stars: '⭐⭐',       zh: '中級', en: 'Rare',   color: '#0074bd' },
+  3: { hp: 14, atk: 2, heroHp: 10, stars: '⭐⭐⭐',     zh: '高級', en: 'Epic',   color: '#7b4dff' },
+  4: { hp: 17, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐',   zh: '傳說', en: 'Legend', color: '#f5821f' },
+  5: { hp: 20, atk: 4, heroHp: 12, stars: '⭐⭐⭐⭐⭐', zh: '魔王', en: 'Mythic', color: '#e03c31' }
 };
 
 window.MONSTERS = [
