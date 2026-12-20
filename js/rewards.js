@@ -7,11 +7,11 @@
 
     // 5 種大獎與對應字卡（吃牛排、吃燒肉共用「吃」字卡）
     PRIZES: [
-      { id: 'steak',     emoji: '🥩', name: '吃牛排 1 次',      chars: ['吃', '牛', '排'] },
-      { id: 'bbq',       emoji: '🥓', name: '吃燒肉 1 次',      chars: ['吃', '燒', '肉'] },
-      { id: 'haidilao',  emoji: '🍲', name: '海底撈 1 次',      chars: ['海', '底', '撈'] },
-      { id: 'shierduan', emoji: '🍲', name: '十二段 1 次',      chars: ['十', '二', '段'] },
-      { id: 'ipad',      emoji: '📱', name: 'iPad 時間 10 分鐘', chars: ['I', 'P', 'A', 'D'] }
+      { id: 'steak',     emoji: '🥩', name: '吃牛排', chars: ['吃', '牛', '排'] },
+      { id: 'bbq',       emoji: '🥓', name: '吃燒肉', chars: ['吃', '燒', '肉'] },
+      { id: 'haidilao',  emoji: '🍲', name: '海底撈', chars: ['海', '底', '撈'] },
+      { id: 'shierduan', emoji: '🍲', name: '十二段', chars: ['十', '二', '段'] },
+      { id: 'ipad',      emoji: '📱', name: 'iPad',   chars: ['I', 'P', 'A', 'D'] }
     ],
 
     // 寶箱三類掉落權重（目前均分 1:1:1，之後可隨時改數字例如 { card: 20, coin: 40, cert: 40 }）
@@ -467,7 +467,7 @@
         shop.items.map((ch, idx) => {
           const isBought = boughtToday.includes(idx);
           const have = Number(st.cards[ch]) || 0;
-          const relatedNames = prizesForCard(ch).map(p => p.emoji + p.name.replace(' 1 次', '').replace('時間 10 分鐘', '')).join(' / ');
+          const relatedNames = prizesForCard(ch).map(p => p.emoji + p.name).join(' / ');
           const canAfford = st.coins >= CONFIG.SHOP_PRICE;
           return el('div', { class: 'shop-card' + (isBought ? ' sold' : '') },
             el('div', { class: 'card-tile big' }, ch),
