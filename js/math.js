@@ -115,6 +115,7 @@
       App.showResult({
         emoji: c.emoji, title: lost ? c.title : '時間到！' + c.title,
         score: `砍中 ${correct} 刀・打倒 ${battle.slainCount()} 隻怪獸`,
+        won: !lost && battle.slainCount() > 0, tier: m.tier, monsterName: m.zh,
         retry: startTimed
       });
     }
@@ -205,6 +206,7 @@
       App.showResult({
         emoji: c.emoji, title: lost ? c.title : `打倒 LV.${m.tier} ${m.zh}！` + c.title,
         score: `翻了 ${flips} 次，找到 ${matched} / ${PAIRS} 對`,
+        won: !lost, tier: m.tier, monsterName: m.zh,
         retry: startCards
       });
     }
@@ -453,6 +455,7 @@
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `砍中 ${totalMatched} / ${total} 刀（被咬 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh,
         retry: startConnect
       });
     }

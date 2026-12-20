@@ -828,6 +828,88 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 }
 .ws-badge:active { transform: translateY(2px); box-shadow: 0 1px 0 #1b2230; }
 
+/* ---------- 勝利寶箱、大獎兌換券與感謝函 ---------- */
+.chest-area {
+  margin: 18px auto 22px; max-width: 440px;
+}
+.chest-btn {
+  width: 100%; padding: 18px 16px; border-radius: 16px;
+  border: 4px solid #1b2230; box-shadow: 0 7px 0 #1b2230;
+  background: linear-gradient(180deg, #fff4b8 0%, #ffd54f 58%, #ffb300 100%);
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  position: relative; overflow: hidden;
+  transition: transform .12s;
+}
+.chest-btn:hover { transform: translateY(-2px); }
+.chest-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #1b2230; }
+.chest-svg-wrap {
+  width: 108px; height: 96px;
+  animation: chestBounce 1.3s ease-in-out infinite;
+}
+.chest-btn.opening .chest-svg-wrap { animation: chestShake .55s ease; }
+@keyframes chestBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(-3deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes chestShake {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.12) rotate(-10deg); }
+  45% { transform: scale(1.18) rotate(10deg); }
+  70% { transform: scale(1.22) rotate(-8deg); }
+  90% { transform: scale(1.28) rotate(6deg); }
+}
+.chest-title { font-size: 1.35rem; font-weight: 900; color: #1b2230; }
+.chest-sub {
+  font-size: 0.92rem; font-weight: 800; color: #5c3a00;
+  background: rgba(255,255,255,0.65); padding: 3px 10px;
+  border-radius: 999px; border: 2px solid #1b2230;
+}
+
+.reward-card {
+  border-radius: 16px; border: 4px solid #1b2230; box-shadow: 0 7px 0 #1b2230;
+  padding: 20px 18px; text-align: center;
+  animation: rewardReveal .5s cubic-bezier(.22,1.4,.36,1);
+}
+@keyframes rewardReveal {
+  0% { opacity: 0; transform: scale(0.55) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.reward-card.jackpot {
+  background: linear-gradient(135deg, #fff9c4 0%, #ffe066 42%, #ffca28 100%);
+  box-shadow: 0 7px 0 #1b2230, 0 0 28px rgba(255, 193, 7, 0.85);
+}
+.reward-card.jackpot .reward-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: #e03c31; color: #fff; font-size: 0.9rem; font-weight: 900;
+  border: 2.5px solid #1b2230; margin-bottom: 8px;
+}
+.reward-card.jackpot .reward-prize {
+  font-size: 2rem; font-weight: 900; color: #1b2230; margin: 6px 0;
+}
+.reward-card.jackpot .reward-note {
+  font-size: 0.96rem; font-weight: 800; color: #6e3b00;
+  background: rgba(255,255,255,0.75); border: 2px dashed #b85d00;
+  border-radius: 10px; padding: 8px 10px; margin-top: 10px;
+}
+
+.reward-card.letter {
+  background: #fffdf5; text-align: left;
+  background-image: repeating-linear-gradient(180deg, transparent 0 30px, rgba(0,116,189,0.08) 30px 31px);
+}
+.letter-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px dashed #1b2230; padding-bottom: 8px; margin-bottom: 10px;
+  font-size: 1.15rem; font-weight: 900; color: #0074bd;
+}
+.letter-body {
+  font-size: 1.02rem; font-weight: 700; line-height: 1.65; color: #263142;
+}
+.letter-sign {
+  margin-top: 10px; text-align: right; font-size: 0.95rem; font-weight: 900; color: #5b6980;
+}
+
 @media (max-width: 520px) {
   .question-card .expr { font-size: 2.8rem; }
   .question-card .meaning-q { font-size: 1.35rem; padding: 8px 36px 4px; }

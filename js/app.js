@@ -554,8 +554,108 @@
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }
 
+  /* ---------- 勝利寶箱（大獎機率 1%~5% 依怪獸等級） ---------- */
+  const CHEST_SVG = `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="24" width="92" height="28" rx="6" fill="#c67628" stroke="#1b2230" stroke-width="4.5"/>
+    <rect x="14" y="48" width="92" height="40" rx="5" fill="#9c5618" stroke="#1b2230" stroke-width="4.5"/>
+    <rect x="14" y="44" width="92" height="10" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="24" y="24" width="12" height="64" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="84" y="24" width="12" height="64" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="49" y="39" width="22" height="22" rx="4" fill="#ffe066" stroke="#1b2230" stroke-width="3.5"/>
+    <circle cx="60" cy="48" r="3.5" fill="#1b2230"/>
+    <rect x="58" y="50" width="4" height="6" fill="#1b2230"/>
+    <polygon points="18,12 22,4 26,12 34,15 26,18 22,26 18,18 10,15" fill="#ffe066" stroke="#1b2230" stroke-width="2"/>
+    <polygon points="98,8 101,2 104,8 110,11 104,14 101,20 98,14 92,11" fill="#6ee7ff" stroke="#1b2230" stroke-width="2"/>
+  </svg>`;
+
+  const GRAND_PRIZES = [
+    { emoji: '🥩', name: '吃牛排 1 次', desc: '香噴噴大牛排券！快截圖找爸媽兌換！' },
+    { emoji: '🍲', name: '海底撈 1 次', desc: '海底撈火鍋 VIP 券！撈麵跟小菜吃起來！' },
+    { emoji: '🍲', name: '十二段 1 次', desc: '十二段鍋物豪華兌換券！馬上截圖領獎！' },
+    { emoji: '📱', name: 'iPad 時間 10 分鐘', desc: '合法加時 10 分鐘！快給爸媽認證！' }
+  ];
+
+  const THANK_LETTERS = [
+    (m) => ({
+      from: '👑 方塊王國國王',
+      body: `親愛的勇者，謝謝你打倒了「${m}」，成功拯救了整個 ROBLOX 世界！王國裡的積木村民終於可以安心吃方形披薩了，我們決定在廣場幫你蓋一座 100 塊積木高的黃金雕像！`
+    }),
+    (m) => ({
+      from: '🏙️ ROBLOX 積木市長',
+      body: `太感謝你拯救了 ROBLOX 世界！自從「${m}」被你趕跑後，大家的方塊房子再也不會被踩扁了。特此頒發「榮譽方塊市民」感謝函一張，請收下全城居民的掌聲！`
+    }),
+    (m) => ({
+      from: '🐱 積木貓咪村長',
+      body: `喵嗚～謝謝超級英雄打敗「${m}」拯救了 ROBLOX 世界！我們村子裡的小方塊貓剛剛開了一場慶功派對，還幫你留了一塊超大的方形起司蛋糕喔！`
+    }),
+    (m) => ({
+      from: '⚔️ 方塊騎士團長',
+      body: `致最強的方塊騎士：感謝你英勇討伐「${m}」，守護了 ROBLOX 世界的和平！你的劍法跟腦力已經傳遍整個伺服器，下次怪獸再來搗亂，就靠你啦！`
+    }),
+    (m) => ({
+      from: '🛸 宇宙方塊天文台',
+      body: `緊急賀電！我們從太空看到你擊敗「${m}」的金色劍氣啦！謝謝你拯救了 ROBLOX 世界，為了紀念你的勝利，我們把天上最亮的一顆方塊星星命名為「勇者之星」！`
+    }),
+    (m) => ({
+      from: '🟢 史萊姆和平協會',
+      body: `啵啵啵～謝謝你打倒愛搞破壞的「${m}」，拯救了 ROBLOX 世界！連原本很害羞的綠方塊史萊姆都開心到跳了三層樓高，祝你下一場開寶箱手氣大爆發！`
+    })
+  ];
+
+  function buildChest(tier, monsterName) {
+    const lv = Math.max(1, Math.min(5, Number(tier) || 1));
+    const chance = lv; // LV.1 = 1% ... LV.5 = 5%
+    const area = el('div', { class: 'chest-area' });
+    let opened = false;
+
+    const btn = el('button', { class: 'chest-btn' },
+      el('div', { class: 'chest-svg-wrap', html: CHEST_SVG }),
+      el('div', { class: 'chest-title' }, '🎁 點擊開啟勝利寶箱！'),
+      el('div', { class: 'chest-sub' }, `LV.${lv} 戰利品寶箱・大獎機率 ${chance}%`)
+    );
+
+    btn.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      btn.classList.add('opening');
+      sfx('flip');
+
+      setTimeout(() => {
+        const hit = Math.random() * 100 < chance;
+        area.innerHTML = '';
+        if (hit) {
+          const prize = GRAND_PRIZES[rand(0, GRAND_PRIZES.length - 1)];
+          const now = new Date();
+          const stamp = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          sfx('ko');
+          confetti(140);
+          area.appendChild(el('div', { class: 'reward-card jackpot' },
+            el('div', { class: 'reward-badge' }, `🎉 歐皇降臨！${chance}% 超級大獎 🎉`),
+            el('div', { class: 'reward-prize' }, `${prize.emoji} ${prize.name}`),
+            el('div', { style: 'font-weight:800;color:#3d2a00' }, prize.desc),
+            el('div', { class: 'reward-note' }, `🏅 討伐 LV.${lv} ${monsterName || '大怪獸'} 獲得・${stamp}（請截圖兌換）`)
+          ));
+        } else {
+          const tpl = THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
+          sfx('good');
+          area.appendChild(el('div', { class: 'reward-card letter' },
+            el('div', { class: 'letter-head' },
+              el('span', null, '📜 ROBLOX 世界感謝函'),
+              el('span', { style: 'font-size:0.82rem;color:#66758c' }, 'OFFICIAL')
+            ),
+            el('div', { class: 'letter-body' }, tpl.body),
+            el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`)
+          ));
+        }
+      }, 520);
+    });
+
+    area.appendChild(btn);
+    return area;
+  }
+
   // 結果畫面
-  function showResult({ emoji, title, score, retry, extra, modal, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
+  function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     sfx('win');
     confetti(100);
     setScreen([
@@ -563,6 +663,7 @@
         el('div', { class: 'big' }, emoji),
         el('h2', null, title),
         el('div', { class: 'score' }, score),
+        won ? buildChest(tier, monsterName) : null,
         extra,
         el('div', { class: 'btn-row' },
           el('button', { class: 'action-btn c-orange', onclick: retry }, retryLabel),
