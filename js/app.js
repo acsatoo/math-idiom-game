@@ -652,12 +652,18 @@
           ? card('enSpell', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–2 missing letters')
           : (level === 'g12'
             ? card('enSpell7', 'c-purple', '✍️', 'Complete the Word', '750 Words · 1–2 missing letters')
-            : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters'))
+            : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters')),
+        level === 'k'
+          ? card('enSentence', 'c-green', '💬', 'Fill in the Blank', 'Choose the right word for the sentence')
+          : (level === 'g12'
+            ? card('enSentence7', 'c-green', '💬', 'Fill in the Blank', 'Grade-1 Sentence Challenge')
+            : card('enSentence8', 'c-green', '💬', 'Fill in the Blank', 'Age-8 Sentence Challenge'))
       ),
       level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
       level === 'g3' ? el('div', { class: 'menu-grid' },
         card('enPicture', 'c-orange', '🖼️', 'Look & Choose (Hard)', '1000 Advanced Words (Age 10)'),
-        card('enSpell', 'c-green', '✍️', 'Complete the Word (Hard)', 'Fill in 1–3 missing letters')
+        card('enSpell', 'c-green', '✍️', 'Complete the Word (Hard)', 'Fill in 1–3 missing letters'),
+        card('enSentence', 'c-pink', '💬', 'Fill in the Blank (Hard)', 'Age-10 Advanced Sentences')
       ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }

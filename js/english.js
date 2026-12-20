@@ -393,10 +393,172 @@
     show();
   }
 
+  /* ==================== English Fill in the Blank (Sentences) ==================== */
+  function startEnSentence(tier) {
+    const t = tier || (App.state.level === 'g3' ? 'age10' : (App.state.level === 'g12' ? 'age7' : 'k'));
+    const bank = (window.EN_SENTENCES && window.EN_SENTENCES[t]) || (window.EN_SENTENCES && window.EN_SENTENCES.k) || [];
+    const { badge } = getDeck(t);
+    let deck = shuffle(bank);
+    let idx = 0, correct = 0, timeoutId = null;
+    const wrong = [];
+
+    const battle = App.createBattle({ isEn: true });
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${badge}｜Fill in the Blank` });
+    App.onCleanup(() => clearTimeout(timeoutId));
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
+    }
+
+    function show() {
+      clearTimeout(timeoutId);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(bank));
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+
+      const item = deck[idx];
+      const options = shuffle(item.opts.slice());
+      const parts = item.s.split('____');
+      const $blank = el('span', { class: 'sentence-blank' }, '______');
+      const $sentence = el('div', { class: 'sentence-q' },
+        parts[0], $blank, parts.slice(1).join('____'));
+
+      const speakBtn = window.speechSynthesis ? el('button', {
+        class: 'speak-btn', 'aria-label': 'Listen',
+        onclick: (e) => { e.stopPropagation(); App.speakEn(item.s.replace('____', 'blank')); }
+      }, '🔊') : null;
+
+      $body.appendChild(el('div', { class: 'question-card' },
+        speakBtn,
+        el('div', { class: 'prompt' }, 'Choose the right word to complete the sentence!'),
+        $sentence
+      ));
+
+      const $opts = el('div', { class: 'options' });
+      options.forEach(w => {
+        const btn = el('button', { class: 'opt en-word' }, w);
+        btn.addEventListener('click', () => {
+          if ($opts.dataset.locked) return;
+          $opts.dataset.locked = '1';
+          const btns = [...$opts.children];
+          btns.forEach(b => (b.disabled = true));
+          const right = w === item.w;
+          btn.classList.add(right ? 'correct' : 'wrong');
+          if (!right) {
+            const ansIdx = options.indexOf(item.w);
+            if (ansIdx >= 0) btns[ansIdx].classList.add('correct');
+          }
+          $blank.classList.add('filled');
+          $blank.textContent = item.w;
+
+          if (right) {
+            correct++;
+            battle.hitBoss();
+            App.confetti(22);
+          } else {
+            wrong.push(item);
+            battle.hitHero();
+          }
+          updateHud();
+
+          const fullSentence = item.s.replace('____', item.w);
+          App.speakEn(fullSentence);
+
+          const goNext = () => {
+            if (battle.isHeroDead() || battle.isBossDead()) return finish();
+            idx++; show();
+          };
+          $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
+            right ? '⚔️ Great job! ' : `🔥 Hit by ${monster.en} (-${battle.bossAtk()} ❤️)! Answer: `,
+            el('span', { class: 'en-ans' }, item.w),
+            el('span', { class: 'meaning' }, fullSentence),
+            el('div', { style: 'margin-top:12px' },
+              el('button', { class: 'pill-btn on', onclick: goNext },
+                (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))
+          ));
+          timeoutId = setTimeout(goNext, right ? 2300 : 3800);
+        });
+        $opts.appendChild(btn);
+      });
+      $body.appendChild($opts);
+    }
+
+    function buildWrongModal() {
+      const list = el('div', { class: 'review-list' },
+        wrong.map(item => {
+          const full = item.s.replace('____', item.w);
+          return el('div', { class: 'review-item' },
+            el('div', { class: 'review-head' },
+              el('span', { class: 'review-word' }, item.w),
+              window.speechSynthesis ? el('button', {
+                class: 'review-speak', 'aria-label': 'Listen',
+                onclick: () => App.speakEn(full)
+              }, '🔊') : null
+            ),
+            el('div', { class: 'review-meaning' }, full)
+          );
+        })
+      );
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+          el('h3', { class: 'modal-title' }, `🦉 Missed Sentences Review (${wrong.length})`),
+          list,
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: () => { backdrop.hidden = true; }
+          }, '👍 Got it!')
+        )
+      );
+      backdrop.addEventListener('click', () => { backdrop.hidden = true; });
+      return backdrop;
+    }
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
+        : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        modal = buildWrongModal();
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', {
+            class: 'pill-btn on',
+            onclick: () => { modal.hidden = false; }
+          }, `📖 Review ${wrong.length} missed sentences`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji,
+        title: c.title,
+        score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: () => startEnSentence(t),
+        retryLabel: '🔁 Play Again',
+        menuLabel: '🎮 Other Games',
+        extra, modal
+      });
+    }
+
+    show();
+  }
+
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };
+  App.games.enSentence = { start: () => startEnSentence() };
   App.games.enPicture7 = { start: () => startEnPicture('age7') };
   App.games.enSpell7 = { start: () => startEnSpell('age7') };
+  App.games.enSentence7 = { start: () => startEnSentence('age7') };
   App.games.enPicture8 = { start: () => startEnPicture('age8') };
   App.games.enSpell8 = { start: () => startEnSpell('age8') };
+  App.games.enSentence8 = { start: () => startEnSentence('age8') };
 })();
