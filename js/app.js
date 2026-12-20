@@ -606,8 +606,8 @@
 
   function buildChest(tier, monsterName, perfect = false) {
     const lv = Math.max(1, Math.min(5, Number(tier) || 1));
-    const baseChance = lv * 2; // LV.1 = 2% ... LV.5 = 10%
-    const chance = perfect ? baseChance * 2 : baseChance; // 全對無傷 4% ~ 20%
+    const baseChance = lv * 4; // LV.1 = 4% ... LV.5 = 20%
+    const chance = perfect ? baseChance * 2 : baseChance; // 全對無傷 8% ~ 40%
     const area = el('div', { class: 'chest-area' });
     let opened = false;
 
