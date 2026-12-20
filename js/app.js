@@ -119,7 +119,7 @@
     o.start(t0);
     o.stop(t0 + dur + 0.05);
   }
-  function sfx(kind) {
+  function sfx(kind, combo = 0) {
     if (!state.sound) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -127,30 +127,43 @@
       if (kind === 'good') { tone(660, 0, 0.12); tone(880, 0.1, 0.2); }
       else if (kind === 'bad') { tone(300, 0, 0.18, 'triangle'); tone(220, 0.15, 0.25, 'triangle'); }
       else if (kind === 'slash') {
-        tone(520, 0, 0.07, 'sawtooth', 0.11);
-        tone(980, 0.05, 0.12, 'triangle', 0.16);
-        tone(1240, 0.11, 0.14, 'sine', 0.14);
+        const boost = Math.min(combo, 8) * 55;
+        tone(520 + boost, 0, 0.07, 'sawtooth', 0.12);
+        tone(980 + boost, 0.04, 0.12, 'triangle', 0.16);
+        tone(1280 + boost, 0.1, 0.14, 'sine', 0.15);
+      } else if (kind === 'ko') {
+        [523, 659, 784, 1047, 1318].forEach((f, i) => tone(f, i * 0.07, 0.26, 'triangle', 0.18));
       } else if (kind === 'chomp') {
-        tone(170, 0, 0.12, 'sawtooth', 0.18);
-        tone(110, 0.09, 0.22, 'square', 0.14);
+        tone(160, 0, 0.14, 'sawtooth', 0.2);
+        tone(95, 0.08, 0.24, 'square', 0.16);
       } else if (kind === 'flip') { tone(520, 0, 0.06, 'square', 0.06); }
       else if (kind === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25)); }
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
   }
 
   /* ---------- ROBLOX 方塊角色 SVG ---------- */
-  const HERO_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect x="30" y="10" width="32" height="28" rx="6" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <circle cx="40" cy="22" r="3" fill="#1b2230"/>
-    <circle cx="52" cy="22" r="3" fill="#1b2230"/>
-    <path d="M40 29 Q46 34 52 29" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
-    <rect x="24" y="38" width="44" height="32" rx="4" fill="#0074bd" stroke="#1b2230" stroke-width="4"/>
-    <rect x="12" y="40" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <rect x="68" y="40" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <rect x="28" y="70" width="16" height="22" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
-    <rect x="48" y="70" width="16" height="22" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
-    <rect x="78" y="14" width="10" height="36" rx="2" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" transform="rotate(14 83 32)"/>
-    <rect x="70" y="46" width="22" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(14 81 49)"/>
+  const HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="26,42 6,84 32,80" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="30" y="14" width="34" height="28" rx="6" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <rect x="28" y="8" width="38" height="11" rx="3" fill="#0074bd" stroke="#1b2230" stroke-width="3.5"/>
+    <polygon points="44,8 47,0 50,8" fill="#6ee7ff" stroke="#1b2230" stroke-width="2.5"/>
+    <circle cx="42" cy="27" r="3.2" fill="#1b2230"/>
+    <circle cx="55" cy="27" r="3.2" fill="#1b2230"/>
+    <path d="M42 34 Q48 39 55 34" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
+    <rect x="24" y="42" width="46" height="33" rx="4" fill="#0074bd" stroke="#1b2230" stroke-width="4"/>
+    <polygon points="47,49 54,57 47,65 40,57" fill="#6ee7ff" stroke="#1b2230" stroke-width="2.5"/>
+    <rect x="12" y="44" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <rect x="70" y="44" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <rect x="28" y="75" width="16" height="24" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
+    <rect x="50" y="75" width="16" height="24" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
+    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  </svg>`;
+
+  const SLASH_SVG = (crit) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 96 Q54 22 108 14 Q68 50 36 106 Z" fill="${crit ? '#fff176' : '#aef7ff'}" stroke="${crit ? '#ff6b00' : '#00b4ff'}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M32 100 Q62 42 104 24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
   </svg>`;
 
   const DRAGON_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -193,12 +206,27 @@
     let heroHp = hMax;
     let bossHp = bMax;
     let slain = 0;
+    let combo = 0;
 
     const $heroHpTxt = el('span', null, `${heroHp} / ${hMax}`);
     const $bossHpTxt = el('span', null, `${bossHp} / ${bMax}`);
+    const $heroTrail = el('div', { class: 'hp-trail' });
+    const $bossTrail = el('div', { class: 'hp-trail' });
     const $heroFill = el('div', { class: 'hp-fill hero' });
     const $bossFill = el('div', { class: 'hp-fill boss' });
+    const $heroBox = el('div', { class: 'hp-box' },
+      el('div', { class: 'hp-label' }, el('span', null, isEn ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
+      el('div', { class: 'hp-track' }, $heroTrail, $heroFill)
+    );
     const $bossInfo = el('div', { class: 'hp-label boss-label' });
+    const $bossBox = el('div', { class: 'hp-box' },
+      $bossInfo,
+      el('div', { class: 'hp-track' }, $bossTrail, $bossFill)
+    );
+
+    const $bg = el('div', { class: 'battle-bg' });
+    const $vignette = el('div', { class: 'battle-vignette' });
+    const $combo = el('div', { class: 'combo-badge' });
 
     const $hero = el('div', { class: 'fighter hero', html: HERO_SVG });
     const $bossImg = el('img', { class: 'monster-img', alt: m.en });
@@ -212,39 +240,84 @@
     const $track = endlessBoss ? null : el('div', { class: 'obby-track' }, stepNodes);
 
     const $stage = el('div', { class: 'battle-stage' },
-      el('div', { class: 'battle-bars' },
-        el('div', { class: 'hp-box' },
-          el('div', { class: 'hp-label' }, el('span', null, isEn ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
-          el('div', { class: 'hp-track' }, $heroFill)),
-        el('div', { class: 'battle-vs' }, 'VS'),
-        el('div', { class: 'hp-box' },
-          $bossInfo,
-          el('div', { class: 'hp-track' }, $bossFill))
-      ),
+      $bg,
+      $vignette,
+      $combo,
+      el('div', { class: 'battle-bars' }, $heroBox, el('div', { class: 'battle-vs' }, 'VS'), $bossBox),
       $field,
       $track
     );
 
+    function renderBg(tier) {
+      $stage.classList.remove('tier-1', 'tier-2', 'tier-3', 'tier-4', 'tier-5');
+      $stage.classList.add(`tier-${tier}`);
+      $boss.classList.remove('aura-4', 'aura-5');
+      if (tier >= 4) $boss.classList.add(`aura-${tier}`);
+
+      $bg.innerHTML = '';
+      $bg.appendChild(el('div', { class: 'bg-floor-line' }));
+      if (tier === 1) {
+        [
+          { top: '14%', left: '8%', w: 54, h: 16, d: '0s', t: '17s' },
+          { top: '28%', left: '42%', w: 68, h: 18, d: '-7s', t: '21s' },
+          { top: '18%', left: '72%', w: 46, h: 14, d: '-12s', t: '15s' }
+        ].forEach(c => {
+          $bg.appendChild(el('div', {
+            class: 'bg-cloud',
+            style: `top:${c.top};left:${c.left};width:${c.w}px;height:${c.h}px;animation-delay:${c.d};animation-duration:${c.t}`
+          }));
+        });
+      } else {
+        const count = tier >= 4 ? 12 : 8;
+        for (let i = 0; i < count; i++) {
+          const left = 6 + ((i * 83) % 88);
+          const top = tier === 4 ? (48 + (i * 19) % 34) : (10 + (i * 23) % 52);
+          const delay = -((i * 0.43) % 3.2).toFixed(2);
+          const dur = (2.1 + (i % 4) * 0.45).toFixed(2);
+          $bg.appendChild(el('div', {
+            class: 'bg-spark',
+            style: `left:${left}%;top:${top}%;animation-delay:${delay}s;animation-duration:${dur}s`
+          }));
+        }
+      }
+    }
+
     function renderBossMeta() {
       $bossInfo.innerHTML = '';
       $bossInfo.appendChild(el('span', { class: 'boss-title' },
-        el('span', { class: 'tier-badge', style: `background:${m.color}` },
-          isEn ? `LV.${m.tier}` : `LV.${m.tier}`),
+        el('span', { class: 'tier-badge', style: `background:${m.color}` }, `LV.${m.tier}`),
         ' ', isEn ? m.en : m.zh,
-        el('span', { class: 'atk-tag' }, isEn ? ` ATK ${bAtk}` : ` 攻${bAtk}`)
+        el('span', { class: 'atk-tag' }, isEn ? `ATK ${bAtk}` : `攻${bAtk}`)
       ));
       $bossInfo.appendChild($bossHpTxt);
-      $bossImg.src = `img/monsters/${m.id}.svg?v=23`;
+      $bossImg.src = `img/monsters/${m.id}.svg?v=24`;
       $bossImg.alt = m.en;
       if (!$bossImg.parentNode) { $boss.innerHTML = ''; $boss.appendChild($bossImg); }
       $boss.classList.remove('ko');
+      renderBg(m.tier);
     }
 
     function sync() {
       $heroHpTxt.textContent = `${heroHp} / ${hMax}`;
       $bossHpTxt.textContent = `${bossHp} / ${bMax}`;
-      $heroFill.style.width = Math.max(0, (heroHp / hMax) * 100) + '%';
-      $bossFill.style.width = Math.max(0, (bossHp / bMax) * 100) + '%';
+      const hPct = Math.max(0, (heroHp / hMax) * 100) + '%';
+      const bPct = Math.max(0, (bossHp / bMax) * 100) + '%';
+      $heroFill.style.width = hPct;
+      $heroTrail.style.width = hPct;
+      $bossFill.style.width = bPct;
+      $bossTrail.style.width = bPct;
+      $heroBox.classList.toggle('danger', heroHp > 0 && heroHp / hMax <= 0.35);
+
+      if (combo >= 2) {
+        $combo.textContent = combo >= 5
+          ? (isEn ? `⚡ x${combo} ULTRA!` : `⚡ x${combo} 無雙連擊！`)
+          : (isEn ? `🔥 x${combo} COMBO` : `🔥 x${combo} 連擊`);
+        $combo.classList.add('show');
+        $combo.classList.toggle('fire', combo >= 4);
+      } else {
+        $combo.classList.remove('show', 'fire');
+      }
+
       if (stepNodes.length) {
         const done = bMax - bossHp;
         const doneCount = Math.floor((done / bMax) * stepNodes.length);
@@ -260,40 +333,96 @@
       node.classList.add(cls);
     }
 
+    function shakeStage(cls) {
+      $stage.classList.remove('shake-sm', 'shake-lg', 'hurt-flash');
+      void $stage.offsetWidth;
+      cls.split(' ').forEach(c => c && $stage.classList.add(c));
+    }
+
+    function spawnParticles(side, colors, count = 10) {
+      const originX = side === 'boss' ? '82%' : '18%';
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 28 + Math.random() * 52;
+        const dx = Math.round(Math.cos(angle) * dist);
+        const dy = Math.round(Math.sin(angle) * dist - 14);
+        const rot = Math.round((Math.random() - 0.5) * 320);
+        const size = 7 + Math.round(Math.random() * 6);
+        const color = colors[i % colors.length];
+        const p = el('div', {
+          class: 'fx-particle',
+          style: `left:${originX};bottom:44px;width:${size}px;height:${size}px;background:${color};--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg`
+        });
+        $field.appendChild(p);
+        setTimeout(() => p.remove(), 650);
+      }
+    }
+
+    function spawnSlash(crit) {
+      const s = el('div', { class: 'fx-slash', html: SLASH_SVG(crit) });
+      $field.appendChild(s);
+      setTimeout(() => s.remove(), 420);
+    }
+
+    function spawnBeam() {
+      const b = el('div', { class: 'fx-beam' });
+      $field.appendChild(b);
+      setTimeout(() => b.remove(), 380);
+    }
+
     function showFx(text, cls) {
       const fx = el('div', { class: 'battle-fx ' + cls }, text);
       $field.appendChild(fx);
-      setTimeout(() => fx.remove(), 850);
+      setTimeout(() => fx.remove(), cls.includes('ko-banner') ? 1100 : 850);
     }
 
     function hitBoss() {
+      combo++;
+      const isCrit = combo >= 3;
       bossHp = Math.max(0, bossHp - 1);
       flash($hero, 'attack');
       flash($boss, 'hurt');
-      showFx(isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1', 'slash');
-      sfx('slash');
+      spawnSlash(isCrit);
+      spawnParticles('boss', isCrit ? ['#ffe066', '#ff9100', '#ffffff', '#6ee7ff'] : ['#6ee7ff', '#ffe066', '#ffffff', m.color], isCrit ? 14 : 9);
+      shakeStage('shake-sm');
+      showFx(
+        isCrit
+          ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
+          : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'),
+        isCrit ? 'crit' : 'slash'
+      );
       if (bossHp === 0) {
         slain++;
+        sfx('ko');
+        spawnParticles('boss', ['#ffe066', '#ff6b00', '#00e68a', '#6ee7ff', '#e879f9'], 22);
+        shakeStage('shake-lg');
         if (endlessBoss) {
           m = pickMonster(m.id);
           bMax = bossMaxHp || m.hp;
           bAtk = atk || m.atk;
           bossHp = bMax;
           renderBossMeta();
-          showFx(isEn ? `🏆 KO! Next: LV.${m.tier} ${m.en}` : `🏆 打倒了！出現 LV.${m.tier} ${m.zh}`, 'slash');
+          showFx(isEn ? `💥 K.O.! Next: LV.${m.tier} ${m.en}` : `💥 K.O.！出現 LV.${m.tier} ${m.zh}`, 'ko-banner');
         } else {
           $boss.classList.add('ko');
+          showFx(isEn ? '💥 K.O.! VICTORY!' : '💥 K.O.！討伐成功！', 'ko-banner');
         }
+      } else {
+        sfx('slash', combo);
       }
       sync();
       return { bossDead: !endlessBoss && bossHp === 0, slain };
     }
 
     function hitHero() {
+      combo = 0;
       heroHp = Math.max(0, heroHp - bAtk);
       flash($boss, 'attack');
       flash($hero, 'hurt');
-      showFx(isEn ? `🔥 HIT! -${bAtk} ❤️` : `🔥 被咬一口！-${bAtk} ❤️`, 'chomp');
+      spawnBeam();
+      spawnParticles('hero', ['#ff3b30', '#ff9500', '#ffe066', '#ffffff'], 10);
+      shakeStage('shake-lg hurt-flash');
+      showFx(isEn ? `🔥 HIT! -${bAtk} ❤️` : `🔥 怪獸重擊！-${bAtk} ❤️`, 'chomp');
       sfx('chomp');
       if (heroHp === 0) $hero.classList.add('ko');
       sync();
