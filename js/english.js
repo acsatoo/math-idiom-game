@@ -30,7 +30,13 @@
       window.scrollTo(0, 0);
 
       const item = questions[idx];
-      const others = sample(all.filter(i => i.w !== item.w), 3);
+      const sameCat = all.filter(i => i.w !== item.w && i.e !== item.e && i.cat === item.cat);
+      let others = sample(sameCat, 3);
+      if (others.length < 3) {
+        const used = new Set([item.w, ...others.map(o => o.w)]);
+        const rest = all.filter(i => !used.has(i.w) && i.e !== item.e);
+        others = others.concat(sample(rest, 3 - others.length));
+      }
       const options = shuffle([item, ...others]);
 
       $body.appendChild(el('div', { class: 'question-card' },

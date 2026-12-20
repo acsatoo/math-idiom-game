@@ -219,7 +219,7 @@
       ),
       level === 'k' ? el('div', { class: 'section-title' }, '🔤 英文') : null,
       level === 'k' ? el('div', { class: 'menu-grid' },
-        card('enPicture', 'c-blue', '🖼️', '看圖選單字', '動物・植物・天氣・日常生活')
+        card('enPicture', 'c-blue', '🖼️', '看圖選單字', '1000 個生活・動物・植物・天氣單字')
       ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }
