@@ -3,7 +3,7 @@
   /* ==================== 可隨時微調的獎勵設定 ==================== */
   const CONFIG = {
     // 貼上你的 Google Apps Script 網頁應用程式網址（也可在遊戲內「⚙️ 雲端設定」貼上）
-    SHEET_API_URL: '',
+    SHEET_API_URL: 'https://script.google.com/macros/s/AKfycbx7830CDTnBzmMyp3eehy4IGZiK2Am67-4qVheJHcb5D_Z6S644AcW0iYr4DI99ef92KQ/exec',
 
     // 5 種大獎與對應字卡（吃牛排、吃燒肉共用「吃」字卡）
     PRIZES: [
