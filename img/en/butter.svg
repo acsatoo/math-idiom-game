@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+  <ellipse cx="100" cy="166" rx="74" ry="14" fill="#c3dff6"/>
+  <!-- Butter dish -->
+  <path d="M26 138 C26 154, 58 162, 100 162 C142 162, 174 154, 174 138 C174 126, 142 120, 100 120 C58 120, 26 126, 26 138 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="136" rx="58" ry="12" fill="#e1f0ff"/>
+  <!-- Main butter block (3D isometric-ish) -->
+  <polygon points="48,96 112,76 156,92 92,114" fill="#ffe66d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="48,96 92,114 92,140 48,122" fill="#ffd32a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="92,114 156,92 156,118 92,140" fill="#f7b731" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Glossy sheen on butter top -->
+  <line x1="68" y1="96" x2="112" y2="83" stroke="#fff9cc" stroke-width="5" stroke-linecap="round"/>
+  <!-- Sliced butter pat 1 -->
+  <polygon points="42,130 68,122 82,128 56,136" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="42,130 56,136 56,144 42,138" fill="#ffd32a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="56,136 82,128 82,136 56,144" fill="#f7b731" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sliced butter pat 2 -->
+  <polygon points="88,136 114,128 128,134 102,142" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="88,136 102,142 102,150 88,144" fill="#ffd32a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="102,142 128,134 128,142 102,150" fill="#f7b731" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sparkles -->
+  <circle cx="44" cy="60" r="3.5" fill="#ffd32a"/>
+  <circle cx="158" cy="58" r="3" fill="#ff9f43"/>
+</svg>

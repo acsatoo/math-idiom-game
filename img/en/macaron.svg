@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffece8"/>
+  <ellipse cx="100" cy="170" rx="64" ry="12" fill="#f7cfc7"/>
+  <!-- Back-right pistachio macaron -->
+  <g transform="translate(32, 34) rotate(14 100 100)">
+    <path d="M56 108 L144 108 C144 122, 128 128, 100 128 C72 128, 56 122, 56 108 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="55" y="96" width="90" height="14" rx="7" fill="#fff5d6" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M56 96 C56 72, 74 64, 100 64 C126 64, 144 72, 144 96 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M68 78 C78 72, 92 70, 104 71" fill="none" stroke="#c8f7d8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Hero front raspberry pink macaron -->
+  <path d="M36 136 L140 136 C142 152, 122 162, 88 162 C54 162, 34 152, 36 136 Z" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom ruffled feet -->
+  <path d="M36 136 Q43 131 50 136 Q57 131 64 136 Q71 131 78 136 Q85 131 92 136 Q99 131 106 136 Q113 131 120 136 Q127 131 134 136 L140 136" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Creamy filling -->
+  <rect x="34" y="116" width="108" height="20" rx="10" fill="#fff7e6" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Top shell -->
+  <path d="M36 114 C36 82, 58 68, 88 68 C118 68, 140 82, 140 114 Z" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top ruffled feet -->
+  <path d="M38 115 Q45 120 52 115 Q59 120 66 115 Q73 120 80 115 Q87 120 94 115 Q101 120 108 115 Q115 120 122 115 Q129 120 138 115" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlights -->
+  <path d="M52 88 C62 78, 80 75, 96 77" fill="none" stroke="#ffb8d0" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="44" cy="50" r="3.5" fill="#ffd32a"/>
+  <circle cx="158" cy="46" r="3" fill="#ff6b9d"/>
+  <circle cx="164" cy="156" r="3.5" fill="#2ed573"/>
+</svg>

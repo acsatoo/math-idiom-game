@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff4ff"/>
+  <!-- Blue water wave at bottom -->
+  <path d="M22 164 Q60 154 100 164 Q140 174 178 164 L178 182 Q100 186 22 182 Z" fill="#7ec8e3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden dock post -->
+  <rect x="108" y="140" width="28" height="36" rx="4" fill="#a66e4e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White pelican body & neck -->
+  <path d="M90 58 Q90 38 112 38 Q132 38 128 64 Q122 86 134 98 Q160 108 156 134 Q144 150 108 148 Q84 144 88 116 Q92 92 94 74 Q90 66 90 58 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing -->
+  <path d="M108 106 Q146 104 156 128 Q136 144 106 134 Q100 120 108 106 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- HUGE yellow-orange throat pouch -->
+  <path d="M92 68 Q40 66 36 80 Q44 114 96 102 Z" fill="#ffbe3d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long upper bill -->
+  <path d="M94 56 L30 66 Q26 74 36 74 L94 68 Z" fill="#ff8533" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & cheek -->
+  <circle cx="106" cy="54" r="4.5" fill="#3b2f4a"/>
+  <circle cx="104.8" cy="52.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="114" cy="61" rx="4.5" ry="2.8" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Little fish swimming in water -->
+  <ellipse cx="62" cy="172" rx="10" ry="5" fill="#ffd93d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="72,172 80,167 80,177" fill="#ffd93d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute orange feet on post -->
+  <ellipse cx="116" cy="144" rx="8" ry="4.5" fill="#ff8533" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130" cy="144" rx="8" ry="4.5" fill="#ff8533" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

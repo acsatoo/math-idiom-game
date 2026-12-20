@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7edff"/>
+  <!-- ocean sand & sparkles -->
+  <ellipse cx="100" cy="166" rx="74" ry="14" fill="#d8e0fa"/>
+  <circle cx="44" cy="54" r="4" fill="#ffd93d"/>
+  <circle cx="156" cy="48" r="4.5" fill="#ffd93d"/>
+  <!-- rough wavy top oyster shell opened back -->
+  <path d="M40 108 Q36 52 84 40 Q138 36 160 88 Q144 102 100 102 Q58 102 40 108 Z" fill="#9e96b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M56 76 Q96 54 140 72" fill="none" stroke="#7d7499" stroke-width="4" stroke-linecap="round"/>
+  <!-- bottom rough wavy oyster shell -->
+  <path d="M32 112 Q52 162 100 162 Q152 160 168 112 Q140 94 100 94 Q60 94 32 112 Z" fill="#b8b0d1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- soft pink oyster mantle -->
+  <ellipse cx="100" cy="122" rx="48" ry="24" fill="#f7b2d4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- gleaming white PEARL in center -->
+  <circle cx="100" cy="112" r="20" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="93" cy="105" r="5" fill="#ffffff"/>
+  <circle cx="90" cy="114" r="2.5" fill="#d8e6ff"/>
+  <!-- cute happy eyes & smile on the pearl -->
+  <circle cx="93" cy="111" r="2.8" fill="#3b2f4a"/>
+  <circle cx="107" cy="111" r="2.8" fill="#3b2f4a"/>
+  <ellipse cx="87" cy="116" rx="3.2" ry="2" fill="#ff8fab" opacity="0.8"/>
+  <ellipse cx="113" cy="116" rx="3.2" ry="2" fill="#ff8fab" opacity="0.8"/>
+  <path d="M96 117 Q100 121 104 117" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1ebff"/>
+  <ellipse cx="100" cy="156" rx="70" ry="12" fill="#dcd0f7"/>
+  <!-- Outer Ruffle / Flange -->
+  <path d="M32 68 C22 86 22 118 32 136 C48 148 152 148 168 136 C178 118 178 86 168 68 C152 56 48 56 32 68 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fluffy Inner Pillow Body -->
+  <path d="M42 74 C34 90 34 114 42 130 C58 140 142 140 158 130 C166 114 166 90 158 74 C142 64 58 64 42 74 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Corner Ear/Fluff Tucks -->
+  <path d="M32 68 L45 78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M168 68 L155 78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M32 136 L45 126" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M168 136 L155 126" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Soft Crease Curves -->
+  <path d="M58 84 Q100 92 142 84" fill="none" stroke="#e6ddf5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M62 122 Q100 115 138 122" fill="none" stroke="#e6ddf5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute Embroidered Stars & Moon -->
+  <path d="M100 90 L104 99 L114 100 L107 107 L109 117 L100 112 L91 117 L93 107 L86 100 L96 99 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="103" r="6" fill="#9ee0ff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="136" cy="103" r="6" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sleepy Sparkles -->
+  <path d="M156 42 L159 35 L162 42 L169 45 L162 48 L159 55 L156 48 L149 45 Z" fill="#ffd95a"/>
+  <path d="M44 46 C36 48 34 57 40 62 C44 66 51 64 54 60 C48 60 44 54 44 46 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

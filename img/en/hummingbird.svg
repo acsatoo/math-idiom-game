@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2eaff"/>
+  <!-- Pink trumpet flower on left -->
+  <path d="M36 168 Q40 132 52 114" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40 144 Q24 134 32 124 Q44 130 40 144 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 116 Q30 96 42 78 Q56 84 62 74 Q74 90 62 112 Z" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="90" r="6" fill="#ffd93d"/>
+  <!-- Rapid fluttering translucent wings -->
+  <path d="M108 82 Q132 34 156 46 Q152 76 118 94 Z" fill="#bde0fe" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 90 Q154 56 170 72 Q156 96 120 100 Z" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 36 Q156 30 166 44" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tail feathers -->
+  <polygon points="122,126 162,150 150,162 114,134" fill="#2b9348" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emerald green hummingbird body & head -->
+  <ellipse cx="106" cy="110" rx="22" ry="28" transform="rotate(34 106 110)" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 110 Q96 130 114 132 Q100 138 86 126 Z" fill="#ffffff"/>
+  <circle cx="88" cy="78" r="18" fill="#52b788" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ruby-red throat gorget -->
+  <path d="M74 86 Q86 102 98 92 Q92 80 74 86 Z" fill="#ff4d6d"/>
+  <!-- Long needle-thin beak sipping nectar -->
+  <polygon points="72,76 48,88 74,84" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="84" cy="74" r="4" fill="#3b2f4a"/>
+  <circle cx="82.8" cy="72.8" r="1.4" fill="#ffffff"/>
+</svg>

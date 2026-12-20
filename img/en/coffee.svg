@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7f6ee"/>
+  <ellipse cx="96" cy="168" rx="64" ry="12" fill="#c5e6d4"/>
+  <!-- Saucer -->
+  <ellipse cx="96" cy="152" rx="62" ry="15" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Mug handle -->
+  <path d="M138 92 C166 92, 166 134, 136 134" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M138 92 C166 92, 166 134, 136 134" fill="none" stroke="#ff9f43" stroke-width="5" stroke-linecap="round"/>
+  <!-- Mug body -->
+  <path d="M48 80 L142 80 L140 142 C138 150, 122 154, 95 154 C68 154, 52 150, 50 142 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rim & coffee -->
+  <ellipse cx="95" cy="80" rx="47" ry="14" fill="#fff7e6" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="95" cy="81" rx="39" ry="9.5" fill="#6f4e37" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cream latte art heart -->
+  <path d="M95 85 C90 80, 84 82, 86 85 C88 87, 95 89, 95 89 C95 89, 102 87, 104 85 C106 82, 100 80, 95 85 Z" fill="#fff5e6"/>
+  <!-- Coffee beans on saucer -->
+  <ellipse cx="54" cy="154" rx="7" ry="4.5" transform="rotate(-15 54 154)" fill="#5c3a21" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="136" cy="155" rx="7" ry="4.5" transform="rotate(20 136 155)" fill="#5c3a21" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Steam curls -->
+  <path d="M74 60 C70 50, 78 42, 74 32" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M98 56 C94 46, 102 38, 98 28" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M120 62 C116 52, 124 44, 120 34" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="40" cy="48" r="3.5" fill="#ffd32a"/>
+</svg>

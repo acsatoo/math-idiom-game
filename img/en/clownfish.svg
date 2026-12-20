@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d9f4ff"/>
+  <!-- bubbles -->
+  <circle cx="34" cy="70" r="7" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="46" cy="48" r="4.5" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- rounded black-tipped dorsal, bottom & tail fins -->
+  <path d="M84 68 Q104 42 126 68 Z" fill="#ff6d2e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M90 138 Q106 162 122 138 Z" fill="#ff6d2e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 104 L172 78 Q182 104 172 130 Z" fill="#ff6d2e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- plump tangerine clownfish body -->
+  <ellipse cx="96" cy="104" rx="48" ry="36" fill="#ff6d2e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- three classic white clownfish bands -->
+  <path d="M78 70 Q88 104 78 138 L90 140 Q100 104 90 68 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M108 69 Q118 104 108 139 L120 136 Q128 104 120 72 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M134 82 Q140 104 134 126 L142 120 Q146 104 142 88 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- side pectoral fin -->
+  <path d="M94 110 Q112 100 116 116 Q102 126 94 110 Z" fill="#ff9248" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cute eye, cheek & smile -->
+  <circle cx="64" cy="94" r="7" fill="#3b2f4a"/>
+  <circle cx="62" cy="91.5" r="2.5" fill="#ffffff"/>
+  <ellipse cx="66" cy="108" rx="5.5" ry="3.5" fill="#ff4d6d" opacity="0.6"/>
+  <path d="M48 108 Q56 115 64 110" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

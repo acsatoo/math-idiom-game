@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-desert"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#ffefd6"/>
+  <g clip-path="url(#card-desert)">
+    <!-- Bright desert sun -->
+    <circle cx="156" cy="46" r="20" fill="#ffd43b" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M 156 18 L 156 22 M 156 70 L 156 74 M 128 46 L 132 46 M 180 46 L 184 46" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+    <!-- Back sand dune -->
+    <path d="M -10 142 Q 52 102 118 134 Q 164 156 210 124 L 210 200 L -10 200 Z" fill="#ffb84d" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Front sand dune -->
+    <path d="M -10 164 Q 76 136 146 160 Q 178 172 210 156 L 210 200 L -10 200 Z" fill="#f79d36" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Classic green saguaro cactus -->
+    <path d="M 76 162 L 76 74 C 76 60 98 60 98 74 L 98 162 Z" fill="#47c45a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Left cactus arm -->
+    <path d="M 76 122 L 56 122 C 46 122 44 114 44 104 L 44 86 C 44 76 60 76 60 86 L 60 106 L 76 106 Z" fill="#47c45a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Right cactus arm -->
+    <path d="M 98 134 L 118 134 C 128 134 130 126 130 116 L 130 98 C 130 88 114 88 114 98 L 114 118 L 98 118 Z" fill="#47c45a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Cactus rib lines -->
+    <line x1="87" y1="72" x2="87" y2="154" stroke="#2c963d" stroke-width="3" stroke-linecap="round"/>
+    <line x1="52" y1="86" x2="52" y2="112" stroke="#2c963d" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="122" y1="98" x2="122" y2="124" stroke="#2c963d" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cute pink cactus flower on top -->
+    <circle cx="87" cy="60" r="7" fill="#ff7597" stroke="#3b2f4a" stroke-width="3"/>
+    <circle cx="87" cy="60" r="2.5" fill="#ffd93b"/>
+    <!-- Desert pebbles -->
+    <ellipse cx="144" cy="176" rx="10" ry="5.5" fill="#d97b29" stroke="#3b2f4a" stroke-width="3"/>
+    <ellipse cx="38" cy="182" rx="7" ry="4" fill="#d97b29" stroke="#3b2f4a" stroke-width="3"/>
+  </g>
+</svg>

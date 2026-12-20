@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="162" rx="64" ry="10" fill="#d2e3f7"/>
+  <!-- Cute Wooden Cutting Board / Accent Background? Or Clean Diagonal Knife + Sparkles -->
+  <!-- Knife Blade -->
+  <path d="M36 144 C48 110 86 72 118 46 L136 64 C118 96 80 132 36 144 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sharp Edge Shine -->
+  <path d="M46 138 C76 122 108 92 128 66" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bolster -->
+  <rect x="116" y="48" width="12" height="20" rx="3" transform="rotate(-45 122 58)" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Handle -->
+  <path d="M126 54 L154 26 C160 20 170 24 172 30 C174 36 168 42 162 48 L138 68 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Brass Rivets -->
+  <circle cx="144" cy="48" r="3" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="156" cy="36" r="3" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Cute Carrot Slices Nearby to Make It Friendly -->
+  <circle cx="132" cy="134" r="14" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="132" cy="134" r="6" fill="#ffd95a"/>
+  <circle cx="158" cy="144" r="11" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="158" cy="144" r="4.5" fill="#ffd95a"/>
+  <!-- Sparkle -->
+  <path d="M62 64 L65 56 L68 64 L76 67 L68 70 L65 78 L62 70 L54 67 Z" fill="#ffd95a"/>
+</svg>

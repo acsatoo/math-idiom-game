@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf4ff"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="156" rx="74" ry="20" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="154" rx="58" ry="13" fill="#e1ecfa"/>
+  <!-- Bottom pancake -->
+  <path d="M 38 134 C 38 152, 162 152, 162 134 L 162 142 C 162 160, 38 160, 38 142 Z" fill="#c97828" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="134" rx="62" ry="16" fill="#f0aa4d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle pancake -->
+  <path d="M 40 112 C 40 130, 160 130, 160 112 L 160 120 C 160 138, 40 138, 40 120 Z" fill="#c97828" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="112" rx="60" ry="16" fill="#f5b85b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top pancake -->
+  <path d="M 44 90 C 44 108, 156 108, 156 90 L 156 98 C 156 116, 44 116, 44 98 Z" fill="#c97828" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="90" rx="56" ry="15" fill="#f7c268" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Melting golden maple syrup -->
+  <path d="M 64 88 C 76 76, 124 76, 136 88 C 142 94, 138 112, 132 112 C 126 112, 126 98, 118 100 C 110 102, 112 126, 104 126 C 96 126, 98 102, 88 100 C 78 98, 80 116, 72 116 C 64 116, 60 94, 64 88 Z" fill="#b85614" stroke="#7d3607" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 74 86 Q 92 80 112 83" fill="none" stroke="#e88a38" stroke-width="3" stroke-linecap="round"/>
+  <!-- Butter pat on top -->
+  <path d="M 82 72 L 112 68 L 120 78 L 90 84 Z" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 72 L 90 84 L 90 92 L 82 80 Z" fill="#f5c93b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 90 84 L 120 78 L 120 86 L 90 92 Z" fill="#ffd23f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

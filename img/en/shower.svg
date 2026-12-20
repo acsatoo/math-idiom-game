@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9ff"/>
+  <!-- Wall Plate & Pipe -->
+  <rect x="28" y="54" width="14" height="32" rx="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M42 70 H78 C96 70 104 52 118 52 C126 52 130 58 130 66" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M42 70 H78 C96 70 104 52 118 52 C126 52 130 58 130 66" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+  <!-- Shower Head -->
+  <path d="M114 66 H146 L160 88 H100 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="98" y="84" width="64" height="8" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Water Spray Streams & Drops -->
+  <path d="M108 98 L100 114 M120 98 L116 116 M132 98 L132 116 M144 98 L150 114" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M96 126 L90 142 M114 128 L110 146 M132 128 L132 146 M152 126 L158 142" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Cute Water Droplets -->
+  <path d="M84 154 C84 154 78 162 78 166 C78 169 81 172 84 172 C87 172 90 169 90 166 C90 162 84 154 84 154 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M124 154 C124 154 118 162 118 166 C118 169 121 172 124 172 C127 172 130 169 130 166 C130 162 124 154 124 154 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M162 152 C162 152 156 160 156 164 C156 167 159 170 162 170 C165 170 168 167 168 164 C168 160 162 152 162 152 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Hot/Cold Mixer Knob -->
+  <circle cx="48" cy="128" r="14" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="48" cy="128" r="6" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M48 122 L58 114" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <ellipse cx="100" cy="180" rx="42" ry="7" fill="#cfe4fa"/>
+  <!-- Attention/pointing rays around fingertip -->
+  <line x1="94" y1="14" x2="94" y2="22" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <line x1="68" y1="24" x2="75" y2="30" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="24" x2="113" y2="30" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="52" cy="48" r="3.5" fill="#4ecdc4"/>
+  <circle cx="152" cy="64" r="3.5" fill="#ff8fab"/>
+  <!-- Wrist / sleeve cuff -->
+  <rect x="74" y="152" width="54" height="22" rx="6" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Main hand + pointing index finger -->
+  <path d="M74 154 L72 114 C64 114, 58 100, 66 90 L80 86 L80 42 C80 28, 108 28, 108 42 L108 88 C116 86, 126 90, 128 98 C136 96, 144 102, 144 112 C150 114, 152 126, 146 134 C140 144, 132 148, 128 154 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fingernail on pointing index finger -->
+  <path d="M86 38 C86 32, 102 32, 102 38 L102 48 C102 52, 86 52, 86 48 Z" fill="#fff3ec" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Knuckle crease lines on index finger -->
+  <path d="M88 66 L100 66" fill="none" stroke="#e09a80" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 84 L102 84" fill="none" stroke="#e09a80" stroke-width="3" stroke-linecap="round"/>
+  <!-- Curled middle, ring, pinky fingers -->
+  <path d="M106 96 C106 86, 124 86, 124 98 L124 116 C124 124, 106 124, 106 116 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M124 102 C124 94, 140 94, 140 104 L140 120 C140 128, 124 128, 124 120 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M138 110 C138 104, 152 104, 152 114 L150 128 C148 134, 136 132, 138 124 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Thumb tucked across -->
+  <path d="M62 102 C62 90, 82 88, 96 96 C108 102, 108 118, 94 120 C80 122, 62 114, 62 102 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Palm crease & thumb highlight -->
+  <path d="M88 130 C98 132, 110 132, 120 126" fill="none" stroke="#e09a80" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="90" cy="56" rx="3" ry="8" fill="#ffffff" opacity="0.55"/>
+</svg>

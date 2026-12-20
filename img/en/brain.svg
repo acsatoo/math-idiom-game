@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3edff"/>
+  <ellipse cx="100" cy="172" rx="48" ry="8" fill="#dfd2fa"/>
+  <!-- Idea sparkles -->
+  <path d="M100 18 L103 26 L111 29 L103 32 L100 40 L97 32 L89 29 L97 26 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="44" cy="44" r="4" fill="#ffd166"/>
+  <circle cx="156" cy="44" r="4" fill="#4ecdc4"/>
+  <!-- Brain stem -->
+  <path d="M88 134 L86 158 C86 164, 114 164, 114 158 L112 134 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Left hemisphere -->
+  <path d="M100 52 C84 44, 62 48, 52 62 C36 66, 28 84, 34 100 C28 116, 40 134, 58 136 C68 146, 90 144, 100 134 Z" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right hemisphere -->
+  <path d="M100 52 C116 44, 138 48, 148 62 C164 66, 172 84, 166 100 C172 116, 160 134, 142 136 C132 146, 110 144, 100 134 Z" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower lobe shading -->
+  <path d="M40 116 C48 132, 74 138, 96 130 C76 132, 54 126, 40 116 Z" fill="#ff7aa2"/>
+  <path d="M160 116 C152 132, 126 138, 104 130 C124 132, 146 126, 160 116 Z" fill="#ff7aa2"/>
+  <!-- Center fissure -->
+  <line x1="100" y1="52" x2="100" y2="134" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Curvy brain fold squiggles (left) -->
+  <path d="M56 66 C68 62, 78 72, 70 82 C62 90, 48 84, 48 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M88 64 C76 74, 88 92, 74 102 C62 110, 50 106, 48 118" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M64 124 C74 114, 90 116, 90 104" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Curvy brain fold squiggles (right) -->
+  <path d="M144 66 C132 62, 122 72, 130 82 C138 90, 152 84, 152 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M112 64 C124 74, 112 92, 126 102 C138 110, 150 106, 152 118" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M136 124 C126 114, 110 116, 110 104" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Highlights -->
+  <ellipse cx="70" cy="56" rx="10" ry="4" transform="rotate(-15 70 56)" fill="#ffffff" opacity="0.6"/>
+  <ellipse cx="130" cy="56" rx="10" ry="4" transform="rotate(15 130 56)" fill="#ffffff" opacity="0.6"/>
+</svg>

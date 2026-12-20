@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8e5"/>
+  <ellipse cx="100" cy="172" rx="52" ry="10" fill="#c4e8be"/>
+  <!-- Stem -->
+  <path d="M 100 58 C 100 40, 108 30, 120 26 L 124 34 C 114 38, 110 46, 110 58 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 84 62 Q 100 54 116 62 L 112 72 Q 100 66 88 72 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & right side lobes -->
+  <path d="M 76 62 C 44 60, 36 92, 42 128 C 46 154, 64 166, 84 162 C 94 160, 100 152, 100 144 L 100 66 Z" fill="#e62e3d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 124 62 C 156 60, 164 92, 158 128 C 154 154, 136 166, 116 162 C 106 160, 100 152, 100 144 L 100 66 Z" fill="#d4202f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center plump lobe -->
+  <path d="M 100 64 C 78 64, 72 90, 74 128 C 76 154, 86 166, 100 166 C 114 166, 124 154, 126 128 C 128 90, 122 64, 100 64 Z" fill="#ff3f52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy highlights -->
+  <path d="M 54 88 C 50 104, 52 122, 58 134" fill="none" stroke="#ff8f99" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 84 86 C 82 102, 82 118, 86 128" fill="none" stroke="#ff9ea8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="88" cy="76" r="3" fill="#ff9ea8"/>
+</svg>

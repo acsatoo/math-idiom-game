@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9fbf5"/>
+  <ellipse cx="100" cy="170" rx="52" ry="9" fill="#c9eedf"/>
+  <!-- Pedestal Column -->
+  <path d="M78 118 H122 L128 166 H72 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Faucet Neck -->
+  <path d="M100 76 V48 C100 34 118 34 118 48" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M100 76 V48 C100 34 118 34 118 48" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <!-- Hot & Cold Knobs -->
+  <circle cx="72" cy="72" r="7" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="128" cy="72" r="7" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Running Water Stream -->
+  <path d="M118 54 V78" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="118" cy="82" r="4" fill="#9ee0ff"/>
+  <!-- Soap Bubbles in Basin -->
+  <circle cx="66" cy="82" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="82" cy="80" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sink Basin -->
+  <path d="M40 84 H160 C158 114 136 124 100 124 C64 124 42 114 40 84 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Basin Rim -->
+  <rect x="34" y="78" width="132" height="12" rx="6" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute Soap Pump on Side -->
+  <rect x="138" y="58" width="16" height="20" rx="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M146 58 V50 H138" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f6ff"/>
+  <!-- Big arching colorful tail feathers -->
+  <path d="M120 120 Q168 72 174 102 Q156 112 132 132 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 126 Q178 96 176 124 Q154 128 130 138 Z" fill="#4361ee" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 134 Q172 124 166 146 Q146 144 126 144 Z" fill="#ff5964" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow legs -->
+  <path d="M88 154 L86 174 M86 174 L76 176 M86 174 L95 176" fill="none" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 154 L114 174 M114 174 L105 176 M114 174 L124 176" fill="none" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Red comb on head -->
+  <path d="M62 56 Q60 36 74 44 Q80 30 92 42 Q104 34 102 54 Z" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump body & neck -->
+  <path d="M60 72 Q58 50 84 50 Q106 50 106 78 Q108 102 128 112 Q144 128 130 150 Q108 164 76 154 Q52 142 56 112 Z" fill="#fff3d6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden-orange neck feathers -->
+  <path d="M60 88 Q74 96 86 86 Q96 96 108 86 L104 72 Q84 68 62 74 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing -->
+  <path d="M82 112 Q118 108 124 134 Q102 148 80 134 Q76 122 82 112 Z" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Beak & red wattle -->
+  <polygon points="60,72 40,78 60,84" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="92" rx="6.5" ry="9" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & cheek -->
+  <circle cx="76" cy="68" r="5" fill="#3b2f4a"/>
+  <circle cx="74.5" cy="66.5" r="1.8" fill="#ffffff"/>
+  <ellipse cx="86" cy="76" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+</svg>

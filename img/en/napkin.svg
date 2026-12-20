@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2f7ff"/>
+  <ellipse cx="100" cy="162" rx="64" ry="11" fill="#d6e2f7"/>
+  <!-- Back Folded Napkin Fan -->
+  <path d="M56 122 L82 46 L118 46 L144 122 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center Folded Triangle Flap -->
+  <path d="M44 132 L100 54 L156 132 C136 144 64 144 44 132 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute Checkered / Gingham Accent Stripes -->
+  <path d="M72 104 H128" stroke="#ff7b89" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 118 H138" stroke="#6ec6ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 66 V134" stroke="#ffd95a" stroke-width="4" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <!-- Napkin Ring at Bottom -->
+  <rect x="74" y="124" width="52" height="20" rx="8" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="134" r="5" fill="#ff7b89" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Bottom Draped Tail -->
+  <path d="M68 144 L60 156 H140 L132 144 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute Embroidered Corner Dots -->
+  <circle cx="100" cy="82" r="4" fill="#ff7b89"/>
+  <circle cx="88" cy="92" r="3.5" fill="#6ec6ff"/>
+  <circle cx="112" cy="92" r="3.5" fill="#6ec6ff"/>
+</svg>

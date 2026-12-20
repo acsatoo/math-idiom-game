@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf8e6"/>
+  <!-- Curled tail -->
+  <path d="M 136 146 Q 174 144 176 112 Q 176 90 158 92" fill="none" stroke="#f09d38" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 136 146 Q 174 144 176 112 Q 176 90 158 92" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="126" r="4" fill="#d97218" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="172" cy="104" r="4" fill="#d97218" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Ears -->
+  <circle cx="64" cy="50" r="12" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="50" r="5.5" fill="#ffd9a0"/>
+  <circle cx="136" cy="50" r="12" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="50" r="5.5" fill="#ffd9a0"/>
+  <!-- Sturdy body -->
+  <ellipse cx="100" cy="138" rx="40" ry="34" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="142" rx="22" ry="24" fill="#ffe8c2"/>
+  <!-- Distinct leopard ROSETTES (ring spots) -->
+  <circle cx="72" cy="126" r="6" fill="#d97218" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="6 3"/>
+  <circle cx="68" cy="144" r="5.5" fill="#d97218" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="5 3"/>
+  <circle cx="128" cy="126" r="6" fill="#d97218" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="6 3"/>
+  <circle cx="132" cy="144" r="5.5" fill="#d97218" stroke="#3b2f4a" stroke-width="3" stroke-dasharray="5 3"/>
+  <!-- Paws -->
+  <ellipse cx="78" cy="166" rx="13" ry="9" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="166" rx="13" ry="9" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="78" rx="39" ry="33" fill="#f09d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rosettes on forehead/cheeks -->
+  <circle cx="88" cy="58" r="4.5" fill="#d97218" stroke="#3b2f4a" stroke-width="2.5" stroke-dasharray="5 2"/>
+  <circle cx="112" cy="58" r="4.5" fill="#d97218" stroke="#3b2f4a" stroke-width="2.5" stroke-dasharray="5 2"/>
+  <!-- Muzzle -->
+  <ellipse cx="100" cy="91" rx="18" ry="13" fill="#ffe8c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="74" r="5.8" fill="#3b2f4a"/>
+  <circle cx="78" cy="72" r="2.2" fill="#ffffff"/>
+  <circle cx="120" cy="74" r="5.8" fill="#3b2f4a"/>
+  <circle cx="118" cy="72" r="2.2" fill="#ffffff"/>
+  <!-- Cheeks & whiskers -->
+  <ellipse cx="68" cy="86" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="132" cy="86" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.65"/>
+  <line x1="82" y1="90" x2="62" y2="87" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82" y1="94" x2="62" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="118" y1="90" x2="138" y2="87" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="118" y1="94" x2="138" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose & smile -->
+  <polygon points="94,85 106,85 100,91" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 95 Q 96 100 100 94 Q 104 100 108 95" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

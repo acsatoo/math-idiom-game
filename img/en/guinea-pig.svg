@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0db"/>
+  <!-- Leafy greens under chin -->
+  <path d="M26 154 Q20 132 42 134 Q46 122 60 132 Q66 146 52 158 Z" fill="#6ecb63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drooping back ear -->
+  <ellipse cx="68" cy="78" rx="11" ry="15" transform="rotate(24 68 78)" fill="#e88b45" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump tailless potato body -->
+  <path d="M38 122 Q36 74 86 72 Q158 70 168 118 Q174 156 126 160 Q58 162 42 142 Q38 134 38 122 Z" fill="#fff9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Caramel & dark brown patches -->
+  <path d="M39 116 Q42 78 86 74 Q94 98 78 122 Q54 128 39 116 Z" fill="#e88b45"/>
+  <path d="M122 76 Q158 84 166 120 Q152 142 128 132 Q116 108 122 76 Z" fill="#7a523c"/>
+  <!-- Re-stroke body outline cleanly -->
+  <path d="M38 122 Q36 74 86 72 Q158 70 168 118 Q174 156 126 160 Q58 162 42 142 Q38 134 38 122 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drooping front ear -->
+  <ellipse cx="88" cy="82" rx="11" ry="14" transform="rotate(26 88 82)" fill="#7a523c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="87" cy="84" rx="5.5" ry="7" transform="rotate(26 87 84)" fill="#ff9ebb"/>
+  <!-- Eye & rosy cheek -->
+  <circle cx="62" cy="102" r="5.5" fill="#3b2f4a"/>
+  <circle cx="60.5" cy="100" r="2" fill="#ffffff"/>
+  <ellipse cx="64" cy="116" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Wide chubby pink nose & cute cleft mouth -->
+  <ellipse cx="42" cy="116" rx="6" ry="4.5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 124 Q45 129 50 125" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny short guinea pig paws -->
+  <ellipse cx="68" cy="158" rx="11" ry="6.5" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="132" cy="158" rx="11" ry="6.5" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

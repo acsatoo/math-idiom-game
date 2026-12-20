@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6d1"/>
+  <!-- sleek swept-back wasp wings -->
+  <ellipse cx="82" cy="68" rx="34" ry="13" transform="rotate(24 82 68)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="76" rx="28" ry="11" transform="rotate(14 96 76)" fill="#edf8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- dangly wasp legs -->
+  <path d="M116 112 L106 144 L96 152" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 112 L128 148 L120 156" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 110 L148 142 L156 144" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- pointed abdomen with sharp stinger & bold stripes -->
+  <polygon points="34,138 18,144 36,148" fill="#3b2f4a"/>
+  <path d="M32 142 Q42 104 94 114 Q86 146 32 142 Z" fill="#ffd000" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 118 Q48 130 52 140" fill="none" stroke="#3b2f4a" stroke-width="8"/>
+  <path d="M68 114 Q64 130 68 141" fill="none" stroke="#3b2f4a" stroke-width="8"/>
+  <path d="M84 115 Q80 128 84 138" fill="none" stroke="#3b2f4a" stroke-width="7"/>
+  <!-- narrow pinched wasp waist -->
+  <line x1="92" y1="118" x2="106" y2="106" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <!-- thorax -->
+  <ellipse cx="122" cy="100" rx="20" ry="16" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="120" cy="96" rx="10" ry="7" fill="#ffd000"/>
+  <!-- angled antennae -->
+  <path d="M150 68 L142 50 L128 48" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 72 L166 52 L178 52" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- head -->
+  <circle cx="150" cy="90" r="22" fill="#ffd000" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="146" cy="84" rx="5" ry="6" fill="#3b2f4a"/>
+  <ellipse cx="162" cy="84" rx="5" ry="6" fill="#3b2f4a"/>
+  <circle cx="147" cy="82" r="1.8" fill="#ffffff"/>
+  <circle cx="163" cy="82" r="1.8" fill="#ffffff"/>
+  <path d="M144 98 Q154 105 164 98" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

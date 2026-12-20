@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8e8"/>
+  <!-- Round ears -->
+  <circle cx="62" cy="54" r="14" fill="#f4b860" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="54" r="7" fill="#ff9ebb"/>
+  <circle cx="138" cy="54" r="14" fill="#f4b860" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="54" r="7" fill="#ff9ebb"/>
+  <!-- Chubby pear body -->
+  <ellipse cx="100" cy="134" rx="50" ry="42" fill="#f4b860" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="140" rx="34" ry="33" fill="#fff8ec"/>
+  <!-- Little pink feet -->
+  <ellipse cx="74" cy="173" rx="12" ry="7" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="173" rx="12" ry="7" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chubby head with huge stuffed cheeks -->
+  <path d="M56 86 Q56 46 100 46 Q144 46 144 86 Q158 100 144 116 Q130 126 100 126 Q70 126 56 116 Q42 100 56 86 Z" fill="#f4b860" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream lower cheeks & muzzle -->
+  <path d="M54 96 Q50 118 76 122 Q100 125 124 122 Q150 118 146 96 Q128 84 100 90 Q72 84 54 96 Z" fill="#fff8ec"/>
+  <!-- Big rosy stuffed cheeks -->
+  <circle cx="66" cy="102" r="11" fill="#ff8fa3" opacity="0.65"/>
+  <circle cx="134" cy="102" r="11" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="79" r="5.5" fill="#3b2f4a"/>
+  <circle cx="78.5" cy="77" r="2" fill="#ffffff"/>
+  <circle cx="120" cy="79" r="5.5" fill="#3b2f4a"/>
+  <circle cx="118.5" cy="77" r="2" fill="#ffffff"/>
+  <!-- Pink nose & cute tooth smile -->
+  <ellipse cx="100" cy="91" rx="5.5" ry="4" fill="#ff758f"/>
+  <path d="M92 98 Q96 103 100 97 Q104 103 108 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whiskers -->
+  <path d="M40 94 L55 96 M40 104 L55 102" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 94 L145 96 M160 104 L145 102" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sunflower seed held in paws -->
+  <path d="M100 118 Q114 128 106 144 Q100 148 94 144 Q86 128 100 118 Z" fill="#4f4961" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 121 L100 145 M95 127 L96 142 M105 127 L104 142" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Paws holding seed -->
+  <ellipse cx="86" cy="134" rx="10" ry="7" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="134" rx="10" ry="7" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

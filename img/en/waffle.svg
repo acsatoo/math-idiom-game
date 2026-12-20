@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7f5"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="152" rx="76" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="150" rx="60" ry="15" fill="#d9eef0"/>
+  <!-- Round Belgian waffle base -->
+  <ellipse cx="100" cy="116" rx="62" ry="44" fill="#d4842a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="108" rx="62" ry="44" fill="#f5b856" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Waffle grid pockets -->
+  <rect x="64" y="84" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="84" y="84" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="104" y="84" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="124" y="84" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="54" y="102" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="74" y="102" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="94" y="102" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="114" y="102" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="134" y="102" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="64" y="120" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="84" y="120" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="104" y="120" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <rect x="124" y="120" width="14" height="10" rx="3" fill="#c97520" stroke="#a85b14" stroke-width="2"/>
+  <!-- Syrup pool -->
+  <path d="M 78 96 C 90 88, 120 90, 126 102 C 130 112, 118 122, 102 120 C 86 118, 70 106, 78 96 Z" fill="#b85614" opacity="0.88"/>
+  <!-- Butter pat -->
+  <rect x="86" y="76" width="28" height="22" rx="4" transform="rotate(-8 100 87)" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 82 L 106 80" fill="none" stroke="#fff9d6" stroke-width="3" stroke-linecap="round"/>
+</svg>

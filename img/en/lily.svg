@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3ecff"/>
+  <ellipse cx="100" cy="178" rx="46" ry="8" fill="#dfd2f7"/>
+  <!-- Stem & long slender lily leaves -->
+  <path d="M 100 112 L 100 176" fill="none" stroke="#3bb54a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 100 112 L 100 176" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 164 C 66 156 44 132 42 108 C 60 116 84 138 98 158 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 154 C 74 142 58 128 50 116" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 102 162 C 134 154 156 130 158 106 C 140 114 116 136 102 156 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 152 C 126 140 142 126 150 114" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Back 3 pointed lily petals -->
+  <path d="M 100 84 C 70 68 56 44 64 28 C 82 32 98 54 100 84 Z" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 84 C 130 68 144 44 136 28 C 118 32 102 54 100 84 Z" fill="#ff9ebb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 84 C 84 110 86 134 100 144 C 114 134 116 110 100 84 Z" fill="#ff85ad" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front 3 large pointed petals -->
+  <path d="M 100 86 C 84 62 86 34 100 22 C 114 34 116 62 100 86 Z" fill="#fff5f8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 86 C 74 96 48 92 38 78 C 52 64 78 68 100 86 Z" fill="#fff5f8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 86 C 126 96 152 92 162 78 C 148 64 122 68 100 86 Z" fill="#fff5f8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink center stripes & speckles -->
+  <path d="M 100 80 L 100 42" fill="none" stroke="#ff5c93" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 94 84 L 58 78" fill="none" stroke="#ff5c93" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 106 84 L 142 78" fill="none" stroke="#ff5c93" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="64" r="2" fill="#e63973"/>
+  <circle cx="104" cy="58" r="2" fill="#e63973"/>
+  <circle cx="78" cy="78" r="2" fill="#e63973"/>
+  <circle cx="122" cy="78" r="2" fill="#e63973"/>
+  <!-- Golden stamens -->
+  <path d="M 100 84 Q 90 66 84 56" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 100 84 Q 100 62 100 50" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 100 84 Q 110 66 116 56" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="83" cy="54" rx="4.5" ry="2.8" transform="rotate(-30 83 54)" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="100" cy="48" rx="2.8" ry="4.5" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="117" cy="54" rx="4.5" ry="2.8" transform="rotate(30 117 54)" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="100" cy="84" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8f1ff"/>
+  <!-- Sandy mound & gentle wave -->
+  <path d="M24 166 Q100 154 176 166 L176 180 L24 180 Z" fill="#ffe5a3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Webbed yellow-orange legs -->
+  <path d="M88 144 L86 168 L74 170 L94 170 Z" fill="#ffaa33" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 144 L114 168 L104 170 L124 170 Z" fill="#ffaa33" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black tail tips -->
+  <polygon points="134,122 168,128 158,142 126,136" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump white seagull body & head -->
+  <path d="M62 66 Q64 42 90 42 Q114 42 112 70 Q114 90 136 106 Q152 124 134 142 Q110 152 80 144 Q60 134 64 104 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slate-gray wing with black tip -->
+  <path d="M86 102 Q132 102 152 126 Q128 142 88 130 Q80 116 86 102 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 114 Q146 118 152 126 Q142 134 130 134 Z" fill="#46435e"/>
+  <!-- Yellow beak with iconic red spot -->
+  <path d="M64 58 L32 66 L64 72 Z" fill="#ffd93d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="67" r="3" fill="#ff4d5a"/>
+  <!-- Eye & rosy cheek -->
+  <circle cx="78" cy="58" r="4.5" fill="#3b2f4a"/>
+  <circle cx="76.8" cy="56.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="86" cy="66" rx="5" ry="3.2" fill="#ff8fa3" opacity="0.7"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cfeaff"/>
+  <!-- Ice floe -->
+  <ellipse cx="100" cy="172" rx="72" ry="13" fill="#a8d8ff"/>
+  <ellipse cx="100" cy="168" rx="62" ry="10" fill="#eef8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="62" cy="54" r="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="54" r="8" fill="#d9eeff"/>
+  <circle cx="138" cy="54" r="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="54" r="8" fill="#d9eeff"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="142" rx="44" ry="34" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="146" rx="26" ry="22" fill="#e8f5ff"/>
+  <!-- Arms -->
+  <ellipse cx="62" cy="134" rx="12" ry="20" transform="rotate(24 62 134)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="134" rx="12" ry="20" transform="rotate(-24 138 134)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="82" rx="42" ry="36" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snout -->
+  <ellipse cx="100" cy="95" rx="18" ry="14" fill="#e8f5ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="78" cy="74" r="2.2" fill="#ffffff"/>
+  <circle cx="120" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="118" cy="74" r="2.2" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="67" cy="90" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="133" cy="90" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Nose & smile -->
+  <ellipse cx="100" cy="90" rx="7.5" ry="5.2" fill="#3b2f4a"/>
+  <ellipse cx="97.5" cy="88" rx="2.2" ry="1.2" fill="#ffffff" opacity="0.7"/>
+  <path d="M 91 100 Q 95.5 106 100 99 Q 104.5 106 109 100" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet with ice-blue paw pads -->
+  <ellipse cx="73" cy="168" rx="15" ry="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="73" cy="169" rx="7.5" ry="5" fill="#cde8ff"/>
+  <ellipse cx="127" cy="168" rx="15" ry="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="127" cy="169" rx="7.5" ry="5" fill="#cde8ff"/>
+</svg>

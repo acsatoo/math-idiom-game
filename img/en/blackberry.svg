@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <ellipse cx="100" cy="172" rx="46" ry="9" fill="#ebd6b5"/>
+  <!-- Stem and calyx -->
+  <path d="M 100 54 Q 96 36 86 28" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 52 L 64 44 L 74 62 L 56 72 L 86 72 L 100 62 L 114 72 L 144 72 L 126 62 L 136 44 Z" fill="#26de81" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drupelets -->
+  <circle cx="70" cy="84" r="17" fill="#3a2359" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="84" r="17" fill="#3a2359" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="78" r="17" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="78" r="17" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="65" cy="108" r="17" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="108" r="17" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="104" r="18" fill="#5e3b8c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="104" r="18" fill="#5e3b8c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="132" r="16" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="132" r="16" fill="#4c2f73" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="128" r="18" fill="#5e3b8c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="150" r="15" fill="#422866" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="150" r="15" fill="#422866" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="155" r="15" fill="#5e3b8c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy highlights -->
+  <circle cx="83" cy="99" r="4.5" fill="#9c7acc"/>
+  <circle cx="107" cy="99" r="4.5" fill="#9c7acc"/>
+  <circle cx="95" cy="122" r="4.5" fill="#9c7acc"/>
+  <circle cx="60" cy="102" r="4" fill="#9c7acc"/>
+  <circle cx="95" cy="150" r="4" fill="#9c7acc"/>
+</svg>

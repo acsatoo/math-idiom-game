@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef6e4"/>
+  <ellipse cx="100" cy="166" rx="64" ry="10" fill="#efe0c2"/>
+  <!-- Steel Shaft -->
+  <line x1="94" y1="106" x2="148" y2="52" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="94" y1="106" x2="148" y2="52" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <!-- Flathead Tip -->
+  <path d="M144 50 L158 36 L164 42 L150 56 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bolster Guard -->
+  <circle cx="92" cy="108" r="10" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Chunky Striped Handle -->
+  <path d="M36 146 L76 106 C82 100 94 112 88 118 L48 158 C40 164 30 154 36 146 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Handle Grip Stripes -->
+  <path d="M46 140 L72 114" stroke="#ffd95a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M54 148 L80 122" stroke="#ffd95a" stroke-width="6" stroke-linecap="round"/>
+  <!-- End Cap -->
+  <circle cx="42" cy="152" r="9" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute Screw Nearby -->
+  <path d="M132 134 H164 C164 124 132 124 132 134 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="143" y="134" width="10" height="24" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="141" y1="142" x2="155" y2="140" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="141" y1="150" x2="155" y2="148" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f6e8"/>
+  <!-- Grass mound -->
+  <ellipse cx="100" cy="168" rx="68" ry="14" fill="#9be082" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Stump body with spreading roots -->
+  <path d="M 70 86 C 72 116 66 138 42 158 C 52 166 64 166 74 156 C 84 164 94 166 100 158 C 106 166 116 164 126 156 C 136 166 148 166 158 158 C 134 138 128 116 130 86 Z" fill="#9c5c34" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Bark lines -->
+  <path d="M 82 104 L 80 144 M 100 108 L 100 148 M 118 104 L 120 144" fill="none" stroke="#6e3c1e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Flat pale wood top with rings -->
+  <ellipse cx="100" cy="86" rx="32" ry="13" fill="#f5d5a0" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="86" rx="21" ry="8" fill="none" stroke="#cf9355" stroke-width="2.5"/>
+  <ellipse cx="100" cy="86" rx="10" ry="4" fill="none" stroke="#cf9355" stroke-width="2.5"/>
+  <!-- Little sprouting twig with leaves -->
+  <path d="M 128 118 Q 146 110 154 96" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 148 102 C 154 88 168 84 172 94 C 168 104 156 106 148 102 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 140 110 C 136 96 144 86 152 88 C 154 98 148 106 140 110 Z" fill="#6ee37b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cute toadstool mushrooms at base -->
+  <rect x="52" y="144" width="8" height="16" rx="3" fill="#fff3e0" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 42 146 C 42 130 70 130 70 146 Z" fill="#ff5468" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="51" cy="139" r="2.2" fill="#ffffff"/>
+  <circle cx="60" cy="141" r="2" fill="#ffffff"/>
+  <path d="M 134 168 L 138 158 M 140 168 L 146 160" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f9fd"/>
+  <ellipse cx="100" cy="170" rx="52" ry="8" fill="#c6ecf5"/>
+  <circle cx="38" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="52" r="4" fill="#ff8fab"/>
+  <!-- Y-shaped chin straps -->
+  <path d="M68 112 L88 156 L124 114" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 112 L88 156 L124 114" fill="none" stroke="#457b9d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chin strap buckle -->
+  <rect x="80" y="146" width="18" height="12" rx="4" fill="#ff595e" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Helmet dome -->
+  <path d="M30 106 C30 56, 70 34, 112 38 C148 42, 168 68, 168 108 C168 116, 152 120, 128 118 C96 116, 62 118, 36 114 C30 112, 30 110, 30 106 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Racing stripe over dome -->
+  <path d="M84 40 C98 38, 112 38, 122 42 L134 118 L112 118 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner white protective liner rim -->
+  <path d="M36 110 C68 114, 116 114, 164 108 C162 118, 146 124, 112 124 C74 124, 42 120, 36 110 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Air vent slots -->
+  <rect x="52" y="64" width="24" height="10" rx="5" transform="rotate(-24 64 69)" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="132" y="66" width="22" height="10" rx="5" transform="rotate(24 143 71)" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cute yellow star decal -->
+  <polygon points="78,86 82,94 91,95 84,101 86,110 78,105 70,110 72,101 65,95 74,94" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Shine highlight -->
+  <path d="M56 50 C68 44, 80 42, 92 42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

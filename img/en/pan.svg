@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3eb"/>
+  <ellipse cx="84" cy="154" rx="58" ry="12" fill="#f0d9ca"/>
+  <!-- Long Handle -->
+  <path d="M128 110 L178 86" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M128 110 L178 86" stroke="#ff7b89" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="176" cy="87" r="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Pan Outer Bowl -->
+  <path d="M24 106 H142 C142 136 120 148 83 148 C46 148 24 136 24 106 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Pan Top Rim & Cooking Surface -->
+  <ellipse cx="83" cy="106" rx="59" ry="26" fill="#475569" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="83" cy="106" rx="50" ry="20" fill="#334155" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Sunny-Side-Up Egg Cooking Inside -->
+  <path d="M56 108 C52 98 66 94 78 96 C92 92 108 98 106 108 C108 116 92 120 78 118 C64 120 54 115 56 108 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="82" cy="106" rx="11" ry="8" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sizzle Steam Puffs -->
+  <path d="M62 72 C58 64 66 58 62 50" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M98 68 C94 60 102 54 98 46" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7d6"/>
+  <ellipse cx="100" cy="176" rx="42" ry="9" fill="#efe2ad"/>
+  <!-- Thick striped straw -->
+  <path d="M112 72 L132 30" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M112 72 L132 30" stroke="#2ed573" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Cup body -->
+  <path d="M60 76 L140 76 L126 170 C124 174, 114 176, 100 176 C86 176, 76 174, 74 170 Z" fill="#ff8ec6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Layered berry swirl -->
+  <path d="M66 116 Q100 128 134 116 L130 144 Q100 154 70 144 Z" fill="#b36bff"/>
+  <path d="M60 76 L140 76 L126 170 C124 174, 114 176, 100 176 C86 176, 76 174, 74 170 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Whipped cream dome -->
+  <path d="M58 76 C52 64, 64 52, 76 54 C82 40, 108 40, 116 52 C132 48, 146 62, 142 76 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Strawberry perched on rim -->
+  <path d="M62 60 C52 60, 50 74, 58 82 C62 86, 66 86, 70 82 C78 74, 74 60, 62 60 Z" fill="#ff3b5c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M56 62 L62 56 L68 62" fill="none" stroke="#2ed573" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Blueberries on cream -->
+  <circle cx="96" cy="54" r="7.5" fill="#3742fa" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="114" cy="64" r="6.5" fill="#3742fa" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Shine on cup -->
+  <line x1="74" y1="90" x2="82" y2="156" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="40" cy="48" r="3.5" fill="#ff6b81"/>
+  <circle cx="162" cy="54" r="3" fill="#ffd32a"/>
+</svg>

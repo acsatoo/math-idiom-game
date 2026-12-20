@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9ec"/>
+  <!-- tropical branch -->
+  <path d="M22 152 Q100 138 178 152" fill="none" stroke="#8d5b4c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M22 152 Q100 138 178 152" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- long striped iguana tail -->
+  <path d="M62 128 Q24 134 20 104 Q18 82 36 86 Q32 104 48 112 Q60 116 74 114 Z" fill="#3ab778" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tall dorsal spines along neck, back & tail -->
+  <polygon points="72,102 78,86 84,100" fill="#a8e878" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="84,98 91,80 98,97" fill="#a8e878" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="98,96 106,78 114,96" fill="#a8e878" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="114,97 121,81 128,98" fill="#a8e878" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- signature hanging throat dewlap -->
+  <path d="M132 114 Q142 138 158 124 Q160 110 144 108 Z" fill="#90e37d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- body -->
+  <ellipse cx="98" cy="118" rx="38" ry="22" fill="#3ab778" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- subtle darker green bands -->
+  <path d="M84 100 Q80 118 84 136" fill="none" stroke="#248252" stroke-width="5" stroke-linecap="round"/>
+  <path d="M104 98 Q100 118 104 138" fill="none" stroke="#248252" stroke-width="5" stroke-linecap="round"/>
+  <!-- legs gripping branch -->
+  <path d="M76 132 L72 150 L64 152" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 130 L122 148 L130 150" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- head with round cheek scale -->
+  <path d="M124 94 Q144 74 172 90 Q176 108 150 114 Q128 114 124 94 Z" fill="#46cc87" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="138" cy="103" r="6" fill="#a8e878" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="148" cy="89" r="5" fill="#3b2f4a"/>
+  <circle cx="149.5" cy="87.5" r="1.8" fill="#ffffff"/>
+  <path d="M150 102 Q160 106 168 100" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

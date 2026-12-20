@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f9e8"/>
+  <!-- Wooden perch branch & leaves -->
+  <path d="M34 146 Q100 136 168 144" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M34 146 Q100 136 168 144" fill="none" stroke="#a66e4e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M148 138 Q166 120 174 134 Q162 146 148 138 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long blue & red tail feathers -->
+  <path d="M104 142 L114 182 L126 178 L118 138 Z" fill="#3a86ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 144 L96 184 L108 182 L106 142 Z" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scarlet red body & head -->
+  <path d="M68 68 Q68 38 98 38 Q126 38 126 68 L130 120 Q130 144 100 144 Q70 144 72 114 Z" fill="#ff4d5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful macaw wing (yellow + blue + teal) -->
+  <path d="M96 86 Q134 86 136 122 Q120 142 96 134 Q90 110 96 86 Z" fill="#3a86ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 86 Q128 86 132 106 Q112 112 95 104 Z" fill="#ffd93d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White face patch -->
+  <ellipse cx="86" cy="64" rx="14" ry="12" fill="#ffffff"/>
+  <!-- Hooked macaw beak -->
+  <path d="M72 56 Q44 56 46 82 Q58 76 72 72 Z" fill="#fff3d6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 74 Q64 82 72 76 Z" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="84" cy="62" r="4.5" fill="#3b2f4a"/>
+  <circle cx="82.8" cy="60.5" r="1.6" fill="#ffffff"/>
+  <!-- Gripping claws -->
+  <path d="M84 136 L84 148 M90 136 L90 148" fill="none" stroke="#5c5470" stroke-width="4" stroke-linecap="round"/>
+  <path d="M108 136 L108 148 M114 136 L114 148" fill="none" stroke="#5c5470" stroke-width="4" stroke-linecap="round"/>
+</svg>

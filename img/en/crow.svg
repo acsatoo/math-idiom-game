@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0d6"/>
+  <!-- Crescent moon in dusk sky -->
+  <path d="M154 36 A16 16 0 1 0 168 58 A12 12 0 1 1 154 36 Z" fill="#ffd166"/>
+  <!-- Branch -->
+  <path d="M36 154 Q104 146 168 156" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M36 154 Q104 146 168 156" fill="none" stroke="#9c6644" stroke-width="7" stroke-linecap="round"/>
+  <!-- Fanned tail feathers -->
+  <polygon points="124,132 168,150 154,166 116,146" fill="#3f3d56" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy charcoal-black crow body & head -->
+  <path d="M62 64 Q64 40 90 40 Q114 40 112 68 Q114 88 134 106 Q148 124 132 142 Q110 152 80 144 Q60 134 62 106 Z" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing with feather sheen -->
+  <path d="M84 96 Q128 96 142 128 Q118 142 86 130 Q78 114 84 96 Z" fill="#5a5678" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 112 L124 122" fill="none" stroke="#78739c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sturdy pointed black beak -->
+  <path d="M64 58 L32 68 L64 74 Z" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright eye -->
+  <circle cx="80" cy="58" r="5" fill="#ffffff"/>
+  <circle cx="79" cy="58" r="3" fill="#3b2f4a"/>
+  <circle cx="78" cy="56.8" r="1.2" fill="#ffffff"/>
+  <!-- Subtle blush & feet gripping branch -->
+  <ellipse cx="86" cy="68" rx="5" ry="3" fill="#ff8fa3" opacity="0.45"/>
+  <path d="M86 142 L86 155 M92 142 L92 155" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 142 L110 155 M116 142 L116 155" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf4ff"/>
+  <ellipse cx="100" cy="164" rx="64" ry="10" fill="#cfe2f7"/>
+  <!-- Double-Ended Open Spanner Wrench (Diagonal) -->
+  <path d="M126 38 C142 28 164 38 164 56 L144 56 L138 64 L144 72 L162 72 C156 88 134 90 122 78 L78 122 C90 134 88 156 72 162 L72 144 L64 138 L56 144 L56 164 C38 164 28 142 38 126 C46 112 62 110 70 114 L114 70 C110 62 112 46 126 38 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Recessed Handle Slot -->
+  <line x1="82" y1="118" x2="118" y2="82" stroke="#6ec6ff" stroke-width="8" stroke-linecap="round"/>
+  <line x1="82" y1="118" x2="118" y2="82" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cute Hex Nut Nearby -->
+  <polygon points="150,124 164,132 164,148 150,156 136,148 136,132" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="150" cy="140" r="6" fill="#eaf4ff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sparkles & Jaw Highlights -->
+  <path d="M52 52 L55 44 L58 52 L66 55 L58 58 L55 66 L52 58 L44 55 Z" fill="#ffd95a"/>
+  <circle cx="74" cy="44" r="4" fill="#6ec6ff"/>
+  <path d="M126 46 C132 42 140 42 146 46" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M44 134 C40 140 40 148 44 154" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="122" cy="148" r="3.5" fill="#9ee0ff"/>
+</svg>

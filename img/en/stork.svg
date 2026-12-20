@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f3ff"/>
+  <!-- Reeds / grass -->
+  <ellipse cx="106" cy="174" rx="44" ry="7" fill="#bde0fe"/>
+  <!-- Very long red-orange stork legs (one tucked!) -->
+  <path d="M104 126 L104 172 M104 172 L92 174 M104 172 L114 174" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M116 126 L126 146 L112 154" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <!-- White stork body & curved long neck -->
+  <path d="M84 54 Q84 36 102 36 Q118 36 114 58 Q110 78 126 88 Q154 96 154 118 Q144 134 112 132 Q84 128 84 106 Q84 86 92 70 Q84 62 84 54 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black primary wing feathers -->
+  <path d="M102 96 Q142 94 156 118 Q138 130 104 122 Q98 110 102 96 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 102 Q148 104 156 118 Q142 126 124 124 Z" fill="#46435e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long pointed red-orange beak -->
+  <polygon points="86,46 40,56 86,58" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute knotted pastel baby bundle hanging from beak -->
+  <path d="M48 56 Q44 74 44 82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="100" rx="18" ry="18" fill="#ffd6e0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="96" r="3" fill="#ff8fab"/>
+  <circle cx="50" cy="104" r="3" fill="#ff8fab"/>
+  <circle cx="44" cy="83" r="4.5" fill="#ffd6e0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="96" cy="48" r="4" fill="#3b2f4a"/>
+  <circle cx="94.8" cy="46.8" r="1.4" fill="#ffffff"/>
+</svg>

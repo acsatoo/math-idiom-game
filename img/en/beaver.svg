@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0db"/>
+  <!-- Flat cross-hatched paddle tail -->
+  <ellipse cx="148" cy="144" rx="28" ry="15" transform="rotate(-22 148 144)" fill="#5c4033" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="146" x2="164" y2="136" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="136" y1="154" x2="166" y2="144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="142" y1="134" x2="148" y2="155" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="154" y1="130" x2="159" y2="151" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="62" cy="54" r="11" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="54" r="5" fill="#d9a87e"/>
+  <circle cx="124" cy="54" r="11" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="54" r="5" fill="#d9a87e"/>
+  <!-- Body -->
+  <ellipse cx="93" cy="136" rx="40" ry="36" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="93" cy="140" rx="24" ry="24" fill="#d9a87e"/>
+  <!-- Head -->
+  <ellipse cx="93" cy="78" rx="39" ry="33" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chubby cheeks/snout -->
+  <ellipse cx="83" cy="90" rx="13" ry="10" fill="#d9a87e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="103" cy="90" rx="13" ry="10" fill="#d9a87e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big buck teeth -->
+  <rect x="86" y="96" width="7" height="12" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="96" width="7" height="12" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose -->
+  <ellipse cx="93" cy="82" rx="7.5" ry="5" fill="#3b2f4a"/>
+  <!-- Eyes -->
+  <circle cx="74" cy="69" r="5.5" fill="#3b2f4a"/>
+  <circle cx="72" cy="67" r="2" fill="#ffffff"/>
+  <circle cx="112" cy="69" r="5.5" fill="#3b2f4a"/>
+  <circle cx="110" cy="67" r="2" fill="#ffffff"/>
+  <!-- Cheeks -->
+  <ellipse cx="62" cy="83" rx="6" ry="4" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="124" cy="83" rx="6" ry="4" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Little twig in paws -->
+  <line x1="65" y1="132" x2="122" y2="124" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/>
+  <line x1="65" y1="132" x2="122" y2="124" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Paws -->
+  <ellipse cx="75" cy="130" rx="10" ry="8" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="111" cy="126" rx="10" ry="8" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="72" cy="168" rx="14" ry="8" fill="#5c4033" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="168" rx="14" ry="8" fill="#5c4033" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

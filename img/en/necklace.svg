@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0eb"/>
+  <ellipse cx="100" cy="176" rx="44" ry="8" fill="#f7d6cb"/>
+  <circle cx="38" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="162" cy="48" r="4" fill="#4ecdc4"/>
+  <!-- Necklace cord arc -->
+  <path d="M46 34 C46 98, 72 124, 100 124 C128 124, 154 98, 154 34" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Colorful pearls / beads symmetrically along arc -->
+  <circle cx="48" cy="44" r="8" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="51" cy="60" r="8.5" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="57" cy="76" r="8.5" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="65" cy="92" r="9" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="76" cy="106" r="9" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="88" cy="116" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="152" cy="44" r="8" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="149" cy="60" r="8.5" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="143" cy="76" r="8.5" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="135" cy="92" r="9" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="124" cy="106" r="9" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="112" cy="116" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gold bail ring -->
+  <circle cx="100" cy="122" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Gold heart pendant -->
+  <path d="M100 134 C93 122, 74 124, 74 140 C74 154, 90 164, 100 170 C110 164, 126 154, 126 140 C126 124, 107 122, 100 134 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ruby gem inside pendant -->
+  <path d="M100 140 C96 134, 86 135, 86 143 C86 150, 95 155, 100 158 C105 155, 114 150, 114 143 C114 135, 104 134, 100 140 Z" fill="#ff476f" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Tiny bead shine dots -->
+  <circle cx="95" cy="142" r="2" fill="#ffffff"/>
+  <circle cx="63" cy="89" r="2.2" fill="#ffffff"/>
+  <circle cx="133" cy="89" r="2.2" fill="#ffffff"/>
+</svg>

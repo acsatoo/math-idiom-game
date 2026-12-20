@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8efff"/>
+  <ellipse cx="100" cy="168" rx="64" ry="13" fill="#cbd9fb"/>
+  <!-- Back pastel pink marshmallow -->
+  <g transform="rotate(14 134 112)">
+    <path d="M98 76 C98 64, 170 64, 170 76 L170 144 C170 156, 98 156, 98 144 Z" fill="#ffb8d0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="134" cy="76" rx="36" ry="11" fill="#ffd6e5" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M110 92 L110 136" fill="none" stroke="#ffeaf2" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Front squishy white marshmallow -->
+  <path d="M36 92 C36 78, 114 78, 114 92 L114 152 C114 166, 36 166, 36 152 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 96 C94 120, 94 140, 92 158 C105 156, 112 152, 112 148 L112 94 Z" fill="#e8eefc"/>
+  <path d="M36 92 C36 78, 114 78, 114 92 L114 152 C114 166, 36 166, 36 152 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="92" rx="39" ry="12" fill="#fff9fb" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Soft shine + sugar dots -->
+  <path d="M48 108 L48 144" fill="none" stroke="#eef4ff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="62" cy="90" r="3" fill="#ffd6e5"/>
+  <!-- Small resting marshmallow in front -->
+  <g transform="rotate(-12 132 146)">
+    <path d="M108 130 C108 122, 156 122, 156 130 L156 160 C156 168, 108 168, 108 160 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="132" cy="130" rx="24" ry="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  </g>
+  <!-- Sparkles -->
+  <circle cx="44" cy="54" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="54" r="3" fill="#ff7eb3"/>
+  <circle cx="32" cy="156" r="3" fill="#ffffff"/>
+</svg>

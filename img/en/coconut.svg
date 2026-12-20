@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+  <ellipse cx="102" cy="168" rx="64" ry="11" fill="#c2e4f5"/>
+  <!-- Palm leaf accent behind -->
+  <path d="M 126 76 C 142 42, 168 38, 178 52 C 158 58, 142 68, 126 76 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 74 C 120 44, 140 28, 156 34 C 144 46, 134 60, 120 74 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole brown coconut behind -->
+  <circle cx="88" cy="100" r="50" fill="#8b522e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 124 66 A 50 50 0 0 1 88 150 A 50 50 0 0 0 120 100 A 50 50 0 0 0 124 66 Z" fill="#6b3c1e"/>
+  <circle cx="88" cy="100" r="50" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coconut 3 dots & hairy ticks -->
+  <circle cx="64" cy="78" r="5" fill="#472611"/>
+  <circle cx="78" cy="70" r="5" fill="#472611"/>
+  <circle cx="74" cy="86" r="5" fill="#472611"/>
+  <path d="M 48 96 L 56 100 M 54 118 L 64 114 M 96 64 L 104 68" stroke="#522c14" stroke-width="3" stroke-linecap="round"/>
+  <!-- Front half coconut -->
+  <path d="M 86 122 C 86 154, 112 168, 138 164 C 164 160, 174 134, 166 108 Z" fill="#7a4524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="115" rx="42" ry="26" transform="rotate(-14 126 115)" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="115" rx="30" ry="17" transform="rotate(-14 126 115)" fill="#dff4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 106 116 Q 124 124 142 112" fill="none" stroke="#a6def7" stroke-width="3" stroke-linecap="round"/>
+</svg>

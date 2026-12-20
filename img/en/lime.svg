@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8d6"/>
+  <ellipse cx="100" cy="168" rx="64" ry="10" fill="#ebe0ad"/>
+  <!-- Leaf behind -->
+  <path d="M 84 52 C 74 28, 48 28, 40 44 C 54 58, 72 58, 84 52 Z" fill="#18a858" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 44 Q 68 46 80 51" fill="none" stroke="#7bed9f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Whole lime -->
+  <path d="M 84 50 C 56 50, 34 74, 34 104 C 34 134, 58 154, 86 154 C 114 154, 138 132, 138 102 C 138 72, 114 50, 84 50 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 86 C 46 98, 48 112, 54 120" fill="none" stroke="#7bed9f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="62" cy="74" r="2.2" fill="#138a4b"/>
+  <circle cx="76" cy="66" r="2.2" fill="#138a4b"/>
+  <circle cx="60" cy="132" r="2.2" fill="#138a4b"/>
+  <!-- Round lime slice in front -->
+  <circle cx="132" cy="126" r="42" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="126" r="35" fill="#f6ffe8" stroke="#189c52" stroke-width="2"/>
+  <circle cx="132" cy="126" r="30" fill="#63e688"/>
+  <!-- Lime wedge spokes -->
+  <line x1="132" y1="92" x2="132" y2="160" stroke="#f6ffe8" stroke-width="4"/>
+  <line x1="98" y1="126" x2="166" y2="126" stroke="#f6ffe8" stroke-width="4"/>
+  <line x1="108" y1="102" x2="156" y2="150" stroke="#f6ffe8" stroke-width="4"/>
+  <line x1="156" y1="102" x2="108" y2="150" stroke="#f6ffe8" stroke-width="4"/>
+  <circle cx="132" cy="126" r="5" fill="#f6ffe8"/>
+</svg>

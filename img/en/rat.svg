@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2e8ff"/>
+  <!-- Long thick curling pink tail -->
+  <path d="M138 148 Q178 156 178 122 Q178 96 154 98" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M138 148 Q178 156 178 122 Q178 96 154 98" fill="none" stroke="#f497b2" stroke-width="6" stroke-linecap="round"/>
+  <!-- Back ear -->
+  <ellipse cx="78" cy="70" rx="14" ry="17" transform="rotate(-15 78 70)" fill="#7d7489" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="71" rx="7" ry="10" transform="rotate(-15 79 71)" fill="#f497b2"/>
+  <!-- Arched sleek body & pointed snout (seamless) -->
+  <path d="M56 124 Q36 124 28 112 Q54 90 80 94 Q98 92 104 92 Q144 92 146 134 Q146 164 106 164 Q64 164 56 124 Z" fill="#8d8499" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="102" cy="145" rx="26" ry="16" fill="#dfd8e8"/>
+  <!-- Front ear -->
+  <ellipse cx="92" cy="74" rx="15" ry="18" transform="rotate(-10 92 74)" fill="#8d8499" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="91" cy="76" rx="8" ry="11" transform="rotate(-10 91 76)" fill="#f497b2"/>
+  <!-- Eye & cheek -->
+  <circle cx="64" cy="103" r="5" fill="#3b2f4a"/>
+  <circle cx="62.5" cy="101.5" r="1.8" fill="#ffffff"/>
+  <ellipse cx="69" cy="113" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Prominent pink tip nose & smile -->
+  <circle cx="29" cy="112" r="5.5" fill="#ff758f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 118 Q45 123 52 118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whiskers -->
+  <path d="M34 104 L18 98 M34 114 L16 116 M36 120 L22 128" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front paws & back feet -->
+  <ellipse cx="64" cy="158" rx="10" ry="6" fill="#f497b2" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="163" rx="14" ry="7" fill="#f497b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

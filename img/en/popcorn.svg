@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#efe9ff"/>
+  <ellipse cx="100" cy="176" rx="50" ry="10" fill="#d8ccf7"/>
+  <!-- Fluffy popcorn mound back -->
+  <circle cx="64" cy="70" r="17" fill="#fff7d6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="72" r="17" fill="#fff7d6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="52" r="19" fill="#fffdf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="52" r="19" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="40" r="17" fill="#fffdf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Popcorn front puffs -->
+  <path d="M52 84 C42 74, 52 56, 68 62 C72 48, 92 48, 98 60 C106 46, 128 48, 132 62 C148 58, 158 74, 146 86 Z" fill="#fffdf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="74" r="14" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="70" r="15" fill="#fffdf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="76" r="14" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="56" r="5" fill="#ffd32a"/>
+  <circle cx="72" cy="64" r="4" fill="#ffd32a"/>
+  <circle cx="128" cy="62" r="4" fill="#ffd32a"/>
+  <!-- Bucket body -->
+  <path d="M54 84 L146 84 L132 170 C131 174, 127 176, 122 176 L78 176 C73 176, 69 174, 68 170 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red stripes -->
+  <polygon points="56,84 74,84 82,176 68,176" fill="#ff4757"/>
+  <polygon points="91,84 109,84 108,176 92,176" fill="#ff4757"/>
+  <polygon points="126,84 144,84 132,176 118,176" fill="#ff4757"/>
+  <!-- Bucket outline over stripes -->
+  <path d="M54 84 L146 84 L132 170 C131 174, 127 176, 122 176 L78 176 C73 176, 69 174, 68 170 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="84" x2="82" y2="176" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="91" y1="84" x2="92" y2="176" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="109" y1="84" x2="108" y2="176" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="126" y1="84" x2="118" y2="176" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Scalloped rim -->
+  <path d="M50 84 Q62 94 75 84 Q88 94 100 84 Q112 94 125 84 Q138 94 150 84 L148 76 L52 76 Z" fill="#ffd32a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Loose kernels -->
+  <path d="M40 166 C34 164, 34 156, 42 156 C46 150, 54 154, 52 162 C56 168, 46 172, 40 166 Z" fill="#fff7d6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 164 C154 158, 160 150, 166 154 C172 152, 176 160, 170 166 C168 172, 158 170, 158 164 Z" fill="#ffeaa7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="50" r="3.5" fill="#ffd32a"/>
+  <circle cx="162" cy="46" r="3" fill="#ff6b81"/>
+</svg>

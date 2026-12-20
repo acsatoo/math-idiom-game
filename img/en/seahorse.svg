@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d9f4ff"/>
+  <!-- Cute ocean bubbles -->
+  <circle cx="44" cy="48" r="6" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <circle cx="58" cy="32" r="4" fill="#ffffff" stroke="#7ac4e8" stroke-width="2"/>
+  <circle cx="156" cy="56" r="7" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <!-- Delicate dorsal fin -->
+  <path d="M 124 88 Q 146 82 148 100 Q 148 118 126 116 Z" fill="#ffe17d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crown spikes -->
+  <path d="M 88 40 L 82 26 L 96 34 L 106 24 L 112 36 L 124 32 L 118 46" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S-curved seahorse body & curled spiral tail -->
+  <path d="M 96 42 Q 124 44 128 76 Q 134 114 114 136 Q 94 156 112 168 Q 130 176 134 158 Q 134 146 120 148 Q 112 152 118 158" fill="none" stroke="#ff9f43" stroke-width="24" stroke-linecap="round"/>
+  <path d="M 96 42 Q 124 44 128 76 Q 134 114 114 136 Q 94 156 112 168 Q 130 176 134 158 Q 134 146 120 148 Q 112 152 118 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main plump belly & head -->
+  <ellipse cx="110" cy="100" rx="22" ry="30" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 82 Q 86 100 94 120" fill="none" stroke="#ffd27d" stroke-width="8" stroke-linecap="round"/>
+  <!-- Head & tubular snout -->
+  <path d="M 84 62 Q 60 64 52 72 Q 52 80 62 80 Q 74 78 88 82 Q 116 86 122 64 Q 122 40 98 40 Q 82 40 84 62 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Belly ridge lines -->
+  <line x1="94" y1="90" x2="112" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="102" x2="114" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="114" x2="112" y2="114" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye & rosy cheek -->
+  <circle cx="96" cy="58" r="6.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="95" cy="58" r="3.8" fill="#3b2f4a"/>
+  <circle cx="93.5" cy="56.5" r="1.4" fill="#ffffff"/>
+  <ellipse cx="86" cy="69" rx="5" ry="3.2" fill="#ff6b81" opacity="0.65"/>
+</svg>

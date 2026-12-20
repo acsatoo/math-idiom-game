@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3e8"/>
+  <ellipse cx="96" cy="176" rx="44" ry="8" fill="#f3dfc9"/>
+  <circle cx="38" cy="46" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="152" r="3.5" fill="#ffd166"/>
+  <!-- Sound wave arcs on right -->
+  <path d="M148 80 C158 92, 158 108, 148 120" fill="none" stroke="#4ecdc4" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M160 68 C175 86, 175 114, 160 132" fill="none" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M172 56 C190 80, 190 120, 172 144" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Outer ear -->
+  <path d="M62 66 C60 32, 128 24, 136 74 C142 108, 118 128, 114 148 C110 164, 92 172, 78 164 C66 156, 66 138, 74 126 C70 110, 64 90, 62 66 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft outer ear shading -->
+  <path d="M122 50 C134 72, 130 104, 112 128 C108 138, 108 152, 96 160 C106 156, 112 144, 115 130 C130 108, 136 76, 122 50 Z" fill="#f4a28c"/>
+  <!-- Inner ear helix curve -->
+  <path d="M74 62 C78 42, 118 40, 122 72 C125 94, 112 110, 100 118" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner ear hollow (concha) -->
+  <path d="M84 82 C98 74, 110 86, 104 106 C100 118, 86 122, 80 112 C76 104, 78 88, 84 82 Z" fill="#e5989b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner ear ridge -->
+  <path d="M86 64 C98 60, 110 68, 112 82" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Tragus bump -->
+  <path d="M68 96 C78 94, 82 106, 72 114" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Earlobe rosy blush and highlight -->
+  <ellipse cx="90" cy="150" rx="10" ry="7" fill="#ff8fab" opacity="0.45"/>
+  <path d="M112 44 C122 48, 128 58, 129 68" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+</svg>

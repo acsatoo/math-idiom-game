@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6d9"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#ebe0b0"/>
+  <!-- Stem on whole zucchini -->
+  <path d="M 142 56 L 154 40 L 164 48 L 150 64 Z" fill="#63c76a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole dark green zucchini -->
+  <path d="M 42 124 C 32 136, 42 154, 60 150 C 94 144, 134 108, 152 68 C 158 56, 144 46, 134 54 C 106 76, 68 100, 42 124 Z" fill="#1e8c4c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle pale stripes -->
+  <path d="M 56 124 Q 96 98 132 68" fill="none" stroke="#4cd17b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 68 136 Q 108 110 140 82" fill="none" stroke="#156b38" stroke-width="4" stroke-linecap="round"/>
+  <!-- Zucchini slices in front -->
+  <circle cx="122" cy="138" r="25" fill="#1e8c4c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="138" r="20" fill="#f7fae0"/>
+  <circle cx="122" cy="138" r="10" fill="none" stroke="#e4ebba" stroke-width="2" stroke-dasharray="3 4"/>
+  <circle cx="152" cy="146" r="22" fill="#1e8c4c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="146" r="17" fill="#f7fae0"/>
+  <circle cx="152" cy="146" r="8" fill="none" stroke="#e4ebba" stroke-width="2" stroke-dasharray="3 4"/>
+</svg>

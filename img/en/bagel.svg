@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ef"/>
+  <ellipse cx="100" cy="162" rx="68" ry="12" fill="#c6e8d5"/>
+  <!-- Bagel bottom thickness -->
+  <path d="M 32 108 C 32 146, 168 146, 168 108 L 168 120 C 168 158, 32 158, 32 120 Z" fill="#c77a2b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale toasted slice seam -->
+  <path d="M 34 114 Q 100 144 166 114" fill="none" stroke="#fff0c4" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bagel plump top ring -->
+  <ellipse cx="100" cy="102" rx="68" ry="48" fill="#ebb052" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy shine arc -->
+  <path d="M 52 84 C 66 66, 102 60, 134 68" fill="none" stroke="#ffd885" stroke-width="7" stroke-linecap="round"/>
+  <!-- Bagel center hole & inner crust -->
+  <ellipse cx="100" cy="102" rx="20" ry="13" fill="#c77a2b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 105 Q 100 97 118 105 A 20 13 0 0 1 82 105 Z" fill="#e8f8ef" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sesame seeds -->
+  <ellipse cx="64" cy="78" rx="3.5" ry="2" transform="rotate(-25 64 78)" fill="#fff8de"/>
+  <ellipse cx="94" cy="68" rx="3.5" ry="2" transform="rotate(10 94 68)" fill="#fff8de"/>
+  <ellipse cx="128" cy="74" rx="3.5" ry="2" transform="rotate(30 128 74)" fill="#fff8de"/>
+  <ellipse cx="148" cy="96" rx="3.5" ry="2" transform="rotate(65 148 96)" fill="#fff8de"/>
+  <ellipse cx="52" cy="102" rx="3.5" ry="2" transform="rotate(-70 52 102)" fill="#fff8de"/>
+  <ellipse cx="68" cy="124" rx="3.5" ry="2" transform="rotate(20 68 124)" fill="#fff8de"/>
+  <ellipse cx="102" cy="132" rx="3.5" ry="2" transform="rotate(-5 102 132)" fill="#fff8de"/>
+  <ellipse cx="134" cy="122" rx="3.5" ry="2" transform="rotate(-25 134 122)" fill="#fff8de"/>
+</svg>

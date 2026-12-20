@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f5db"/>
+  <!-- Ground shadow -->
+  <ellipse cx="104" cy="170" rx="64" ry="11" fill="#cfe1b9"/>
+  <!-- Stocky furry body -->
+  <ellipse cx="112" cy="132" rx="52" ry="34" fill="#7d828a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Darker underside -->
+  <path d="M 65 144 Q 112 162 158 144 Q 150 162 112 164 Q 74 162 65 144 Z" fill="#3b2f4a"/>
+  <!-- Sturdy legs with claws -->
+  <rect x="70" y="146" width="18" height="22" rx="8" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="146" width="18" height="22" rx="8" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="73" y1="168" x2="71" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="79" y1="168" x2="78" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="85" y1="168" x2="85" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="135" y1="168" x2="133" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="141" y1="168" x2="140" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="147" y1="168" x2="147" y2="173" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Little tail -->
+  <ellipse cx="164" cy="130" rx="10" ry="7" fill="#7d828a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head base (white) -->
+  <ellipse cx="78" cy="86" rx="38" ry="32" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears (black with white tips) -->
+  <circle cx="52" cy="56" r="11" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 51 Q 52 43 60 51" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="56" r="11" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 51 Q 104 43 112 51" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Signature black vertical facial stripes -->
+  <path d="M 52 60 Q 64 56 70 66 L 68 106 Q 55 104 48 92 Z" fill="#3b2f4a"/>
+  <path d="M 104 60 Q 92 56 86 66 L 88 106 Q 101 104 108 92 Z" fill="#3b2f4a"/>
+  <!-- Eyes -->
+  <circle cx="62" cy="80" r="5" fill="#ffffff"/>
+  <circle cx="63" cy="80" r="3" fill="#3b2f4a"/>
+  <circle cx="61.5" cy="78.5" r="1.2" fill="#ffffff"/>
+  <circle cx="94" cy="80" r="5" fill="#ffffff"/>
+  <circle cx="93" cy="80" r="3" fill="#3b2f4a"/>
+  <circle cx="91.5" cy="78.5" r="1.2" fill="#ffffff"/>
+  <!-- Nose & smile -->
+  <ellipse cx="78" cy="96" rx="7" ry="4.8" fill="#3b2f4a"/>
+  <path d="M 71 105 Q 78 110 85 105" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

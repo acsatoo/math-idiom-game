@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf2ff"/>
+  <!-- Bubbles -->
+  <circle cx="40" cy="48" r="6" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <circle cx="164" cy="64" r="5" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <!-- Flowing wavy tentacles -->
+  <path d="M 62 110 Q 50 134 64 152 Q 74 166 60 176" fill="none" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 62 110 Q 50 134 64 152 Q 74 166 60 176" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 112 Q 78 140 90 158 Q 98 170 86 180" fill="none" stroke="#ff9ebb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 86 112 Q 78 140 90 158 Q 98 170 86 180" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 112 Q 122 140 110 158 Q 102 170 114 180" fill="none" stroke="#ff9ebb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 114 112 Q 122 140 110 158 Q 102 170 114 180" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 138 110 Q 150 134 136 152 Q 126 166 140 176" fill="none" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 138 110 Q 150 134 136 152 Q 126 166 140 176" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dome bell with scalloped rim -->
+  <path d="M 44 98 Q 44 36 100 36 Q 156 36 156 98 Q 144 112 130 100 Q 116 114 100 100 Q 84 114 70 100 Q 56 112 44 98 Z" fill="#ffa6c9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bell highlight spots -->
+  <circle cx="72" cy="54" r="6" fill="#ffd6e7"/>
+  <circle cx="126" cy="56" r="5" fill="#ffd6e7"/>
+  <circle cx="138" cy="70" r="3.5" fill="#ffd6e7"/>
+  <!-- Cute smiling face on bell -->
+  <circle cx="82" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="80" cy="76" r="2" fill="#ffffff"/>
+  <circle cx="118" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="76" r="2" fill="#ffffff"/>
+  <ellipse cx="70" cy="88" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+  <ellipse cx="130" cy="88" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+  <path d="M 92 86 Q 100 94 108 86" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffefd6"/>
+  <!-- Savanna grass tuft -->
+  <ellipse cx="104" cy="176" rx="46" ry="7" fill="#b7e4c7"/>
+  <!-- Long bare pink legs -->
+  <path d="M92 140 L90 174 M90 174 L78 176 M90 174 L98 176" fill="none" stroke="#ffb5a7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114 140 L116 174 M116 174 L106 176 M116 174 L126 176" fill="none" stroke="#ffb5a7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 140 L90 174 M114 140 L116 174" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Fluffy white tail plumes -->
+  <circle cx="146" cy="118" r="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="128" r="11" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fluffy black ostrich body -->
+  <ellipse cx="108" cy="124" rx="38" ry="26" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White wing edge -->
+  <path d="M94 114 Q126 110 134 128 Q114 138 92 128 Z" fill="#5d597a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Very long slender pink neck & tiny head -->
+  <path d="M84 114 Q68 88 76 54" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 114 Q68 88 76 54" fill="none" stroke="#ffb5a7" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="78" cy="48" r="16" fill="#ffb5a7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Little fluffy crest -->
+  <path d="M76 32 L72 24 M82 32 L84 24" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flat orange beak -->
+  <path d="M64 46 L42 50 Q42 58 64 56 Z" fill="#ff8a5b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge cute ostrich eye with eyelashes -->
+  <circle cx="75" cy="46" r="5" fill="#3b2f4a"/>
+  <circle cx="73.5" cy="44.5" r="1.8" fill="#ffffff"/>
+  <path d="M76 39 L80 35 M72 39 L73 35" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

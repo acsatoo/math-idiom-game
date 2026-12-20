@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <ellipse cx="104" cy="174" rx="48" ry="8" fill="#d3dcf8"/>
+  <circle cx="162" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="36" cy="144" r="3.5" fill="#4ecdc4"/>
+  <!-- Silver handle neck collar -->
+  <line x1="116" y1="116" x2="130" y2="130" stroke="#3b2f4a" stroke-width="16" stroke-linecap="round"/>
+  <line x1="116" y1="116" x2="130" y2="130" stroke="#ced4da" stroke-width="9" stroke-linecap="round"/>
+  <!-- Rounded wooden/coral grip handle -->
+  <line x1="128" y1="128" x2="164" y2="164" stroke="#3b2f4a" stroke-width="22" stroke-linecap="round"/>
+  <line x1="128" y1="128" x2="164" y2="164" stroke="#e76f51" stroke-width="14" stroke-linecap="round"/>
+  <line x1="132" y1="124" x2="162" y2="154" stroke="#ff9f80" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- Glass lens background -->
+  <circle cx="82" cy="82" r="42" fill="#caf0f8"/>
+  <!-- Cute magnified red ladybug inside lens! -->
+  <ellipse cx="82" cy="86" rx="18" ry="15" transform="rotate(-20 82 86)" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="70" cy="76" r="8" fill="#3b2f4a"/>
+  <line x1="74" y1="80" x2="96" y2="92" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="86" cy="78" r="2.8" fill="#3b2f4a"/>
+  <circle cx="78" cy="92" r="2.8" fill="#3b2f4a"/>
+  <circle cx="90" cy="88" r="2.4" fill="#3b2f4a"/>
+  <!-- Diagonal glass shine streaks -->
+  <path d="M54 66 L76 46" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M54 80 L88 48" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  <!-- Chunky golden bezel ring around lens -->
+  <circle cx="82" cy="82" r="46" fill="none" stroke="#3b2f4a" stroke-width="14"/>
+  <circle cx="82" cy="82" r="46" fill="none" stroke="#ff9f1c" stroke-width="7"/>
+  <path d="M46 56 C54 44, 68 38, 82 36" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-lake"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#dff2ff"/>
+  <g clip-path="url(#card-lake)">
+    <!-- Distant mountains -->
+    <path d="M -8 98 L 44 48 L 96 98 Z" fill="#9aa8d6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 64 98 L 122 40 L 182 98 Z" fill="#b4c0eb" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 134 98 L 176 58 L 210 98 Z" fill="#9aa8d6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Far pine shoreline -->
+    <path d="M -10 96 L 210 96 L 210 126 L -10 126 Z" fill="#52c965" stroke="#3b2f4a" stroke-width="3.5"/>
+    <polygon points="24,96 34,74 44,96" fill="#2b9e4b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="154,96 164,72 174,96" fill="#2b9e4b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="172,96 184,76 196,96" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Calm sparkling oval lake -->
+    <ellipse cx="100" cy="144" rx="88" ry="38" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Shimmering water lines -->
+    <line x1="56" y1="132" x2="88" y2="132" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="112" y1="142" x2="148" y2="142" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="76" y1="156" x2="114" y2="156" stroke="#bff0ff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Foreground grassy shore -->
+    <path d="M -10 176 Q 52 162 100 172 Q 148 182 210 168 L 210 210 L -10 210 Z" fill="#78d96e" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Cattail reeds on left shore -->
+    <path d="M 32 174 L 30 140 M 40 174 L 42 146" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="27" y="138" width="6" height="14" rx="3" fill="#8f512b" stroke="#3b2f4a" stroke-width="2.5"/>
+    <rect x="39" y="144" width="6" height="12" rx="3" fill="#8f512b" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Cute lily pad on the lake -->
+    <path d="M 134 156 A 12 6 0 1 1 124 152 L 130 156 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

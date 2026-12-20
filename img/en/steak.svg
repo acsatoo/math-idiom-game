@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeedd"/>
+  <ellipse cx="100" cy="156" rx="74" ry="20" fill="#f0d2b8"/>
+  <!-- Serving plate -->
+  <ellipse cx="100" cy="134" rx="74" ry="34" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="134" rx="60" ry="26" fill="#f4f6f9"/>
+  <!-- Thick steak bottom edge (3D thickness) -->
+  <path d="M40 120 C40 144, 68 156, 106 154 C144 152, 162 138, 162 122 L162 108 L40 108 Z" fill="#8b3a2b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Steak top surface -->
+  <path d="M40 108 C38 86, 62 72, 92 74 C122 76, 162 84, 162 108 C162 130, 134 140, 104 140 C68 140, 42 128, 40 108 Z" fill="#b34a36" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Char grill marks -->
+  <line x1="64" y1="88" x2="96" y2="128" stroke="#5c2018" stroke-width="5" stroke-linecap="round"/>
+  <line x1="88" y1="84" x2="122" y2="128" stroke="#5c2018" stroke-width="5" stroke-linecap="round"/>
+  <line x1="114" y1="86" x2="144" y2="120" stroke="#5c2018" stroke-width="5" stroke-linecap="round"/>
+  <!-- Creamy fat marbling / bone shape -->
+  <path d="M56 108 C64 102, 74 104, 72 114 C70 122, 54 120, 56 108 Z" fill="#fff3e0" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Melting pat of golden butter on top -->
+  <path d="M92 98 L116 94 L124 104 L100 110 Z" fill="#ffd32a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Rosemary garnish -->
+  <path d="M126 116 C138 112, 148 104, 152 96" fill="none" stroke="#2ed573" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="136" cy="108" r="3" fill="#2ed573"/>
+  <circle cx="144" cy="102" r="3" fill="#2ed573"/>
+  <!-- Sizzle wisps -->
+  <path d="M62 62 C58 54, 66 48, 62 40" fill="none" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M134 64 C130 56, 138 50, 134 42" fill="none" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="40" cy="48" r="3.5" fill="#ffd32a"/>
+</svg>

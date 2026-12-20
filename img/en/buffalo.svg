@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5f2f5"/>
+  <!-- Ground -->
+  <ellipse cx="100" cy="172" rx="64" ry="10" fill="#c7e1e8"/>
+  <!-- Body (sleek water buffalo) -->
+  <ellipse cx="100" cy="136" rx="46" ry="34" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <rect x="66" y="146" width="16" height="26" rx="6" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="118" y="146" width="16" height="26" rx="6" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floppy ears below horns -->
+  <ellipse cx="54" cy="84" rx="14" ry="7" transform="rotate(-18 54 84)" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="146" cy="84" rx="14" ry="7" transform="rotate(18 146 84)" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide swept-back crescent water-buffalo horns -->
+  <path d="M 74 62 Q 36 56 34 32 Q 50 42 82 52 Z" fill="#cfd6e0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 62 Q 164 56 166 32 Q 150 42 118 52 Z" fill="#cfd6e0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Horn ridges -->
+  <line x1="56" y1="53" x2="60" y2="45" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="46" y1="47" x2="51" y2="40" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="144" y1="53" x2="140" y2="45" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="154" y1="47" x2="149" y2="40" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="82" rx="35" ry="32" fill="#4f5666" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide wet muzzle -->
+  <ellipse cx="100" cy="100" rx="26" ry="16" fill="#70788a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nostrils & smile -->
+  <ellipse cx="89" cy="96" rx="4" ry="3" fill="#3b2f4a"/>
+  <ellipse cx="111" cy="96" rx="4" ry="3" fill="#3b2f4a"/>
+  <path d="M 90 107 Q 100 113 110 107" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="76" r="5.5" fill="#ffffff"/>
+  <circle cx="80.5" cy="76" r="3.2" fill="#3b2f4a"/>
+  <circle cx="79" cy="74.5" r="1.2" fill="#ffffff"/>
+  <circle cx="120" cy="76" r="5.5" fill="#ffffff"/>
+  <circle cx="119.5" cy="76" r="3.2" fill="#3b2f4a"/>
+  <circle cx="118" cy="74.5" r="1.2" fill="#ffffff"/>
+</svg>

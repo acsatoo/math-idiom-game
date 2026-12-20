@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <ellipse cx="104" cy="168" rx="58" ry="10" fill="#d3e1fa"/>
+  <!-- Pedestal Base -->
+  <path d="M74 124 H130 L138 164 H66 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Toilet Tank -->
+  <rect x="46" y="42" width="54" height="62" rx="8" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="40" y="34" width="66" height="12" rx="5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Flush Handle -->
+  <rect x="52" y="52" width="16" height="6" rx="3" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Open Seat Lid -->
+  <path d="M96 52 C108 52 114 66 112 96 H94 Z" fill="#9ee0ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Toilet Bowl -->
+  <path d="M78 102 H158 C158 134 138 144 114 144 C86 144 74 128 74 102 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Seat Rim -->
+  <rect x="72" y="94" width="88" height="12" rx="6" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Glossy Sparkles -->
+  <path d="M148 56 L151 49 L154 56 L161 59 L154 62 L151 69 L148 62 L141 59 Z" fill="#ffd95a"/>
+  <circle cx="158" cy="76" r="3.5" fill="#6ec6ff"/>
+  <!-- Cute Bowl Rim Highlight & Tank Button -->
+  <path d="M84 114 C94 128 124 134 144 120" fill="none" stroke="#dce8f8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="73" cy="30" r="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

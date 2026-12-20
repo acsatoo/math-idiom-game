@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf4ff"/>
+  <!-- cute pond bubbles -->
+  <circle cx="42" cy="54" r="8" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="56" cy="36" r="5" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="34" cy="74" r="4" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- water plant frond -->
+  <path d="M164 176 Q156 144 168 120" fill="none" stroke="#5ac468" stroke-width="6" stroke-linecap="round"/>
+  <path d="M148 176 Q140 152 146 134" fill="none" stroke="#76db82" stroke-width="5" stroke-linecap="round"/>
+  <!-- wavy translucent tadpole tail fin -->
+  <path d="M100 94 Q138 78 164 98 Q182 112 162 122 Q132 134 98 118 Z" fill="#8ee0cf" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- inner wavy tail spine -->
+  <path d="M102 106 Q132 98 158 108" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- big round pear-shaped tadpole head/body -->
+  <ellipse cx="76" cy="106" rx="38" ry="32" fill="#46a899" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- cute paler belly -->
+  <ellipse cx="72" cy="118" rx="24" ry="14" fill="#8ee0cf"/>
+  <!-- adorable big eyes & smile -->
+  <circle cx="58" cy="96" r="7" fill="#3b2f4a"/>
+  <circle cx="84" cy="96" r="7" fill="#3b2f4a"/>
+  <circle cx="56" cy="93.5" r="2.4" fill="#ffffff"/>
+  <circle cx="82" cy="93.5" r="2.4" fill="#ffffff"/>
+  <ellipse cx="48" cy="108" rx="5.5" ry="3.5" fill="#ff8fab" opacity="0.8"/>
+  <ellipse cx="92" cy="108" rx="5.5" ry="3.5" fill="#ff8fab" opacity="0.8"/>
+  <path d="M62 110 Q70 118 78 110" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

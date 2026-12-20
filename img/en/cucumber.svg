@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2e2"/>
+  <ellipse cx="100" cy="168" rx="64" ry="10" fill="#ebd5bc"/>
+  <!-- Curly vine stem -->
+  <path d="M 142 54 C 152 38, 168 42, 164 54 C 160 62, 150 56, 154 48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole cucumber -->
+  <path d="M 46 124 C 36 134, 42 152, 58 152 C 88 152, 126 116, 148 76 C 156 60, 142 46, 128 54 C 102 68, 68 102, 46 124 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 120 Q 94 94 126 66" fill="none" stroke="#6ee7a4" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cucumber bumps/lines -->
+  <circle cx="90" cy="112" r="2.5" fill="#138246"/>
+  <circle cx="110" cy="94" r="2.5" fill="#138246"/>
+  <circle cx="126" cy="78" r="2.5" fill="#138246"/>
+  <circle cx="72" cy="134" r="2.5" fill="#138246"/>
+  <circle cx="104" cy="112" r="2.5" fill="#138246"/>
+  <!-- Front slice 1 -->
+  <circle cx="124" cy="138" r="26" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="138" r="20" fill="#d8fad8"/>
+  <ellipse cx="124" cy="130" rx="2.5" ry="4.5" fill="#f7ffe0"/>
+  <ellipse cx="124" cy="146" rx="2.5" ry="4.5" fill="#f7ffe0"/>
+  <ellipse cx="116" cy="138" rx="4.5" ry="2.5" fill="#f7ffe0"/>
+  <ellipse cx="132" cy="138" rx="4.5" ry="2.5" fill="#f7ffe0"/>
+  <!-- Front slice 2 -->
+  <circle cx="152" cy="146" r="22" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="146" r="16" fill="#d8fad8"/>
+  <circle cx="148" cy="142" r="2.2" fill="#f7ffe0"/>
+  <circle cx="156" cy="142" r="2.2" fill="#f7ffe0"/>
+  <circle cx="148" cy="150" r="2.2" fill="#f7ffe0"/>
+  <circle cx="156" cy="150" r="2.2" fill="#f7ffe0"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9d6"/>
+  <ellipse cx="100" cy="168" rx="68" ry="14" fill="#f3e7a4"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="150" rx="68" ry="19" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="148" rx="50" ry="11" fill="#e9f3ff"/>
+  <!-- Fluted strawberry jelly dome -->
+  <path d="M52 142 L66 84 C70 72, 84 66, 100 66 C116 66, 130 72, 134 84 L148 142 C142 152, 124 156, 100 156 C76 156, 58 152, 52 142 Z" fill="#ff4769" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Translucent darker & lighter flutes -->
+  <path d="M84 70 L76 150" fill="none" stroke="#ff7a93" stroke-width="7" stroke-linecap="round"/>
+  <path d="M116 70 L124 150" fill="none" stroke="#d62848" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 68 L100 154" fill="none" stroke="#ff6382" stroke-width="5" stroke-linecap="round"/>
+  <!-- Glossy shine -->
+  <path d="M68 92 L62 126" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="72" cy="82" r="3" fill="#ffffff" opacity="0.9"/>
+  <!-- Whipped cream swirl & cherry -->
+  <path d="M84 68 C78 62, 84 54, 92 56 C96 48, 108 48, 110 56 C118 56, 120 64, 114 68 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="46" r="8.5" fill="#ff2e55" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M101 38 C105 30, 112 27, 116 26" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Jiggle motion lines -->
+  <path d="M40 94 C34 102, 34 114, 40 122" fill="none" stroke="#ff8fa3" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M160 94 C166 102, 166 114, 160 122" fill="none" stroke="#ff8fa3" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="44" cy="54" r="3.5" fill="#ffd32a"/>
+  <circle cx="160" cy="58" r="3" fill="#ff6b81"/>
+</svg>

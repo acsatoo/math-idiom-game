@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-forest"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#e2f5ea"/>
+  <g clip-path="url(#card-forest)">
+    <!-- Rolling misty forest hills -->
+    <path d="M -10 130 Q 60 100 120 122 Q 165 138 210 118 L 210 210 L -10 210 Z" fill="#9be082" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Back pine trees -->
+    <polygon points="36,126 52,66 68,126" fill="#2b9e4b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="132,126 150,58 168,126" fill="#2b9e4b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Center round leafy tree -->
+    <rect x="93" y="106" width="14" height="44" fill="#9c5c34" stroke="#3b2f4a" stroke-width="3.5"/>
+    <circle cx="100" cy="80" r="30" fill="#5ad669" stroke="#3b2f4a" stroke-width="4"/>
+    <circle cx="82" cy="90" r="18" fill="#47c45e" stroke="#3b2f4a" stroke-width="3.5"/>
+    <circle cx="118" cy="90" r="18" fill="#47c45e" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Foreground left pine tree -->
+    <rect x="38" y="144" width="12" height="28" fill="#8c502b" stroke="#3b2f4a" stroke-width="3.5"/>
+    <polygon points="44,88 18,148 70,148" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="44,68 24,116 64,116" fill="#52d166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Foreground right pine tree -->
+    <rect x="150" y="146" width="12" height="26" fill="#8c502b" stroke="#3b2f4a" stroke-width="3.5"/>
+    <polygon points="156,94 130,150 182,150" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="156,74 136,120 176,120" fill="#52d166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Woodland floor & winding dirt path -->
+    <path d="M -10 166 Q 100 156 210 166 L 210 210 L -10 210 Z" fill="#70d166" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M 90 162 Q 104 176 86 210 L 116 210 Q 124 176 106 162 Z" fill="#e8c38e" stroke="#3b2f4a" stroke-width="3"/>
+    <!-- Cute tiny mushroom in foreground -->
+    <rect x="136" y="176" width="6" height="10" fill="#fff3e0" stroke="#3b2f4a" stroke-width="2.5"/>
+    <path d="M 129 178 C 129 168 149 168 149 178 Z" fill="#ff5468" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f4ff"/>
+  <!-- ocean sand & bubbles -->
+  <ellipse cx="100" cy="166" rx="76" ry="16" fill="#ffe1a8"/>
+  <circle cx="154" cy="48" r="7" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="166" cy="34" r="4.5" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- bottom scalloped shell -->
+  <path d="M36 122 Q100 176 164 122 Q144 148 100 152 Q56 148 36 122 Z" fill="#f79679" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cozy dark pink interior with cute peeking clam face -->
+  <ellipse cx="100" cy="118" rx="54" ry="18" fill="#ff6b8b" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="82" cy="116" r="5" fill="#3b2f4a"/>
+  <circle cx="118" cy="116" r="5" fill="#3b2f4a"/>
+  <circle cx="80.5" cy="114.5" r="1.8" fill="#ffffff"/>
+  <circle cx="116.5" cy="114.5" r="1.8" fill="#ffffff"/>
+  <path d="M93 122 Q100 128 107 122" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- top fan-ribbed scalloped clam shell -->
+  <path d="M34 114 Q40 50 100 44 Q160 50 166 114 Q148 106 132 114 Q116 104 100 114 Q84 104 68 114 Q52 106 34 114 Z" fill="#ffb094" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- radiating clam shell ribs -->
+  <path d="M100 46 L100 112" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 48 L68 112" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 48 L132 112" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 54 L48 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M126 54 L152 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- cute hinge base -->
+  <ellipse cx="100" cy="154" rx="18" ry="8" fill="#f79679" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

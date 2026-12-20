@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f9e4"/>
+  <!-- ground grass -->
+  <ellipse cx="100" cy="166" rx="68" ry="12" fill="#bfeeb2"/>
+  <path d="M36 164 Q30 144 42 134 Q44 150 48 164 Z" fill="#63cf58" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- far legs -->
+  <path d="M120 132 L128 158 L136 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- abdomen / folded wing -->
+  <path d="M40 124 Q68 96 124 106 Q118 134 64 134 Q46 132 40 124 Z" fill="#58c94e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 122 Q86 104 122 110 Q112 124 72 124 Z" fill="#95ed74" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- thorax -->
+  <ellipse cx="126" cy="112" rx="18" ry="20" fill="#7ae556" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- front & middle legs -->
+  <path d="M134 128 L144 158 L152 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 128 L108 158 L116 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- huge bent jumping hind leg -->
+  <path d="M104 120 Q80 68 62 72 Q58 84 88 124 Z" fill="#82eb5e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 72 L46 156 L58 158" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- antennae -->
+  <path d="M148 76 Q156 54 174 52" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M136 74 Q138 52 152 44" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- head -->
+  <ellipse cx="144" cy="96" rx="22" ry="24" fill="#7ae556" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eye, cheek & smile -->
+  <circle cx="150" cy="90" r="7" fill="#3b2f4a"/>
+  <circle cx="152" cy="88" r="2.4" fill="#ffffff"/>
+  <ellipse cx="138" cy="102" rx="5.5" ry="3.5" fill="#ff8fab" opacity="0.8"/>
+  <path d="M144 106 Q154 112 162 104" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

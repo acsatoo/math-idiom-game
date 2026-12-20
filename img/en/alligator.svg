@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff5ec"/>
+  <!-- swamp water & lilypad -->
+  <ellipse cx="100" cy="158" rx="74" ry="20" fill="#8ee3eb"/>
+  <path d="M148 164 A16 8 0 1 1 168 158 L156 162 Z" fill="#6fd15c" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- curved tail behind -->
+  <path d="M44 134 Q20 114 34 90 Q46 104 60 114 Z" fill="#368f4e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- bumpy back ridges -->
+  <circle cx="62" cy="106" r="7" fill="#276e3a" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="78" cy="100" r="7" fill="#276e3a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- chunky forest-green body -->
+  <ellipse cx="86" cy="130" rx="46" ry="26" fill="#3da358" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- broad U-shaped alligator snout facing front-right -->
+  <path d="M90 100 Q106 72 136 86 Q178 96 176 118 Q174 140 132 140 Q94 140 90 114 Z" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- nostrils on broad snout -->
+  <circle cx="158" cy="102" r="3" fill="#3b2f4a"/>
+  <circle cx="168" cy="104" r="3" fill="#3b2f4a"/>
+  <!-- big eyes on top -->
+  <circle cx="108" cy="76" r="11" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="130" cy="78" r="11" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="108" cy="76" r="5.5" fill="#ffffff"/>
+  <circle cx="130" cy="78" r="5.5" fill="#ffffff"/>
+  <circle cx="110" cy="76" r="3.2" fill="#3b2f4a"/>
+  <circle cx="132" cy="78" r="3.2" fill="#3b2f4a"/>
+  <!-- wide friendly smile with rounded upper teeth (alligator trait) -->
+  <path d="M104 120 Q138 134 172 118" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 124 Q122 132 126 125 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M138 127 Q142 135 146 127 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M156 124 Q160 131 164 122 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- water ripple lines -->
+  <path d="M36 164 Q64 170 94 164" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

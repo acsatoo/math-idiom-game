@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0e8ff"/>
+  <ellipse cx="100" cy="168" rx="66" ry="12" fill="#d8ccf5"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="150" rx="68" ry="20" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Back drumstick -->
+  <g transform="rotate(24 116 108)">
+    <path d="M110 98 L146 98 C154 90, 162 96, 158 104 C162 112, 154 118, 146 110 L110 110 Z" fill="#fff4e0" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M52 104 C52 82, 74 74, 96 80 C112 84, 122 94, 122 104 C122 114, 112 124, 96 128 C74 134, 52 126, 52 104 Z" fill="#e58e26" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- Front hero drumstick -->
+  <g transform="rotate(-24 92 110)">
+    <path d="M112 100 L150 100 C158 92, 168 98, 162 108 C168 118, 158 124, 150 116 L112 116 Z" fill="#fff7e8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M36 108 C36 80, 62 70, 90 78 C108 84, 122 94, 122 108 C122 122, 108 132, 90 138 C62 146, 36 136, 36 108 Z" fill="#f79f1f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Crispy crunch bumps & highlights -->
+    <circle cx="62" cy="94" r="6" fill="#ffc312"/>
+    <circle cx="84" cy="106" r="7" fill="#e58e26"/>
+    <circle cx="68" cy="120" r="5" fill="#ffc312"/>
+    <path d="M54 88 C66 82, 82 82, 94 88" fill="none" stroke="#ffd875" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Crunchy crumbs & sparkles -->
+  <circle cx="72" cy="154" r="3" fill="#e58e26"/>
+  <circle cx="122" cy="152" r="2.5" fill="#e58e26"/>
+  <circle cx="42" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="162" cy="54" r="3" fill="#ff6b81"/>
+</svg>

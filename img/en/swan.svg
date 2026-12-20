@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f0ff"/>
+  <!-- Water ripples -->
+  <path d="M30 162 Q64 154 98 162 Q132 170 168 160" fill="none" stroke="#7ec8e3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 174 Q96 168 152 174" fill="none" stroke="#7ec8e3" stroke-width="4" stroke-linecap="round"/>
+  <!-- Back lifted scalloped wing -->
+  <path d="M88 116 Q116 80 156 98 Q162 118 144 134 L88 136 Z" fill="#eef4fb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Graceful S-curved neck & floating white body -->
+  <path d="M58 64 Q56 40 78 40 Q96 42 88 70 Q76 98 92 114 Q124 114 150 132 Q158 154 112 156 Q62 156 62 130 Q62 104 70 84 Q58 78 58 64 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front scalloped wing -->
+  <path d="M82 124 Q118 106 144 124 Q138 144 100 144 Q82 142 82 124 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic black mask & orange swan beak -->
+  <polygon points="62,60 40,68 62,72" fill="#ff8533" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 58 Q66 58 68 65 Q62 68 57 65 Z" fill="#3b2f4a"/>
+  <!-- Eye & cheek -->
+  <circle cx="72" cy="56" r="4.2" fill="#3b2f4a"/>
+  <circle cx="70.8" cy="54.8" r="1.5" fill="#ffffff"/>
+  <ellipse cx="78" cy="64" rx="4.5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Cute pink water lily beside swan -->
+  <ellipse cx="44" cy="154" rx="14" ry="5" fill="#6ecb63" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 151 Q44 136 52 151 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Bushy ringed tail -->
+  <path d="M 124 148 Q 168 148 174 114 Q 176 90 156 92 Q 138 98 134 126" fill="#9ea6b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 136 Q 152 140 162 132" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 148 118 Q 158 122 170 116" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 152 100 Q 160 104 169 98" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Pointed ears -->
+  <polygon points="55,66 48,36 78,48" fill="#9ea6b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="57,60 53,43 71,51" fill="#f2f4f7"/>
+  <polygon points="129,66 136,36 106,48" fill="#9ea6b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="127,60 131,43 113,51" fill="#f2f4f7"/>
+  <!-- Body -->
+  <ellipse cx="92" cy="138" rx="38" ry="34" fill="#9ea6b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="92" cy="142" rx="22" ry="24" fill="#e5e8ed"/>
+  <!-- Arms -->
+  <ellipse cx="62" cy="132" rx="10" ry="18" transform="rotate(25 62 132)" fill="#4b505c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="132" rx="10" ry="18" transform="rotate(-25 122 132)" fill="#4b505c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="92" cy="78" rx="40" ry="33" fill="#9ea6b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White face cheeks & muzzle -->
+  <ellipse cx="92" cy="87" rx="32" ry="21" fill="#ffffff"/>
+  <!-- Bandit eye mask -->
+  <path d="M 55 72 Q 72 60 88 73 Q 84 86 68 85 Q 56 84 55 72 Z" fill="#3b2f4a"/>
+  <path d="M 129 72 Q 112 60 96 73 Q 100 86 116 85 Q 128 84 129 72 Z" fill="#3b2f4a"/>
+  <!-- Bright eyes inside mask -->
+  <circle cx="72" cy="74" r="5" fill="#ffffff"/>
+  <circle cx="73" cy="74" r="3.2" fill="#3b2f4a"/>
+  <circle cx="71.5" cy="72.5" r="1.4" fill="#ffffff"/>
+  <circle cx="112" cy="74" r="5" fill="#ffffff"/>
+  <circle cx="111" cy="74" r="3.2" fill="#3b2f4a"/>
+  <circle cx="109.5" cy="72.5" r="1.4" fill="#ffffff"/>
+  <!-- Nose & smile -->
+  <ellipse cx="92" cy="88" rx="6" ry="4.5" fill="#3b2f4a"/>
+  <path d="M 85 97 Q 92 103 99 97" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="73" cy="168" rx="13" ry="8" fill="#4b505c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="111" cy="168" rx="13" ry="8" fill="#4b505c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

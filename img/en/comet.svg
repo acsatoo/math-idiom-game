@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d7d2ff"/>
+  <!-- Twinkling space stars -->
+  <polygon points="44,44 47,51 54,54 47,57 44,64 41,57 34,54 41,51" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="154,142 157,149 164,152 157,155 154,162 151,155 144,152 151,149" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="110" cy="40" r="3.5" fill="#ffffff"/>
+  <circle cx="38" cy="100" r="3.5" fill="#ffd93b"/>
+  <!-- Outer icy-cyan glowing tail -->
+  <path d="M 52 118 L 166 30 L 138 78 L 172 64 L 84 150 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Middle fiery orange tail -->
+  <path d="M 58 124 L 154 44 L 122 86 L 154 78 L 78 144 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner bright sunny yellow tail -->
+  <path d="M 64 128 L 134 64 L 106 96 L 128 94 L 74 138 Z" fill="#ffe66d"/>
+  <!-- Plump comet head -->
+  <circle cx="64" cy="136" r="26" fill="#fff07c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="62" cy="134" r="18" fill="#a8f5ff"/>
+  <!-- Cute crater dimples & highlight on comet head -->
+  <circle cx="54" cy="128" r="4.5" fill="#6fd4e8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="70" cy="144" r="3.5" fill="#6fd4e8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="58" cy="144" r="2" fill="#ffffff"/>
+  <!-- Trailing mini sparkles -->
+  <circle cx="144" cy="104" r="4.5" fill="#72efdd" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="102" cy="58" r="4" fill="#ffe66d" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

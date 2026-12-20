@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f5ea"/>
+  <ellipse cx="100" cy="166" rx="60" ry="12" fill="#c5e4cd"/>
+  <!-- Spoon resting in bowl -->
+  <path d="M128 96 L158 50 C162 44, 170 49, 166 56 L138 98 Z" fill="#dfe4ea" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Bowl body -->
+  <path d="M32 102 L168 102 C164 144, 136 164, 100 164 C64 164, 36 144, 32 102 Z" fill="#ff6b81" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M72 160 L128 160 L124 168 L76 168 Z" fill="#e84d65" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Rim & warm golden-orange soup -->
+  <ellipse cx="100" cy="102" rx="68" ry="20" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="100" cy="103" rx="58" ry="14" fill="#ff8c3a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cream swirl -->
+  <path d="M72 104 C82 96, 104 96, 114 102 C122 107, 106 113, 92 109" fill="none" stroke="#fff7e6" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Croutons & herb leaf -->
+  <rect x="82" y="96" width="11" height="9" rx="2" fill="#f7c873" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="108" y="98" width="10" height="9" rx="2" fill="#f7c873" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M98 102 C96 96, 104 94, 106 99 C104 103, 99 104, 98 102 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Steam wisps -->
+  <path d="M72 74 C66 64, 76 54, 70 44" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M100 70 C94 58, 106 48, 100 36" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M124 76 C118 66, 128 56, 122 46" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="42" cy="54" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="84" r="3" fill="#ff9f43"/>
+</svg>

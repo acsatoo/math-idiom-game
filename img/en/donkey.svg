@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5d8"/>
+  <!-- Very long donkey ears -->
+  <ellipse cx="74" cy="46" rx="12" ry="30" transform="rotate(-18 74 46)" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="48" rx="6" ry="20" transform="rotate(-18 75 48)" fill="#f4b6c2"/>
+  <ellipse cx="126" cy="46" rx="12" ry="30" transform="rotate(18 126 46)" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="125" cy="48" rx="6" ry="20" transform="rotate(18 125 48)" fill="#f4b6c2"/>
+  <!-- Tufted mane -->
+  <path d="M88 58 Q100 40 112 58 Q106 66 94 66 Z" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="144" rx="36" ry="31" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="146" rx="20" ry="21" fill="#e6e9ef"/>
+  <!-- Tufted tail -->
+  <path d="M134 146 Q156 150 158 164" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="167" rx="7" ry="5" transform="rotate(25 160 167)" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Legs & hooves -->
+  <rect x="76" y="148" width="14" height="28" rx="6" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="148" width="14" height="28" rx="6" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="167" width="14" height="9" rx="3" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="167" width="14" height="9" rx="3" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="84" rx="34" ry="32" fill="#9aa3b2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big pale muzzle -->
+  <ellipse cx="100" cy="104" rx="26" ry="18" fill="#f4efe6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="83" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="81.5" cy="76" r="2" fill="#ffffff"/>
+  <circle cx="117" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="115.5" cy="76" r="2" fill="#ffffff"/>
+  <ellipse cx="70" cy="92" rx="6" ry="4" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="130" cy="92" rx="6" ry="4" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Nostrils & happy grin -->
+  <ellipse cx="90" cy="99" rx="3" ry="4" transform="rotate(-15 90 99)" fill="#3b2f4a"/>
+  <ellipse cx="110" cy="99" rx="3" ry="4" transform="rotate(15 110 99)" fill="#3b2f4a"/>
+  <path d="M87 109 Q100 118 113 109" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

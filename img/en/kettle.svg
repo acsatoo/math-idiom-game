@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf9f0"/>
+  <ellipse cx="96" cy="166" rx="62" ry="10" fill="#cce8d7"/>
+  <!-- Steam Puffs from Spout -->
+  <path d="M164 78 C174 70 166 56 176 46" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="178" cy="36" r="5" fill="#ffffff"/>
+  <!-- Arched Top Handle -->
+  <path d="M58 84 C54 40 134 40 130 84" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M58 84 C54 40 134 40 130 84" fill="none" stroke="#ffd95a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Spout -->
+  <path d="M134 114 L164 84 L154 76 L124 96 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="160" cy="80" r="6" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Kettle Body -->
+  <path d="M40 144 C36 108 56 80 94 80 C132 80 152 108 148 144 C146 154 134 158 94 158 C54 158 42 154 40 144 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Base Ring -->
+  <rect x="42" y="146" width="104" height="12" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Lid & Knob -->
+  <ellipse cx="94" cy="82" rx="26" ry="8" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="94" cy="70" r="7" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute Glossy Highlight -->
+  <path d="M56 108 C54 120 56 132 62 138" fill="none" stroke="#bce6ff" stroke-width="6" stroke-linecap="round"/>
+</svg>

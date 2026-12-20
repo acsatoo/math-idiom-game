@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf1"/>
+  <ellipse cx="102" cy="174" rx="56" ry="8" fill="#c8ebd7"/>
+  <circle cx="34" cy="42" r="4" fill="#ffd166"/>
+  <circle cx="170" cy="40" r="3.5" fill="#ff8fab"/>
+  <!-- White paper stack edge peeking on bottom/right -->
+  <rect x="46" y="34" width="106" height="132" rx="10" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Bright coral notebook cover -->
+  <rect x="42" y="28" width="104" height="132" rx="10" fill="#ff7f51" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Teal spine accent on left -->
+  <path d="M52 28 L66 28 L66 160 L52 160 C46 160, 42 156, 42 150 L42 38 C42 32, 46 28, 52 28 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Blank cream cover label with cute star (no text!) -->
+  <rect x="78" y="54" width="54" height="40" rx="8" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="105,62 108,69 116,70 110,75 112,83 105,79 98,83 100,75 94,70 102,69" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Silver spiral coil rings -->
+  <path d="M32 46 C32 40, 48 40, 48 46" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 64 C32 58, 48 58, 48 64" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 82 C32 76, 48 76, 48 82" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 100 C32 94, 48 94, 48 100" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 118 C32 112, 48 112, 48 118" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 136 C32 130, 48 130, 48 136" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute yellow pencil beside notebook -->
+  <g transform="rotate(14 162 104)">
+    <rect x="155" y="54" width="14" height="84" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="155" y="44" width="14" height="12" rx="4" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="155" y="54" width="14" height="7" fill="#ced4da" stroke="#3b2f4a" stroke-width="2.5"/>
+    <polygon points="155,138 169,138 162,156" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="159,148 165,148 162,156" fill="#3b2f4a"/>
+  </g>
+</svg>

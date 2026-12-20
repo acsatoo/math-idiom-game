@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8f3ff"/>
+  <!-- Bubbles -->
+  <circle cx="38" cy="44" r="6" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <circle cx="164" cy="40" r="5" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <circle cx="168" cy="158" r="6" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <!-- Plump rounded 5-arm sea star -->
+  <path d="M 100 24 Q 112 24 118 68 Q 162 64 172 78 Q 176 90 134 112 Q 154 156 142 168 Q 130 174 100 138 Q 70 174 58 168 Q 46 156 66 112 Q 24 90 28 78 Q 38 64 82 68 Q 88 24 100 24 Z" fill="#ff7f50" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute decorative dots along each arm -->
+  <circle cx="100" cy="44" r="4" fill="#ffd1b3"/>
+  <circle cx="100" cy="58" r="4.5" fill="#ffd1b3"/>
+  <circle cx="152" cy="83" r="4" fill="#ffd1b3"/>
+  <circle cx="136" cy="88" r="4.5" fill="#ffd1b3"/>
+  <circle cx="48" cy="83" r="4" fill="#ffd1b3"/>
+  <circle cx="64" cy="88" r="4.5" fill="#ffd1b3"/>
+  <circle cx="132" cy="148" r="4" fill="#ffd1b3"/>
+  <circle cx="122" cy="134" r="4.5" fill="#ffd1b3"/>
+  <circle cx="68" cy="148" r="4" fill="#ffd1b3"/>
+  <circle cx="78" cy="134" r="4.5" fill="#ffd1b3"/>
+  <!-- Smiling face in center -->
+  <circle cx="84" cy="96" r="6" fill="#3b2f4a"/>
+  <circle cx="82" cy="94" r="2.2" fill="#ffffff"/>
+  <circle cx="116" cy="96" r="6" fill="#3b2f4a"/>
+  <circle cx="114" cy="94" r="2.2" fill="#ffffff"/>
+  <ellipse cx="75" cy="108" rx="6" ry="3.8" fill="#ff4d6d" opacity="0.55"/>
+  <ellipse cx="125" cy="108" rx="6" ry="3.8" fill="#ff4d6d" opacity="0.55"/>
+  <path d="M 90 109 Q 100 119 110 109" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

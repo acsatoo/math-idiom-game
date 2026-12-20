@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f7e8"/>
+  <ellipse cx="100" cy="168" rx="64" ry="10" fill="#c7e6c7"/>
+  <!-- Cute root whiskers on whole sweet potato -->
+  <path d="M 34 120 Q 24 126 22 134" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 162 64 Q 170 58 174 52" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole sweet potato behind -->
+  <path d="M 32 116 C 32 96, 62 66, 114 54 C 138 48, 158 54, 162 68 C 166 84, 142 110, 96 124 C 58 136, 32 132, 32 116 Z" fill="#c95b42" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 102 Q 92 78 132 66" fill="none" stroke="#e8836b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 86 114 L 96 110" stroke="#943924" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 116 96 L 126 92" stroke="#943924" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="72" cy="108" r="2" fill="#943924"/>
+  <circle cx="106" cy="84" r="2" fill="#943924"/>
+  <!-- Cut half showing vibrant orange flesh -->
+  <path d="M 68 124 C 66 150, 98 164, 132 158 C 160 152, 172 130, 166 106 Z" fill="#b34932" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="124" rx="50" ry="26" transform="rotate(-14 118 124)" fill="#ffdfba" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="124" rx="43" ry="20" transform="rotate(-14 118 124)" fill="#ff8f2b"/>
+  <path d="M 90 124 Q 116 114 142 118" fill="none" stroke="#ffb866" stroke-width="4" stroke-linecap="round"/>
+</svg>

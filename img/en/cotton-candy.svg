@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f9f5"/>
+  <ellipse cx="100" cy="178" rx="30" ry="7" fill="#c0ebe3"/>
+  <!-- Paper cone stick -->
+  <path d="M90 116 L110 116 L104 176 L96 176 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="93" y1="136" x2="107" y2="142" stroke="#ff7eb3" stroke-width="4" stroke-linecap="round"/>
+  <line x1="95" y1="154" x2="105" y2="159" stroke="#70a1ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Fluffy cotton candy cloud -->
+  <path d="M56 112 C38 106, 36 80, 52 70 C48 48, 72 34, 92 42 C104 28, 134 32, 142 52 C164 56, 168 86, 150 100 C154 118, 132 128, 114 122 C104 128, 86 126, 78 120 C68 124, 56 120, 56 112 Z" fill="#ff8ec6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blue swirl puff overlay -->
+  <path d="M62 84 C64 62, 92 50, 118 58 C134 62, 144 76, 138 92 C126 84, 108 88, 92 94 C78 98, 66 94, 62 84 Z" fill="#9ae4ff" opacity="0.85"/>
+  <!-- Swirl texture lines -->
+  <path d="M64 76 C76 58, 104 52, 126 62" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M58 96 C78 106, 118 102, 138 86" fill="none" stroke="#ffc2e2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M74 112 C92 118, 116 114, 128 104" fill="none" stroke="#d9f5ff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <circle cx="38" cy="46" r="4" fill="#ffd32a"/>
+  <circle cx="164" cy="48" r="3.5" fill="#ffd32a"/>
+  <circle cx="162" cy="126" r="3" fill="#ff8ec6"/>
+  <circle cx="40" cy="134" r="3" fill="#70a1ff"/>
+</svg>

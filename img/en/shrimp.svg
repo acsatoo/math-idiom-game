@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ddf5ff"/>
+  <!-- Bubbles -->
+  <circle cx="44" cy="48" r="6" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <circle cx="156" cy="44" r="5" fill="#ffffff" stroke="#7ac4e8" stroke-width="2.5"/>
+  <!-- Long sweeping shrimp whiskers/antennae -->
+  <path d="M 74 74 Q 42 54 32 76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72 82 Q 36 82 34 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny swimmeret legs underneath -->
+  <line x1="92" y1="112" x2="80" y2="128" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="106" y1="116" x2="94" y2="132" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="118" y1="122" x2="104" y2="138" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fanned tail -->
+  <path d="M 92 148 Q 68 144 62 156 Q 74 166 94 156 Z" fill="#ff7d6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 152 Q 72 164 76 176 Q 92 174 100 156 Z" fill="#ff7d6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved segmented C-shaped shrimp body -->
+  <path d="M 90 150 Q 124 164 146 136 Q 166 108 148 76 Q 130 48 94 56 Q 68 64 74 86 Q 82 104 106 104 Q 120 106 118 124 Q 114 140 90 150 Z" fill="#ff8d7a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shell segment lines -->
+  <path d="M 118 54 Q 124 72 114 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 70 Q 136 92 118 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 154 98 Q 140 112 118 118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 146 128 Q 132 132 114 132" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 150 Q 114 144 104 140" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye, cheek & smile -->
+  <circle cx="88" cy="74" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="87" cy="74" r="3.4" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="72.5" r="1.2" fill="#ffffff"/>
+  <ellipse cx="94" cy="86" rx="5" ry="3.2" fill="#ff4d6d" opacity="0.5"/>
+  <path d="M 78 90 Q 84 96 92 92" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

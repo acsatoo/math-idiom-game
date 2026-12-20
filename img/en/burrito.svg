@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f7f7"/>
+  <ellipse cx="100" cy="164" rx="68" ry="14" fill="#bfe8e8"/>
+  <!-- Burrito tilted wrap -->
+  <g transform="rotate(-18 100 112)">
+    <!-- Back foil wrap -->
+    <path d="M36 92 L96 92 L96 140 L36 140 C24 140, 20 128, 20 116 C20 104, 24 92, 36 92 Z" fill="#cfd9e6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Toasted tortilla body -->
+    <path d="M62 90 L148 90 L148 142 L62 142 Z" fill="#f5d198" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Grill marks -->
+    <line x1="84" y1="92" x2="72" y2="140" stroke="#d49b54" stroke-width="5" stroke-linecap="round"/>
+    <line x1="114" y1="92" x2="102" y2="140" stroke="#d49b54" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cut open end showing colorful fillings -->
+    <ellipse cx="148" cy="116" rx="20" ry="26" fill="#fff2d6" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Lettuce -->
+    <circle cx="144" cy="102" r="8" fill="#2ed573" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="155" cy="110" r="7" fill="#7bed9f" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Seasoned meat & beans -->
+    <circle cx="142" cy="122" r="9" fill="#8b4513" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="153" cy="128" r="5" fill="#4b3832"/>
+    <!-- Tomato & cheese -->
+    <circle cx="152" cy="118" r="6" fill="#ff4757" stroke="#3b2f4a" stroke-width="2.5"/>
+    <path d="M138 112 L154 114" stroke="#ffd32a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="142" cy="134" r="3" fill="#ffffff"/>
+    <circle cx="148" cy="136" r="3" fill="#ffffff"/>
+  </g>
+  <circle cx="42" cy="52" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="54" r="3" fill="#ff6b81"/>
+  <circle cx="162" cy="152" r="3" fill="#2ed573"/>
+</svg>

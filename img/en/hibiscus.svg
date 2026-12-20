@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f9ff"/>
+  <!-- Tropical glossy leaves -->
+  <path d="M 118 68 C 138 34 164 26 174 34 C 176 54 158 76 124 80 Z" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 128 68 L 164 40" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 76 126 C 42 134 24 152 28 166 C 46 174 74 160 86 134 Z" fill="#52d166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 74 134 L 38 158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 120 132 C 146 146 164 164 156 176 C 138 178 118 162 110 138 Z" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 5 Large hibiscus petals -->
+  <path d="M 96 104 C 66 78 58 40 88 32 C 114 26 126 64 96 104 Z" fill="#ff5c77" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 96 104 C 110 66 150 54 166 80 C 178 104 140 124 96 104 Z" fill="#ff708a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 96 104 C 134 108 158 142 134 162 C 112 178 86 146 96 104 Z" fill="#ff5c77" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 96 104 C 98 144 68 170 46 150 C 26 132 56 100 96 104 Z" fill="#ff708a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 96 104 C 58 108 26 84 38 58 C 48 34 84 56 96 104 Z" fill="#ff5c77" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Deep crimson center throat -->
+  <circle cx="96" cy="102" r="20" fill="#c9184a"/>
+  <path d="M 96 102 L 88 76 M 96 102 L 118 86 M 96 102 L 112 124 M 96 102 L 74 118 M 96 102 L 74 92" fill="none" stroke="#9e0e38" stroke-width="3" stroke-linecap="round"/>
+  <!-- Protruding stamen column & golden pollen -->
+  <path d="M 96 102 Q 116 80 134 52" fill="none" stroke="#ffe5ec" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 96 102 Q 116 80 134 52" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="136" cy="48" r="5.5" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="126" cy="54" r="4.5" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="141" cy="58" r="4.5" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="130" cy="64" r="4" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="96" cy="102" r="6" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

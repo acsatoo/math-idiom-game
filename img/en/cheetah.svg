@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5d6"/>
+  <!-- Long spotted tail -->
+  <path d="M 134 146 Q 174 148 176 110 Q 176 92 164 94" fill="none" stroke="#f7c852" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 134 146 Q 174 148 176 110 Q 176 92 164 94" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="126" r="3" fill="#3b2f4a"/>
+  <circle cx="175" cy="108" r="3" fill="#3b2f4a"/>
+  <circle cx="164" cy="94" r="4.5" fill="#3b2f4a"/>
+  <!-- Ears -->
+  <circle cx="66" cy="48" r="11" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="66" cy="48" r="5" fill="#ffe8b0"/>
+  <circle cx="134" cy="48" r="11" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="48" r="5" fill="#ffe8b0"/>
+  <!-- Slender body -->
+  <ellipse cx="100" cy="138" rx="36" ry="34" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="142" rx="20" ry="25" fill="#fff2cc"/>
+  <!-- Solid cheetah spots on body -->
+  <circle cx="76" cy="128" r="4" fill="#3b2f4a"/>
+  <circle cx="72" cy="144" r="3.5" fill="#3b2f4a"/>
+  <circle cx="80" cy="156" r="3.5" fill="#3b2f4a"/>
+  <circle cx="124" cy="128" r="4" fill="#3b2f4a"/>
+  <circle cx="128" cy="144" r="3.5" fill="#3b2f4a"/>
+  <circle cx="120" cy="156" r="3.5" fill="#3b2f4a"/>
+  <!-- Slender front legs -->
+  <rect x="78" y="138" width="13" height="34" rx="6" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="109" y="138" width="13" height="34" rx="6" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="76" rx="35" ry="30" fill="#f7c852" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forehead spots -->
+  <circle cx="92" cy="56" r="3" fill="#3b2f4a"/>
+  <circle cx="108" cy="56" r="3" fill="#3b2f4a"/>
+  <circle cx="100" cy="62" r="2.8" fill="#3b2f4a"/>
+  <!-- Cream muzzle -->
+  <ellipse cx="100" cy="89" rx="16" ry="12" fill="#fff2cc"/>
+  <!-- Signature cheetah BLACK TEAR LINES -->
+  <path d="M 82 77 Q 86 88 91 93" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 118 77 Q 114 88 109 93" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="81" cy="72" r="5.5" fill="#3b2f4a"/>
+  <circle cx="79" cy="70" r="2" fill="#ffffff"/>
+  <circle cx="119" cy="72" r="5.5" fill="#3b2f4a"/>
+  <circle cx="117" cy="70" r="2" fill="#ffffff"/>
+  <!-- Nose & smile -->
+  <polygon points="94,84 106,84 100,91" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 94 Q 96 99 100 93 Q 104 99 108 94" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

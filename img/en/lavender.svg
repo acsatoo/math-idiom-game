@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf6e3"/>
+  <ellipse cx="100" cy="178" rx="44" ry="8" fill="#f0e4c2"/>
+  <!-- Slender green stems -->
+  <path d="M 96 174 Q 84 120 62 46" fill="none" stroke="#53a668" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 100 174 L 100 34" fill="none" stroke="#53a668" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 104 174 Q 116 120 138 46" fill="none" stroke="#53a668" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 96 174 Q 84 120 62 46" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 100 174 L 100 34" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 104 174 Q 116 120 138 46" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Base leaves -->
+  <path d="M 92 162 C 74 152 64 132 64 114 C 76 124 88 144 96 160 Z" fill="#6cd47d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 108 162 C 126 152 136 132 136 114 C 124 124 112 144 104 160 Z" fill="#6cd47d" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Left lavender spike florets -->
+  <ellipse cx="62" cy="42" rx="7" ry="9" transform="rotate(-16 62 42)" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="59" cy="56" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="71" cy="54" rx="8" ry="7" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="63" cy="70" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="76" cy="68" rx="8" ry="7" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="68" cy="84" rx="8" ry="7" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="80" cy="82" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="73" cy="98" rx="7.5" ry="6.5" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="84" cy="96" rx="7.5" ry="6.5" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Center lavender spike florets -->
+  <ellipse cx="100" cy="30" rx="7" ry="9" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="93" cy="44" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="107" cy="44" rx="8" ry="7" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="93" cy="58" rx="8.5" ry="7.5" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="107" cy="58" rx="8.5" ry="7.5" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="93" cy="73" rx="8.5" ry="7.5" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="107" cy="73" rx="8.5" ry="7.5" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="94" cy="88" rx="8" ry="7" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="106" cy="88" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Right lavender spike florets -->
+  <ellipse cx="138" cy="42" rx="7" ry="9" transform="rotate(16 138 42)" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="129" cy="54" rx="8" ry="7" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="141" cy="56" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="124" cy="68" rx="8" ry="7" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="137" cy="70" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="120" cy="82" rx="8" ry="7" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="132" cy="84" rx="8" ry="7" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="116" cy="96" rx="7.5" ry="6.5" fill="#9c6bff" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="127" cy="98" rx="7.5" ry="6.5" fill="#c4a6ff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute pink ribbon bow tying the bouquet -->
+  <path d="M 96 146 L 84 168 L 94 162 Z" fill="#ff7597" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 104 146 L 116 168 L 106 162 Z" fill="#ff7597" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 96 142 C 74 130 70 152 96 146 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 104 142 C 126 130 130 152 104 146 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="93" y="138" width="14" height="10" rx="4" fill="#ff5c8a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sparkles -->
+  <circle cx="38" cy="64" r="3.5" fill="#c4a6ff"/>
+  <circle cx="162" cy="68" r="3.5" fill="#c4a6ff"/>
+</svg>

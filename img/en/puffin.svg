@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff2ff"/>
+  <!-- Arctic rock -->
+  <path d="M42 174 Q64 148 108 152 Q148 152 162 174 Z" fill="#b0bac5" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright orange webbed feet -->
+  <ellipse cx="86" cy="154" rx="12" ry="6" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="154" rx="12" ry="6" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chubby black puffin body -->
+  <ellipse cx="104" cy="118" rx="34" ry="38" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White chest -->
+  <ellipse cx="98" cy="122" rx="22" ry="28" fill="#ffffff"/>
+  <!-- Wing -->
+  <path d="M114 96 Q142 104 136 138 Q120 140 112 124 Q108 108 114 96 Z" fill="#5a5778" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head with big white face patch -->
+  <circle cx="98" cy="68" r="24" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="92" cy="70" rx="16" ry="15" fill="#ffffff"/>
+  <!-- Iconic colorful triangular puffin beak -->
+  <path d="M76 58 Q48 62 48 76 Q62 84 78 78 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 60 L78 58 L78 78 L68 80 Z" fill="#6c8ead"/>
+  <path d="M64 60 L69 60 L69 80 L64 80 Z" fill="#ffd93d"/>
+  <path d="M76 58 Q48 62 48 76 Q62 84 78 78 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & cute cheek -->
+  <circle cx="90" cy="64" r="4.5" fill="#3b2f4a"/>
+  <circle cx="88.8" cy="62.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="98" cy="74" rx="4.5" ry="3" fill="#ff8fa3" opacity="0.6"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf2ff"/>
+  <ellipse cx="100" cy="160" rx="68" ry="11" fill="#cad9f2"/>
+  <!-- Left & right curled horns -->
+  <path d="M 52 104 C 34 114, 30 134, 42 142 C 54 148, 66 136, 68 124 Z" fill="#d9872b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 104 C 166 114, 170 134, 158 142 C 146 148, 134 136, 132 124 Z" fill="#d9872b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flanking segments -->
+  <path d="M 74 78 C 52 84, 46 110, 56 128 C 64 138, 82 132, 86 116 Z" fill="#eb9f3d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 78 C 148 84, 154 110, 144 128 C 136 138, 118 132, 114 116 Z" fill="#eb9f3d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center plump segment -->
+  <path d="M 100 62 C 74 62, 66 88, 72 118 C 76 132, 124 132, 128 118 C 134 88, 126 62, 100 62 Z" fill="#f7b952" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden flaky highlights -->
+  <path d="M 86 76 Q 100 70 114 76" fill="none" stroke="#ffe194" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 60 94 Q 68 88 74 90" fill="none" stroke="#ffe194" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 126 90 Q 132 88 140 94" fill="none" stroke="#ffe194" stroke-width="4" stroke-linecap="round"/>
+  <!-- Crumbs -->
+  <circle cx="58" cy="154" r="3" fill="#eb9f3d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="154" r="3" fill="#eb9f3d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

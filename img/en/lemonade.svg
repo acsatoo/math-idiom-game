@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5f7ff"/>
+  <ellipse cx="100" cy="176" rx="44" ry="9" fill="#c3e5f5"/>
+  <!-- Striped straw -->
+  <path d="M108 72 L126 30" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M108 72 L126 30" stroke="#ff6b81" stroke-width="5" stroke-linecap="round"/>
+  <!-- Glass body -->
+  <path d="M60 68 L140 68 L126 172 C124 175, 114 176, 100 176 C86 176, 76 175, 74 172 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sunny yellow lemonade -->
+  <path d="M65 86 L135 86 L123 166 C122 169, 114 170, 100 170 C86 170, 78 169, 77 166 Z" fill="#ffe64d"/>
+  <ellipse cx="100" cy="86" rx="35" ry="7" fill="#fff280"/>
+  <!-- Floating lemon slice inside -->
+  <circle cx="106" cy="134" r="16" fill="#ffd32a" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="106" cy="134" r="11" fill="#fff6a8"/>
+  <!-- Ice cubes -->
+  <rect x="74" y="90" width="18" height="18" rx="4" transform="rotate(-10 83 99)" fill="#e8fbff" stroke="#3b2f4a" stroke-width="3" opacity="0.9"/>
+  <rect x="102" y="94" width="18" height="18" rx="4" transform="rotate(15 111 103)" fill="#e8fbff" stroke="#3b2f4a" stroke-width="3" opacity="0.9"/>
+  <!-- Glass outline & shine -->
+  <path d="M60 68 L140 68 L126 172 C124 175, 114 176, 100 176 C86 176, 76 175, 74 172 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="72" y1="84" x2="80" y2="154" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <!-- Lemon wheel & mint leaf on rim -->
+  <circle cx="60" cy="68" r="16" fill="#ffd32a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="60" cy="68" r="11" fill="#fff6a8"/>
+  <path d="M60 54 C68 42, 82 42, 80 54 C74 60, 64 60, 60 54 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="42" cy="44" r="3.5" fill="#ffd32a"/>
+  <circle cx="162" cy="58" r="3" fill="#2ed573"/>
+</svg>

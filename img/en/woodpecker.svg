@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8e4"/>
+  <!-- Vertical tree trunk on left -->
+  <rect x="28" y="22" width="40" height="156" rx="10" fill="#9c6644" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 44 L40 76 M54 114 L54 152" fill="none" stroke="#73482e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Braced stiff tail feathers -->
+  <polygon points="104,136 86,170 104,172 118,138" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body clinging upright -->
+  <ellipse cx="112" cy="112" rx="24" ry="34" transform="rotate(-14 112 112)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black wing with white spots -->
+  <path d="M108 90 Q138 92 138 130 Q122 142 106 132 Q100 112 108 90 Z" fill="#46435e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="108" r="3.5" fill="#ffffff"/>
+  <circle cx="126" cy="120" r="3.5" fill="#ffffff"/>
+  <!-- Head with bright red crest -->
+  <circle cx="102" cy="64" r="21" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 52 Q96 30 124 44 Q128 56 112 58 Q96 56 84 52 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 64 L122 64" fill="none" stroke="#46435e" stroke-width="6" stroke-linecap="round"/>
+  <!-- Sharp chisel beak tapping trunk -->
+  <polygon points="82,60 58,64 82,70" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Impact sparks / woodchips -->
+  <path d="M52 54 L46 48 M50 66 L42 66 M54 74 L48 80" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Eye & claws -->
+  <circle cx="96" cy="59" r="4.2" fill="#3b2f4a"/>
+  <circle cx="94.8" cy="57.8" r="1.5" fill="#ffffff"/>
+  <path d="M88 104 L68 102 M86 122 L68 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+</svg>

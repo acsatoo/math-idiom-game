@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5f3ff"/>
+  <ellipse cx="92" cy="178" rx="48" ry="8" fill="#c4e4ff"/>
+  <!-- Stem & toothed dandelion leaves -->
+  <path d="M 90 96 Q 86 138 92 176" fill="none" stroke="#3bb54a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 90 96 Q 86 138 92 176" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 88 164 C 64 160 44 146 42 132 L 56 138 L 54 124 L 68 134 L 70 122 C 80 134 86 148 88 160 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 94 162 C 118 158 136 144 138 130 L 124 136 L 126 122 L 112 132 L 110 120 C 100 132 94 146 94 158 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Fluffy dandelion puffball aura -->
+  <circle cx="90" cy="76" r="46" fill="#ffffff" fill-opacity="0.75" stroke="#c7def5" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Radial seed spokes -->
+  <line x1="90" y1="76" x2="90" y2="34" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="112" y2="40" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="127" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="132" y2="78" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="124" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="106" y2="114" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="72" y2="114" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="54" y2="98" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="48" y2="76" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="54" y2="54" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="90" y1="76" x2="68" y2="40" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Fluffy seed tufts around perimeter -->
+  <circle cx="90" cy="32" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="113" cy="38" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="129" cy="55" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="134" cy="78" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="125" cy="102" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="107" cy="116" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="71" cy="116" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="53" cy="99" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="46" cy="76" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="53" cy="53" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="67" cy="38" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Seed head center -->
+  <circle cx="90" cy="76" r="14" fill="#c79558" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="86" cy="72" r="2" fill="#8c5e30"/>
+  <circle cx="94" cy="73" r="2" fill="#8c5e30"/>
+  <circle cx="90" cy="80" r="2" fill="#8c5e30"/>
+  <!-- Floating parachute seeds in the wind -->
+  <path d="M 134 52 Q 148 44 156 50" fill="none" stroke="#9ec9f5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 154 64 L 160 76" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 146 66 Q 154 58 162 66" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="161" cy="78" r="2.5" fill="#c79558"/>
+  <path d="M 164 38 L 168 50" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 156 38 Q 164 30 172 38" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="168" cy="52" r="2.5" fill="#c79558"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf6ec"/>
+  <ellipse cx="100" cy="170" rx="68" ry="9" fill="#f0dfc6"/>
+  <circle cx="34" cy="24" r="3.5" fill="#ffd166"/>
+  <circle cx="168" cy="26" r="3.5" fill="#4ecdc4"/>
+  <!-- Warm wood frame -->
+  <rect x="22" y="36" width="156" height="110" rx="10" fill="#d4a373" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Deep green chalkboard surface -->
+  <rect x="34" y="48" width="132" height="86" rx="4" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute chalk drawings on board (zero text/numbers!) -->
+  <circle cx="58" cy="70" r="10" fill="none" stroke="#ffd166" stroke-width="3"/>
+  <line x1="58" y1="54" x2="58" y2="57" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="70" x2="41" y2="70" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="72" y1="70" x2="75" y2="70" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M98 76 C98 68, 108 66, 114 70 C120 64, 134 66, 134 76 C140 76, 142 84, 136 86 L100 86 C94 86, 94 76, 98 76 Z" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chalk hill & flower -->
+  <path d="M38 128 Q94 98 162 128" fill="none" stroke="#95d5b2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="114" x2="130" y2="98" stroke="#95d5b2" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="130" cy="94" r="5.5" fill="none" stroke="#ffafcc" stroke-width="3"/>
+  <!-- Wooden chalk ledge -->
+  <rect x="16" y="142" width="168" height="14" rx="5" fill="#bc6c25" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Chalk sticks & eraser on ledge -->
+  <rect x="44" y="135" width="22" height="7" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="74" y="135" width="20" height="7" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="124" y="131" width="30" height="11" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="124" y1="138" x2="154" y2="138" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f9f4"/>
+  <ellipse cx="100" cy="164" rx="74" ry="10" fill="#d3ebd9"/>
+  <!-- Desk Lamp on Left -->
+  <path d="M44 92 H64 L60 84 H48 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M54 84 L48 64 L64 52" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 46 L76 58 L64 68 L52 56 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Pencil Cup & Pencils on Right -->
+  <line x1="146" y1="62" x2="142" y2="80" stroke="#ff7b89" stroke-width="5" stroke-linecap="round"/>
+  <line x1="154" y1="60" x2="152" y2="80" stroke="#6bcb77" stroke-width="5" stroke-linecap="round"/>
+  <rect x="138" y="72" width="22" height="20" rx="4" fill="#c084fc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Open Notebook in Center -->
+  <path d="M78 84 H122 L126 92 H74 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Desk Left Legs -->
+  <rect x="34" y="102" width="12" height="60" rx="4" fill="#b8733e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Desk Right Drawer Pedestal -->
+  <rect x="116" y="102" width="52" height="60" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="124" y="110" width="36" height="18" rx="3" fill="#f3c18f" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="124" y="134" width="36" height="20" rx="3" fill="#f3c18f" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="142" cy="119" r="3.5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="142" cy="144" r="3.5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Desk Center Apron Drawer -->
+  <rect x="46" y="102" width="70" height="22" rx="4" fill="#d48b52" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="81" cy="113" r="3.5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Desk Top Surface -->
+  <rect x="26" y="90" width="148" height="14" rx="6" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4"/>
+</svg>

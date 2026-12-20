@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e8"/>
+  <ellipse cx="94" cy="166" rx="58" ry="10" fill="#eed8c1"/>
+  <!-- Steam Curls -->
+  <path d="M78 44 C70 34 82 26 76 18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M106 42 C98 32 110 24 104 16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Big Chunky Mug Handle -->
+  <path d="M134 82 C164 82 164 134 134 134" fill="none" stroke="#3b2f4a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M134 82 C164 82 164 134 134 134" fill="none" stroke="#ff7b89" stroke-width="8" stroke-linecap="round"/>
+  <!-- Tall Cylindrical Mug Body -->
+  <path d="M50 66 H136 V146 C136 156 126 162 93 162 C60 162 50 156 50 146 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Colorful Cheerful Stripes -->
+  <rect x="52" y="96" width="82" height="14" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="52" y="110" width="82" height="14" fill="#8ce0c4" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Mug Rim & Hot Cocoa + Marshmallows -->
+  <ellipse cx="93" cy="66" rx="43" ry="11" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="93" cy="67" rx="35" ry="7" fill="#7c4728" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="74" y="56" width="12" height="10" rx="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="92" y="54" width="12" height="10" rx="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="106" y="58" width="10" height="9" rx="3" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

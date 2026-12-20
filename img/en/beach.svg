@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-beach"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#ddf5ff"/>
+  <g clip-path="url(#card-beach)">
+    <!-- Sunny sun in corner -->
+    <circle cx="40" cy="40" r="18" fill="#ffd93b" stroke="#3b2f4a" stroke-width="4"/>
+    <path d="M 40 14 L 40 18 M 40 62 L 40 66 M 14 40 L 18 40 M 62 40 L 66 40 M 22 22 L 26 26 M 54 54 L 58 58" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+    <!-- Fluffy cloud -->
+    <path d="M 118 42 C 118 32 130 28 138 34 C 144 24 162 26 164 38 C 172 38 176 48 168 52 L 122 52 C 116 52 114 44 118 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+    <!-- Turquoise ocean -->
+    <rect x="-10" y="92" width="220" height="58" fill="#38c6e8" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- White foamy wave edge -->
+    <path d="M -10 132 Q 34 120 68 132 T 136 132 T 210 132 L 210 156 L -10 156 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Warm golden sand -->
+    <path d="M -10 142 Q 52 132 104 144 T 210 140 L 210 210 L -10 210 Z" fill="#ffe082" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Beach umbrella pole -->
+    <line x1="88" y1="86" x2="78" y2="162" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+    <!-- Striped beach umbrella canopy -->
+    <path d="M 40 94 C 46 56 134 62 134 104 Q 112 94 90 98 Q 66 90 40 94 Z" fill="#ff5468" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 70 94 C 74 70 86 64 94 64 C 102 68 106 80 102 96 Q 86 92 70 94 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Cute starfish & seashell on sand -->
+    <polygon points="146,162 150,170 159,171 152,177 154,186 146,181 138,186 140,177 133,171 142,170" fill="#ff7b54" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 38 176 C 34 166 48 162 52 172 C 48 178 42 178 38 176 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

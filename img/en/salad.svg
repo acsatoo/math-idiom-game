@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e4"/>
+  <ellipse cx="100" cy="166" rx="58" ry="12" fill="#f0dfc4"/>
+  <!-- Lettuce leaves mound -->
+  <path d="M38 104 C28 84, 44 64, 62 70 C68 50, 96 46, 106 60 C120 44, 150 52, 152 74 C168 78, 170 98, 158 108 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 102 C48 82, 68 72, 84 82 C94 68, 118 68, 126 84 C140 78, 152 88, 148 104 Z" fill="#7bed9f" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Cucumber slices -->
+  <circle cx="66" cy="86" r="12" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="66" cy="86" r="7" fill="#dff9ea"/>
+  <circle cx="132" cy="88" r="12" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="132" cy="88" r="7" fill="#dff9ea"/>
+  <!-- Cherry tomatoes -->
+  <circle cx="88" cy="76" r="11" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="84" cy="72" r="3" fill="#ff8b94"/>
+  <circle cx="112" cy="92" r="11" fill="#ff4757" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="108" cy="88" r="3" fill="#ff8b94"/>
+  <!-- Carrot slices & yellow pepper ring -->
+  <circle cx="114" cy="70" r="8.5" fill="#ffa502" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="80" cy="98" r="8" fill="#ffa502" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="86" rx="11" ry="7" fill="none" stroke="#ffd32a" stroke-width="5"/>
+  <!-- Ceramic salad bowl -->
+  <path d="M32 104 L168 104 C166 144, 138 164, 100 164 C62 164, 34 144, 32 104 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M40 120 Q100 132 160 120" fill="none" stroke="#70a1ff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="64" y="158" width="72" height="8" rx="4" fill="#dfe4ea" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="38" cy="46" r="3.5" fill="#2ed573"/>
+  <circle cx="164" cy="48" r="3" fill="#ff6b81"/>
+</svg>

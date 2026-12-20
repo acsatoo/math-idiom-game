@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <ellipse cx="100" cy="170" rx="64" ry="10" fill="#cfddf5"/>
+  <!-- Stem and leaf -->
+  <path d="M 86 52 Q 86 36 96 30" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 40 C 106 26, 128 28, 134 42 C 118 50, 102 48, 92 40 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole cantaloupe melon -->
+  <circle cx="88" cy="104" r="52" fill="#f3c66f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Melon netting ribs & criss-cross mesh -->
+  <path d="M 88 52 C 68 78, 68 130, 88 156" fill="none" stroke="#d49e46" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 88 52 C 108 78, 108 130, 88 156" fill="none" stroke="#d49e46" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 44 82 Q 88 94 132 82" fill="none" stroke="#d49e46" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 40 112 Q 88 124 136 112" fill="none" stroke="#d49e46" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 56 68 L 112 124 M 116 66 L 56 126" fill="none" stroke="#deb062" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="88" cy="104" r="52" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Juicy orange melon slice in front -->
+  <path d="M 82 128 C 92 162, 136 172, 166 150 C 174 144, 178 134, 176 124 L 82 128 Z" fill="#78e08f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 128 C 96 154, 132 162, 160 144 C 166 140, 170 132, 168 125 Z" fill="#ff9442" stroke="#e07020" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 114 128 Q 132 142 150 127" fill="none" stroke="#ffd28f" stroke-width="3" stroke-linecap="round"/>
+</svg>

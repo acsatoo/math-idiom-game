@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe9e3"/>
+  <!-- Ground -->
+  <ellipse cx="108" cy="174" rx="58" ry="9" fill="#f7cfc4"/>
+  <!-- Fluffy little tail -->
+  <circle cx="158" cy="122" r="10" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <rect x="82" y="136" width="14" height="36" rx="6" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="136" width="14" height="36" rx="6" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="116" cy="126" rx="40" ry="26" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful Andean woven saddle blanket -->
+  <path d="M 92 104 Q 116 100 140 104 L 142 134 Q 116 138 90 134 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="114" x2="138" y2="114" stroke="#ffd166" stroke-width="5"/>
+  <line x1="92" y1="124" x2="140" y2="124" stroke="#4ecdc4" stroke-width="5"/>
+  <!-- Long straight neck -->
+  <path d="M 66 132 L 66 76 L 94 76 L 94 128 Z" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tassel collar -->
+  <path d="M 66 96 Q 80 102 94 96" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="72" cy="104" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="106" r="4" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="104" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long curved banana-shaped llama ears -->
+  <path d="M 68 52 Q 56 26 70 22 Q 78 30 78 52 Z" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 52 Q 88 26 100 22 Q 104 34 94 52 Z" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="78" cy="66" rx="26" ry="21" fill="#fffaf0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Snout -->
+  <ellipse cx="66" cy="73" rx="14" ry="11" fill="#f7e6d2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="78" cy="61" r="4.8" fill="#3b2f4a"/>
+  <circle cx="76.5" cy="59.5" r="1.7" fill="#ffffff"/>
+  <circle cx="94" cy="61" r="4.8" fill="#3b2f4a"/>
+  <circle cx="92.5" cy="59.5" r="1.7" fill="#ffffff"/>
+  <!-- Nose & smile -->
+  <path d="M 60 70 Q 64 66 68 70" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 59 77 Q 65 81 71 77" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3ebd8"/>
+  <!-- tiny green sprout -->
+  <path d="M156 154 Q158 134 156 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M156 130 Q140 120 144 108 Q156 112 156 130 Z" fill="#6fd15c" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 128 Q172 118 170 106 Q158 110 156 128 Z" fill="#8ce678" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cozy soil mound -->
+  <path d="M26 164 Q100 134 174 164 Q152 176 48 176 Z" fill="#9c6b53" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="164" r="3" fill="#734936"/>
+  <circle cx="136" cy="164" r="3.5" fill="#734936"/>
+  <!-- curvy plump pink earthworm body -->
+  <path d="M52 156 Q44 128 74 126 Q102 124 94 94 Q88 64 118 64" fill="none" stroke="#3b2f4a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 156 Q44 128 74 126 Q102 124 94 94 Q88 64 118 64" fill="none" stroke="#ff91ab" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- worm segment rings -->
+  <path d="M38 144 Q52 140 64 146" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 116 Q66 128 66 138" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 108 Q96 106 106 112" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 86 Q94 84 104 90" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- cute worm head -->
+  <circle cx="122" cy="66" r="20" fill="#ff91ab" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="116" cy="61" r="4" fill="#3b2f4a"/>
+  <circle cx="130" cy="61" r="4" fill="#3b2f4a"/>
+  <circle cx="117.5" cy="59.5" r="1.5" fill="#ffffff"/>
+  <circle cx="131.5" cy="59.5" r="1.5" fill="#ffffff"/>
+  <ellipse cx="110" cy="69" rx="4" ry="2.5" fill="#ff4d6d" opacity="0.6"/>
+  <ellipse cx="136" cy="69" rx="4" ry="2.5" fill="#ff4d6d" opacity="0.6"/>
+  <path d="M117 72 Q123 78 129 72" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

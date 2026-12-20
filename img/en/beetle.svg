@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2df"/>
+  <ellipse cx="100" cy="166" rx="58" ry="12" fill="#f5dbb8"/>
+  <!-- 6 legs -->
+  <path d="M64 84 Q42 74 38 58" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M136 84 Q158 74 162 58" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M56 112 Q34 112 28 126" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M144 112 Q166 112 172 126" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M64 140 Q42 152 38 166" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M136 140 Q158 152 162 166" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- antennae -->
+  <path d="M84 52 Q74 34 62 34" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M116 52 Q126 34 138 34" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="62" cy="34" r="4" fill="#3b2f4a"/>
+  <circle cx="138" cy="34" r="4" fill="#3b2f4a"/>
+  <!-- head -->
+  <ellipse cx="100" cy="64" rx="28" ry="20" fill="#2d6cdf" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes & cute smile -->
+  <circle cx="86" cy="58" r="5" fill="#3b2f4a"/>
+  <circle cx="114" cy="58" r="5" fill="#3b2f4a"/>
+  <circle cx="87.5" cy="56.5" r="1.8" fill="#ffffff"/>
+  <circle cx="115.5" cy="56.5" r="1.8" fill="#ffffff"/>
+  <path d="M92 68 Q100 74 108 68" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- glossy oval beetle shell -->
+  <ellipse cx="100" cy="118" rx="46" ry="50" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- thorax collar & center wing split -->
+  <path d="M62 92 Q100 80 138 92" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="86" x2="100" y2="168" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- shiny jewel highlights -->
+  <path d="M72 108 Q68 128 76 144" fill="none" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="122" cy="114" r="5" fill="#93c5fd"/>
+  <circle cx="124" cy="130" r="3" fill="#93c5fd"/>
+</svg>

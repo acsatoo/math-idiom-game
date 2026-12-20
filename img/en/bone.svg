@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7faf5"/>
+  <ellipse cx="102" cy="164" rx="58" ry="9" fill="#c7ebe1"/>
+  <circle cx="42" cy="48" r="4" fill="#ffd166"/>
+  <circle cx="158" cy="144" r="4" fill="#ffd166"/>
+  <circle cx="150" cy="44" r="3" fill="#4ecdc4"/>
+  <!-- Tilted cartoon bone -->
+  <g transform="rotate(-24 100 100)">
+    <path d="M52 84 C44 70, 22 72, 20 88 C18 96, 24 100, 28 100 C24 100, 18 104, 20 112 C22 128, 44 130, 52 116 L148 116 C156 130, 178 128, 180 112 C182 104, 176 100, 172 100 C176 100, 182 96, 180 88 C178 72, 156 70, 148 84 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bone underside shading -->
+    <path d="M26 112 C32 122, 46 122, 52 112 L148 112 C154 122, 168 122, 174 112 C168 124, 154 124, 148 114 L52 114 C46 124, 32 124, 26 112 Z" fill="#e6dfd1"/>
+    <!-- Joint creases -->
+    <path d="M44 82 C48 86, 48 92, 44 96" fill="none" stroke="#d4cbb8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M156 104 C152 108, 152 114, 156 118" fill="none" stroke="#d4cbb8" stroke-width="3" stroke-linecap="round"/>
+    <!-- Glossy shine -->
+    <line x1="64" y1="92" x2="136" y2="92" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="34" cy="84" r="3.5" fill="#ffffff"/>
+    <circle cx="164" cy="84" r="3.5" fill="#ffffff"/>
+  </g>
+</svg>

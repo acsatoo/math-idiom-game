@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5f7e4"/>
+  <!-- Soft mossy ground shadow -->
+  <ellipse cx="100" cy="154" rx="68" ry="12" fill="#b7e896" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Fallen wooden log body -->
+  <path d="M 46 86 C 32 86 24 102 24 118 C 24 134 32 148 46 148 L 146 148 L 146 86 Z" fill="#9c5c34" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Small cut branch stub on top-left -->
+  <path d="M 64 86 L 54 68 L 68 64 L 82 86 Z" fill="#8f512b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="61" cy="66" rx="8" ry="4" transform="rotate(-16 61 66)" fill="#f2cf99" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Wood bark ridges -->
+  <path d="M 44 104 L 116 104 M 36 120 L 96 120 M 46 136 L 118 136" fill="none" stroke="#6e3c1e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pale wood cut end with rings -->
+  <ellipse cx="146" cy="117" rx="24" ry="31" fill="#f5d5a0" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="146" cy="117" rx="16" ry="21" fill="none" stroke="#cf9355" stroke-width="3"/>
+  <ellipse cx="146" cy="117" rx="8" ry="11" fill="none" stroke="#cf9355" stroke-width="2.5"/>
+  <circle cx="146" cy="117" r="2.5" fill="#b3753b"/>
+  <!-- Green moss patch & tiny mushrooms on log -->
+  <path d="M 86 86 C 92 78 104 78 110 86 C 116 80 126 82 128 88 Q 108 94 86 86 Z" fill="#63d46e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="97" y="70" width="6" height="12" rx="2" fill="#fff3e0" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 88 72 C 88 60 112 60 112 72 Z" fill="#ff5c77" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="96" cy="67" r="2" fill="#ffffff"/>
+  <circle cx="105" cy="68" r="1.8" fill="#ffffff"/>
+</svg>

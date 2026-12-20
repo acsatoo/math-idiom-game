@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf9e8"/>
+  <!-- Light wooden garden stake/trellis -->
+  <rect x="44" y="48" width="112" height="10" rx="4" fill="#d9a66c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="44" y="128" width="112" height="10" rx="4" fill="#d9a66c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="94" y="28" width="12" height="146" rx="4" fill="#c99357" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Twining green vine stem -->
+  <path d="M 42 168 C 52 140 138 144 140 116 C 142 90 56 96 58 70 C 60 44 134 48 154 30" fill="none" stroke="#3bb54a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 42 168 C 52 140 138 144 140 116 C 142 90 56 96 58 70 C 60 44 134 48 154 30" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Curly spiral tendrils -->
+  <path d="M 134 106 C 148 98 156 106 150 114 C 145 118 140 112 146 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 62 72 C 44 68 38 78 44 84 C 50 88 54 82 48 78" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Heart-shaped green vine leaves -->
+  <path d="M 78 144 C 66 130 48 134 48 148 C 48 160 66 164 78 144 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 122 132 C 138 120 156 126 154 142 C 152 154 134 152 122 132 Z" fill="#6ee37b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 110 96 C 122 80 142 82 144 96 C 146 108 126 112 110 96 Z" fill="#52d166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 80 80 C 66 64 46 66 44 80 C 42 94 64 96 80 80 Z" fill="#6ee37b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 96 44 C 84 26 66 26 62 40 C 60 52 80 56 96 44 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 134 44 C 146 28 164 30 164 44 C 164 56 146 58 134 44 Z" fill="#6ee37b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Cute little purple/pink morning glory blooms -->
+  <circle cx="94" cy="138" r="10" fill="#b388ff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="94" cy="138" r="3.5" fill="#ffd93b"/>
+  <circle cx="116" cy="54" r="10" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="116" cy="54" r="3.5" fill="#ffd93b"/>
+</svg>

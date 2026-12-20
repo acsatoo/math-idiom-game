@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef5e7"/>
+  <!-- Top Shelf Brackets -->
+  <path d="M44 92 V108 L58 92 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M156 92 V108 L142 92 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bottom Shelf Brackets -->
+  <path d="M44 152 V168 L58 152 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M156 152 V168 L142 152 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Items on Top Shelf -->
+  <!-- Little Books -->
+  <rect x="44" y="42" width="14" height="38" rx="3" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="58" y="36" width="14" height="44" rx="3" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="72" y="46" width="14" height="34" rx="3" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Potted Plant -->
+  <path d="M126 62 H152 L148 80 H130 Z" fill="#e67e22" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M139 62 C132 48 122 46 124 38 C132 38 138 48 139 62 Z" fill="#6bcb77" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M139 62 C146 46 156 46 154 36 C146 38 140 48 139 62 Z" fill="#8ce0c4" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top Wooden Plank -->
+  <rect x="28" y="80" width="144" height="14" rx="5" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Items on Bottom Shelf -->
+  <!-- Cute Alarm Clock / Globe -->
+  <circle cx="62" cy="122" r="16" fill="#9ee0ff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M56 116 Q64 114 66 122 Q60 128 54 122 Z" fill="#6bcb77"/>
+  <path d="M52 140 H72 L62 136 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute Star Trophy / Toy Box -->
+  <rect x="94" y="114" width="28" height="26" rx="5" fill="#c084fc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="108" cy="127" r="6" fill="#ffd95a"/>
+  <!-- Stacked Horizontal Books -->
+  <rect x="132" y="128" width="32" height="12" rx="4" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="136" y="116" width="26" height="12" rx="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Bottom Wooden Plank -->
+  <rect x="28" y="140" width="144" height="14" rx="5" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+</svg>

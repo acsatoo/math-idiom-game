@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf7ff"/>
+  <!-- Window Background Behind Curtains -->
+  <rect x="44" y="42" width="112" height="118" rx="8" fill="#bce6ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="76" r="14" fill="#ffd95a"/>
+  <path d="M84 106 C84 96 98 94 102 100 C108 94 120 98 118 108 H84 Z" fill="#ffffff"/>
+  <line x1="100" y1="42" x2="100" y2="160" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="44" y1="106" x2="156" y2="106" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Curtain Rod & Finials -->
+  <line x1="26" y1="36" x2="174" y2="36" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="26" y1="36" x2="174" y2="36" stroke="#d48b52" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="24" cy="36" r="7" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="176" cy="36" r="7" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Left Curtain Panel -->
+  <path d="M36 40 H82 C78 72 72 94 60 108 C72 126 76 146 78 168 L64 164 L50 170 L36 166 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 44 C52 72 48 92 48 108" fill="none" stroke="#c94b5a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M66 44 C66 72 60 90 56 106" fill="none" stroke="#c94b5a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Right Curtain Panel -->
+  <path d="M164 40 H118 C122 72 128 94 140 108 C128 126 124 146 122 168 L136 164 L150 170 L164 166 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 44 C148 72 152 92 152 108" fill="none" stroke="#c94b5a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M134 44 C134 72 140 90 144 106" fill="none" stroke="#c94b5a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cute Tie-Backs -->
+  <rect x="33" y="104" width="30" height="10" rx="5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="137" y="104" width="30" height="10" rx="5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Curtain Rings -->
+  <circle cx="44" cy="36" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="62" cy="36" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="138" cy="36" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="156" cy="36" r="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

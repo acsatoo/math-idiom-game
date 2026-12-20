@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9f7e8"/>
+  <!-- Spring twig & green leaves -->
+  <path d="M30 150 Q100 138 170 148" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M30 150 Q100 138 170 148" fill="none" stroke="#8d5b4c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M148 140 Q162 122 172 134 Q162 146 148 140 Z" fill="#6ecb63" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 146 Q26 128 42 124 Q52 136 40 146 Z" fill="#6ecb63" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail -->
+  <polygon points="124,116 164,96 168,112 128,128" fill="#75493c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump round robin body -->
+  <circle cx="96" cy="108" r="40" fill="#8d5b4c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright brick-orange robin breast -->
+  <path d="M58 98 Q58 142 96 146 Q116 144 114 118 Q112 94 84 86 Q64 84 58 98 Z" fill="#ff6b4a"/>
+  <circle cx="96" cy="108" r="40" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing -->
+  <path d="M96 96 Q130 96 134 122 Q116 134 94 122 Q90 108 96 96 Z" fill="#75493c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate dark beak -->
+  <polygon points="58,86 38,92 58,96" fill="#46435e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye with white ring & rosy cheek -->
+  <circle cx="74" cy="84" r="6.5" fill="#ffffff"/>
+  <circle cx="74" cy="84" r="4.2" fill="#3b2f4a"/>
+  <circle cx="72.5" cy="82.5" r="1.5" fill="#ffffff"/>
+  <!-- Little feet on twig -->
+  <path d="M88 142 L88 152 M108 142 L108 152" fill="none" stroke="#46435e" stroke-width="4" stroke-linecap="round"/>
+</svg>

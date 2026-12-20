@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3df"/>
+  <ellipse cx="100" cy="174" rx="48" ry="9" fill="#eed8b4"/>
+  <!-- Lobed green oak leaf behind -->
+  <path d="M 110 66 C 120 42 140 34 152 44 C 162 38 172 48 164 60 C 174 68 166 84 154 80 C 156 94 140 98 130 88 L 112 78 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 118 72 L 154 56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Acorn nut body -->
+  <path d="M 58 92 C 56 138 74 162 96 170 C 118 162 136 138 134 92 Z" fill="#e09a52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Soft highlight on nut -->
+  <path d="M 68 106 C 67 124 72 138 80 148" fill="none" stroke="#f7be7c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute happy face -->
+  <circle cx="84" cy="120" r="3.5" fill="#3b2f4a"/>
+  <circle cx="108" cy="120" r="3.5" fill="#3b2f4a"/>
+  <circle cx="83" cy="118.5" r="1.2" fill="#ffffff"/>
+  <circle cx="107" cy="118.5" r="1.2" fill="#ffffff"/>
+  <ellipse cx="78" cy="127" rx="4" ry="2.3" fill="#ff8fa3"/>
+  <ellipse cx="114" cy="127" rx="4" ry="2.3" fill="#ff8fa3"/>
+  <path d="M 90 128 Q 96 135 102 128" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Chunky stem on cap -->
+  <path d="M 90 54 C 90 38 96 30 104 28 L 110 34 C 103 38 100 44 100 54 Z" fill="#703d1f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Acorn cap -->
+  <path d="M 48 90 C 48 60 72 48 96 48 C 120 48 144 60 144 90 Q 120 98 96 94 Q 72 98 48 90 Z" fill="#8f502a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Criss-cross cap texture -->
+  <path d="M 64 60 L 82 90 M 84 52 L 106 90 M 106 52 L 128 88" fill="none" stroke="#6b3719" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 128 60 L 110 90 M 108 52 L 86 90 M 86 52 L 64 88" fill="none" stroke="#6b3719" stroke-width="3" stroke-linecap="round"/>
+</svg>

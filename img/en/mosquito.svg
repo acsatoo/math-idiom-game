@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeef3"/>
+  <!-- flight trail -->
+  <path d="M26 110 Q38 124 52 110" fill="none" stroke="#e09bb3" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <!-- long dangly legs -->
+  <path d="M98 118 L86 146 L72 162" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 120 L108 150 L98 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 118 L134 146 L146 160" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- slender wings -->
+  <ellipse cx="92" cy="64" rx="12" ry="32" transform="rotate(-32 92 64)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="66" rx="11" ry="28" transform="rotate(-10 110 66)" fill="#f2f8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- striped slender abdomen -->
+  <ellipse cx="76" cy="112" rx="34" ry="13" transform="rotate(-14 76 112)" fill="#b2a4c9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="106" x2="64" y2="124" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="74" y1="102" x2="78" y2="122" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="88" y1="98" x2="92" y2="118" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- thorax -->
+  <ellipse cx="112" cy="102" rx="16" ry="18" fill="#8f7ea8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- long needle proboscis -->
+  <line x1="148" y1="98" x2="180" y2="108" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- feathered antennae -->
+  <path d="M132 72 Q136 52 148 48" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M140 74 Q150 56 164 56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- head & big cute eyes -->
+  <circle cx="132" cy="92" r="20" fill="#a595bf" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="86" r="6" fill="#3b2f4a"/>
+  <circle cx="138" cy="84" r="2" fill="#ffffff"/>
+  <ellipse cx="128" cy="98" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.85"/>
+  <path d="M134 100 Q140 105 146 100" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

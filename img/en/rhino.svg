@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3d8"/>
+  <!-- Ground shadow -->
+  <ellipse cx="104" cy="170" rx="66" ry="10" fill="#f3deb3"/>
+  <!-- Tail -->
+  <path d="M 158 118 Q 174 126 170 140" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="170" cy="142" rx="5" ry="7" fill="#6f7887" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back legs -->
+  <rect x="132" y="136" width="20" height="32" rx="7" fill="#8590a1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="136" width="20" height="32" rx="7" fill="#8590a1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chunky body -->
+  <ellipse cx="114" cy="120" rx="50" ry="36" fill="#9ca6b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Armor fold lines -->
+  <path d="M 94 88 Q 88 120 96 150" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 90 Q 128 118 136 146" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front legs -->
+  <rect x="76" y="140" width="20" height="30" rx="7" fill="#9ca6b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="140" width="20" height="30" rx="7" fill="#9ca6b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <ellipse cx="74" cy="64" rx="7" ry="12" transform="rotate(-15 74 64)" fill="#8590a1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="90" cy="62" rx="7" ry="12" transform="rotate(15 90 62)" fill="#8590a1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <path d="M 40 108 Q 36 78 66 72 Q 96 68 100 98 Q 98 126 68 128 Q 42 126 40 108 Z" fill="#9ca6b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- TWO horns on snout -->
+  <path d="M 38 98 Q 22 70 42 54 Q 44 76 54 90 Z" fill="#f2eadc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 55 88 Q 52 72 64 66 Q 66 78 68 88 Z" fill="#f2eadc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="72" cy="92" r="5" fill="#3b2f4a"/>
+  <circle cx="70.5" cy="90.5" r="1.8" fill="#ffffff"/>
+  <!-- Cheek & smile -->
+  <ellipse cx="74" cy="105" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.65"/>
+  <path d="M 46 114 Q 56 120 66 114" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

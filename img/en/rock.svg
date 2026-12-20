@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf4ff"/>
+  <!-- Grassy patch -->
+  <ellipse cx="100" cy="164" rx="68" ry="12" fill="#8ee075" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Back small rock -->
+  <path d="M 128 158 L 136 122 L 160 116 L 172 138 L 166 158 Z" fill="#8591a1" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Main big faceted boulder -->
+  <path d="M 36 160 L 42 104 L 74 64 L 122 68 L 148 104 L 144 160 Z" fill="#9ea9b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Lighter top-left facet & darker bottom-right facet -->
+  <polygon points="44,104 74,66 118,70 100,108 62,118" fill="#c3ccd9"/>
+  <polygon points="100,108 144,106 142,158 88,158" fill="#838fa0"/>
+  <!-- Facet crease lines -->
+  <path d="M 74 66 L 100 108 L 146 104 M 100 108 L 86 158 M 44 104 L 66 118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute moss patch on boulder -->
+  <path d="M 62 76 C 72 64 90 66 96 76 C 86 82 70 82 62 76 Z" fill="#63d46e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Small rounded foreground pebble -->
+  <ellipse cx="48" cy="162" rx="14" ry="8.5" fill="#b4becb" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Grass tufts -->
+  <path d="M 152 166 L 150 154 M 156 166 L 162 156" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 66 168 L 62 158 M 70 168 L 74 160" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

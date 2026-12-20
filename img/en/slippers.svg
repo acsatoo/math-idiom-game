@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf0f6"/>
+  <ellipse cx="100" cy="166" rx="68" ry="10" fill="#f3d5e4"/>
+  <circle cx="38" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="42" r="4" fill="#4ecdc4"/>
+  <!-- Left bunny slipper -->
+  <g transform="translate(-2, 0)">
+    <!-- Sole & plush body -->
+    <rect x="34" y="68" width="54" height="90" rx="26" fill="#e9c46a" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="36" y="62" width="50" height="86" rx="24" fill="#ffafcc" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Fluffy cuff opening -->
+    <ellipse cx="61" cy="86" rx="18" ry="14" fill="#fff8e7" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="61" cy="86" rx="11" ry="8" fill="#e5989b" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Bunny ears -->
+    <ellipse cx="48" cy="52" rx="7" ry="18" transform="rotate(-14 48 52)" fill="#ffafcc" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="74" cy="52" rx="7" ry="18" transform="rotate(14 74 52)" fill="#ffafcc" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Cute bunny face on toe -->
+    <circle cx="52" cy="120" r="2.8" fill="#3b2f4a"/>
+    <circle cx="70" cy="120" r="2.8" fill="#3b2f4a"/>
+    <ellipse cx="61" cy="126" rx="4" ry="3" fill="#ff4d6d"/>
+  </g>
+  <!-- Right bunny slipper -->
+  <g transform="translate(2, 0)">
+    <!-- Sole & plush body -->
+    <rect x="112" y="68" width="54" height="90" rx="26" fill="#e9c46a" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="114" y="62" width="50" height="86" rx="24" fill="#ffafcc" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Fluffy cuff opening -->
+    <ellipse cx="139" cy="86" rx="18" ry="14" fill="#fff8e7" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="139" cy="86" rx="11" ry="8" fill="#e5989b" stroke="#3b2f4a" stroke-width="2.5"/>
+    <!-- Bunny ears -->
+    <ellipse cx="126" cy="52" rx="7" ry="18" transform="rotate(-14 126 52)" fill="#ffafcc" stroke="#3b2f4a" stroke-width="3.5"/>
+    <ellipse cx="152" cy="52" rx="7" ry="18" transform="rotate(14 152 52)" fill="#ffafcc" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Cute bunny face on toe -->
+    <circle cx="130" cy="120" r="2.8" fill="#3b2f4a"/>
+    <circle cx="148" cy="120" r="2.8" fill="#3b2f4a"/>
+    <ellipse cx="139" cy="126" rx="4" ry="3" fill="#ff4d6d"/>
+  </g>
+</svg>

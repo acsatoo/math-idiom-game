@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-river"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#d9f2ff"/>
+  <g clip-path="url(#card-river)">
+    <!-- Sky cloud & sun -->
+    <circle cx="164" cy="34" r="14" fill="#ffd93b" stroke="#3b2f4a" stroke-width="3.5"/>
+    <path d="M 32 36 C 32 28 42 24 50 28 C 56 20 70 22 72 30 C 80 30 84 40 76 44 L 36 44 C 30 44 28 38 32 36 Z" fill="#ffffff"/>
+    <!-- Distant green hills -->
+    <path d="M -10 88 Q 52 62 106 84 Q 156 64 210 84 L 210 120 L -10 120 Z" fill="#88d97c" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Lush meadow ground -->
+    <rect x="-10" y="92" width="220" height="118" fill="#63cc66" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Sandy riverbanks -->
+    <path d="M 94 92 C 74 108 144 124 134 150 C 126 172 60 184 46 210 L 146 210 C 154 178 168 156 154 134 C 140 112 96 106 108 92 Z" fill="#f0cf95" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Winding bright blue river -->
+    <path d="M 98 92 C 80 108 148 124 138 150 C 130 172 70 184 56 210 L 136 210 C 144 178 158 156 144 134 C 130 112 92 106 104 92 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Flowing water ripple lines -->
+    <path d="M 102 104 Q 116 112 126 122 M 132 146 Q 124 162 108 174 M 96 184 L 84 194" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cute wildflowers & rocks on banks -->
+    <circle cx="38" cy="144" r="5" fill="#ff7597" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="52" cy="158" r="5" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5"/>
+    <ellipse cx="164" cy="176" rx="10" ry="6" fill="#9ea8b8" stroke="#3b2f4a" stroke-width="3"/>
+    <path d="M 28 118 L 24 108 M 32 118 L 36 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 172 132 L 168 122 M 176 132 L 180 124" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7f7df"/>
+  <!-- Curled fern frond & grass -->
+  <path d="M150 166 Q162 140 150 124 Q142 118 136 126 Q134 134 142 136" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="102" cy="172" rx="48" ry="7" fill="#b7e4c7"/>
+  <!-- Sturdy kiwi legs -->
+  <path d="M90 144 L88 168 M88 168 L76 170 M88 168 L97 170" fill="none" stroke="#d4a373" stroke-width="6" stroke-linecap="round"/>
+  <path d="M116 144 L118 168 M118 168 L108 170 M118 168 L128 170" fill="none" stroke="#d4a373" stroke-width="6" stroke-linecap="round"/>
+  <!-- Wingless fuzzy pear-shaped brown kiwi body (seamless head + plump body) -->
+  <path d="M58 96 Q58 70 84 72 Q132 68 150 102 Q160 138 122 148 Q74 154 62 124 Q58 110 58 96 Z" fill="#9c6b43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="126" rx="28" ry="18" fill="#b88358"/>
+  <!-- Fuzzy hair-like feather strokes -->
+  <path d="M114 84 L122 86 M124 94 L134 96 M102 96 L112 98 M128 112 L138 114" fill="none" stroke="#7a5030" stroke-width="3" stroke-linecap="round"/>
+  <!-- Very long slender curved ivory beak -->
+  <path d="M60 90 Q34 96 22 118 Q36 106 62 100 Z" fill="#ffe6b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny whiskers at beak base -->
+  <path d="M60 88 L50 82 M60 96 L50 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute little kiwi eye & rosy cheek -->
+  <circle cx="73" cy="86" r="4.2" fill="#3b2f4a"/>
+  <circle cx="71.8" cy="84.8" r="1.5" fill="#ffffff"/>
+  <ellipse cx="82" cy="96" rx="5" ry="3.2" fill="#ff8fa3" opacity="0.65"/>
+</svg>

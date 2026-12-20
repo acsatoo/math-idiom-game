@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e7f7ec"/>
+  <!-- Woodland ground mound -->
+  <ellipse cx="100" cy="176" rx="64" ry="10" fill="#9be082" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Back left arching fern frond -->
+  <path d="M 96 168 Q 74 104 42 56" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="78" cy="144" rx="14" ry="5" transform="rotate(-12 78 144)" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="94" cy="136" rx="13" ry="5" transform="rotate(14 94 136)" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="68" cy="122" rx="14" ry="5" transform="rotate(-14 68 122)" fill="#47c964" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="86" cy="114" rx="13" ry="5" transform="rotate(12 86 114)" fill="#47c964" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="58" cy="100" rx="13" ry="5" transform="rotate(-16 58 100)" fill="#52d166" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="76" cy="92" rx="12" ry="5" transform="rotate(10 76 92)" fill="#52d166" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="48" cy="78" rx="11" ry="4.5" transform="rotate(-18 48 78)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="64" cy="70" rx="10" ry="4.5" transform="rotate(8 64 70)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="40" cy="56" rx="8" ry="4.5" transform="rotate(-40 40 56)" fill="#70eb82" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Back right arching fern frond -->
+  <path d="M 104 168 Q 126 104 158 56" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="122" cy="144" rx="14" ry="5" transform="rotate(12 122 144)" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="106" cy="136" rx="13" ry="5" transform="rotate(-14 106 136)" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="132" cy="122" rx="14" ry="5" transform="rotate(14 132 122)" fill="#47c964" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="114" cy="114" rx="13" ry="5" transform="rotate(-12 114 114)" fill="#47c964" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="142" cy="100" rx="13" ry="5" transform="rotate(16 142 100)" fill="#52d166" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="124" cy="92" rx="12" ry="5" transform="rotate(-10 124 92)" fill="#52d166" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="152" cy="78" rx="11" ry="4.5" transform="rotate(18 152 78)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="136" cy="70" rx="10" ry="4.5" transform="rotate(-8 136 70)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="160" cy="56" rx="8" ry="4.5" transform="rotate(40 160 56)" fill="#70eb82" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Tall center fern frond -->
+  <path d="M 100 170 L 100 42" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="86" cy="112" rx="13" ry="5" transform="rotate(12 86 112)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="114" cy="112" rx="13" ry="5" transform="rotate(-12 114 112)" fill="#62de74" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="88" cy="90" rx="12" ry="5" transform="rotate(12 88 90)" fill="#70eb82" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="112" cy="90" rx="12" ry="5" transform="rotate(-12 112 90)" fill="#70eb82" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="90" cy="68" rx="10" ry="4.5" transform="rotate(12 90 68)" fill="#85f296" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="110" cy="68" rx="10" ry="4.5" transform="rotate(-12 110 68)" fill="#85f296" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="100" cy="40" rx="6" ry="10" fill="#85f296" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cute curled fiddlehead spiral in front -->
+  <path d="M 100 170 C 98 148 106 136 114 136 C 122 136 124 146 118 150 C 113 152 110 146 114 144" fill="none" stroke="#85f296" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 100 170 C 98 148 106 136 114 136 C 122 136 124 146 118 150 C 113 152 110 146 114 144" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

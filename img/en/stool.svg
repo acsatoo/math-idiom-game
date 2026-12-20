@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e8"/>
+  <ellipse cx="100" cy="164" rx="56" ry="11" fill="#eedbc2"/>
+  <!-- Back Legs -->
+  <path d="M74 82 L64 156" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M74 82 L64 156" stroke="#b8733e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M126 82 L136 156" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M126 82 L136 156" stroke="#b8733e" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cross Rung -->
+  <rect x="64" y="122" width="72" height="10" rx="5" fill="#c77e45" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Front Legs -->
+  <path d="M68 84 L52 162" stroke="#3b2f4a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M68 84 L52 162" stroke="#d48b52" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 84 L148 162" stroke="#3b2f4a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M132 84 L148 162" stroke="#d48b52" stroke-width="7" stroke-linecap="round"/>
+  <!-- Front Crossbar -->
+  <rect x="58" y="132" width="84" height="10" rx="5" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wooden Seat Base -->
+  <ellipse cx="100" cy="76" rx="50" ry="18" fill="#d48b52" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cozy Cushion Top -->
+  <ellipse cx="100" cy="66" rx="48" ry="16" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cushion Highlight & Button -->
+  <path d="M72 60 Q100 54 128 60" fill="none" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="66" r="5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

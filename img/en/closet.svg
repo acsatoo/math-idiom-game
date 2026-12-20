@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="172" rx="64" ry="9" fill="#d2e4fa"/>
+  <!-- Feet -->
+  <rect x="52" y="158" width="14" height="14" rx="4" fill="#b8733e" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="134" y="158" width="14" height="14" rx="4" fill="#b8733e" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Wardrobe Body -->
+  <rect x="44" y="34" width="112" height="126" rx="10" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top Crown Trim -->
+  <rect x="38" y="28" width="124" height="12" rx="6" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Open Right Side Interior -->
+  <rect x="102" y="44" width="46" height="84" rx="4" fill="#5e4332" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Hanging Rod & Clothes -->
+  <line x1="104" y1="54" x2="146" y2="54" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M116 54 L110 62 H122 Z" fill="none" stroke="#ffd95a" stroke-width="2.5"/>
+  <path d="M108 62 H124 L126 96 H106 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M134 54 L128 62 H140 Z" fill="none" stroke="#ffd95a" stroke-width="2.5"/>
+  <path d="M126 62 H142 L144 90 H124 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Left Closed Door -->
+  <rect x="52" y="44" width="48" height="84" rx="4" fill="#f3c18f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="59" y="52" width="34" height="68" rx="3" fill="#e5a46d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="91" cy="86" r="4.5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Bottom Drawer -->
+  <rect x="52" y="132" width="96" height="22" rx="4" fill="#f3c18f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="84" cy="143" r="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="116" cy="143" r="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

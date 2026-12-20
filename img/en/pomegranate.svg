@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ec"/>
+  <ellipse cx="100" cy="170" rx="60" ry="10" fill="#c7e8cf"/>
+  <!-- Crown calyx -->
+  <path d="M 74 56 L 68 34 L 82 44 L 90 30 L 98 44 L 108 32 L 106 56 Z" fill="#e0314b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole pomegranate -->
+  <path d="M 88 52 C 48 52, 32 82, 36 116 C 40 148, 66 164, 92 164 C 118 164, 142 148, 146 116 C 150 82, 132 52, 88 52 Z" fill="#e8384f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 74 C 144 98, 140 134, 114 156 C 126 144, 134 118, 132 88 Z" fill="#c7223a"/>
+  <path d="M 88 52 C 48 52, 32 82, 36 116 C 40 148, 66 164, 92 164 C 118 164, 142 148, 146 116 C 150 82, 132 52, 88 52 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 84 C 46 98, 48 114, 54 124" fill="none" stroke="#ff8a9b" stroke-width="6" stroke-linecap="round"/>
+  <!-- Front cut quarter showing ruby arils -->
+  <path d="M 96 128 C 102 154, 126 168, 152 160 C 170 154, 174 134, 166 114 Z" fill="#d92640" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 124 Q 132 104 164 114 Q 152 148 124 152 Q 106 148 98 124 Z" fill="#ffefc2" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arils -->
+  <circle cx="116" cy="128" r="6" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="129" cy="122" r="6" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="143" cy="122" r="6" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="122" cy="140" r="6" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="136" cy="136" r="6" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="150" cy="130" r="5.5" fill="#ff2a55" stroke="#b51435" stroke-width="2"/>
+  <circle cx="128" cy="120" r="1.8" fill="#ffffff"/>
+  <circle cx="142" cy="120" r="1.8" fill="#ffffff"/>
+  <circle cx="135" cy="134" r="1.8" fill="#ffffff"/>
+</svg>

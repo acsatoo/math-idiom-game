@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f6f0"/>
+  <!-- Horns -->
+  <path d="M84 52 Q72 28 56 32 Q66 44 76 58 Z" fill="#d4a373" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 52 Q128 28 144 32 Q134 44 124 58 Z" fill="#d4a373" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floppy side ears -->
+  <ellipse cx="56" cy="76" rx="18" ry="8" transform="rotate(-14 56 76)" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="76" rx="18" ry="8" transform="rotate(14 144 76)" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="144" rx="38" ry="30" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="142" rx="16" ry="14" fill="#e6c8a0"/>
+  <!-- Short upright tail -->
+  <path d="M138 134 Q152 122 146 112" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M138 134 Q152 122 146 112" fill="none" stroke="#fff7ea" stroke-width="4" stroke-linecap="round"/>
+  <!-- Legs & dark hooves -->
+  <rect x="76" y="148" width="13" height="28" rx="6" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="111" y="148" width="13" height="28" rx="6" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="167" width="13" height="9" rx="3" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="111" y="167" width="13" height="9" rx="3" fill="#4a4258" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red collar & brass bell -->
+  <path d="M78 122 Q100 130 122 122" fill="none" stroke="#ff5964" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="100" cy="131" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <path d="M68 74 Q68 48 100 48 Q132 48 132 74 Q132 106 112 114 L88 114 Q68 106 68 74 Z" fill="#fff7ea" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Goat chin beard -->
+  <path d="M92 114 L100 132 L108 114 Z" fill="#fff7ea" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pinkish snout -->
+  <ellipse cx="100" cy="102" rx="18" ry="12" fill="#ffd6dc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="83" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="81.5" cy="76.5" r="2" fill="#ffffff"/>
+  <circle cx="117" cy="78" r="5.5" fill="#3b2f4a"/>
+  <circle cx="115.5" cy="76.5" r="2" fill="#ffffff"/>
+  <!-- Nostrils & smile -->
+  <circle cx="93" cy="100" r="2.2" fill="#3b2f4a"/>
+  <circle cx="107" cy="100" r="2.2" fill="#3b2f4a"/>
+  <path d="M92 107 Q100 112 108 107" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

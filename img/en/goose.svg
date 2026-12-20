@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff3ff"/>
+  <!-- Soft pond & grass tufts -->
+  <ellipse cx="104" cy="174" rx="54" ry="8" fill="#bde0fe"/>
+  <path d="M40 172 L36 160 M46 172 L48 162 M156 172 L160 160" fill="none" stroke="#6ecb63" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Orange webbed feet -->
+  <path d="M90 150 L88 171 L74 173 L96 174 Z" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 150 L116 171 L106 174 L128 173 Z" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek white body & long upright goose neck -->
+  <path d="M62 62 Q62 40 82 40 Q98 40 96 66 Q94 94 114 106 Q152 110 158 134 Q150 156 108 156 Q72 156 68 128 Q66 106 72 82 Q62 76 62 62 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail tip -->
+  <path d="M148 122 L168 114 L156 136" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Folded wing with feather scallops -->
+  <path d="M88 118 Q126 112 138 134 Q116 146 88 138 Q82 128 88 118 Z" fill="#e6eef5" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 128 Q116 126 124 132" fill="none" stroke="#b8c9d9" stroke-width="3" stroke-linecap="round"/>
+  <!-- Orange goose bill -->
+  <path d="M64 58 L36 64 Q34 72 64 72 Z" fill="#ff7b3b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="64" r="1.8" fill="#3b2f4a"/>
+  <!-- Eye & cheek -->
+  <circle cx="76" cy="56" r="4.5" fill="#3b2f4a"/>
+  <circle cx="74.8" cy="54.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="83" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity="0.7"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5ecff"/>
+  <ellipse cx="100" cy="174" rx="44" ry="8" fill="#e1cef8"/>
+  <!-- Sparkles around diamond -->
+  <path d="M44 46 L47 54 L55 57 L47 60 L44 68 L41 60 L33 57 L41 54 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M156 44 L159 52 L167 55 L159 58 L156 66 L153 58 L145 55 L153 52 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="156" cy="96" r="4" fill="#64dfdf"/>
+  <circle cx="42" cy="98" r="3.5" fill="#ff8fab"/>
+  <!-- Gold ring band -->
+  <path d="M100 68 C70 68, 48 90, 48 118 C48 146, 70 168, 100 168 C130 168, 152 146, 152 118 C152 90, 130 68, 100 68 Z M100 84 C120 84, 136 98, 136 118 C136 138, 120 152, 100 152 C80 152, 64 138, 64 118 C64 98, 80 84, 100 84 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner gold band highlight -->
+  <path d="M68 146 C82 158, 118 158, 132 146" fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Setting prongs -->
+  <path d="M84 74 L78 58 L122 58 L116 74 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Big faceted diamond -->
+  <polygon points="80,28 120,28 136,44 100,72 64,44" fill="#64dfdf" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Diamond facets -->
+  <polygon points="80,28 120,28 112,44 88,44" fill="#a8f9ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="64,44 88,44 100,72" fill="#48bfe3" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="136,44 112,44 100,72" fill="#00b4d8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="88,44 112,44 100,72" fill="#80ffdb" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- White gem sparkle -->
+  <circle cx="88" cy="36" r="3" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7d6"/>
+  <ellipse cx="100" cy="170" rx="60" ry="10" fill="#ebe0b0"/>
+  <!-- Leaf behind -->
+  <path d="M 88 52 C 74 28, 46 32, 40 50 C 56 62, 74 62, 88 52 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whole fig -->
+  <path d="M 86 42 C 92 42, 94 56, 102 68 C 118 88, 124 106, 120 128 C 116 152, 98 162, 78 162 C 58 162, 40 150, 38 126 C 36 104, 46 86, 62 68 C 72 56, 78 42, 86 42 Z" fill="#733969" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 72 C 118 96, 118 134, 96 154 C 110 144, 116 122, 112 96 Z" fill="#54254c"/>
+  <path d="M 86 42 C 92 42, 94 56, 102 68 C 118 88, 124 106, 120 128 C 116 152, 98 162, 78 162 C 58 162, 40 150, 38 126 C 36 104, 46 86, 62 68 C 72 56, 78 42, 86 42 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 104 C 48 118, 50 132, 56 142" fill="none" stroke="#a6689b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 76 74 Q 70 108 74 148" fill="none" stroke="#5c2a53" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cut fig half in front -->
+  <path d="M 134 72 C 142 72, 146 84, 154 96 C 166 112, 170 130, 162 148 C 154 162, 138 166, 124 164 C 108 162, 98 148, 98 130 C 98 112, 108 98, 120 84 C 126 78, 128 72, 134 72 Z" fill="#f7ead2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 86 C 140 94, 148 104, 154 116 C 160 130, 154 148, 136 154 C 118 156, 106 144, 108 126 C 110 112, 122 98, 134 86 Z" fill="#ff4f79" stroke="#e33460" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Fig seeds -->
+  <circle cx="126" cy="120" r="2.2" fill="#ffeaa7"/>
+  <circle cx="138" cy="116" r="2.2" fill="#ffeaa7"/>
+  <circle cx="144" cy="130" r="2.2" fill="#ffeaa7"/>
+  <circle cx="132" cy="136" r="2.2" fill="#ffeaa7"/>
+  <circle cx="120" cy="134" r="2.2" fill="#ffeaa7"/>
+  <circle cx="134" cy="146" r="2.2" fill="#ffeaa7"/>
+  <circle cx="134" cy="106" r="2" fill="#ffeaa7"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8f4"/>
+  <ellipse cx="100" cy="154" rx="64" ry="10" fill="#c7ece3"/>
+  <circle cx="38" cy="42" r="4" fill="#ffd166"/>
+  <circle cx="162" cy="42" r="4" fill="#ff8fab"/>
+  <!-- Left wing -->
+  <path d="M90 88 L36 52 C22 44, 18 76, 20 100 C18 124, 22 156, 36 148 L90 112 Z" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right wing -->
+  <path d="M110 88 L164 52 C178 44, 182 76, 180 100 C182 124, 178 156, 164 148 L110 112 Z" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower wing shadows -->
+  <path d="M24 128 C26 142, 32 146, 40 142 L86 112 L84 106 L26 124 Z" fill="#e02b4f"/>
+  <path d="M176 128 C174 142, 168 146, 160 142 L114 112 L116 106 L174 124 Z" fill="#e02b4f"/>
+  <!-- Re-stroke wings cleanly -->
+  <path d="M90 88 L36 52 C22 44, 18 76, 20 100 C18 124, 22 156, 36 148 L90 112 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 88 L164 52 C178 44, 182 76, 180 100 C182 124, 178 156, 164 148 L110 112 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheerful polka dots -->
+  <circle cx="42" cy="76" r="7" fill="#fff8e7"/>
+  <circle cx="62" cy="96" r="6" fill="#ffd166"/>
+  <circle cx="42" cy="122" r="7" fill="#fff8e7"/>
+  <circle cx="158" cy="76" r="7" fill="#fff8e7"/>
+  <circle cx="138" cy="96" r="6" fill="#ffd166"/>
+  <circle cx="158" cy="122" r="7" fill="#fff8e7"/>
+  <!-- Center crease lines -->
+  <line x1="74" y1="92" x2="88" y2="96" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="74" y1="108" x2="88" y2="104" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="126" y1="92" x2="112" y2="96" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="126" y1="108" x2="112" y2="104" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Center knot -->
+  <rect x="84" y="76" width="32" height="48" rx="12" fill="#ff758f" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="94" cy="90" rx="3.5" ry="7" fill="#ffffff" opacity="0.6"/>
+</svg>

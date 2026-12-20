@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f4ff"/>
+  <ellipse cx="100" cy="176" rx="44" ry="9" fill="#c2e0f5"/>
+  <!-- Striped bendy straw -->
+  <path d="M108 70 L118 34 L144 28" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 70 L118 34 L144 28" fill="none" stroke="#ff4757" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall clear glass -->
+  <path d="M62 66 L138 66 L126 172 C125 175, 118 176, 100 176 C82 176, 75 175, 74 172 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fizzy cherry-cola soda inside -->
+  <path d="M67 86 L133 86 L123 166 C122 169, 114 170, 100 170 C86 170, 78 169, 77 166 Z" fill="#ff5252"/>
+  <ellipse cx="100" cy="86" rx="33" ry="7" fill="#ff7979"/>
+  <!-- Ice cubes -->
+  <rect x="74" y="88" width="20" height="20" rx="4" transform="rotate(-12 84 98)" fill="#dff6ff" stroke="#3b2f4a" stroke-width="3" opacity="0.9"/>
+  <rect x="102" y="92" width="20" height="20" rx="4" transform="rotate(14 112 102)" fill="#dff6ff" stroke="#3b2f4a" stroke-width="3" opacity="0.9"/>
+  <!-- Fizz bubbles inside & popping above -->
+  <circle cx="88" cy="144" r="4" fill="#ffd2d2"/>
+  <circle cx="110" cy="132" r="5" fill="#ffd2d2"/>
+  <circle cx="96" cy="120" r="3.5" fill="#ffd2d2"/>
+  <circle cx="84" cy="54" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="98" cy="44" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Glass outline & highlight -->
+  <path d="M62 66 L138 66 L126 172 C125 175, 118 176, 100 176 C82 176, 75 175, 74 172 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="74" y1="84" x2="82" y2="156" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Lime wedge on rim -->
+  <circle cx="62" cy="68" r="14" fill="#2ed573" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="62" cy="68" r="9" fill="#b8f2ce"/>
+  <circle cx="42" cy="44" r="3.5" fill="#ffd32a"/>
+  <circle cx="160" cy="58" r="3" fill="#ff6b81"/>
+</svg>

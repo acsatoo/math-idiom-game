@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dfe5ff"/>
+  <!-- tiny night stars -->
+  <circle cx="38" cy="42" r="3.5" fill="#ffd93d"/>
+  <circle cx="164" cy="44" r="3" fill="#ffd93d"/>
+  <circle cx="168" cy="148" r="3.5" fill="#ffd93d"/>
+  <!-- soft glowing tail aura -->
+  <circle cx="62" cy="136" r="34" fill="#fff394" opacity="0.7"/>
+  <circle cx="62" cy="136" r="24" fill="#ffe659" opacity="0.85"/>
+  <!-- wings -->
+  <ellipse cx="90" cy="68" rx="18" ry="30" transform="rotate(-24 90 68)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="70" rx="16" ry="26" transform="rotate(14 114 70)" fill="#eef7ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- glowing lantern abdomen -->
+  <ellipse cx="78" cy="128" rx="34" ry="24" transform="rotate(-22 78 128)" fill="#5b4d8a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 136 Q54 154 78 148 Q74 128 54 120 Z" fill="#ffe14d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="135" r="6" fill="#fffbe0"/>
+  <!-- thorax -->
+  <ellipse cx="110" cy="110" rx="20" ry="18" fill="#6e5ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- antennae -->
+  <path d="M132 76 Q130 56 120 52" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M144 78 Q154 58 166 58" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="119" cy="52" r="3.5" fill="#ffd93d"/>
+  <circle cx="167" cy="58" r="3.5" fill="#ffd93d"/>
+  <!-- head & cute face -->
+  <circle cx="136" cy="98" r="24" fill="#8272ba" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="93" r="4.5" fill="#3b2f4a"/>
+  <circle cx="148" cy="93" r="4.5" fill="#3b2f4a"/>
+  <circle cx="131.5" cy="91.5" r="1.6" fill="#ffffff"/>
+  <circle cx="149.5" cy="91.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="123" cy="102" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.85"/>
+  <ellipse cx="154" cy="102" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.85"/>
+  <path d="M133 105 Q140 111 147 105" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

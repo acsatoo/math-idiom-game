@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e5"/>
+  <!-- cute top-down climbing gecko with sticky toe pads -->
+  <!-- plump curved gecko tail -->
+  <path d="M100 132 Q100 166 72 172 Q52 174 52 158 Q58 150 74 152 Q86 150 88 128 Z" fill="#43d9ad" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 4 splayed legs with round sticky toe pads -->
+  <path d="M78 86 Q56 76 52 60" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M78 86 Q56 76 52 60" fill="none" stroke="#43d9ad" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="44" cy="58" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="52" cy="51" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="60" cy="57" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M122 86 Q144 76 148 60" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M122 86 Q144 76 148 60" fill="none" stroke="#43d9ad" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="140" cy="57" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="148" cy="51" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="156" cy="58" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M78 122 Q54 128 48 142" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M78 122 Q54 128 48 142" fill="none" stroke="#43d9ad" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="40" cy="140" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="48" cy="149" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M122 122 Q146 128 152 142" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M122 122 Q146 128 152 142" fill="none" stroke="#43d9ad" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="160" cy="140" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="152" cy="149" r="4" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- body -->
+  <ellipse cx="100" cy="108" rx="24" ry="30" fill="#43d9ad" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- cute orange/gold gecko spots -->
+  <circle cx="94" cy="96" r="4.5" fill="#ffbe0b"/>
+  <circle cx="108" cy="108" r="5" fill="#ffbe0b"/>
+  <circle cx="94" cy="122" r="4" fill="#ffbe0b"/>
+  <!-- big round gecko head & giant eyes -->
+  <ellipse cx="100" cy="64" rx="28" ry="24" fill="#5ce6bd" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="84" cy="58" r="7.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="58" r="7.5" fill="#3b2f4a"/>
+  <circle cx="82" cy="55.5" r="2.6" fill="#ffffff"/>
+  <circle cx="114" cy="55.5" r="2.6" fill="#ffffff"/>
+  <ellipse cx="80" cy="70" rx="5" ry="3" fill="#ff8fab" opacity="0.75"/>
+  <ellipse cx="120" cy="70" rx="5" ry="3" fill="#ff8fab" opacity="0.75"/>
+  <path d="M90 74 Q100 82 110 74" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

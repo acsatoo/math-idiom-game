@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="card-waterfall"><rect width="200" height="200" rx="28"/></clipPath>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#dff4ff"/>
+  <g clip-path="url(#card-waterfall)">
+    <!-- Soft sky cloud -->
+    <path d="M 36 42 C 36 32 48 28 56 34 C 62 24 78 26 82 36 C 90 36 94 46 86 52 L 42 52 C 34 52 32 44 36 42 Z" fill="#ffffff"/>
+    <!-- Left & right rocky cliffs -->
+    <path d="M -10 68 L 76 68 L 68 156 L -10 156 Z" fill="#8b95a5" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 124 68 L 210 68 L 210 156 L 132 156 Z" fill="#8b95a5" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Cliff rock facets -->
+    <path d="M 22 92 L 50 96 L 42 132 L 16 126 Z" fill="#a3adb8"/>
+    <path d="M 148 92 L 178 88 L 182 128 L 152 132 Z" fill="#a3adb8"/>
+    <!-- Green grass caps on cliff tops -->
+    <path d="M -10 60 Q 38 52 76 62 L 76 74 Q 38 78 -10 72 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 124 62 Q 162 52 210 60 L 210 72 Q 162 78 124 74 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Rushing waterfall cascade -->
+    <path d="M 68 62 C 88 58 112 58 132 62 L 136 156 L 64 156 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- White water streaks -->
+    <path d="M 82 72 L 80 144 M 100 68 L 100 148 M 118 72 L 120 144" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 91 88 L 90 124 M 109 84 L 110 120" fill="none" stroke="#bff0ff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Bottom pool -->
+    <rect x="-10" y="152" width="220" height="58" fill="#38b6ff" stroke="#3b2f4a" stroke-width="4"/>
+    <!-- Fluffy white splash clouds at base -->
+    <path d="M 52 156 C 46 142 62 134 74 142 C 82 130 100 132 104 142 C 114 130 132 134 134 144 C 146 140 156 150 148 160 C 130 166 72 166 52 156 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Splash droplets -->
+    <circle cx="46" cy="134" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="154" cy="134" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+    <path d="M 28 176 Q 48 172 68 176 M 132 178 Q 154 174 174 178" fill="none" stroke="#bff0ff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce8f3"/>
+  <!-- Curled striped tail -->
+  <path d="M135 154 Q172 152 168 122 Q165 104 150 110" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M135 154 Q172 152 168 122 Q165 104 150 110" fill="none" stroke="#ffaa64" stroke-width="7" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="146" rx="34" ry="32" fill="#ffaa64" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="149" rx="18" ry="20" fill="#fff3e4"/>
+  <!-- Little front paws -->
+  <ellipse cx="83" cy="172" rx="11" ry="7.5" fill="#fff3e4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="117" cy="172" rx="11" ry="7.5" fill="#fff3e4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Collar & golden bell -->
+  <path d="M74 122 Q100 132 126 122" fill="none" stroke="#ff6b8b" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="100" cy="131" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointy ears -->
+  <polygon points="56,74 52,36 84,56" fill="#ffaa64" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60,68 57,45 76,58" fill="#ff9ebb"/>
+  <polygon points="144,74 148,36 116,56" fill="#ffaa64" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="140,68 143,45 124,58" fill="#ff9ebb"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="86" rx="44" ry="36" fill="#ffaa64" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tabby stripes -->
+  <path d="M93 52 L93 64 M100 50 L100 66 M107 52 L107 64" fill="none" stroke="#e07428" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 84 L70 86 M61 92 L71 92" fill="none" stroke="#e07428" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M140 84 L130 86 M139 92 L129 92" fill="none" stroke="#e07428" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cream muzzle -->
+  <ellipse cx="100" cy="98" rx="18" ry="12" fill="#fff3e4"/>
+  <!-- Big cute eyes -->
+  <circle cx="80" cy="83" r="6.5" fill="#3b2f4a"/>
+  <circle cx="78" cy="80.5" r="2.5" fill="#ffffff"/>
+  <circle cx="120" cy="83" r="6.5" fill="#3b2f4a"/>
+  <circle cx="118" cy="80.5" r="2.5" fill="#ffffff"/>
+  <!-- Cheeks -->
+  <ellipse cx="68" cy="96" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="132" cy="96" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
+  <!-- Pink nose & :3 mouth -->
+  <polygon points="95,92 105,92 100,98" fill="#ff758f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 101 Q95 106 100 100 Q105 106 110 101" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whiskers -->
+  <path d="M44 88 L64 92 M43 98 L64 97" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 88 L136 92 M157 98 L136 97" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

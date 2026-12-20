@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9db"/>
+  <ellipse cx="100" cy="172" rx="48" ry="8" fill="#f3e6ae"/>
+  <!-- Magnetic energy zig-zag waves near tips -->
+  <path d="M46 42 L54 52 L44 58 L52 68" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 42 L146 52 L156 58 L148 68" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 36 C96 28, 104 28, 110 36" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <!-- Horseshoe magnet (rotated slightly for dynamism) -->
+  <g transform="rotate(-14 100 106)">
+    <!-- Red U-shaped magnet body -->
+    <path d="M56 76 L56 112 C56 142, 74 162, 100 162 C126 162, 144 142, 144 112 L144 76 L118 76 L118 112 C118 126, 110 136, 100 136 C90 136, 82 126, 82 112 L82 76 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Silver pole tips -->
+    <rect x="56" y="48" width="26" height="28" rx="4" fill="#dfe4ea" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="118" y="48" width="26" height="28" rx="4" fill="#dfe4ea" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glossy highlights -->
+    <path d="M64 84 L64 112 C64 134, 78 148, 94 152" fill="none" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+    <line x1="63" y1="54" x2="63" y2="68" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="125" y1="54" x2="125" y2="68" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Cute tiny metallic bolts / stars attracted to magnet -->
+  <circle cx="96" cy="52" r="5" fill="#ced4da" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="148" y="84" width="12" height="6" rx="2" transform="rotate(-24 154 87)" fill="#adb5bd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="38" cy="100" r="4" fill="#ffd166"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f7ef"/>
+  <!-- Water ripples -->
+  <ellipse cx="100" cy="170" rx="70" ry="12" fill="#b3e8da"/>
+  <!-- Thick curved tail -->
+  <path d="M 124 150 Q 166 150 172 126 Q 174 114 162 118 Q 148 134 122 136 Z" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="67" cy="54" r="11" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="67" cy="54" r="5.5" fill="#e6c4a8"/>
+  <circle cx="133" cy="54" r="11" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="54" r="5.5" fill="#e6c4a8"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="134" rx="38" ry="38" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="137" rx="24" ry="27" fill="#f0d7be"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="76" rx="38" ry="32" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream face patch -->
+  <ellipse cx="100" cy="84" rx="28" ry="20" fill="#f0d7be"/>
+  <!-- Eyes -->
+  <circle cx="82" cy="70" r="5.5" fill="#3b2f4a"/>
+  <circle cx="80" cy="68" r="2" fill="#ffffff"/>
+  <circle cx="118" cy="70" r="5.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="68" r="2" fill="#ffffff"/>
+  <!-- Cheeks -->
+  <ellipse cx="70" cy="82" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="130" cy="82" rx="6" ry="3.8" fill="#ff8fa3" opacity="0.65"/>
+  <!-- Nose & smile -->
+  <path d="M 93 78 Q 100 73 107 78 Q 104 85 100 86 Q 96 85 93 78 Z" fill="#3b2f4a"/>
+  <path d="M 91 91 Q 95.5 96 100 90 Q 104.5 96 109 91" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whiskers -->
+  <line x1="80" y1="84" x2="60" y2="81" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="80" y1="88" x2="60" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="84" x2="140" y2="81" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="88" x2="140" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shell held in paws -->
+  <path d="M 85 130 Q 100 114 115 130 Q 112 142 100 144 Q 88 142 85 130 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="120" x2="100" y2="142" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="123" x2="95" y2="141" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="123" x2="105" y2="141" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paws holding shell -->
+  <ellipse cx="78" cy="130" rx="11" ry="9" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="130" rx="11" ry="9" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <ellipse cx="76" cy="168" rx="14" ry="8" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="124" cy="168" rx="14" ry="8" fill="#8c583a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

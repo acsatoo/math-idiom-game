@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdeef2"/>
+  <ellipse cx="100" cy="166" rx="64" ry="12" fill="#f3d1dc"/>
+  <!-- Saucer -->
+  <ellipse cx="96" cy="150" rx="62" ry="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cup handle -->
+  <path d="M138 96 C164 96, 164 134, 134 134" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M138 96 C164 96, 164 134, 134 134" fill="none" stroke="#88e0b8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Teacup body -->
+  <path d="M48 88 L144 88 C142 132, 122 150, 96 150 C70 150, 50 132, 48 88 Z" fill="#88e0b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rim & warm amber tea -->
+  <ellipse cx="96" cy="88" rx="48" ry="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="96" cy="89" rx="40" ry="9" fill="#e58e26" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Tea bag string & heart tag (no text) -->
+  <path d="M108 90 C114 96, 114 114, 114 122" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="104" y="120" width="20" height="22" rx="4" fill="#fff7d6" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="114" cy="131" r="4" fill="#ff6b81"/>
+  <!-- Cute leaf on tea -->
+  <path d="M84 88 C86 82, 94 82, 96 88 C92 92, 86 92, 84 88 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Steam wisps -->
+  <path d="M78 68 C74 58, 82 50, 78 40" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M104 64 C100 54, 108 46, 104 34" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="42" cy="52" r="3.5" fill="#ffd32a"/>
+  <circle cx="160" cy="56" r="3" fill="#ff6b81"/>
+</svg>

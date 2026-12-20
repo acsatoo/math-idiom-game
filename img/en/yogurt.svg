@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2e8ff"/>
+  <ellipse cx="100" cy="172" rx="48" ry="10" fill="#ddd0f7"/>
+  <!-- Spoon sticking out -->
+  <path d="M126 86 L152 36 C155 30, 163 34, 160 40 L136 88 Z" fill="#cfd9e6" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Yogurt cup body -->
+  <path d="M52 88 L148 88 L134 166 C133 170, 128 172, 120 172 L80 172 C72 172, 67 170, 66 166 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Decorative pink band (no text) -->
+  <path d="M58 118 L142 118 L138 144 L62 144 Z" fill="#ff8ec6" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="80" cy="131" r="4" fill="#fff"/>
+  <circle cx="100" cy="131" r="4" fill="#fff"/>
+  <circle cx="120" cy="131" r="4" fill="#fff"/>
+  <!-- Cup rim -->
+  <ellipse cx="100" cy="88" rx="50" ry="15" fill="#fff7fa" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Creamy yogurt swirl inside -->
+  <ellipse cx="100" cy="87" rx="41" ry="11" fill="#fffdf9" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M72 88 C78 78, 96 76, 108 82 C120 88, 128 84, 126 78" fill="none" stroke="#ff7eb3" stroke-width="5" stroke-linecap="round"/>
+  <!-- Fresh strawberry & blueberries on top -->
+  <path d="M88 64 C78 64, 76 76, 82 84 C86 88, 90 88, 94 84 C100 76, 98 64, 88 64 Z" fill="#ff3b5c" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M82 65 L88 60 L94 65" fill="none" stroke="#2ed573" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="112" cy="78" r="8" fill="#3742fa" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="110" cy="75" r="2" fill="#70a1ff"/>
+  <circle cx="100" cy="66" r="7" fill="#3742fa" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="42" cy="54" r="3.5" fill="#ffd32a"/>
+  <circle cx="164" cy="78" r="3" fill="#ff6b81"/>
+</svg>

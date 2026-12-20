@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f5ff"/>
+  <!-- buzzing lines -->
+  <path d="M28 74 Q36 60 50 66" fill="none" stroke="#85c4e8" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <path d="M172 74 Q164 60 150 66" fill="none" stroke="#85c4e8" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <!-- 6 little legs -->
+  <path d="M74 126 L58 148 L50 148" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 126 L142 148 L150 148" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 140 L72 164 L64 164" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 140 L128 164 L136 164" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- plump iridescent abdomen -->
+  <ellipse cx="100" cy="134" rx="34" ry="26" fill="#52627a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 134 Q100 144 126 134" fill="none" stroke="#7c90ad" stroke-width="4" stroke-linecap="round"/>
+  <!-- big veined wings -->
+  <ellipse cx="64" cy="96" rx="36" ry="18" transform="rotate(-24 64 96)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="96" rx="36" ry="18" transform="rotate(24 136 96)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="44" y1="104" x2="80" y2="92" stroke="#b8d8eb" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="156" y1="104" x2="120" y2="92" stroke="#b8d8eb" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- thorax & head -->
+  <circle cx="100" cy="96" r="24" fill="#647896" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="72" r="22" fill="#7c90ad" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- giant signature red-coral fly eyes -->
+  <ellipse cx="83" cy="66" rx="11" ry="13" fill="#ff5c77" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="117" cy="66" rx="11" ry="13" fill="#ff5c77" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="81" cy="63" r="3.5" fill="#ffffff"/>
+  <circle cx="115" cy="63" r="3.5" fill="#ffffff"/>
+  <path d="M94 82 Q100 88 106 82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

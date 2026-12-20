@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ddf6ff"/>
+  <!-- ocean bubbles -->
+  <circle cx="38" cy="54" r="7" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="52" cy="36" r="4.5" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- graceful long whip-like stingray tail -->
+  <path d="M126 124 Q158 140 166 160 Q172 174 152 174" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M126 124 Q158 140 166 160 Q172 174 152 174" fill="none" stroke="#4ea8de" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="154,142 168,136 160,150" fill="#3b2f4a"/>
+  <!-- broad diamond/heart-winged stingray body -->
+  <path d="M100 44 Q136 60 172 104 Q142 128 118 134 Q100 144 82 134 Q58 128 28 104 Q64 60 100 44 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- soft lighter underside / inner wing pattern -->
+  <path d="M100 54 Q124 72 138 112 Q100 132 62 112 Q76 72 100 54 Z" fill="#90e0ef"/>
+  <!-- cute spots on wings -->
+  <circle cx="56" cy="98" r="4.5" fill="#bde0fe"/>
+  <circle cx="144" cy="98" r="4.5" fill="#bde0fe"/>
+  <circle cx="68" cy="112" r="3" fill="#bde0fe"/>
+  <circle cx="132" cy="112" r="3" fill="#bde0fe"/>
+  <!-- wide-set cute stingray eyes & sweet smile -->
+  <circle cx="84" cy="82" r="6" fill="#3b2f4a"/>
+  <circle cx="116" cy="82" r="6" fill="#3b2f4a"/>
+  <circle cx="82.5" cy="80" r="2" fill="#ffffff"/>
+  <circle cx="114.5" cy="80" r="2" fill="#ffffff"/>
+  <ellipse cx="76" cy="94" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.75"/>
+  <ellipse cx="124" cy="94" rx="5.5" ry="3.2" fill="#ff8fab" opacity="0.75"/>
+  <path d="M92 98 Q100 105 108 98" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

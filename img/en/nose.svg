@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f2efff"/>
+  <ellipse cx="100" cy="168" rx="50" ry="9" fill="#dfd7fa"/>
+  <circle cx="36" cy="44" r="4" fill="#ffd166"/>
+  <circle cx="164" cy="48" r="3.5" fill="#ff8fab"/>
+  <!-- Soft cheek blushes flanking nose -->
+  <ellipse cx="48" cy="116" rx="18" ry="12" fill="#ff9ebb" opacity="0.45"/>
+  <ellipse cx="152" cy="116" rx="18" ry="12" fill="#ff9ebb" opacity="0.45"/>
+  <!-- Nose bridge shadow -->
+  <path d="M88 38 C86 68, 78 92, 66 106 C58 116, 64 134, 82 132 C90 138, 110 138, 118 132 C136 134, 142 116, 134 106 C122 92, 114 68, 112 38" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose underside shading -->
+  <path d="M68 118 C74 132, 92 136, 100 136 C108 136, 126 132, 132 118 C124 128, 110 128, 100 128 C90 128, 76 128, 68 118 Z" fill="#f4a28c"/>
+  <!-- Rosy nose tip -->
+  <ellipse cx="100" cy="112" rx="16" ry="12" fill="#ff8fab" opacity="0.55"/>
+  <!-- Nostrils -->
+  <path d="M74 121 C78 114, 86 116, 86 123 C82 126, 76 125, 74 121 Z" fill="#6d4c41" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 121 C122 114, 114 116, 114 123 C118 126, 124 125, 126 121 Z" fill="#6d4c41" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nostril outer wing creases -->
+  <path d="M68 102 C62 110, 62 124, 72 130" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M132 102 C138 110, 138 124, 128 130" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Glossy bridge and tip highlights -->
+  <path d="M98 48 L96 90" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="95" cy="108" rx="5" ry="3.5" fill="#ffffff" opacity="0.8"/>
+  <!-- Cute freckles -->
+  <circle cx="80" cy="98" r="2.2" fill="#c97b63"/>
+  <circle cx="87" cy="103" r="2" fill="#c97b63"/>
+  <circle cx="120" cy="98" r="2.2" fill="#c97b63"/>
+  <circle cx="113" cy="103" r="2" fill="#c97b63"/>
+  <!-- Cute little flower and scent swirls -->
+  <path d="M150 162 L150 144" fill="none" stroke="#52b788" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="150" cy="134" r="6" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="143" cy="140" r="5" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="157" cy="140" r="5" fill="#ff8fab" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="150" cy="140" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M132 146 C122 142, 120 134, 126 128" fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>
+</svg>
