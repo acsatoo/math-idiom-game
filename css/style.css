@@ -1194,6 +1194,21 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   margin-top: 6px; color: #1e3a8a;
 }
 
+/* ---------- 忍者切水果道場 ---------- */
+.ninja-stage {
+  background: #1b2230; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 6px; margin: 0 auto 10px; max-width: 620px;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.ninja-canvas {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  cursor: crosshair; touch-action: none;
+}
+.ninja-tip {
+  text-align: center; font-size: 0.92rem; font-weight: 800; color: var(--muted);
+}
+
 @media (max-width: 520px) {
   .question-card .word-problem-q { font-size: 1.22rem; padding: 8px 40px 4px 4px; }
   .shop-grid { grid-template-columns: 1fr; }

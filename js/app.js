@@ -624,6 +624,7 @@
         card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'g3' ? '找出 8 對算式和答案' : '找出 6 對算式和答案'),
         card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
         card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！'),
+        card('fruitNinja', 'c-orange', '🍉', '忍者切水果', '滑動刀光砍掉正確答案的水果！'),
         level !== 'k'
           ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
           : null

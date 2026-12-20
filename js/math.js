@@ -1047,9 +1047,417 @@
     show();
   }
 
+  /* ==================== 忍者切水果（算式切答案） ==================== */
+  function startFruitNinja() {
+    const level = App.state.level;
+    const W = 600, H = 400;
+    const GRAVITY = level === 'k' ? 320 : (level === 'g12' ? 380 : 440);
+    const FRUIT_STYLES = [
+      { rind: '#2f9e44', flesh: '#ff595e', juice: '#ff595e', leaf: '#51cf66' }, // 西瓜
+      { rind: '#f76707', flesh: '#ffa94d', juice: '#ff922b', leaf: '#40c057' }, // 橘子
+      { rind: '#e03131', flesh: '#ff8787', juice: '#fa5252', leaf: '#51cf66' }, // 蘋果
+      { rind: '#fab005', flesh: '#ffe066', juice: '#ffd43b', leaf: '#69db7c' }, // 檸檬
+      { rind: '#7950f2', flesh: '#b197fc', juice: '#9775fa', leaf: '#51cf66' }, // 葡萄
+      { rind: '#5c940d', flesh: '#a9e34b', juice: '#94d82d', leaf: '#82c91e' }  // 奇異果
+    ];
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    let correct = 0, mistakes = 0, ended = false, waveLocked = false;
+    let current = null, lastText = '';
+    let fruits = [];    // { x, y, vx, vy, r, rot, vrot, val, style, sliced, delay }
+    let halves = [];    // { x, y, vx, vy, r, rot, vrot, side, style, alpha }
+    let splashes = [];  // { x, y, vx, vy, r, color, alpha }
+    let pops = [];      // { x, y, text, color, alpha }
+    let trail = [];     // [{ x, y, t }]
+    let pointerDown = false;
+    let lastPt = null;
+    let rafId = null, lastTime = 0, nextWaveTimer = null, endTimer = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $expr = el('div', { class: 'snake-q-expr' });
+    const $qBar = el('div', { class: 'snake-q-bar' },
+      App.speakBtn(() => current && current.speech),
+      $expr
+    );
+
+    const canvas = el('canvas', { class: 'ninja-canvas', width: W, height: H });
+    const ctx = canvas.getContext('2d');
+    const $stage = el('div', { class: 'ninja-stage' }, canvas);
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🍉 切中 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function launchWave(reuseQuestion) {
+      if (ended) return;
+      waveLocked = false;
+      if (!reuseQuestion) {
+        do { current = makeProblem(level); } while (current.text === lastText);
+        lastText = current.text;
+        $expr.textContent = `${current.text} = ?`;
+      }
+      const opts = makeOptions(current.answer, level);
+      const styles = shuffle(FRUIT_STYLES);
+      const lanes = shuffle([0, 1, 2, 3]);
+      fruits = opts.map((val, i) => {
+        const lane = lanes[i];
+        const startX = 90 + lane * 140 + rand(-22, 22);
+        const peakY = rand(72, 132);
+        const vy = -Math.sqrt(2 * GRAVITY * (H + 34 - peakY));
+        const targetX = W / 2 + (lane - 1.5) * 85 + rand(-30, 30);
+        const flightTime = (2 * Math.abs(vy)) / GRAVITY;
+        const vx = (targetX - startX) / (flightTime * 0.72);
+        return {
+          x: startX, y: H + 38, vx, vy, r: 37,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.4),
+          val, style: styles[i % styles.length],
+          sliced: false, delay: i * 0.14
+        };
+      });
+    }
+
+    function spawnJuice(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 70 + Math.random() * 210;
+        splashes.push({
+          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 60,
+          r: 3.5 + Math.random() * 5, color, alpha: 1
+        });
+      }
+    }
+
+    function sliceFruit(f, slashAngle) {
+      if (f.sliced || waveLocked || ended) return;
+      f.sliced = true;
+
+      if (f.val === current.answer) {
+        waveLocked = true;
+        correct++;
+        // 切開成兩半往左右彈飛
+        [-1, 1].forEach(side => {
+          halves.push({
+            x: f.x + side * 8, y: f.y,
+            vx: f.vx + side * (110 + Math.random() * 60),
+            vy: f.vy - 40,
+            r: f.r, rot: slashAngle, vrot: side * 4.5,
+            side, style: f.style, alpha: 1
+          });
+        });
+        spawnJuice(f.x, f.y, f.style.juice, 18);
+        pops.push({ x: f.x, y: f.y - 16, text: `⚔️ ${f.val}！`, color: '#ffe066', alpha: 1 });
+        battle.hitBoss();
+        App.confetti(22);
+        updateHud();
+
+        // 清除該波其餘水果，準備下一題或勝利
+        fruits = [];
+        if (battle.isBossDead()) {
+          ended = true;
+          endTimer = setTimeout(finish, 850);
+        } else {
+          nextWaveTimer = setTimeout(() => launchWave(false), 680);
+        }
+      } else {
+        mistakes++;
+        spawnJuice(f.x, f.y, '#ff3b30', 14);
+        pops.push({ x: f.x, y: f.y - 16, text: '🔥 切錯了！', color: '#ff6b6b', alpha: 1 });
+        battle.hitHero();
+        updateHud();
+        if (battle.isHeroDead()) {
+          ended = true;
+          fruits = [];
+          endTimer = setTimeout(finish, 850);
+        }
+      }
+    }
+
+    function distToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function toCanvasPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * W,
+        y: ((e.clientY - rect.top) / rect.height) * H
+      };
+    }
+
+    function handleSlashSegment(p1, p2) {
+      const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      for (const f of fruits) {
+        if (f.sliced || f.delay > 0) continue;
+        if (distToSegment(f.x, f.y, p1.x, p1.y, p2.x, p2.y) <= f.r + 8) {
+          sliceFruit(f, angle);
+          break;
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (ended) return;
+      e.preventDefault();
+      pointerDown = true;
+      const pt = toCanvasPt(e);
+      lastPt = pt;
+      trail.push({ x: pt.x, y: pt.y, t: performance.now() });
+      // 支援直接點擊水果即砍中（幼兒與手機更友善）
+      for (const f of fruits) {
+        if (f.sliced || f.delay > 0) continue;
+        if (Math.hypot(pt.x - f.x, pt.y - f.y) <= f.r + 10) {
+          trail.push({ x: pt.x - 28, y: pt.y - 22, t: performance.now() });
+          trail.push({ x: pt.x + 28, y: pt.y + 22, t: performance.now() });
+          sliceFruit(f, 0.7);
+          break;
+        }
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointerDown || ended) return;
+      e.preventDefault();
+      const pt = toCanvasPt(e);
+      trail.push({ x: pt.x, y: pt.y, t: performance.now() });
+      if (lastPt) handleSlashSegment(lastPt, pt);
+      lastPt = pt;
+    });
+
+    const endPointer = () => { pointerDown = false; lastPt = null; };
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
+
+    function drawBackground() {
+      // 深木紋忍者道場背景
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#3a2418');
+      g.addColorStop(1, '#24150d');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.lineWidth = 2;
+      for (let y = 50; y < H; y += 50) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255, 224, 102, 0.05)';
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, 130, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawFruit(f) {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+
+      // 水果本體（帶微旋轉）
+      ctx.save();
+      ctx.rotate(f.rot);
+      ctx.beginPath();
+      ctx.arc(0, 0, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = f.style.rind;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#1b2230';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, f.r - 6, 0, Math.PI * 2);
+      ctx.fillStyle = f.style.flesh;
+      ctx.fill();
+
+      // 葉子
+      ctx.beginPath();
+      ctx.ellipse(8, -f.r - 3, 10, 5, -0.4, 0, Math.PI * 2);
+      ctx.fillStyle = f.style.leaf;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#1b2230';
+      ctx.stroke();
+
+      // 反光亮點
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(-13, -15, 7, 4, -0.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 中央高對比白色數字圓牌（永遠保持正向，方便看清楚答案！）
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#1b2230';
+      ctx.stroke();
+
+      ctx.fillStyle = '#1b2230';
+      ctx.font = '900 22px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(f.val), 0, 1);
+
+      ctx.restore();
+    }
+
+    function drawHalf(h) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, h.alpha);
+      ctx.translate(h.x, h.y);
+      ctx.rotate(h.rot);
+      ctx.beginPath();
+      ctx.arc(0, 0, h.r, h.side > 0 ? 0 : Math.PI, h.side > 0 ? Math.PI : Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = h.style.rind;
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = '#1b2230';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, h.r - 6, h.side > 0 ? 0 : Math.PI, h.side > 0 ? Math.PI : Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = h.style.flesh;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loop(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+
+      // 更新水果物理
+      let anyAlive = false;
+      for (const f of fruits) {
+        if (f.sliced) continue;
+        if (f.delay > 0) {
+          f.delay -= dt;
+          anyAlive = true;
+          continue;
+        }
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        f.vy += GRAVITY * dt;
+        f.rot += f.vrot * dt;
+        if (f.y < H + 65) anyAlive = true;
+      }
+
+      // 如果這波水果都掉下去了還沒切中，重新拋出同一題！
+      if (!ended && !waveLocked && fruits.length > 0 && !anyAlive) {
+        pops.push({ x: W / 2, y: H / 2, text: '🍉 再飛一次！', color: '#6ee7ff', alpha: 1 });
+        launchWave(true);
+      }
+
+      // 更新切半水果、果汁、浮動字
+      halves.forEach(h => {
+        h.x += h.vx * dt; h.y += h.vy * dt; h.vy += GRAVITY * 1.15 * dt;
+        h.rot += h.vrot * dt; h.alpha -= dt * 1.1;
+      });
+      halves = halves.filter(h => h.alpha > 0);
+
+      splashes.forEach(s => {
+        s.x += s.vx * dt; s.y += s.vy * dt; s.vy += GRAVITY * 0.8 * dt;
+        s.alpha -= dt * 1.5;
+      });
+      splashes = splashes.filter(s => s.alpha > 0);
+
+      pops.forEach(p => { p.y -= 45 * dt; p.alpha -= dt * 1.3; });
+      pops = pops.filter(p => p.alpha > 0);
+
+      trail = trail.filter(pt => now - pt.t < 150);
+
+      // 繪製畫面
+      drawBackground();
+      for (const f of fruits) if (!f.sliced && f.delay <= 0) drawFruit(f);
+      halves.forEach(drawHalf);
+      splashes.forEach(s => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, s.alpha);
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // 發光忍者刀光軌跡
+      if (trail.length >= 2) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (let i = 1; i < trail.length; i++) {
+          const ratio = i / trail.length;
+          ctx.beginPath();
+          ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+          ctx.lineTo(trail[i].x, trail[i].y);
+          ctx.strokeStyle = `rgba(110, 231, 255, ${ratio * 0.9})`;
+          ctx.lineWidth = ratio * 12;
+          ctx.stroke();
+          ctx.strokeStyle = `rgba(255, 255, 255, ${ratio})`;
+          ctx.lineWidth = ratio * 5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      pops.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.font = '900 28px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#1b2230';
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `水果忍者大勝利！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `切中 ${correct} / ${battle.bossMaxHp()} 題（切錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startFruitNinja
+      });
+    }
+
+    updateHud();
+    launchWave(false);
+    rafId = requestAnimationFrame(loop);
+
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $qBar,
+      $stage,
+      el('div', { class: 'ninja-tip' }, '⚔️ 用手指滑動（或直接點擊）砍掉寫著正確答案的水果！')
+    ], { title: `${App.levelTitle()}｜忍者切水果` });
+
+    App.onCleanup(() => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(nextWaveTimer);
+      clearTimeout(endTimer);
+      window.removeEventListener('pointerup', endPointer);
+      window.removeEventListener('pointercancel', endPointer);
+    });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
   App.games.snake = { start: startSnake };
   App.games.wordProblem = { start: startWordProblem };
+  App.games.fruitNinja = { start: startFruitNinja };
 })();
