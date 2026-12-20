@@ -198,10 +198,11 @@
   }
 
   /* ---------- 打怪闖關戰場元件 ---------- */
-  function createBattle({ heroMaxHp, bossMaxHp, atk, isEn = false, endlessBoss = false } = {}) {
+  function createBattle({ heroMaxHp, bossMaxHp, capBossHp, atk, isEn = false, endlessBoss = false } = {}) {
     let m = pickMonster();
     const hMax = heroMaxHp || m.heroHp;
     let bMax = bossMaxHp || m.hp;
+    if (capBossHp && bMax > capBossHp) bMax = capBossHp;
     let bAtk = atk || m.atk;
     let heroHp = hMax;
     let bossHp = bMax;
@@ -530,7 +531,8 @@
         card('blank', 'c-pink', '✏️', '成語填空', level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字'),
         level === 'g3'
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
-          : null
+          : null,
+        card('search', 'c-orange', '🔍', '成語方格尋寶', level === 'k' ? '10×10 帶注音，圈出藏起來的成語' : '20×20 漢字迷宮，圈出所有成語')
       ),
       el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : '🔤 English (Age 8)'),
       el('div', { class: 'menu-grid' },
