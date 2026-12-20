@@ -1,0 +1,203 @@
+/* 成語：看圖猜成語、成語填空 */
+(function () {
+  const { el, rand, shuffle, sample, rubyWord, rubyChar } = App;
+  const ROUND = 10;
+
+  function pool() {
+    const k = window.IDIOMS_K || [];
+    return App.state.level === 'k' ? k : k.concat(window.IDIOMS_G3 || []);
+  }
+
+  // 一輪共用流程：依序出 ROUND 題，最後顯示結果
+  function runRound({ name, questions, render, retry }) {
+    let idx = 0, correct = 0, timeoutId = null;
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
+      { title: `${App.levelTitle()}｜${name}` });
+    App.onCleanup(() => clearTimeout(timeoutId));
+
+    function updateHud() {
+      $progress.textContent = `📝 第 ${Math.min(idx + 1, questions.length)} / ${questions.length} 題`;
+      $score.textContent = `⭐ 答對 ${correct} 題`;
+    }
+
+    function show() {
+      clearTimeout(timeoutId);
+      if (idx >= questions.length) return finish();
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+      render(questions[idx], $body, (isRight, item) => {
+        if (isRight) correct++;
+        updateHud();
+        App.sfx(isRight ? 'good' : 'bad');
+        if (isRight) App.confetti(25);
+        App.speak(item.w + '。' + item.m);
+        const goNext = () => { idx++; show(); };
+        $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
+          isRight ? '🎉 答對了！' : '正確答案是：',
+          el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
+          el('span', { class: 'meaning' }, '意思：' + item.m),
+          el('div', { style: 'margin-top:12px' },
+            el('button', { class: 'pill-btn on', onclick: goNext }, '下一題 ▶'))));
+        timeoutId = setTimeout(goNext, isRight ? 3500 : 5000);
+      });
+    }
+
+    function finish() {
+      const c = App.cheer(correct / questions.length);
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `${questions.length} 題答對 ${correct} 題`,
+        retry
+      });
+    }
+
+    show();
+  }
+
+  /* ==================== 看圖猜成語 ==================== */
+  function startPicture() {
+    const all = pool();
+    const usable = all.filter(i => i.e || i.img);
+    // 大班優先出有插畫的題目
+    let questions;
+    if (App.state.level === 'k') {
+      const withImg = shuffle(usable.filter(i => i.img));
+      const rest = shuffle(usable.filter(i => !i.img));
+      questions = shuffle(withImg.slice(0, 7).concat(rest).slice(0, ROUND));
+    } else {
+      questions = sample(usable, ROUND);
+    }
+
+    runRound({
+      name: '看圖猜成語',
+      questions,
+      retry: startPicture,
+      render(item, $body, done) {
+        const others = sample(all.filter(i => i.w !== item.w), 3);
+        const options = shuffle([item, ...others]);
+
+        const pic = item.img
+          ? el('img', { class: 'illus', src: `img/${item.img}.jpg`, alt: '成語插畫' })
+          : el('div', { class: 'pic' }, item.e);
+        if (item.img) {
+          pic.addEventListener('error', () => pic.replaceWith(el('div', { class: 'pic' }, item.e)));
+        }
+
+        const readOptions = () =>
+          '這是哪一個成語？' + options.map((o, i) => `第${'一二三四'[i]}個，${o.w}`).join('。');
+
+        $body.appendChild(el('div', { class: 'question-card' },
+          App.speakBtn(readOptions),
+          el('div', { class: 'prompt' }, '這是哪一個成語？'), pic));
+
+        const $opts = el('div', { class: 'options' });
+        options.forEach(o => {
+          const btn = el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z));
+          btn.addEventListener('click', () => {
+            if ($opts.dataset.locked) return;
+            $opts.dataset.locked = '1';
+            [...$opts.children].forEach(b => (b.disabled = true));
+            const right = o.w === item.w;
+            btn.classList.add(right ? 'correct' : 'wrong');
+            if (!right) $opts.children[options.indexOf(item)].classList.add('correct');
+            done(right, item);
+          });
+          $opts.appendChild(btn);
+        });
+        $body.appendChild($opts);
+      }
+    });
+  }
+
+  /* ==================== 成語填空 ==================== */
+  function startBlank() {
+    const level = App.state.level;
+    const all = pool();
+    const questions = sample(all, ROUND);
+
+    runRound({
+      name: '成語填空',
+      questions,
+      retry: startBlank,
+      render(item, $body, done) {
+        const chars = [...item.w];
+        let b, options;
+
+        if (level === 'k') {
+          // 大班：缺的字配圖示，選項也有圖示
+          b = item.b;
+          const answer = { ch: chars[b], zy: item.z[b], emo: item.be };
+          const seen = new Set([answer.ch]);
+          const distract = [];
+          for (const o of shuffle(all)) {
+            const ch = o.w[o.b];
+            if (seen.has(ch) || o.be === answer.emo) continue;
+            seen.add(ch);
+            distract.push({ ch, zy: o.z[o.b], emo: o.be });
+            if (distract.length === 3) break;
+          }
+          options = shuffle([answer, ...distract]);
+        } else {
+          // 三年級：隨機挖一個字，干擾字取自其他成語
+          b = rand(0, 3);
+          const answer = { ch: chars[b], zy: item.z[b] };
+          const seen = new Set(chars); // 避免出現同一成語裡的字
+          const distract = [];
+          for (const o of shuffle(all)) {
+            const j = rand(0, 3);
+            const ch = o.w[j];
+            if (seen.has(ch)) continue;
+            seen.add(ch);
+            distract.push({ ch, zy: o.z[j] });
+            if (distract.length === 3) break;
+          }
+          options = shuffle([answer, ...distract]);
+        }
+
+        const boxes = chars.map((ch, i) =>
+          i === b
+            ? el('div', { class: 'ch blank' }, '？')
+            : el('div', { class: 'ch' }, rubyChar(ch, item.z[i])));
+
+        const card = el('div', { class: 'question-card' },
+          App.speakBtn(() => (level === 'k' ? item.w : '提示：' + item.m)),
+          el('div', { class: 'prompt' }, level === 'k' ? '聽一聽 🔊，缺了哪一個字？' : '缺了哪一個字？'),
+          el('div', { class: 'idiom-line' }, boxes),
+          level === 'g3' ? el('div', { class: 'prompt', style: 'margin-top:14px' }, '💡 ' + item.m) : null);
+        $body.appendChild(card);
+
+        const $opts = el('div', { class: 'options' });
+        options.forEach(o => {
+          const btn = el('button', { class: 'opt' },
+            o.emo ? el('span', { class: 'opt-emoji' }, o.emo) : null,
+            rubyChar(o.ch, o.zy));
+          btn.addEventListener('click', () => {
+            if ($opts.dataset.locked) return;
+            $opts.dataset.locked = '1';
+            [...$opts.children].forEach(x => (x.disabled = true));
+            const right = o.ch === chars[b];
+            btn.classList.add(right ? 'correct' : 'wrong');
+            if (!right) $opts.children[options.findIndex(x => x.ch === chars[b])].classList.add('correct');
+            const box = boxes[b];
+            box.className = 'ch filled';
+            box.innerHTML = '';
+            box.appendChild(rubyChar(chars[b], item.z[b]));
+            done(right, item);
+          });
+          $opts.appendChild(btn);
+        });
+        $body.appendChild($opts);
+
+        if (level === 'k') setTimeout(() => App.speak(item.w), 300);
+      }
+    });
+  }
+
+  App.games.picture = { start: startPicture };
+  App.games.blank = { start: startBlank };
+})();
