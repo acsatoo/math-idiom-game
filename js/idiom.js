@@ -288,7 +288,62 @@
     });
   }
 
+  /* ==================== 句子填成語（三年級） ==================== */
+  function startContext() {
+    const all = pool();
+    const byWord = new Map(all.map(i => [i.w, i]));
+    const usable = (window.IDIOM_SENTENCES || [])
+      .map(row => {
+        const base = byWord.get(row.w);
+        return base ? { ...base, s: row.s } : null;
+      })
+      .filter(Boolean);
+    const questions = sample(usable, Math.min(ROUND, usable.length));
+
+    runRound({
+      name: '句子填成語',
+      questions,
+      retry: startContext,
+      speakOnDone: false,
+      delayMs: 2000,
+      render(item, $body, done) {
+        const others = sample(all.filter(i => i.w !== item.w), 3);
+        const options = shuffle([item, ...others]);
+
+        const parts = item.s.split('____');
+        const $blank = el('span', { class: 'sentence-blank' }, '＿＿＿＿');
+        const $sentence = el('div', { class: 'sentence-q' },
+          parts[0], $blank, parts.slice(1).join('____'));
+
+        $body.appendChild(el('div', { class: 'question-card' },
+          App.speakBtn(() => item.s.replace('____', '，什麼，')),
+          el('div', { class: 'prompt' }, '空格處應該填哪一個成語？'),
+          $sentence));
+
+        const $opts = el('div', { class: 'options' });
+        options.forEach(o => {
+          const btn = el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z));
+          btn.addEventListener('click', () => {
+            if ($opts.dataset.locked) return;
+            $opts.dataset.locked = '1';
+            [...$opts.children].forEach(b => (b.disabled = true));
+            const right = o.w === item.w;
+            btn.classList.add(right ? 'correct' : 'wrong');
+            if (!right) $opts.children[options.indexOf(item)].classList.add('correct');
+            $blank.classList.add('filled');
+            $blank.innerHTML = '';
+            $blank.appendChild(rubyWord(item.w, item.z));
+            done(right, item);
+          });
+          $opts.appendChild(btn);
+        });
+        $body.appendChild($opts);
+      }
+    });
+  }
+
   App.games.picture = { start: startPicture };
   App.games.meaning = { start: startMeaning };
   App.games.blank = { start: startBlank };
+  App.games.context = { start: startContext };
 })();
