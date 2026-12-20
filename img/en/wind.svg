@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5faf5"/>
+  <!-- Swirling wind ribbons -->
+  <path d="M 28 76 L 116 76 C 134 76 138 50 120 48 C 106 46 102 60 114 64" fill="none" stroke="#62d6f5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 28 76 L 116 76 C 134 76 138 50 120 48 C 106 46 102 60 114 64" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 106 L 146 106 C 166 106 168 78 150 76 C 136 74 134 88 144 92" fill="none" stroke="#8ce5ff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 24 106 L 146 106 C 166 106 168 78 150 76 C 136 74 134 88 144 92" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 134 L 122 134 C 142 134 144 160 126 162 C 112 164 108 150 120 146" fill="none" stroke="#62d6f5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 38 134 L 122 134 C 142 134 144 160 126 162 C 112 164 108 150 120 146" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Breeze speed lines -->
+  <line x1="36" y1="54" x2="74" y2="54" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="156" x2="92" y2="156" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blowing colorful leaves -->
+  <path d="M 76 42 C 84 32 98 34 98 46 C 88 52 78 48 76 42 Z" fill="#5ce06b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 154 128 C 164 118 176 122 174 134 C 164 138 156 134 154 128 Z" fill="#ff8f40" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 124 C 46 114 60 116 58 128 C 48 134 40 130 38 124 Z" fill="#ffd93b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 140 50 C 148 40 162 42 160 54 C 150 58 142 54 140 50 Z" fill="#ff6b86" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

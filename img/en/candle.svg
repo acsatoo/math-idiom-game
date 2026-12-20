@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebe6ff"/>
+  <ellipse cx="100" cy="172" rx="56" ry="9" fill="#d5ccf5"/>
+  <!-- Soft Flame Glow -->
+  <circle cx="100" cy="54" r="30" fill="#fff3b0" opacity="0.7"/>
+  <!-- Holder Finger Loop & Saucer -->
+  <path d="M144 148 C162 148 162 164 142 164" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M144 148 C162 148 162 164 142 164" fill="none" stroke="#ffd95a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="160" rx="52" ry="12" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Candle Pillar -->
+  <rect x="72" y="80" width="56" height="80" rx="8" fill="#ff858d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Melted Wax Drips -->
+  <path d="M72 86 C72 78 128 78 128 86 V98 C128 106 120 106 120 98 V92 C120 88 112 88 112 94 V108 C112 116 102 116 102 108 V92 C102 88 92 88 92 94 V102 C92 108 82 108 82 102 V92 C82 88 72 88 72 94 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wick & Flame -->
+  <line x1="100" y1="68" x2="100" y2="80" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 28 C114 44 116 66 100 68 C84 66 86 44 100 28 Z" fill="#ff9f43" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 42 C108 52 108 64 100 65 C92 64 92 52 100 42 Z" fill="#ffe66d"/>
+  <!-- Light Rays -->
+  <line x1="62" y1="50" x2="52" y2="46" stroke="#f7b731" stroke-width="4" stroke-linecap="round"/>
+  <line x1="138" y1="50" x2="148" y2="46" stroke="#f7b731" stroke-width="4" stroke-linecap="round"/>
+</svg>

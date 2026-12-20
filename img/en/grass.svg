@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f6ff"/>
+  <!-- Ground hill -->
+  <path d="M 28 168 Q 100 150 172 168 L 172 178 Q 100 184 28 178 Z" fill="#8b5e3c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back dark green blades -->
+  <path d="M 54 166 Q 36 108 32 76 Q 54 106 68 164 Z" fill="#2ea847" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 164 Q 72 86 80 46 Q 98 92 104 164 Z" fill="#2ea847" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 164 Q 134 90 144 54 Q 146 106 138 164 Z" fill="#2ea847" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 166 Q 162 118 172 88 Q 166 130 154 168 Z" fill="#2ea847" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front bright green blades -->
+  <path d="M 44 170 Q 48 124 60 96 Q 62 132 64 170 Z" fill="#5ce06b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 170 Q 74 104 62 64 Q 88 100 92 170 Z" fill="#70eb7e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 170 Q 104 98 118 52 Q 116 112 114 170 Z" fill="#5ce06b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 170 Q 126 118 120 82 Q 138 116 136 170 Z" fill="#70eb7e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 170 Q 146 128 162 104 Q 154 140 152 170 Z" fill="#5ce06b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny daisies peeking from grass -->
+  <circle cx="52" cy="140" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="140" r="2.5" fill="#ffd93b"/>
+  <circle cx="146" cy="134" r="6.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="134" r="2.5" fill="#ffd93b"/>
+  <!-- Floating butterfly/sparkle -->
+  <circle cx="102" cy="34" r="3.5" fill="#ffd93b"/>
+</svg>

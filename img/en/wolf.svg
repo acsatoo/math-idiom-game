@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6eeff"/>
+  <!-- crescent moon & stars -->
+  <path d="M156 26 A14 14 0 1 0 172 44 A11 11 0 1 1 156 26 Z" fill="#ffe169" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="36" r="3" fill="#ffe169"/>
+  <circle cx="170" cy="68" r="2.5" fill="#ffe169"/>
+  <ellipse cx="100" cy="176" rx="60" ry="10" fill="#c7d6f5"/>
+  <!-- bushy tail -->
+  <path d="M126 146 Q172 138 166 102 Q146 96 130 124 Z" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 118 Q168 106 162 98 Q148 100 144 114 Z" fill="#eef2f8"/>
+  <!-- body -->
+  <ellipse cx="94" cy="138" rx="34" ry="30" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- chest ruff -->
+  <path d="M70 118 L80 132 L94 124 L108 132 L118 118 Z" fill="#eef2f8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- paws -->
+  <rect x="74" y="148" width="12" height="26" rx="5" fill="#9fb0c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="148" width="12" height="26" rx="5" fill="#9fb0c7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- pointed ears -->
+  <polygon points="60,64 52,26 84,46" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="128,64 136,26 104,46" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="62,56 58,34 77,46" fill="#d3dbe6"/>
+  <polygon points="126,56 130,34 111,46" fill="#d3dbe6"/>
+  <!-- head -->
+  <ellipse cx="94" cy="76" rx="40" ry="32" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lighter wolf mask & muzzle -->
+  <path d="M56 80 Q74 74 94 86 Q114 74 132 80 Q126 106 94 108 Q62 106 56 80 Z" fill="#eef2f8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="76" cy="68" r="4.5" fill="#3b2f4a"/>
+  <circle cx="112" cy="68" r="4.5" fill="#3b2f4a"/>
+  <circle cx="77.5" cy="66.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="66.5" r="1.6" fill="#ffffff"/>
+  <!-- eyebrows -->
+  <path d="M68 60 Q76 57 82 61" fill="none" stroke="#eef2f8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 60 Q112 57 106 61" fill="none" stroke="#eef2f8" stroke-width="3" stroke-linecap="round"/>
+  <!-- nose & smile -->
+  <ellipse cx="94" cy="88" rx="6.5" ry="4.5" fill="#3b2f4a"/>
+  <path d="M86 96 Q94 102 102 96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

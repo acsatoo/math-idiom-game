@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e0"/>
+  <ellipse cx="100" cy="174" rx="50" ry="8" fill="#f0e2be"/>
+  <!-- Towel Bar & Brackets -->
+  <rect x="26" y="42" width="148" height="10" rx="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="47" r="9" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="168" cy="47" r="9" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back Towel Layer -->
+  <path d="M58 50 H144 V162 H58 Z" fill="#e6644c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back Fringe -->
+  <line x1="64" y1="162" x2="64" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78" y1="162" x2="78" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="162" x2="92" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="162" x2="108" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="122" y1="162" x2="122" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="136" y1="162" x2="136" y2="170" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front Draped Towel -->
+  <path d="M54 44 C54 36 62 34 100 34 C138 34 146 36 146 44 V136 H54 Z" fill="#ff836b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stripes -->
+  <rect x="56" y="106" width="88" height="10" fill="#fffdf7"/>
+  <rect x="56" y="122" width="88" height="6" fill="#ffd95a"/>
+  <!-- Soft Fold Lines -->
+  <line x1="78" y1="54" x2="78" y2="96" stroke="#ff9f8c" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="54" x2="120" y2="96" stroke="#ff9f8c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Front Fringe -->
+  <line x1="62" y1="136" x2="62" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78" y1="136" x2="78" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="136" x2="94" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="136" x2="110" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="126" y1="136" x2="126" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="140" y1="136" x2="140" y2="145" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

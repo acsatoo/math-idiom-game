@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede8ff"/>
+  <!-- Branch & leaves -->
+  <path d="M 28 168 Q 100 156 172 166" fill="none" stroke="#8d5524" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 28 168 Q 100 156 172 166" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 152 162 Q 168 144 176 154 Q 168 166 152 162 Z" fill="#52c46b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ear tufts -->
+  <polygon points="62,62 52,32 82,48" fill="#8b5a8e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="138,62 148,32 118,48" fill="#8b5a8e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Folded wings -->
+  <ellipse cx="56" cy="118" rx="16" ry="32" transform="rotate(14 56 118)" fill="#6e4273" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="118" rx="16" ry="32" transform="rotate(-14 144 118)" fill="#6e4273" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump owl body -->
+  <ellipse cx="100" cy="106" rx="46" ry="52" fill="#8b5a8e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Belly patch & feather arcs -->
+  <ellipse cx="100" cy="126" rx="28" ry="26" fill="#f5e6ff"/>
+  <path d="M 84 118 Q 90 124 96 118 M 104 118 Q 110 124 116 118 M 92 132 Q 100 138 108 132" fill="none" stroke="#8b5a8e" stroke-width="3" stroke-linecap="round"/>
+  <!-- Big round facial discs -->
+  <circle cx="80" cy="78" r="21" fill="#fff7e6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="78" r="21" fill="#fff7e6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden-ringed eyes -->
+  <circle cx="80" cy="78" r="11" fill="#ffb703"/>
+  <circle cx="120" cy="78" r="11" fill="#ffb703"/>
+  <circle cx="80" cy="78" r="6.5" fill="#3b2f4a"/>
+  <circle cx="78" cy="76" r="2.3" fill="#ffffff"/>
+  <circle cx="120" cy="78" r="6.5" fill="#3b2f4a"/>
+  <circle cx="118" cy="76" r="2.3" fill="#ffffff"/>
+  <!-- Orange beak -->
+  <polygon points="94,86 106,86 100,98" fill="#ff8c24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Talons on branch -->
+  <path d="M 80 154 L 80 164 M 86 154 L 86 164 M 114 154 L 114 164 M 120 154 L 120 164" fill="none" stroke="#ff8c24" stroke-width="5" stroke-linecap="round"/>
+</svg>

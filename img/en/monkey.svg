@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f7f0"/>
+  <!-- Curly tail -->
+  <path d="M 134 156 Q 174 154 172 120 Q 170 98 154 102 Q 144 105 150 116" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 134 156 Q 174 154 172 120 Q 170 98 154 102 Q 144 105 150 116" fill="none" stroke="#8d5524" stroke-width="7" stroke-linecap="round"/>
+  <!-- Big ears -->
+  <circle cx="52" cy="80" r="17" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="80" r="10" fill="#f1c27d"/>
+  <circle cx="148" cy="80" r="17" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="80" r="10" fill="#f1c27d"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="146" rx="35" ry="33" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="149" rx="21" ry="22" fill="#f1c27d"/>
+  <!-- Hair tuft -->
+  <path d="M 94 46 Q 100 32 108 42 Q 114 34 112 48" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="82" r="39" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heart-shaped tan face mask -->
+  <path d="M 100 66 C 85 52, 65 66, 70 84 C 68 104, 86 116, 100 116 C 114 116, 132 104, 130 84 C 135 66, 115 52, 100 66 Z" fill="#f1c27d"/>
+  <!-- Eyes -->
+  <circle cx="84" cy="78" r="6" fill="#3b2f4a"/>
+  <circle cx="82" cy="76" r="2.2" fill="#ffffff"/>
+  <circle cx="116" cy="78" r="6" fill="#3b2f4a"/>
+  <circle cx="114" cy="76" r="2.2" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="75" cy="92" rx="6.5" ry="4" fill="#ff85a1" opacity="0.7"/>
+  <ellipse cx="125" cy="92" rx="6.5" ry="4" fill="#ff85a1" opacity="0.7"/>
+  <!-- Nostrils & wide happy smile -->
+  <circle cx="95" cy="91" r="2.3" fill="#3b2f4a"/>
+  <circle cx="105" cy="91" r="2.3" fill="#3b2f4a"/>
+  <path d="M 85 100 Q 100 113 115 100" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Banana held in hand -->
+  <path d="M 52 124 Q 36 146 58 164 Q 52 146 60 128 Z" fill="#ffe14d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hands & feet -->
+  <circle cx="62" cy="144" r="10" fill="#f1c27d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="144" r="10" fill="#f1c27d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="80" cy="175" rx="13" ry="8" fill="#f1c27d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="175" rx="13" ry="8" fill="#f1c27d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

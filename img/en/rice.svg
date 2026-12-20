@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E8F4F8"/>
+
+  <ellipse cx="100" cy="162" rx="56" ry="10" fill="#CBE0E8"/>
+  <!-- Fluffy mound of white rice -->
+  <path d="M 44 104 C 44 58, 156 58, 156 104 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rice fluff puffs/grains -->
+  <path d="M 62 90 Q 72 82 82 90" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 94 78 Q 104 70 114 78" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 116 92 Q 126 84 136 92" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="82" cy="70" rx="4" ry="2.5" transform="rotate(-20 82 70)" fill="#E2E8F0"/>
+  <ellipse cx="102" cy="92" rx="4.5" ry="2.5" transform="rotate(15 102 92)" fill="#E2E8F0"/>
+  <ellipse cx="122" cy="76" rx="4" ry="2.5" transform="rotate(30 122 76)" fill="#E2E8F0"/>
+  <!-- Chopsticks resting -->
+  <line x1="68" y1="68" x2="162" y2="38" stroke="#A65E38" stroke-width="6" stroke-linecap="round"/>
+  <line x1="68" y1="68" x2="162" y2="38" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="74" y1="76" x2="168" y2="54" stroke="#8C4A27" stroke-width="6" stroke-linecap="round"/>
+  <line x1="74" y1="76" x2="168" y2="54" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Blue ceramic bowl -->
+  <path d="M 38 102 L 162 102 C 160 142, 134 154, 100 154 C 66 154, 40 142, 38 102 Z" fill="#4EA8DE" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="152" width="36" height="9" rx="3" fill="#3A86B8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute bowl wave band -->
+  <path d="M 44 118 Q 58 112 72 118 T 100 118 T 128 118 T 156 118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

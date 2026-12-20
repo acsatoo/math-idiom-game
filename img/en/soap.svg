@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffedf3"/>
+  <ellipse cx="100" cy="158" rx="64" ry="11" fill="#f5d2de"/>
+  <!-- Soap Dish -->
+  <ellipse cx="100" cy="140" rx="64" ry="18" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soap Bar -->
+  <path d="M44 106 C44 86 64 78 100 78 C136 78 156 86 156 106 V124 C156 138 136 144 100 144 C64 144 44 138 44 124 Z" fill="#ff85a2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="102" rx="54" ry="22" fill="#ffa6bc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="102" rx="36" ry="12" fill="#ff85a2" stroke="#ff668a" stroke-width="3"/>
+  <!-- Glossy Highlight -->
+  <path d="M62 92 C70 86 82 84 94 84" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Floating Soap Bubbles -->
+  <circle cx="52" cy="62" r="14" fill="#d9f4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 58 C46 53 50 51 54 52" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="144" cy="54" r="17" fill="#d9f4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 49 C137 44 141 41 146 42" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="102" cy="46" r="10" fill="#d9f4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="84" r="8" fill="#d9f4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="88" r="7" fill="#d9f4ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

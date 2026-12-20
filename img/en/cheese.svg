@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFF6CC"/>
+
+  <ellipse cx="100" cy="158" rx="66" ry="11" fill="#EADCA6"/>
+  <!-- Cheese wedge top face -->
+  <polygon points="34,94 128,54 166,86 34,94" fill="#FFE066" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheese wedge front face -->
+  <path d="M 34 94 L 166 86 L 166 144 L 34 144 Z" fill="#FFC300" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swiss cheese holes -->
+  <circle cx="72" cy="118" r="11" fill="#E09F00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="108" r="14" fill="#E09F00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="126" r="9" fill="#E09F00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="132" r="6" fill="#E09F00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="76" rx="10" ry="5" fill="#E6AE00" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small cheese cube in front -->
+  <polygon points="122,140 146,134 158,144 134,150" fill="#FFE066" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="122,140 134,150 134,164 122,154" fill="#FFC300" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="134,150 158,144 158,158 134,164" fill="#F0B400" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

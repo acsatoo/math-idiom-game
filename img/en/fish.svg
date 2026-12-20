@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#daf2ff"/>
+  <!-- Cute bubbles -->
+  <circle cx="34" cy="78" r="8" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="56" r="5.5" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="39" r="4" fill="#ffffff" opacity="0.85" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top dorsal & bottom fins -->
+  <path d="M 86 64 Q 108 38 128 66 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 140 Q 108 164 122 138 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fanned tail fin -->
+  <path d="M 136 102 L 172 72 Q 178 102 172 132 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump fish body -->
+  <ellipse cx="98" cy="102" rx="48" ry="38" fill="#ff784f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clownfish white stripe -->
+  <path d="M 102 64 Q 116 102 102 140 L 116 138 Q 128 102 116 66 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side pectoral fin -->
+  <path d="M 94 110 Q 114 102 116 118 Q 102 128 94 110 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & smile -->
+  <circle cx="72" cy="94" r="7" fill="#3b2f4a"/>
+  <circle cx="70" cy="92" r="2.5" fill="#ffffff"/>
+  <ellipse cx="76" cy="109" rx="6.5" ry="4" fill="#ff4d6d" opacity="0.5"/>
+  <path d="M 52 108 Q 60 116 68 110" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

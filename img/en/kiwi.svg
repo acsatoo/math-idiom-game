@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2e2"/>
+  <ellipse cx="100" cy="172" rx="60" ry="10" fill="#edd6bc"/>
+  <ellipse cx="72" cy="96" rx="42" ry="48" transform="rotate(-18 72 96)" fill="#a67c52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 72 C52 64, 62 60, 72 60" fill="none" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="48" y1="90" x2="54" y2="88" stroke="#6f4e37" stroke-width="3" stroke-linecap="round"/>
+  <line x1="56" y1="108" x2="62" y2="106" stroke="#6f4e37" stroke-width="3" stroke-linecap="round"/>
+  <line x1="76" y1="74" x2="82" y2="72" stroke="#6f4e37" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="122" cy="122" r="46" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="122" r="40" fill="#78e08f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="122" r="16" fill="#e6f9c5"/>
+  <path d="M122 106 L126 116 L136 112 L130 122 L138 128 L128 130 L132 138 L122 134 L112 138 L116 130 L106 128 L114 122 L108 112 L118 116 Z" fill="#f7ffe0"/>
+  <ellipse cx="122" cy="98" rx="2.5" ry="4.5" fill="#3b2f4a"/>
+  <ellipse cx="136" cy="104" rx="2.5" ry="4.5" transform="rotate(40 136 104)" fill="#3b2f4a"/>
+  <ellipse cx="144" cy="118" rx="2.5" ry="4.5" transform="rotate(80 144 118)" fill="#3b2f4a"/>
+  <ellipse cx="140" cy="134" rx="2.5" ry="4.5" transform="rotate(125 140 134)" fill="#3b2f4a"/>
+  <ellipse cx="126" cy="144" rx="2.5" ry="4.5" transform="rotate(170 126 144)" fill="#3b2f4a"/>
+  <ellipse cx="110" cy="140" rx="2.5" ry="4.5" transform="rotate(-135 110 140)" fill="#3b2f4a"/>
+  <ellipse cx="100" cy="126" rx="2.5" ry="4.5" transform="rotate(-90 100 126)" fill="#3b2f4a"/>
+  <ellipse cx="106" cy="108" rx="2.5" ry="4.5" transform="rotate(-45 106 108)" fill="#3b2f4a"/>
+</svg>

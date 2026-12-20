@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E8F5E9"/>
+
+  <ellipse cx="100" cy="162" rx="64" ry="10" fill="#CDE5CF"/>
+  <!-- Candy 1 (bottom left, pink striped) -->
+  <g transform="translate(76, 118) rotate(-22)">
+    <polygon points="-24,0 -44,-16 -44,16" fill="#FF85A1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="24,0 44,-16 44,16" fill="#FF85A1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="-20" width="52" height="40" rx="20" fill="#FF5C8A" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -10 -19 L -10 19 M 6 -20 L 6 20" stroke="#FFF0F5" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="-6" cy="-9" rx="10" ry="4" fill="#FFFFFF" opacity="0.45"/>
+  </g>
+  <!-- Candy 2 (top right, sunny yellow/orange) -->
+  <g transform="translate(124, 78) rotate(24)">
+    <polygon points="-22,0 -40,-14 -40,14" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="22,0 40,-14 40,14" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-24" y="-18" width="48" height="36" rx="18" fill="#FF9F1C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-4" r="4" fill="#FFF3B0"/>
+    <circle cx="8" cy="4" r="4" fill="#FFF3B0"/>
+    <circle cx="4" cy="-8" r="3" fill="#FFF3B0"/>
+    <ellipse cx="-4" cy="-8" rx="9" ry="3.5" fill="#FFFFFF" opacity="0.45"/>
+  </g>
+  <!-- Little round mint drop -->
+  <circle cx="136" cy="140" r="14" fill="#70D6FF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 129 133 A 9 9 0 0 1 141 131" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="52" cy="64" r="11" fill="#C77DFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 47 59 A 6 6 0 0 1 55 57" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

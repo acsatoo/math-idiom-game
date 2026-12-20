@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9ff"/>
+  <!-- Background sparkles -->
+  <circle cx="34" cy="40" r="5" fill="#c7ebff"/>
+  <circle cx="166" cy="40" r="5" fill="#c7ebff"/>
+  <circle cx="34" cy="158" r="4" fill="#c7ebff"/>
+  <circle cx="166" cy="158" r="4" fill="#c7ebff"/>
+  <!-- Friendly arched eyebrow -->
+  <path d="M44,54 Q100,30 156,54" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Eyelashes -->
+  <line x1="50" y1="84" x2="38" y2="68" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="72" x2="68" y2="54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="68" x2="100" y2="48" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="126" y1="72" x2="132" y2="54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="84" x2="162" y2="68" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White sclera almond shape -->
+  <path d="M24,106 Q100,44 176,106 Q100,168 24,106 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright blue/teal iris -->
+  <circle cx="100" cy="106" r="34" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Darker inner iris ring -->
+  <circle cx="100" cy="106" r="26" fill="#4895ef"/>
+  <!-- Pupil -->
+  <circle cx="100" cy="106" r="14" fill="#3b2f4a"/>
+  <!-- Glossy catchlights -->
+  <circle cx="88" cy="94" r="7" fill="#ffffff"/>
+  <circle cx="112" cy="116" r="3.5" fill="#ffffff"/>
+
+</svg>

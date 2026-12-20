@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f5"/>
+  <!-- giant fanned tail feathers -->
+  <circle cx="100" cy="108" r="76" fill="#2cb67d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- fan rays & eye-spots -->
+  <circle cx="42" cy="96" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="96" r="6" fill="#2454a6"/>
+  <circle cx="56" cy="64" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="64" r="6" fill="#2454a6"/>
+  <circle cx="80" cy="44" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="44" r="6" fill="#2454a6"/>
+  <circle cx="120" cy="44" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="44" r="6" fill="#2454a6"/>
+  <circle cx="144" cy="64" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="64" r="6" fill="#2454a6"/>
+  <circle cx="158" cy="96" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="96" r="6" fill="#2454a6"/>
+  <!-- feet -->
+  <path d="M88 158 L88 174 M82 174 L94 174" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 158 L112 174 M106 174 L118 174" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/>
+  <!-- crown crest -->
+  <line x1="100" y1="74" x2="92" y2="58" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="74" x2="100" y2="56" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="74" x2="108" y2="58" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="57" r="3.5" fill="#ffd166"/>
+  <circle cx="100" cy="55" r="3.5" fill="#ffd166"/>
+  <circle cx="108" cy="57" r="3.5" fill="#ffd166"/>
+  <!-- royal-blue body & neck -->
+  <ellipse cx="100" cy="134" rx="28" ry="30" fill="#2b6cb0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="138" rx="18" ry="18" fill="#4299e1"/>
+  <circle cx="100" cy="92" r="20" fill="#2b6cb0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes, cheeks & beak -->
+  <circle cx="92" cy="89" r="3.5" fill="#ffffff"/>
+  <circle cx="108" cy="89" r="3.5" fill="#ffffff"/>
+  <circle cx="92" cy="89" r="2" fill="#3b2f4a"/>
+  <circle cx="108" cy="89" r="2" fill="#3b2f4a"/>
+  <ellipse cx="86" cy="96" rx="4" ry="2.2" fill="#ff9bb3"/>
+  <ellipse cx="114" cy="96" rx="4" ry="2.2" fill="#ff9bb3"/>
+  <polygon points="95,95 105,95 100,104" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

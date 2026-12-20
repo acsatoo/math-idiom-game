@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef8e4"/>
+  <!-- Stem -->
+  <path d="M 42 158 Q 56 144 68 132" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 42 158 Q 56 144 68 132" fill="none" stroke="#68d149" stroke-width="4" stroke-linecap="round"/>
+  <!-- Leaf main body -->
+  <path d="M 62 138 C 46 92 78 40 156 38 C 154 114 106 154 62 138 Z" fill="#4cd964" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lighter top half shading -->
+  <path d="M 62 138 C 48 92 80 42 156 38 C 120 74 90 108 62 138 Z" fill="#7be874" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Midrib and veins -->
+  <path d="M 62 138 Q 104 94 146 48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 118 L 76 92" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 98 L 96 72" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 78 L 118 56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 110 L 112 112" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 90 L 130 90" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute ladybug on leaf -->
+  <circle cx="110" cy="64" r="10" fill="#ff4757" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 113 55 C 118 56 121 61 119 66 L 110 55 Z" fill="#3b2f4a"/>
+  <circle cx="106" cy="64" r="1.8" fill="#3b2f4a"/>
+  <circle cx="111" cy="69" r="1.8" fill="#3b2f4a"/>
+  <!-- Dewdrops -->
+  <circle cx="80" cy="80" r="4.5" fill="#bdf0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="79" cy="79" r="1.2" fill="#ffffff"/>
+  <circle cx="122" cy="112" r="3.5" fill="#bdf0ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

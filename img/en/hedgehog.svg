@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe8ef"/>
+  <ellipse cx="100" cy="168" rx="64" ry="10" fill="#f5c6d4"/>
+  <!-- spiky/scalloped brown quill shell -->
+  <path d="M40 138 L30 120 L46 108 L40 88 L60 82 L64 60 L86 64 L98 46 L114 62 L134 54 L138 76 L158 78 L152 98 L168 112 L156 130 L160 144 Z" fill="#8f5b3c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cream body & face -->
+  <ellipse cx="92" cy="128" rx="52" ry="32" fill="#ffe4c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- inner quill curve overlapping top -->
+  <path d="M44 120 Q60 74 114 78 Q154 84 156 128 Q128 114 102 126 Q72 118 44 120 Z" fill="#8f5b3c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cute face details on left side -->
+  <circle cx="64" cy="122" r="4.5" fill="#3b2f4a"/>
+  <circle cx="65.5" cy="120.5" r="1.6" fill="#ffffff"/>
+  <circle cx="88" cy="122" r="4.5" fill="#3b2f4a"/>
+  <circle cx="89.5" cy="120.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="76" cy="130" rx="5" ry="3" fill="#ff9bb3" opacity="0.8"/>
+  <!-- dark button nose on snout -->
+  <circle cx="41" cy="130" r="5" fill="#3b2f4a"/>
+  <path d="M48 138 Q56 144 64 138" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tiny ear -->
+  <circle cx="96" cy="108" r="8" fill="#ffe4c4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="108" r="4" fill="#ffb3c6"/>
+  <!-- little feet -->
+  <ellipse cx="64" cy="158" rx="10" ry="6" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="160" rx="10" ry="6" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="158" rx="10" ry="6" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

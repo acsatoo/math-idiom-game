@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffecf0"/>
+  <ellipse cx="100" cy="166" rx="56" ry="9" fill="#f5d2da"/>
+  <g transform="rotate(38 100 100)">
+    <!-- Handle -->
+    <path d="M92 86 L90 162 C90 172 110 172 110 162 L108 86 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Collar -->
+    <rect x="89" y="81" width="22" height="10" rx="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Spoon Head -->
+    <ellipse cx="100" cy="54" rx="26" ry="34" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="55" rx="17" ry="23" fill="#cbd5e1"/>
+    <!-- Shine Highlights -->
+    <path d="M84 44 C82 54 84 64 90 70" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="154" r="4" fill="#fffdf7"/>
+    <circle cx="100" cy="102" r="3" fill="#fffdf7"/>
+    <line x1="100" y1="112" x2="100" y2="142" stroke="#a6dbff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Cute Sparkles -->
+  <path d="M52 54 L55 47 L58 54 L65 57 L58 60 L55 67 L52 60 L45 57 Z" fill="#ffd95a"/>
+  <circle cx="154" cy="134" r="4" fill="#ff8fa3"/>
+  <circle cx="48" cy="136" r="3.5" fill="#6ec6ff"/>
+</svg>

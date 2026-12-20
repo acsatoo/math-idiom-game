@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f5ff"/>
+  <!-- Tufted tail -->
+  <path d="M 134 156 Q 170 156 170 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="170" cy="117" rx="9" ry="11" transform="rotate(15 170 117)" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="148" rx="37" ry="31" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="153" rx="20" ry="18" fill="#ffe699"/>
+  <!-- Fluffy scalloped mane -->
+  <circle cx="100" cy="40" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="71" cy="48" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="129" cy="48" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="72" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="72" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="100" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="100" r="18" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="118" r="17" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="118" r="17" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="122" r="17" fill="#d96b27" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="82" r="42" fill="#d96b27"/>
+  <!-- Ears -->
+  <circle cx="67" cy="54" r="10" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="54" r="10" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Face -->
+  <circle cx="100" cy="82" r="35" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="94" rx="18" ry="13" fill="#ffe699"/>
+  <!-- Eyes -->
+  <circle cx="85" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="83" cy="74" r="2.1" fill="#ffffff"/>
+  <circle cx="115" cy="76" r="5.8" fill="#3b2f4a"/>
+  <circle cx="113" cy="74" r="2.1" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="74" cy="89" rx="6" ry="4" fill="#ff85a1" opacity="0.65"/>
+  <ellipse cx="126" cy="89" rx="6" ry="4" fill="#ff85a1" opacity="0.65"/>
+  <!-- Nose & smile -->
+  <polygon points="93,87 107,87 100,95" fill="#3b2f4a"/>
+  <path d="M 90 98 Q 95 104 100 97 Q 105 104 110 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paws -->
+  <ellipse cx="79" cy="173" rx="13" ry="9" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="121" cy="173" rx="13" ry="9" fill="#f7b733" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeae6"/>
+  <rect x="14" y="150" width="172" height="24" rx="10" fill="#9fb0c0" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M138 56 Q142 46 148 46 Q154 46 156 56 Z" fill="#54a0ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="147" y1="36" x2="147" y2="42" stroke="#ffd147" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="133" y1="44" x2="138" y2="48" stroke="#ffd147" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="161" y1="44" x2="156" y2="48" stroke="#ffd147" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="26" y="64" width="102" height="16" rx="4" fill="#ffd147" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="42" y1="64" x2="42" y2="80" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="62" y1="64" x2="62" y2="80" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="82" y1="64" x2="82" y2="80" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="102" y1="64" x2="102" y2="80" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M24 80 L122 80 L122 60 L152 60 Q162 60 166 72 L176 98 L176 138 Q176 144 168 144 L30 144 Q24 144 24 138 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M130 68 L152 68 Q156 68 159 74 L165 94 L130 94 Z" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="34" y="92" width="44" height="36" rx="5" fill="#dfe4ea" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="36" y1="104" x2="76" y2="104" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="36" y1="116" x2="76" y2="116" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="86" y1="112" x2="122" y2="112" stroke="#ffd147" stroke-width="6" stroke-linecap="round"/>
+  <rect x="166" y="114" width="12" height="12" rx="4" fill="#fff07c" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="56" cy="144" r="18" fill="#4e465c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="56" cy="144" r="7" fill="#e8edf2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="144" r="18" fill="#4e465c" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="144" cy="144" r="7" fill="#e8edf2" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

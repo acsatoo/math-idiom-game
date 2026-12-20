@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f6ff"/>
+  <!-- Background dots -->
+  <circle cx="34" cy="44" r="5" fill="#c2e4fa"/>
+  <circle cx="166" cy="48" r="5" fill="#c2e4fa"/>
+  <ellipse cx="100" cy="160" rx="74" ry="11" fill="#cce5f6"/>
+  <!-- Back shoe (slightly higher/behind) -->
+  <g transform="translate(-14,-24)">
+    <path d="M50,102 L68,78 L98,96 C122,102 142,108 144,124 L48,124 Z" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M124,104 C138,108 144,116 144,124 L118,124 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="46" y="122" width="100" height="11" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90,94 L98,86 M98,98 L106,90 M106,102 L114,94" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Front shoe -->
+  <g transform="translate(14,22)">
+    <path d="M46,102 L64,76 L96,96 C122,102 146,108 148,126 L44,126 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tongue -->
+    <path d="M84,86 L92,76 L100,88" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- White toe cap -->
+    <path d="M124,105 C140,109 148,118 148,126 L120,126 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- White sole + stripe -->
+    <rect x="42" y="124" width="108" height="12" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="48" y1="130" x2="144" y2="130" stroke="#1982c4" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- White star on side -->
+    <circle cx="72" cy="110" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Laces -->
+    <path d="M92,94 L100,86 M100,98 L108,90 M108,103 L116,95" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+</svg>

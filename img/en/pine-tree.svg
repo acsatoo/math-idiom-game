@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f3ff"/>
+  <!-- Ground mound -->
+  <ellipse cx="100" cy="176" rx="64" ry="10" fill="#9be082" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trunk -->
+  <rect x="86" y="142" width="28" height="34" rx="4" fill="#9c5c34" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 150 L 96 168 M 104 156 L 104 170" fill="none" stroke="#754120" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bottom tier -->
+  <path d="M 100 84 L 160 148 Q 130 140 100 148 Q 70 140 40 148 Z" fill="#2b9e4b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle tier -->
+  <path d="M 100 54 L 148 114 Q 124 106 100 114 Q 76 106 52 114 Z" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top tier -->
+  <path d="M 100 26 L 134 76 Q 117 68 100 76 Q 83 68 66 76 Z" fill="#54d672" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Needle highlights & pinecones -->
+  <path d="M 96 42 L 82 64" fill="none" stroke="#8ff0a4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 92 78 L 72 102" fill="none" stroke="#8ff0a4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 88 112 L 62 136" fill="none" stroke="#8ff0a4" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="80" cy="130" rx="5" ry="7" fill="#8f502a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="126" rx="5" ry="7" fill="#8f502a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="96" rx="4.5" ry="6.5" fill="#8f502a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="92" cy="64" rx="4" ry="5.5" fill="#8f502a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Grass tufts -->
+  <path d="M 52 174 L 46 164 M 56 174 L 58 162" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 146 174 L 144 162 M 150 174 L 156 164" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

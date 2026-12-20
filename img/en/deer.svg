@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf9e2"/>
+  <ellipse cx="100" cy="176" rx="60" ry="10" fill="#c3e8b0"/>
+  <!-- tail -->
+  <ellipse cx="52" cy="120" rx="8" ry="6" transform="rotate(-30 52 120)" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- legs -->
+  <rect x="64" y="138" width="10" height="36" rx="4" fill="#d98c4e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="140" width="10" height="34" rx="4" fill="#d98c4e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="140" width="10" height="34" rx="4" fill="#d98c4e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="138" width="10" height="36" rx="4" fill="#d98c4e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body -->
+  <ellipse cx="96" cy="126" rx="40" ry="24" fill="#e69e63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- white spots on back -->
+  <circle cx="76" cy="118" r="4.5" fill="#fff6e5"/>
+  <circle cx="92" cy="114" r="4" fill="#fff6e5"/>
+  <circle cx="86" cy="126" r="3.5" fill="#fff6e5"/>
+  <circle cx="104" cy="122" r="4.5" fill="#fff6e5"/>
+  <!-- neck -->
+  <path d="M112 118 L116 74 L138 78 L134 128 Z" fill="#e69e63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- antlers -->
+  <path d="M116 44 L106 20 M111 32 L98 28" fill="none" stroke="#8c5432" stroke-width="4" stroke-linecap="round"/>
+  <path d="M136 44 L146 20 M141 32 L154 28" fill="none" stroke="#8c5432" stroke-width="4" stroke-linecap="round"/>
+  <!-- ears -->
+  <ellipse cx="102" cy="54" rx="12" ry="6" transform="rotate(-25 102 54)" fill="#e69e63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="54" rx="12" ry="6" transform="rotate(25 150 54)" fill="#e69e63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- head -->
+  <ellipse cx="126" cy="64" rx="24" ry="21" fill="#e69e63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="76" rx="14" ry="10" fill="#fff3e0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="71" r="4" fill="#3b2f4a"/>
+  <path d="M120 79 Q126 83 132 79" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="114" cy="59" r="4.2" fill="#3b2f4a"/>
+  <circle cx="138" cy="59" r="4.2" fill="#3b2f4a"/>
+  <circle cx="115.5" cy="57.5" r="1.5" fill="#ffffff"/>
+  <circle cx="139.5" cy="57.5" r="1.5" fill="#ffffff"/>
+  <ellipse cx="108" cy="67" rx="4" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+  <ellipse cx="144" cy="67" rx="4" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d4f2ff"/>
+  <!-- Little sunny corner sun -->
+  <circle cx="44" cy="44" r="16" fill="#ffd93b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="44" y1="20" x2="44" y2="24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="44" x2="64" y2="44" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="28" x2="57" y2="31" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sandy island mound -->
+  <path d="M 38 144 C 52 116 148 116 162 144 Z" fill="#f7cb68" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Palm tree on island -->
+  <path d="M 96 128 Q 90 98 106 68 L 116 72 Q 102 98 110 128 Z" fill="#a8683e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 68 C 82 48 58 54 48 72 C 68 68 88 70 108 74 Z" fill="#47cc5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 68 C 136 48 160 56 166 74 C 146 68 128 70 110 74 Z" fill="#47cc5a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 70 C 86 70 68 84 62 102 C 78 88 94 80 110 76 Z" fill="#63e072" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 70 C 134 70 152 84 156 102 C 142 88 126 80 112 76 Z" fill="#63e072" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="76" r="5.5" fill="#7d4a2d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="77" r="5.5" fill="#7d4a2d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blue ocean waves -->
+  <path d="M 18 142 Q 40 132 62 142 Q 84 152 106 142 Q 128 132 150 142 Q 168 150 182 142 L 182 180 L 18 180 Z" fill="#38b6ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 162 Q 52 154 72 162 Q 92 170 112 162 Q 132 154 152 162" fill="none" stroke="#a6e6ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

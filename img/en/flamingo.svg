@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f8f5"/>
+  <!-- water puddle -->
+  <ellipse cx="100" cy="176" rx="54" ry="10" fill="#9de6f5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- legs (one standing, one bent up) -->
+  <line x1="98" y1="132" x2="98" y2="176" stroke="#ff8fab" stroke-width="5" stroke-linecap="round"/>
+  <path d="M108 130 L122 148 L98 152" fill="none" stroke="#ff8fab" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- plump body & wing -->
+  <ellipse cx="100" cy="116" rx="34" ry="22" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="116" rx="22" ry="12" fill="#ff99bc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S-curved neck -->
+  <path d="M120 112 Q142 94 126 68 Q116 52 126 42" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 112 Q142 94 126 68 Q116 52 126 42" fill="none" stroke="#ff6b9d" stroke-width="8" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="128" cy="42" r="14" fill="#ff6b9d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- iconic curved black-tipped beak -->
+  <path d="M140 38 Q158 38 158 54 Q150 56 144 48 L138 46 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 44 Q158 46 158 56 Q150 56 148 49 Z" fill="#3b2f4a"/>
+  <!-- eye & cheek -->
+  <circle cx="131" cy="39" r="3" fill="#3b2f4a"/>
+  <circle cx="132" cy="38" r="1" fill="#ffffff"/>
+  <ellipse cx="124" cy="46" rx="4" ry="2.2" fill="#ffb3c6"/>
+</svg>

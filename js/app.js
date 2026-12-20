@@ -217,15 +217,15 @@
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null
       ),
-      level === 'k' ? el('div', { class: 'section-title' }, '🔤 英文') : null,
+      level === 'k' ? el('div', { class: 'section-title' }, '🔤 English') : null,
       level === 'k' ? el('div', { class: 'menu-grid' },
-        card('enPicture', 'c-blue', '🖼️', '看圖選單字', '1000 個生活・動物・植物・天氣單字')
+        card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '200 Illustrated Words')
       ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }
 
   // 結果畫面
-  function showResult({ emoji, title, score, retry, extra, modal }) {
+  function showResult({ emoji, title, score, retry, extra, modal, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     sfx('win');
     confetti(100);
     setScreen([
@@ -235,8 +235,8 @@
         el('div', { class: 'score' }, score),
         extra,
         el('div', { class: 'btn-row' },
-          el('button', { class: 'action-btn c-orange', onclick: retry }, '🔁 再玩一次'),
-          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, '🎮 選別的遊戲')
+          el('button', { class: 'action-btn c-orange', onclick: retry }, retryLabel),
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, menuLabel)
         )
       ),
       modal

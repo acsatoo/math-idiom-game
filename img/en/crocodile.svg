@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf6f7"/>
+  <ellipse cx="100" cy="172" rx="68" ry="12" fill="#a8e6e8"/>
+  <!-- tail with ridges -->
+  <path d="M52 132 Q22 126 20 100 Q34 114 58 114 Z" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- back scales -->
+  <polygon points="56,112 64,100 72,112" fill="#2e8b47" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="72,108 80,96 88,108" fill="#2e8b47" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88,108 96,96 104,108" fill="#2e8b47" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body -->
+  <ellipse cx="86" cy="134" rx="44" ry="26" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="144" rx="34" ry="14" fill="#c2f08d"/>
+  <!-- legs -->
+  <rect x="54" y="148" width="16" height="20" rx="6" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="148" width="16" height="20" rx="6" fill="#4fbf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- long snout & head -->
+  <path d="M90 112 Q94 76 122 86 L170 98 Q182 104 176 118 Q170 130 144 130 L102 128 Z" fill="#5fd17c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- nostrils at tip -->
+  <circle cx="164" cy="104" r="3" fill="#3b2f4a"/>
+  <circle cx="172" cy="107" r="2.5" fill="#3b2f4a"/>
+  <!-- big eyes on top -->
+  <circle cx="110" cy="78" r="10" fill="#5fd17c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="82" r="10" fill="#5fd17c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="78" r="5" fill="#ffffff"/>
+  <circle cx="130" cy="82" r="5" fill="#ffffff"/>
+  <circle cx="111" cy="78" r="3" fill="#3b2f4a"/>
+  <circle cx="131" cy="82" r="3" fill="#3b2f4a"/>
+  <!-- friendly teeth & smile -->
+  <polygon points="122,120 128,128 134,120" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="140,120 146,128 152,120" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="156,119 162,126 167,118" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 118 Q144 126 172 116" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

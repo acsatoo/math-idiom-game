@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E3F2FD"/>
+
+  <ellipse cx="100" cy="162" rx="68" ry="10" fill="#C5DDF0"/>
+  <!-- Wooden geta plate -->
+  <rect x="34" y="138" width="132" height="16" rx="4" fill="#D99B58" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="154" width="16" height="8" fill="#B57B3E" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="154" width="16" height="8" fill="#B57B3E" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Salmon Nigiri (left) -->
+  <path d="M 46 122 C 46 112, 92 112, 92 122 L 92 134 C 92 138, 46 138, 46 134 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40 112 C 40 94, 98 94, 98 112 C 98 122, 90 124, 84 122 L 54 122 C 46 124, 40 120, 40 112 Z" fill="#FF7F51" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Salmon stripes -->
+  <path d="M 52 102 L 58 116 M 68 100 L 74 116 M 84 102 L 88 114" stroke="#FFD6C2" stroke-width="3" stroke-linecap="round"/>
+  <!-- Nori belt on nigiri -->
+  <rect x="62" y="98" width="14" height="40" rx="2" fill="#2D3A3A" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Maki roll (right) -->
+  <ellipse cx="134" cy="116" rx="26" ry="22" fill="#2D3A3A" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="108" rx="24" ry="15" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="108" r="6" fill="#FF7F51" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="141" cy="107" r="5" fill="#52B788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chopsticks resting at top -->
+  <line x1="46" y1="62" x2="156" y2="48" stroke="#8C4A27" stroke-width="6" stroke-linecap="round"/>
+  <line x1="46" y1="62" x2="156" y2="48" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="46" y1="74" x2="158" y2="66" stroke="#A65E38" stroke-width="6" stroke-linecap="round"/>
+  <line x1="46" y1="74" x2="158" y2="66" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+
+</svg>

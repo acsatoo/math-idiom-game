@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1edff"/>
+  <!-- Rain cloud -->
+  <path d="M 52 108 C 34 108 26 92 34 76 C 36 60 52 52 66 58 C 76 38 112 36 124 58 C 142 52 162 66 158 84 C 170 92 164 108 148 108 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 100 Q 100 108 152 100" fill="none" stroke="#c7e2ff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute cloud eyes -->
+  <circle cx="84" cy="82" r="3" fill="#3b2f4a"/>
+  <circle cx="116" cy="82" r="3" fill="#3b2f4a"/>
+  <path d="M 95 88 Q 100 93 105 88" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falling raindrops -->
+  <path d="M 56 126 C 48 138 48 146 56 146 C 64 146 64 138 56 126 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="140" r="1.5" fill="#ffffff"/>
+  <path d="M 80 144 C 72 156 72 164 80 164 C 88 164 88 156 80 144 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="158" r="1.5" fill="#ffffff"/>
+  <path d="M 102 124 C 94 136 94 144 102 144 C 110 144 110 136 102 124 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="138" r="1.5" fill="#ffffff"/>
+  <path d="M 124 146 C 116 158 116 166 124 166 C 132 166 132 158 124 146 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="160" r="1.5" fill="#ffffff"/>
+  <path d="M 144 126 C 136 138 136 146 144 146 C 152 146 152 138 144 126 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="140" r="1.5" fill="#ffffff"/>
+  <path d="M 64 162 C 56 174 56 182 64 182 C 72 182 72 174 64 162 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="176" r="1.5" fill="#ffffff"/>
+  <path d="M 112 164 C 104 176 104 184 112 184 C 120 184 120 176 112 164 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="178" r="1.5" fill="#ffffff"/>
+</svg>

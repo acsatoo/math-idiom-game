@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f3"/>
+  <!-- Cute snow/sparkle dots -->
+  <circle cx="36" cy="38" r="5" fill="#ffc2d1"/>
+  <circle cx="164" cy="40" r="5" fill="#ffc2d1"/>
+  <ellipse cx="100" cy="172" rx="64" ry="8" fill="#ffd6e0"/>
+  <!-- Left glove -->
+  <g transform="translate(-4,0)">
+    <path d="M40,142 L38,108 L26,96 C22,90 29,82 36,88 L44,96 L42,64 C42,56 52,56 52,64 L54,90 L56,52 C56,44 66,44 66,52 L66,88 L72,56 C72,48 82,48 82,56 L78,92 L88,68 C90,61 98,64 96,72 L86,108 L82,142 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ribbed cuff -->
+    <rect x="37" y="138" width="48" height="16" rx="5" fill="#ff758f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="49" y1="140" x2="49" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <line x1="61" y1="140" x2="61" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <line x1="73" y1="140" x2="73" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <circle cx="61" cy="116" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Right glove (mirrored) -->
+  <g transform="translate(204,0) scale(-1,1)">
+    <path d="M40,142 L38,108 L26,96 C22,90 29,82 36,88 L44,96 L42,64 C42,56 52,56 52,64 L54,90 L56,52 C56,44 66,44 66,52 L66,88 L72,56 C72,48 82,48 82,56 L78,92 L88,68 C90,61 98,64 96,72 L86,108 L82,142 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="37" y="138" width="48" height="16" rx="5" fill="#ff758f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="49" y1="140" x2="49" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <line x1="61" y1="140" x2="61" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <line x1="73" y1="140" x2="73" y2="152" stroke="#3b2f4a" stroke-width="2"/>
+    <circle cx="61" cy="116" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+</svg>

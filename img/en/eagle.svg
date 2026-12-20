@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f3ff"/>
+  <!-- Spread brown wings -->
+  <path d="M 68 104 Q 24 84 26 112 Q 32 126 52 128 Q 36 138 56 144 Q 70 144 76 130 Z" fill="#7a4928" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 132 104 Q 176 84 174 112 Q 168 126 148 128 Q 164 138 144 144 Q 130 144 124 130 Z" fill="#7a4928" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 112 L 62 118 M 48 128 L 66 128 M 162 112 L 138 118 M 152 128 L 134 128" fill="none" stroke="#a66b43" stroke-width="3" stroke-linecap="round"/>
+  <!-- White tail feathers -->
+  <path d="M 84 146 L 78 176 Q 100 184 122 176 L 116 146 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="126" rx="34" ry="34" fill="#7a4928" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="134" rx="18" ry="18" fill="#9c623a"/>
+  <!-- Yellow talons -->
+  <path d="M 84 156 L 80 170 M 88 156 L 88 172 M 112 156 L 112 172 M 116 156 L 120 170" fill="none" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/>
+  <!-- Snowy white eagle head & feathered collar -->
+  <path d="M 68 78 C 68 42, 132 42, 132 78 L 130 102 L 118 96 L 108 104 L 100 96 L 92 104 L 82 96 L 70 102 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Determined cute brows & eyes -->
+  <circle cx="83" cy="74" r="5.5" fill="#3b2f4a"/>
+  <circle cx="81" cy="72" r="2.0" fill="#ffffff"/>
+  <circle cx="117" cy="74" r="5.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="72" r="2.0" fill="#ffffff"/>
+  <path d="M 74 64 L 90 68 M 126 64 L 110 68" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden hooked beak -->
+  <path d="M 92 80 Q 100 76 108 80 Q 110 92 100 98 Q 90 92 92 80 Z" fill="#ffb703" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 86 Q 100 90 104 86" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

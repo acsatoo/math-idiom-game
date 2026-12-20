@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f6"/>
+  <!-- Stem & leaves -->
+  <path d="M 100 108 Q 96 144 100 178" fill="none" stroke="#3bb54a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 100 108 Q 96 144 100 178" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 98 150 C 70 148 56 132 62 122 C 74 118 92 132 98 148 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 95 144 L 70 130" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 142 C 128 138 142 122 134 112 C 122 110 106 124 100 140 Z" fill="#5cd669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 136 L 126 120" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 6 Petals -->
+  <ellipse cx="100" cy="44" rx="18" ry="24" fill="#ff70a6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="64" rx="18" ry="24" transform="rotate(60 134 64)" fill="#ff85b3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="102" rx="18" ry="24" transform="rotate(120 134 102)" fill="#ff70a6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="122" rx="18" ry="24" fill="#ff85b3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="66" cy="102" rx="18" ry="24" transform="rotate(60 66 102)" fill="#ff70a6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="66" cy="64" rx="18" ry="24" transform="rotate(120 66 64)" fill="#ff85b3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flower center -->
+  <circle cx="100" cy="83" r="26" fill="#ffd93b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="78" r="3.5" fill="#3b2f4a"/>
+  <circle cx="109" cy="78" r="3.5" fill="#3b2f4a"/>
+  <circle cx="90" cy="77" r="1.2" fill="#ffffff"/>
+  <circle cx="108" cy="77" r="1.2" fill="#ffffff"/>
+  <ellipse cx="85" cy="85" rx="4" ry="2.5" fill="#ff8fa3"/>
+  <ellipse cx="115" cy="85" rx="4" ry="2.5" fill="#ff8fa3"/>
+  <path d="M 93 89 Q 100 96 107 89" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative sparkles -->
+  <circle cx="42" cy="48" r="4" fill="#ff9ebb"/>
+  <circle cx="158" cy="52" r="4.5" fill="#ffd93b"/>
+  <circle cx="154" cy="146" r="3.5" fill="#ff9ebb"/>
+</svg>

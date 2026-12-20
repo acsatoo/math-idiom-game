@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef6dc"/>
+  <ellipse cx="100" cy="168" rx="54" ry="10" fill="#efe2bc"/>
+  <!-- Wire Bail Handle & Grip -->
+  <path d="M48 72 C48 26 152 26 152 72" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="82" y="29" width="36" height="12" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bucket Body -->
+  <path d="M46 72 H154 L140 156 C138 164 62 164 60 156 Z" fill="#5ebeff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Embossed Ribs -->
+  <path d="M52 104 Q100 112 148 104" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 132 Q100 140 144 132" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rim & Interior -->
+  <ellipse cx="100" cy="72" rx="56" ry="13" fill="#9ce0ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="72" rx="45" ry="8" fill="#3a98d8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Star Emblem -->
+  <path d="M100 112 L104 120 L113 121 L106 127 L108 136 L100 131 L92 136 L94 127 L87 121 L96 120 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight -->
+  <line x1="60" y1="90" x2="66" y2="146" stroke="#bce8ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

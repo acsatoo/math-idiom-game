@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4ecff"/>
+  <ellipse cx="100" cy="174" rx="54" ry="9" fill="#dfd0f7"/>
+  <!-- Stand & Base -->
+  <rect x="93" y="138" width="14" height="24" fill="#f7b731" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 170 C62 158 76 154 100 154 C124 154 138 158 138 170 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Crown Accent -->
+  <circle cx="100" cy="28" r="8" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="33" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="33" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oval Frame -->
+  <ellipse cx="100" cy="90" rx="48" ry="56" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass -->
+  <ellipse cx="100" cy="90" rx="36" ry="44" fill="#b8ecff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Reflection Streaks -->
+  <path d="M74 84 L106 52 L118 56 L78 96 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M84 114 L124 74 L128 84 L92 120 Z" fill="#ffffff" opacity="0.65"/>
+  <!-- Sparkles -->
+  <path d="M52 54 L55 47 L58 54 L65 57 L58 60 L55 67 L52 60 L45 57 Z" fill="#ff8fa3"/>
+  <path d="M144 116 L146 111 L148 116 L153 118 L148 120 L146 125 L144 120 L139 118 Z" fill="#ff8fa3"/>
+</svg>

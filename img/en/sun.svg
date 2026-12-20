@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcf1ff"/>
+  <!-- Sun rays -->
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(0 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(30 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(60 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(90 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(120 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(150 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(180 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(210 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(240 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(270 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="24" width="12" height="24" rx="6" transform="rotate(300 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="32" width="12" height="16" rx="6" transform="rotate(330 100 100)" fill="#ffae19" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer warm ring -->
+  <circle cx="100" cy="100" r="46" fill="#ffc928" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner bright face -->
+  <circle cx="100" cy="100" r="37" fill="#ffe44d"/>
+  <!-- Cute smiling face -->
+  <circle cx="86" cy="94" r="4" fill="#3b2f4a"/>
+  <circle cx="114" cy="94" r="4" fill="#3b2f4a"/>
+  <circle cx="85" cy="92.5" r="1.4" fill="#ffffff"/>
+  <circle cx="113" cy="92.5" r="1.4" fill="#ffffff"/>
+  <ellipse cx="78" cy="103" rx="5" ry="3" fill="#ff8f70"/>
+  <ellipse cx="122" cy="103" rx="5" ry="3" fill="#ff8f70"/>
+  <path d="M 90 108 Q 100 118 110 108" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

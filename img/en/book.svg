@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <!-- Sparkles -->
+  <circle cx="32" cy="40" r="5" fill="#cde4fc"/>
+  <circle cx="168" cy="40" r="5" fill="#cde4fc"/>
+  <ellipse cx="100" cy="166" rx="74" ry="10" fill="#d3e6fa"/>
+  <!-- Hardcover backing -->
+  <path d="M20,56 L94,64 L100,70 L106,64 L180,56 L180,152 L106,160 L100,154 L94,160 L20,152 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribbon bookmark hanging at bottom -->
+  <path d="M95,152 L95,178 L100,172 L105,178 L105,152 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left open page -->
+  <path d="M28,48 Q64,40 100,62 L100,150 Q64,132 28,144 Z" fill="#fffdf5" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right open page -->
+  <path d="M172,48 Q136,40 100,62 L100,150 Q136,132 172,144 Z" fill="#fff8e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Illustration on left page (cute hill & sun, zero text!) -->
+  <rect x="38" y="64" width="50" height="44" rx="6" fill="#bde0fe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="78" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39,108 Q58,86 87,108 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative non-text illustration bars on left page bottom -->
+  <line x1="40" y1="120" x2="86" y2="117" stroke="#b0a8b9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="40" y1="130" x2="76" y2="128" stroke="#b0a8b9" stroke-width="4" stroke-linecap="round"/>
+  <!-- Illustration on right page (cute flower & decorative non-text lines) -->
+  <line x1="114" y1="70" x2="160" y2="66" stroke="#b0a8b9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="114" y1="81" x2="154" y2="78" stroke="#b0a8b9" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="137" cy="112" r="14" fill="#ffafcc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="112" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

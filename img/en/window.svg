@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fefae6"/>
+  <!-- Outer Frame -->
+  <rect x="38" y="32" width="124" height="124" rx="10" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sky Glass -->
+  <rect x="48" y="42" width="104" height="104" rx="4" fill="#8ad8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sun & Cloud Outside -->
+  <circle cx="128" cy="64" r="14" fill="#ffe169"/>
+  <path d="M62 88 C56 88 54 80 60 76 C62 68 74 68 78 74 C86 74 90 82 84 88 Z" fill="#ffffff"/>
+  <path d="M108 126 C102 126 100 118 106 115 C109 109 120 109 123 115 C130 116 132 124 126 126 Z" fill="#ffffff"/>
+  <!-- Window Crossbars -->
+  <rect x="96" y="42" width="8" height="104" fill="#e5a46d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="90" width="104" height="8" fill="#e5a46d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Parted Curtains -->
+  <path d="M44 36 H76 C70 68 62 84 48 94 V146 H44 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 36 H124 C130 68 138 84 152 94 V146 H156 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 90 Q54 96 60 92" fill="none" stroke="#ffd95a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M156 90 Q146 96 140 92" fill="none" stroke="#ffd95a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Sill -->
+  <rect x="28" y="148" width="144" height="16" rx="7" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny Flower Pot on Sill -->
+  <polygon points="90,130 110,130 107,148 93,148" fill="#ff9f5a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 130 Q92 118 86 122 Q92 130 100 130 Z" fill="#6bd479" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 130 Q108 118 114 122 Q108 130 100 130 Z" fill="#6bd479" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

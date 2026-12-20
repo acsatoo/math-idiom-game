@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fde8f3"/>
+  <!-- Decorative sparkles -->
+  <circle cx="34" cy="44" r="5" fill="#f7c2df"/>
+  <circle cx="166" cy="44" r="4" fill="#f7c2df"/>
+  <circle cx="32" cy="148" r="4" fill="#f7c2df"/>
+  <circle cx="168" cy="150" r="5" fill="#f7c2df"/>
+  <ellipse cx="100" cy="174" rx="58" ry="8" fill="#f5cde2"/>
+  <!-- Puff sleeves -->
+  <circle cx="58" cy="54" r="16" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="54" r="16" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bodice -->
+  <path d="M68,40 Q100,52 132,40 L124,84 L76,84 Z" fill="#ff7aa2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White Peter Pan collar -->
+  <path d="M74,40 Q86,58 100,48 Q114,58 126,40 Q100,47 74,40 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flared skirt -->
+  <path d="M76,84 L124,84 L158,158 Q130,170 100,158 Q70,170 42,158 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Skirt pleats / folds -->
+  <path d="M88,88 L72,158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112,88 L128,158" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Polka dots on skirt -->
+  <circle cx="66" cy="136" r="5" fill="#fff0f5"/>
+  <circle cx="100" cy="116" r="5" fill="#fff0f5"/>
+  <circle cx="100" cy="142" r="5" fill="#fff0f5"/>
+  <circle cx="134" cy="136" r="5" fill="#fff0f5"/>
+  <!-- Waist sash & cute bow -->
+  <rect x="74" y="79" width="52" height="10" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,84 L84,74 Q80,84 84,94 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,84 L116,74 Q120,84 116,94 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="84" r="5" fill="#ffe08a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

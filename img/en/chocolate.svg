@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#F5E6D3"/>
+
+  <ellipse cx="100" cy="166" rx="56" ry="10" fill="#E3CEB6"/>
+  <!-- Chocolate bar body -->
+  <g transform="rotate(-12 100 100)">
+    <rect x="58" y="34" width="84" height="122" rx="8" fill="#6D3F28" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Chocolate squares -->
+    <rect x="66" y="42" width="30" height="24" rx="4" fill="#8A5236" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="104" y="42" width="30" height="24" rx="4" fill="#8A5236" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="66" y="72" width="30" height="24" rx="4" fill="#8A5236" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="104" y="72" width="30" height="24" rx="4" fill="#8A5236" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Silver foil peeking -->
+    <polygon points="54,102 88,92 114,104 146,94 146,112 54,112" fill="#E2E8F0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Red wrapper -->
+    <path d="M 55 108 L 145 104 L 145 156 C 145 160, 142 162, 138 162 L 62 162 C 58 162, 55 160, 55 156 Z" fill="#EF476F" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wrapper gold band -->
+    <rect x="55" y="128" width="90" height="12" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Broken chocolate square beside -->
+  <g transform="rotate(15 148 144)">
+    <rect x="132" y="130" width="32" height="26" rx="4" fill="#6D3F28" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="137" y="135" width="22" height="16" rx="2" fill="#8A5236" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+</svg>

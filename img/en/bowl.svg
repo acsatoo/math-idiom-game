@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6db"/>
+  <ellipse cx="100" cy="158" rx="64" ry="11" fill="#efe0b4"/>
+  <!-- Bowl Foot -->
+  <path d="M72 142 L68 154 C68 158 132 158 132 154 L128 142 Z" fill="#e65c4b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bowl Outer Body -->
+  <path d="M30 84 H170 C170 124 140 148 100 148 C60 148 30 124 30 84 Z" fill="#ff7b66" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative Wavy Band -->
+  <path d="M40 106 Q55 96 70 106 T100 106 T130 106 T160 106" fill="none" stroke="#ffe169" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="55" cy="122" r="4.5" fill="#fffdf7"/>
+  <circle cx="85" cy="128" r="4.5" fill="#fffdf7"/>
+  <circle cx="115" cy="128" r="4.5" fill="#fffdf7"/>
+  <circle cx="145" cy="122" r="4.5" fill="#fffdf7"/>
+  <!-- Bowl Rim & Interior -->
+  <ellipse cx="100" cy="84" rx="70" ry="18" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="86" rx="58" ry="12" fill="#ffe9b3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful Berries / Cereal inside -->
+  <circle cx="76" cy="86" r="6" fill="#ff5978" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="82" r="6" fill="#6bd479" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="87" r="6" fill="#ffd447" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="83" r="5" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

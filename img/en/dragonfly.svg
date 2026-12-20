@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff6ff"/>
+  <!-- 4 iridescent translucent wings -->
+  <ellipse cx="58" cy="72" rx="40" ry="14" transform="rotate(24 58 72)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="72" rx="40" ry="14" transform="rotate(-24 142 72)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="62" cy="104" rx="34" ry="12" transform="rotate(-14 62 104)" fill="#e8f3ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="104" rx="34" ry="12" transform="rotate(14 138 104)" fill="#e8f3ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- wing veins -->
+  <line x1="34" y1="62" x2="80" y2="82" stroke="#a6d4eb" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="166" y1="62" x2="120" y2="82" stroke="#a6d4eb" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- long segmented tail -->
+  <rect x="94" y="106" width="12" height="72" rx="6" fill="#2cc4cb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="124" x2="105" y2="124" stroke="#9ef2f5" stroke-width="3"/>
+  <line x1="95" y1="140" x2="105" y2="140" stroke="#9ef2f5" stroke-width="3"/>
+  <line x1="95" y1="156" x2="105" y2="156" stroke="#9ef2f5" stroke-width="3"/>
+  <!-- thorax -->
+  <ellipse cx="100" cy="92" rx="14" ry="18" fill="#1ea8b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- head & big cute eyes -->
+  <circle cx="100" cy="64" r="18" fill="#32cdd6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="60" r="8.5" fill="#3b2f4a"/>
+  <circle cx="112" cy="60" r="8.5" fill="#3b2f4a"/>
+  <circle cx="86" cy="57" r="3" fill="#ffffff"/>
+  <circle cx="110" cy="57" r="3" fill="#ffffff"/>
+  <path d="M94 72 Q100 77 106 72" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

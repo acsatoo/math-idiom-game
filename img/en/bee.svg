@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f4ff"/>
+  <!-- flight trail -->
+  <path d="M26 130 Q40 148 56 130" fill="none" stroke="#85c4e8" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <!-- wings -->
+  <ellipse cx="94" cy="64" rx="18" ry="28" transform="rotate(-22 94 64)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="68" rx="16" ry="26" transform="rotate(14 116 68)" fill="#e8f9ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- stinger -->
+  <polygon points="48,116 32,122 48,128" fill="#3b2f4a"/>
+  <!-- striped body -->
+  <ellipse cx="96" cy="118" rx="46" ry="34" fill="#ffd93d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 90 Q66 118 74 146" fill="none" stroke="#3b2f4a" stroke-width="11"/>
+  <path d="M96 86 Q88 118 96 150" fill="none" stroke="#3b2f4a" stroke-width="11"/>
+  <path d="M118 92 Q112 118 118 144" fill="none" stroke="#3b2f4a" stroke-width="9"/>
+  <ellipse cx="96" cy="118" rx="46" ry="34" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- antennae -->
+  <path d="M138 80 Q134 62 122 60" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 82 Q156 64 166 64" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121" cy="60" r="4" fill="#3b2f4a"/>
+  <circle cx="167" cy="64" r="4" fill="#3b2f4a"/>
+  <!-- head -->
+  <circle cx="138" cy="108" r="28" fill="#ffd93d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes, cheeks & smile -->
+  <circle cx="130" cy="102" r="4.5" fill="#3b2f4a"/>
+  <circle cx="150" cy="102" r="4.5" fill="#3b2f4a"/>
+  <circle cx="131.5" cy="100.5" r="1.6" fill="#ffffff"/>
+  <circle cx="151.5" cy="100.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="123" cy="112" rx="5" ry="3" fill="#ff8fab" opacity="0.8"/>
+  <ellipse cx="156" cy="112" rx="5" ry="3" fill="#ff8fab" opacity="0.8"/>
+  <path d="M133 116 Q140 123 148 116" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

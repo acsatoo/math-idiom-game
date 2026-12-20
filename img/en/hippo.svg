@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- water splash pool -->
+  <ellipse cx="100" cy="172" rx="70" ry="14" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 164 Q30 156 34 150" fill="none" stroke="#6ecbff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M160 164 Q170 156 166 150" fill="none" stroke="#6ecbff" stroke-width="4" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="100" cy="136" rx="52" ry="38" fill="#b497e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="144" rx="32" ry="22" fill="#d8c6f7"/>
+  <!-- feet -->
+  <ellipse cx="64" cy="166" rx="16" ry="11" fill="#9c7cd4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="166" rx="16" ry="11" fill="#9c7cd4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="58" y1="168" x2="58" y2="174" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="168" x2="68" y2="174" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="168" x2="132" y2="174" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="142" y1="168" x2="142" y2="174" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ears -->
+  <circle cx="64" cy="54" r="11" fill="#b497e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="54" r="11" fill="#b497e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="54" r="5" fill="#ffb3c6"/>
+  <circle cx="136" cy="54" r="5" fill="#ffb3c6"/>
+  <!-- upper head -->
+  <ellipse cx="100" cy="78" rx="40" ry="32" fill="#b497e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="82" cy="70" r="5" fill="#3b2f4a"/>
+  <circle cx="118" cy="70" r="5" fill="#3b2f4a"/>
+  <circle cx="84" cy="68" r="1.8" fill="#ffffff"/>
+  <circle cx="120" cy="68" r="1.8" fill="#ffffff"/>
+  <!-- big snout -->
+  <ellipse cx="100" cy="100" rx="46" ry="26" fill="#d3bcf5" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="96" rx="6" ry="4" fill="#ff9bb3" opacity="0.7"/>
+  <ellipse cx="136" cy="96" rx="6" ry="4" fill="#ff9bb3" opacity="0.7"/>
+  <!-- nostrils -->
+  <ellipse cx="82" cy="90" rx="5" ry="3.5" fill="#3b2f4a"/>
+  <ellipse cx="118" cy="90" rx="5" ry="3.5" fill="#3b2f4a"/>
+  <!-- smile & cute hippo teeth -->
+  <path d="M72 108 Q100 122 128 108" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="102" width="10" height="10" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="102" width="10" height="10" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

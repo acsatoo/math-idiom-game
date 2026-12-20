@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf8ea"/>
+  <ellipse cx="94" cy="170" rx="54" ry="9" fill="#d3ebd0"/>
+  <g transform="rotate(20 100 104)">
+    <!-- Hanging Loop & Wooden Handle -->
+    <circle cx="100" cy="24" r="6" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="94" y="28" width="12" height="82" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Binding Collar -->
+    <rect x="82" y="102" width="36" height="16" rx="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="84" y1="110" x2="116" y2="110" stroke="#ffd95a" stroke-width="3"/>
+    <!-- Straw Bristles -->
+    <path d="M82 118 H118 L138 168 C126 172 114 166 106 170 C96 174 86 166 74 170 L62 166 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bristle Lines -->
+    <line x1="90" y1="124" x2="80" y2="164" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="100" y1="124" x2="100" y2="166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="110" y1="124" x2="120" y2="164" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Swept Sparkles -->
+  <path d="M40 156 L42 150 L44 156 L50 158 L44 160 L42 166 L40 160 L34 158 Z" fill="#6ec6ff"/>
+  <circle cx="54" cy="146" r="3" fill="#ffd95a"/>
+</svg>

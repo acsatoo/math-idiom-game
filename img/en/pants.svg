@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8f5"/>
+  <!-- Background sparkles -->
+  <circle cx="34" cy="40" r="5" fill="#bdece2"/>
+  <circle cx="166" cy="46" r="4" fill="#bdece2"/>
+  <circle cx="164" cy="158" r="5" fill="#bdece2"/>
+  <ellipse cx="100" cy="176" rx="54" ry="8" fill="#cceee6"/>
+  <!-- Main denim pants shape -->
+  <path d="M56,34 L144,34 L152,162 L116,162 L100,92 L84,162 L48,162 Z" fill="#4f86c6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Waistband -->
+  <rect x="56" y="34" width="88" height="16" rx="4" fill="#3d6fa8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Belt loops -->
+  <rect x="66" y="32" width="7" height="20" rx="2" fill="#6aa0dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="127" y="32" width="7" height="20" rx="2" fill="#6aa0dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden button -->
+  <circle cx="100" cy="42" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fly stitching -->
+  <path d="M100,50 L100,76 Q100,84 92,86" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front pockets -->
+  <path d="M57,54 Q76,58 78,76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143,54 Q124,58 122,76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute yellow star knee patch -->
+  <polygon points="73,106 77,114 86,115 79,121 81,130 73,125 65,130 67,121 60,115 69,114" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rolled cuffs at bottom -->
+  <rect x="46" y="154" width="40" height="14" rx="4" fill="#89b8ec" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="154" width="40" height="14" rx="4" fill="#89b8ec" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Leg highlight -->
+  <path d="M132,88 L138,142" fill="none" stroke="#89b8ec" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

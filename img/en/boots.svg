@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+  <!-- Cute raindrops -->
+  <path d="M36,42 Q42,54 36,58 Q30,54 36,42 Z" fill="#64b5f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164,38 Q170,50 164,54 Q158,50 164,38 Z" fill="#64b5f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156,74 Q161,83 156,87 Q151,83 156,74 Z" fill="#64b5f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Puddle under boots -->
+  <ellipse cx="100" cy="166" rx="74" ry="13" fill="#90caf9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left boot (back) -->
+  <path d="M44,50 L84,50 L84,126 C96,128 106,134 106,148 L44,148 Z" fill="#f9c74f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="144" width="66" height="10" rx="3" fill="#f94144" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44,62 L84,62" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right boot (front) -->
+  <path d="M94,64 L134,64 L134,140 C148,142 158,148 158,162 L94,162 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red sole -->
+  <rect x="92" y="158" width="68" height="10" rx="3" fill="#f94144" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top cuff line & pull handle -->
+  <path d="M94,76 L134,76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94,64 Q90,52 100,56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Buckle detail on boot -->
+  <rect x="116" y="70" width="16" height="10" rx="2" fill="#f94144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy highlight -->
+  <path d="M104,88 L104,132" fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

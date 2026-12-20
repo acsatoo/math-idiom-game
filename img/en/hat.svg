@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+  <!-- Sunbeams / dots -->
+  <circle cx="34" cy="36" r="5" fill="#bae7ff"/>
+  <circle cx="166" cy="40" r="6" fill="#bae7ff"/>
+  <circle cx="40" cy="156" r="4" fill="#bae7ff"/>
+  <ellipse cx="100" cy="154" rx="74" ry="12" fill="#cce9f8"/>
+  <!-- Wide floppy brim -->
+  <path d="M22,126 Q100,158 178,126 Q168,104 100,104 Q32,104 22,126 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brim inner curve -->
+  <path d="M36,126 Q100,144 164,126" fill="none" stroke="#e9a825" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hat crown -->
+  <path d="M56,112 L64,62 Q100,46 136,62 L144,112 Q100,124 56,112 Z" fill="#ffe08a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Straw weave lines on crown -->
+  <path d="M66,76 Q100,84 134,76" fill="none" stroke="#e9a825" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Coral ribbon band -->
+  <path d="M58,98 Q100,110 142,98 L144,112 Q100,124 56,112 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute flower on the ribbon -->
+  <circle cx="136" cy="96" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="100" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="110" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="108" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="103" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

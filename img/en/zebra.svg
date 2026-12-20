@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff2e2"/>
+  <ellipse cx="100" cy="176" rx="60" ry="10" fill="#e8e2b0"/>
+  <!-- tail -->
+  <path d="M48 124 Q30 132 34 152" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="35" cy="155" rx="5" ry="7" fill="#3b2f4a"/>
+  <!-- legs -->
+  <rect x="60" y="138" width="14" height="36" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="140" width="14" height="34" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="140" width="14" height="34" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="138" width="14" height="36" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="60" y="166" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <rect x="80" y="166" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <rect x="110" y="166" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <rect x="128" y="166" width="14" height="8" rx="3" fill="#3b2f4a"/>
+  <!-- body -->
+  <ellipse cx="96" cy="126" rx="46" ry="27" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- stripes on body & legs -->
+  <path d="M68 105 Q74 122 68 136" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M84 102 Q90 120 84 138" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 102 Q105 120 100 138" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M116 105 Q120 122 114 138" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="62" y1="152" x2="72" y2="152" stroke="#3b2f4a" stroke-width="4"/>
+  <line x1="130" y1="152" x2="140" y2="152" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- mane -->
+  <path d="M110 56 L98 52 L105 66 L94 68 L104 80 L94 86 L104 98" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- neck -->
+  <path d="M106 116 L112 66 L142 70 L136 126 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="84" x2="128" y2="86" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="110" y1="98" x2="126" y2="100" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- ears -->
+  <ellipse cx="116" cy="40" rx="7" ry="13" transform="rotate(-15 116 40)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="40" rx="7" ry="13" transform="rotate(15 144 40)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="41" rx="3" ry="7" transform="rotate(-15 116 41)" fill="#ffb3c6"/>
+  <ellipse cx="144" cy="41" rx="3" ry="7" transform="rotate(15 144 41)" fill="#ffb3c6"/>
+  <!-- head -->
+  <ellipse cx="132" cy="64" rx="26" ry="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- forehead stripes -->
+  <path d="M126 42 L130 56 L134 42" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 56 L122 60" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M148 56 L138 60" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- muzzle -->
+  <ellipse cx="134" cy="76" rx="18" ry="13" fill="#b8b5c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="127" cy="73" r="2.2" fill="#3b2f4a"/>
+  <circle cx="141" cy="73" r="2.2" fill="#3b2f4a"/>
+  <path d="M126 81 Q134 86 142 81" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="121" cy="60" r="4" fill="#3b2f4a"/>
+  <circle cx="143" cy="60" r="4" fill="#3b2f4a"/>
+  <circle cx="122.5" cy="58.5" r="1.5" fill="#ffffff"/>
+  <circle cx="144.5" cy="58.5" r="1.5" fill="#ffffff"/>
+  <ellipse cx="114" cy="68" rx="4" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+  <ellipse cx="150" cy="68" rx="4" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+</svg>

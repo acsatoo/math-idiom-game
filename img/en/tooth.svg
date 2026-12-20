@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ff"/>
+  <!-- Sparkles around shiny tooth -->
+  <path d="M36,48 L40,56 L48,60 L40,64 L36,72 L32,64 L24,60 L32,56 Z" fill="#ffd166"/>
+  <path d="M164,56 L167,62 L173,65 L167,68 L164,74 L161,68 L155,65 L161,62 Z" fill="#ffd166"/>
+  <circle cx="158" cy="138" r="5" fill="#bfe6ff"/>
+  <ellipse cx="100" cy="172" rx="46" ry="8" fill="#cde8fa"/>
+  <!-- Cute tooth body with crown & two roots -->
+  <path d="M52,72 C52,44 82,42 100,52 C118,42 148,44 148,72 C148,98 136,110 132,148 C130,164 114,166 108,144 L100,122 L92,144 C86,166 70,164 68,148 C64,110 52,98 52,72 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft enamel highlight -->
+  <path d="M64,68 C64,56 76,54 84,58" fill="none" stroke="#bce7fd" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute kawaii eyes, rosy cheeks & happy smile -->
+  <circle cx="82" cy="88" r="4" fill="#3b2f4a"/>
+  <circle cx="118" cy="88" r="4" fill="#3b2f4a"/>
+  <circle cx="72" cy="96" r="5" fill="#ffb3c6"/>
+  <circle cx="128" cy="96" r="5" fill="#ffb3c6"/>
+  <path d="M90,96 Q100,106 110,96" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

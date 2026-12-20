@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#473f78"/>
+  <!-- Soft starlight glow -->
+  <circle cx="100" cy="102" r="68" fill="#5d5399"/>
+  <circle cx="100" cy="102" r="52" fill="#7166b3"/>
+  <!-- Big golden 5-pointed star -->
+  <polygon points="100.0,44.0 115.9,80.2 155.2,84.1 125.7,110.3 134.1,148.9 100.0,129.0 65.9,148.9 74.3,110.3 44.8,84.1 84.1,80.2" fill="#ffd93b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner bright highlight -->
+  <polygon points="100.0,60.0 111.8,85.8 139.9,89.0 119.0,108.2 124.7,136.0 100.0,122.0 75.3,136.0 81.0,108.2 60.1,89.0 88.2,85.8" fill="#ffe869"/>
+  <!-- Cute happy face -->
+  <circle cx="88" cy="98" r="3.5" fill="#3b2f4a"/>
+  <circle cx="112" cy="98" r="3.5" fill="#3b2f4a"/>
+  <circle cx="87" cy="96.5" r="1.2" fill="#ffffff"/>
+  <circle cx="111" cy="96.5" r="1.2" fill="#ffffff"/>
+  <ellipse cx="82" cy="106" rx="4" ry="2.5" fill="#ff9ebb"/>
+  <ellipse cx="118" cy="106" rx="4" ry="2.5" fill="#ff9ebb"/>
+  <path d="M 94 108 Q 100 114 106 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Orbiting mini-stars -->
+  <polygon points="51.0,48.0 44.5,50.5 42.0,57.0 39.5,50.5 33.0,48.0 39.5,45.5 42.0,39.0 44.5,45.5" fill="#ffe869" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="166.0,50.0 160.1,52.1 158.0,58.0 155.9,52.1 150.0,50.0 155.9,47.9 158.0,42.0 160.1,47.9" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="47.0,148.0 42.0,150.0 40.0,155.0 38.0,150.0 33.0,148.0 38.0,146.0 40.0,141.0 42.0,146.0" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="169.0,146.0 162.5,148.5 160.0,155.0 157.5,148.5 151.0,146.0 157.5,143.5 160.0,137.0 162.5,143.5" fill="#ffe869" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

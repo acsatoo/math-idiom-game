@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2f7f4"/>
+  <ellipse cx="100" cy="176" rx="62" ry="10" fill="#bce6dc"/>
+  <!-- big bushy tail -->
+  <path d="M124 148 Q176 144 172 102 Q154 88 134 114 Q122 130 116 148 Z" fill="#ff7336" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 120 Q174 106 168 96 Q152 94 146 112 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body -->
+  <ellipse cx="90" cy="140" rx="34" ry="30" fill="#ff7336" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="90" cy="144" rx="18" ry="22" fill="#ffffff"/>
+  <!-- front legs -->
+  <rect x="70" y="148" width="12" height="26" rx="5" fill="#3b2f4a"/>
+  <rect x="98" y="148" width="12" height="26" rx="5" fill="#3b2f4a"/>
+  <!-- ears -->
+  <polygon points="56,64 46,26 80,46" fill="#ff7336" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="124,64 134,26 100,46" fill="#ff7336" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="58,56 52,34 73,47" fill="#ffb8c6"/>
+  <polygon points="122,56 128,34 107,47" fill="#ffb8c6"/>
+  <!-- head -->
+  <path d="M46 76 Q46 44 90 44 Q134 44 134 76 Q134 106 90 108 Q46 106 46 76 Z" fill="#ff7336" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- white cheeks & snout -->
+  <path d="M46 78 Q66 76 90 92 Q114 76 134 78 Q128 106 90 108 Q52 106 46 78 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="72" cy="70" r="4.5" fill="#3b2f4a"/>
+  <circle cx="108" cy="70" r="4.5" fill="#3b2f4a"/>
+  <circle cx="73.5" cy="68.5" r="1.6" fill="#ffffff"/>
+  <circle cx="109.5" cy="68.5" r="1.6" fill="#ffffff"/>
+  <!-- nose & smile -->
+  <circle cx="90" cy="92" r="5.5" fill="#3b2f4a"/>
+  <path d="M82 99 Q90 104 98 99" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="62" cy="84" rx="5" ry="3" fill="#ff9bb3" opacity="0.75"/>
+  <ellipse cx="118" cy="84" rx="5" ry="3" fill="#ff9bb3" opacity="0.75"/>
+</svg>

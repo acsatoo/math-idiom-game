@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E3F6FF"/>
+
+  <ellipse cx="100" cy="166" rx="54" ry="9" fill="#C2E3F2"/>
+  <!-- Clear glass -->
+  <path d="M 62 56 L 138 56 L 128 158 C 127 162, 122 164, 116 164 L 84 164 C 78 164, 73 162, 72 158 Z" fill="#F0FAFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blue water inside -->
+  <path d="M 67 86 Q 84 92 100 86 T 133 86 L 125 156 C 124 158, 120 160, 116 160 L 84 160 C 80 160, 76 158, 75 156 Z" fill="#4CC9F0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="86" rx="33" ry="6" fill="#90E0EF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ice cube & bubbles -->
+  <rect x="82" y="94" width="20" height="20" rx="4" transform="rotate(-10 92 104)" fill="#E0F7FF" fill-opacity="0.8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="126" r="4" fill="#E0F7FF"/>
+  <circle cx="96" cy="140" r="5" fill="#E0F7FF"/>
+  <circle cx="108" cy="112" r="3" fill="#E0F7FF"/>
+  <!-- Glass highlight -->
+  <line x1="74" y1="68" x2="80" y2="148" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Cute splashing water droplets -->
+  <path d="M 44 102 C 52 114, 52 124, 44 124 C 36 124, 36 114, 44 102 Z" fill="#4CC9F0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 126 C 164 138, 164 148, 156 148 C 148 148, 148 138, 156 126 Z" fill="#4CC9F0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 56 C 154 64, 154 72, 148 72 C 142 72, 142 64, 148 56 Z" fill="#90E0EF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

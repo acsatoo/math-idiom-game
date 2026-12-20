@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf4ff"/>
+  <!-- Background dots -->
+  <circle cx="30" cy="36" r="5" fill="#c7e0fb"/>
+  <circle cx="170" cy="40" r="5" fill="#c7e0fb"/>
+  <ellipse cx="100" cy="174" rx="56" ry="8" fill="#cde1f7"/>
+  <!-- Hood peeking behind collar -->
+  <path d="M70,34 Q100,20 130,34 L126,48 L74,48 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main jacket & sleeves -->
+  <path d="M68,42 L44,50 L20,104 L42,116 L54,82 L54,158 L146,158 L146,82 L158,116 L180,104 L156,50 L132,42 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribbed cuffs -->
+  <path d="M21,100 L43,112 L38,123 L16,111 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M179,100 L157,112 L162,123 L184,111 Z" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ribbed bottom hem -->
+  <rect x="54" y="148" width="92" height="14" rx="4" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Collar -->
+  <path d="M68,42 L84,58 L100,50 L116,58 L132,42 Q100,48 68,42 Z" fill="#ffbf69" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Puffer horizontal quilt lines -->
+  <path d="M56,82 L94,82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106,82 L144,82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56,114 L94,114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106,114 L144,114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center zipper line & pull -->
+  <path d="M100,50 L100,148" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="64" width="8" height="12" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy pockets -->
+  <path d="M64,120 L86,120 L86,140 L64,140 Z" fill="#ffbf69" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114,120 L136,120 L136,140 L114,140 Z" fill="#ffbf69" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

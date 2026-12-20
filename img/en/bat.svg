@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebe5ff"/>
+  <!-- stars -->
+  <circle cx="34" cy="36" r="3.5" fill="#ffe169"/>
+  <circle cx="166" cy="40" r="3.5" fill="#ffe169"/>
+  <circle cx="156" cy="156" r="3" fill="#ffe169"/>
+  <!-- wide scalloped wings -->
+  <path d="M84 96 Q44 58 20 84 Q34 102 30 120 Q50 116 56 132 Q72 118 88 128 Z" fill="#6a4c93" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 96 Q156 58 180 84 Q166 102 170 120 Q150 116 144 132 Q128 118 112 128 Z" fill="#6a4c93" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- wing ribs -->
+  <path d="M80 100 L42 108 M82 106 L58 124" fill="none" stroke="#9b7cc4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 100 L158 108 M118 106 L142 124" fill="none" stroke="#9b7cc4" stroke-width="3" stroke-linecap="round"/>
+  <!-- little feet -->
+  <path d="M88 144 L84 156 M92 144 L92 156" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 144 L116 156 M108 144 L108 156" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ears -->
+  <polygon points="74,76 66,42 94,64" fill="#7d5ba6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="126,76 134,42 106,64" fill="#7d5ba6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="77,70 72,50 89,64" fill="#ffb3c6"/>
+  <polygon points="123,70 128,50 111,64" fill="#ffb3c6"/>
+  <!-- plump body & head -->
+  <ellipse cx="100" cy="116" rx="28" ry="30" fill="#7d5ba6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="122" rx="16" ry="18" fill="#a888cf"/>
+  <ellipse cx="100" cy="84" rx="28" ry="24" fill="#7d5ba6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- eyes -->
+  <circle cx="88" cy="80" r="5" fill="#ffffff"/>
+  <circle cx="112" cy="80" r="5" fill="#ffffff"/>
+  <circle cx="88" cy="80" r="3" fill="#3b2f4a"/>
+  <circle cx="112" cy="80" r="3" fill="#3b2f4a"/>
+  <!-- nose, cheeks & tiny fangs -->
+  <polygon points="96,87 104,87 100,91" fill="#ff9bb3"/>
+  <ellipse cx="79" cy="89" rx="4.5" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+  <ellipse cx="121" cy="89" rx="4.5" ry="2.5" fill="#ff9bb3" opacity="0.7"/>
+  <path d="M90 95 Q100 101 110 95" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="92,96 95,102 97,96" fill="#ffffff"/>
+  <polygon points="103,96 105,102 108,96" fill="#ffffff"/>
+</svg>

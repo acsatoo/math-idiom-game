@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8eeff"/>
+  <!-- Soft snowdrift at bottom -->
+  <path d="M 20 176 Q 60 162 100 172 Q 144 180 180 168 L 180 184 L 20 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big symmetrical snowflake -->
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(0 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(0 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(0 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(0 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(60 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(60 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(60 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(60 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(120 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(120 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(120 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(120 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(180 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(180 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(180 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(180 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(240 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(240 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(240 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(240 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(300 100 100)" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="100" y1="100" x2="100" y2="44" transform="rotate(300 100 100)" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(300 100 100)" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="88,58 100,70 112,58" transform="rotate(300 100 100)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="115.0,100.0 108.7,105.0 107.5,113.0 100.0,110.0 92.5,113.0 91.3,105.0 85.0,100.0 91.3,95.0 92.5,87.0 100.0,90.0 107.5,87.0 108.7,95.0" fill="#8ce0ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Falling snow dots -->
+  <circle cx="42" cy="44" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="48" r="5.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="136" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="134" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="154" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="140" cy="154" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

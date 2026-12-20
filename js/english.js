@@ -1,7 +1,15 @@
-/* 大班英文：看圖選單字 */
+/* Kindergarten English: Look & Choose (Full English UI + Hand-drawn SVGs) */
 (function () {
   const { el, shuffle, sample } = App;
   const ROUND = 25;
+  const IMG_VER = '8';
+
+  function cheerEn(ratio) {
+    if (ratio >= 0.9) return { emoji: '🏆', title: 'Amazing!' };
+    if (ratio >= 0.7) return { emoji: '🌟', title: 'Great job!' };
+    if (ratio >= 0.4) return { emoji: '👍', title: 'Nice try!' };
+    return { emoji: '💪', title: 'Keep practicing!' };
+  }
 
   function startEnPicture() {
     const all = window.ENGLISH_K || [];
@@ -14,12 +22,12 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
-      { title: `${App.levelTitle()}｜看圖選單字` });
+      { title: '🧸 English｜Look & Choose' });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
-      $progress.textContent = `📝 第 ${Math.min(idx + 1, questions.length)} / ${questions.length} 題`;
-      $score.textContent = `⭐ 答對 ${correct} 題`;
+      $progress.textContent = `📝 Question ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
+      $score.textContent = `⭐ Score: ${correct}`;
     }
 
     function show() {
@@ -30,22 +38,25 @@
       window.scrollTo(0, 0);
 
       const item = questions[idx];
-      const sameCat = all.filter(i => i.w !== item.w && i.e !== item.e && i.cat === item.cat);
+      const sameCat = all.filter(i => i.w !== item.w && i.cat === item.cat);
       let others = sample(sameCat, 3);
       if (others.length < 3) {
         const used = new Set([item.w, ...others.map(o => o.w)]);
-        const rest = all.filter(i => !used.has(i.w) && i.e !== item.e);
-        others = others.concat(sample(rest, 3 - others.length));
+        others = others.concat(sample(all.filter(i => !used.has(i.w)), 3 - others.length));
       }
       const options = shuffle([item, ...others]);
 
       $body.appendChild(el('div', { class: 'question-card' },
         window.speechSynthesis ? el('button', {
-          class: 'speak-btn', 'aria-label': '聽英文發音',
+          class: 'speak-btn', 'aria-label': 'Listen',
           onclick: () => App.speakEn(item.w)
         }, '🔊') : null,
-        el('div', { class: 'prompt' }, `${item.cat}｜這是哪一個英文單字？`),
-        el('div', { class: 'pic en-pic' }, item.e)));
+        el('div', { class: 'prompt' }, `${item.cat} · What is this?`),
+        el('img', {
+          class: 'illus en-illus',
+          src: `img/en/${item.img}.svg?v=${IMG_VER}`,
+          alt: 'Illustration'
+        })));
 
       const $opts = el('div', { class: 'options' });
       options.forEach(o => {
@@ -69,10 +80,10 @@
 
           const goNext = () => { idx++; show(); };
           $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
-            right ? '🎉 答對了！' : '正確答案是：',
-            el('span', { class: 'en-ans' }, ` ${item.w}（${item.zh}）`),
+            right ? '🎉 Great job!' : 'Correct answer:',
+            el('span', { class: 'en-ans' }, ` ${item.w}`),
             el('div', { style: 'margin-top:12px' },
-              el('button', { class: 'pill-btn on', onclick: goNext }, '下一題 ▶'))));
+              el('button', { class: 'pill-btn on', onclick: goNext }, 'Next ▶'))));
           timeoutId = setTimeout(goNext, 2200);
         });
         $opts.appendChild(btn);
@@ -83,26 +94,31 @@
     function buildWrongModal() {
       const list = el('div', { class: 'review-list' },
         wrong.map(item =>
-          el('div', { class: 'review-item' },
-            el('div', { class: 'review-head' },
-              el('span', { class: 'review-word' }, `${item.e} ${item.w}`),
-              window.speechSynthesis ? el('button', {
-                class: 'review-speak', 'aria-label': '唸出單字',
-                onclick: () => App.speakEn(item.w)
-              }, '🔊') : null
+          el('div', { class: 'review-item review-en-row' },
+            el('img', {
+              class: 'review-thumb',
+              src: `img/en/${item.img}.svg?v=${IMG_VER}`,
+              alt: item.w
+            }),
+            el('div', { class: 'review-en-info' },
+              el('div', { class: 'review-word' }, item.w),
+              el('div', { class: 'review-meaning' }, item.cat)
             ),
-            el('div', { class: 'review-meaning' }, `${item.cat}：${item.zh}`)
+            window.speechSynthesis ? el('button', {
+              class: 'review-speak', 'aria-label': 'Listen',
+              onclick: () => App.speakEn(item.w)
+            }, '🔊') : null
           )
         )
       );
       const backdrop = el('div', { class: 'modal-backdrop' },
         el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-          el('h3', { class: 'modal-title' }, `🦉 答錯單字小複習（${wrong.length} 題）`),
+          el('h3', { class: 'modal-title' }, `🦉 Words to Review (${wrong.length})`),
           list,
           el('button', {
             class: 'action-btn c-green',
             onclick: () => { backdrop.hidden = true; }
-          }, '👍 我看完了')
+          }, '👍 Got it!')
         )
       );
       backdrop.addEventListener('click', () => { backdrop.hidden = true; });
@@ -110,7 +126,7 @@
     }
 
     function finish() {
-      const c = App.cheer(correct / questions.length);
+      const c = cheerEn(correct / questions.length);
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -118,13 +134,17 @@
           el('button', {
             class: 'pill-btn on',
             onclick: () => { modal.hidden = false; }
-          }, `📖 查看答錯的 ${wrong.length} 個單字`)
+          }, `📖 Review ${wrong.length} missed words`)
         );
       }
       App.showResult({
-        emoji: c.emoji, title: c.title,
-        score: `${questions.length} 題答對 ${correct} 題`,
-        retry: startEnPicture, extra, modal
+        emoji: c.emoji,
+        title: c.title,
+        score: `Score: ${correct} / ${questions.length}`,
+        retry: startEnPicture,
+        retryLabel: '🔁 Play Again',
+        menuLabel: '🎮 Other Games',
+        extra, modal
       });
     }
 

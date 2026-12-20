@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e7"/>
+  <!-- Playful squiggle & stars -->
+  <path d="M36,158 C54,142 66,172 86,156" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="42" cy="42" r="5" fill="#ffe6ad"/>
+  <circle cx="162" cy="154" r="5" fill="#ffe6ad"/>
+  <g transform="rotate(-45 100 100)">
+    <!-- Wax base -->
+    <rect x="148" y="84" width="16" height="32" rx="4" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Paper wrapper -->
+    <rect x="58" y="82" width="92" height="36" rx="3" fill="#ff8589" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wrapper black stripes -->
+    <rect x="68" y="82" width="8" height="36" fill="#3b2f4a"/>
+    <rect x="132" y="82" width="8" height="36" fill="#3b2f4a"/>
+    <!-- Decorative oval inside wrapper (no text!) -->
+    <ellipse cx="104" cy="100" rx="18" ry="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wax shoulder & tip -->
+    <polygon points="58,84 26,95 26,105 58,116" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Highlight on tip -->
+    <line x1="34" y1="96" x2="52" y2="91" stroke="#ffb3b5" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+</svg>

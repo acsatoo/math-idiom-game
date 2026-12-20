@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FCECD2"/>
+
+  <ellipse cx="100" cy="162" rx="64" ry="11" fill="#E8D2B0"/>
+  <!-- Second smaller cookie behind -->
+  <circle cx="134" cy="76" r="34" fill="#C9884B" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="64" r="5" fill="#5C3624"/>
+  <circle cx="146" cy="72" r="4.5" fill="#5C3624"/>
+  <circle cx="134" cy="88" r="5" fill="#5C3624"/>
+  <!-- Main cookie with cute bite -->
+  <path d="M 100 48 C 122 48, 140 58, 148 76 C 140 80, 138 92, 146 98 C 138 104, 140 116, 148 122 C 138 144, 118 156, 94 156 C 62 156, 38 132, 38 102 C 38 72, 66 48, 100 48 Z" fill="#E6A15C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm inner highlight -->
+  <path d="M 52 94 C 54 70, 74 58, 98 58" fill="none" stroke="#F7C284" stroke-width="6" stroke-linecap="round"/>
+  <!-- Chocolate chips -->
+  <circle cx="72" cy="82" r="7.5" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="72" r="6.5" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="100" r="7" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="112" r="8" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="118" r="6.5" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="136" r="6.5" fill="#5A3320" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chip shines -->
+  <circle cx="70" cy="80" r="2" fill="#8E5B42"/>
+  <circle cx="90" cy="110" r="2" fill="#8E5B42"/>
+  <circle cx="120" cy="98" r="1.8" fill="#8E5B42"/>
+  <!-- Crumbs -->
+  <circle cx="158" cy="134" r="4" fill="#E6A15C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="146" r="3" fill="#E6A15C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="150" r="2.5" fill="#5A3320"/>
+
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <!-- Background sparkles -->
+  <circle cx="32" cy="40" r="5" fill="#ffd8a8"/>
+  <circle cx="168" cy="42" r="5" fill="#ffd8a8"/>
+  <ellipse cx="100" cy="176" rx="56" ry="8" fill="#f7dab6"/>
+  <!-- Top carry handle -->
+  <path d="M80,46 Q100,20 120,46" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M80,46 Q100,20 120,46" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <!-- Shoulder straps peeking on sides -->
+  <path d="M52,66 Q32,104 42,144" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M148,66 Q168,104 158,144" fill="none" stroke="#3b2f4a" stroke-width="10" stroke-linecap="round"/>
+  <!-- Side pockets -->
+  <rect x="34" y="110" width="22" height="44" rx="8" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="110" width="22" height="44" rx="8" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main backpack body -->
+  <path d="M48,76 C48,46 152,46 152,76 L156,158 C156,166 148,170 140,170 L60,170 C52,170 44,166 44,158 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top flap/zipper curve -->
+  <path d="M52,82 Q100,66 148,82" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute star badge on upper bag -->
+  <polygon points="100,62 103,69 111,70 105,75 107,83 100,79 93,83 95,75 89,70 97,69" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front zippered pocket -->
+  <rect x="58" y="102" width="84" height="54" rx="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64,122 L136,122" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Zipper pull -->
+  <rect x="96" y="118" width="8" height="14" rx="3" fill="#2ec4b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

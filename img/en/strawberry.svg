@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8e5"/>
+  <ellipse cx="100" cy="174" rx="44" ry="9" fill="#c4e8be"/>
+  <path d="M100 58 C62 56, 44 82, 54 116 C64 146, 84 168, 100 170 C116 168, 136 146, 146 116 C156 82, 138 56, 100 58 Z" fill="#ff3f5e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 78 C146 98, 138 130, 118 154 C110 163, 104 167, 100 168 C114 156, 128 132, 134 106 C138 92, 138 84, 138 78 Z" fill="#e02446"/>
+  <path d="M100 58 C62 56, 44 82, 54 116 C64 146, 84 168, 100 170 C116 168, 136 146, 146 116 C156 82, 138 56, 100 58 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 88 C62 100, 64 112, 68 120" fill="none" stroke="#ff94a8" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="76" cy="92" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="100" cy="88" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="124" cy="92" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="68" cy="114" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="90" cy="112" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="112" cy="112" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="132" cy="114" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="80" cy="136" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="100" cy="136" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="120" cy="136" rx="2.8" ry="4.5" fill="#ffd32a"/>
+  <ellipse cx="100" cy="154" rx="2.5" ry="4" fill="#ffd32a"/>
+  <path d="M100 54 C96 40, 102 30, 110 24" fill="none" stroke="#20bf6b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 54 C96 40, 102 30, 110 24" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 52 L72 44 L80 62 L58 68 L84 72 L100 64 L116 72 L142 68 L120 62 L128 44 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

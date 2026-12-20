@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFF8DC"/>
+
+  <ellipse cx="100" cy="162" rx="66" ry="12" fill="#EADFAE"/>
+  <!-- Plate -->
+  <ellipse cx="96" cy="126" rx="66" ry="36" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="126" rx="50" ry="25" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Sunny-side-up egg white -->
+  <path d="M 48 124 C 42 106, 62 94, 80 96 C 94 86, 120 88, 130 102 C 146 108, 148 130, 132 138 C 120 148, 98 146, 86 144 C 68 146, 52 138, 48 124 Z" fill="#FFFDF7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden yolk -->
+  <circle cx="92" cy="118" r="20" fill="#FFB703" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 110 A 10 10 0 0 1 94 104" fill="none" stroke="#FFE699" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="99" cy="107" r="2.5" fill="#FFE699"/>
+  <!-- Pepper specks & herb garnish on egg -->
+  <circle cx="68" cy="118" r="2" fill="#5C4B51"/>
+  <circle cx="118" cy="124" r="2" fill="#5C4B51"/>
+  <ellipse cx="74" cy="130" rx="4" ry="2" transform="rotate(-20 74 130)" fill="#52B788"/>
+  <!-- Whole egg behind/beside in cute egg cup -->
+  <path d="M 138 78 C 138 48, 174 48, 174 78 C 174 92, 166 102, 156 102 C 146 102, 138 92, 138 78 Z" fill="#F5DFC2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 146 66 A 10 14 0 0 1 154 56" fill="none" stroke="#FFF6EA" stroke-width="4" stroke-linecap="round"/>
+  <!-- Egg cup -->
+  <path d="M 136 88 L 176 88 C 174 104, 166 112, 156 112 C 146 112, 138 104, 136 88 Z" fill="#70D6FF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

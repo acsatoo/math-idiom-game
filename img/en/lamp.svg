@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf2ff"/>
+  <ellipse cx="100" cy="172" rx="50" ry="9" fill="#d0e0fa"/>
+  <!-- Warm Light Glow -->
+  <polygon points="58,94 142,94 164,150 36,150" fill="#fff7c2" opacity="0.75"/>
+  <!-- Pull Chain -->
+  <line x1="122" y1="94" x2="122" y2="120" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="124" r="5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck & Base -->
+  <rect x="93" y="92" width="14" height="30" fill="#f7b731" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 162 C72 132 82 116 100 116 C118 116 128 132 128 162 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="66" y="158" width="68" height="12" rx="6" fill="#e65c6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 140 H123" fill="none" stroke="#ffd95a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 128 C84 123 89 120 92 120" fill="none" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Shade -->
+  <path d="M62 42 H138 L156 96 C146 102 136 96 128 96 C118 96 110 102 100 96 C90 102 82 96 72 96 C64 96 54 102 44 96 Z" fill="#ffe169" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pleat Lines & Finial -->
+  <line x1="80" y1="42" x2="72" y2="95" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="42" x2="100" y2="95" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="42" x2="128" y2="95" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="34" r="7" fill="#f7b731" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glow Rays -->
+  <line x1="34" y1="68" x2="22" y2="68" stroke="#f7b731" stroke-width="4" stroke-linecap="round"/>
+  <line x1="166" y1="68" x2="178" y2="68" stroke="#f7b731" stroke-width="4" stroke-linecap="round"/>
+</svg>

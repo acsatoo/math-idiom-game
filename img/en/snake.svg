@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fbd8"/>
+  <ellipse cx="100" cy="174" rx="64" ry="11" fill="#cfe8a2"/>
+  <!-- back tail coil -->
+  <path d="M148 156 Q178 154 170 132 Q162 118 142 126" fill="none" stroke="#3b2f4a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M148 156 Q178 154 170 132 Q162 118 142 126" fill="none" stroke="#63cc66" stroke-width="14" stroke-linecap="round"/>
+  <!-- lower large coil -->
+  <ellipse cx="100" cy="148" rx="54" ry="20" fill="#63cc66" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="152" rx="34" ry="10" fill="#c9f285"/>
+  <!-- middle coil -->
+  <ellipse cx="100" cy="120" rx="40" ry="16" fill="#77d979" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- spots on coils -->
+  <circle cx="62" cy="146" r="5" fill="#2e9e44"/>
+  <circle cx="138" cy="146" r="5" fill="#2e9e44"/>
+  <circle cx="76" cy="120" r="4.5" fill="#2e9e44"/>
+  <circle cx="124" cy="120" r="4.5" fill="#2e9e44"/>
+  <!-- neck rising -->
+  <path d="M84 114 Q84 82 96 68 L116 74 Q108 92 114 114 Z" fill="#77d979" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- forked pink tongue -->
+  <path d="M104 90 L104 104 L98 110 M104 104 L110 110" fill="none" stroke="#ff5e8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- big cute snake head -->
+  <ellipse cx="102" cy="68" rx="32" ry="24" fill="#77d979" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="102" cy="76" rx="22" ry="12" fill="#c9f285"/>
+  <!-- eyes -->
+  <circle cx="86" cy="60" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="60" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="87" cy="60" r="3.8" fill="#3b2f4a"/>
+  <circle cx="117" cy="60" r="3.8" fill="#3b2f4a"/>
+  <circle cx="88" cy="58.5" r="1.3" fill="#ffffff"/>
+  <circle cx="118" cy="58.5" r="1.3" fill="#ffffff"/>
+  <!-- nostrils, cheeks & smile -->
+  <circle cx="97" cy="72" r="2" fill="#3b2f4a"/>
+  <circle cx="107" cy="72" r="2" fill="#3b2f4a"/>
+  <ellipse cx="78" cy="74" rx="5" ry="3" fill="#ff9bb3" opacity="0.75"/>
+  <ellipse cx="126" cy="74" rx="5" ry="3" fill="#ff9bb3" opacity="0.75"/>
+  <path d="M88 80 Q102 89 116 80" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

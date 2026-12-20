@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cdeaff"/>
+  <!-- Small distant background clouds -->
+  <path d="M 28 58 C 20 58 18 48 26 44 C 30 36 44 36 48 44 C 54 44 58 54 50 58 Z" fill="#eef7ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 54 C 140 54 138 44 146 40 C 150 32 164 32 168 40 C 174 40 178 50 170 54 Z" fill="#eef7ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big fluffy hero cloud -->
+  <path d="M 46 144 C 24 144 18 118 32 102 C 30 78 54 64 76 74 C 86 48 126 48 138 74 C 160 66 178 88 168 110 C 180 124 170 144 150 144 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft pastel under-shading -->
+  <path d="M 42 136 Q 100 144 156 136" fill="none" stroke="#d1e7ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 88 64 Q 102 58 116 64" fill="none" stroke="#eef7ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute peaceful face -->
+  <path d="M 76 106 Q 82 100 88 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 106 Q 118 100 124 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="72" cy="114" rx="5" ry="3" fill="#ffb3c6"/>
+  <ellipse cx="128" cy="114" rx="5" ry="3" fill="#ffb3c6"/>
+  <path d="M 94 114 Q 100 120 106 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Little sky dots -->
+  <circle cx="56" cy="164" r="3.5" fill="#ffffff"/>
+  <circle cx="144" cy="162" r="4" fill="#ffffff"/>
+</svg>

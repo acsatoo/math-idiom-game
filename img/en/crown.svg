@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Sparkles -->
+  <path d="M36,48 L40,56 L48,60 L40,64 L36,72 L32,64 L24,60 L32,56 Z" fill="#ffd166"/>
+  <path d="M164,44 L167,50 L173,53 L167,56 L164,62 L161,56 L155,53 L161,50 Z" fill="#ffd166"/>
+  <circle cx="100" cy="34" r="4" fill="#d8b4fe"/>
+  <ellipse cx="100" cy="162" rx="60" ry="10" fill="#e2cef9"/>
+  <!-- Velvet cushion inside crown -->
+  <path d="M52,102 Q100,56 148,102 Z" fill="#c9184a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden crown body with 5 points -->
+  <path d="M38,70 L62,106 L78,56 L100,98 L122,56 L138,106 L162,70 L150,144 L50,144 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crown base rim -->
+  <rect x="46" y="134" width="108" height="18" rx="6" fill="#f4a261" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tip pearls -->
+  <circle cx="38" cy="68" r="7" fill="#ffe699" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="54" r="7" fill="#ffe699" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="54" r="7" fill="#ffe699" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="68" r="7" fill="#ffe699" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center jewels on crown -->
+  <polygon points="100,104 108,116 100,128 92,116" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="120" r="6" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="120" r="6" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small pearls on rim -->
+  <circle cx="64" cy="143" r="3" fill="#ffffff"/>
+  <circle cx="100" cy="143" r="3" fill="#ffffff"/>
+  <circle cx="136" cy="143" r="3" fill="#ffffff"/>
+
+</svg>

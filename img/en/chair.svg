@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f9f0"/>
+  <ellipse cx="100" cy="172" rx="54" ry="10" fill="#cbead9"/>
+  <!-- Back Legs -->
+  <rect x="62" y="114" width="11" height="52" rx="5" fill="#b36d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="127" y="114" width="11" height="52" rx="5" fill="#b36d38" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cross Stretcher -->
+  <rect x="66" y="140" width="68" height="8" rx="4" fill="#c77e45" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Backrest Uprights & Spindles -->
+  <rect x="58" y="38" width="12" height="74" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="38" width="12" height="74" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="54" width="8" height="56" rx="4" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="54" width="8" height="56" rx="4" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="54" width="8" height="56" rx="4" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top Rail -->
+  <path d="M52 40 C52 28 148 28 148 40 V54 C148 58 142 60 136 60 H64 C58 60 52 58 52 54 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 42 H132" fill="none" stroke="#f2c094" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cushion -->
+  <path d="M54 106 C54 96 64 92 100 92 C136 92 146 96 146 106 V112 H54 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 100 H132" fill="none" stroke="#bde4ff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Seat -->
+  <rect x="48" y="108" width="104" height="16" rx="7" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front Legs -->
+  <rect x="54" y="122" width="13" height="52" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="133" y="122" width="13" height="52" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

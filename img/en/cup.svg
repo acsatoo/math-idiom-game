@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffefe8"/>
+  <ellipse cx="96" cy="164" rx="64" ry="11" fill="#f2d9ce"/>
+  <!-- Steam Curls -->
+  <path d="M76 58 C68 48 82 38 74 28" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M106 54 C98 44 112 34 104 24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Saucer -->
+  <ellipse cx="96" cy="152" rx="60" ry="14" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Handle -->
+  <path d="M138 82 C164 82 166 126 136 126" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M138 82 C164 82 166 126 136 126" fill="none" stroke="#6ec6ff" stroke-width="7" stroke-linecap="round"/>
+  <!-- Mug Body -->
+  <path d="M50 72 H142 V120 C142 142 122 152 96 152 C70 152 50 142 50 120 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mug Rim & Cocoa -->
+  <ellipse cx="96" cy="72" rx="46" ry="11" fill="#9ee0ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="73" rx="37" ry="7" fill="#8c5338" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Polka Dots & Heart -->
+  <circle cx="68" cy="104" r="5" fill="#fffdf7"/>
+  <circle cx="124" cy="104" r="5" fill="#fffdf7"/>
+  <circle cx="76" cy="130" r="4.5" fill="#fffdf7"/>
+  <circle cx="116" cy="130" r="4.5" fill="#fffdf7"/>
+  <path d="M96 122 C96 122 83 113 83 105 C83 100 88 97 92 99 C94 100 96 103 96 103 C96 103 98 100 100 99 C104 97 109 100 109 105 C109 113 96 122 96 122 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1ebff"/>
+  <ellipse cx="100" cy="166" rx="74" ry="10" fill="#dcd0f7"/>
+  <!-- Legs -->
+  <rect x="30" y="138" width="12" height="24" rx="5" fill="#b8733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="138" width="12" height="24" rx="5" fill="#b8733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Headboard & Footboard -->
+  <path d="M26 138 V66 C26 52 38 46 56 46 C74 46 80 56 80 66 V112 H26 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="60" width="38" height="32" rx="8" fill="#e5a46d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 138 V92 C148 84 156 80 164 80 C172 80 174 86 174 92 V138 Z" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mattress -->
+  <rect x="40" y="102" width="124" height="28" rx="10" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pillow -->
+  <path d="M44 102 C42 86 54 78 72 80 C86 82 92 90 90 102 Z" fill="#ffe680" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 91 Q66 88 76 93" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy Blanket -->
+  <path d="M84 100 H158 C164 100 168 106 168 114 V134 H84 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 100 H100 V134 H84 C78 124 78 110 84 100 Z" fill="#8ce0c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Blanket Polka Dots -->
+  <circle cx="118" cy="113" r="4.5" fill="#ffe680"/>
+  <circle cx="140" cy="110" r="4.5" fill="#ffe680"/>
+  <circle cx="154" cy="122" r="4.5" fill="#ffe680"/>
+  <circle cx="128" cy="125" r="4.5" fill="#ffe680"/>
+  <!-- Bed Rail -->
+  <rect x="24" y="128" width="152" height="16" rx="7" fill="#c77e45" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Moon & Sparkles -->
+  <path d="M148 40 C138 42 134 54 142 62 C148 68 158 66 162 60 C154 60 148 52 148 40 Z" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 48 L117 41 L120 48 L127 51 L120 54 L117 61 L114 54 L107 51 Z" fill="#ffd95a"/>
+</svg>

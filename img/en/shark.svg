@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e4f2ff"/>
+  <!-- Bubbles -->
+  <circle cx="32" cy="74" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="56" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dorsal fin -->
+  <path d="M 84 68 Q 98 30 120 66 Z" fill="#5f86b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crescent tail -->
+  <path d="M 142 106 L 176 74 Q 168 106 176 138 L 142 114 Z" fill="#5f86b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <path d="M 32 108 Q 52 62 108 66 Q 146 72 152 110 Q 142 142 96 144 Q 48 144 32 108 Z" fill="#7099cc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White underbelly -->
+  <path d="M 36 114 Q 62 118 96 118 Q 126 118 144 114 Q 134 140 96 142 Q 54 142 36 114 Z" fill="#f7fbff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pectoral fin -->
+  <path d="M 94 116 Q 108 136 92 150 Q 78 136 86 116 Z" fill="#5f86b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gill slits -->
+  <path d="M 78 96 Q 82 105 78 114 M 86 96 Q 90 105 86 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute eye & big happy smile with tiny rounded teeth -->
+  <circle cx="58" cy="92" r="5.8" fill="#3b2f4a"/>
+  <circle cx="56" cy="90" r="2.1" fill="#ffffff"/>
+  <path d="M 42 114 Q 58 128 74 116 Z" fill="#ff7396" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="48,116 53,121 58,117" fill="#ffffff"/>
+  <polygon points="59,117 64,121 69,117" fill="#ffffff"/>
+</svg>

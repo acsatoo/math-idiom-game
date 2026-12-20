@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdf4"/>
+  <!-- Background dots -->
+  <circle cx="34" cy="40" r="5" fill="#bbf7d0"/>
+  <circle cx="166" cy="44" r="5" fill="#bbf7d0"/>
+  <ellipse cx="100" cy="168" rx="60" ry="9" fill="#dcfce7"/>
+  <!-- Back sock -->
+  <g transform="translate(-14,-10) rotate(-6 100 100)">
+    <path d="M58,42 L94,42 L94,114 C94,126 116,130 124,142 C128,154 116,162 100,158 L62,146 C54,140 56,128 58,116 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="58" y="42" width="36" height="14" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58,76 L94,76" fill="none" stroke="#ff6b6b" stroke-width="6"/>
+    <path d="M58,92 L94,92" fill="none" stroke="#ffd166" stroke-width="6"/>
+    <path d="M108,132 C122,136 126,146 120,156 C112,158 104,156 102,150 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Front sock -->
+  <g transform="translate(18,8) rotate(6 100 100)">
+    <path d="M62,40 L98,40 L98,112 C98,124 122,128 130,140 C134,152 122,160 106,156 L66,144 C58,138 60,126 62,114 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ribbed cuff -->
+    <rect x="62" y="40" width="36" height="14" rx="3" fill="#5e60ce" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Stripes -->
+    <path d="M62,74 L98,74" fill="none" stroke="#ff595e" stroke-width="6"/>
+    <path d="M62,90 L98,90" fill="none" stroke="#5e60ce" stroke-width="6"/>
+    <!-- Heel patch -->
+    <path d="M62,118 Q76,122 72,140 L64,138 Z" fill="#5e60ce" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Toe cap -->
+    <path d="M114,130 C128,134 132,144 126,154 C118,156 110,154 108,148 Z" fill="#5e60ce" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+</svg>

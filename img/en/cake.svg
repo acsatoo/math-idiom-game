@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFE8F0"/>
+
+  <ellipse cx="100" cy="166" rx="68" ry="11" fill="#F4C7D7"/>
+  <!-- Cake stand -->
+  <path d="M 88 150 L 112 150 L 118 164 L 82 164 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="142" width="132" height="10" rx="5" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom tier -->
+  <rect x="44" y="102" width="112" height="40" rx="8" fill="#FFB86C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle jam stripe -->
+  <rect x="44" y="120" width="112" height="8" fill="#FF6B8B" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top tier -->
+  <rect x="58" y="68" width="84" height="36" rx="8" fill="#FFD180" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink frosting & drips -->
+  <path d="M 56 76 C 56 66, 144 66, 144 76 L 144 86 C 144 92, 136 92, 136 86 C 136 80, 128 80, 128 90 C 128 96, 120 96, 120 88 C 120 82, 108 82, 108 92 C 108 98, 98 98, 98 88 C 98 82, 86 82, 86 90 C 86 96, 78 96, 78 88 C 78 82, 68 82, 68 90 C 68 96, 56 94, 56 86 Z" fill="#FF7EB3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom tier white frosting dollops -->
+  <circle cx="52" cy="102" r="7" fill="#FFF7FB" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="102" r="7" fill="#FFF7FB" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="102" r="7" fill="#FFF7FB" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="102" r="7" fill="#FFF7FB" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="102" r="7" fill="#FFF7FB" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strawberries & candles -->
+  <rect x="74" y="42" width="8" height="24" rx="2" fill="#70D6FF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="38" width="8" height="28" rx="2" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="118" y="42" width="8" height="24" rx="2" fill="#A0E8AF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flames -->
+  <path d="M 78 27 C 83 34, 83 41, 78 41 C 73 41, 73 34, 78 27 Z" fill="#FF9F1C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 23 C 105 30, 105 37, 100 37 C 95 37, 95 30, 100 23 Z" fill="#FF9F1C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 27 C 127 34, 127 41, 122 41 C 117 41, 117 34, 122 27 Z" fill="#FF9F1C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sprinkles -->
+  <line x1="66" y1="74" x2="72" y2="76" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92" y1="74" x2="98" y2="72" stroke="#FFE66D" stroke-width="3" stroke-linecap="round"/>
+  <line x1="114" y1="76" x2="120" y2="73" stroke="#70D6FF" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

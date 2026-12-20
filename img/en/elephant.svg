@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffeedd"/>
+  <!-- Cute water spray drops -->
+  <path d="M 100 33 Q 94 42 100 46 Q 106 42 100 33 Z" fill="#59c3ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 83 39 Q 79 46 84 49 Q 89 46 83 39 Z" fill="#59c3ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge floppy ears -->
+  <ellipse cx="51" cy="90" rx="28" ry="34" transform="rotate(-12 51 90)" fill="#7cb9e8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="53" cy="92" rx="17" ry="23" transform="rotate(-12 53 92)" fill="#ffb5c5"/>
+  <ellipse cx="149" cy="90" rx="28" ry="34" transform="rotate(12 149 90)" fill="#7cb9e8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="147" cy="92" rx="17" ry="23" transform="rotate(12 147 92)" fill="#ffb5c5"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="142" rx="40" ry="35" fill="#89c4f4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stubby legs -->
+  <rect x="66" y="150" width="24" height="30" rx="10" fill="#89c4f4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="150" width="24" height="30" rx="10" fill="#89c4f4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72 178 A 4 4 0 0 1 78 178 M 80 178 A 4 4 0 0 1 86 178" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 178 A 4 4 0 0 1 120 178 M 122 178 A 4 4 0 0 1 128 178" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="88" r="37" fill="#89c4f4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tusks -->
+  <path d="M 78 106 Q 70 116 76 122 Q 83 116 86 108 Z" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 106 Q 130 116 124 122 Q 117 116 114 108 Z" fill="#fffdf5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheerful raised trunk -->
+  <path d="M 90 95 Q 92 122 114 120 Q 134 118 134 94 Q 134 78 124 78 Q 118 78 120 88 Q 122 104 110 105 Q 106 105 107 95" fill="#89c4f4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="81" cy="80" r="6" fill="#3b2f4a"/>
+  <circle cx="79" cy="78" r="2.2" fill="#ffffff"/>
+  <circle cx="119" cy="80" r="6" fill="#3b2f4a"/>
+  <circle cx="117" cy="78" r="2.2" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="70" cy="94" rx="7" ry="4.5" fill="#ff9bb3" opacity="0.7"/>
+  <ellipse cx="130" cy="94" rx="7" ry="4.5" fill="#ff9bb3" opacity="0.7"/>
+</svg>

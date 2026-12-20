@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff9f6"/>
+  <!-- Lily pad -->
+  <path d="M 100 164 L 166 154 A 72 20 0 1 1 154 144 Z" fill="#52c46b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back webbed legs -->
+  <ellipse cx="56" cy="144" rx="18" ry="14" transform="rotate(-20 56 144)" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="144" rx="18" ry="14" transform="rotate(20 144 144)" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="126" rx="44" ry="34" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="134" rx="28" ry="21" fill="#d9ff9e"/>
+  <!-- Big bulging eye bumps -->
+  <circle cx="72" cy="64" r="20" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="64" r="20" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="90" rx="44" ry="28" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye whites & pupils -->
+  <circle cx="72" cy="64" r="13" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="64" r="13" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="64" r="6.5" fill="#3b2f4a"/>
+  <circle cx="70" cy="62" r="2.3" fill="#ffffff"/>
+  <circle cx="128" cy="64" r="6.5" fill="#3b2f4a"/>
+  <circle cx="126" cy="62" r="2.3" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="66" cy="94" rx="8" ry="5" fill="#ff85a1" opacity="0.75"/>
+  <ellipse cx="134" cy="94" rx="8" ry="5" fill="#ff85a1" opacity="0.75"/>
+  <!-- Wide happy smile -->
+  <path d="M 76 94 Q 100 112 124 94" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front legs with cute toes -->
+  <path d="M 80 132 L 74 162 M 120 132 L 126 162" fill="none" stroke="#6ee05a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 74 134 L 70 160 M 86 134 L 82 160 M 114 134 L 118 160 M 126 134 L 130 160" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="74" cy="164" rx="12" ry="6" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="164" rx="12" ry="6" fill="#6ee05a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

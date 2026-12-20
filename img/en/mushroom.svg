@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8e6"/>
+  <!-- Mossy ground -->
+  <ellipse cx="100" cy="172" rx="68" ry="12" fill="#7cd964" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small baby mushroom -->
+  <path d="M 142 168 L 144 148 L 154 148 L 156 168 Z" fill="#fff3dc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 150 C 134 134 164 134 164 150 Z" fill="#ff5468" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="143" r="2.5" fill="#ffffff"/>
+  <circle cx="155" cy="145" r="2" fill="#ffffff"/>
+  <!-- Main stem -->
+  <path d="M 76 170 C 78 144 80 120 76 104 L 124 104 C 120 120 122 144 124 170 Z" fill="#fff2d9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute face on stem -->
+  <circle cx="91" cy="136" r="3" fill="#3b2f4a"/>
+  <circle cx="109" cy="136" r="3" fill="#3b2f4a"/>
+  <ellipse cx="85" cy="142" rx="3.5" ry="2" fill="#ff9ebb"/>
+  <ellipse cx="115" cy="142" rx="3.5" ry="2" fill="#ff9ebb"/>
+  <path d="M 95 143 Q 100 148 105 143" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red mushroom cap -->
+  <path d="M 36 108 C 36 52 72 34 100 34 C 128 34 164 52 164 108 C 142 114 58 114 36 108 Z" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White spots -->
+  <circle cx="64" cy="76" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="54" r="11" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="78" r="9" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="96" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="98" r="6.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="94" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

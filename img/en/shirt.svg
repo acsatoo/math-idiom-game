@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3d6"/>
+  <!-- Subtle background dots -->
+  <circle cx="32" cy="36" r="5" fill="#ffd99a"/>
+  <circle cx="168" cy="40" r="4" fill="#ffd99a"/>
+  <circle cx="165" cy="164" r="6" fill="#ffd99a"/>
+  <circle cx="36" cy="160" r="4" fill="#ffd99a"/>
+  <!-- Soft shadow -->
+  <ellipse cx="100" cy="172" rx="52" ry="9" fill="#f3dfc0"/>
+  <!-- Shirt body + sleeves -->
+  <path d="M70,40 L48,46 L22,74 L42,95 L56,82 L56,162 C56,165 59,168 62,168 L138,168 C141,168 144,165 144,162 L144,82 L158,95 L178,74 L152,46 L130,40 Z" fill="#5ec2f2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cheerful horizontal stripe across chest -->
+  <path d="M56,112 L144,112 L144,128 L56,128 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleeve cuffs -->
+  <path d="M27,69 L47,90" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M173,69 L153,90" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck opening inside -->
+  <path d="M72,40 Q100,58 128,40 Q100,45 72,40 Z" fill="#2c7da0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & right collar flaps -->
+  <path d="M70,40 L84,60 L98,48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130,40 L116,60 L102,48 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Placket & buttons -->
+  <path d="M100,49 L100,86" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="62" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="77" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute chest pocket -->
+  <path d="M114,68 L134,68 L134,86 Q124,93 114,86 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pocket highlight -->
+  <path d="M118,73 L130,73" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bottom hem stitch -->
+  <path d="M62,159 L138,159" fill="none" stroke="#2c7da0" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+
+</svg>

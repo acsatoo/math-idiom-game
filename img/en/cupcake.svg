@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#F3E8FF"/>
+
+  <ellipse cx="100" cy="168" rx="50" ry="9" fill="#DFCEF5"/>
+  <!-- Cupcake wrapper -->
+  <path d="M 56 108 L 144 108 L 132 162 C 130 166, 70 166, 68 162 Z" fill="#6EC6FF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wrapper pleats -->
+  <line x1="74" y1="110" x2="80" y2="162" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="110" x2="94" y2="163" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="110" x2="108" y2="163" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128" y1="110" x2="122" y2="162" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cake rim -->
+  <path d="M 54 108 C 54 98, 146 98, 146 108 Z" fill="#E6A15C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swirled frosting tiers -->
+  <path d="M 48 104 C 42 90, 56 80, 74 82 C 94 84, 126 84, 142 82 C 154 84, 158 96, 148 104 C 136 112, 64 112, 48 104 Z" fill="#FF85B3" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 84 C 54 70, 68 62, 86 64 C 108 66, 128 62, 136 68 C 144 74, 140 84, 126 86 C 104 88, 74 88, 60 84 Z" fill="#FFA3C7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 66 C 72 52, 88 44, 104 46 C 122 48, 128 58, 120 66 C 108 70, 84 70, 74 66 Z" fill="#FFBED8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cherry on top -->
+  <path d="M 102 34 Q 112 20 122 22" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="40" r="12" fill="#FF3B5C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="36" r="3.5" fill="#FF9EB0"/>
+  <!-- Sprinkles -->
+  <circle cx="70" cy="96" r="3.5" fill="#FFF066" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="94" r="3.5" fill="#70D6FF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="96" r="3.5" fill="#A0E8AF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="76" r="3.5" fill="#FFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="74" r="3.5" fill="#FFF066" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

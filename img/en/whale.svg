@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3dc"/>
+  <!-- Water spout -->
+  <path d="M 96 62 Q 92 38 72 34" fill="none" stroke="#5cc8ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 100 62 Q 104 38 124 34" fill="none" stroke="#5cc8ff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="64" cy="40" r="4.5" fill="#5cc8ff"/>
+  <circle cx="132" cy="40" r="4.5" fill="#5cc8ff"/>
+  <!-- Tail flukes -->
+  <path d="M 142 132 Q 168 128 168 104 Q 182 92 174 84 Q 162 88 158 102 Q 152 88 140 84 Q 134 94 148 104 Q 148 120 132 124 Z" fill="#4aa8e8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump whale body -->
+  <path d="M 32 116 C 32 68, 138 66, 146 118 C 148 152, 114 162, 84 162 C 50 162, 32 142, 32 116 Z" fill="#4aa8e8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream ribbed belly -->
+  <path d="M 36 128 C 46 154, 108 160, 128 144 C 110 130, 62 124, 36 128 Z" fill="#eaf6ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 132 L 54 148 M 74 134 L 72 153 M 92 137 L 90 154" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flipper -->
+  <path d="M 92 126 Q 112 132 108 152 Q 88 150 86 132 Z" fill="#3289c9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye, rosy cheek, smile -->
+  <circle cx="58" cy="106" r="6" fill="#3b2f4a"/>
+  <circle cx="56" cy="104" r="2.2" fill="#ffffff"/>
+  <ellipse cx="68" cy="117" rx="6.5" ry="4" fill="#ff9bb3" opacity="0.75"/>
+  <path d="M 36 118 Q 48 126 58 118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

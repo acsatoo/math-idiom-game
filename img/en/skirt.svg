@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e6"/>
+  <!-- Background accents -->
+  <circle cx="34" cy="44" r="5" fill="#ffd4bd"/>
+  <circle cx="164" cy="46" r="5" fill="#ffd4bd"/>
+  <ellipse cx="100" cy="166" rx="64" ry="9" fill="#f7d5c2"/>
+  <!-- Skirt main flared body -->
+  <path d="M58,54 L142,54 L168,148 Q134,162 100,152 Q66,162 32,148 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White lace / stripe trim near hem -->
+  <path d="M36,136 Q68,148 100,138 Q132,148 164,136" fill="none" stroke="#fff3b0" stroke-width="6" stroke-linecap="round"/>
+  <!-- Pleat lines -->
+  <path d="M76,56 L58,150" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,56 L100,152" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124,56 L142,150" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Waistband -->
+  <rect x="54" y="42" width="92" height="16" rx="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute ribbon bow on waistband -->
+  <path d="M100,50 L82,38 Q76,50 82,62 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,50 L118,38 Q124,50 118,62 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96,54 L88,74" fill="none" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M104,54 L112,74" fill="none" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="50" r="5.5" fill="#7ae5dd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute dots -->
+  <circle cx="56" cy="112" r="4.5" fill="#ffffff"/>
+  <circle cx="84" cy="108" r="4.5" fill="#ffffff"/>
+  <circle cx="116" cy="108" r="4.5" fill="#ffffff"/>
+  <circle cx="144" cy="112" r="4.5" fill="#ffffff"/>
+
+</svg>

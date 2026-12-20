@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0e6"/>
+  <ellipse cx="100" cy="166" rx="72" ry="11" fill="#f3d9c8"/>
+  <!-- Back Legs -->
+  <rect x="52" y="102" width="11" height="54" rx="5" fill="#a86232" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="137" y="102" width="11" height="54" rx="5" fill="#a86232" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Apron -->
+  <rect x="42" y="96" width="116" height="16" rx="5" fill="#bd733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front Legs -->
+  <rect x="34" y="100" width="13" height="66" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="153" y="100" width="13" height="66" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tabletop -->
+  <path d="M22 92 L40 72 H160 L178 92 V102 C178 106 174 108 168 108 H32 C26 108 22 106 22 102 Z" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 94 H176" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 80 H154" fill="none" stroke="#f5c99d" stroke-width="4" stroke-linecap="round"/>
+  <!-- Table Runner -->
+  <polygon points="82,72 118,72 124,94 76,94" fill="#7cd9b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute Vase & Flower on Table -->
+  <path d="M90 82 C88 70 92 60 95 58 H105 C108 60 112 70 110 82 Z" fill="#6ec6ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="58" x2="100" y2="42" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93" cy="39" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="107" cy="39" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="32" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="44" r="5" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="38" r="5" fill="#ffd95a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

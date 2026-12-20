@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf0ff"/>
+  <ellipse cx="100" cy="166" rx="56" ry="9" fill="#d7dcf7"/>
+  <g transform="rotate(-35 100 100)">
+    <!-- Key Shaft & Teeth -->
+    <path d="M74 92 H164 C170 92 174 96 174 100 C174 104 170 108 164 108 H156 V126 H142 V116 H132 V126 H118 V108 H74 Z" fill="#ffd447" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Collar Rings -->
+    <rect x="78" y="88" width="10" height="24" rx="4" fill="#f7b731" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Clover Bow Handle -->
+    <circle cx="48" cy="84" r="18" fill="#ffd447" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="116" r="18" fill="#ffd447" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="100" r="18" fill="#ffd447" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="100" r="16" fill="#ffd447"/>
+    <!-- Inner Cutout -->
+    <circle cx="46" cy="100" r="11" fill="#edf0ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Shine Highlights -->
+    <line x1="98" y1="99" x2="158" y2="99" stroke="#fff4b8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 94 C26 88 30 84 36 84" fill="none" stroke="#fff4b8" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M148 48 L151 40 L154 48 L162 51 L154 54 L151 62 L148 54 L140 51 Z" fill="#ff8fa3"/>
+  <path d="M48 48 L50 43 L52 48 L57 50 L52 52 L50 57 L48 52 L43 50 Z" fill="#6ec6ff"/>
+</svg>

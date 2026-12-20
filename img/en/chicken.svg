@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffefe2"/>
+  <!-- Orange feet -->
+  <path d="M 84 156 L 84 176 M 74 178 L 84 174 L 94 178" fill="none" stroke="#ff8c24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 156 L 116 176 M 106 178 L 116 174 L 126 178" fill="none" stroke="#ff8c24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red comb -->
+  <path d="M 84 48 Q 84 30 96 38 Q 104 26 112 38 Q 124 32 118 50 Z" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail feathers -->
+  <path d="M 134 114 Q 168 92 162 122 Q 172 132 142 138 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump body & head -->
+  <ellipse cx="100" cy="128" rx="44" ry="38" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="78" r="32" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hide seam -->
+  <ellipse cx="100" cy="106" rx="28" ry="12" fill="#fffdf7"/>
+  <!-- Wing -->
+  <path d="M 70 116 Q 56 134 74 146 Q 92 142 86 118 Z" fill="#f7eedc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 130 116 Q 144 134 126 146 Q 108 142 114 118 Z" fill="#f7eedc" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red wattle -->
+  <ellipse cx="100" cy="102" rx="7" ry="9" fill="#ff4d6d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow beak -->
+  <polygon points="90,82 110,82 100,95" fill="#ffb703" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="82" cy="74" r="5.5" fill="#3b2f4a"/>
+  <circle cx="80" cy="72" r="2.0" fill="#ffffff"/>
+  <circle cx="118" cy="74" r="5.5" fill="#3b2f4a"/>
+  <circle cx="116" cy="72" r="2.0" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="73" cy="86" rx="6.5" ry="4" fill="#ff85a1" opacity="0.65"/>
+  <ellipse cx="127" cy="86" rx="6.5" ry="4" fill="#ff85a1" opacity="0.65"/>
+</svg>

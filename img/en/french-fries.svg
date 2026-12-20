@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFF0DB"/>
+
+  <ellipse cx="100" cy="166" rx="56" ry="10" fill="#EAD4B8"/>
+  <!-- Back fries -->
+  <rect x="58" y="42" width="14" height="58" rx="4" transform="rotate(-10 65 71)" fill="#F5B82E" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="34" width="14" height="64" rx="4" transform="rotate(-3 83 66)" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="30" width="14" height="68" rx="4" fill="#FFCA3A" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="36" width="14" height="62" rx="4" transform="rotate(5 119 67)" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="46" width="14" height="54" rx="4" transform="rotate(12 135 73)" fill="#F5B82E" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front fries -->
+  <rect x="66" y="52" width="14" height="50" rx="4" transform="rotate(-6 73 77)" fill="#FFE066" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="48" width="14" height="54" rx="4" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="106" y="50" width="14" height="52" rx="4" transform="rotate(6 113 76)" fill="#FFE066" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fry carton -->
+  <path d="M 52 84 C 76 96, 124 96, 148 84 L 136 158 C 135 162, 130 164, 124 164 L 76 164 C 70 164, 65 162, 64 158 Z" fill="#EF476F" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Carton stripes (purely decorative, no letters) -->
+  <path d="M 68 106 L 132 106 L 128 122 L 72 122 Z" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="142" r="10" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E6F2FF"/>
+
+  <ellipse cx="100" cy="166" rx="64" ry="10" fill="#C7DCF2"/>
+  <!-- Glass milk bottle (left, NO letters!) -->
+  <path d="M 52 54 L 84 54 L 86 76 C 94 84, 96 92, 96 104 L 96 156 C 96 161, 91 164, 86 164 L 50 164 C 45 164, 40 161, 40 156 L 40 104 C 40 92, 42 84, 50 76 Z" fill="#DDF0FF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White milk inside bottle -->
+  <path d="M 44 96 L 92 96 L 92 155 C 92 158, 89 160, 86 160 L 50 160 C 47 160, 44 158, 44 155 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="68" cy="96" rx="24" ry="5" fill="#F8FAFC" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottle cap (cute blue cap, no letters) -->
+  <rect x="48" y="42" width="40" height="14" rx="4" fill="#70D6FF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 42 L 84 42 L 84 36 L 52 36 Z" fill="#4EA8DE" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass reflection on bottle -->
+  <line x1="50" y1="102" x2="50" y2="150" stroke="#E6F2FF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Glass of white milk (right) -->
+  <path d="M 110 88 L 160 88 L 154 158 C 154 162, 150 164, 144 164 L 126 164 C 120 164, 116 162, 116 158 Z" fill="#DDF0FF" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Milk inside glass -->
+  <path d="M 114 104 L 156 104 L 151 156 C 151 158, 148 160, 144 160 L 126 160 C 122 160, 119 158, 119 156 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="135" cy="104" rx="21" ry="5" fill="#F8FAFC" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="122" y1="114" x2="125" y2="150" stroke="#E6F2FF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cute milk splash droplet -->
+  <path d="M 103 142 C 107 148, 107 154, 103 154 C 99 154, 99 148, 103 142 Z" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

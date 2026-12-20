@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cfd9eb"/>
+  <!-- Rain drops flanking bolt -->
+  <path d="M 54 128 C 47 139 47 146 54 146 C 61 146 61 139 54 128 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 152 C 61 163 61 170 68 170 C 75 170 75 163 68 152 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 150 C 127 161 127 168 134 168 C 141 168 141 161 134 150 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 126 C 141 137 141 144 148 144 C 155 144 155 137 148 126 Z" fill="#47b8ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lightning bolt shooting out of cloud -->
+  <polygon points="104,96 80,136 98,136 86,174 122,126 102,126" fill="#ffe135" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dark gray-purple storm cloud -->
+  <path d="M 50 106 C 32 106 24 90 32 74 C 34 58 50 50 66 56 C 76 34 114 32 126 56 C 144 50 164 64 160 82 C 172 90 166 106 148 106 Z" fill="#6b7799" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 98 Q 100 105 152 98" fill="none" stroke="#535e7d" stroke-width="5" stroke-linecap="round"/>
+  <!-- Determined storm cloud eyes -->
+  <circle cx="84" cy="80" r="3" fill="#ffffff"/>
+  <circle cx="116" cy="80" r="3" fill="#ffffff"/>
+  <line x1="78" y1="72" x2="90" y2="76" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="122" y1="72" x2="110" y2="76" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

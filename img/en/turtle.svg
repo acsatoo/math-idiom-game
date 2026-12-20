@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f6ff"/>
+  <!-- Tail -->
+  <polygon points="154,132 174,138 152,146" fill="#70d669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stubby legs -->
+  <rect x="66" y="138" width="22" height="32" rx="10" fill="#70d669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="138" width="22" height="32" rx="10" fill="#70d669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round green head -->
+  <circle cx="52" cy="108" r="24" fill="#70d669" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="102" r="5.5" fill="#3b2f4a"/>
+  <circle cx="44" cy="100" r="2.0" fill="#ffffff"/>
+  <ellipse cx="56" cy="114" rx="6" ry="3.8" fill="#ff85a1" opacity="0.7"/>
+  <path d="M 35 114 Q 44 122 52 117" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Domed shell -->
+  <path d="M 60 138 C 60 72, 160 72, 160 138 Z" fill="#46a758" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shell geometric pattern -->
+  <polygon points="110,88 128,100 122,120 98,120 92,100" fill="#79c95b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 100 L 72 108 M 128 100 L 148 108 M 98 120 L 90 134 M 122 120 L 130 134" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow shell rim -->
+  <rect x="55" y="132" width="110" height="15" rx="7.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

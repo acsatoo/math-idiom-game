@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e6"/>
+  <!-- Background dots -->
+  <circle cx="34" cy="40" r="5" fill="#ffe0b5"/>
+  <circle cx="164" cy="42" r="5" fill="#ffe0b5"/>
+  <ellipse cx="100" cy="158" rx="68" ry="10" fill="#f3dfc1"/>
+  <!-- Main dome of cap -->
+  <path d="M40,122 C38,70 68,52 104,52 C142,52 158,80 156,118 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front contrasting panel -->
+  <path d="M74,54 C102,52 126,76 126,116 L76,120 C70,86 72,62 74,54 Z" fill="#ffca3a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top button -->
+  <circle cx="100" cy="50" r="6" fill="#1982c4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Panel seam line -->
+  <path d="M100,56 Q104,84 102,118" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute star badge on front -->
+  <polygon points="100,72 104,80 113,81 106,87 108,96 100,91 92,96 94,87 87,81 96,80" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved visor / brim -->
+  <path d="M74,118 C110,114 156,112 178,128 C162,146 112,146 72,130 Z" fill="#1982c4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Visor highlight -->
+  <path d="M96,126 C126,123 150,124 166,130" fill="none" stroke="#6ec1f5" stroke-width="3" stroke-linecap="round"/>
+  <!-- Back strap cutout -->
+  <path d="M42,114 Q56,112 66,120" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e9ecff"/>
+  <!-- web thread from top -->
+  <line x1="100" y1="0" x2="100" y2="80" stroke="#9aa5d9" stroke-width="3"/>
+  <path d="M24 20 Q46 44 20 66" fill="none" stroke="#c3cbf0" stroke-width="2.5"/>
+  <path d="M176 20 Q154 44 180 66" fill="none" stroke="#c3cbf0" stroke-width="2.5"/>
+  <!-- 8 cute curved legs -->
+  <path d="M74 102 Q44 74 30 98" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 112 Q36 102 26 126" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 122 Q40 128 36 152" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 132 Q54 148 56 168" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 102 Q156 74 170 98" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 112 Q164 102 174 126" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 122 Q160 128 164 152" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 132 Q146 148 144 168" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- plump body -->
+  <circle cx="100" cy="112" r="34" fill="#68538a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="118" rx="22" ry="18" fill="#8972ad"/>
+  <!-- cute eyes (big center + 2 little outer) -->
+  <circle cx="88" cy="108" r="7.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="108" r="7.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="89" cy="108" r="4" fill="#3b2f4a"/>
+  <circle cx="111" cy="108" r="4" fill="#3b2f4a"/>
+  <circle cx="76" cy="102" r="3.5" fill="#ffffff"/>
+  <circle cx="124" cy="102" r="3.5" fill="#ffffff"/>
+  <circle cx="76" cy="102" r="2" fill="#3b2f4a"/>
+  <circle cx="124" cy="102" r="2" fill="#3b2f4a"/>
+  <!-- rosy cheeks & sweet smile -->
+  <ellipse cx="80" cy="120" rx="5" ry="3" fill="#ff9bb3" opacity="0.8"/>
+  <ellipse cx="120" cy="120" rx="5" ry="3" fill="#ff9bb3" opacity="0.8"/>
+  <path d="M92 123 Q100 129 108 123" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

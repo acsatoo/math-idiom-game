@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5fbf4"/>
+  <ellipse cx="100" cy="164" rx="64" ry="10" fill="#c7efe2"/>
+  <g transform="rotate(-30 100 104)">
+    <!-- Handle -->
+    <path d="M26 100 C26 92 34 88 46 88 H116 L128 94 H164 C170 94 174 98 174 104 C174 110 170 114 164 114 H126 L114 110 H46 C34 110 26 108 26 100 Z" fill="#5ebeff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Grip Dots -->
+    <circle cx="48" cy="99" r="3.5" fill="#fffdf7"/>
+    <circle cx="60" cy="99" r="3.5" fill="#fffdf7"/>
+    <circle cx="72" cy="99" r="3.5" fill="#fffdf7"/>
+    <!-- Bristles -->
+    <rect x="128" y="72" width="42" height="22" rx="4" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="138" y1="74" x2="138" y2="92" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="149" y1="74" x2="149" y2="92" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="160" y1="74" x2="160" y2="92" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mint Toothpaste Swirl -->
+    <path d="M126 72 C126 60 138 56 150 58 C162 60 168 52 174 58 C176 64 170 72 162 72 Z" fill="#6ae0b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136 65 C144 62 152 65 160 63" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Foam Bubbles -->
+  <circle cx="152" cy="44" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="168" cy="60" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="42" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

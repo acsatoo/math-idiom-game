@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e6"/>
+  <!-- Cheerful wave arcs -->
+  <path d="M32,74 Q24,58 34,44" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22,68 Q16,56 24,46" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <path d="M168,74 Q176,58 166,44" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="176" rx="44" ry="8" fill="#f6e3ba"/>
+  <!-- Wrist + open palm + 5 friendly rounded fingers -->
+  <path d="M74,170 L74,140 C58,132 48,116 34,98 C28,90 38,80 48,88 L64,104 L62,56 C62,46 76,46 76,56 L78,88 L84,42 C84,32 98,32 98,42 L98,86 L108,44 C108,34 122,36 122,46 L116,90 L132,58 C136,50 148,56 144,64 L128,112 C128,128 122,138 114,142 L114,170 Z" fill="#ffc8a2" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute sleeve cuff at wrist -->
+  <rect x="68" y="156" width="52" height="16" rx="5" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft palm crease lines -->
+  <path d="M76,112 Q96,104 114,116" fill="none" stroke="#e29578" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78,126 Q94,132 102,142" fill="none" stroke="#e29578" stroke-width="3" stroke-linecap="round"/>
+  <!-- Fingernail accents -->
+  <circle cx="69" cy="56" r="3" fill="#ffe5d4"/>
+  <circle cx="91" cy="42" r="3" fill="#ffe5d4"/>
+  <circle cx="115" cy="46" r="3" fill="#ffe5d4"/>
+  <circle cx="138" cy="61" r="3" fill="#ffe5d4"/>
+
+</svg>

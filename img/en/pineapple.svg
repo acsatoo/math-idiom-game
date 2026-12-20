@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f6ff"/>
+  <ellipse cx="100" cy="176" rx="44" ry="9" fill="#c3e3f5"/>
+  <path d="M100 84 C92 54, 72 34, 54 32 C66 48, 76 66, 82 84 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 84 C108 54, 128 34, 146 32 C134 48, 124 66, 118 84 Z" fill="#20bf6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 86 C82 64, 58 56, 42 62 C58 72, 72 80, 82 90 Z" fill="#26de81" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 86 C118 64, 142 56, 158 62 C142 72, 128 80, 118 90 Z" fill="#26de81" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 84 C88 52, 92 28, 100 18 C108 28, 112 52, 100 84 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="126" rx="42" ry="48" fill="#ffc312" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 90 C138 106, 138 144, 122 164 C112 172, 98 174, 90 172 C110 166, 124 146, 126 118 C127 104, 126 96, 126 90 Z" fill="#f79f1f"/>
+  <line x1="68" y1="96" x2="128" y2="156" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="82" x2="140" y2="138" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="118" x2="112" y2="170" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <line x1="132" y1="96" x2="72" y2="156" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <line x1="116" y1="82" x2="60" y2="138" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="118" x2="88" y2="170" stroke="#b36b00" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="100" cy="126" rx="42" ry="48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="112" r="2.5" fill="#d35400"/>
+  <circle cx="100" cy="112" r="2.5" fill="#d35400"/>
+  <circle cx="120" cy="112" r="2.5" fill="#d35400"/>
+  <circle cx="90" cy="134" r="2.5" fill="#d35400"/>
+  <circle cx="110" cy="134" r="2.5" fill="#d35400"/>
+  <circle cx="100" cy="154" r="2.5" fill="#d35400"/>
+</svg>

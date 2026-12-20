@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#def3ff"/>
+  <!-- Outer dark border of rainbow -->
+  <path d="M 24 136 A 76 76 0 0 1 176 136" fill="none" stroke="#3b2f4a" stroke-width="14" stroke-linecap="round"/>
+  <!-- Rainbow color arcs -->
+  <path d="M 30 136 A 70 70 0 0 1 170 136" fill="none" stroke="#ff4d6d" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 40 136 A 60 60 0 0 1 160 136" fill="none" stroke="#ff9233" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 50 136 A 50 50 0 0 1 150 136" fill="none" stroke="#ffe135" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 60 136 A 40 40 0 0 1 140 136" fill="none" stroke="#4cd964" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 70 136 A 30 30 0 0 1 130 136" fill="none" stroke="#45b3ff" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 80 136 A 20 20 0 0 1 120 136" fill="none" stroke="#9b6bff" stroke-width="11" stroke-linecap="round"/>
+  <!-- Inner dark border -->
+  <path d="M 84 136 A 16 16 0 0 1 116 136" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left cloud -->
+  <path d="M 24 152 C 14 152 12 138 20 130 C 20 116 36 112 44 120 C 54 114 68 122 66 134 C 74 140 70 152 60 152 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right cloud -->
+  <path d="M 140 152 C 130 152 126 140 134 134 C 132 122 146 114 156 120 C 164 112 180 116 180 130 C 188 138 186 152 176 152 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Little stars -->
+  <polygon points="54.0,52.0 48.1,54.1 46.0,60.0 43.9,54.1 38.0,52.0 43.9,49.9 46.0,44.0 48.1,49.9" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="163.0,54.0 158.0,56.0 156.0,61.0 154.0,56.0 149.0,54.0 154.0,52.0 156.0,47.0 158.0,52.0" fill="#ffd93b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="107.0,40.0 102.0,42.0 100.0,47.0 98.0,42.0 93.0,40.0 98.0,38.0 100.0,33.0 102.0,38.0" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e5fae8"/>
+  <!-- green leaf underneath -->
+  <path d="M24 150 Q100 94 176 134 Q146 184 64 174 Q36 168 24 150 Z" fill="#7ad977" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36" y1="150" x2="156" y2="138" stroke="#4da64b" stroke-width="3" stroke-linecap="round"/>
+  <!-- legs -->
+  <path d="M62 96 L46 88 M58 116 L40 116 M64 136 L48 144" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 96 L154 88 M142 116 L160 116 M136 136 L152 144" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- antennae -->
+  <path d="M88 54 Q80 38 72 40" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 54 Q120 38 128 40" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="71" cy="40" r="3.5" fill="#3b2f4a"/>
+  <circle cx="129" cy="40" r="3.5" fill="#3b2f4a"/>
+  <!-- head -->
+  <circle cx="100" cy="74" r="24" fill="#3b2f4a"/>
+  <!-- red shell -->
+  <circle cx="100" cy="116" r="44" fill="#ff4757" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 92 Q100 78 138 92" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="84" x2="100" y2="160" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- black spots -->
+  <circle cx="78" cy="108" r="7" fill="#3b2f4a"/>
+  <circle cx="122" cy="108" r="7" fill="#3b2f4a"/>
+  <circle cx="74" cy="132" r="6" fill="#3b2f4a"/>
+  <circle cx="126" cy="132" r="6" fill="#3b2f4a"/>
+  <circle cx="88" cy="146" r="5" fill="#3b2f4a"/>
+  <circle cx="112" cy="146" r="5" fill="#3b2f4a"/>
+  <!-- eyes & smile on head -->
+  <circle cx="88" cy="68" r="6" fill="#ffffff"/>
+  <circle cx="112" cy="68" r="6" fill="#ffffff"/>
+  <circle cx="89" cy="68" r="3.2" fill="#3b2f4a"/>
+  <circle cx="111" cy="68" r="3.2" fill="#3b2f4a"/>
+  <path d="M93 77 Q100 82 107 77" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

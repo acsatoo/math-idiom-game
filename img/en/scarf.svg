@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f4f1"/>
+  <!-- Winter dots -->
+  <circle cx="34" cy="44" r="5" fill="#bfe3db"/>
+  <circle cx="166" cy="44" r="5" fill="#bfe3db"/>
+  <circle cx="162" cy="130" r="4" fill="#bfe3db"/>
+  <ellipse cx="100" cy="176" rx="48" ry="7" fill="#cce9e2"/>
+  <!-- Back hanging tail -->
+  <path d="M104,76 L134,76 L138,154 L106,154 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105,112 L136,112" fill="none" stroke="#ffd166" stroke-width="8"/>
+  <path d="M106,136 L137,136" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <!-- Back tail fringe -->
+  <path d="M110,154 L110,166 M122,154 L122,166 M134,154 L134,166" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front hanging tail -->
+  <path d="M68,74 L102,74 L98,158 L64,158 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67,108 L100,108" fill="none" stroke="#ffd166" stroke-width="8"/>
+  <path d="M66,134 L99,134" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <!-- Front tail fringe -->
+  <path d="M68,158 L68,170 M81,158 L81,170 M94,158 L94,170" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cozy neck wrap loop -->
+  <path d="M52,52 C52,32 148,32 148,52 C148,78 134,84 100,84 C66,84 52,78 52,52 Z" fill="#ff595e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner shadow of loop -->
+  <path d="M66,50 Q100,42 134,50 Q100,58 66,50 Z" fill="#c1121f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Knit stripes on wrap -->
+  <path d="M68,66 Q100,74 132,66" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

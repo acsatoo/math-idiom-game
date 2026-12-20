@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9e7"/>
+  <!-- Sparkles -->
+  <circle cx="34" cy="48" r="5" fill="#fae596"/>
+  <circle cx="166" cy="48" r="5" fill="#fae596"/>
+  <ellipse cx="100" cy="148" rx="68" ry="10" fill="#f5e6b3"/>
+  <!-- Temple arms extending back -->
+  <path d="M32,102 L58,64 Q64,56 72,62" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M168,102 L142,64 Q136,56 128,62" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Nose bridge -->
+  <path d="M88,102 Q100,90 112,102" fill="none" stroke="#7b2cbf" stroke-width="7" stroke-linecap="round"/>
+  <path d="M88,102 Q100,90 112,102" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left frame & lens -->
+  <circle cx="58" cy="108" r="34" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="108" r="26" fill="#bde0fe" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right frame & lens -->
+  <circle cx="142" cy="108" r="34" fill="#7b2cbf" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="108" r="26" fill="#bde0fe" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glare reflections on lenses -->
+  <path d="M42,102 L56,88" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48,116 L68,96" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M126,102 L140,88" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132,116 L152,96" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hinge accents -->
+  <circle cx="26" cy="104" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="104" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

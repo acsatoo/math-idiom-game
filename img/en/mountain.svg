@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8f0ff"/>
+  <!-- Bright little sun & fluffy sky clouds -->
+  <circle cx="152" cy="46" r="14" fill="#ffd93b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 64 C 28 64 26 52 34 46 C 36 36 50 34 56 42 C 64 38 74 46 72 56 C 78 60 74 64 68 64 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 62 C 114 62 112 52 118 48 C 120 40 132 38 138 44 C 144 42 152 48 150 56 C 154 60 150 62 144 62 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Secondary right mountain -->
+  <polygon points="84,166 134,70 180,166" fill="#7c96b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="134,70 154,166 180,166" fill="#637da1"/>
+  <polygon points="116,104 134,70 152,104 142,98 134,108 126,98" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall main mountain -->
+  <polygon points="22,166 84,48 148,166" fill="#637da1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="84,48 108,166 148,166" fill="#516a8c"/>
+  <!-- Snow cap on main peak -->
+  <polygon points="62,90 84,48 106,90 95,82 84,96 73,82" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green foothills -->
+  <path d="M 20 166 Q 60 144 102 166 Q 144 148 180 166 L 180 178 L 20 178 Z" fill="#68d169" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny foreground pine trees -->
+  <polygon points="44,160 52,136 60,160" fill="#2ea847" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="62,162 68,144 74,162" fill="#3bbd5b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="146,160 154,138 162,160" fill="#2ea847" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#E8F8F5"/>
+
+  <ellipse cx="100" cy="162" rx="66" ry="10" fill="#C7E6DF"/>
+  <!-- Back triangle sandwich -->
+  <path d="M 42 118 L 116 48 L 162 118 Z" fill="#E6A15C" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 54 112 L 114 56 L 152 112 Z" fill="#FFF3D6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front triangle sandwich -->
+  <path d="M 36 142 L 106 72 L 158 142 Z" fill="#F2AE57" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 136 L 105 80 L 148 136 Z" fill="#FFF7E2" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Filling layers along bottom edge of front sandwich -->
+  <rect x="42" y="138" width="112" height="7" rx="3" fill="#52B788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="145" width="104" height="6" rx="3" fill="#EF476F" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="151" width="100" height="6" rx="3" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom bread slice -->
+  <path d="M 40 156 L 156 156 L 152 162 L 44 162 Z" fill="#E6A15C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Toothpick & olive -->
+  <line x1="104" y1="54" x2="104" y2="80" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="52" r="8" fill="#80B918" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="52" r="2.5" fill="#EF476F"/>
+
+</svg>

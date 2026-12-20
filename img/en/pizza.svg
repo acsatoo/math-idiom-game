@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFF4D9"/>
+
+  <ellipse cx="100" cy="166" rx="56" ry="10" fill="#EAD7B3"/>
+  <!-- Pizza slice triangle -->
+  <path d="M 48 56 Q 100 38 152 56 L 100 160 Z" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Melted cheese drip -->
+  <path d="M 74 114 C 78 122, 86 122, 88 112" fill="#FFD166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden crust -->
+  <path d="M 40 54 Q 100 32 160 54 C 164 62, 158 70, 148 68 Q 100 50 52 68 C 42 70, 36 62, 40 54 Z" fill="#E69545" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pepperoni slices -->
+  <circle cx="84" cy="84" r="11" fill="#E63946" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="86" r="11" fill="#E63946" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="116" r="10" fill="#E63946" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pepperoni fat dots -->
+  <circle cx="81" cy="82" r="2" fill="#FF9E9E"/>
+  <circle cx="88" cy="87" r="1.5" fill="#FF9E9E"/>
+  <circle cx="118" cy="84" r="2" fill="#FF9E9E"/>
+  <circle cx="98" cy="114" r="2" fill="#FF9E9E"/>
+  <!-- Green pepper / basil leaves -->
+  <path d="M 100 72 Q 108 66 112 74 Q 104 78 100 72 Z" fill="#4CAF50" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 102 Q 78 98 80 108 Q 88 108 86 102 Z" fill="#4CAF50" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="102" r="3.5" fill="#5C3D2E"/>
+
+</svg>

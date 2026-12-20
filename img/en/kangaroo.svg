@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7d6"/>
+  <ellipse cx="100" cy="178" rx="64" ry="10" fill="#edd891"/>
+  <!-- big tail -->
+  <path d="M72 152 Q30 162 24 134 Q38 148 76 138 Z" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ears -->
+  <ellipse cx="98" cy="34" rx="8" ry="18" transform="rotate(-14 98 34)" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="34" rx="8" ry="18" transform="rotate(14 120 34)" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="35" rx="4" ry="11" transform="rotate(-14 98 35)" fill="#ffb8c9"/>
+  <ellipse cx="120" cy="35" rx="4" ry="11" transform="rotate(14 120 35)" fill="#ffb8c9"/>
+  <!-- body -->
+  <ellipse cx="100" cy="128" rx="34" ry="40" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- legs & big feet -->
+  <ellipse cx="78" cy="160" rx="14" ry="16" fill="#d9873f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="160" rx="14" ry="16" fill="#d9873f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="174" rx="18" ry="7" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="132" cy="174" rx="18" ry="7" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- pouch + baby joey -->
+  <path d="M74 128 Q102 132 128 128 Q126 158 100 160 Q76 158 74 128 Z" fill="#fbe2b4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="94" cy="112" rx="4" ry="9" transform="rotate(-12 94 112)" fill="#e59a54" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="112" rx="4" ry="9" transform="rotate(12 108 112)" fill="#e59a54" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="101" cy="123" r="13" fill="#f0ad6d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="121" r="2.2" fill="#3b2f4a"/>
+  <circle cx="106" cy="121" r="2.2" fill="#3b2f4a"/>
+  <circle cx="101" cy="126" r="2.2" fill="#3b2f4a"/>
+  <path d="M74 128 Q102 138 128 128" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- head -->
+  <ellipse cx="112" cy="64" rx="24" ry="20" fill="#e59a54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="68" rx="16" ry="11" fill="#fbe2b4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="65" r="4" fill="#3b2f4a"/>
+  <circle cx="104" cy="58" r="4" fill="#3b2f4a"/>
+  <circle cx="105.5" cy="56.5" r="1.5" fill="#ffffff"/>
+  <path d="M124 72 Q132 76 138 71" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="67" rx="4.5" ry="2.8" fill="#ff9bb3" opacity="0.7"/>
+</svg>

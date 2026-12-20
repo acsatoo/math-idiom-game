@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f4ff"/>
+  <!-- Orange webbed feet -->
+  <ellipse cx="78" cy="174" rx="16" ry="9" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="174" rx="16" ry="9" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flippers -->
+  <ellipse cx="48" cy="124" rx="13" ry="29" transform="rotate(22 48 124)" fill="#3e4c63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="152" cy="124" rx="13" ry="29" transform="rotate(-22 152 124)" fill="#3e4c63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chubby body -->
+  <ellipse cx="100" cy="122" rx="46" ry="52" fill="#3e4c63" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White heart-topped tummy & face mask -->
+  <path d="M 100 66 C 72 52, 62 78, 72 96 C 60 118, 68 164, 100 164 C 132 164, 140 118, 128 96 C 138 78, 128 52, 100 66 Z" fill="#ffffff"/>
+  <!-- Cute red scarf -->
+  <path d="M 65 104 Q 100 118 135 104" fill="none" stroke="#ff5c77" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 65 104 Q 100 118 135 104" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 111 L 122 134 L 134 130 L 124 108 Z" fill="#ff5c77" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="82" cy="80" r="6" fill="#3b2f4a"/>
+  <circle cx="80" cy="78" r="2.2" fill="#ffffff"/>
+  <circle cx="118" cy="80" r="6" fill="#3b2f4a"/>
+  <circle cx="116" cy="78" r="2.2" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="73" cy="91" rx="6.5" ry="4" fill="#ff85a1" opacity="0.7"/>
+  <ellipse cx="127" cy="91" rx="6.5" ry="4" fill="#ff85a1" opacity="0.7"/>
+  <!-- Orange beak -->
+  <path d="M 91 86 Q 100 82 109 86 L 100 98 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

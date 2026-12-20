@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Curled striped tail -->
+  <path d="M 136 162 Q 176 162 174 128 Q 172 108 156 112 Q 146 115 150 126" fill="none" stroke="#3b2f4a" stroke-width="17" stroke-linecap="round"/>
+  <path d="M 136 162 Q 176 162 174 128 Q 172 108 156 112 Q 146 115 150 126" fill="none" stroke="#ff9f59" stroke-width="10" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="148" rx="38" ry="32" fill="#ff9f59" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="153" rx="21" ry="20" fill="#fff0d9"/>
+  <!-- Ears -->
+  <polygon points="56,74 52,32 86,52" fill="#ff9f59" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="61,68 58,41 80,55" fill="#ffb5c5"/>
+  <polygon points="144,74 148,32 114,52" fill="#ff9f59" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="139,68 142,41 120,55" fill="#ffb5c5"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="84" rx="46" ry="37" fill="#ff9f59" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forehead tabby stripes -->
+  <path d="M 100 49 L 100 61 M 88 51 L 91 61 M 112 51 L 109 61" fill="none" stroke="#d96b27" stroke-width="4" stroke-linecap="round"/>
+  <!-- Teal collar & bell -->
+  <path d="M 70 119 Q 100 129 130 119" fill="none" stroke="#4cc9f0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 70 119 Q 100 129 130 119" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="129" r="7.5" fill="#ffd84d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="81" r="6.5" fill="#3b2f4a"/>
+  <circle cx="78" cy="79" r="2.3" fill="#ffffff"/>
+  <circle cx="120" cy="81" r="6.5" fill="#3b2f4a"/>
+  <circle cx="118" cy="79" r="2.3" fill="#ffffff"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="66" cy="94" rx="7.5" ry="4.5" fill="#ff85a1" opacity="0.7"/>
+  <ellipse cx="134" cy="94" rx="7.5" ry="4.5" fill="#ff85a1" opacity="0.7"/>
+  <!-- Pink nose & mouth -->
+  <polygon points="94,91 106,91 100,98" fill="#ff7396" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 103 Q 94 109 100 101 Q 106 109 112 103" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whiskers -->
+  <path d="M 62 90 L 40 86 M 62 96 L 39 98 M 138 90 L 160 86 M 138 96 L 161 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paws -->
+  <ellipse cx="78" cy="174" rx="13" ry="9" fill="#fff0d9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="174" rx="13" ry="9" fill="#fff0d9" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

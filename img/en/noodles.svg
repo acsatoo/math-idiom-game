@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#FFF3E0"/>
+
+  <ellipse cx="100" cy="164" rx="58" ry="10" fill="#EBD3B5"/>
+  <!-- Steam wisps -->
+  <path d="M 72 52 Q 66 40 74 30" fill="none" stroke="#B8C4CC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 100 46 Q 94 34 102 24" fill="none" stroke="#B8C4CC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 128 52 Q 122 40 130 30" fill="none" stroke="#B8C4CC" stroke-width="4" stroke-linecap="round"/>
+  <!-- Noodles mound & lifted noodles -->
+  <ellipse cx="100" cy="102" rx="54" ry="22" fill="#FFD166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 58 100 Q 76 86 94 100 T 134 98" fill="none" stroke="#E69A28" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ramen egg half -->
+  <ellipse cx="122" cy="92" rx="16" ry="12" fill="#FFFFFF" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="92" r="7" fill="#FF9F1C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Narutomaki (pink swirl fish cake) -->
+  <circle cx="74" cy="92" r="12" fill="#FFF0F5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 92 C 77 92, 78 88, 74 87 C 69 87, 68 94, 73 96 C 78 97, 81 91, 78 86" fill="none" stroke="#FF6B8B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lifted noodles + chopsticks -->
+  <path d="M 88 62 L 88 94 M 96 60 L 96 92 M 104 62 L 104 94" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/>
+  <line x1="76" y1="62" x2="158" y2="48" stroke="#6D3F28" stroke-width="6" stroke-linecap="round"/>
+  <line x1="76" y1="68" x2="160" y2="62" stroke="#8A5236" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bowl -->
+  <path d="M 38 104 L 162 104 C 160 144, 134 156, 100 156 C 66 156, 40 144, 38 104 Z" fill="#EF476F" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="154" width="40" height="8" rx="3" fill="#D6365C" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bowl pattern band -->
+  <path d="M 44 122 L 156 122" stroke="#FFD166" stroke-width="6"/>
+  <!-- Green scallions -->
+  <circle cx="96" cy="100" r="3.5" fill="#52B788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="96" r="3" fill="#52B788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

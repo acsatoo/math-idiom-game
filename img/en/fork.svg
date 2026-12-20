@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8fb"/>
+  <ellipse cx="100" cy="166" rx="56" ry="9" fill="#cce9ef"/>
+  <g transform="rotate(38 100 100)">
+    <!-- Handle -->
+    <path d="M92 92 L89 162 C89 172 111 172 111 162 L108 92 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Collar -->
+    <rect x="89" y="87" width="22" height="10" rx="4" fill="#ffd95a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fork Head & Tines -->
+    <path d="M76 30 C76 26 82 26 82 30 V62 H89 V30 C89 26 95 26 95 30 V62 H105 V30 C105 26 111 26 111 30 V62 H118 V30 C118 26 124 26 124 30 V68 C124 80 112 88 100 88 C88 88 76 80 76 68 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Highlights & Grip Details -->
+    <line x1="84" y1="74" x2="116" y2="74" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="100" cy="154" r="4" fill="#ffe680"/>
+    <circle cx="100" cy="105" r="3" fill="#ffe680"/>
+    <line x1="100" y1="114" x2="100" y2="142" stroke="#ffb3bc" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M52 54 L55 47 L58 54 L65 57 L58 60 L55 67 L52 60 L45 57 Z" fill="#ffd95a"/>
+  <circle cx="154" cy="134" r="4" fill="#6ec6ff"/>
+</svg>

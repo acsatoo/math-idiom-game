@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f4ff"/>
+  <ellipse cx="100" cy="170" rx="58" ry="10" fill="#cbe0f5"/>
+  <path d="M34 98 C24 98, 22 108, 34 114 C46 138, 74 148, 100 146 C126 144, 152 128, 162 104 C172 100, 172 90, 160 88 C148 64, 120 56, 94 58 C68 60, 44 74, 34 98 Z" fill="#ffe135" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 96 C144 120, 120 138, 92 142 C72 144, 56 138, 46 130 C74 138, 112 132, 134 112 C142 104, 146 98, 150 96 Z" fill="#f7c815"/>
+  <path d="M34 98 C24 98, 22 108, 34 114 C46 138, 74 148, 100 146 C126 144, 152 128, 162 104 C172 100, 172 90, 160 88 C148 64, 120 56, 94 58 C68 60, 44 74, 34 98 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 78 C72 68, 94 64, 112 66" fill="none" stroke="#fff7a8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="62" cy="108" r="2" fill="#d4a017"/>
+  <circle cx="76" cy="118" r="2" fill="#d4a017"/>
+  <circle cx="88" cy="104" r="2" fill="#d4a017"/>
+  <path d="M114 60 C128 36, 156 36, 158 54 C144 68, 124 68, 114 60 Z" fill="#2ed573" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 58 L148 52" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="144" r="30" fill="#ffe135" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="144" r="24" fill="#fffbe6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="144" r="19" fill="#ffd32a"/>
+  <line x1="113" y1="144" x2="151" y2="144" stroke="#fffbe6" stroke-width="3"/>
+  <line x1="132" y1="125" x2="132" y2="163" stroke="#fffbe6" stroke-width="3"/>
+  <line x1="118" y1="130" x2="146" y2="158" stroke="#fffbe6" stroke-width="3"/>
+  <line x1="146" y1="130" x2="118" y2="158" stroke="#fffbe6" stroke-width="3"/>
+</svg>
