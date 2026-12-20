@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <ellipse cx="100" cy="174" rx="64" ry="9" fill="#d6defa"/>
+  <!-- Back tall hexagonal basalt column -->
+  <polygon points="78,44 100,34 122,44 122,158 78,158" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="78,44 100,34 122,44 100,54" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="54" x2="100" y2="158" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left medium basalt column -->
+  <polygon points="44,76 64,66 84,76 84,162 44,162" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44,76 64,66 84,76 64,86" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="86" x2="64" y2="162" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Right medium basalt column -->
+  <polygon points="116,66 136,56 156,66 156,162 116,162" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="116,66 136,56 156,66 136,76" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="136" y1="76" x2="136" y2="162" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Front short stepped columns -->
+  <polygon points="62,118 82,108 102,118 102,168 62,168" fill="#1e293b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="62,118 82,108 102,118 82,128" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82" y1="128" x2="82" y2="168" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="100,104 120,94 140,104 140,168 100,168" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,104 120,94 140,104 120,114" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="114" x2="120" y2="168" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Front lowest stepping-stone column -->
+  <polygon points="136,136 152,128 168,136 168,166 136,166" fill="#1e293b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="136,136 152,128 168,136 152,144" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

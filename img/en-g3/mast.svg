@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Wooden deck & mast collar -->
+  <rect x="30" y="158" width="140" height="16" rx="4" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="148" width="36" height="10" rx="3" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall tapered wooden mast (lower mast + topmast) -->
+  <polygon points="91,148 93,76 107,76 109,148" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="95,76 97,24 103,24 105,76" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden fighting top / cross-trees -->
+  <rect x="74" y="72" width="52" height="8" rx="3" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper and lower yardarms with furled sails -->
+  <line x1="54" y1="50" x2="146" y2="50" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 50 Q100 62 142 50 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="38" y1="104" x2="162" y2="104" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 104 Q100 120 156 104 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side stays -->
+  <line x1="78" y1="78" x2="42" y2="158" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="122" y1="78" x2="158" y2="158" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red masthead pennant & gold truck ball -->
+  <polygon points="103,26 142,32 103,38" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="22" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

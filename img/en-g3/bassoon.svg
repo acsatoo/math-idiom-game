@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+  <!-- Bassoon -->
+  <ellipse cx="96" cy="176" rx="44" ry="8" fill="#fed7aa"/>
+  <!-- Tall diagonal bassoon from bottom-left boot (68,164) to top-right bell (140,26) -->
+  <!-- Double wooden tube: long joint & wing joint -->
+  <polygon points="62,158 76,166 144,32 130,24" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wing joint (shorter parallel front tube) -->
+  <polygon points="68,154 78,160 116,84 106,78" fill="#c2410c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- U-shaped metal cap at bottom boot joint -->
+  <path d="M 60 156 Q 56 168 68 172 Q 78 174 82 162 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic white ivory bell ring at very top! -->
+  <rect x="130" y="21" width="16" height="8" rx="2" transform="rotate(26 138 25)" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metal joint bands -->
+  <rect x="98" y="106" width="16" height="5" transform="rotate(26 106 108)" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="64" width="14" height="5" transform="rotate(26 121 66)" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silver keywork clusters -->
+  <circle cx="88" cy="126" r="3.5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="116" r="3.5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="106" r="3.5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="82" cy="138" r="3.5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="116" x2="108" y2="90" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Iconic curved S-shaped silver bocal & double reed -->
+  <path d="M 110 82 C 118 66 138 64 148 76 C 154 84 144 96 136 94" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 110 82 C 118 66 138 64 148 76 C 154 84 144 96 136 94" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny reddish cane double reed at bocal tip -->
+  <polygon points="138,94 128,96 132,90" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

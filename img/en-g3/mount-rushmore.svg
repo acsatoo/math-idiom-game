@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <circle cx="158" cy="36" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Granite mountain mass -->
+    <path d="M10 174 L24 72 L58 46 L104 42 L148 54 L182 88 L194 174 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 174 L38 118 L164 118 L188 174 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Pine trees at base -->
+    <polygon points="18,184 32,146 46,184" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="40,184 52,152 64,184" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="136,184 150,150 164,184" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="158,184 172,146 186,184" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 176 L200 176 L200 200 L0 200 Z" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- 4 sculpted busts (stylized, crisp) -->
+  <!-- Bust 1 -->
+  <path d="M36 96 C34 78 44 68 54 68 C64 68 68 82 64 98 L62 110 L40 110 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="48" y1="82" x2="56" y2="82" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="82" x2="56" y2="92" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bust 2 -->
+  <path d="M70 100 C68 82 78 72 88 74 C96 74 100 88 96 102 L94 114 L72 114 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="80" y1="86" x2="88" y2="86" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="86" x2="88" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bust 3 (mustache & glasses hint) -->
+  <path d="M102 106 C100 90 110 80 120 82 C128 84 130 96 126 108 L124 118 L104 118 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="94" r="3" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 102 Q116 100 122 103" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bust 4 (bearded Lincoln silhouette) -->
+  <path d="M134 104 C132 86 142 74 152 76 C160 78 162 90 158 106 L154 118 L136 118 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="142" y1="90" x2="150" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 104 Q146 114 154 104" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

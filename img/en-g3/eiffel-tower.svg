@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <path d="M24 54 Q34 42 48 48 Q58 38 72 48 Q82 48 82 58 L24 58 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 68 Q142 58 154 64 Q166 56 176 68 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 166 Q100 152 200 166 L200 200 L0 200 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="162" r="14" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="166" cy="162" r="14" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Spire & top -->
+  <line x1="100" y1="14" x2="100" y2="30" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="28" width="14" height="8" rx="2" fill="#e08d58" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper shaft -->
+  <polygon points="94,36 106,36 112,88 88,88" fill="#e08d58" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="54" x2="108" y2="54" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="90" y1="70" x2="110" y2="70" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Second deck -->
+  <rect x="82" y="88" width="36" height="8" rx="2" fill="#c97246" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle section -->
+  <polygon points="86,96 114,96 126,124 74,124" fill="#e08d58" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="96" x2="118" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="96" x2="82" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- First deck -->
+  <rect x="68" y="122" width="64" height="9" rx="2" fill="#c97246" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower legs & grand arch -->
+  <path d="M72 131 L46 170 L68 170 C74 148 126 148 132 170 L154 170 L128 131 Z" fill="#e08d58" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 152 Q100 132 128 152" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="65" y1="142" x2="78" y2="152" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="135" y1="142" x2="122" y2="152" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="168" width="28" height="6" rx="2" fill="#c97246" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="168" width="28" height="6" rx="2" fill="#c97246" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

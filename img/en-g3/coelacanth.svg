@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+  <!-- Deep ocean floor & bubbles -->
+  <path d="M 0 154 Q 50 146 100 154 Q 150 162 200 154 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#9fa8da"/>
+  <circle cx="34" cy="44" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="164" cy="42" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Double dorsal fins -->
+  <path d="M 76 74 L 86 48 L 106 68 Z" fill="#5c6bc0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 118 76 L 128 54 L 142 78 Z" fill="#5c6bc0" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Iconic 3-lobed (trilobate) tail fin! -->
+  <path d="M 148 92 L 176 72 L 172 94 L 188 100 L 172 106 L 176 128 L 148 108 Z" fill="#5c6bc0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Deep cobalt-blue prehistoric body -->
+  <path d="M 24 102 C 34 72 114 64 152 90 L 152 110 C 114 136 34 128 24 102 Z" fill="#3949ab" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Pale iridescent spots -->
+  <circle cx="76" cy="92" r="3" fill="#c5cae9"/>
+  <circle cx="94" cy="86" r="3.5" fill="#c5cae9"/>
+  <circle cx="110" cy="98" r="3" fill="#c5cae9"/>
+  <circle cx="128" cy="94" r="3" fill="#c5cae9"/>
+  <circle cx="90" cy="108" r="3" fill="#c5cae9"/>
+  <!-- Signature fleshy lobed (stalked) fins! -->
+  <path d="M 62 112 C 56 126 62 138 74 134 C 78 126 72 114 62 112 Z" fill="#7986cb" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 96 122 C 92 136 98 146 108 140 C 112 132 106 122 96 122 Z" fill="#7986cb" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 124 118 C 122 132 128 140 136 134 C 138 126 132 118 124 118 Z" fill="#7986cb" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Heavy armored head, gill plate & eye -->
+  <path d="M 56 80 Q 64 102 56 120" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 24 104 L 42 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="94" r="5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="41" cy="94" r="2.2" fill="#3b2f4a"/>
+</svg>

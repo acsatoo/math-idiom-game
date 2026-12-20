@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Bench shadow -->
+  <ellipse cx="100" cy="174" rx="62" ry="8" fill="#bae6fd"/>
+
+  <!-- Open clear-blue hinged lid tilted back -->
+  <path d="M52 72 Q100 22 148 72 L138 82 Q100 44 62 82 Z" fill="#a5f3fc" fill-opacity="0.75" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Main benchtop centrifuge housing -->
+  <path d="M36 112 L52 84 L148 84 L164 112 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="34" y="112" width="132" height="54" rx="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Front control panel & rotary dial -->
+  <rect x="48" y="124" width="60" height="28" rx="6" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="66" cy="138" r="6" fill="#2ec4b6"/>
+  <circle cx="88" cy="138" r="6" fill="#ffd166"/>
+  <circle cx="136" cy="138" r="12" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="136" y1="138" x2="143" y2="131" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Rotor bowl inside open lid -->
+  <ellipse cx="100" cy="96" rx="44" ry="18" fill="#334155" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="96" rx="22" ry="9" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Colorful microtubes loaded in rotor -->
+  <rect x="64" y="74" width="10" height="20" rx="3" transform="rotate(-18 69 84)" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="86" y="70" width="10" height="20" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="106" y="70" width="10" height="20" rx="3" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="126" y="74" width="10" height="20" rx="3" transform="rotate(18 131 84)" fill="#a855f7" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

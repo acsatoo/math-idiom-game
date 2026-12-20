@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eff6ff"/>
+  <ellipse cx="100" cy="174" rx="68" ry="8" fill="#d3e3fb"/>
+  <!-- Burner stand & flame under boiling flask -->
+  <path d="M 32 166 L 44 136 L 76 136 L 88 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 142 C 68 148 68 160 60 162 C 52 160 52 148 60 142 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 60 149 C 63 153 63 159 60 160 C 57 159 57 153 60 149 Z" fill="#fde047"/>
+  <!-- Left round-bottom boiling flask -->
+  <circle cx="60" cy="112" r="24" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 38 116 C 42 130 58 136 74 130 C 80 126 83 120 82 116 Z" fill="#38bdf8"/>
+  <path d="M 38 116 Q 60 112 82 116" fill="none" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Bubbles inside boiling liquid -->
+  <circle cx="52" cy="122" r="2.5" fill="#ffffff"/>
+  <circle cx="66" cy="124" r="3" fill="#ffffff"/>
+  <circle cx="60" cy="104" r="2.5" fill="#bae6fd"/>
+  <!-- Flask neck & angled condenser tube -->
+  <rect x="52" y="54" width="16" height="36" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="50" y="48" width="20" height="10" rx="3" fill="#fb7185" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Sloping condenser glass tube & cooling jacket -->
+  <line x1="68" y1="68" x2="148" y2="110" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <line x1="68" y1="68" x2="148" y2="110" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="84,68 134,94 128,108 78,82" fill="#93c5fd" opacity="0.75" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Condensed pure droplet dripping into right flask -->
+  <path d="M 148 118 C 152 124 152 128 148 128 C 144 128 144 124 148 118 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Receiving Erlenmeyer flask on right -->
+  <polygon points="140,124 156,124 170,164 126,164" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="132,148 164,148 170,164 126,164" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="178" rx="48" ry="7" fill="#d7e8f7"/>
+  <polygon points="100.0,28.0 40.0,64.0 68.0,80.0" fill="#9be7ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100.0,28.0 68.0,80.0 132.0,80.0" fill="#72efdd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100.0,28.0 132.0,80.0 160.0,64.0" fill="#48bfe3" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="40.0,64.0 40.0,132.0 68.0,80.0" fill="#64dfdf" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="68.0,80.0 40.0,132.0 100.0,132.0" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="68.0,80.0 132.0,80.0 100.0,132.0" fill="#56cfe1" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="132.0,80.0 100.0,132.0 160.0,132.0" fill="#4361ee" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="132.0,80.0 160.0,64.0 160.0,132.0" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="40.0,132.0 100.0,168.0 100.0,132.0" fill="#3a86ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100.0,132.0 100.0,168.0 160.0,132.0" fill="#3f37c9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="78,86 122,86 100,122" fill="#ffffff" opacity="0.25"/>
+  <circle cx="100" cy="28" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="64" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="132" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="168" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="132" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="64" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="80" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="80" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="132" r="4.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

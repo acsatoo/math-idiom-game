@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Sandy seabed & bubbles -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#ffe0b2"/>
+  <circle cx="34" cy="42" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="168" cy="44" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Radiating sharp spines (16 long & short alternating spines) -->
+  <polygon points="100,24 94,78 106,78" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="132,32 108,82 118,86" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="158,54 118,90 124,98" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="174,84 124,102 126,112" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="176,118 124,116 122,126" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="164,146 118,128 112,136" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="68,32 82,86 92,82" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="42,54 76,98 82,90" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="26,84 74,112 76,102" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="24,118 78,126 76,116" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="36,146 88,136 82,128" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Round dome-shaped urchin test -->
+  <ellipse cx="100" cy="116" rx="34" ry="30" fill="#6a1b9a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Front radiating spines -->
+  <polygon points="100,48 95,100 105,100" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="64,66 86,106 94,100" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="136,66 106,100 114,106" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="46,104 86,118 88,110" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="154,104 112,110 114,118" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Center bumpy plates highlight -->
+  <circle cx="100" cy="116" r="10" fill="#ab47bc" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="116" r="4" fill="#e1bee7"/>
+</svg>

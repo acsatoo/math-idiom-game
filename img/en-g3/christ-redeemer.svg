@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <g clip-path="url(#c)">
+    <circle cx="42" cy="40" r="13" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Distant Sugarloaf hill & bay -->
+    <path d="M126 168 Q152 104 182 146 L200 156 L200 200 L120 200 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Corcovado lush peak -->
+    <path d="M0 170 Q32 130 66 130 L134 130 Q168 130 200 172 L200 200 L0 200 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 182 Q70 154 136 180" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Stone pedestal -->
+  <rect x="74" y="114" width="52" height="22" rx="2" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="104" width="36" height="12" rx="2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outstretched arms & draped sleeves -->
+  <path d="M40 52 L160 52 L156 64 L112 68 L114 104 L86 104 L88 68 L44 64 Z" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Robe fold lines -->
+  <line x1="96" y1="68" x2="94" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="104" y1="68" x2="106" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hands -->
+  <circle cx="38" cy="56" r="4" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="56" r="4" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="100" cy="40" r="9" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93 38 Q100 32 107 38" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

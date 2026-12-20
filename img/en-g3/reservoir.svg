@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <g clip-path="url(#c)">
+    <!-- Sun & clouds -->
+    <circle cx="44" cy="40" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+    <ellipse cx="146" cy="36" rx="22" ry="9" fill="#ffffff"/>
+    <!-- Distant mountains -->
+    <polygon points="-10,110 46,56 96,110" fill="#a78bfa" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="64,110 124,48 184,110" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="108,65 124,48 140,65 130,68 124,62 118,68" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Green grassy basin hills -->
+    <path d="M0 98 Q46 112 96 102 Q154 90 200 106 L200 200 L0 200 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Calm wide blue reservoir lake -->
+    <ellipse cx="100" cy="134" rx="76" ry="30" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Ripples on reservoir -->
+    <line x1="60" y1="126" x2="90" y2="126" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="108" y1="138" x2="146" y2="138" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="72" y1="148" x2="104" y2="148" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Earthen/concrete retaining embankment along front edge -->
+    <path d="M18 158 Q100 176 182 158 L190 184 Q100 200 10 184 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Water intake tower in reservoir -->
+  <rect x="134" y="100" width="16" height="30" rx="2" fill="#f4a261" stroke="#3b2f4a" stroke-width="3"/>
+  <polygon points="131,100 142,90 153,100" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="150" y1="118" x2="178" y2="118" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

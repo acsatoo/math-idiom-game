@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#edf2f7"/>
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="176" rx="48" ry="8" fill="#cbd5e1"/>
+
+  <!-- Back power pack & shoulder hydraulic struts -->
+  <rect x="64" y="54" width="72" height="22" rx="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Exo legs (hydraulic thigh & shin armor) -->
+  <rect x="70" y="114" width="22" height="58" rx="7" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="108" y="114" width="22" height="58" rx="7" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Knee servo joints -->
+  <circle cx="81" cy="140" r="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="119" cy="140" r="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Armored boots -->
+  <rect x="64" y="164" width="28" height="12" rx="5" fill="#334155" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="108" y="164" width="28" height="12" rx="5" fill="#334155" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Exo arms with articulated shoulder/elbow joints -->
+  <path d="M64 66 L42 96 L48 124 L62 120 L58 98 L72 78 Z" fill="#60a5fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M136 66 L158 96 L152 124 L138 120 L142 98 L128 78 Z" fill="#60a5fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="96" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="150" cy="96" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Armored chest torso & waist belt -->
+  <path d="M68 64 L132 64 L124 116 L76 116 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="74" y="106" width="52" height="12" rx="4" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Glowing arc power core -->
+  <circle cx="100" cy="84" r="11" fill="#22d3ee" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="84" r="5" fill="#ffffff"/>
+
+  <!-- Helmet & glowing visor -->
+  <rect x="80" y="26" width="40" height="36" rx="14" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="86" y="36" width="28" height="14" rx="6" fill="#22d3ee" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

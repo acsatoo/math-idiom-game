@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Ground meadow strip -->
+  <ellipse cx="100" cy="172" rx="68" ry="9" fill="#bbf7d0"/>
+
+  <!-- Incoming cosmic radio waves -->
+  <path d="M128 24 Q158 32 164 60" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M122 40 Q142 46 148 66" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M116 56 Q128 60 132 72" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- A-frame steel pedestal base -->
+  <rect x="64" y="156" width="72" height="14" rx="4" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="74,156 92,108 108,108 126,156" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Rotating elevation gear hub -->
+  <circle cx="100" cy="108" r="12" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="108" r="4" fill="#3b2f4a"/>
+
+  <!-- Tilted parabolic dish reflector -->
+  <path d="M44 64 Q80 138 148 104 Q106 86 44 64 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="84" rx="58" ry="18" transform="rotate(22 96 84)" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Dish inner contour line -->
+  <ellipse cx="96" cy="84" rx="38" ry="11" transform="rotate(22 96 84)" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+
+  <!-- Tripod feed-horn struts & focal receiver -->
+  <line x1="56" y1="68" x2="118" y2="46" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="94" y1="88" x2="118" y2="46" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="138" y1="100" x2="118" y2="46" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="118" cy="46" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

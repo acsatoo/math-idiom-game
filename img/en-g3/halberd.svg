@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Diagonal wooden pole shaft -->
+  <polygon points="36,166 138,64 146,72 44,174" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,170 40,162 48,170 40,178" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metal langets / socket collar -->
+  <polygon points="116,86 144,58 152,66 124,94" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crescent axe blade on lower-right -->
+  <path d="M138 66 Q168 78 164 114 Q142 98 128 84 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 79 Q166 94 164 114" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Curved rear hook / beak on upper-left -->
+  <path d="M126 68 Q108 52 92 60 Q110 70 118 80 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long central spear spike -->
+  <polygon points="136,56 172,26 154,68" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="145" y1="62" x2="170" y2="28" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red decorative tassel -->
+  <path d="M118 92 Q104 106 112 122 L124 118 Q122 104 124 94 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="70" r="3" fill="#3b2f4a"/>
+  <circle cx="126" cy="80" r="3" fill="#3b2f4a"/>
+</svg>

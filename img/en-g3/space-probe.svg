@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <!-- Distant stars & tiny ringed planet -->
+  <circle cx="34" cy="44" r="3" fill="#ffd166"/>
+  <circle cx="168" cy="148" r="3" fill="#ffd166"/>
+  <circle cx="158" cy="42" r="10" fill="#a78bfa" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="158" cy="42" rx="18" ry="4" transform="rotate(-20 158 42)" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+
+  <!-- Magnetometer boom extending down-left -->
+  <line x1="86" y1="118" x2="36" y2="164" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="34" cy="166" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Left & right solar panel wings -->
+  <polygon points="22,82 72,94 68,118 18,106" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="38" y1="86" x2="34" y2="110" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="54" y1="90" x2="50" y2="114" stroke="#93c5fd" stroke-width="2"/>
+
+  <polygon points="128,94 178,82 182,106 132,118" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="146" y1="90" x2="150" y2="114" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="162" y1="86" x2="166" y2="110" stroke="#93c5fd" stroke-width="2"/>
+
+  <!-- Gold foil octagonal bus body -->
+  <polygon points="78,90 122,90 130,118 114,132 86,132 70,118" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="110" r="8" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Large white parabolic dish antenna on top -->
+  <ellipse cx="100" cy="68" rx="40" ry="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M62 68 Q100 84 138 68" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+  <!-- Dish feed tripod & receiver tip -->
+  <line x1="78" y1="68" x2="100" y2="34" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="122" y1="68" x2="100" y2="34" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="34" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

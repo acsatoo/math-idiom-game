@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f9f5eb"/>
+  <!-- Bench shadow -->
+  <ellipse cx="96" cy="166" rx="56" ry="9" fill="#ebe3d0"/>
+
+  <!-- Fresh green leaves & crushed spice piles beside mortar -->
+  <path d="M142 152 Q158 136 172 146 Q160 162 142 152 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="152" cy="162" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="164" cy="164" r="3.5" fill="#fb7185" stroke="#3b2f4a" stroke-width="2"/>
+
+  <!-- Back rim of mortar bowl -->
+  <ellipse cx="96" cy="96" rx="54" ry="16" fill="#d6cbb5" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Crushed herbs & colorful powder inside mortar -->
+  <ellipse cx="96" cy="98" rx="38" ry="9" fill="#4ade80" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="82" cy="98" r="4" fill="#fbbf24"/>
+  <circle cx="106" cy="100" r="3.5" fill="#fb7185"/>
+
+  <!-- Sturdy angled pestle resting inside bowl -->
+  <path d="M100 102 L144 40 Q154 28 164 36 Q172 44 162 56 L112 108 Z" fill="#fffbeb" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M146 44 Q154 36 158 42" fill="none" stroke="#d6cbb5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front ceramic mortar bowl body & ring foot -->
+  <path d="M42 96 Q44 150 70 156 L122 156 Q148 150 150 96 Q124 112 96 112 Q68 112 42 96 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Terracotta decorative band -->
+  <path d="M46 116 Q96 130 146 116 L142 128 Q96 142 50 128 Z" fill="#e07a5f" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Ring base foot -->
+  <rect x="66" y="154" width="60" height="12" rx="5" fill="#d6cbb5" stroke="#3b2f4a" stroke-width="3.5"/>
+</svg>

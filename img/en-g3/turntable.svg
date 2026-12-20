@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Vinyl Turntable -->
+  <ellipse cx="100" cy="172" rx="74" ry="8" fill="#e9d5ff"/>
+  <!-- Deck housing (slightly perspective base + top plate) -->
+  <rect x="24" y="42" width="152" height="122" rx="10" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="46" width="144" height="110" rx="8" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Platter & black vinyl record -->
+  <circle cx="84" cy="100" r="46" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="100" r="41" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vinyl groove rings -->
+  <circle cx="84" cy="100" r="34" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="84" cy="100" r="27" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="84" cy="100" r="20" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <!-- Glossy diagonal vinyl shine -->
+  <path d="M 58 76 A 36 36 0 0 1 94 64" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <!-- Red & gold center record label + spindle -->
+  <circle cx="84" cy="100" r="14" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="100" r="4" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Start/stop button & strobe light on bottom-left -->
+  <rect x="34" y="138" width="14" height="10" rx="2" fill="#22c55e" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="58" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pitch fader slider on right -->
+  <rect x="152" y="98" width="10" height="44" rx="2" fill="#1e293b" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="114" width="14" height="7" rx="1.5" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S-shaped tonearm gimbal & stylus resting on vinyl -->
+  <circle cx="150" cy="64" r="11" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="64" r="5" fill="#475569" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 150 64 Q 148 92 132 104 Q 120 112 114 122" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 150 64 Q 148 92 132 104 Q 120 112 114 122" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cartridge headshell -->
+  <polygon points="111,118 119,124 112,133 105,127" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

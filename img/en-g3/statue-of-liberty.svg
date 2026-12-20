@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <path d="M0 166 L200 166 L200 200 L0 200 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="24" y1="180" x2="64" y2="180" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="136" y1="184" x2="174" y2="184" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Pedestal -->
+  <rect x="64" y="146" width="72" height="22" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="128" width="56" height="18" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Raised torch arm & torch -->
+  <path d="M84 74 L70 46 L78 44 L92 70 Z" fill="#6ee7b7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="66,44 78,44 75,34 69,34" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 34 C66 24 72 16 74 14 C78 20 80 28 72 34 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Draped robes & body -->
+  <path d="M84 70 L114 70 L122 128 L76 128 Z" fill="#6ee7b7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="78" x2="88" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="104" y1="78" x2="108" y2="124" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tablet in left arm (blank, no letters/numbers) -->
+  <polygon points="106,80 122,76 124,98 108,100" fill="#4fd1a5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & 7-ray crown -->
+  <line x1="88" y1="50" x2="82" y2="42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="46" x2="92" y2="36" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="45" x2="100" y2="34" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="106" y1="46" x2="108" y2="36" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="50" x2="118" y2="42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="58" r="11" fill="#6ee7b7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 52 Q100 44 110 52" fill="#4fd1a5" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

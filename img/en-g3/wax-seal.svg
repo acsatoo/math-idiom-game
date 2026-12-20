@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf2f8"/>
+  <!-- Folded cream parchment envelope underneath -->
+  <rect x="28" y="48" width="144" height="106" rx="10" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="28,48 100,110 172,48" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="28" y1="154" x2="82" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="172" y1="154" x2="118" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crimson ribbon tails trailing beneath seal -->
+  <polygon points="84,122 72,166 86,158 96,166 98,122" fill="#b91c1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="102,122 104,166 114,158 128,166 116,122" fill="#b91c1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Organic scalloped crimson wax blob -->
+  <path d="M100 66 C116 64 128 72 134 84 C144 92 142 110 132 120 C128 134 114 142 100 138 C86 142 70 134 68 120 C58 110 58 92 68 84 C72 72 84 64 100 66 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stamped inner circular ring -->
+  <circle cx="100" cy="102" r="24" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="102" r="19" fill="none" stroke="#991b1b" stroke-width="2"/>
+  <!-- Embossed crown motif inside seal (no text) -->
+  <polygon points="88,110 91,96 96,102 100,92 104,102 109,96 112,110" fill="#fca5a5" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="87" r="2" fill="#fca5a5"/>
+</svg>

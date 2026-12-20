@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <ellipse cx="102" cy="172" rx="44" ry="8" fill="#ddd6fe"/>
+  <!-- Flared wrist cuff -->
+  <polygon points="64,122 130,118 144,162 56,164" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60,154 141,152 144,162 56,164" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Articulated wrist & palm plates -->
+  <rect x="64" y="98" width="66" height="24" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 80 Q97 72 132 80 L130 100 L64 100 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Knuckle ridge -->
+  <path d="M62 80 L132 80" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="73" cy="80" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="89" cy="78" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="105" cy="78" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121" cy="80" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thumb plate -->
+  <path d="M64 114 L40 94 Q34 86 44 78 L66 94 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="47" y1="88" x2="57" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Four articulated fingers -->
+  <rect x="66" y="42" width="14" height="36" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="34" width="14" height="44" rx="6" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="98" y="38" width="14" height="40" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="48" width="14" height="32" rx="6" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 56 L80 56 M82 48 L96 48 M82 62 L96 62 M98 52 L112 52 M98 64 L112 64 M114 60 L128 60" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="97" cy="110" r="3" fill="#3b2f4a"/>
+  <circle cx="76" cy="140" r="3" fill="#3b2f4a"/>
+  <circle cx="120" cy="138" r="3" fill="#3b2f4a"/>
+</svg>

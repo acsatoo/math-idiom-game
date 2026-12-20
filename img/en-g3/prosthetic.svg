@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Forearm socket & carbon-fiber sleeve -->
+  <path d="M44 176 L54 114 L98 114 L106 176 Z" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hydraulic piston strut along side -->
+  <rect x="48" y="122" width="10" height="40" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="68" y1="126" x2="90" y2="126" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="68" y1="140" x2="90" y2="140" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wrist actuator joint -->
+  <rect x="58" y="100" width="38" height="16" rx="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="77" cy="108" r="5" fill="#22d3ee" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Bionic palm housing -->
+  <path d="M56 100 L56 72 L100 68 L104 100 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glowing bionic core in palm -->
+  <circle cx="78" cy="84" r="9" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="78" cy="84" r="4" fill="#ffffff"/>
+
+  <!-- Articulated thumb -->
+  <path d="M102 88 L124 78 L134 62 L124 56 L114 70 L98 76 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="116" cy="74" r="4" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2"/>
+
+  <!-- 4 Segmented bionic fingers -->
+  <rect x="54" y="34" width="10" height="36" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="68" y="24" width="10" height="44" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="82" y="28" width="10" height="40" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="96" y="40" width="9" height="28" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Knuckle joint pins -->
+  <circle cx="59" cy="52" r="3" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="73" cy="46" r="3" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="87" cy="48" r="3" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="100" cy="54" r="3" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

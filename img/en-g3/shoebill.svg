@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+  <!-- Marsh water & reeds -->
+  <path d="M 0 150 Q 50 144 100 150 Q 150 156 200 150 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#81d4fa"/>
+  <path d="M 28 160 L 22 92 M 36 160 L 38 104" fill="none" stroke="#66bb6a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 166 160 L 172 88 M 176 160 L 182 108" fill="none" stroke="#66bb6a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Tall wading legs -->
+  <path d="M 96 124 L 96 168 L 84 172 M 96 168 L 106 172" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 124 L 118 168 L 108 172 M 118 168 L 128 172" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slate blue-gray body & wing -->
+  <path d="M 80 96 C 82 72 128 70 144 98 C 150 118 134 134 108 134 C 86 134 78 118 80 96 Z" fill="#78909c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 102 90 C 122 86 144 100 144 126 C 126 128 108 116 102 90 Z" fill="#546e7a" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Neck & large head with spiky crest -->
+  <path d="M 88 86 L 86 58 L 108 58 L 110 86 Z" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 112 42 L 130 32 L 118 48 L 132 46 L 116 56 Z" fill="#607d8b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="96" cy="50" r="20" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- HUGE clog/shoe-shaped bill with hooked tip! -->
+  <path d="M 86 44 C 60 36 32 44 26 60 C 24 68 32 76 42 74 C 54 72 72 70 86 64 Z" fill="#e6c88a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hooked tip & mottled bill spots -->
+  <path d="M 28 62 L 24 72 L 34 68" fill="#5d4037" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 36 56 Q 58 62 84 56" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="52" cy="50" r="2.5" fill="#a1887f"/>
+  <circle cx="64" cy="48" r="2" fill="#a1887f"/>
+  <!-- Piercing pale yellow eye -->
+  <circle cx="88" cy="46" r="6" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="86.5" cy="46" r="2.5" fill="#3b2f4a"/>
+</svg>

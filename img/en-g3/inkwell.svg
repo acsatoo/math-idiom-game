@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0e7ff"/>
+  <ellipse cx="100" cy="166" rx="54" ry="10" fill="#c7d2fe"/>
+  <!-- Quill pen resting inside inkwell -->
+  <path d="M104 94 C118 58 144 32 170 24 C168 54 146 82 114 96 Z" fill="#fef08a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 100 Q130 62 166 28" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Faceted glass inkwell body -->
+  <polygon points="64,112 136,112 148,158 52,158" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dark blue-black ink inside -->
+  <polygon points="60,126 140,126 146,156 54,156" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass highlight facets -->
+  <line x1="74" y1="114" x2="66" y2="154" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="126" y1="114" x2="134" y2="154" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <!-- Neck & brass collar -->
+  <rect x="76" y="92" width="48" height="20" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="92" rx="24" ry="6" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hinged open brass lid on left -->
+  <path d="M76 92 L52 72 Q58 62 72 72 L82 88 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

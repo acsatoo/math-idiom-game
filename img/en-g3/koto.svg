@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+  <!-- Japanese Koto -->
+  <ellipse cx="100" cy="144" rx="76" ry="11" fill="#fecaca"/>
+  <!-- Low wooden stand legs -->
+  <rect x="34" y="122" width="12" height="18" rx="3" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="122" width="12" height="18" rx="3" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long curved paulownia wood body (angled perspective) -->
+  <path d="M 18 92 Q 18 76 34 76 L 166 76 Q 182 76 182 92 L 182 114 Q 182 126 166 126 L 34 126 Q 18 126 18 114 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 92 Q 22 80 36 80 L 164 80 Q 178 80 178 92 L 178 108 Q 178 116 164 116 L 36 116 Q 22 116 22 108 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crimson & gold silk brocade ends (ryuzu / oshi) -->
+  <rect x="24" y="81" width="16" height="34" rx="4" fill="#dc2626" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="160" y="81" width="16" height="34" rx="4" fill="#dc2626" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="29" y1="84" x2="29" y2="112" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="171" y1="84" x2="171" y2="112" stroke="#fcd34d" stroke-width="2"/>
+  <!-- Fixed nut & tailpiece bars -->
+  <rect x="40" y="82" width="5" height="32" rx="2" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="155" y="82" width="5" height="32" rx="2" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strings -->
+  <line x1="36" y1="85.0" x2="164" y2="85.0" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="88.8" x2="164" y2="88.8" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="92.6" x2="164" y2="92.6" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="96.4" x2="164" y2="96.4" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="100.2" x2="164" y2="100.2" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="104.0" x2="164" y2="104.0" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="107.8" x2="164" y2="107.8" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="111.6" x2="164" y2="111.6" stroke="#fef9c3" stroke-width="1.4"/>
+  <line x1="36" y1="115.4" x2="164" y2="115.4" stroke="#fef9c3" stroke-width="1.4"/>
+  <!-- Movable ivory bridges (ji) -->
+  <polygon points="73.0,87.0 76.0,81.0 79.0,87.0" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="76.5,90.8 79.5,84.8 82.5,90.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="92.0,94.6 95.0,88.6 98.0,94.6" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="95.5,98.4 98.5,92.4 101.5,98.4" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="111.0,102.2 114.0,96.2 117.0,102.2" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="114.5,106.0 117.5,100.0 120.5,106.0" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="130.0,109.8 133.0,103.8 136.0,109.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="133.5,113.6 136.5,107.6 139.5,113.6" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="149.0,117.4 152.0,111.4 155.0,117.4" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Three ivory finger picks (tsume) resting in foreground -->
+  <ellipse cx="76" cy="158" rx="9" ry="5" fill="#fffbeb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="161" rx="9" ry="5" fill="#fffbeb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="124" cy="158" rx="9" ry="5" fill="#fffbeb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

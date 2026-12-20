@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e1"/>
+  <!-- Desert sand & cactus -->
+  <path d="M 0 150 Q 50 142 100 150 Q 150 158 200 150 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#ffe082"/>
+  <path d="M 168 148 L 168 102 C 168 96 176 96 176 102 L 176 148 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 168 126 L 156 126 L 156 114" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 168 126 L 156 126 L 156 114" fill="none" stroke="#81c784" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stout fat tail with bold black & orange bands -->
+  <path d="M 124 106 C 148 106 168 116 172 130 C 166 142 142 138 120 126 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 138 108 L 146 110 L 142 132 L 132 128 Z" fill="#3b2f4a"/>
+  <path d="M 156 114 L 164 118 L 160 134 L 152 134 Z" fill="#3b2f4a"/>
+  <!-- Short stout legs -->
+  <path d="M 64 124 L 54 148 L 46 152 M 54 148 L 56 154 M 54 148 L 62 152" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 124 L 120 148 L 112 152 M 120 148 L 122 154 M 120 148 L 128 152" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy cylindrical beaded body -->
+  <path d="M 52 98 C 60 78 122 78 134 106 C 138 124 118 132 92 132 C 66 132 50 120 52 98 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Vivid coral-orange beaded blotches & bands -->
+  <path d="M 68 88 C 76 84 86 92 84 106 C 82 118 70 122 64 112 Z" fill="#ff7043"/>
+  <path d="M 98 86 C 108 86 118 96 114 110 C 110 122 98 122 94 108 Z" fill="#ff8a65"/>
+  <circle cx="88" cy="116" r="5" fill="#ff7043"/>
+  <circle cx="122" cy="112" r="5" fill="#ff7043"/>
+  <circle cx="76" cy="100" r="3" fill="#3b2f4a"/>
+  <circle cx="104" cy="100" r="3" fill="#3b2f4a"/>
+  <!-- Chunky black & orange head -->
+  <path d="M 58 96 C 44 88 26 94 22 108 C 20 118 32 124 46 120 L 62 114 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="46" cy="104" r="5" fill="#ff7043"/>
+  <circle cx="38" cy="102" r="3" fill="#ffffff"/>
+  <circle cx="38" cy="102" r="1.5" fill="#3b2f4a"/>
+</svg>

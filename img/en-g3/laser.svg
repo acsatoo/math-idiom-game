@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5eef8"/>
+  <!-- Optical bench base -->
+  <rect x="24" y="156" width="152" height="16" rx="6" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Laser stand & mirror stand -->
+  <rect x="48" y="124" width="16" height="32" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="136" y="124" width="14" height="32" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Glowing laser beam (outer glow + crisp core) -->
+  <line x1="88" y1="106" x2="142" y2="106" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
+  <line x1="142" y1="106" x2="168" y2="38" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
+  <line x1="88" y1="106" x2="142" y2="106" stroke="#ff2a6d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="142" y1="106" x2="168" y2="38" stroke="#ff2a6d" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Laser emitter cylinder -->
+  <rect x="26" y="88" width="58" height="36" rx="8" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cooling fins -->
+  <line x1="40" y1="90" x2="40" y2="122" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="50" y1="90" x2="50" y2="122" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="60" y1="90" x2="60" y2="122" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Yellow hazard accent band & aperture lens -->
+  <rect x="68" y="88" width="10" height="36" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="84" y="96" width="8" height="20" rx="2" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Angled optical mirror -->
+  <rect x="136" y="88" width="12" height="36" rx="3" transform="rotate(34 142 106)" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Impact starburst at mirror & target -->
+  <polygon points="142,96 145,103 152,106 145,109 142,116 139,109 132,106 139,103" fill="#ffd166" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="168" cy="38" r="7" fill="#ff2a6d" stroke="#ffd166" stroke-width="3"/>
+</svg>

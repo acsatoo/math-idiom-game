@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1f2"/>
+  <!-- Spanish Castanets -->
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#fecdd3"/>
+  <!-- Back castanet pair (angled right) -->
+  <g transform="rotate(14 134 114)">
+    <path d="M 104 94 C 104 72 160 72 160 94 C 160 124 146 144 132 144 C 118 144 104 124 104 94 Z" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="132" cy="110" rx="18" ry="22" fill="#c2410c" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Top bridge ears & holes -->
+    <rect x="120" y="70" width="24" height="10" rx="4" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Front open castanet pair (angled left, showing shell gap!) -->
+  <g transform="rotate(-14 68 112)">
+    <!-- Lower shell half -->
+    <path d="M 40 96 C 40 74 96 74 96 96 C 96 128 82 148 68 148 C 54 148 40 128 40 96 Z" fill="#7c2d12" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Inner dark cavity gap -->
+    <ellipse cx="68" cy="118" rx="19" ry="18" fill="#292524" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Upper shell half slightly lifted open -->
+    <path d="M 38 88 C 38 66 98 66 98 88 C 98 118 82 134 68 134 C 54 134 38 118 38 88 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 48 84 Q 68 72 88 84" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="56" y="64" width="24" height="10" rx="4" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Braided crimson & gold flamenco cords looping up -->
+  <path d="M 60 66 Q 58 34 86 38 Q 102 42 74 68" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 60 66 Q 58 34 86 38 Q 102 42 74 68" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 68 Q 148 34 118 36 Q 104 38 126 68" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 134 68 Q 148 34 118 36 Q 104 38 126 68" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold tassels -->
+  <circle cx="88" cy="40" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="37" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

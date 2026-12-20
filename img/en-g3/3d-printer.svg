@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9e7"/>
+  <!-- Filament spool on top -->
+  <circle cx="144" cy="40" r="18" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="40" r="7" fill="#fef9e7" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Filament feed tube -->
+  <path d="M126 40 Q100 32 100 58" fill="none" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Printer gantry frame -->
+  <rect x="34" y="156" width="132" height="18" rx="6" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="44" width="12" height="114" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="148" y="44" width="12" height="114" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="38" y="38" width="124" height="12" rx="4" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Horizontal X-gantry rail -->
+  <rect x="46" y="72" width="108" height="10" rx="3" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Extruder head & glowing nozzle -->
+  <rect x="86" y="64" width="28" height="28" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="94,92 106,92 100,104" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Heated print bed -->
+  <rect x="58" y="144" width="84" height="12" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Partially printed 3D coral layered pyramid/cube object -->
+  <rect x="74" y="130" width="52" height="14" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="80" y="118" width="40" height="12" rx="3" fill="#ff8787" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="88" y="106" width="24" height="12" rx="3" fill="#ffa8a8" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="105" r="3" fill="#ffd166"/>
+</svg>

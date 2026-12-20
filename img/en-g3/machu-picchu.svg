@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Distant Andean ridge -->
+    <polygon points="0,126 36,88 80,122 0,152" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Huayna Picchu peak -->
+    <path d="M74 116 L118 32 Q128 20 138 34 L176 118 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 110 L118 46 L136 68 L148 112 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wispy cloud -->
+    <path d="M108 58 Q120 48 134 56 Q146 48 158 58 Q152 66 114 66 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mountain base & green agricultural terraces -->
+    <path d="M0 120 Q80 96 200 124 L200 200 L0 200 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 140 Q90 124 200 144 L200 200 L0 200 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 162 Q100 146 200 166 L200 200 L0 200 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 182 Q100 170 200 184 L200 200 L0 200 Z" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Inca stone terraces & walls -->
+  <rect x="28" y="134" width="60" height="12" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="138" width="58" height="12" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stone houses / temples -->
+  <polygon points="44,126 76,126 74,104 46,104" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="40,104 60,88 80,104" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="56,126 64,126 62,112 58,112" fill="#475569" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="94,132 132,132 130,108 96,108" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="90,108 113,90 136,108" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="108,132 118,132 116,116 110,116" fill="#475569" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="120" width="24" height="18" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

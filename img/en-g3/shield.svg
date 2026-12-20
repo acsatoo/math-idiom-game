@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e6"/>
+  <ellipse cx="104" cy="174" rx="44" ry="8" fill="#fed7aa"/>
+  <!-- Outer metal rim of heater shield -->
+  <path d="M44 36 Q100 26 156 36 L154 96 C152 138 100 170 100 170 C100 170 48 138 46 96 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner quartered field -->
+  <path d="M54 44 Q100 36 146 44 L144 94 C142 130 100 158 100 158 C100 158 58 130 56 94 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top-right & bottom-left gold/blue quarters -->
+  <path d="M100 40 Q124 40 146 44 L144 94 L100 94 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 94 L100 94 L100 158 C100 158 58 130 56 94 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cross divider -->
+  <line x1="100" y1="40" x2="100" y2="158" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="94" x2="144" y2="94" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central golden boss -->
+  <circle cx="100" cy="94" r="17" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="94" r="7" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rim rivets -->
+  <circle cx="62" cy="40" r="2.5" fill="#3b2f4a"/>
+  <circle cx="100" cy="34" r="2.5" fill="#3b2f4a"/>
+  <circle cx="138" cy="40" r="2.5" fill="#3b2f4a"/>
+  <circle cx="51" cy="84" r="2.5" fill="#3b2f4a"/>
+  <circle cx="149" cy="84" r="2.5" fill="#3b2f4a"/>
+  <circle cx="72" cy="142" r="2.5" fill="#3b2f4a"/>
+  <circle cx="128" cy="142" r="2.5" fill="#3b2f4a"/>
+</svg>

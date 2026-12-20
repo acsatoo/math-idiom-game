@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="174" rx="46" ry="7" fill="#d5eaf7"/>
+  <polygon points="74,154 126,154 138,168 62,168" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="34" width="44" height="122" rx="4" fill="#e8f9ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 86 Q100 94 120 86 L120 154 L80 154 Z" fill="#4ecdc4"/>
+  <path d="M80 86 Q100 94 120 86" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="94" cy="126" r="3.5" fill="#ffffff" opacity="0.75"/>
+  <circle cx="106" cy="110" r="2.5" fill="#ffffff" opacity="0.75"/>
+  <ellipse cx="100" cy="34" rx="25" ry="6" fill="#caf0f8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="46" x2="86" y2="146" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="106" y1="48" x2="122" y2="48" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="113" y1="56" x2="122" y2="56" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="113" y1="64" x2="122" y2="64" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="72" x2="122" y2="72" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="113" y1="80" x2="122" y2="80" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="113" y1="88" x2="122" y2="88" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="96" x2="122" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="113" y1="104" x2="122" y2="104" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="113" y1="112" x2="122" y2="112" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="120" x2="122" y2="120" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="113" y1="128" x2="122" y2="128" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="113" y1="136" x2="122" y2="136" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="144" x2="122" y2="144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="78" y="34" width="44" height="122" rx="4" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

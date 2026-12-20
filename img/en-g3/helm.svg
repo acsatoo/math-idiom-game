@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Wooden deck & pedestal stand -->
+  <rect x="34" y="160" width="132" height="14" rx="4" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="84,160 92,102 108,102 116,160" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer spokes/handles (8 radial handles) -->
+  <line x1="100" y1="24" x2="100" y2="156" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+  <line x1="34" y1="90" x2="166" y2="90" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+  <line x1="53" y1="43" x2="147" y2="137" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+  <line x1="147" y1="43" x2="53" y2="137" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+  <!-- Dark outlines on spoke tips -->
+  <circle cx="100" cy="24" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="156" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="90" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="90" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="43" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="137" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="43" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="137" r="5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thick circular wooden rim -->
+  <circle cx="100" cy="90" r="46" fill="none" stroke="#3b2f4a" stroke-width="15"/>
+  <circle cx="100" cy="90" r="46" fill="none" stroke="#b45309" stroke-width="9"/>
+  <!-- Central brass hub -->
+  <circle cx="100" cy="90" r="14" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="90" r="5" fill="#92400e" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

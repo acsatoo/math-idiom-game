@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <!-- Rolling green hills at bottom -->
+  <path d="M 24 156 Q 64 134 110 152 Q 146 164 176 146 L 176 172 C 176 176 172 178 166 178 L 34 178 C 28 178 24 176 24 172 Z" fill="#86efac" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Full rain cloud -->
+  <path d="M 52 86 C 36 86 28 74 34 60 C 38 48 52 44 62 48 C 68 30 92 24 110 34 C 122 26 142 32 146 48 C 162 48 172 62 166 76 C 162 84 152 86 142 86 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 82 L 154 82" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Raindrops (left & center) -->
+  <path d="M 54 102 C 59 112 59 118 54 118 C 49 118 49 112 54 102 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 76 116 C 81 126 81 132 76 132 C 71 132 71 126 76 116 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 96 98 C 101 108 101 114 96 114 C 91 114 91 108 96 98 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Snowflake (right) -->
+  <g stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round">
+    <line x1="126" y1="100" x2="126" y2="120"/>
+    <line x1="116" y1="110" x2="136" y2="110"/>
+    <line x1="119" y1="103" x2="133" y2="117"/>
+    <line x1="133" y1="103" x2="119" y2="117"/>
+  </g>
+  <!-- Hailstones -->
+  <circle cx="148" cy="106" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="142" cy="132" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="110" cy="136" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="56" cy="136" r="3" fill="#38bdf8"/>
+</svg>

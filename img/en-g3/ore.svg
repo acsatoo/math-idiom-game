@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <ellipse cx="100" cy="174" rx="62" ry="9" fill="#f6dca0"/>
+  <!-- Rough dark host rock chunk -->
+  <path d="M 40 152 L 34 106 L 58 64 L 106 54 L 146 78 L 156 124 L 136 160 L 64 162 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 106 54 L 146 78 L 156 124 L 136 160 L 112 114 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gleaming metallic gold/copper ore veins embedded in rock -->
+  <path d="M 52 104 L 74 96 L 86 112 L 108 102 L 116 120 L 82 132 L 66 118 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="82,70 100,66 106,82 88,88" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="122,102 140,98 144,114 128,120" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="56,136 74,132 76,148 58,150" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Miner's pickaxe resting against the ore -->
+  <line x1="126" y1="68" x2="170" y2="162" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+  <line x1="126" y1="68" x2="170" y2="162" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 102 82 Q 130 50 166 56 Q 144 68 134 78 Q 118 76 102 82 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkles on metallic ore -->
+  <path d="M 46 62 L 46 74 M 40 68 L 52 68" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="78" cy="112" r="2.8" fill="#ffffff"/>
+</svg>

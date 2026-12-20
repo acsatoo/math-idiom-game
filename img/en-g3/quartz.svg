@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1f2"/>
+  <ellipse cx="100" cy="174" rx="56" ry="9" fill="#f9d5da"/>
+  <!-- Back left rose-tinted quartz point -->
+  <polygon points="62,146 44,82 54,60 72,72 88,142" fill="#fecdd3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="60" x2="72" y2="142" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Back right icy quartz point -->
+  <polygon points="116,144 134,68 150,52 162,74 144,148" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="52" x2="132" y2="146" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Tall center hexagonal quartz column -->
+  <polygon points="82,146 78,56 100,26 122,56 118,146" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,26 122,56 118,146 100,146" fill="#fbcfe8" opacity="0.6"/>
+  <polyline points="86,62 100,26 114,62" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="90" y1="62" x2="90" y2="144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="110" y1="62" x2="110" y2="144" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Horizontal quartz growth striations -->
+  <line x1="80" y1="90" x2="90" y2="90" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="80" y1="102" x2="90" y2="102" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="110" y1="112" x2="119" y2="112" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Front small quartz crystal -->
+  <polygon points="72,154 66,118 78,104 90,118 90,154" fill="#ffe4e6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rocky matrix base -->
+  <path d="M 46 154 L 62 140 L 100 144 L 138 138 L 156 152 L 146 168 L 54 168 Z" fill="#9ca3af" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkles -->
+  <path d="M 134 32 L 134 44 M 128 38 L 140 38" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="96" cy="52" r="2.5" fill="#ffffff"/>
+</svg>

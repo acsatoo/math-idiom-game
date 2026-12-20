@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+  <!-- Ceramic Ocarina -->
+  <ellipse cx="100" cy="170" rx="58" ry="9" fill="#a5f3fc"/>
+  <!-- Sweet-potato ceramic body -->
+  <path d="M 30 112 C 28 84 62 64 106 66 C 148 68 172 90 170 114 C 168 138 138 150 100 144 C 72 140 42 136 30 112 Z" fill="#0284c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Protruding mouthpiece stem on bottom-left -->
+  <path d="M 66 130 L 42 154 L 30 142 L 54 120" fill="#0284c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="148" rx="8" ry="5" transform="rotate(-45 36 148)" fill="#0369a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ceramic glaze highlight & decorative cream/gold band -->
+  <path d="M 52 94 Q 98 72 146 92" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 136 74 Q 152 96 144 134" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Finger holes along upper surface -->
+  <circle cx="72" cy="96" r="5.5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="92" r="6" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="94" r="5.5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="100" r="5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="112" r="4.5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="114" r="5.5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="118" r="4.5" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small treble note sparkle -->
+  <circle cx="152" cy="48" r="4" fill="#0284c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 48 L 156 32 L 166 36" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

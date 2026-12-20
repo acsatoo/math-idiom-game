@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <!-- Suspension ring & ornate throne at top -->
+  <circle cx="100" cy="24" r="10" fill="none" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M84 46 L100 32 L116 46 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Outer brass mater ring -->
+  <circle cx="100" cy="112" r="68" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="112" r="56" fill="#fffbeb" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Engraved celestial grid arcs (no numbers or letters) -->
+  <line x1="44" y1="112" x2="156" y2="112" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="100" y1="56" x2="100" y2="168" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="100" cy="112" r="38" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="100" cy="96" r="24" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <!-- Eccentric ecliptic rete ring -->
+  <circle cx="100" cy="98" r="34" fill="none" stroke="#f59e0b" stroke-width="5"/>
+  <circle cx="100" cy="98" r="34" fill="none" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Star pointers on rete -->
+  <polygon points="74,80 68,68 80,74" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="126,80 132,68 120,74" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="84,132 76,144 92,138" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Diagonal alidade sighting rule -->
+  <rect x="38" y="106" width="124" height="12" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" transform="rotate(-32 100 112)"/>
+  <!-- Central pin -->
+  <circle cx="100" cy="112" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

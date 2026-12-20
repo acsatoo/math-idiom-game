@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce4ec"/>
+  <!-- Dish shadow -->
+  <ellipse cx="96" cy="144" rx="64" ry="30" fill="#f8bbd0"/>
+
+  <!-- Base petri dish cylinder & warm amber agar gel -->
+  <path d="M32 108 L32 128 A64 30 0 0 0 160 128 L160 108 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="108" rx="64" ry="30" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Colorful bacterial streaks & microorganism colonies on agar -->
+  <path d="M56 106 Q72 94 86 104 Q98 112 112 98" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="72" cy="118" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="122" cy="114" r="9" fill="#8b5cf6" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="102" cy="122" r="5" fill="#06b6d4" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="134" cy="98" r="5.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="62" cy="96" r="4.5" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="96" cy="92" r="4" fill="#10b981" stroke="#3b2f4a" stroke-width="2"/>
+
+  <!-- Translucent raised glass lid tilted slightly off -->
+  <ellipse cx="106" cy="76" rx="62" ry="26" transform="rotate(-10 106 76)" fill="#ffffff" fill-opacity="0.45" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M62 66 Q96 54 128 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Inoculating loop tool resting at bottom right -->
+  <line x1="128" y1="146" x2="176" y2="174" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="142" r="6" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

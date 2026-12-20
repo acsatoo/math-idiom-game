@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff4e6"/>
+  <!-- Mahogany wooden marine chronometer box base -->
+  <rect x="34" y="136" width="132" height="36" rx="6" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="46" y="146" width="108" height="16" rx="3" fill="#8d5524" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Gimbal mounting cradle -->
+  <path d="M48 136 V96 A52 52 0 0 1 152 96 V136" fill="none" stroke="#94a3b8" stroke-width="7"/>
+  <path d="M48 136 V96 A52 52 0 0 1 152 96 V136" fill="none" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Top winding crown & bow -->
+  <circle cx="100" cy="24" r="9" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="92" y="32" width="16" height="10" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Brass chronometer bezel & white enamel dial -->
+  <circle cx="100" cy="94" r="52" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="94" r="42" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Precision tick marks around dial (no numbers) -->
+  <line x1="100" y1="56" x2="100" y2="63" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="125" x2="100" y2="132" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="94" x2="69" y2="94" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="131" y1="94" x2="138" y2="94" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sub-dial for seconds -->
+  <circle cx="100" cy="112" r="11" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="100" y1="112" x2="106" y2="106" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round"/>
+  <!-- Clock hands -->
+  <line x1="100" y1="94" x2="82" y2="78" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="94" x2="124" y2="74" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="94" r="4.5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Gimbal pivot screws -->
+  <circle cx="46" cy="94" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="154" cy="94" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

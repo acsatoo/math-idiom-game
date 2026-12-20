@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5f3ff"/>
+  <!-- Piccolo -->
+  <ellipse cx="100" cy="158" rx="52" ry="7" fill="#ddd6fe"/>
+  <!-- Sleek dark grenadilla wood body (angled gently bottom-left to top-right) -->
+  <polygon points="44,132 50,141 154,64 148,55" fill="#1e293b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silver tuning headjoint collar & end crown -->
+  <polygon points="44,132 50,141 58,135 52,126" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74,110 80,119 88,113 82,104" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="142,60 148,69 156,63 150,54" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oval embouchure blowhole on headjoint -->
+  <ellipse cx="64" cy="123" rx="4.5" ry="2.5" transform="rotate(-37 64 123)" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silver key rod & circular key cups -->
+  <line x1="84" y1="106" x2="132" y2="70" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="84" cy="110" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93" cy="103" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="96" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="88" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121" cy="81" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="74" r="3.2" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- High-pitch sparkles & cute musical eighth-note accent -->
+  <path d="M 118 46 L 118 32 L 130 35 L 130 48" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="48" r="4" fill="#a855f7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="50" r="4" fill="#a855f7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 50 74 L 50 84 M 45 79 L 55 79" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 152 108 L 152 118 M 147 113 L 157 113" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

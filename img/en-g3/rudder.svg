@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Curving ship stern hull on left -->
+  <path d="M24 38 L108 38 L94 140 L24 140 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 62 L104 62" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 88 L100 88" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiller handle at top of rudder post -->
+  <polygon points="118,46 164,34 166,44 120,58" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large wooden rudder blade attached to sternpost -->
+  <path d="M104 52 L124 52 L148 164 L94 164 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="86" x2="132" y2="86" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="106" y1="116" x2="138" y2="116" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iron pintle-and-gudgeon hinge straps -->
+  <rect x="86" y="70" width="38" height="8" rx="2" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="102" width="42" height="8" rx="2" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="132" width="46" height="8" rx="2" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Translucent blue water waves over lower rudder -->
+  <path d="M18 138 Q56 128 94 138 Q132 148 182 138 L182 176 L18 176 Z" fill="#38bdf8" fill-opacity="0.78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

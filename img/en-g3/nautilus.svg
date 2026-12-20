@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Deep water waves & bubbles -->
+  <path d="M 0 156 Q 50 148 100 156 Q 150 164 200 156 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#80deea"/>
+  <circle cx="34" cy="46" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="46" cy="30" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="164" cy="42" r="5.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cluster of delicate nautilus tentacles -->
+  <path d="M 62 112 Q 36 108 24 122" fill="none" stroke="#ffab91" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 62 112 Q 36 108 24 122" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 64 120 Q 38 124 26 138" fill="none" stroke="#ffab91" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 64 120 Q 38 124 26 138" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 68 128 Q 46 138 36 154" fill="none" stroke="#ffab91" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 68 128 Q 46 138 36 154" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 74 134 Q 58 148 52 162" fill="none" stroke="#ffab91" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 74 134 Q 58 148 52 162" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Fleshy speckled hood & head -->
+  <path d="M 86 82 C 62 78 44 90 44 104 C 58 110 74 114 84 128 L 96 108 Z" fill="#d87a56" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="66" cy="108" r="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="66" cy="108" r="3" fill="#3b2f4a"/>
+  <!-- Iconic cream-and-rust striped spiral shell! -->
+  <path d="M 88 94 C 82 52 126 36 154 58 C 178 78 176 124 148 144 C 118 164 82 146 78 124 C 96 118 104 102 88 94 Z" fill="#fff8e7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Burnt orange radial tiger stripes -->
+  <path d="M 118 92 Q 112 64 126 48" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 122 94 Q 134 68 152 60" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 124 98 Q 148 86 168 88" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 122 104 Q 146 110 162 124" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 116 106 Q 128 128 134 148" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 110 104 Q 106 126 100 144" fill="none" stroke="#d86a3a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dark spiral umbilicus center -->
+  <circle cx="116" cy="96" r="10" fill="#3b2f4a"/>
+  <path d="M 116 96 C 122 94 122 102 116 102" fill="none" stroke="#fff8e7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

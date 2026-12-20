@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9f0"/>
+  <!-- PCB base plate -->
+  <rect x="28" y="34" width="144" height="126" rx="12" fill="#2bb673" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold edge connector tabs at bottom -->
+  <rect x="54" y="156" width="12" height="14" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="156" width="12" height="14" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="156" width="12" height="14" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="156" width="12" height="14" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="156" width="12" height="14" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Corner mounting holes -->
+  <circle cx="40" cy="46" r="5" fill="#e6f9f0" stroke="#ffd166" stroke-width="3"/>
+  <circle cx="160" cy="46" r="5" fill="#e6f9f0" stroke="#ffd166" stroke-width="3"/>
+  <circle cx="40" cy="148" r="5" fill="#e6f9f0" stroke="#ffd166" stroke-width="3"/>
+  <circle cx="160" cy="148" r="5" fill="#e6f9f0" stroke="#ffd166" stroke-width="3"/>
+
+  <!-- Copper traces -->
+  <path d="M56 70 L84 70 L94 80 M56 96 L80 96 M124 88 L148 88 L148 112 M100 116 L100 144 M80 116 L60 136 L60 156" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="70" r="3.5" fill="#ffd166"/>
+  <circle cx="56" cy="96" r="3.5" fill="#ffd166"/>
+
+  <!-- Central IC chip -->
+  <rect x="82" y="74" width="42" height="42" rx="6" fill="#3b4252" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="84" width="22" height="22" rx="3" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Cylindrical blue capacitor -->
+  <rect x="136" y="110" width="22" height="26" rx="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="147" cy="110" rx="11" ry="4" fill="#a8dadc" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Resistor on top right -->
+  <line x1="118" y1="54" x2="152" y2="54" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="124" y="47" width="22" height="14" rx="4" fill="#f4d58d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="130" y1="48" x2="130" y2="60" stroke="#ff6b6b" stroke-width="3"/>
+  <line x1="138" y1="48" x2="138" y2="60" stroke="#118ab2" stroke-width="3"/>
+
+  <!-- Glowing LEDs on left -->
+  <circle cx="56" cy="118" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="56" cy="136" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

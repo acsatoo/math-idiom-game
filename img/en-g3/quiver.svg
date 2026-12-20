@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9c3"/>
+  <!-- Arrows sticking out the top -->
+  <line x1="74" y1="88" x2="54" y2="42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="52,36 46,52 60,48" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="84" x2="88" y2="34" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88,28 80,44 96,44" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="114" y1="86" x2="122" y2="38" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="124,32 114,48 130,50" fill="#10b981" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="130" y1="92" x2="148" y2="48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="152,42 140,56 154,62" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shoulder strap behind -->
+  <path d="M52 152 Q36 116 74 96" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
+  <!-- Leather quiver body -->
+  <polygon points="68,84 134,94 114,172 78,168" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="101" cy="89" rx="34" ry="10" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold trim bands & buckle -->
+  <polygon points="72,110 129,118 126,130 74,122" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="112" width="14" height="14" rx="2" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="78,154 118,158 114,172 78,168" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#1e293b"/>
+  <g clip-path="url(#c)">
+    <!-- Twinkling stars & crescent moon in night sky -->
+    <circle cx="34" cy="36" r="3" fill="#ffd166"/>
+    <circle cx="72" cy="26" r="2.5" fill="#ffffff"/>
+    <circle cx="164" cy="48" r="3" fill="#ffd166"/>
+    <circle cx="172" cy="86" r="2.5" fill="#ffffff"/>
+    <path d="M148 22 A14 14 0 1 0 166 42 A10 10 0 1 1 148 22 Z" fill="#ffd166"/>
+    <!-- Hilltop ground -->
+    <path d="M0 158 Q100 140 200 158 L200 200 L0 200 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Observatory cylindrical building base -->
+  <rect x="46" y="104" width="108" height="62" rx="4" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="40" y="98" width="120" height="10" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Door & arched windows -->
+  <rect x="90" y="130" width="20" height="36" rx="3" fill="#475569" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="60" y="124" width="14" height="18" rx="7" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="126" y="124" width="14" height="18" rx="7" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Hemispherical dome with open slit -->
+  <path d="M48 98 C48 42 152 42 152 98 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M92 98 C92 60 112 46 124 48 L138 62 C126 62 114 76 114 98 Z" fill="#3b2f4a"/>
+  <!-- Large telescope barrel poking out of slit -->
+  <g transform="translate(114 72) rotate(-36)">
+    <rect x="-12" y="-10" width="52" height="20" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="34" y="-12" width="12" height="24" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+</svg>

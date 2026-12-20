@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <g clip-path="url(#c)">
+    <circle cx="42" cy="40" r="13" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Harbour water -->
+    <path d="M0 150 L200 150 L200 200 L0 200 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="22" y1="168" x2="62" y2="168" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="92" y1="178" x2="144" y2="178" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="154" y1="164" x2="184" y2="164" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Podium -->
+  <polygon points="18,150 182,150 176,134 24,134" fill="#d99b52" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass shadow openings -->
+  <path d="M56 134 L82 96 L82 134 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 134 L126 104 L126 134 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic white sail shells -->
+  <path d="M26 134 Q36 86 78 66 Q72 104 64 134 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 134 Q68 68 112 48 Q106 96 96 134 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 134 Q102 78 138 62 Q132 102 124 134 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right-facing shell group -->
+  <path d="M174 134 Q166 94 138 78 Q144 108 150 134 Z" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 134 Q142 102 122 92 Q128 114 134 134 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Rainbow over the mist -->
+    <path d="M44 82 A58 52 0 0 1 156 82" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 82 A52 46 0 0 1 150 82" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+    <path d="M56 82 A46 40 0 0 1 144 82" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <!-- Upper river & forested banks -->
+    <path d="M24 88 L176 88 L166 112 L34 112 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 82 Q24 68 46 92 L46 156 L0 156 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 82 Q176 68 154 92 L154 156 L200 156 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cliff & plunging waterfall curtains -->
+    <rect x="34" y="100" width="132" height="58" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="56" y1="104" x2="56" y2="148" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="82" y1="104" x2="82" y2="148" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="108" y1="104" x2="108" y2="148" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="136" y1="104" x2="136" y2="148" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Lower river -->
+    <path d="M0 154 L200 154 L200 200 L0 200 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fluffy mist clouds at base -->
+    <path d="M28 158 Q36 140 54 146 Q68 134 86 146 Q104 134 122 146 Q142 136 156 148 Q172 142 174 158 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="42" y1="178" x2="88" y2="178" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="112" y1="184" x2="162" y2="184" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

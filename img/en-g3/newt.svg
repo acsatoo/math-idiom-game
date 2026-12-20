@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Pond bottom & waterweeds -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#80deea"/>
+  <path d="M 28 160 Q 22 132 32 108 M 170 160 Q 178 130 166 104" fill="none" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="44" cy="48" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="154" cy="40" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Wavy dorsal swimming crest along back & tail! -->
+  <path d="M 60 88 C 72 68 84 82 94 70 C 106 60 116 78 128 74 C 144 74 164 88 182 102 C 168 120 146 122 124 114 Z" fill="#a5d6a7" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <path d="M 66 114 L 58 140 L 48 142 M 58 140 L 60 148 M 58 140 L 66 144" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 116 L 118 142 L 110 146 M 118 142 L 120 148 M 118 142 L 126 146" fill="none" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Olive-amber swimming newt body & paddle tail -->
+  <path d="M 52 96 C 64 82 110 82 128 102 C 146 114 166 110 182 102 C 174 128 146 132 120 120 C 96 126 62 124 52 96 Z" fill="#8bc34a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Golden-orange belly stripe -->
+  <path d="M 58 114 Q 88 124 118 116" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/>
+  <!-- Signature black-ringed red spots! -->
+  <circle cx="76" cy="98" r="4.5" fill="#ff5252" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="96" cy="96" r="4.5" fill="#ff5252" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="114" cy="104" r="4" fill="#ff5252" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="136" cy="112" r="3.5" fill="#ff5252" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Head -->
+  <path d="M 58 92 C 44 82 26 86 24 100 C 24 110 38 116 52 112 L 64 108 Z" fill="#8bc34a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="40" cy="94" r="4.5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="39" cy="94" r="2" fill="#3b2f4a"/>
+  <path d="M 26 104 Q 38 108 48 104" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

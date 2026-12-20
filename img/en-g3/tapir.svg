@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Jungle floor -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#a5d6a7"/>
+  <!-- Tropical fern leaves -->
+  <path d="M 152 154 Q 168 124 184 114 Q 176 140 164 156 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Far legs -->
+  <rect x="64" y="128" width="14" height="36" rx="6" fill="#2d2638" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="132" y="128" width="14" height="36" rx="6" fill="#2d2638" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Chunky body: dark head/shoulders/hind + crisp white Malayan tapir saddle! -->
+  <path d="M 52 110 C 46 80 78 66 116 68 C 148 70 166 90 162 120 C 158 136 138 140 106 140 C 74 140 54 134 52 110 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- White saddle band -->
+  <path d="M 86 70 C 108 66 132 70 144 82 C 142 108 136 134 126 138 C 106 140 88 138 78 132 C 80 108 82 86 86 70 Z" fill="#fffde7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Near legs -->
+  <rect x="52" y="124" width="16" height="44" rx="7" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="140" y="122" width="16" height="46" rx="7" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- White-rimmed rounded ears -->
+  <ellipse cx="64" cy="64" rx="8" ry="12" transform="rotate(-15 64 64)" fill="#fffde7" stroke="#3b2f4a" stroke-width="3"/>
+  <ellipse cx="64" cy="66" rx="4.5" ry="8" transform="rotate(-15 64 66)" fill="#3b2f4a"/>
+  <!-- Head & flexible curved trunk snout -->
+  <path d="M 68 72 C 52 68 38 76 30 92 C 24 106 20 116 26 122 C 32 126 38 118 42 108 C 48 106 58 106 68 100 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Eye & snout highlight -->
+  <circle cx="48" cy="84" r="4" fill="#ffffff"/>
+  <circle cx="48" cy="84" r="2" fill="#3b2f4a"/>
+  <path d="M 28 108 Q 25 114 28 118" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

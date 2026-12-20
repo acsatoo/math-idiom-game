@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <!-- Russian Balalaika -->
+  <ellipse cx="100" cy="176" rx="54" ry="8" fill="#c7d2fe"/>
+  <!-- Large triangular wooden soundbox -->
+  <polygon points="40,164 160,164 100,90" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Darker wooden lower edge / bevel -->
+  <polygon points="40,164 160,164 148,154 52,154" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tortoiseshell/dark pick guard below soundhole -->
+  <polygon points="82,154 118,154 108,136 92,136" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Circular soundhole -->
+  <circle cx="100" cy="128" r="8.5" fill="#292524" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="128" r="11.5" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <!-- Slender vertical fretted neck -->
+  <rect x="94" y="34" width="12" height="62" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fret lines -->
+  <line x1="94" y1="46" x2="106" y2="46" stroke="#fde68a" stroke-width="1.8"/>
+  <line x1="94" y1="56" x2="106" y2="56" stroke="#fde68a" stroke-width="1.8"/>
+  <line x1="94" y1="66" x2="106" y2="66" stroke="#fde68a" stroke-width="1.8"/>
+  <line x1="94" y1="76" x2="106" y2="76" stroke="#fde68a" stroke-width="1.8"/>
+  <line x1="94" y1="86" x2="106" y2="86" stroke="#fde68a" stroke-width="1.8"/>
+  <!-- Flat paddle headstock with 3 pegs -->
+  <polygon points="92,34 108,34 112,18 90,22" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="24" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="22" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="30" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bridge & 3 taut strings -->
+  <rect x="90" y="150" width="20" height="4" rx="1.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="34" x2="96" y2="152" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="34" x2="100" y2="152" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="104" y1="34" x2="104" y2="152" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

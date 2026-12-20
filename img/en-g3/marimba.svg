@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Concert Marimba -->
+  <ellipse cx="100" cy="176" rx="70" ry="8" fill="#fde68a"/>
+  <!-- Support frame & wheels -->
+  <line x1="34" y1="90" x2="34" y2="168" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <line x1="166" y1="90" x2="166" y2="168" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <line x1="34" y1="146" x2="166" y2="146" stroke="#334155" stroke-width="4"/>
+  <circle cx="34" cy="170" r="5" fill="#1e293b" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166" cy="170" r="5" fill="#1e293b" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Graduated brass resonator tubes -->
+  <rect x="36" y="94" width="9" height="62.0" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="51" y="94" width="9" height="56.8" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="66" y="94" width="9" height="51.6" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="81" y="94" width="9" height="46.4" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="94" width="9" height="41.2" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="111" y="94" width="9" height="36.0" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="94" width="9" height="30.8" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="141" y="94" width="9" height="25.6" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="156" y="94" width="9" height="20.4" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side wooden rails -->
+  <rect x="24" y="74" width="152" height="18" rx="4" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rosewood tone bars (lower natural row + upper sharp row) -->
+  <rect x="34" y="69.0" width="12" height="40.0" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="49" y="70.1" width="12" height="37.8" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="71.2" width="12" height="35.6" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="79" y="72.3" width="12" height="33.4" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="73.4" width="12" height="31.2" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="109" y="74.5" width="12" height="29.0" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="75.6" width="12" height="26.8" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="139" y="76.7" width="12" height="24.6" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="77.8" width="12" height="22.4" rx="2" fill="#7c2d12" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="57" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="87" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="117" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="147" y="54" width="10" height="20" rx="2" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two yarn-wrapped mallets resting on top -->
+  <line x1="72" y1="30" x2="108" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="110" cy="55" r="5.5" fill="#e11d48" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138" y1="28" x2="122" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="121" cy="56" r="5.5" fill="#e11d48" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

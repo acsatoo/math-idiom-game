@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfdf5"/>
+  <ellipse cx="100" cy="174" rx="64" ry="9" fill="#c8f2df"/>
+  <!-- Museum specimen tray -->
+  <polygon points="30,140 52,120 148,120 170,140 156,166 44,166" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44,140 60,126 140,126 156,140 148,154 52,154" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mineral 1: Golden Pyrite Cube (left) -->
+  <polygon points="48,118 68,108 88,118 88,140 68,150 48,140" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="48,118 68,108 88,118 68,128" fill="#fde68a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="128" x2="68" y2="150" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Mineral 2: Emerald Hexagonal Prism (center) -->
+  <polygon points="88,144 86,74 102,52 118,74 116,144" fill="#10b981" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="102,52 118,74 116,144 102,144" fill="#059669" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="78" x2="92" y2="130" stroke="#a7f3d0" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Mineral 3: Blue Azurite / Sapphire Octahedron (right) -->
+  <polygon points="134,86 156,114 134,142 112,114" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="134,86 156,114 134,118" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="134,118 156,114 134,142" fill="#0284c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkles -->
+  <path d="M 102 30 L 102 42 M 96 36 L 108 36" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 152 68 L 152 78 M 147 73 L 157 73" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+  <!-- Forest floor & fallen autumn leaf -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#aed581"/>
+  <path d="M 142 150 C 154 134 176 132 182 146 C 170 158 152 158 142 150 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Splayed legs -->
+  <path d="M 66 116 L 54 140 L 44 144 M 54 140 L 54 148 M 54 140 L 62 146" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 118 L 122 142 L 112 146 M 122 142 L 124 150 M 122 142 L 130 146" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek black fire-salamander body & curved tail -->
+  <path d="M 52 96 C 62 78 110 80 128 104 C 146 124 168 124 180 112 C 174 136 146 142 120 126 C 96 130 62 126 52 96 Z" fill="#2e2938" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Iconic bright yellow fire-salamander spots! -->
+  <ellipse cx="76" cy="96" rx="8" ry="6" transform="rotate(-10 76 96)" fill="#ffd600"/>
+  <ellipse cx="102" cy="98" rx="9" ry="6" transform="rotate(15 102 98)" fill="#ffd600"/>
+  <circle cx="122" cy="112" r="5.5" fill="#ffd600"/>
+  <circle cx="144" cy="126" r="4.5" fill="#ffd600"/>
+  <circle cx="164" cy="124" r="3.5" fill="#ffd600"/>
+  <circle cx="64" cy="112" r="4" fill="#ffd600"/>
+  <!-- Rounded moist amphibian head -->
+  <path d="M 58 94 C 46 82 26 86 24 102 C 22 114 36 120 52 116 L 64 110 Z" fill="#2e2938" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="48" cy="94" rx="5" ry="3.5" fill="#ffd600"/>
+  <circle cx="38" cy="96" r="4.5" fill="#ffffff"/>
+  <circle cx="37" cy="96" r="2.2" fill="#3b2f4a"/>
+  <path d="M 26 108 Q 38 112 48 108" fill="none" stroke="#ffd600" stroke-width="2" stroke-linecap="round"/>
+</svg>

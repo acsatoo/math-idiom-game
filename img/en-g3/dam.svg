@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Green valley hills -->
+    <path d="M0 78 Q38 64 70 84 L130 84 Q162 64 200 78 L200 200 L0 200 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Upper reservoir water behind dam -->
+    <path d="M36 74 H164 V100 H36 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Lower river -->
+    <rect x="0" y="160" width="200" height="40" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Concrete curved dam wall -->
+  <path d="M30 88 Q100 100 170 88 L156 164 Q100 172 44 164 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Dam crest walkway -->
+  <path d="M26 84 Q100 96 174 84 L174 96 Q100 108 26 96 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Spillway gates & rushing water chutes -->
+  <rect x="64" y="96" width="20" height="14" rx="2" fill="#475569" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="90" y="98" width="20" height="14" rx="2" fill="#475569" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="116" y="96" width="20" height="14" rx="2" fill="#475569" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M67 108 L60 166 H88 L81 108 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 110 L89 167 H111 L107 110 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M119 108 L112 166 H140 L133 108 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- White spillway foam clouds at bottom -->
+  <ellipse cx="74" cy="166" rx="16" ry="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="100" cy="168" rx="16" ry="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="126" cy="166" rx="16" ry="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

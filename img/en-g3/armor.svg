@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <!-- Pedestal shadow & wooden stand -->
+  <ellipse cx="100" cy="176" rx="48" ry="8" fill="#c7d2fe"/>
+  <rect x="64" y="162" width="72" height="12" rx="4" fill="#b07d4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="126" x2="100" y2="162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Greaves / thigh tassets -->
+  <polygon points="72,118 96,118 92,154 68,154" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="104,118 128,118 132,154 108,154" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 134 L94 134 M106 134 L129 134" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms / vambraces -->
+  <path d="M52 72 L40 112 L54 118 L66 84 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 72 L160 112 L146 118 L134 84 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Breastplate & waist fauld -->
+  <path d="M68 62 L132 62 L136 96 L124 118 L76 118 L64 96 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 62 L132 62 L136 96 L124 118 L100 118 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="64" x2="100" y2="116" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 104 Q100 110 126 104" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="84" r="7" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pauldrons (shoulder guards) -->
+  <path d="M44 74 Q48 54 74 58 L74 78 Q56 80 44 74 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 74 Q152 54 126 58 L126 78 Q144 80 156 74 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="67" r="2.5" fill="#fbbf24"/>
+  <circle cx="138" cy="67" r="2.5" fill="#fbbf24"/>
+  <!-- Gorget & plumed helmet -->
+  <rect x="82" y="52" width="36" height="12" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 22 Q118 14 124 28 Q112 30 102 28 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 40 C80 22 120 22 120 40 L122 54 L78 54 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="78,40 122,40 116,52 84,52" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="44" x2="114" y2="44" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

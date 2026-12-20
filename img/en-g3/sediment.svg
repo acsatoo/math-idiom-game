@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fafaf9"/>
+  <!-- Cutaway water column & deposited sediment layers -->
+  <rect x="28" y="34" width="144" height="138" rx="14" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Water surface wave -->
+  <path d="M 30 56 Q 54 50 76 56 T 124 56 T 170 56" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Deposited sediment layers at bottom -->
+  <!-- Fine silt/mud top layer -->
+  <path d="M 30 118 Q 76 112 120 120 T 170 116 L 170 134 L 30 134 Z" fill="#fef08a" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Medium sand middle layer -->
+  <rect x="30" y="134" width="140" height="18" fill="#fdba74" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Coarse gravel/pebble bottom layer -->
+  <path d="M 30 152 L 170 152 L 170 162 C 170 167 166 170 160 170 L 40 170 C 34 170 30 167 30 162 Z" fill="#a8a29e" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Pebbles in bottom gravel layer -->
+  <ellipse cx="48" cy="161" rx="7" ry="4.5" fill="#78716c" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="74" cy="160" rx="8" ry="5" fill="#d6d3d1" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="102" cy="162" rx="7" ry="4.5" fill="#78716c" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="128" cy="160" rx="8" ry="5" fill="#d6d3d1" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="152" cy="161" rx="7" ry="4.5" fill="#78716c" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Settling particles sinking downward through water -->
+  <circle cx="58" cy="74" r="4" fill="#d97706" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="96" cy="68" r="5" fill="#a8a29e" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="138" cy="78" r="4" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="74" cy="96" r="4.5" fill="#a8a29e" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="118" cy="98" r="3.5" fill="#d97706" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Downward settling arrows -->
+  <line x1="96" y1="80" x2="96" y2="104" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="90,98 96,106 102,98" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138" y1="88" x2="138" y2="106" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+  <polyline points="133,101 138,108 143,101" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

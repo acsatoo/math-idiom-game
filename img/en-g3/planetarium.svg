@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <!-- Outer planetarium building base -->
+  <rect x="26" y="154" width="148" height="18" rx="5" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cutaway hemispherical planetarium dome ceiling -->
+  <path d="M26 144 C26 42 174 42 174 144 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Deep starry night inner projection dome -->
+  <path d="M36 144 C36 56 164 56 164 144 Z" fill="#1e1b4b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Projected ringed Saturn planet inside dome -->
+  <circle cx="68" cy="96" r="11" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="68" cy="96" rx="20" ry="5" fill="none" stroke="#ff9f1c" stroke-width="3" transform="rotate(-18 68 96)"/>
+  <!-- Projected crescent moon & stars -->
+  <circle cx="102" cy="74" r="3" fill="#ffffff"/>
+  <circle cx="128" cy="86" r="3.5" fill="#ffd166"/>
+  <circle cx="142" cy="108" r="2.5" fill="#ffffff"/>
+  <circle cx="54" cy="118" r="2.5" fill="#38bdf8"/>
+  <line x1="102" y1="74" x2="128" y2="86" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="128" y1="86" x2="142" y2="108" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Light projection rays from central starball projector -->
+  <line x1="100" y1="124" x2="68" y2="108" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="100" y1="124" x2="102" y2="80" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="100" y1="124" x2="126" y2="92" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Central starball projector & pedestal -->
+  <rect x="94" y="132" width="12" height="22" fill="#475569" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="126" r="10" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Inner theater floor & seats -->
+  <rect x="34" y="142" width="132" height="12" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

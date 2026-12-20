@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef2f2"/>
+  <ellipse cx="100" cy="176" rx="64" ry="8" fill="#f8d4d4"/>
+  <!-- Left rock strata block (pushed UP) -->
+  <polygon points="28,62 110,62 86,154 28,154" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Strata layers on left block -->
+  <polygon points="28,62 110,62 106,76 28,76" fill="#4ade80" stroke="#3b2f4a" stroke-width="3"/>
+  <polygon points="28,76 106,76 100,100 28,100" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="28,100 100,100 94,126 28,126" fill="#f97316" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="28,126 94,126 86,154 28,154" fill="#9a3412" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Right rock strata block (slipped DOWN along diagonal fault) -->
+  <polygon points="116,86 172,86 172,170 94,170" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="116,86 172,86 172,100 112,100" fill="#4ade80" stroke="#3b2f4a" stroke-width="3"/>
+  <polygon points="112,100 172,100 172,124 106,124" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="106,124 172,124 172,148 100,148" fill="#f97316" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="100,148 172,148 172,170 94,170" fill="#9a3412" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Diagonal red fault plane line -->
+  <line x1="118" y1="44" x2="84" y2="174" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+  <!-- Opposing slip arrows along the fault -->
+  <line x1="88" y1="50" x2="94" y2="30" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="86,36 94,28 99,39" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="130" y1="46" x2="124" y2="66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="119,57 124,68 132,60" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seismic tremor arcs -->
+  <path d="M 142 56 Q 152 46 162 56" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 146 46 Q 158 34 170 46" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Alpine mountain backdrop -->
+    <polygon points="0,128 42,64 88,118 144,50 200,118 200,160 0,160" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="30,82 42,64 56,80" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="130,68 144,50 158,66" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Forested cliff -->
+    <path d="M0 150 Q100 132 200 150 L200 200 L0 200 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="14,174 28,136 42,174" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="158,174 172,136 186,174" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Left tall tower -->
+  <rect x="48" y="64" width="18" height="82" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="45,64 57,30 69,64" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main palas keep -->
+  <rect x="66" y="88" width="66" height="58" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="66,88 100,66 132,88" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slender central turret -->
+  <rect x="94" y="46" width="12" height="42" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="92,46 100,24 108,46" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red-brick gatehouse on right -->
+  <rect x="132" y="106" width="28" height="40" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="130,106 146,84 162,106" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Romanesque arched windows -->
+  <path d="M78 112 V102 A3 3 0 0 1 84 102 V112 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 112 V102 A3 3 0 0 1 102 102 V112 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 112 V102 A3 3 0 0 1 120 102 V112 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 146 V132 A4 4 0 0 1 150 132 V146 Z" fill="#475569" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

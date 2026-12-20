@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+  <!-- Electronic Synthesizer -->
+  <ellipse cx="100" cy="170" rx="74" ry="8" fill="#a5f3fc"/>
+  <!-- Sleek retro-modern chassis with wood/orange side cheeks -->
+  <rect x="24" y="54" width="152" height="106" rx="10" fill="#334155" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="54" width="12" height="106" rx="4" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="164" y="54" width="12" height="106" rx="4" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper control panel -->
+  <rect x="38" y="60" width="124" height="36" rx="4" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rotary knobs -->
+  <circle cx="46" cy="70" r="4.5" fill="#f97316" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="46" y1="70" x2="48" y2="67" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="60" cy="70" r="4.5" fill="#f97316" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="70" x2="62" y2="67" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="74" cy="70" r="4.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="70" x2="76" y2="67" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="46" cy="84" r="4.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="46" y1="84" x2="48" y2="81" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="60" cy="84" r="4.5" fill="#facc15" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="84" x2="62" y2="81" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="74" cy="84" r="4.5" fill="#facc15" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="84" x2="76" y2="81" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Glowing waveform LED screen (NO letters/numbers!) -->
+  <rect x="86" y="65" width="38" height="24" rx="3" fill="#064e3b" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 90 77 Q 96 67 102 77 Q 108 87 114 77 Q 118 70 121 77" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Vertical fader sliders -->
+  <line x1="134" y1="66" x2="134" y2="88" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <rect x="130" y="72" width="8" height="4" rx="1" fill="#f43f5e" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="146" y1="66" x2="146" y2="88" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <rect x="142" y="79" width="8" height="4" rx="1" fill="#f43f5e" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="157" y1="66" x2="157" y2="88" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <rect x="153" y="69" width="8" height="4" rx="1" fill="#f43f5e" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pitch & modulation wheels on left of keyboard -->
+  <rect x="40" y="116" width="8" height="28" rx="3" fill="#0f172a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="41" y="124" width="6" height="5" fill="#38bdf8"/>
+  <!-- Piano keys -->
+  <rect x="54" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="65" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="87" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="98" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="109" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="131" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="153" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="164" y="114" width="11" height="38" rx="1.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="61" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="105" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="149" y="114" width="7" height="23" rx="1.5" fill="#1e293b" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

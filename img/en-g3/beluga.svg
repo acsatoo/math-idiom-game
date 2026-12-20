@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+  <!-- Icy Arctic water & floating ice floe -->
+  <path d="M 0 136 Q 50 128 100 136 Q 150 144 200 136 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#4fc3f7"/>
+  <polygon points="132,134 152,118 184,122 190,136" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="34" cy="48" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="46" cy="34" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Tail flukes -->
+  <path d="M 142 114 C 156 102 174 96 182 106 C 176 116 164 118 154 120 C 168 126 178 134 172 142 C 160 142 146 132 138 124 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Plump snow-white beluga body with smooth dorsal ridge (no dorsal fin!) & bulbous melon -->
+  <path d="M 26 98 C 24 68 58 58 88 68 C 118 78 138 98 152 118 C 138 132 106 138 66 132 C 40 128 26 114 26 98 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Subtle pale ice-blue shading -->
+  <path d="M 46 122 Q 94 132 136 120" fill="none" stroke="#b3e5fc" stroke-width="5" stroke-linecap="round"/>
+  <!-- Rounded paddle flipper -->
+  <path d="M 76 116 C 68 134 78 148 92 142 C 98 134 94 120 76 116 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bulbous forehead melon, cute eye & permanent beluga smile -->
+  <circle cx="48" cy="94" r="4" fill="#3b2f4a"/>
+  <circle cx="47" cy="92.5" r="1.4" fill="#ffffff"/>
+  <path d="M 26 104 Q 38 112 50 106" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+</svg>

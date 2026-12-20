@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <g clip-path="url(#c)">
+    <!-- Clouds & green farmland -->
+    <ellipse cx="44" cy="40" rx="20" ry="9" fill="#ffffff"/>
+    <ellipse cx="156" cy="48" rx="18" ry="8" fill="#ffffff"/>
+    <path d="M0 154 Q100 142 200 156 L200 200 L0 200 Z" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Red barn annex beside silo -->
+  <rect x="114" y="108" width="54" height="54" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="108,108 141,82 174,108" fill="#d64545" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="130" y="130" width="22" height="32" fill="#f4cb89" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="130" y1="130" x2="152" y2="162" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="152" y1="130" x2="130" y2="162" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Tall cylindrical grain silo -->
+  <rect x="48" y="60" width="66" height="106" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Silo steel dome roof -->
+  <path d="M46 60 C46 22 116 22 116 60 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="74" y="24" width="14" height="8" rx="2" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Horizontal reinforcing hoops -->
+  <line x1="48" y1="84" x2="114" y2="84" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="48" y1="108" x2="114" y2="108" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="48" y1="132" x2="114" y2="132" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="48" y1="154" x2="114" y2="154" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Vertical grain chute & ladder -->
+  <rect x="73" y="62" width="16" height="104" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="77" y1="74" x2="85" y2="74" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="77" y1="92" x2="85" y2="92" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="77" y1="110" x2="85" y2="110" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="77" y1="128" x2="85" y2="128" stroke="#3b2f4a" stroke-width="2.5"/>
+  <line x1="77" y1="146" x2="85" y2="146" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

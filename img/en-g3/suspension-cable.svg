@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f5f9"/>
+  <!-- Bridge girder deck section at bottom -->
+  <rect x="24" y="156" width="152" height="18" rx="3" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Vertical steel suspender rods -->
+  <line x1="56" y1="74" x2="56" y2="156" stroke="#475569" stroke-width="5"/>
+  <line x1="144" y1="102" x2="144" y2="156" stroke="#475569" stroke-width="5"/>
+  <!-- Heavy main twisted steel suspension cable sweeping diagonally -->
+  <path d="M18 44 Q100 84 182 96" fill="none" stroke="#94a3b8" stroke-width="24" stroke-linecap="round"/>
+  <path d="M18 32 Q100 72 182 84" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M18 56 Q100 96 182 108" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Helical wire strand texture lines on main cable -->
+  <line x1="30" y1="36" x2="40" y2="58" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="76" y1="54" x2="86" y2="76" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="114" y1="68" x2="124" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="160" y1="80" x2="170" y2="102" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Heavy bolted steel cable clamp collars -->
+  <rect x="46" y="42" width="20" height="32" rx="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(14 56 58)"/>
+  <circle cx="56" cy="52" r="2.5" fill="#ffd166"/>
+  <circle cx="56" cy="64" r="2.5" fill="#ffd166"/>
+  <rect x="134" y="72" width="20" height="32" rx="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" transform="rotate(8 144 88)"/>
+  <circle cx="144" cy="82" r="2.5" fill="#ffd166"/>
+  <circle cx="144" cy="94" r="2.5" fill="#ffd166"/>
+  <!-- Deck anchor clevises -->
+  <rect x="48" y="146" width="16" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="136" y="146" width="16" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

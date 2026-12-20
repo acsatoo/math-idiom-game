@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Bright sun in upper left casting light -->
+    <circle cx="40" cy="40" r="16" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+    <line x1="60" y1="46" x2="72" y2="52" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="50" y1="60" x2="58" y2="72" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/>
+    <!-- Garden lawn base -->
+    <path d="M0 154 Q100 142 200 154 L200 200 L0 200 Z" fill="#80ed99" stroke="#3b2f4a" stroke-width="3.5"/>
+  </g>
+  <!-- Stone pedestal column -->
+  <rect x="66" y="162" width="68" height="14" rx="3" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="82" y="114" width="36" height="48" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="64" y="102" width="72" height="14" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Circular brass sundial plate (foreshortened ellipse) -->
+  <ellipse cx="100" cy="96" rx="54" ry="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Radial hour tick lines (no numerals) -->
+  <line x1="62" y1="96" x2="74" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="72" y1="86" x2="82" y2="91" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="100" y1="80" x2="100" y2="88" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="128" y1="86" x2="118" y2="91" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="138" y1="96" x2="126" y2="96" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Dark cast shadow from gnomon -->
+  <polygon points="84,96 116,96 134,104 94,100" fill="#475569"/>
+  <!-- Triangular brass gnomon fin -->
+  <polygon points="84,96 116,96 112,56" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

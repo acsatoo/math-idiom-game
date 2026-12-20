@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0f9ff"/>
+  <!-- Slide Trombone -->
+  <ellipse cx="100" cy="166" rx="68" ry="8" fill="#bae6fd"/>
+  <!-- Diagonal orientation: bell bow top-left/back, long U-slide reaching bottom-right -->
+  <!-- Back tuning bow & counterweight -->
+  <path d="M 64 78 L 30 100 Q 18 108 26 120 Q 34 130 46 122 L 88 94" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 64 78 L 30 100 Q 18 108 26 120 Q 34 130 46 122 L 88 94" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="112" r="7" fill="#eab308" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long telescoping parallel U-slide -->
+  <path d="M 52 118 L 154 52 Q 168 44 176 56 Q 182 68 168 78 L 76 138" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 52 118 L 154 52 Q 168 44 176 56 Q 182 68 168 78 L 76 138" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer slide sleeves (darker gold/brass) -->
+  <line x1="94" y1="91" x2="154" y2="52" stroke="#eab308" stroke-width="7" stroke-linecap="round"/>
+  <line x1="94" y1="91" x2="154" y2="52" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="115" x2="168" y2="78" stroke="#eab308" stroke-width="7" stroke-linecap="round"/>
+  <line x1="112" y1="115" x2="168" y2="78" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slide hand braces -->
+  <line x1="78" y1="101" x2="90" y2="128" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+  <line x1="78" y1="101" x2="90" y2="128" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="102" y1="86" x2="114" y2="113" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+  <line x1="102" y1="86" x2="114" y2="113" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mouthpiece on lower slide tube -->
+  <polygon points="62,140 76,133 79,139 65,146" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide flared brass bell projecting toward top-right -->
+  <path d="M 64 78 L 106 50 L 122 24 L 146 60 L 114 64 L 88 94 Z" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="42" rx="8" ry="22" transform="rotate(-33 134 42)" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

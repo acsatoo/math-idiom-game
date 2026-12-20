@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f5f9"/>
+  <ellipse cx="100" cy="174" rx="58" ry="9" fill="#dbe2ec"/>
+  <!-- Coarse-grained angular granite block -->
+  <polygon points="42,150 38,88 74,44 134,42 162,84 156,148 112,164 60,162" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="134,42 162,84 156,148 112,164 118,96" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="38" y1="88" x2="118" y2="96" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Interlocking coarse crystals: pink feldspar, white quartz, black biotite mica -->
+  <polygon points="64,66 78,60 84,72 68,78" fill="#fda4af" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="94,58 110,54 112,68 96,70" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="52,106 68,102 72,116 54,118" fill="#fb7185" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="82,110 96,104 102,118 86,124" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="64,134 80,130 82,146 66,148" fill="#fda4af" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="128,74 142,78 140,92 124,88" fill="#fda4af" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="126,114 144,110 146,124 128,128" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Black mica specks -->
+  <polygon points="82,80 90,78 92,86 84,88" fill="#334155"/>
+  <polygon points="114,74 122,70 124,80 116,82" fill="#1e293b"/>
+  <polygon points="74,94 82,92 84,100 76,102" fill="#1e293b"/>
+  <polygon points="100,136 108,132 110,142 102,144" fill="#334155"/>
+  <polygon points="136,136 146,134 144,144 136,144" fill="#1e293b"/>
+  <polygon points="52,82 60,78 62,86 54,88" fill="#334155"/>
+  <!-- Magnifying glass inspecting the mineral grains -->
+  <circle cx="142" cy="134" r="24" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <polygon points="128,126 140,120 144,132 132,136" fill="#fda4af" stroke="#3b2f4a" stroke-width="2"/>
+  <polygon points="142,134 156,128 156,142 144,144" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="134" cy="144" r="4" fill="#1e293b"/>
+  <line x1="159" y1="151" x2="174" y2="168" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="159" y1="151" x2="174" y2="168" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+</svg>

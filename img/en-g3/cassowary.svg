@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <!-- Rainforest ground -->
+  <path d="M 0 156 Q 50 148 100 156 Q 150 164 200 156 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#81c784"/>
+  <!-- Sturdy legs with 3 toes -->
+  <path d="M 102 124 L 98 168 L 84 172 M 98 168 L 98 176 M 98 168 L 110 172" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 124 L 98 168 L 84 172 M 98 168 L 98 176 M 98 168 L 110 172" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 124 L 126 168 L 114 172 M 126 168 L 126 176 M 126 168 L 138 172" fill="none" stroke="#3b2f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 124 L 126 168 L 114 172 M 126 168 L 126 176 M 126 168 L 138 172" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shaggy black plumage body -->
+  <path d="M 74 98 C 76 68 134 62 156 88 C 166 100 162 122 146 130 C 122 138 86 134 74 114 Z" fill="#262030" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Feather texture lines -->
+  <path d="M 96 92 Q 118 86 142 96 M 92 108 Q 116 104 146 112" fill="none" stroke="#4a405c" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Vivid cobalt blue neck & head -->
+  <path d="M 78 106 C 64 96 62 72 68 54 C 72 44 86 44 88 56 C 90 74 88 92 94 102 Z" fill="#1e88e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bright red hanging wattles -->
+  <path d="M 70 84 C 62 96 62 112 68 114 C 74 116 78 102 76 86 Z" fill="#ef5350" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 78 88 C 74 102 76 114 82 114 C 86 114 88 100 84 88 Z" fill="#e53935" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Prominent helmet casque -->
+  <path d="M 66 52 C 62 32 72 20 84 22 C 94 24 92 42 84 52 Z" fill="#d4a359" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Beak & fierce eye -->
+  <path d="M 68 54 L 42 62 L 66 66 Z" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="72" cy="54" r="4" fill="#fff59d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="71.5" cy="54" r="2" fill="#3b2f4a"/>
+</svg>

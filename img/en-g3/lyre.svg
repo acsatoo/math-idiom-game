@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Greek Lyre -->
+  <ellipse cx="100" cy="176" rx="46" ry="8" fill="#bae6fd"/>
+  <!-- Left & right graceful curved horn arms -->
+  <path d="M 64 134 C 42 122 36 86 52 58 C 58 46 66 42 66 42 L 74 48 C 66 56 54 78 58 104 C 60 116 68 124 76 128 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 134 C 158 122 164 86 148 58 C 142 46 134 42 134 42 L 126 48 C 134 56 146 78 142 104 C 140 116 132 124 124 128 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Horizontal yoke crossbar -->
+  <rect x="48" y="38" width="104" height="10" rx="5" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="43" r="6" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="43" r="6" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strings -->
+  <line x1="76" y1="48" x2="76" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="76" y1="48" x2="76" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="84" y1="48" x2="84" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="84" y1="48" x2="84" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="48" x2="92" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="92" y1="48" x2="92" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="48" x2="100" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="100" y1="48" x2="100" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="48" x2="108" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="108" y1="48" x2="108" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="116" y1="48" x2="116" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="116" y1="48" x2="116" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="124" y1="48" x2="124" y2="128" stroke="#fef9c3" stroke-width="2"/>
+  <line x1="124" y1="48" x2="124" y2="128" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="44" r="2.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rounded soundbox at bottom -->
+  <path d="M 60 132 C 60 118 140 118 140 132 C 140 158 122 170 100 170 C 78 170 60 158 60 132 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="144" rx="26" ry="16" fill="#fcd34d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative Greek meander / star accent on soundbox -->
+  <circle cx="100" cy="144" r="7" fill="#d97706" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="124" width="52" height="6" rx="2" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

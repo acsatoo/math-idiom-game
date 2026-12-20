@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Masts & bowsprit -->
+  <line x1="60" y1="120" x2="60" y2="42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="102" y1="120" x2="102" y2="28" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="146" y1="112" x2="146" y2="48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36" y1="120" x2="16" y2="100" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Billowing square sails -->
+  <path d="M42 54 Q60 48 78 54 Q84 74 78 96 Q60 90 42 96 Q48 74 42 54 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 42 Q102 36 126 42 Q134 68 126 96 Q102 90 80 96 Q88 68 80 42 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red cross emblem on main sail -->
+  <line x1="103" y1="54" x2="103" y2="82" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+  <line x1="91" y1="68" x2="115" y2="68" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+  <!-- Lateen mizzen sail -->
+  <polygon points="134,60 162,78 134,98" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flags at mastheads -->
+  <polygon points="102,28 122,33 102,38" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60,42 74,46 60,50" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- High galleon hull & sterncastle -->
+  <path d="M30 118 L128 118 L138 98 L172 94 L164 148 L44 148 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 104 L168 100 L164 126 L130 126 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden stern lantern & cannon ports -->
+  <rect x="166" y="84" width="10" height="12" rx="2" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="134" r="4" fill="#1e293b"/>
+  <circle cx="84" cy="134" r="4" fill="#1e293b"/>
+  <circle cx="106" cy="134" r="4" fill="#1e293b"/>
+  <circle cx="128" cy="134" r="4" fill="#1e293b"/>
+  <!-- Ocean waves -->
+  <path d="M16 148 Q42 138 68 148 Q94 158 120 148 Q146 138 184 148 L184 176 L16 176 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

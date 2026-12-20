@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Seabed & coral cave crevice -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#80deea"/>
+  <path d="M 110 166 C 110 92 156 54 188 84 L 188 166 Z" fill="#78909c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="34" cy="44" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="48" cy="30" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Dorsal fin along eel back -->
+  <path d="M 64 76 C 84 62 114 70 142 98 C 148 118 134 136 112 132 Z" fill="#aed581" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sinuous lime-green moray eel body emerging from rock cave -->
+  <path d="M 150 154 C 122 154 108 136 96 118 C 84 100 66 96 52 94 L 56 76 C 86 78 106 94 122 118 C 134 134 150 134 166 134 Z" fill="#7cb342" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Mottled spots on eel -->
+  <circle cx="96" cy="96" r="4" fill="#558b2f"/>
+  <circle cx="114" cy="116" r="4.5" fill="#558b2f"/>
+  <circle cx="136" cy="138" r="4" fill="#558b2f"/>
+  <!-- Fierce open jaws lined with sharp needle teeth! -->
+  <path d="M 64 76 C 46 68 24 72 20 82 L 50 92 Z" fill="#7cb342" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 60 98 C 44 114 24 114 22 104 L 52 92 Z" fill="#7cb342" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sharp white needle teeth -->
+  <polygon points="24,83 28,90 32,85" fill="#ffffff"/>
+  <polygon points="34,86 38,93 42,88" fill="#ffffff"/>
+  <polygon points="26,102 30,95 34,100" fill="#ffffff"/>
+  <polygon points="36,99 40,92 44,97" fill="#ffffff"/>
+  <!-- Bright yellow eye -->
+  <circle cx="48" cy="78" r="5.5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="47" cy="78" r="2.2" fill="#3b2f4a"/>
+</svg>

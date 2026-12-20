@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+  <!-- Forest ground -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#c5e1a5"/>
+  <!-- Leaves -->
+  <path d="M 18 154 C 12 138 24 128 32 142 C 36 128 48 136 40 154 Z" fill="#81c784" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Underbelly and legs -->
+  <ellipse cx="96" cy="126" rx="34" ry="18" fill="#f5e1c0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 68 128 L 62 154 L 54 156 M 62 154 L 64 158 M 62 154 L 70 157" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 128 L 62 154" fill="none" stroke="#d7a86e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 114 128 L 116 154 L 108 156 M 116 154 L 118 158 M 116 154 L 124 157" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 128 L 116 154" fill="none" stroke="#d7a86e" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Long curved scaly tail -->
+  <path d="M 122 104 C 156 108 182 130 174 152 C 166 164 142 154 122 134 Z" fill="#a16a3e" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hunched scaly back carapace -->
+  <path d="M 52 106 C 54 64 114 58 134 102 C 138 114 130 124 118 124 L 62 122 Z" fill="#8d5832" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Overlapping diamond/teardrop keratin scales -->
+  <path d="M 66 84 L 78 96 L 90 84 L 78 74 Z" fill="#c68642" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 90 82 L 102 94 L 114 82 L 102 72 Z" fill="#b07034" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 58 100 L 70 112 L 82 100 L 70 90 Z" fill="#b07034" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 80 100 L 92 112 L 104 100 L 92 90 Z" fill="#c68642" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 102 98 L 114 110 L 126 98 L 114 88 Z" fill="#c68642" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 70 112 L 82 122 L 94 112 L 82 104 Z" fill="#d79955" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 94 112 L 106 122 L 118 112 L 106 104 Z" fill="#b07034" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 134 116 L 146 124 L 154 116 L 144 108 Z" fill="#c68642" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 148 130 L 160 138 L 168 130 L 158 122 Z" fill="#b07034" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Pointed snout & head -->
+  <path d="M 56 100 C 42 98 28 114 24 128 C 24 134 32 136 44 130 L 64 122 Z" fill="#f5e1c0" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 56 100 C 46 98 38 104 38 112 L 58 114 Z" fill="#a16a3e" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="44" cy="116" r="3" fill="#3b2f4a"/>
+  <circle cx="26" cy="128" r="2.5" fill="#3b2f4a"/>
+</svg>

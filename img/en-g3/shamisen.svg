@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdfa"/>
+  <!-- Japanese Shamisen -->
+  <ellipse cx="96" cy="174" rx="52" ry="8" fill="#ccfbf1"/>
+  <!-- Rounded-square skin-covered resonator body -->
+  <path d="M 42 118 Q 70 110 96 118 Q 104 144 96 168 Q 70 176 42 168 Q 34 144 42 118 Z" fill="#fefce8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red/terracotta half-moon protective guard (bachigawa) -->
+  <path d="M 60 128 Q 76 122 86 132 L 74 152 Q 60 144 60 128 Z" fill="#e11d48" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tailpiece cord (neo) -->
+  <rect x="46" y="156" width="12" height="8" rx="2" transform="rotate(-40 52 160)" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slender fretless neck angled diagonally up-right -->
+  <polygon points="78,125 87,134 152,52 143,43" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide rectangular curved pegbox (tenjin) -->
+  <path d="M 143 43 L 152 52 L 168 38 Q 174 28 164 24 Q 154 22 143 43 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Three long ivory tuning pegs (itomaki) -->
+  <line x1="150" y1="36" x2="136" y2="24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="23" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="158" y1="42" x2="172" y2="54" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="173" cy="55" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="162" y1="32" x2="175" y2="20" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="176" cy="19" r="3.5" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bridge (koma) & 3 strings -->
+  <rect x="56" y="146" width="10" height="4" rx="1" transform="rotate(-40 61 148)" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="154" x2="146" y2="44" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="157" x2="149" y2="47" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="160" x2="152" y2="50" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large triangular bachi plectrum beside it -->
+  <polygon points="122,156 164,122 172,152" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="122,156 134,146 138,154" fill="#d97706" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

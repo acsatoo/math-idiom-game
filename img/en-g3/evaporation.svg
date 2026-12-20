@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+  <!-- Warm glowing sun -->
+  <circle cx="150" cy="48" r="20" fill="#fde047" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="120" y1="48" x2="112" y2="48" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="68" x2="120" y2="76" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="150" y1="76" x2="150" y2="84" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="170" y1="68" x2="176" y2="74" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="150" y1="20" x2="150" y2="14" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Shallow basin / lake of blue water -->
+  <ellipse cx="100" cy="152" rx="70" ry="20" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="100" cy="148" rx="54" ry="12" fill="#7dd3fc"/>
+  <path d="M 62 150 Q 82 154 102 150" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wavy rising water vapor arrows -->
+  <path d="M 56 128 Q 48 110 58 94 Q 68 78 58 60" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="50,68 58,56 66,68" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 126 Q 88 106 98 88 Q 108 70 98 50" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="90,58 98,46 106,58" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 128 Q 126 112 136 96 Q 144 82 136 68" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="128,76 136,64 144,76" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny evaporating vapor particles -->
+  <circle cx="76" cy="96" r="3.5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <circle cx="116" cy="108" r="3.5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+</svg>

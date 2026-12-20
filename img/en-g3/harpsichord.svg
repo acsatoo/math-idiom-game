@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf2f8"/>
+  <!-- Baroque Harpsichord -->
+  <ellipse cx="102" cy="176" rx="68" ry="8" fill="#fbcfe8"/>
+  <!-- Slender turned wooden legs -->
+  <rect x="38" y="138" width="8" height="34" rx="2" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="138" width="8" height="34" rx="2" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="120" width="8" height="50" rx="2" fill="#78350f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Propped open lid (rich crimson & gold Baroque interior) -->
+  <polygon points="36,106 164,66 154,32 52,58" fill="#be123c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="46,98 154,64 148,40 58,62" fill="#e11d48" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lid prop stick -->
+  <line x1="148" y1="68" x2="142" y2="100" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Soundboard interior & gilded rim -->
+  <path d="M 34 114 L 166 86 Q 174 102 152 108 Q 124 114 108 124 L 34 124 Z" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Diagonal brass harp strings inside -->
+  <line x1="46" y1="118" x2="148" y2="94" stroke="#d97706" stroke-width="1.5"/>
+  <line x1="56" y1="118" x2="152" y2="98" stroke="#d97706" stroke-width="1.5"/>
+  <line x1="68" y1="118" x2="154" y2="102" stroke="#d97706" stroke-width="1.5"/>
+  <!-- Main wing-shaped outer case -->
+  <path d="M 32 122 L 108 122 Q 122 114 148 108 Q 172 104 170 90 L 170 112 Q 170 124 146 130 L 108 142 L 32 142 Z" fill="#0f766e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gilded trim line along case -->
+  <line x1="36" y1="136" x2="104" y2="136" stroke="#fbbf24" stroke-width="2"/>
+  <!-- Baroque inverted keyboard (black naturals, white sharps!) -->
+  <rect x="38" y="124" width="66" height="16" rx="2" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="47.2" y1="126" x2="47.2" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="52.4" y1="126" x2="52.4" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="57.6" y1="126" x2="57.6" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="62.8" y1="126" x2="62.8" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="68.0" y1="126" x2="68.0" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="73.2" y1="126" x2="73.2" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="78.4" y1="126" x2="78.4" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="83.6" y1="126" x2="83.6" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="88.8" y1="126" x2="88.8" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="94.0" y1="126" x2="94.0" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="99.2" y1="126" x2="99.2" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="45" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="50" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="60" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="66" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="71" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="82" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="87" y="126" width="3.5" height="8" fill="#ffffff"/>
+  <rect x="97" y="126" width="3.5" height="8" fill="#ffffff"/>
+</svg>

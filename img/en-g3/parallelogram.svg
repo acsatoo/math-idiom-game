@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef6e4"/>
+  <ellipse cx="100" cy="166" rx="64" ry="8" fill="#ebd9b4"/>
+  <polygon points="64.0,58.0 168.0,58.0 136.0,138.0 32.0,138.0" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="69,66 155,66 129,130 43,130" fill="#72efdd" opacity="0.32"/>
+  <line x1="64" y1="58" x2="64" y2="138" stroke="#3b2f4a" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <polyline points="64,126 76,126 76,138" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="110,52 117,58 110,64" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="118,52 125,58 118,64" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="78,132 85,138 78,144" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="86,132 93,138 86,144" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="42,102 48,96 54,102" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="146,102 152,96 158,102" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="58" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="168" cy="58" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="138" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="138" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

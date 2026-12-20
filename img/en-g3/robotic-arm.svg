@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff1e6"/>
+  <!-- Floor shadow -->
+  <ellipse cx="90" cy="172" rx="54" ry="8" fill="#ffd8be"/>
+
+  <!-- Heavy pedestal base -->
+  <rect x="40" y="152" width="76" height="18" rx="5" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M52 152 L60 132 L96 132 L104 152 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Lower boom arm -->
+  <path d="M70 132 L46 78 L62 72 L88 128 Z" fill="#ff7b54" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Base shoulder pivot -->
+  <circle cx="78" cy="132" r="14" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="78" cy="132" r="5" fill="#3b2f4a"/>
+
+  <!-- Upper forearm -->
+  <path d="M54 66 L122 50 L126 66 L58 84 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Elbow pivot -->
+  <circle cx="56" cy="74" r="13" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="56" cy="74" r="5" fill="#3b2f4a"/>
+
+  <!-- Wrist housing -->
+  <circle cx="126" cy="58" r="11" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="126" cy="58" r="4" fill="#3b2f4a"/>
+
+  <!-- Two-finger mechanical claw gripper -->
+  <path d="M134 50 L156 44 L164 56 L154 60 L148 52 L134 56 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M134 64 L156 74 L164 64 L154 60 L148 68 L134 60 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Glowing cyan cube held by gripper -->
+  <rect x="150" y="76" width="24" height="24" rx="4" transform="rotate(-12 162 88)" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="156" y1="84" x2="168" y2="82" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

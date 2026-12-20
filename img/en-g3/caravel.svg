@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+  <!-- Masts -->
+  <line x1="68" y1="126" x2="68" y2="38" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="122" y1="124" x2="122" y2="48" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slanted lateen yards & iconic triangular lateen sails -->
+  <line x1="40" y1="86" x2="102" y2="36" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 86 L102 36 Q96 84 82 110 Z" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="92" x2="152" y2="50" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 92 L152 50 Q148 88 134 112 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red pennant -->
+  <polygon points="68,38 84,42 68,46" fill="#dc2626" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved caravel wooden hull & raised stern -->
+  <path d="M28 124 Q82 128 134 118 L164 106 L156 150 L44 150 Q30 140 28 124 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 136 L158 132" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <!-- Waves -->
+  <path d="M16 150 Q46 140 76 150 Q106 160 136 150 Q160 142 184 150 L184 176 L16 176 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

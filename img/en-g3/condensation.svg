@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#c7f3f8"/>
+  <!-- Chilled glass filled with ice water -->
+  <polygon points="58,52 142,52 132,164 68,164" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="62,74 138,74 130,160 70,160" fill="#7dd3fc"/>
+  <ellipse cx="100" cy="74" rx="38" ry="6" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Ice cubes floating in glass -->
+  <rect x="74" y="66" width="20" height="18" rx="4" transform="rotate(-14 84 75)" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="102" y="64" width="20" height="18" rx="4" transform="rotate(12 112 73)" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Plump condensation droplets beaded on outside of cold glass -->
+  <path d="M 80 94 C 85 102 85 108 80 108 C 75 108 75 102 80 94 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 116 96 C 121 104 121 110 116 110 C 111 110 111 104 116 96 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 98 118 C 104 127 104 134 98 134 C 92 134 92 127 98 118 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M 78 136 C 83 144 83 150 78 150 C 73 150 73 144 78 136 Z" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="122" cy="134" r="4" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="88" cy="150" r="3" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Warm humid air swirls turning into droplets on the outside -->
+  <path d="M 32 96 Q 44 92 54 102" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M 168 106 Q 156 102 146 112" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <!-- Snowflake symbol indicating cold glass -->
+  <path d="M 156 54 L 156 70 M 148 62 L 164 62 M 150 56 L 162 68 M 162 56 L 150 68" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

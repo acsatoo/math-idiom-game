@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f7fee7"/>
+  <ellipse cx="100" cy="174" rx="60" ry="9" fill="#e0f2bd"/>
+  <!-- Stepped pale cream limestone block -->
+  <path d="M 38 156 L 38 92 L 54 66 L 138 56 L 164 82 L 164 152 L 128 166 L 44 164 Z" fill="#fefce8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side face shading -->
+  <polygon points="138,56 164,82 164,152 128,166 130,96" fill="#ecfccb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top face -->
+  <polygon points="54,66 138,56 130,96 38,92" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Horizontal limestone bedding seams -->
+  <path d="M 38 118 Q 84 122 130 116 L 164 106" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 40 142 Q 86 146 129 140 L 164 130" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Embedded marine spiral fossil (ammonite) -->
+  <circle cx="78" cy="128" r="14" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.8"/>
+  <path d="M 78 128 C 78 124 84 124 84 128 C 84 134 74 136 72 128 C 70 120 82 116 88 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Embedded ribbed scallop shell fossil -->
+  <path d="M 102 106 C 102 94 120 94 120 106 L 111 112 Z" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="111" y1="112" x2="106" y2="99" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="111" y1="112" x2="116" y2="99" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Chalky speckles -->
+  <circle cx="56" cy="106" r="2.2" fill="#a3a3a3"/>
+  <circle cx="144" cy="122" r="2.2" fill="#a3a3a3"/>
+  <circle cx="104" cy="152" r="2.2" fill="#a3a3a3"/>
+</svg>

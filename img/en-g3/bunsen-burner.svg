@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+  <!-- Surface shadow -->
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#ffe0b2"/>
+
+  <!-- Curved teal rubber gas supply hose -->
+  <path d="M126 150 Q168 150 174 172" fill="none" stroke="#2ec4b6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M126 150 Q168 150 174 172" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Gas intake nozzle -->
+  <rect x="110" y="144" width="24" height="10" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Heavy circular pedestal base -->
+  <path d="M62 168 Q62 152 100 152 Q138 152 138 168 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="56" y="164" width="88" height="10" rx="4" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5"/>
+
+  <!-- Brass air-collar sleeve with vent hole -->
+  <rect x="86" y="132" width="28" height="22" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="143" r="4.5" fill="#3b2f4a"/>
+
+  <!-- Tall metallic burner barrel tube -->
+  <rect x="90" y="76" width="20" height="58" rx="3" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Top nozzle rim -->
+  <rect x="87" y="72" width="26" height="8" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Roaring outer yellow-orange flame -->
+  <path d="M88 72 Q76 52 100 22 Q124 52 112 72 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hot inner blue cone flame -->
+  <path d="M93 72 Q88 58 100 40 Q112 58 107 72 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

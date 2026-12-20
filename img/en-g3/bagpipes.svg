@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfdf5"/>
+  <!-- Scottish Bagpipes -->
+  <ellipse cx="104" cy="175" rx="46" ry="8" fill="#a7f3d0"/>
+  <!-- Three tall drone pipes fanning up-left -->
+  <!-- Bass drone (tallest) -->
+  <polygon points="74,98 81,102 64,28 54,30" fill="#451a03" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="59" cy="29" rx="7" ry="4" transform="rotate(-14 59 29)" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="61" y="54" width="10" height="5" transform="rotate(-14 66 56)" fill="#fde68a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tenor drone 1 -->
+  <polygon points="86,98 92,101 86,38 78,40" fill="#451a03" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="39" rx="6" ry="3.5" transform="rotate(-7 82 39)" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="64" width="9" height="4.5" transform="rotate(-7 84 66)" fill="#fde68a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tenor drone 2 -->
+  <polygon points="98,99 104,100 108,42 100,41" fill="#451a03" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="104" cy="41.5" rx="6" ry="3.5" transform="rotate(6 104 41.5)" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="99" y="66" width="9" height="4.5" transform="rotate(6 103 68)" fill="#fde68a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red silk cords connecting drones -->
+  <path d="M 64 56 Q 74 68 83 66 Q 94 70 103 68" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <!-- Blowpipe pointing up-right -->
+  <polygon points="116,104 123,110 156,74 150,68" fill="#451a03" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="148" y="66" width="9" height="6" rx="2" transform="rotate(-45 152 69)" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chanter pointing down-right -->
+  <polygon points="118,128 126,124 148,168 136,172" fill="#451a03" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="170" rx="7" ry="3.5" transform="rotate(-22 142 170)" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="127" cy="136" r="1.8" fill="#fde68a"/>
+  <circle cx="131" cy="144" r="1.8" fill="#fde68a"/>
+  <circle cx="135" cy="152" r="1.8" fill="#fde68a"/>
+  <!-- Tartan air bag in center -->
+  <path d="M 68 96 Q 112 88 128 112 Q 134 140 104 156 Q 70 166 56 138 Q 48 112 68 96 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tartan green & yellow stripes clipped visually inside bag -->
+  <path d="M 66 112 L 122 112 M 60 132 L 122 132" stroke="#15803d" stroke-width="7" opacity="0.85"/>
+  <path d="M 80 96 L 80 156 M 104 96 L 104 152" stroke="#1e3a8a" stroke-width="6" opacity="0.7"/>
+  <path d="M 62 122 L 124 122 M 92 94 L 92 156" stroke="#fde047" stroke-width="2"/>
+  <path d="M 68 96 Q 112 88 128 112 Q 134 140 104 156 Q 70 166 56 138 Q 48 112 68 96 Z" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

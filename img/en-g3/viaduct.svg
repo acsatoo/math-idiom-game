@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Distant sky clouds -->
+    <ellipse cx="48" cy="36" rx="20" ry="9" fill="#ffffff"/>
+    <ellipse cx="152" cy="32" rx="24" ry="10" fill="#ffffff"/>
+    <!-- Steep valley hills left and right -->
+    <path d="M0 94 Q42 96 68 152 Q86 184 100 184 Q114 184 132 152 Q158 96 200 94 L200 200 L0 200 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Valley river at bottom -->
+    <path d="M76 200 Q92 174 100 166 Q108 174 124 200 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="94" y1="184" x2="106" y2="184" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Tall stone viaduct piers and arches -->
+  <path d="M12 72 H188 V108 H172 V142 H154 V102 A12 12 0 0 0 130 102 V164 H112 V102 A12 12 0 0 0 88 102 V164 H70 V102 A12 12 0 0 0 46 102 V142 H28 V108 H12 Z" fill="#e9b872" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper stone parapet & deck -->
+  <rect x="8" y="60" width="184" height="14" rx="3" fill="#d99b52" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="14" y1="67" x2="186" y2="67" stroke="#f4cb89" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny train crossing viaduct deck -->
+  <rect x="64" y="46" width="28" height="14" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="48" width="24" height="12" rx="2" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="48" width="24" height="12" rx="2" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="40" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="80" cy="34" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

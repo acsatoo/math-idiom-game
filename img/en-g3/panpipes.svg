@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdf4"/>
+  <!-- Andean Panpipes -->
+  <ellipse cx="96" cy="178" rx="58" ry="7" fill="#bbf7d0"/>
+  <!-- Graduated bamboo reeds -->
+  <rect x="36.0" y="38" width="12.5" height="134.0" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="42.2" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="50.5" y="38" width="12.5" height="124.5" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56.8" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="65.0" y="38" width="12.5" height="115.0" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="71.2" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="79.5" y="38" width="12.5" height="105.5" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="85.8" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94.0" y="38" width="12.5" height="96.0" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100.2" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108.5" y="38" width="12.5" height="86.5" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="114.8" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="123.0" y="38" width="12.5" height="77.0" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="129.2" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="137.5" y="38" width="12.5" height="67.5" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="143.8" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="152.0" y="38" width="12.5" height="58.0" rx="4" fill="#facc15" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="158.2" cy="38" rx="6" ry="3" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colorful woven Andean binding strap across pipes -->
+  <polygon points="32,64 166,54 166,74 32,84" fill="#dc2626" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="34" y1="74" x2="164" y2="64" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <line x1="34" y1="68" x2="164" y2="58" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Lower bamboo binding cord -->
+  <path d="M 33 108 L 122 100" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+</svg>

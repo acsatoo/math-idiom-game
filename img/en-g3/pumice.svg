@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fffbeb"/>
+  <!-- Water basin showing pumice floats! -->
+  <path d="M 28 124 Q 46 116 64 124 T 100 124 T 136 124 T 172 124 L 172 160 C 172 168 164 174 154 174 L 46 174 C 36 174 28 168 28 160 Z" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Submerged bottom shadow of floating rock -->
+  <path d="M 52 126 C 56 144 76 150 102 148 C 126 146 144 138 148 124 Z" fill="#bae6fd" opacity="0.7"/>
+  <!-- Floating porous volcanic pumice rock -->
+  <path d="M 46 114 C 42 84 62 52 98 48 C 134 44 158 70 156 104 C 154 122 142 132 124 134 C 98 136 74 136 56 128 C 48 124 47 120 46 114 Z" fill="#f3e5d0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shading along lower edge -->
+  <path d="M 54 118 C 72 128 118 128 146 114 C 144 124 134 130 118 132 C 92 134 66 132 54 118 Z" fill="#dcc5a4"/>
+  <!-- Vesicular gas-bubble pores -->
+  <circle cx="76" cy="76" r="6" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="106" cy="66" r="7" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="132" cy="84" r="5.5" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="92" cy="96" r="8" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="64" cy="104" r="5" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="122" cy="108" r="6" fill="#a89076" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="88" cy="68" r="3" fill="#a89076"/>
+  <circle cx="116" cy="88" r="3.5" fill="#a89076"/>
+  <circle cx="104" cy="116" r="3.5" fill="#a89076"/>
+  <circle cx="140" cy="100" r="2.8" fill="#a89076"/>
+  <!-- Water surface ripples & rising bubbles -->
+  <path d="M 32 126 Q 48 132 66 128 M 134 128 Q 152 132 168 126" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="148" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="146" cy="146" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

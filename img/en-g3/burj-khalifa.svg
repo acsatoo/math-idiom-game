@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <g clip-path="url(#c)">
+    <circle cx="44" cy="40" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 62 Q144 50 158 58 Q170 48 182 62 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 166 L200 166 L200 200 L0 200 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="26" y="144" width="24" height="22" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="150" y="148" width="24" height="18" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Tall needle spire -->
+  <line x1="100" y1="14" x2="100" y2="38" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stepped setbacks of Burj Khalifa -->
+  <polygon points="96,38 104,38 106,68 94,68" fill="#93c5fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="90,68 110,68 114,96 86,96" fill="#60a5fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="82,96 118,96 124,126 76,126" fill="#93c5fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="72,126 128,126 136,154 64,154" fill="#60a5fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60,154 140,154 146,166 54,166" fill="#93c5fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central vertical glass rib -->
+  <line x1="100" y1="38" x2="100" y2="166" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="88" y1="112" x2="88" y2="166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="112" x2="112" y2="166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

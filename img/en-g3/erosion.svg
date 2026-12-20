@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fefce8"/>
+  <!-- Layered canyon hills being carved by flowing river -->
+  <path d="M 24 102 L 24 64 Q 60 54 92 78 L 76 110 L 24 114 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 24 84 Q 56 76 84 94" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 176 98 L 176 58 Q 144 50 112 74 L 128 110 L 176 114 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 176 80 Q 146 72 120 92" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+  <!-- Winding rushing blue river carving through the valley -->
+  <path d="M 88 76 L 114 76 C 122 104 148 122 172 168 L 28 168 C 52 122 78 104 88 76 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Eroded riverbank soil ledges -->
+  <path d="M 24 114 L 74 112 C 60 134 42 150 28 168 L 24 168 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 176 114 L 128 112 C 142 134 158 150 172 168 L 176 168 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Downstream flow arrows showing transport of soil/pebbles -->
+  <path d="M 100 84 Q 96 108 86 132" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="80,124 85,134 94,128" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 92 Q 116 114 126 138" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="118,134 127,140 131,130" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pebbles & sediment grains swept downstream by river -->
+  <circle cx="72" cy="148" r="5" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="104" cy="154" r="6" fill="#92400e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="134" cy="152" r="4.5" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="92" cy="142" r="3" fill="#fde047"/>
+</svg>

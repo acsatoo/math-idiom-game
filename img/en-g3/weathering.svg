@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdf4"/>
+  <ellipse cx="100" cy="174" rx="64" ry="8" fill="#cdeed8"/>
+  <!-- Large boulder cracking apart in place from frost/roots/rain -->
+  <!-- Left rock half -->
+  <path d="M 38 160 L 34 114 L 54 78 L 90 74 L 96 106 L 86 134 L 94 162 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Right rock half wedged apart -->
+  <path d="M 106 162 L 100 134 L 112 104 L 106 74 L 144 82 L 164 118 L 158 162 Z" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Ice/water wedge prying open the crack (freeze-thaw weathering) -->
+  <polygon points="88,74 108,74 102,126" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Plant sprout & roots prying into crack (biological weathering) -->
+  <path d="M 98 118 Q 92 140 84 152 M 100 122 Q 108 142 114 154" fill="none" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 98 76 Q 98 56 84 48 Q 98 46 102 64 Q 106 46 120 48 Q 104 58 102 76" fill="#22c55e" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Wind swirl & rain hitting rock -->
+  <path d="M 28 52 L 56 52 C 62 52 62 42 54 42" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 152 46 C 156 53 156 57 152 57 C 148 57 148 53 152 46 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M 166 60 C 170 67 170 71 166 71 C 162 71 162 67 166 60 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+  <!-- Crumbled rock fragments right beside base -->
+  <polygon points="48,168 58,154 70,166" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.8" stroke-linejoin="round"/>
+  <polygon points="136,166 146,154 156,168" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfdf5"/>
+  <!-- Front iron stirrup -->
+  <path d="M148 40 C166 34 176 46 164 58" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved steel bow prod -->
+  <path d="M84 36 Q128 48 158 118" fill="none" stroke="#3b2f4a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M84 36 Q128 48 158 118" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Taut drawn bowstring -->
+  <polyline points="84,36 74,118 158,118" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden stock / tiller (angled bottom-left to top-right) -->
+  <polygon points="28,158 140,46 150,56 54,154 38,166" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 156 L58 170 L66 160" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trigger lever -->
+  <path d="M68 134 L78 150" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brass latch nut -->
+  <circle cx="76" cy="118" r="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Loaded crossbow bolt -->
+  <line x1="78" y1="116" x2="158" y2="36" stroke="#3b2f4a" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="154,32 170,26 162,42" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74,116 86,104 82,118" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

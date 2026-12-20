@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Sandy beach floor -->
+  <path d="M 0 150 Q 50 142 100 150 Q 150 158 200 150 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#ffe0b2"/>
+  <circle cx="34" cy="44" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="164" cy="40" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Borrowed spiral snail shell on back! -->
+  <path d="M 92 126 C 84 82 114 48 152 58 C 176 64 182 90 168 110 C 154 130 124 142 96 138 Z" fill="#ffca28" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 120 60 C 122 86 124 114 116 134" fill="none" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 142 58 C 148 80 148 106 138 126" fill="none" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 162 72 C 166 86 164 100 158 114" fill="none" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>
+  <!-- Shell aperture rim -->
+  <ellipse cx="96" cy="110" rx="18" ry="26" transform="rotate(-12 96 110)" fill="#fff8e1" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Walking legs emerging from shell -->
+  <path d="M 78 122 L 54 134 L 46 154" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 122 L 54 134 L 46 154" fill="none" stroke="#ff6f61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 68 142 L 64 162" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 68 142 L 64 162" fill="none" stroke="#ff6f61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 132 L 88 148 L 86 164" fill="none" stroke="#3b2f4a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 132 L 88 148 L 86 164" fill="none" stroke="#ff6f61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crab head & eye stalks peeking out -->
+  <ellipse cx="88" cy="114" rx="18" ry="14" fill="#ff6f61" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="80" y1="102" x2="74" y2="84" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="94" y1="102" x2="96" y2="84" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="74" cy="82" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="96" cy="82" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="74" cy="82" r="2.5" fill="#3b2f4a"/>
+  <circle cx="96" cy="82" r="2.5" fill="#3b2f4a"/>
+  <!-- Big asymmetrical front pincer claw! -->
+  <path d="M 72 116 C 54 114 40 100 44 86 C 50 80 60 88 60 98 C 64 90 72 90 74 100 C 76 110 74 116 72 116 Z" fill="#ff5252" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

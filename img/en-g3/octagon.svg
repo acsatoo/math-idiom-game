@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <ellipse cx="100" cy="174" rx="54" ry="8" fill="#dfd6f7"/>
+  <polygon points="100.0,30.0 146.7,49.3 166.0,96.0 146.7,142.7 100.0,162.0 53.3,142.7 34.0,96.0 53.3,49.3" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100.0,51.1 131.7,64.3 144.9,96.0 131.7,127.7 100.0,140.9 68.3,127.7 55.1,96.0 68.3,64.3" fill="#ccb0f5" stroke="#ccb0f5" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="100" y1="96" x2="100.0" y2="30.0" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="146.7" y2="49.3" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="166.0" y2="96.0" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="146.7" y2="142.7" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="100.0" y2="162.0" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="53.3" y2="142.7" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="34.0" y2="96.0" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="53.3" y2="49.3" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="4 5" opacity="0.45" stroke-linecap="round"/>
+  <polygon points="100.0,30.0 146.7,49.3 166.0,96.0 146.7,142.7 100.0,162.0 53.3,142.7 34.0,96.0 53.3,49.3" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="124.9" y1="36.0" x2="121.8" y2="43.4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="160.0" y1="71.1" x2="152.6" y2="74.2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="160.0" y1="120.9" x2="152.6" y2="117.8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="124.9" y1="156.0" x2="121.8" y2="148.6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="75.1" y1="156.0" x2="78.2" y2="148.6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="40.0" y1="120.9" x2="47.4" y2="117.8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="40.0" y1="71.1" x2="47.4" y2="74.2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="75.1" y1="36.0" x2="78.2" y2="43.4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="100.0" cy="30.0" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146.7" cy="49.3" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="166.0" cy="96.0" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146.7" cy="142.7" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100.0" cy="162.0" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53.3" cy="142.7" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34.0" cy="96.0" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53.3" cy="49.3" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+  <!-- Exhaust plumes & clouds -->
+  <ellipse cx="76" cy="168" rx="22" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  <ellipse cx="124" cy="168" rx="22" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  <polygon points="62,144 82,144 72,172" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="118,144 138,144 128,172" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="88,148 112,148 100,178" fill="#ff5400" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Large rust-orange external fuel tank -->
+  <path d="M82 50 Q100 18 118 50 L118 138 L82 138 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Two side solid rocket boosters -->
+  <path d="M62 68 L72 48 L82 68 L82 144 L62 144 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M118 68 L128 48 L138 68 L138 144 L118 144 Z" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Delta-winged space shuttle orbiter in front -->
+  <path d="M100 58 L142 132 L114 138 L100 132 L86 138 L58 132 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Orbiter fuselage -->
+  <path d="M88 74 Q100 44 112 74 L114 138 L86 138 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Black thermal nose cone -->
+  <path d="M92 60 Q100 44 108 60 Z" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Cockpit windshield -->
+  <path d="M92 68 L108 68 L106 76 L94 76 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Vertical tail fin -->
+  <line x1="100" y1="104" x2="100" y2="140" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- 3 Main engine nozzles -->
+  <rect x="88" y="138" width="8" height="10" rx="2" fill="#475569" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="104" y="138" width="8" height="10" rx="2" fill="#475569" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

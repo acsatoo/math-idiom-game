@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <!-- Soft sky clouds -->
+  <path d="M26 52 Q36 40 50 46 Q62 36 74 48 L24 52 Z" fill="#ffffff"/>
+  <path d="M134 156 Q146 144 158 150 Q170 142 178 156 Z" fill="#ffffff"/>
+
+  <!-- Landing skids -->
+  <path d="M74 114 L64 146 L52 146 M126 114 L136 146 L148 146" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="146" x2="86" y2="146" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="114" y1="146" x2="140" y2="146" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- 4 Rotor arms -->
+  <line x1="76" y1="98" x2="40" y2="78" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+  <line x1="76" y1="98" x2="40" y2="78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="124" y1="98" x2="160" y2="78" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+  <line x1="124" y1="98" x2="160" y2="78" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Spinning rotor discs -->
+  <ellipse cx="40" cy="68" rx="28" ry="7" fill="#a5f3fc" fill-opacity="0.7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="160" cy="68" rx="28" ry="7" fill="#a5f3fc" fill-opacity="0.7" stroke="#3b2f4a" stroke-width="2.5"/>
+  <ellipse cx="64" cy="54" rx="20" ry="5" fill="#a5f3fc" fill-opacity="0.6" stroke="#3b2f4a" stroke-width="2"/>
+  <ellipse cx="136" cy="54" rx="20" ry="5" fill="#a5f3fc" fill-opacity="0.6" stroke="#3b2f4a" stroke-width="2"/>
+
+  <!-- Motor pods -->
+  <rect x="34" y="70" width="12" height="14" rx="4" fill="#ff7b54" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="154" y="70" width="12" height="14" rx="4" fill="#ff7b54" stroke="#3b2f4a" stroke-width="3"/>
+
+  <!-- Main drone fuselage -->
+  <path d="M68 92 Q100 76 132 92 L136 108 Q100 118 64 108 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 90 Q100 80 126 90 L122 98 Q100 94 78 98 Z" fill="#ff7b54" stroke="#3b2f4a" stroke-width="2.5"/>
+
+  <!-- Gimbal camera -->
+  <rect x="90" y="112" width="20" height="20" rx="6" fill="#334155" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="100" cy="122" r="6" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="98" cy="120" r="2" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+  <!-- Deep water band & bubbles -->
+  <path d="M 0 152 Q 50 144 100 152 Q 150 160 200 152 L 200 172 Q 200 200 172 200 L 28 200 Q 0 200 0 172 Z" fill="#81d4fa"/>
+  <circle cx="38" cy="48" r="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="164" cy="44" r="4.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Widely separated dorsal & anal fins + forked tail -->
+  <polygon points="88,88 102,64 110,88" fill="#607d8b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="128,88 142,68 146,90" fill="#607d8b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="126,112 140,132 144,110" fill="#78909c" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="154,100 184,74 174,100 184,126" fill="#546e7a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sleek torpedo silver-blue body -->
+  <path d="M 16 102 C 36 86 112 84 162 96 L 162 104 C 112 118 40 120 16 108 Z" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Blue-gray upper back & dark chevron bars -->
+  <path d="M 26 98 C 52 88 112 86 158 96 C 112 98 58 98 26 98 Z" fill="#546e7a"/>
+  <path d="M 74 92 L 70 104 M 88 90 L 84 104 M 102 90 L 98 104 M 116 90 L 112 104 M 130 92 L 126 104" fill="none" stroke="#455a64" stroke-width="3" stroke-linecap="round"/>
+  <!-- Protruding lower jaw with wicked fangs! -->
+  <path d="M 18 104 L 46 104" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="22,104 25,110 28,104" fill="#ffffff"/>
+  <polygon points="30,104 33,110 36,104" fill="#ffffff"/>
+  <!-- Gill curve & fierce yellow eye -->
+  <path d="M 56 92 Q 62 102 56 112" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="44" cy="96" r="4.5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="43" cy="96" r="2" fill="#3b2f4a"/>
+</svg>

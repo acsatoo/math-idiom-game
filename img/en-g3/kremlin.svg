@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <path d="M0 162 L200 162 L200 200 L0 200 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Kremlin Wall -->
+    <rect x="0" y="114" width="200" height="48" fill="#e05a47" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Swallowtail battlements -->
+    <path d="M8 114 V104 L14 108 L20 104 V114 M32 114 V104 L38 108 L44 104 V114 M156 114 V104 L162 108 L168 104 V114 M180 114 V104 L186 108 L192 104 V114" fill="#e05a47" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Golden domes behind wall -->
+  <rect x="34" y="92" width="24" height="22" fill="#f8fafc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 92 C36 78 46 72 46 72 C46 72 56 78 54 92 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="92" width="24" height="22" fill="#f8fafc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 92 C144 78 154 72 154 72 C154 72 164 78 162 92 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spasskaya Tower -->
+  <rect x="78" y="84" width="44" height="78" fill="#e05a47" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 162 V136 Q100 124 110 136 V162 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White stone clock tier -->
+  <rect x="82" y="64" width="36" height="22" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="75" r="7" fill="#3b2f4a"/>
+  <circle cx="100" cy="75" r="5" fill="#ffd166"/>
+  <!-- Green pyramidal tent roof & star -->
+  <polygon points="80,64 100,26 120,64" fill="#40916c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="16" x2="100" y2="26" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,12 103,18 109,18 104,22 106,27 100,24 94,27 96,22 91,18 97,18" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

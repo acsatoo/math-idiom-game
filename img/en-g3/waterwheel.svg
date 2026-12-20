@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="c"><rect width="200" height="200" rx="28"/></clipPath></defs>
+  <rect width="200" height="200" rx="28" fill="#e6f4ff"/>
+  <g clip-path="url(#c)">
+    <!-- Stone mill wall on left -->
+    <rect x="0" y="46" width="62" height="130" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5"/>
+    <polygon points="0,46 34,20 68,46" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Millrace wooden trough from top -->
+    <rect x="34" y="50" width="64" height="12" rx="2" fill="#c68b59" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Flowing blue river below -->
+    <rect x="0" y="150" width="200" height="50" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5"/>
+    <line x1="12" y1="170" x2="48" y2="170" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="134" y1="174" x2="174" y2="174" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Water pouring onto wheel paddles -->
+  <path d="M96 56 Q116 56 120 76" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+  <!-- Waterwheel rim and spokes -->
+  <circle cx="116" cy="112" r="46" fill="none" stroke="#c68b59" stroke-width="10"/>
+  <circle cx="116" cy="112" r="51" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="116" cy="112" r="41" fill="none" stroke="#3b2f4a" stroke-width="3.5"/>
+  <g transform="translate(116 112)">
+    <line x1="-42" y1="0" x2="42" y2="0" stroke="#8d5524" stroke-width="5"/>
+    <line x1="0" y1="-42" x2="0" y2="42" stroke="#8d5524" stroke-width="5"/>
+    <line x1="-30" y1="-30" x2="30" y2="30" stroke="#8d5524" stroke-width="5"/>
+    <line x1="-30" y1="30" x2="30" y2="-30" stroke="#8d5524" stroke-width="5"/>
+    <!-- Paddles around outer rim -->
+    <rect x="-5" y="-58" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5"/>
+    <rect x="-5" y="48" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5"/>
+    <rect x="48" y="-5" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5"/>
+    <rect x="-58" y="-5" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5"/>
+    <rect x="31" y="-41" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(45 36 -36)"/>
+    <rect x="-41" y="31" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(45 -36 36)"/>
+    <rect x="31" y="31" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(-45 36 36)"/>
+    <rect x="-41" y="-41" width="10" height="10" rx="2" fill="#e9b872" stroke="#3b2f4a" stroke-width="2.5" transform="rotate(-45 -36 -36)"/>
+  </g>
+  <circle cx="116" cy="112" r="11" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Splash droplets -->
+  <circle cx="164" cy="134" r="3.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+  <circle cx="172" cy="122" r="3" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2"/>
+</svg>

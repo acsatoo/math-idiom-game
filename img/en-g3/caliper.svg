@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+  <ellipse cx="100" cy="168" rx="68" ry="8" fill="#dcecf9"/>
+  <path d="M40 42 L48 42 L54 68 L174 68 L174 86 L54 86 L54 146 L40 126 Z" fill="#8ecae6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="126" r="18" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="66" cy="120" r="4.5" fill="#ffffff"/>
+  <path d="M90 42 L98 42 L106 62 L134 62 L134 92 L104 92 L104 126 L90 146 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="70" width="24" height="14" rx="3" fill="#e0f4ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="98" r="7" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="118" y1="98" x2="126" y2="98" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="122" y1="94" x2="122" y2="102" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="62" y1="68" x2="62" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="68" y1="68" x2="68" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="74" y1="68" x2="74" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="80" y1="68" x2="80" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="86" y1="68" x2="86" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="92" y1="68" x2="92" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="98" y1="68" x2="98" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="104" y1="68" x2="104" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="110" y1="68" x2="110" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="116" y1="68" x2="116" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="122" y1="68" x2="122" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="128" y1="68" x2="128" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="134" y1="68" x2="134" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="140" y1="68" x2="140" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="146" y1="68" x2="146" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="152" y1="68" x2="152" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="158" y1="68" x2="158" y2="76" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="164" y1="68" x2="164" y2="73" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="107" y1="84" x2="107" y2="79" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="111" y1="84" x2="111" y2="79" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="115" y1="84" x2="115" y2="79" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="119" y1="84" x2="119" y2="79" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="123" y1="84" x2="123" y2="79" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
