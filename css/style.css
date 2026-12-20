@@ -1238,66 +1238,75 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
   padding: 12px 12px 14px;
   background:
-    radial-gradient(rgba(255,255,255,0.22) 14%, transparent 18%) 0 0 / 26px 26px,
-    linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
+    radial-gradient(ellipse at 20% 25%, rgba(255,255,255,0.22) 0 18px, transparent 20px),
+    radial-gradient(ellipse at 78% 45%, rgba(255,255,255,0.18) 0 22px, transparent 24px),
+    radial-gradient(ellipse at 32% 72%, rgba(255,255,255,0.16) 0 20px, transparent 22px),
+    linear-gradient(180deg, #38bdf8 0%, #0ea5e9 45%, #0284c7 100%);
 }
 .frog-goal {
-  position: relative; z-index: 2; height: 48px; margin-bottom: 10px;
-  border-radius: 12px; border: 3px solid #1b2230;
-  background: linear-gradient(180deg, #fde047 0%, #86efac 100%);
+  position: relative; z-index: 2; height: 50px; margin-bottom: 10px;
+  border-radius: 14px; border: 3px solid #1b2230;
+  background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 65%, #22c55e 100%);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,0.45);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.05rem; font-weight: 900; color: #1b2230;
+  font-size: 1.05rem; font-weight: 900; color: #14532d;
 }
 .frog-board {
-  display: flex; flex-direction: column; gap: 10px;
-  position: relative; z-index: 2; margin-bottom: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  position: relative; z-index: 2; margin-bottom: 10px;
 }
 .frog-row {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-  padding: 4px; border-radius: 16px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 4px 6px; border-radius: 18px;
   transition: background .2s, opacity .2s;
 }
-.frog-row.row-future { opacity: 0.78; }
+.frog-row.row-future { opacity: 0.82; }
 .frog-row.row-active {
-  background: rgba(255, 240, 138, 0.28);
-  box-shadow: 0 0 0 3px rgba(255, 224, 102, 0.85);
+  background: rgba(254, 249, 195, 0.3);
+  box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.9);
 }
-.frog-row.row-done { opacity: 0.9; }
+.frog-row.row-done { opacity: 0.94; }
 
 .lily-pad {
-  position: relative; min-height: 92px; padding: 14px 6px 8px;
-  border-radius: 50% / 44%;
-  border: 3.5px solid #1b2230; box-shadow: 0 6px 0 #14532d, inset 0 5px 0 rgba(255,255,255,0.25);
-  background: radial-gradient(circle at 35% 30%, #86efac 0%, #22c55e 60%, #15803d 100%);
-  color: #1b2230; font-size: 2.15rem; font-weight: 900;
+  position: relative; min-height: 104px; padding: 12px 6px 6px;
+  border: none; background: transparent;
+  color: #0f172a; font-size: 2.15rem; font-weight: 900;
   display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: transform .15s, opacity .25s;
+  cursor: pointer; transition: transform .15s, opacity .25s, filter .2s;
 }
-.lily-pad:hover:not(:disabled) { transform: translateY(-3px) scale(1.03); }
-.lily-pad:active:not(:disabled) { transform: translateY(3px); }
+.lily-pad .pad-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  filter: drop-shadow(0 5px 0 rgba(12, 74, 110, 0.45));
+}
+.lily-pad .pad-bg svg { width: 100%; height: 100%; display: block; }
+.lily-pad .pad-label {
+  position: relative; z-index: 2;
+  text-shadow: 0 2px 0 rgba(255,255,255,0.85), 0 0 6px rgba(255,255,255,0.75);
+}
+.lily-pad:hover:not(:disabled) { transform: translateY(-4px) scale(1.05); }
+.lily-pad:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
 .lily-pad ruby { margin: 0; }
 .lily-pad rt {
   font-size: 0.65em; font-weight: 900; color: #0f172a;
   line-height: 1.1;
 }
-.lily-pad.correct {
-  background: radial-gradient(circle at 35% 30%, #fef08a 0%, #4ade80 65%, #16a34a 100%);
-  box-shadow: 0 0 0 4px #ffe066, 0 6px 0 #14532d;
+.lily-pad.correct .pad-bg {
+  filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 5px 0 rgba(12, 74, 110, 0.45));
 }
 .lily-pad.sink {
-  background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 70%, #991b1b 100%);
-  transform: translateY(10px) scale(0.9);
-  opacity: 0.78;
+  transform: translateY(10px) scale(0.88);
+  opacity: 0.72;
+  filter: hue-rotate(-85deg) saturate(1.2);
 }
 .lily-pad:disabled { cursor: default; }
 
 .croc-pop {
-  position: absolute; inset: -14px -4px -4px;
+  position: absolute; inset: -16px -6px -4px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   pointer-events: none; z-index: 6;
   animation: crocBite .7s cubic-bezier(.22,1.4,.36,1) forwards;
 }
-.croc-pop svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45)); }
+.croc-pop svg { width: 88px; height: 88px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45)); }
 .croc-tag {
   margin-top: -8px; padding: 2px 7px; border-radius: 999px;
   background: #e03c31; color: #fff; font-size: 0.72rem; font-weight: 900;
@@ -1311,24 +1320,25 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 }
 
 .frog-bank {
-  position: relative; z-index: 2; height: 58px;
-  border-radius: 12px; border: 3px solid #1b2230;
-  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+  position: relative; z-index: 2; height: 60px;
+  border-radius: 14px; border: 3px solid #1b2230;
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 65%, #22c55e 100%);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,0.4);
   display: flex; align-items: center; justify-content: center;
   font-size: 0.92rem; font-weight: 900; color: #14532d;
 }
 .frog-hero {
-  position: absolute; left: 0; top: 0; width: 62px; height: 62px;
+  position: absolute; left: 0; top: 0; width: 70px; height: 70px;
   z-index: 5; pointer-events: none;
   transition: transform .42s cubic-bezier(.22,1.35,.36,1), opacity .2s;
-  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35));
+  filter: drop-shadow(0 5px 0 rgba(0,0,0,0.32));
 }
 .frog-hero svg { width: 100%; height: 100%; display: block; }
 .frog-hero.eaten { opacity: 0.15; }
 
 @media (max-width: 520px) {
-  .lily-pad { min-height: 82px; font-size: 1.85rem; padding: 12px 4px 6px; }
-  .frog-hero { width: 54px; height: 54px; }
+  .lily-pad { min-height: 90px; font-size: 1.85rem; padding: 10px 4px 4px; }
+  .frog-hero { width: 58px; height: 58px; }
 }
 
 @media (max-width: 520px) {
