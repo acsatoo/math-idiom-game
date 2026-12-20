@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1faee"/>
+<!-- Ground & grass tuft -->
+  <path d="M16 156 L184 156" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Short powerful digging legs -->
+  <rect x="60" y="134" width="16" height="22" rx="5" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="118" y="134" width="16" height="22" rx="5" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chunky barrel-shaped body (virtually tailless) -->
+  <ellipse cx="102" cy="118" rx="46" ry="30" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="114" rx="34" ry="20" fill="#b08968"/>
+  <!-- Broad flat shovel-like head & small rounded ears -->
+  <circle cx="54" cy="86" r="7" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="86" r="7" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="112" rx="26" ry="22" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Prominent dark leathery nose & dark eyes -->
+  <ellipse cx="52" cy="116" rx="8" ry="6" fill="#3b2f4a"/>
+  <circle cx="56" cy="102" r="3" fill="#3b2f4a"/>
+  <circle cx="74" cy="102" r="3" fill="#3b2f4a"/>
+  <path d="M48 126 Q54 130 60 126" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

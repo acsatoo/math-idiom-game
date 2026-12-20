@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3f0ff"/>
+  <!-- Soft shadow beneath loop -->
+  <ellipse cx="100" cy="166" rx="64" ry="8" fill="#e4dcf9"/>
+  <!-- Back loop section (teal) -->
+  <path d="M100 56 C146 56 174 78 174 104 C174 132 142 150 100 144 L94 122 C130 128 150 118 150 104 C150 90 130 78 100 78 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight curve on teal band -->
+  <path d="M114 67 C146 69 162 84 162 102" fill="none" stroke="#a2d2ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Twisted crossover band (yellow) -->
+  <path d="M62 66 C86 58 108 82 126 112 L106 124 C90 98 76 84 56 88 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78" y1="74" x2="108" y2="108" stroke="#fff3b0" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Front loop section (coral) -->
+  <path d="M100 144 C56 148 26 128 26 102 C26 74 58 56 96 62 L92 84 C64 78 48 88 48 102 C48 116 68 126 102 122 C122 120 134 114 142 106 L160 118 C148 134 126 142 100 144 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 118 C52 132 76 138 108 132" fill="none" stroke="#ffa8a8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Directional arrows & guide dots showing continuous single surface -->
+  <polygon points="35,96 41,84 47,96" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="163,102 157,114 151,102" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="133" r="3" fill="#ffffff"/>
+  <circle cx="128" cy="68" r="3" fill="#ffffff"/>
+</svg>

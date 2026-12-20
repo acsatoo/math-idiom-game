@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f6"/>
+  <!-- Soft stage shadow -->
+  <ellipse cx="100" cy="174" rx="34" ry="7" fill="#f7d6e6"/>
+  <!-- Graceful legs en pointe -->
+  <path d="M94 114 L92 146 L94 170" fill="none" stroke="#ffd8be" stroke-width="8" stroke-linecap="round"/>
+  <path d="M94 114 L92 146 L94 170" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 114 L122 134 L104 152" fill="none" stroke="#ffd8be" stroke-width="8" stroke-linecap="round"/>
+  <path d="M106 114 L122 134 L104 152" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointe shoes -->
+  <ellipse cx="94" cy="172" rx="5" ry="7" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="103" cy="153" rx="6" ry="4" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arms curved overhead -->
+  <path d="M88 80 C66 64 72 34 100 32 C128 34 134 64 112 80" fill="none" stroke="#ffd8be" stroke-width="7" stroke-linecap="round"/>
+  <path d="M88 80 C66 64 72 34 100 32 C128 34 134 64 112 80" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink leotard bodice -->
+  <polygon points="88,78 112,78 108,104 92,104" fill="#ff70a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tutu skirt -->
+  <path d="M56 106 Q78 96 100 100 Q122 96 144 106 Q128 118 100 116 Q72 118 56 106 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 108 Q82 102 100 105 Q118 102 136 108" fill="none" stroke="#ff70a6" stroke-width="2.5"/>
+  <!-- Head and bun -->
+  <circle cx="100" cy="48" r="7" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="62" r="12" fill="#ffd8be" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 58 C90 48 110 48 112 58 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="63" r="1.5" fill="#3b2f4a"/>
+  <circle cx="104" cy="63" r="1.5" fill="#3b2f4a"/>
+  <path d="M97 68 Q100 71 103 68" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkle stars -->
+  <polygon points="48,74 51,80 57,82 51,84 48,90 45,84 39,82 45,80" fill="#ffd166"/>
+  <polygon points="152,64 155,70 161,72 155,74 152,80 149,74 143,72 149,70" fill="#ffd166"/>
+</svg>

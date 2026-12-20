@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Book hard cover backing -->
+  <rect x="20" y="42" width="160" height="118" rx="8" fill="#c97b36" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & right open map pages -->
+  <path d="M26 48 Q64 40 100 48 V152 Q64 144 26 152 Z" fill="#e0f7fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 48 Q136 40 174 48 V152 Q136 144 100 152 Z" fill="#e0f7fa" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Grid lines -->
+  <path d="M30 82 Q64 76 100 82 Q136 76 170 82" fill="none" stroke="#90e0ef" stroke-width="2"/>
+  <path d="M30 116 Q64 110 100 116 Q136 110 170 116" fill="none" stroke="#90e0ef" stroke-width="2"/>
+  <!-- Stylized green/amber continents -->
+  <path d="M38 66 C48 56 68 62 72 78 C74 90 60 98 54 110 C50 124 62 134 48 136 C38 130 34 108 38 90 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 62 C132 54 156 58 162 76 C166 94 148 102 140 94 C132 104 142 124 128 132 C116 126 108 102 114 62 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 118 C154 114 164 120 162 132 C152 136 142 130 144 118 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Compass rose star in corner -->
+  <polygon points="82,122 86,130 94,132 86,134 82,142 78,134 70,132 78,130" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red ribbon bookmark -->
+  <polygon points="96,152 104,152 104,176 100,170 96,176" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

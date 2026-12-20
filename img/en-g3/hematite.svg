@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e2e8f0"/>
+  <path d="M48 158 Q100 144 156 156 Q162 164 148 168 Q96 164 52 168 Q40 164 48 158 Z" fill="#b91c1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="54.0,138.0 36.0,98.0 58.0,52.0 104.0,34.0 150.0,56.0 164.0,102.0 142.0,142.0 92.0,148.0" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="58.0,52.0 104.0,34.0 112.0,74.0 66.0,86.0" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="104.0,34.0 150.0,56.0 138.0,92.0 112.0,74.0" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36.0,98.0 58.0,52.0 66.0,86.0 56.0,122.0" fill="#64748b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="66.0,86.0 112.0,74.0 118.0,114.0 72.0,124.0" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="112.0,74.0 138.0,92.0 164.0,102.0 142.0,142.0 118.0,114.0" fill="#334155" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="54.0,138.0 72.0,124.0 118.0,114.0 142.0,142.0 92.0,148.0" fill="#1e293b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78" y1="94" x2="104" y2="88" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="40.0,33.0 42.7,39.3 49.0,42.0 42.7,44.7 40.0,51.0 37.3,44.7 31.0,42.0 37.3,39.3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="164.0,34.0 166.4,39.6 172.0,42.0 166.4,44.4 164.0,50.0 161.6,44.4 156.0,42.0 161.6,39.6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

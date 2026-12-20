@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <!-- Chart card -->
+  <rect x="24" y="28" width="152" height="144" rx="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Horizontal gridlines -->
+  <line x1="44" y1="54" x2="160" y2="54" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="44" y1="80" x2="160" y2="80" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="44" y1="106" x2="160" y2="106" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="44" y1="132" x2="160" y2="132" stroke="#e2e8f0" stroke-width="2"/>
+  <!-- 5 vertical bars -->
+  <rect x="50" y="106" width="16" height="46" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="74" width="16" height="78" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="92" width="16" height="60" rx="3" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="50" width="16" height="102" rx="3" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="64" width="16" height="88" rx="3" fill="#b388eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bold L-shaped axes -->
+  <path d="M42 40 V152 H164" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

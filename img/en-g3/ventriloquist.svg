@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <!-- Stage backdrop circle -->
+  <circle cx="100" cy="100" r="76" fill="#dceefb"/>
+  <!-- Performer (left) -->
+  <path d="M40 172 C40 132 96 132 96 172 Z" fill="#4361ee" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="96" r="24" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 90 C46 68 90 68 92 90 C82 82 54 82 44 90 Z" fill="#5c4d7d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60" cy="96" r="2.5" fill="#3b2f4a"/>
+  <circle cx="76" cy="96" r="2.5" fill="#3b2f4a"/>
+  <path d="M62 106 Q68 110 74 106" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Performer bowtie -->
+  <polygon points="68,128 58,122 58,134" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="68,128 78,122 78,134" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dummy sitting on knee (right) -->
+  <rect x="108" y="122" width="44" height="48" rx="8" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="120" y1="124" x2="120" y2="170" stroke="#ffd166" stroke-width="3"/>
+  <line x1="140" y1="124" x2="140" y2="170" stroke="#ffd166" stroke-width="3"/>
+  <circle cx="130" cy="96" r="21" fill="#ffe5d0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 88 C116 70 144 70 150 88 Z" fill="#b5651d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dummy hinged jaw lines -->
+  <line x1="118" y1="104" x2="118" y2="116" stroke="#3b2f4a" stroke-width="2"/>
+  <line x1="142" y1="104" x2="142" y2="116" stroke="#3b2f4a" stroke-width="2"/>
+  <path d="M120 106 H140 L138 114 H122 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="92" r="2.8" fill="#3b2f4a"/>
+  <circle cx="138" cy="92" r="2.8" fill="#3b2f4a"/>
+  <circle cx="116" cy="99" r="3.5" fill="#ff85a1"/>
+  <circle cx="144" cy="99" r="3.5" fill="#ff85a1"/>
+  <!-- Dummy bowtie & speech bubble dots -->
+  <polygon points="130,124 120,119 120,129" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="130,124 140,119 140,129" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 56 Q168 42 174 58 Q178 70 160 72 L150 78 L153 68 Q144 64 148 56 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="60" r="2" fill="#e63946"/>
+  <circle cx="165" cy="60" r="2" fill="#e63946"/>
+</svg>

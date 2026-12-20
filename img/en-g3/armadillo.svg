@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5e6"/>
+<!-- Desert ground -->
+  <path d="M16 156 L184 156" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tapered banded tail -->
+  <path d="M138 128 Q166 132 178 144 Q162 148 134 140 Z" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Short clawed legs -->
+  <rect x="64" y="138" width="12" height="18" rx="4" fill="#e6ccb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="138" width="12" height="18" rx="4" fill="#e6ccb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Armored domed shell -->
+  <path d="M54 134 Q54 84 102 84 Q146 84 146 134 Z" fill="#c69c72" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Segmented central armor bands -->
+  <path d="M84 86 Q80 110 82 134" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 84 Q94 110 96 134" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 86 Q108 110 110 134" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="108" r="3" fill="#ddb892"/>
+  <circle cx="128" cy="108" r="3" fill="#ddb892"/>
+  <!-- Armored head & pointed snout -->
+  <path d="M58 118 Q36 122 24 134 Q36 142 58 136 Z" fill="#ddb892" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big upright ears -->
+  <ellipse cx="52" cy="102" rx="6" ry="14" transform="rotate(-12 52 102)" fill="#e6ccb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="62" cy="100" rx="6" ry="14" transform="rotate(6 62 100)" fill="#ddb892" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="128" r="2.5" fill="#3b2f4a"/>
+</svg>

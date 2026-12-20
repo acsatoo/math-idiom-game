@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaf2"/>
+  <!-- Maze board -->
+  <rect x="28" y="28" width="144" height="144" rx="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hedge green inner walls -->
+  <path d="M52 28 V76 H76 V52 H124" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 28 V100 H124 V76 H100 V124" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 100 H76 V148 H52 V124" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 148 H148 V124" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="124" y1="148" x2="124" y2="172" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dotted coral solution path -->
+  <path d="M40 20 V88 H88 V64 H112 V112 H160 V180" fill="none" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <!-- Start & goal markers -->
+  <circle cx="40" cy="22" r="6" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="160,170 166,182 154,182" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

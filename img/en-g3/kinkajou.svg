@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefbf3"/>
+<!-- Rainforest branch & leaves -->
+  <path d="M18 124 Q100 112 184 128" fill="none" stroke="#7f4f24" stroke-width="14" stroke-linecap="round"/>
+  <path d="M18 124 Q100 112 184 128" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="164" cy="106" rx="14" ry="7" transform="rotate(-20 164 106)" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long prehensile tail coiled tightly around the branch -->
+  <path d="M114 106 Q146 94 148 124 Q148 144 132 142 Q120 140 124 124" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+  <path d="M114 106 Q146 94 148 124 Q148 144 132 142 Q120 140 124 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden-brown body clinging to branch -->
+  <ellipse cx="92" cy="102" rx="28" ry="18" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="108" width="12" height="16" rx="4" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="108" width="12" height="16" rx="4" fill="#b45309" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round teddy-bear face & large dark eyes -->
+  <circle cx="52" cy="78" r="7" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="78" r="7" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="65" cy="90" r="19" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="87" r="4" fill="#3b2f4a"/>
+  <circle cx="72" cy="87" r="4" fill="#3b2f4a"/>
+  <circle cx="57" cy="85" r="1.5" fill="#ffffff"/>
+  <circle cx="71" cy="85" r="1.5" fill="#ffffff"/>
+  <ellipse cx="65" cy="96" rx="5" ry="4" fill="#fde68a"/>
+  <circle cx="65" cy="95" r="2.5" fill="#3b2f4a"/>
+</svg>

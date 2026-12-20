@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfdf5"/>
+  <path d="M42 96 C44 54, 88 32, 132 46 C122 82, 84 106, 42 96 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="46" y1="94" x2="124" y2="48" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="78" rx="22" ry="38" fill="#84cc16" transform="rotate(30 128 78)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 58 Q128 76 138 96" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 72 Q122 86 130 102" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="68" cy="126" rx="22" ry="38" fill="#65a30d" transform="rotate(-32 68 126)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 108 Q68 124 80 144" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 100 Q78 118 88 136" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="132" rx="24" ry="38" fill="#a3e635" transform="rotate(16 116 132)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 104 C122 114, 126 140, 114 158 C102 146, 100 120, 108 104 Z" fill="#fde68a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="118" r="5" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="132" r="5.5" fill="#78350f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="113" cy="145" r="4.5" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

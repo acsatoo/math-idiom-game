@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9db"/>
+  <!-- Crisp comic page sheet -->
+  <rect x="26" y="24" width="148" height="152" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Panel 1 (top-left): rocket launch -->
+  <rect x="34" y="32" width="62" height="62" rx="4" fill="#a0e7e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="65,40 73,58 57,58" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="59" y="58" width="12" height="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60,74 70,74 65,86" fill="#ffd166"/>
+  <!-- Panel 2 (top-right): star burst action -->
+  <rect x="104" y="32" width="62" height="62" rx="4" fill="#ffcad4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="135,38 142,54 158,52 146,64 154,80 137,72 124,84 128,67 114,58 130,54" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Panel 3 (bottom-left): hero speech bubble with dots ONLY -->
+  <rect x="34" y="102" width="54" height="66" rx="4" fill="#caffbf" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="144" r="12" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 140 L64 140 L62 132 L42 132 Z" fill="#4361ee" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="116" rx="16" ry="9" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="116" r="2" fill="#3b2f4a"/>
+  <circle cx="64" cy="116" r="2" fill="#3b2f4a"/>
+  <circle cx="70" cy="116" r="2" fill="#3b2f4a"/>
+  <!-- Panel 4 (bottom-right): lightning & clouds -->
+  <rect x="96" y="102" width="70" height="66" rx="4" fill="#bdb2ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="136,110 120,136 132,136 124,158 148,128 134,128" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffedd5"/>
+  <polygon points="107.0,90.0 109.0,66.0 96.0,36.0 83.0,66.0 85.0,90.0" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96.0" cy="66.0" rx="7" ry="13" fill="#fed7aa" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96.0" cy="66.0" rx="4.5" ry="8" fill="#451a03" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="110.8,100.7 129.2,85.2 141.3,54.7 110.8,66.8 95.3,85.2" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120.04163056034261" cy="75.95836943965739" rx="7" ry="13" fill="#fed7aa" transform="rotate(45 120.04163056034261 75.95836943965739)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120.04163056034261" cy="75.95836943965739" rx="4.5" ry="8" fill="#451a03" transform="rotate(45 120.04163056034261 75.95836943965739)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="106.0,111.0 130.0,113.0 160.0,100.0 130.0,87.0 106.0,89.0" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130.0" cy="100.0" rx="7" ry="13" fill="#fed7aa" transform="rotate(90 130.0 100.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130.0" cy="100.0" rx="4.5" ry="8" fill="#451a03" transform="rotate(90 130.0 100.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="95.3,114.8 110.8,133.2 141.3,145.3 129.2,114.8 110.8,99.3" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120.04163056034261" cy="124.04163056034261" rx="7" ry="13" fill="#fed7aa" transform="rotate(135 120.04163056034261 124.04163056034261)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="120.04163056034261" cy="124.04163056034261" rx="4.5" ry="8" fill="#451a03" transform="rotate(135 120.04163056034261 124.04163056034261)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="85.0,110.0 83.0,134.0 96.0,164.0 109.0,134.0 107.0,110.0" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96.0" cy="134.0" rx="7" ry="13" fill="#fed7aa" transform="rotate(180 96.0 134.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96.0" cy="134.0" rx="4.5" ry="8" fill="#451a03" transform="rotate(180 96.0 134.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="81.2,99.3 62.8,114.8 50.7,145.3 81.2,133.2 96.7,114.8" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="71.95836943965739" cy="124.04163056034261" rx="7" ry="13" fill="#fed7aa" transform="rotate(225 71.95836943965739 124.04163056034261)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="71.95836943965739" cy="124.04163056034261" rx="4.5" ry="8" fill="#451a03" transform="rotate(225 71.95836943965739 124.04163056034261)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="86.0,89.0 62.0,87.0 32.0,100.0 62.0,113.0 86.0,111.0" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="62.0" cy="100.0" rx="7" ry="13" fill="#fed7aa" transform="rotate(270 62.0 100.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="62.0" cy="100.0" rx="4.5" ry="8" fill="#451a03" transform="rotate(270 62.0 100.0)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="96.7,85.2 81.2,66.8 50.7,54.7 62.8,85.2 81.2,100.7" fill="#9a3412" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="71.95836943965737" cy="75.95836943965739" rx="7" ry="13" fill="#fed7aa" transform="rotate(315 71.95836943965737 75.95836943965739)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="71.95836943965737" cy="75.95836943965739" rx="4.5" ry="8" fill="#451a03" transform="rotate(315 71.95836943965737 75.95836943965739)" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="100" r="14" fill="#7c2d12" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="100" r="6" fill="#b45309" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="158" rx="7" ry="5" fill="#78350f" transform="rotate(-25 160 158)" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="168" rx="6" ry="4.5" fill="#9a3412" transform="rotate(15 144 168)" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f4ff"/>
+  <!-- Base shadow -->
+  <ellipse cx="96" cy="172" rx="46" ry="7" fill="#d0e5fa"/>
+  <!-- Outer bulbous glass flask body -->
+  <path d="M66 164 C44 164 40 136 52 114 C64 92 78 86 78 62 C78 36 100 26 122 30 C148 34 156 62 138 82 C124 98 112 100 116 118 C120 138 118 164 96 164 Z" fill="#90e0ef" opacity="0.85" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Internal neck passing through wall to base opening -->
+  <path d="M98 48 C114 44 128 54 122 70 C116 86 92 104 92 128 C92 146 88 158 84 164" fill="none" stroke="#0077b6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M98 48 C114 44 128 54 122 70 C116 86 92 104 92 128 C92 146 88 158 84 164" fill="none" stroke="#caf0f8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Side intersection ring where neck enters wall -->
+  <ellipse cx="114" cy="96" rx="9" ry="5" transform="rotate(-35 114 96)" fill="#48cae4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom self-intersection mouth ring -->
+  <ellipse cx="84" cy="164" rx="14" ry="5" fill="#0077b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass shine highlights & surface contour rings -->
+  <path d="M56 138 C54 124 62 112 68 104" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 38 C138 44 142 56 136 68" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="88" cy="46" r="4" fill="#ffffff"/>
+  <circle cx="56" cy="148" r="2.5" fill="#ffffff"/>
+  <circle cx="112" cy="144" r="3" fill="#ffffff"/>
+</svg>

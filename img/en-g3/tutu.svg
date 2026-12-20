@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f8f0ff"/>
+  <!-- Soft base shadow -->
+  <ellipse cx="100" cy="166" rx="56" ry="8" fill="#eadcf8"/>
+  <!-- Shoulder straps -->
+  <path d="M78 36 L76 56 M122 36 L124 56" stroke="#ff70a6" stroke-width="5" stroke-linecap="round"/>
+  <!-- Fitted bodice -->
+  <path d="M72 56 Q86 64 100 56 Q114 64 128 56 L122 104 H78 Z" fill="#ff70a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold waist ribbon & jewel -->
+  <rect x="76" y="96" width="48" height="10" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,66 106,74 100,82 94,74" fill="#fff3b0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower tulle ruffle layer -->
+  <path d="M26 122 C44 102 156 102 174 122 C164 140 144 142 134 134 C122 146 110 146 100 136 C90 146 78 146 66 134 C56 142 36 140 26 122 Z" fill="#ffccd5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper pancake tutu layer -->
+  <path d="M34 114 C56 96 144 96 166 114 C154 128 136 128 124 122 C112 132 88 132 76 122 C64 128 46 128 34 114 Z" fill="#ff85a1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pleat radiating lines -->
+  <line x1="82" y1="106" x2="54" y2="122" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="106" x2="80" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="106" x2="100" y2="128" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="106" x2="120" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="118" y1="106" x2="146" y2="122" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative sparkles -->
+  <circle cx="52" cy="116" r="2.5" fill="#fff3b0"/>
+  <circle cx="148" cy="116" r="2.5" fill="#fff3b0"/>
+  <circle cx="100" cy="120" r="2.5" fill="#fff3b0"/>
+</svg>

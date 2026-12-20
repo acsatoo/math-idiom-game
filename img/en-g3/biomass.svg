@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1faee"/>
+<!-- Ground line -->
+  <path d="M16 158 L184 158" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Anaerobic digester dome & industrial tank -->
+  <path d="M62 158 L62 106 Q104 68 146 106 L146 158 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56" y="144" width="96" height="14" rx="3" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feed hopper on left with organic crops/woodchips -->
+  <polygon points="24,108 54,108 62,134 32,134" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="100" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="96" rx="8" ry="5" transform="rotate(-20 44 96)" fill="#74c69d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="134" width="12" height="24" fill="#9c6644" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Biogas flame + leaf icon inside central circular badge -->
+  <circle cx="104" cy="118" r="20" fill="#fef9ef" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 102 Q118 116 110 128 Q104 134 98 128 Q90 116 104 102 Z" fill="#f77f00" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 114 Q109 122 104 128 Q99 122 104 114 Z" fill="#ffd166"/>
+  <!-- Output pipe & energy lightning -->
+  <path d="M146 118 L170 118 L170 158" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 118 L170 118 L170 158" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="104,40 96,54 104,54 98,66 114,50 106,50" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

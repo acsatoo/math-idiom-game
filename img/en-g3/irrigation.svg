@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf1"/>
+<!-- Sky & distant hill -->
+  <path d="M16 74 Q100 48 184 74 L184 168 Q100 178 16 168 Z" fill="#a7c957" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="156" cy="40" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main water supply canal at top-left to center -->
+  <path d="M22 76 L178 76 L172 90 L28 90 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Furrow water channels -->
+  <polygon points="44,90 56,90 42,166 24,166" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="94,90 106,90 108,168 92,168" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="144,90 156,90 174,166 156,166" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Raised soil ridges -->
+  <polygon points="64,92 86,92 84,168 50,168" fill="#9c6644" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="114,92 136,92 148,168 116,168" fill="#9c6644" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green crop sprouts along ridges -->
+  <path d="M72 106 Q64 96 68 88 Q74 96 72 106 M72 106 Q80 96 76 88" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 134 Q58 122 64 114 Q70 124 68 134 M68 134 Q78 122 74 114" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 106 Q118 96 122 88 Q128 96 126 106 M126 106 Q134 96 130 88" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 136 Q122 124 128 116 Q134 126 132 136 M132 136 Q142 124 138 116" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water flow ripples & sluice gate -->
+  <rect x="88" y="66" width="24" height="22" rx="3" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 83 L62 83 M120 83 L144 83" stroke="#caf0f8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 122 L33 144 M100 116 L100 144 M158 122 L162 144" stroke="#caf0f8" stroke-width="3" stroke-linecap="round"/>
+</svg>

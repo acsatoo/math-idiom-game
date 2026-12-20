@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8ff"/>
+<!-- Rocky green cliffs on both sides -->
+  <polygon points="14,54 58,54 64,168 14,168" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="142,54 186,54 186,168 136,168" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 54 Q36 38 60 54 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 54 Q164 38 186 54 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper reservoir water -->
+  <rect x="58" y="60" width="84" height="22" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Concrete dam wall -->
+  <polygon points="54,74 146,74 156,154 44,154" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cascading spillway water -->
+  <path d="M76 74 L124 74 L134 154 L66 154 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 84 L84 136 M100 84 L100 138 M112 84 L116 136" stroke="#caf0f8" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lower tailrace water -->
+  <rect x="44" y="152" width="112" height="20" rx="6" fill="#0077b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing turbine wheel & lightning bolt badge -->
+  <circle cx="100" cy="136" r="16" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="136" x2="114" y2="136" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="122" x2="100" y2="150" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="154,84 146,98 154,98 148,112 164,94 156,94" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

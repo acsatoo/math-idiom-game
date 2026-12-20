@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5f7"/>
+  <!-- Chart card -->
+  <rect x="24" y="28" width="152" height="144" rx="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main pie center (92, 102), radius 48 -->
+  <!-- Wedge 1: coral (150 to 270 deg) -->
+  <path d="M92 102 L50.4 126 A48 48 0 0 1 92 54 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wedge 2: sky blue (270 to 30 deg) -->
+  <path d="M92 102 L92 54 A48 48 0 0 1 133.6 126 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wedge 3: mint green (30 to 90 deg) -->
+  <path d="M92 102 L133.6 126 A48 48 0 0 1 92 150 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wedge 4: sunny yellow exploded slightly down-left (90 to 150 deg, shifted -5,+7) -->
+  <path d="M87 109 L87 157 A48 48 0 0 1 45.4 133 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mini color legend dots on right -->
+  <circle cx="154" cy="64" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="84" r="5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="104" r="5" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="124" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

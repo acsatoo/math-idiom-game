@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#effaf3"/>
+<!-- Ground & eucalyptus leaf -->
+  <path d="M18 162 L182 162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slender tail -->
+  <path d="M120 148 Q154 156 168 148" fill="none" stroke="#9c6644" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 148 Q154 156 168 148" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump upright cinnamon-brown body -->
+  <ellipse cx="98" cy="126" rx="30" ry="34" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="130" rx="18" ry="22" fill="#e6ccb2"/>
+  <!-- Cute tucked paws & big hind feet -->
+  <ellipse cx="80" cy="158" rx="14" ry="6" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="158" rx="14" ry="6" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="118" rx="7" ry="5" fill="#9c6644" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="118" rx="7" ry="5" fill="#9c6644" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round cheerful smiling face & teddy-bear ears -->
+  <circle cx="76" cy="64" r="8" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="64" r="8" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="84" rx="26" ry="22" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="90" rx="6" ry="4" fill="#ffcad4"/>
+  <ellipse cx="114" cy="90" rx="6" ry="4" fill="#ffcad4"/>
+  <circle cx="88" cy="78" r="3.5" fill="#3b2f4a"/>
+  <circle cx="108" cy="78" r="3.5" fill="#3b2f4a"/>
+  <ellipse cx="98" cy="84" rx="4" ry="3" fill="#3b2f4a"/>
+  <!-- Unmistakable quokka smile -->
+  <path d="M88 92 Q98 100 108 92" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefbf3"/>
+<!-- Geometric glass terrarium shell -->
+  <polygon points="100,24 156,64 156,142 132,174 68,174 44,142 44,64" fill="#d8f3dc" fill-opacity="0.7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Layered substrate inside -->
+  <polygon points="48,144 152,144 132,174 68,174" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="162" r="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="164" r="6" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="162" r="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="163" r="6" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="132" width="108" height="14" fill="#7f4f24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Moss cushion -->
+  <path d="M46 132 Q68 122 92 130 Q122 120 154 132 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Succulent rosette -->
+  <path d="M74 128 Q62 110 74 102 Q86 110 74 128 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 128 Q54 122 58 110 Q68 114 74 128 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 128 Q94 122 90 110 Q80 114 74 128 Z" fill="#95d5b2" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall fern fronds -->
+  <path d="M118 130 Q114 96 132 76" fill="none" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="114" cy="108" rx="8" ry="4" transform="rotate(-25 114 108)" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="126" cy="96" rx="8" ry="4" transform="rotate(20 126 96)" fill="#40916c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="84" rx="7" ry="3.5" transform="rotate(-20 122 84)" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny mushroom -->
+  <rect x="96" y="116" width="6" height="14" rx="2" fill="#fef9ef" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 116 Q99 102 109 116 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Facet frame lines & glass glint -->
+  <polyline points="44,64 100,82 156,64" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="24" x2="100" y2="82" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="78" x2="60" y2="112" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

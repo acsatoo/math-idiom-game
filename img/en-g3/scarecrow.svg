@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef7e0"/>
+<!-- Cornfield ground & sun -->
+  <circle cx="158" cy="40" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 154 Q100 144 188 154 L188 176 L12 176 Z" fill="#a7c957" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden T-post -->
+  <rect x="95" y="42" width="10" height="120" rx="3" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="82" width="116" height="10" rx="4" fill="#9c6644" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shirt & outstretched sleeves -->
+  <polygon points="56,78 144,78 140,98 118,98 118,124 82,124 82,98 60,98" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Straw tufts at cuffs & ankles -->
+  <path d="M54 84 L42 80 M54 90 L40 92 M146 84 L158 80 M146 90 L160 92" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Patched overalls -->
+  <rect x="82" y="114" width="36" height="32" rx="4" fill="#3a86ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="124" width="12" height="12" rx="2" fill="#ffbe0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Burlap head & friendly stitched face -->
+  <circle cx="100" cy="64" r="18" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="62" r="2.5" fill="#3b2f4a"/>
+  <circle cx="106" cy="62" r="2.5" fill="#3b2f4a"/>
+  <path d="M92 70 Q100 76 108 70" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wide straw hat -->
+  <ellipse cx="100" cy="48" rx="30" ry="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 48 L86 28 L114 28 L120 48 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="83" y="42" width="34" height="5" fill="#ef476f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly black crow perched on arm -->
+  <ellipse cx="136" cy="70" rx="9" ry="6" fill="#3b2f4a"/>
+  <circle cx="129" cy="64" r="5" fill="#3b2f4a"/>
+  <polygon points="124,64 118,66 124,68" fill="#ffd166"/>
+</svg>

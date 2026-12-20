@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf6"/>
+<!-- Ground pad -->
+  <rect x="44" y="160" width="90" height="12" rx="5" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek charging pedestal -->
+  <rect x="58" y="34" width="62" height="126" rx="14" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="66" y="42" width="46" height="110" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Screen display with lightning bolt & green charge bars (no text) -->
+  <rect x="72" y="50" width="34" height="36" rx="5" fill="#1d3557" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="90,56 82,69 89,69 85,80 97,65 90,65" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Charge level indicator bars -->
+  <rect x="74" y="96" width="30" height="7" rx="3" fill="#2dc653" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="108" width="30" height="7" rx="3" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="120" width="30" height="7" rx="3" fill="#95d5b2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved black charging cable & plug nozzle -->
+  <path d="M120 112 Q164 112 162 140 Q160 162 142 152 Q126 144 134 112 Q138 92 148 82" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <rect x="142" y="64" width="18" height="24" rx="4" transform="rotate(18 142 64)" fill="#475569" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="152" y1="54" x2="149" y2="64" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="160" y1="56" x2="157" y2="66" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

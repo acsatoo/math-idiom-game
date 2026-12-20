@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+<!-- Red outback earth & ground -->
+  <path d="M12 156 L188 156" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 156 Q148 134 182 156 Z" fill="#e76f51" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bushy white-tipped tail -->
+  <path d="M122 108 Q154 90 162 112 Q154 128 128 124 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="106" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lean athletic legs with white paws -->
+  <rect x="64" y="124" width="11" height="32" rx="4" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="148" width="11" height="8" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="124" width="12" height="32" rx="4" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="148" width="12" height="8" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Golden-ginger body & white chest -->
+  <path d="M58 94 Q92 92 128 106 Q134 126 116 130 L64 130 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 102 Q74 114 70 130 L58 126 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head, pointed upright ears & muzzle -->
+  <polygon points="56,74 48,46 66,64" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="70,74 68,46 82,66" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="82" r="16" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 82 L32 88 Q32 96 46 96 L58 94 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33" cy="88" r="3" fill="#3b2f4a"/>
+  <circle cx="56" cy="79" r="3" fill="#3b2f4a"/>
+</svg>

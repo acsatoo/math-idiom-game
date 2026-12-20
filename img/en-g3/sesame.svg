@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fefce8"/>
+  <path d="M42 104 C36 74, 54 42, 86 34 C104 54, 104 88, 86 114 C68 120, 50 116, 42 104 Z" fill="#84cc16" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 110 C60 84, 72 56, 86 34 C96 58, 96 88, 84 114 Z" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="50" x2="74" y2="108" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116" cy="98" rx="9" ry="14" fill="#ffffff" transform="rotate(35 116 98)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="106" rx="9" ry="14" fill="#fbbf24" transform="rotate(55 144 106)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="130" rx="9" ry="14" fill="#1e293b" transform="rotate(20 98 130)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="134" rx="9" ry="14" fill="#ffffff" transform="rotate(-25 128 134)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="154" cy="138" rx="9" ry="14" fill="#f59e0b" transform="rotate(40 154 138)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="74" cy="154" rx="9" ry="14" fill="#ffffff" transform="rotate(60 74 154)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="158" rx="9" ry="14" fill="#f59e0b" transform="rotate(-15 108 158)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="162" rx="9" ry="14" fill="#1e293b" transform="rotate(30 142 162)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="54" cy="138" rx="8" ry="12" fill="#fbbf24" transform="rotate(15 54 138)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

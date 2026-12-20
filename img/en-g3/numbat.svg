@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5eb"/>
+<!-- Ground & fallen log -->
+  <path d="M16 156 L184 156" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dramatic fluffy bottle-brush tail -->
+  <path d="M124 114 Q162 82 180 100 Q176 128 134 128 Z" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 106 L170 98 M142 114 L174 110 M138 122 L166 122" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Short legs -->
+  <rect x="64" y="130" width="10" height="26" rx="4" fill="#d4a373" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="130" width="10" height="26" rx="4" fill="#6c4627" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body blending from reddish-brown to dark striped rump -->
+  <ellipse cx="94" cy="118" rx="34" ry="17" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 102 Q126 102 128 118 Q126 134 90 134 Z" fill="#432818" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crisp white vertical stripes across the back -->
+  <line x1="94" y1="103" x2="94" y2="128" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="104" y1="103" x2="104" y2="128" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="114" y1="105" x2="114" y2="126" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pointed muzzle & bold black eye-stripe -->
+  <path d="M68 110 Q48 106 30 118 Q36 126 66 124 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="116" x2="64" y2="112" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="52" cy="114" r="2" fill="#ffffff"/>
+  <ellipse cx="64" cy="100" rx="5" ry="9" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

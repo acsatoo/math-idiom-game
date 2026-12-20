@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8ff"/>
+<!-- Lush lawn mound -->
+  <path d="M16 158 Q100 132 184 158 L184 174 Q100 180 16 174 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Garden hose -->
+  <path d="M18 164 Q52 172 82 152" fill="none" stroke="#2d6a4f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M18 164 Q52 172 82 152" fill="none" stroke="#74c69d" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sprinkler sled base -->
+  <rect x="74" y="144" width="52" height="10" rx="5" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="122" width="16" height="24" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oscillating curved spray bar -->
+  <path d="M74 114 Q100 104 126 114 L126 122 Q100 114 74 122 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water spray fan arcs and droplets -->
+  <path d="M80 106 Q56 64 34 92" fill="none" stroke="#4ea8de" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M90 104 Q76 48 56 66" fill="none" stroke="#4ea8de" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M100 102 Q100 42 100 32" fill="none" stroke="#4ea8de" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M110 104 Q124 48 144 66" fill="none" stroke="#4ea8de" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M120 106 Q144 64 166 92" fill="none" stroke="#4ea8de" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <!-- Crisp water droplets -->
+  <path d="M32 102 C28 110 36 110 32 102 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 74 C48 82 56 82 52 74 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 22 C95 32 105 32 100 22 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 74 C144 82 152 82 148 74 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 102 C164 110 172 110 168 102 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

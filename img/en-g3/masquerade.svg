@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Colorful plumes fanning from right side -->
+  <path d="M124 88 C134 42 162 28 174 44 C166 64 150 80 132 94 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 94 C152 60 180 58 182 76 C172 90 154 98 134 100 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124 84 C118 46 138 22 152 34 C152 54 142 74 128 88 Z" fill="#8338ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold handle stick -->
+  <rect x="44" y="106" width="9" height="72" rx="4" transform="rotate(-12 44 106)" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mask body -->
+  <path d="M36 92 C40 68 74 68 92 84 C100 90 100 90 108 84 C126 68 160 68 164 92 C164 120 134 134 114 122 C104 116 96 116 86 122 C66 134 36 120 36 92 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold filigree forehead crest -->
+  <path d="M84 78 Q100 58 116 78 Q100 88 84 78 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="74" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Almond eye cutouts -->
+  <path d="M54 96 Q70 84 84 96 Q70 108 54 96 Z" fill="#f3e8ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 96 Q130 84 146 96 Q130 108 116 96 Z" fill="#f3e8ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Decorative cheek swirls -->
+  <path d="M46 108 Q54 116 64 112" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <path d="M154 108 Q146 116 136 112" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf6"/>
+<!-- Distant mountain & rising sun -->
+  <circle cx="148" cy="46" r="16" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="18,86 68,40 124,86" fill="#74c69d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88,86 138,48 184,86" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stepped flooded rice terraces -->
+  <path d="M16 96 Q100 78 184 96 L184 118 Q100 100 16 118 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 118 Q100 100 184 118 L184 144 Q100 126 16 144 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 144 Q100 126 184 144 L184 174 L16 174 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green earthen terrace bunds -->
+  <path d="M16 118 Q100 100 184 118" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <path d="M16 144 Q100 126 184 144" fill="none" stroke="#52b788" stroke-width="7" stroke-linecap="round"/>
+  <!-- Neat rice plant tufts growing from water -->
+  <path d="M44 108 L40 94 M44 108 L44 92 M44 108 L48 94" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 100 L96 86 M100 100 L100 84 M100 100 L104 86" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M152 108 L148 94 M152 108 L152 92 M152 108 L156 94" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M56 132 L51 116 M56 132 L56 114 M56 132 L61 116" stroke="#2d6a4f" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M114 126 L109 110 M114 126 L114 108 M114 126 L119 110" stroke="#2d6a4f" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M44 162 L38 144 M44 162 L44 142 M44 162 L50 144" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M102 154 L96 136 M102 154 L102 134 M102 154 L108 136" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M154 162 L148 144 M154 162 L154 142 M154 162 L160 144" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+</svg>

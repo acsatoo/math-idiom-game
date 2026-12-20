@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4f0ff"/>
+  <!-- Background card -->
+  <rect x="26" y="26" width="148" height="148" rx="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Obtuse arc wedge (~135 deg) -->
+  <path d="M98 140 L138 140 A40 40 0 0 0 70 112 Z" fill="#b388eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer highlight arc -->
+  <path d="M148 140 A50 50 0 0 0 63 105" fill="none" stroke="#ff9f1c" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Two rays forming ~135 deg obtuse angle -->
+  <line x1="98" y1="140" x2="154" y2="140" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="98" y1="140" x2="46" y2="88" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrowheads -->
+  <polygon points="160,140 148,133 148,147" fill="#3b2f4a"/>
+  <polygon points="41,83 45,96 55,86" fill="#3b2f4a"/>
+  <!-- Golden vertex dot -->
+  <circle cx="98" cy="140" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="76" r="4" fill="#ffd166"/>
+</svg>

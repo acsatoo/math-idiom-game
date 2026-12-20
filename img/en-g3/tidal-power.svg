@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f7ff"/>
+<!-- Crescent moon pulling the tide -->
+  <path d="M156 26 A14 14 0 1 0 168 44 A11 11 0 1 1 156 26 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ocean waves & deep underwater cross-section -->
+  <path d="M14 74 Q42 60 70 74 Q98 88 126 74 Q154 60 186 74 L186 168 Q186 176 176 176 L24 176 Q14 176 14 168 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seabed -->
+  <path d="M14 156 Q60 148 100 158 Q140 166 186 154 L186 176 L14 176 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Underwater tidal turbine 1 -->
+  <rect x="64" y="114" width="12" height="44" rx="3" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="112" rx="14" ry="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 104 L62 84 Q70 80 76 86 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 120 L62 140 Q70 144 76 138 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="112" r="5" fill="#0077b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Underwater tidal turbine 2 -->
+  <rect x="128" y="118" width="12" height="42" rx="3" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="134" cy="116" rx="14" ry="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 108 L126 88 Q134 84 140 90 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 124 L126 144 Q134 148 140 142 Z" fill="#72efdd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="116" r="5" fill="#0077b6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Current flow lines -->
+  <path d="M24 108 Q40 102 52 108" fill="none" stroke="#caf0f8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 124 Q104 118 116 124" fill="none" stroke="#caf0f8" stroke-width="3" stroke-linecap="round"/>
+</svg>

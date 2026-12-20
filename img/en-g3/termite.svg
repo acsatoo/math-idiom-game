@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7e6"/>
+<!-- Wood grain tunnel background -->
+  <path d="M18 158 Q100 144 182 158" fill="none" stroke="#b08968" stroke-width="6" stroke-linecap="round"/>
+  <!-- 6 jointed legs -->
+  <path d="M84 98 L62 84 L56 96 M88 112 L60 116 L56 128 M92 126 L68 140 L66 152" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 98 L138 84 L144 96 M112 112 L140 116 L144 128 M108 126 L132 140 L134 152" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale cream-amber soft segmented abdomen -->
+  <ellipse cx="100" cy="126" rx="20" ry="28" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82" y1="116" x2="118" y2="116" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="80" y1="128" x2="120" y2="128" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="84" y1="140" x2="116" y2="140" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thorax -->
+  <rect x="86" y="88" width="28" height="16" rx="6" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Distinct oversized soldier amber-red head & curved mandibles -->
+  <rect x="82" y="54" width="36" height="36" rx="12" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 56 Q80 34 96 34 Q92 44 94 54 Z" fill="#6c4627" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 56 Q120 34 104 34 Q108 44 106 54 Z" fill="#6c4627" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Beaded antennae -->
+  <path d="M84 62 Q68 50 62 36" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 62 Q132 50 138 36" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

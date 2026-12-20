@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4f0ff"/>
+  <!-- Open anthology spread -->
+  <rect x="22" y="72" width="156" height="96" rx="8" fill="#8338ec" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 76 Q64 68 100 76 V160 Q64 152 28 160 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 76 Q136 68 172 76 V160 Q136 152 100 160 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Multiple colorful ribbon bookmarks -->
+  <polygon points="48,158 56,158 56,180 52,175 48,180" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="82,158 90,158 90,182 86,177 82,182" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="122,158 130,158 130,180 126,175 122,180" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating anthology story emblems rising out of pages -->
+  <polygon points="100,26 105,37 117,37 107,44 111,56 100,49 89,56 93,44 83,37 95,37" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="48" r="11" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="48" r="4.5" fill="#fff3b0"/>
+  <path d="M138 36 C148 30 156 42 142 56 C128 42 136 30 138 36 Z" fill="#4cc9f0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Page line blocks -->
+  <rect x="40" y="92" width="46" height="6" rx="3" fill="#ff85a1"/>
+  <rect x="40" y="106" width="40" height="5" rx="2.5" fill="#cbd5e1"/>
+  <rect x="40" y="118" width="46" height="5" rx="2.5" fill="#cbd5e1"/>
+  <rect x="114" y="92" width="44" height="6" rx="3" fill="#4cc9f0"/>
+  <rect x="114" y="106" width="40" height="5" rx="2.5" fill="#cbd5e1"/>
+  <rect x="114" y="118" width="46" height="5" rx="2.5" fill="#cbd5e1"/>
+</svg>

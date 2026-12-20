@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f5"/>
+  <!-- Background cushion oval -->
+  <ellipse cx="100" cy="158" rx="68" ry="12" fill="#fbd1e0"/>
+  <!-- Swirling ribbons behind -->
+  <path d="M74 96 C44 80 40 50 64 46 C80 44 86 64 76 80" fill="none" stroke="#ff70a6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M126 96 C156 80 160 50 136 46 C120 44 114 64 124 80" fill="none" stroke="#ff70a6" stroke-width="6" stroke-linecap="round"/>
+  <!-- Left pointe shoe -->
+  <path d="M54 66 L82 68 L88 148 C88 156 60 156 58 148 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="84" rx="10" ry="18" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flattened toe box -->
+  <path d="M60 144 H86 L84 154 H62 Z" fill="#ff70a6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Criss-cross ankle ribbons left -->
+  <line x1="58" y1="74" x2="84" y2="88" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="84" y1="74" x2="58" y2="88" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="58" y1="90" x2="84" y2="104" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right pointe shoe -->
+  <path d="M116 68 L144 66 L142 148 C140 156 112 156 112 148 Z" fill="#ffb3c6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="130" cy="84" rx="10" ry="18" fill="#ff85a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 144 H140 L138 154 H116 Z" fill="#ff70a6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Criss-cross ankle ribbons right -->
+  <line x1="116" y1="74" x2="142" y2="88" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="142" y1="74" x2="116" y2="88" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="116" y1="90" x2="142" y2="104" stroke="#ff477e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Little bow accents -->
+  <circle cx="71" cy="64" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="129" cy="64" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

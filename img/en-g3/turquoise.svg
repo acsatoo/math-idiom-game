@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cffafe"/>
+  <path d="M42 120 C34 78, 60 40, 102 38 C144 36, 168 72, 162 114 C156 154, 118 168, 76 162 C52 158, 46 138, 42 120 Z" fill="#06b6d4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 140 C98 154, 142 140, 158 102 C162 132, 138 166, 90 164 C66 162, 54 150, 52 140 Z" fill="#0891b2" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 88 C74 82, 88 94, 104 84 C122 72, 138 66, 154 72" fill="none" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M84 88 C82 110, 96 126, 92 154" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M92 118 C114 114, 132 124, 148 116" fill="none" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M66 56 C76 68, 74 78, 74 86" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M122 76 C128 90, 124 102, 126 116" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M58 72 C68 54, 88 46, 108 46" fill="none" stroke="#ecfeff" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="162.0,34.0 164.4,39.6 170.0,42.0 164.4,44.4 162.0,50.0 159.6,44.4 154.0,42.0 159.6,39.6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="38.0,149.0 40.1,153.9 45.0,156.0 40.1,158.1 38.0,163.0 35.9,158.1 31.0,156.0 35.9,153.9" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

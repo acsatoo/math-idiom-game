@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef6ff"/>
+<!-- Raincloud & falling raindrops -->
+  <path d="M36 42 Q42 28 58 32 Q68 20 84 32 Q96 32 96 44 Q96 52 84 52 L42 52 Q30 52 36 42 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 60 L44 68 M66 60 L64 68 M84 60 L82 68" stroke="#4ea8de" stroke-width="3" stroke-linecap="round"/>
+  <!-- House wall corner & downspout gutter -->
+  <rect x="20" y="74" width="38" height="96" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 66 L46 84 Q46 92 60 92 L78 92" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M46 66 L46 84 Q46 92 60 92 L78 92" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden/ribbed rain barrel -->
+  <ellipse cx="106" cy="96" rx="34" ry="10" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 96 Q68 128 74 156 Q106 164 138 156 Q144 128 140 96 Q106 106 72 96 Z" fill="#b08968" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metal hoops -->
+  <path d="M71 114 Q106 122 141 114" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M71 140 Q106 148 141 140" fill="none" stroke="#475569" stroke-width="4"/>
+  <!-- Support stand -->
+  <rect x="76" y="158" width="60" height="12" rx="2" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brass spigot & watering can -->
+  <path d="M138 142 L152 142 L152 148" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="148" y="152" width="24" height="20" rx="4" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172 154 L180 144" stroke="#52b788" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <path d="M68 158 Q66 112 76 74" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="76" cy="48" rx="12" ry="18" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="64" rx="12" ry="18" fill="#38bdf8" transform="rotate(-72 56 64)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="64" rx="12" ry="18" fill="#38bdf8" transform="rotate(72 96 64)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="86" rx="12" ry="18" fill="#7dd3fc" transform="rotate(-144 64 86)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="86" rx="12" ry="18" fill="#7dd3fc" transform="rotate(144 88 86)" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="68" r="7" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 66 C138 78, 144 98, 134 112 C122 118, 110 106, 114 90 C116 78, 120 70, 126 66 Z" fill="#b45309" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124 80 L122 98" fill="none" stroke="#fed7aa" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 120 C114 130, 122 148, 112 162 C100 168, 88 156, 90 140 C92 130, 96 124, 100 120 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 134 L98 150" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M148 118 C162 128, 168 148, 158 162 C146 168, 134 156, 136 140 C138 130, 142 124, 148 118 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 132 L144 150" fill="none" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff5eb"/>
+<!-- Ground yard -->
+  <path d="M12 152 Q100 144 188 152 L188 176 L12 176 Z" fill="#e9c46a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Classic red barn -->
+  <polygon points="32,84 86,42 140,84 140,152 32,152" fill="#e63946" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Barn roof overhang -->
+  <polyline points="24,88 86,38 148,88" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="24,88 86,38 148,88" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hayloft window -->
+  <rect x="74" y="66" width="24" height="22" rx="2" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="74" y1="66" x2="98" y2="88" stroke="#ffffff" stroke-width="2"/>
+  <line x1="98" y1="66" x2="74" y2="88" stroke="#ffffff" stroke-width="2"/>
+  <!-- Big barn X-doors -->
+  <rect x="58" y="106" width="56" height="46" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="106" x2="86" y2="152" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="58" y1="106" x2="86" y2="152" stroke="#e63946" stroke-width="3"/>
+  <line x1="86" y1="106" x2="58" y2="152" stroke="#e63946" stroke-width="3"/>
+  <line x1="86" y1="106" x2="114" y2="152" stroke="#e63946" stroke-width="3"/>
+  <line x1="114" y1="106" x2="86" y2="152" stroke="#e63946" stroke-width="3"/>
+  <!-- Wooden fence & strutting chicken -->
+  <rect x="142" y="124" width="40" height="6" rx="2" fill="#ddb892" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="138" width="40" height="6" rx="2" fill="#ddb892" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="166" y="118" width="8" height="34" rx="2" fill="#b08968" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute rooster/hen in foreground -->
+  <ellipse cx="144" cy="154" rx="14" ry="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134" cy="142" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 135 Q134 128 138 135" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="127,142 121,144 127,147" fill="#ffb703" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

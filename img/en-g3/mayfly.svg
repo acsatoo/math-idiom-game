@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8ff"/>
+<!-- Blue water ripples underneath -->
+  <path d="M18 162 Q60 152 100 162 Q140 172 182 162" fill="none" stroke="#4ea8de" stroke-width="4" stroke-linecap="round"/>
+  <!-- Very long sweeping hair-like tail filaments (cerci) -->
+  <path d="M118 122 Q156 102 182 80" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 124 Q158 116 184 102" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 126 Q154 134 176 128" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge upright triangular lacy-veined sail forewing & smaller hindwing -->
+  <path d="M78 102 Q76 34 114 34 Q130 62 96 108 Z" fill="#e0fbfc" fill-opacity="0.85" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="100" x2="106" y2="44" stroke="#4ea8de" stroke-width="2"/>
+  <line x1="92" y1="100" x2="114" y2="62" stroke="#4ea8de" stroke-width="2"/>
+  <path d="M96 108 Q112 76 126 84 Q126 102 104 114 Z" fill="#caf0f8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate forelegs extending forward & mid/hind legs -->
+  <path d="M56 104 L32 94 M68 112 L60 132 M80 116 L78 136" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slender arched golden-tan body -->
+  <path d="M54 104 Q84 102 120 124" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M54 104 Q84 102 120 124" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="102" r="6" fill="#d97706" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="100" r="2" fill="#3b2f4a"/>
+</svg>

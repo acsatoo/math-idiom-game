@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8f5"/>
+  <!-- Left bamboo tile -->
+  <g transform="translate(54,106) rotate(-10)">
+    <rect x="-24" y="-34" width="48" height="68" rx="7" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-24" y="-38" width="48" height="66" rx="7" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-12" y="-24" width="6" height="22" rx="3" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="6" y="-24" width="6" height="22" rx="3" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3" y="2" width="6" height="20" rx="3" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Right lotus/gem tile -->
+  <g transform="translate(146,106) rotate(10)">
+    <rect x="-24" y="-34" width="48" height="68" rx="7" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-24" y="-38" width="48" height="66" rx="7" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="0,-24 12,-4 0,16 -12,-4" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-4" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Center circles (pin-dot) tile in front -->
+  <rect x="74" y="64" width="52" height="72" rx="8" fill="#52b788" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="56" width="52" height="72" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="18" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="10" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="4" fill="#e63946"/>
+</svg>

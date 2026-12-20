@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9e7"/>
+  <!-- Book cover & pages -->
+  <rect x="44" y="34" width="120" height="136" rx="10" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="34" width="18" height="136" rx="4" fill="#1b6b61" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="46" width="84" height="112" rx="6" fill="#fff8eb" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Four seasonal quadrants (NO text!) -->
+  <rect x="74" y="52" width="34" height="46" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="52" width="34" height="46" rx="4" fill="#8ecae6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="104" width="34" height="46" rx="4" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="104" width="34" height="46" rx="4" fill="#a8e6cf" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sun icon (top-left) -->
+  <circle cx="91" cy="75" r="9" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crescent moon & star (top-right) -->
+  <path d="M132 64 A10 10 0 1 0 138 84 A7 7 0 1 1 132 64 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Autumn leaf (bottom-left) -->
+  <path d="M91 114 C99 122 99 134 91 140 C83 134 83 122 91 114 Z" fill="#e76f51" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sprouting plant (bottom-right) -->
+  <line x1="129" y1="142" x2="129" y2="122" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="123" cy="126" rx="6" ry="4" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="135" cy="122" rx="6" ry="4" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

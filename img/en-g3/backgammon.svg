@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e6"/>
+  <!-- Wooden backgammon case -->
+  <rect x="22" y="34" width="156" height="132" rx="10" fill="#a97142" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="42" width="64" height="116" rx="4" fill="#f5ebe0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="106" y="42" width="64" height="116" rx="4" fill="#f5ebe0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="40" width="12" height="120" fill="#8d5524" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="30,42 46,42 38,88" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="30,158 46,158 38,112" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="46,42 62,42 54,88" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="46,158 62,158 54,112" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="62,42 78,42 70,88" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="62,158 78,158 70,112" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="78,42 94,42 86,88" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="78,158 94,158 86,112" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="106,42 122,42 114,88" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="106,158 122,158 114,112" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="122,42 138,42 130,88" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="122,158 138,158 130,112" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="138,42 154,42 146,88" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="138,158 154,158 146,112" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="154,42 170,42 162,88" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="1.8"/>
+  <polygon points="154,158 170,158 162,112" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8"/>
+  <circle cx="38" cy="50" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="50" r="6" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="62" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="62" r="6" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="150" r="6" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="150" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="138" r="6" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="138" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="92" width="16" height="16" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121" cy="97" r="1.7" fill="#3b2f4a"/>
+  <circle cx="127" cy="103" r="1.7" fill="#3b2f4a"/>
+  <rect x="138" y="94" width="16" height="16" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="102" r="2" fill="#e63946"/>
+</svg>

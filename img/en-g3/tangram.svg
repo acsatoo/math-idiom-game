@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9ec"/>
+  <!-- Soft tray shadow & wooden puzzle tray frame -->
+  <ellipse cx="100" cy="176" rx="68" ry="6" fill="#e9dec4"/>
+  <rect x="30" y="30" width="140" height="140" rx="10" fill="#e9d8a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tray corner brass pins -->
+  <circle cx="35" cy="35" r="2.2" fill="#8d5524"/>
+  <circle cx="165" cy="35" r="2.2" fill="#8d5524"/>
+  <circle cx="35" cy="165" r="2.2" fill="#8d5524"/>
+  <circle cx="165" cy="165" r="2.2" fill="#8d5524"/>
+  <!-- 7 classic tangram polygons filling 40..160 x 40..160 -->
+  <!-- Large triangle 1 (top) -->
+  <polygon points="40,40 160,40 100,100" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large triangle 2 (left) -->
+  <polygon points="40,40 100,100 40,160" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Medium triangle (bottom-right) -->
+  <polygon points="100,160 160,100 160,160" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small triangle 1 (top-right inner) -->
+  <polygon points="160,40 160,100 130,70" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Square (center-right) -->
+  <polygon points="130,70 160,100 130,130 100,100" fill="#b388eb" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small triangle 2 (center-bottom) -->
+  <polygon points="100,100 130,130 70,130" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Parallelogram (bottom-left) -->
+  <polygon points="40,160 70,130 130,130 100,160" fill="#ff85a1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

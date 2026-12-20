@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1faee"/>
+<!-- Rolling meadow & sky -->
+  <path d="M14 148 Q100 130 186 148 L186 176 L14 176 Z" fill="#74c69d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="38" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hive 1 (left - sky blue) -->
+  <rect x="28" y="128" width="44" height="24" rx="3" fill="#a8dadc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="106" width="44" height="22" rx="3" fill="#bde0fe" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="24,106 76,106 72,96 28,96" fill="#457b9d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="146" width="20" height="6" fill="#3b2f4a"/>
+  <!-- Hive 2 (center - warm yellow) -->
+  <rect x="78" y="122" width="46" height="26" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="98" width="46" height="24" rx="3" fill="#ffe599" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74,98 128,98 124,88 78,88" fill="#e76f51" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="142" width="22" height="6" fill="#3b2f4a"/>
+  <!-- Hive 3 (right - coral pink) -->
+  <rect x="130" y="128" width="44" height="24" rx="3" fill="#ffcad4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="106" width="44" height="22" rx="3" fill="#ffafcc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="126,106 178,106 174,96 130,96" fill="#9d4edd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="146" width="20" height="6" fill="#3b2f4a"/>
+  <!-- Wildflowers & bees -->
+  <circle cx="44" cy="166" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="164" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="166" r="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="64" rx="7" ry="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="58" rx="4" ry="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="54" rx="7" ry="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="48" rx="4" ry="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 64 Q80 48 98 54" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="3 4"/>
+</svg>

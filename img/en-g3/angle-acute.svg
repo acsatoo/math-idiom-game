@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaf2"/>
+  <!-- Background card -->
+  <rect x="26" y="26" width="148" height="148" rx="16" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Acute arc wedge -->
+  <path d="M50 142 L94 142 A44 44 0 0 0 80 109 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer curved arc -->
+  <path d="M106 142 A56 56 0 0 0 88 100" fill="none" stroke="#2a9d8f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Two rays forming ~42 deg acute angle -->
+  <line x1="50" y1="142" x2="150" y2="142" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="50" y1="142" x2="128" y2="66" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrowheads -->
+  <polygon points="156,142 144,135 144,149" fill="#3b2f4a"/>
+  <polygon points="133,61 120,65 129,75" fill="#3b2f4a"/>
+  <!-- Golden vertex dot -->
+  <circle cx="50" cy="142" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="116" r="3.5" fill="#4ea8de"/>
+</svg>

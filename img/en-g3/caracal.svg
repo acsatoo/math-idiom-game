@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+<!-- Ground shadow -->
+  <ellipse cx="100" cy="166" rx="48" ry="8" fill="#fed7aa"/>
+  <!-- Alert seated tawny body & tail -->
+  <path d="M120 156 Q156 156 164 132" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+  <path d="M120 156 Q156 156 164 132" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 162 L78 106 L124 106 L132 162 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front legs & chest -->
+  <path d="M84 162 L84 114 M110 162 L110 114" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="97" cy="124" rx="14" ry="22" fill="#fde68a"/>
+  <!-- Iconic tall black-backed ears with long sweeping black tufts -->
+  <polygon points="70,74 56,34 86,58" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="124,74 138,34 108,58" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 34 Q46 22 40 28 M56 34 Q48 18 44 20" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M138 34 Q148 22 154 28 M138 34 Q146 18 150 20" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Expressive cat head -->
+  <circle cx="97" cy="80" r="26" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="97" cy="90" rx="12" ry="9" fill="#fef3c7"/>
+  <!-- Dark facial lines & amber eyes -->
+  <ellipse cx="86" cy="78" rx="4" ry="3.5" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="78" rx="4" ry="3.5" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="78" r="2" fill="#3b2f4a"/>
+  <circle cx="108" cy="78" r="2" fill="#3b2f4a"/>
+  <polygon points="93,88 101,88 97,93" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

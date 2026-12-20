@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <rect x="26" y="26" width="148" height="148" rx="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="46" y1="34" x2="46" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="46" x2="166" y2="46" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="64" y1="34" x2="64" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="64" x2="166" y2="64" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="82" y1="34" x2="82" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="82" x2="166" y2="82" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="118" y1="34" x2="118" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="118" x2="166" y2="118" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="136" y1="34" x2="136" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="136" x2="166" y2="136" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="154" y1="34" x2="154" y2="166" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="154" x2="166" y2="154" stroke="#e2e8f0" stroke-width="1.8"/>
+  <line x1="34" y1="100" x2="166" y2="100" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="34" x2="100" y2="166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,29 95,38 105,38" fill="#3b2f4a"/>
+  <polygon points="171,100 162,95 162,105" fill="#3b2f4a"/>
+  <polygon points="64,136 136,118 118,64" fill="#4ea8de" opacity="0.35" stroke="#4361ee" stroke-width="3"/>
+  <circle cx="64" cy="136" r="5" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="118" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="64" r="5" fill="#8cd790" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

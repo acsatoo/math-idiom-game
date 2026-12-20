@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef7ff"/>
+  <!-- Main slate board -->
+  <rect x="34" y="76" width="132" height="92" rx="10" fill="#2b2d42" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hinge top bar (fixed) -->
+  <rect x="34" y="76" width="132" height="18" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44,76 58,76 50,94 36,94" fill="#2b2d42"/>
+  <polygon points="74,76 88,76 80,94 66,94" fill="#2b2d42"/>
+  <polygon points="104,76 118,76 110,94 96,94" fill="#2b2d42"/>
+  <polygon points="134,76 148,76 140,94 126,94" fill="#2b2d42"/>
+  <!-- Hinged top clap-stick open at an angle -->
+  <g transform="translate(34,76) rotate(-20)">
+    <rect x="0" y="-18" width="132" height="18" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="12,-18 26,-18 34,0 20,0" fill="#2b2d42"/>
+    <polygon points="42,-18 56,-18 64,0 50,0" fill="#2b2d42"/>
+    <polygon points="72,-18 86,-18 94,0 80,0" fill="#2b2d42"/>
+    <polygon points="102,-18 116,-18 124,0 110,0" fill="#2b2d42"/>
+  </g>
+  <!-- Pivot triangle hinge -->
+  <polygon points="34,76 52,76 34,94" fill="#94a3b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="41" cy="83" r="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colored slate bars & icons ONLY (ZERO letters or digits) -->
+  <line x1="46" y1="114" x2="154" y2="114" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="138" x2="154" y2="138" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="114" x2="100" y2="158" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="48" y="102" width="44" height="6" rx="3" fill="#4cc9f0"/>
+  <rect x="108" y="102" width="44" height="6" rx="3" fill="#ffd166"/>
+  <rect x="48" y="122" width="38" height="8" rx="4" fill="#ff6b6b"/>
+  <circle cx="116" cy="126" r="5" fill="#8cd790"/>
+  <circle cx="132" cy="126" r="5" fill="#8cd790"/>
+  <polygon points="62,146 78,153 62,160" fill="#ffd166"/>
+  <rect x="108" y="149" width="40" height="7" rx="3.5" fill="#b388eb"/>
+</svg>

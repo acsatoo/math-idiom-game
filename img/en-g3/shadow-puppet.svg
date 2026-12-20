@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8eb"/>
+  <!-- Theater screen frame -->
+  <rect x="24" y="26" width="152" height="122" rx="10" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="36" width="132" height="102" rx="6" fill="#ffe599" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm glowing light radial highlight -->
+  <circle cx="100" cy="87" r="42" fill="#fff7d6" opacity="0.7"/>
+  <!-- Ornate dragon/bird shadow puppet silhouette -->
+  <path d="M74 106 C64 98 62 84 72 76 C60 70 56 54 70 48 C78 58 84 62 94 58 C100 48 114 48 122 58 L138 54 L130 66 L142 74 L122 76 C126 90 118 104 104 108 L108 124 L94 118 L84 124 Z" fill="#2b2d42" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye cutout glowing -->
+  <circle cx="114" cy="64" r="3" fill="#fff7d6"/>
+  <!-- Wing ornamental cutouts -->
+  <circle cx="76" cy="64" r="3.5" fill="#fff7d6"/>
+  <circle cx="86" cy="82" r="4" fill="#fff7d6"/>
+  <!-- Wooden control rods extending below -->
+  <line x1="88" y1="116" x2="72" y2="176" stroke="#c68642" stroke-width="4" stroke-linecap="round"/>
+  <line x1="88" y1="116" x2="72" y2="176" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="118" y1="96" x2="132" y2="176" stroke="#c68642" stroke-width="4" stroke-linecap="round"/>
+  <line x1="118" y1="96" x2="132" y2="176" stroke="#3b2f4a" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="72" cy="176" r="5" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="176" r="5" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

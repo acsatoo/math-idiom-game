@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdf4"/>
+  <!-- Board frame -->
+  <rect x="20" y="34" width="160" height="132" rx="12" fill="#e9d8a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 6 story panels (2 rows x 3 cols) -->
+  <!-- Panel 1: mountain & sun -->
+  <rect x="30" y="46" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="58" r="5" fill="#ffd166"/>
+  <polygon points="33,92 48,70 60,92" fill="#8cd790"/>
+  <polygon points="48,92 60,74 68,92" fill="#52b788"/>
+  <!-- Panel 2: sailboat -->
+  <rect x="80" y="46" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="98,54 112,76 98,76" fill="#ff6b6b"/>
+  <polygon points="88,78 112,78 106,88 94,88" fill="#4ea8de"/>
+  <!-- Panel 3: star burst -->
+  <rect x="130" y="46" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="150,54 155,66 167,66 157,74 161,86 150,79 139,86 143,74 133,66 145,66" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Panel 4: rocket -->
+  <rect x="30" y="106" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 114 C56 122 56 134 50 142 C44 134 44 122 50 114 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="46,142 54,142 50,150" fill="#ffd166"/>
+  <!-- Panel 5: castle -->
+  <rect x="80" y="106" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="126" width="24" height="24" fill="#b388eb"/>
+  <polygon points="88,126 100,114 112,126" fill="#ff85a1"/>
+  <!-- Panel 6: rainbow heart/flower -->
+  <rect x="130" y="106" width="40" height="50" rx="5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="130" r="11" fill="#4cc9f0"/>
+  <circle cx="150" cy="130" r="5" fill="#ffd166"/>
+  <!-- Red pushpins & connecting arrows -->
+  <circle cx="50" cy="46" r="3.5" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="46" r="3.5" fill="#4ea8de" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="46" r="3.5" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 71 H79" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>
+  <path d="M121 71 H129" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>
+</svg>

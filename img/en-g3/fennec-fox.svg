@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e7"/>
+<!-- Desert sand dune -->
+  <path d="M12 154 Q100 134 188 154 L188 176 L12 176 Z" fill="#fcd34d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge fluffy black-tipped tail -->
+  <path d="M116 138 Q162 124 168 146 Q162 166 118 156 Z" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="144" r="7" fill="#3b2f4a"/>
+  <!-- Tiny seated cream body -->
+  <ellipse cx="96" cy="136" rx="22" ry="20" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="138" width="8" height="20" rx="4" fill="#fde68a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="138" width="8" height="20" rx="4" fill="#fde68a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ENORMOUS oversized triangular bat-like ears -->
+  <polygon points="78,94 34,32 92,76" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="76,88 46,44 86,76" fill="#ffcad4"/>
+  <polygon points="114,94 158,32 100,76" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="116,88 146,44 106,76" fill="#ffcad4"/>
+  <!-- Cute round head & big glossy eyes -->
+  <ellipse cx="96" cy="94" rx="24" ry="20" fill="#fef3c7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="106" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85" cy="90" r="1.5" fill="#ffffff"/>
+  <circle cx="105" cy="90" r="1.5" fill="#ffffff"/>
+  <polygon points="92,100 100,100 96,105" fill="#3b2f4a"/>
+</svg>

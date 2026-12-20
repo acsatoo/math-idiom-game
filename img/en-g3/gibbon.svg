@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eafaf1"/>
+<!-- Jungle branch overhead & tropical leaves -->
+  <path d="M16 44 Q100 32 184 44" fill="none" stroke="#7f4f24" stroke-width="12" stroke-linecap="round"/>
+  <path d="M16 44 Q100 32 184 44" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="34" cy="30" rx="12" ry="6" transform="rotate(-20 34 30)" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="166" cy="30" rx="12" ry="6" transform="rotate(20 166 30)" fill="#52b788" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Extraordinarily long swinging arms -->
+  <path d="M88 94 Q68 62 56 44" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M114 94 Q134 62 146 44" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <!-- Plump black body & bent legs (no tail - true ape!) -->
+  <ellipse cx="100" cy="118" rx="22" ry="28" fill="#3b2f4a"/>
+  <path d="M88 140 Q82 158 92 166" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M112 140 Q118 158 108 166" fill="none" stroke="#3b2f4a" stroke-width="12" stroke-linecap="round"/>
+  <!-- Round head with iconic white facial ruff -->
+  <circle cx="100" cy="84" r="20" fill="#3b2f4a"/>
+  <circle cx="100" cy="86" r="15" fill="#fef3c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="86" r="11" fill="#475569"/>
+  <circle cx="95" cy="83" r="2.5" fill="#ffffff"/>
+  <circle cx="105" cy="83" r="2.5" fill="#ffffff"/>
+  <path d="M95 91 Q100 95 105 91" fill="none" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

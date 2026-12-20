@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef9e7"/>
+<!-- Savanna grass -->
+  <path d="M16 162 L184 162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Short black-ringed tail -->
+  <path d="M132 104 Q152 104 156 124" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
+  <path d="M132 104 Q152 104 156 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="155" cy="122" r="4" fill="#3b2f4a"/>
+  <!-- Remarkably long slender legs -->
+  <rect x="64" y="114" width="9" height="48" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="116" width="9" height="46" rx="4" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="114" width="9" height="48" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="116" width="9" height="46" rx="4" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lean spotted golden body -->
+  <ellipse cx="98" cy="104" rx="38" ry="16" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="100" r="4" fill="#3b2f4a"/>
+  <circle cx="102" cy="106" r="4" fill="#3b2f4a"/>
+  <circle cx="114" cy="98" r="4" fill="#3b2f4a"/>
+  <circle cx="122" cy="108" r="3.5" fill="#3b2f4a"/>
+  <!-- Long neck & small head with HUGE tall rounded ears -->
+  <rect x="56" y="72" width="16" height="32" rx="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="54" cy="48" rx="8" ry="16" transform="rotate(-10 54 48)" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="68" cy="48" rx="8" ry="16" transform="rotate(10 68 48)" fill="#3b2f4a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="46" r="3" fill="#ffffff"/>
+  <circle cx="60" cy="70" r="14" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="68" r="2.5" fill="#3b2f4a"/>
+  <polygon points="46,72 52,72 49,76" fill="#ff9ebb"/>
+</svg>

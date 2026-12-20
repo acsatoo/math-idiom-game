@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef2ff"/>
+  <!-- Soft shadow beneath puzzle -->
+  <ellipse cx="100" cy="172" rx="64" ry="8" fill="#dbe3f8"/>
+  <!-- Top-left coral puzzle piece -->
+  <path d="M38 42 H98 V62 C108 62 108 82 98 82 V102 H78 C78 92 58 92 58 102 H38 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-left sunny yellow puzzle piece -->
+  <path d="M38 102 H58 C58 92 78 92 78 102 H98 V122 C88 122 88 142 98 142 V162 H38 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-right mint green puzzle piece -->
+  <path d="M98 102 H118 C118 112 138 112 138 102 H158 V162 H98 V142 C88 142 88 122 98 122 Z" fill="#8cd790" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top-right sky blue puzzle piece floating slightly out -->
+  <g transform="translate(10,-10)">
+    <path d="M98 42 H158 V102 H138 C138 112 118 112 118 102 H98 V82 C108 82 108 62 98 62 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="136" cy="64" r="5" fill="#bde0fe"/>
+    <circle cx="146" cy="54" r="3" fill="#bde0fe"/>
+  </g>
+  <!-- Subtle shine dots -->
+  <circle cx="54" cy="58" r="4" fill="#ffa8a8"/>
+  <circle cx="64" cy="52" r="2.5" fill="#ffa8a8"/>
+  <circle cx="54" cy="146" r="4" fill="#ffe8a3"/>
+  <circle cx="142" cy="146" r="4" fill="#c7f9cc"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff9f0"/>
+  <!-- Golden Fibonacci tiled squares -->
+  <rect x="26" y="54" width="91" height="91" fill="#ffadad" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="117" y="54" width="56" height="56" fill="#ffd6a5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="110" width="35" height="35" fill="#fdffb6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="117" y="124" width="21" height="21" fill="#caffbf" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="117" y="110" width="14" height="14" fill="#9bf6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="131" y="110" width="7" height="7" fill="#bdb2ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="131" y="117" width="7" height="7" fill="#ffc6ff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Continuous logarithmic spiral arc -->
+  <path d="M26 145 A91 91 0 0 1 117 54 A56 56 0 0 1 173 110 A35 35 0 0 1 138 145 A21 21 0 0 1 117 124 A14 14 0 0 1 131 110 A7 7 0 0 1 138 117 A7 7 0 0 1 131 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="131" cy="124" r="3.5" fill="#e63946"/>
+</svg>

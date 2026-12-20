@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+  <polygon points="60.0,32.0 140.0,32.0 164.0,56.0 164.0,144.0 140.0,168.0 60.0,168.0 36.0,144.0 36.0,56.0" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60.0,32.0 140.0,32.0 126.0,54.0 74.0,54.0" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="140.0,32.0 164.0,56.0 142.0,70.0 126.0,54.0" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="164.0,56.0 164.0,144.0 142.0,130.0 142.0,70.0" fill="#0284c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="164.0,144.0 140.0,168.0 126.0,146.0 142.0,130.0" fill="#0369a1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="140.0,168.0 60.0,168.0 74.0,146.0 126.0,146.0" fill="#0284c7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="60.0,168.0 36.0,144.0 58.0,130.0 74.0,146.0" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36.0,144.0 36.0,56.0 58.0,70.0 58.0,130.0" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36.0,56.0 60.0,32.0 74.0,54.0 58.0,70.0" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74.0,54.0 126.0,54.0 142.0,70.0 142.0,130.0 126.0,146.0 74.0,146.0 58.0,130.0 58.0,70.0" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="66.0,86.0 108.0,54.0 124.0,54.0 62.0,108.0" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74.0,128.0 138.0,76.0 142.0,92.0 88.0,140.0" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="36.0,26.0 39.0,33.0 46.0,36.0 39.0,39.0 36.0,46.0 33.0,39.0 26.0,36.0 33.0,33.0" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="168.0,148.0 170.4,153.6 176.0,156.0 170.4,158.4 168.0,164.0 165.6,158.4 160.0,156.0 165.6,153.6" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="38" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
