@@ -748,8 +748,8 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 }
 .ws-grid-wrap.drag-mode { touch-action: none; }
 .ws-grid-wrap.size-10 { width: min(100%, 580px); }
-.ws-grid-wrap.size-15 { width: min(100%, 720px); min-width: 460px; }
-.ws-grid-wrap.size-15.zoomed { min-width: 680px; }
+.ws-grid-wrap.size-12 { width: min(100%, 660px); }
+.ws-grid-wrap.size-12.zoomed { min-width: 620px; }
 
 .ws-svg {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -760,7 +760,7 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   display: grid; gap: 2px;
 }
 .ws-grid.size-10 { grid-template-columns: repeat(10, 1fr); gap: 4px; }
-.ws-grid.size-15 { grid-template-columns: repeat(15, 1fr); gap: 3px; }
+.ws-grid.size-12 { grid-template-columns: repeat(12, 1fr); gap: 3px; }
 
 .ws-cell {
   aspect-ratio: 1 / 1;
@@ -777,10 +777,10 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   padding-top: 4px;
 }
 .ws-grid.size-10 .ws-cell rt { font-size: 0.44em; }
-.ws-grid.size-15 .ws-cell {
-  font-size: clamp(1rem, 2.5vw, 1.38rem);
+.ws-grid.size-12 .ws-cell {
+  font-size: clamp(1.05rem, 3vw, 1.55rem);
 }
-.ws-grid-wrap.size-15.zoomed .ws-cell { font-size: 1.48rem; }
+.ws-grid-wrap.size-12.zoomed .ws-cell { font-size: 1.65rem; }
 
 .ws-cell.start-pick {
   background: #ffe066; border-color: var(--orange);

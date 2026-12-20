@@ -360,9 +360,9 @@
   /* ---------- 4. 成語方格尋寶（20×20 / 大班 10×10 帶注音） ---------- */
   function startSearch() {
     const isK = App.state.level === 'k';
-    const SIZE = isK ? 10 : 15;
+    const SIZE = isK ? 10 : 12;
     const all4 = pool().filter(item => item.w && item.w.length === 4);
-    const battle = App.createBattle({ capBossHp: isK ? 10 : 25 });
+    const battle = App.createBattle({ capBossHp: isK ? 10 : 16 });
     const monster = battle.monster();
     const targetCount = Math.min(battle.bossMaxHp(), all4.length);
 
@@ -777,7 +777,7 @@
 
     const $toolbar = el('div', { class: 'ws-toolbar' },
       el('div', { class: 'ws-toolbar-group' }, $hintBtn, $modeBtn, $zoomBtn),
-      el('div', { class: 'ws-tip' }, isK ? '10×10 橫＋直尋寶' : '15×15 橫＋直尋寶')
+      el('div', { class: 'ws-tip' }, isK ? '10×10 橫＋直尋寶' : '12×12 橫＋直尋寶')
     );
 
     function buildReviewModal(items, title) {
