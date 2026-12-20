@@ -118,6 +118,7 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 .question-card .prompt { font-size: 1.2rem; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
 .question-card .expr { font-size: 4rem; font-weight: 900; letter-spacing: 2px; }
 .question-card .pic { font-size: 4.5rem; letter-spacing: 8px; line-height: 1.2; }
+.question-card .pic.en-pic { font-size: 6rem; letter-spacing: 0; padding: 6px 0; }
 .question-card .meaning-q {
   font-size: 1.85rem; font-weight: 800; line-height: 1.45;
   padding: 12px 44px 4px;
@@ -158,6 +159,8 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 .opt:active { transform: translateY(4px); box-shadow: 0 2px 0 #e3dced; }
 .opt.idiom { font-size: 2rem; padding: 16px 10px 12px; line-height: 1.5; }
 .opt.meaning-opt { font-size: 1.2rem; font-weight: 700; line-height: 1.4; padding: 14px 16px; }
+.opt.en-word { font-size: 2rem; font-weight: 800; letter-spacing: 0.5px; }
+.en-ans { font-size: 1.45rem; font-weight: 900; }
 .opt.correct { background: #dcffe9; border-color: var(--green); animation: pop .35s; }
 .opt.wrong { background: #ffe1e1; border-color: var(--red); animation: shake .35s; }
 .opt:disabled { cursor: default; }
@@ -280,6 +283,7 @@ rt { font-size: 0.52em; font-weight: 800; color: #5a4575; letter-spacing: 0; lin
   .opt { font-size: 2rem; min-height: 84px; }
   .opt.idiom { font-size: 1.5rem; }
   .opt.meaning-opt { font-size: 1.1rem; min-height: 68px; }
+  .opt.en-word { font-size: 1.55rem; }
   .idiom-line .ch { width: 74px; height: 96px; font-size: 2.3rem; }
   .mascot .owl { font-size: 3rem; }
   .mascot .bubble { font-size: 1.05rem; }

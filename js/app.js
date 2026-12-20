@@ -62,7 +62,7 @@
 
   /* ---------- 語音 ---------- */
   const synth = window.speechSynthesis;
-  let zhVoice = null;
+  let zhVoice = null, enVoice = null;
   function pickVoice() {
     if (!synth) return;
     const voices = synth.getVoices();
@@ -70,6 +70,9 @@
       voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
       voices.find(v => /zh[-_](HK|Hant)/i.test(v.lang)) ||
       voices.find(v => /^zh/i.test(v.lang)) || null;
+    enVoice =
+      voices.find(v => /en[-_]US/i.test(v.lang)) ||
+      voices.find(v => /^en/i.test(v.lang)) || null;
   }
   if (synth) {
     pickVoice();
@@ -82,6 +85,15 @@
     u.lang = zhVoice ? zhVoice.lang : 'zh-TW';
     if (zhVoice) u.voice = zhVoice;
     u.rate = state.level === 'k' ? 0.8 : 0.9;
+    synth.speak(u);
+  }
+  function speakEn(text) {
+    if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    if (enVoice) u.voice = enVoice;
+    u.rate = 0.82;
     synth.speak(u);
   }
   function speakBtn(getText) {
@@ -172,7 +184,7 @@
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
           el('span', { class: 'emoji' }, '🧸'), '幼兒園大班',
-          el('span', { class: 'sub' }, '10 以內加減・簡單成語・全部有注音')),
+          el('span', { class: 'sub' }, '10 以內加減・簡單成語・生活英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🎒'), '小學三年級',
           el('span', { class: 'sub' }, '九九乘法・二位數加減・除法・150 個成語'))
@@ -204,7 +216,11 @@
         level === 'g3'
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null
-      )
+      ),
+      level === 'k' ? el('div', { class: 'section-title' }, '🔤 英文') : null,
+      level === 'k' ? el('div', { class: 'menu-grid' },
+        card('enPicture', 'c-blue', '🖼️', '看圖選單字', '動物・植物・天氣・日常生活')
+      ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }
 
@@ -248,7 +264,7 @@
   window.App = {
     state, games: {},
     el, rand, shuffle, sample, rubyWord, rubyChar,
-    speak, speakBtn, sfx, confetti, mascot,
+    speak, speakEn, speakBtn, sfx, confetti, mascot,
     setScreen, onCleanup, showHome, showLevel, showResult, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
