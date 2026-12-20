@@ -9,9 +9,9 @@
     let a, b, op, ans;
     if (level === 'k') {
       if (Math.random() < 0.5) {
-        op = '+'; a = rand(1, 99); b = rand(1, 100 - a); ans = a + b;
+        op = '+'; a = rand(1, 19); b = rand(1, 20 - a); ans = a + b;
       } else {
-        op = '−'; a = rand(2, 100); b = rand(1, a); ans = a - b;
+        op = '−'; a = rand(2, 20); b = rand(1, a); ans = a - b;
       }
     } else {
       const t = rand(0, 3);
@@ -35,9 +35,12 @@
     while (set.size < 4 && guard++ < 200) {
       const d = rand(1, spread) * (Math.random() < 0.5 ? -1 : 1);
       const v = answer + d;
-      if (v >= 0) set.add(v);
+      if (v >= 0 && (level !== 'k' || v <= 20)) set.add(v);
     }
-    for (let v = answer + 1; set.size < 4; v++) set.add(v);
+    for (let v = 0; set.size < 4; v++) {
+      const cand = level === 'k' ? (answer + v + 1 <= 20 ? answer + v + 1 : Math.max(0, answer - v - 1)) : answer + v + 1;
+      set.add(cand);
+    }
     return shuffle([...set]);
   }
 
