@@ -1,7 +1,7 @@
 /* 大班英文：看圖選單字 */
 (function () {
   const { el, shuffle, sample } = App;
-  const ROUND = 10;
+  const ROUND = 25;
 
   function startEnPicture() {
     const all = window.ENGLISH_K || [];
