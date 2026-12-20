@@ -173,6 +173,52 @@
     };
   }
 
+  /* ---------- 九宮格轉盤盤面與發放獎勵 ---------- */
+  function buildWheelSlots() {
+    // 3 格不重複字卡 + 3 格金幣(10/20/30) + 3 格獎狀 = 9 格均分 (1/3 : 1/3 : 1/3)
+    const pool = ALL_CARDS.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const slots = [
+      { type: 'card', ch: pool[0] },
+      { type: 'card', ch: pool[1] },
+      { type: 'card', ch: pool[2] },
+      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[0] || 10 },
+      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[1] || 20 },
+      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[2] || 30 },
+      { type: 'cert' },
+      { type: 'cert' },
+      { type: 'cert' }
+    ];
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    return slots;
+  }
+
+  function grantReward(player, slot, monsterName) {
+    const st = loadLocal(player);
+    if (slot.type === 'card') {
+      const ch = slot.ch;
+      st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
+      const related = prizesForCard(ch);
+      pushToSheet(player, st, '轉盤-字卡', `討伐 ${monsterName || '怪獸'} 轉到字卡「${ch}」`);
+      return { type: 'card', ch, count: st.cards[ch], prizes: related, state: st };
+    }
+    if (slot.type === 'coin') {
+      const amt = Number(slot.amount) || 10;
+      st.coins += amt;
+      pushToSheet(player, st, '轉盤-金幣', `討伐 ${monsterName || '怪獸'} 轉到 ${amt} 金幣`);
+      return { type: 'coin', amount: amt, totalCoins: st.coins, state: st };
+    }
+    st.certs += 1;
+    pushToSheet(player, st, '轉盤-獎狀', `討伐 ${monsterName || '怪獸'} 轉到感謝函獎狀 1 張`);
+    return { type: 'cert', totalCerts: st.certs, state: st };
+  }
+
   /* ---------- 獎勵核心操作 ---------- */
   function rollChest(player, monsterName) {
     const st = loadLocal(player);
@@ -513,6 +559,8 @@
     prizesForCard,
     loadLocal,
     syncFromSheet,
+    buildWheelSlots,
+    grantReward,
     rollChest,
     exchangeCerts,
     sellCard,

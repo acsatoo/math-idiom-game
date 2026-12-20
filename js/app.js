@@ -632,82 +632,164 @@
   ];
 
   function buildChest(tier, monsterName, perfect = false) {
-    const lv = Math.max(1, Math.min(5, Number(tier) || 1));
     const player = currentPlayer();
-    const area = el('div', { class: 'chest-area' });
-    let opened = false;
+    const totalSpins = perfect ? 2 : 1;
+    let spinsLeft = totalSpins;
+    let spinning = false;
+    let spinTimer = null;
 
-    const btn = el('button', { class: 'chest-btn' },
-      el('div', { class: 'chest-svg-wrap', html: CHEST_SVG }),
-      el('div', { class: 'chest-title' }, perfect ? '✨ 無傷完美通關！點我開寶箱！' : '🎁 點擊開啟勝利寶箱！'),
-      el('div', { class: 'chest-sub' }, `LV.${lv} 戰利品寶箱・有機會開出字卡 / 金幣 / 獎狀`)
-    );
+    const slots = window.Rewards
+      ? Rewards.buildWheelSlots()
+      : [
+        { type: 'card', ch: '海' }, { type: 'coin', amount: 10 }, { type: 'cert' },
+        { type: 'coin', amount: 20 }, { type: 'card', ch: '吃' }, { type: 'cert' },
+        { type: 'cert' }, { type: 'coin', amount: 30 }, { type: 'card', ch: 'I' }
+      ];
 
-    btn.addEventListener('click', () => {
-      if (opened) return;
-      opened = true;
-      btn.classList.add('opening');
-      sfx('flip');
+    // 視覺跑馬燈順序（外圈順時針＋中間）
+    const PATH = [0, 1, 2, 5, 8, 7, 6, 3, 4];
+    let pathCursor = 0;
 
-      setTimeout(() => {
-        area.innerHTML = '';
-        const drop = window.Rewards
-          ? Rewards.rollChest(player, monsterName)
-          : { type: 'cert', totalCerts: 1 };
-
-        if (drop.type === 'card') {
-          const prizeList = (drop.prizes || []).map(p => `${p.emoji}${p.name}`).join(' ／ ');
-          sfx('ko');
-          confetti(130);
-          area.appendChild(el('div', { class: 'reward-card jackpot' },
-            el('div', { class: 'reward-badge' }, '🃏 獲得大獎字卡碎片！'),
-            el('div', { class: 'chest-reveal-tile' }, drop.ch),
-            el('div', { style: 'font-size:1.15rem;font-weight:900;color:#1b2230;margin:4px 0' },
-              `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
-            el('div', { style: 'font-size:0.92rem;font-weight:800;color:#6e3b00' },
-              `可用於融合：${prizeList}`),
-            el('div', { style: 'margin-top:12px' },
-              el('button', {
-                class: 'pill-btn on',
-                onclick: () => Rewards.showHub(player)
-              }, `🎁 前往 ${player} 的獎勵中心`))
-          ));
-        } else if (drop.type === 'coin') {
-          sfx('win');
-          confetti(70);
-          area.appendChild(el('div', { class: 'reward-card coin-card' },
-            el('div', { class: 'reward-badge', style: 'background:#0074bd' }, '🪙 獲得 ROBLOX 金幣！'),
-            el('div', { class: 'reward-prize' }, `🪙 +${drop.amount} 金幣`),
-            el('div', { style: 'font-weight:800;color:#3d2a00' },
-              `${player} 目前共有 ${drop.totalCoins} 金幣（100 金幣可在每日賣場買字卡！）`),
-            el('div', { style: 'margin-top:12px' },
-              el('button', {
-                class: 'pill-btn on',
-                onclick: () => Rewards.showHub(player)
-              }, '🛒 去每日字卡賣場逛逛'))
-          ));
-        } else {
-          const tpl = THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
-          sfx('good');
-          area.appendChild(el('div', { class: 'reward-card letter' },
-            el('div', { class: 'letter-head' },
-              el('span', null, '📜 ROBLOX 世界感謝函（獎狀 +1）'),
-              el('span', { style: 'font-size:0.82rem;color:#0074bd' }, `共 ${drop.totalCerts} 張`)
-            ),
-            el('div', { class: 'letter-body' }, tpl.body),
-            el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`),
-            el('div', { style: 'margin-top:12px;text-align:center' },
-              el('button', {
-                class: 'pill-btn on',
-                onclick: () => Rewards.showHub(player)
-              }, '🪙 去獎勵中心換 5 金幣'))
-          ));
-        }
-      }, 520);
+    const $spinsBadge = el('span', { class: 'wheel-spins' + (perfect ? ' perfect' : '') });
+    const cellNodes = slots.map((s) => {
+      if (s.type === 'card') {
+        return el('div', { class: 'wheel-cell t-card' },
+          el('div', { class: 'wc-main' }, s.ch),
+          el('div', { class: 'wc-sub' }, '🃏 大獎字卡')
+        );
+      }
+      if (s.type === 'coin') {
+        return el('div', { class: 'wheel-cell t-coin' },
+          el('div', { class: 'wc-main' }, `🪙${s.amount}`),
+          el('div', { class: 'wc-sub' }, 'ROBLOX 金幣')
+        );
+      }
+      return el('div', { class: 'wheel-cell t-cert' },
+        el('div', { class: 'wc-main' }, '📜'),
+        el('div', { class: 'wc-sub' }, '感謝獎狀')
+      );
     });
 
-    area.appendChild(btn);
-    return area;
+    const $results = el('div', { class: 'wheel-results' });
+    const $spinBtn = el('button', { class: 'wheel-spin-btn' });
+
+    function updateLabels() {
+      if (spinsLeft > 0) {
+        $spinsBadge.textContent = perfect
+          ? `✨ 滿血獎勵！剩 ${spinsLeft} / ${totalSpins} 次`
+          : `🎰 可抽 ${spinsLeft} 次`;
+        $spinBtn.disabled = spinning;
+        $spinBtn.textContent = spinning
+          ? '🎰 轉動中...'
+          : (spinsLeft < totalSpins ? `🎰 再轉一次！（剩 ${spinsLeft} 次）` : '🎰 開始抽獎！');
+      } else {
+        $spinsBadge.textContent = `✅ 已抽完 ${totalSpins} 次`;
+        $spinBtn.disabled = false;
+        $spinBtn.textContent = `🎁 前往 ${player} 的獎勵中心`;
+      }
+    }
+
+    function appendRewardCard(drop, roundNum) {
+      const prefix = totalSpins > 1 ? `第 ${roundNum} 抽：` : '';
+      if (drop.type === 'card') {
+        const prizeList = (drop.prizes || []).map(p => `${p.emoji}${p.name}`).join(' ／ ');
+        sfx('ko');
+        confetti(120);
+        $results.appendChild(el('div', { class: 'reward-card jackpot' },
+          el('div', { class: 'reward-badge' }, `🃏 ${prefix}獲得大獎字卡！`),
+          el('div', { class: 'chest-reveal-tile' }, drop.ch),
+          el('div', { style: 'font-size:1.1rem;font-weight:900;color:#1b2230;margin:4px 0' },
+            `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
+          el('div', { style: 'font-size:0.9rem;font-weight:800;color:#6e3b00' },
+            `可用於融合：${prizeList}`)
+        ));
+      } else if (drop.type === 'coin') {
+        sfx('win');
+        confetti(65);
+        $results.appendChild(el('div', { class: 'reward-card coin-card' },
+          el('div', { class: 'reward-badge', style: 'background:#0074bd' }, `🪙 ${prefix}獲得金幣！`),
+          el('div', { class: 'reward-prize' }, `🪙 +${drop.amount} 金幣`),
+          el('div', { style: 'font-weight:800;color:#3d2a00' },
+            `${player} 目前共有 ${drop.totalCoins} 金幣`)
+        ));
+      } else {
+        const tpl = THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
+        sfx('good');
+        $results.appendChild(el('div', { class: 'reward-card letter' },
+          el('div', { class: 'letter-head' },
+            el('span', null, `📜 ${prefix}ROBLOX 感謝函（獎狀 +1）`),
+            el('span', { style: 'font-size:0.82rem;color:#0074bd' }, `共 ${drop.totalCerts} 張`)
+          ),
+          el('div', { class: 'letter-body' }, tpl.body),
+          el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`)
+        ));
+      }
+    }
+
+    $spinBtn.addEventListener('click', () => {
+      if (spinning) return;
+      if (spinsLeft <= 0) {
+        if (window.Rewards) Rewards.showHub(player);
+        return;
+      }
+      spinning = true;
+      spinsLeft--;
+      const roundNum = totalSpins - spinsLeft;
+      updateLabels();
+
+      cellNodes.forEach(n => n.classList.remove('active', 'won'));
+      const targetPos = rand(0, 8);
+      const targetIdx = PATH[targetPos];
+      const extraLoops = 2; // 至少繞 2 整圈
+      const delta = (targetPos - pathCursor + 9) % 9;
+      const totalSteps = extraLoops * 9 + (delta === 0 ? 9 : delta);
+      let step = 0;
+
+      function tick() {
+        if (!$spinBtn.isConnected) return;
+        cellNodes.forEach(n => n.classList.remove('active'));
+        pathCursor = (pathCursor + 1) % 9;
+        const curIdx = PATH[pathCursor];
+        cellNodes[curIdx].classList.add('active');
+        sfx('flip');
+        step++;
+
+        if (step >= totalSteps) {
+          cellNodes[curIdx].classList.remove('active');
+          cellNodes[curIdx].classList.add('won');
+          const slot = slots[targetIdx];
+          const drop = window.Rewards
+            ? Rewards.grantReward(player, slot, monsterName)
+            : { type: 'cert', totalCerts: 1 };
+          appendRewardCard(drop, roundNum);
+          spinning = false;
+          updateLabels();
+          return;
+        }
+
+        // 越接近終點轉速越慢，製造緊張感
+        const remain = totalSteps - step;
+        const delay = remain <= 3 ? 280 : (remain <= 6 ? 180 : (remain <= 10 ? 115 : 65));
+        spinTimer = setTimeout(tick, delay);
+      }
+
+      onCleanup(() => clearTimeout(spinTimer));
+      tick();
+    });
+
+    updateLabels();
+
+    return el('div', { class: 'wheel-area' },
+      el('div', { class: 'wheel-box' },
+        el('div', { class: 'wheel-head' },
+          el('span', null, '🎡 幸運九宮格轉盤'),
+          $spinsBadge
+        ),
+        el('div', { class: 'wheel-grid' }, cellNodes),
+        $spinBtn
+      ),
+      $results
+    );
   }
 
   // 結果畫面

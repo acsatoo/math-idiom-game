@@ -1090,6 +1090,77 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   font-size: 2.6rem; font-weight: 900; color: #1b2230;
 }
 
+/* ---------- 九宮格抽獎轉盤 (3x3 Roulette) ---------- */
+.wheel-area {
+  margin: 16px auto 22px; max-width: 440px;
+}
+.wheel-box {
+  background: linear-gradient(180deg, #2b3548 0%, #1b2230 100%);
+  border: 4px solid #111315; border-radius: 18px;
+  box-shadow: 0 8px 0 #111315; padding: 14px;
+}
+.wheel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; color: #fff; font-weight: 900; font-size: 1.05rem;
+}
+.wheel-spins {
+  padding: 3px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 900;
+  background: #ffe066; color: #1b2230; border: 2px solid #111315;
+}
+.wheel-spins.perfect {
+  background: linear-gradient(180deg, #ff9100, #ff3d00); color: #fff;
+}
+.wheel-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-bottom: 12px;
+}
+.wheel-cell {
+  aspect-ratio: 1 / 0.88;
+  border-radius: 12px; border: 3px solid #111315;
+  box-shadow: 0 4px 0 #111315;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; padding: 6px 4px; position: relative;
+  transition: transform .08s, box-shadow .08s, filter .08s;
+}
+.wheel-cell.t-card { background: linear-gradient(180deg, #fff5b8, #ffd54f); }
+.wheel-cell.t-coin { background: linear-gradient(180deg, #d8f8ff, #72efdd); }
+.wheel-cell.t-cert { background: linear-gradient(180deg, #f3e8ff, #d8b4fe); }
+
+.wheel-cell .wc-main { font-size: 1.55rem; font-weight: 900; color: #1b2230; line-height: 1.1; }
+.wheel-cell.t-card .wc-main {
+  width: 42px; height: 42px; border-radius: 9px;
+  background: #fff; border: 2.5px solid #1b2230;
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.wheel-cell .wc-sub { font-size: 0.76rem; font-weight: 900; color: #334155; }
+
+.wheel-cell.active {
+  transform: scale(1.07);
+  border-color: #fff;
+  box-shadow: 0 0 0 4px #ff9100, 0 0 20px rgba(255, 224, 102, 0.95);
+  z-index: 3;
+}
+.wheel-cell.won {
+  transform: scale(1.08);
+  border-color: #fff;
+  box-shadow: 0 0 0 4px #00e68a, 0 0 22px rgba(0, 230, 138, 0.95);
+  animation: pop .45s ease 2;
+  z-index: 4;
+}
+
+.wheel-spin-btn {
+  width: 100%; padding: 13px 16px; border-radius: 12px;
+  border: 3px solid #111315; box-shadow: 0 5px 0 #111315;
+  background: linear-gradient(180deg, #ffe066, #ff9800);
+  color: #1b2230; font-size: 1.2rem; font-weight: 900; cursor: pointer;
+}
+.wheel-spin-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #111315; }
+.wheel-spin-btn:disabled { background: #64748b; color: #e2e8f0; cursor: default; box-shadow: 0 3px 0 #111315; }
+
+.wheel-results {
+  margin-top: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+
 @media (max-width: 520px) {
   .shop-grid { grid-template-columns: 1fr; }
   .voucher-card { flex-direction: column; align-items: flex-start; }
