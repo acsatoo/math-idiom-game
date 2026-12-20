@@ -357,12 +357,11 @@
     });
   }
 
-  /* ---------- 4. 成語方格尋寶（20×20 / 大班 10×10 帶注音） ---------- */
+  /* ---------- 4. 成語方格尋寶（三年級 10×10） ---------- */
   function startSearch() {
-    const isK = App.state.level === 'k';
-    const SIZE = isK ? 10 : 12;
+    const SIZE = 10;
     const all4 = pool().filter(item => item.w && item.w.length === 4);
-    const battle = App.createBattle({ capBossHp: isK ? 10 : 16 });
+    const battle = App.createBattle({ capBossHp: 12 });
     const monster = battle.monster();
     const targetCount = Math.min(battle.bossMaxHp(), all4.length);
 
@@ -447,13 +446,13 @@
     let hintsUsed = 0;
     let ended = false;
     let zoomed = false;
-    let dragMode = isK || window.innerWidth >= 680;
+    let dragMode = true;
     let startPick = null;
     let dragging = false;
     let dragStart = null;
     let dragCells = [];
     let endTimer = null;
-    const ATTACK_SEC = 10;
+    const ATTACK_SEC = 18;
     let attackLeft = ATTACK_SEC;
     let attackTick = null;
 
@@ -487,7 +486,7 @@
         const node = el('div', {
           class: 'ws-cell',
           'data-r': r, 'data-c': c
-        }, isK ? rubyChar(cell.ch, cell.zy) : cell.ch);
+        }, rubyChar(cell.ch, cell.zy));
         cellNodes[r][c] = node;
         $grid.appendChild(node);
       }
@@ -579,7 +578,7 @@
             setToast(`📖 ${match.item.w}：${match.item.m}`, 'good');
             App.speak(match.item.w + '。' + match.item.m);
           }
-        }, isK ? rubyWord(match.item.w, match.item.z) : match.item.w);
+        }, rubyWord(match.item.w, match.item.z));
         $tray.appendChild(badge);
 
         battle.hitBoss();
@@ -748,36 +747,23 @@
       }
     }, '💡 提示一個位置');
 
-    let $modeBtn = null;
-    let $zoomBtn = null;
-    if (!isK) {
-      $modeBtn = el('button', {
-        class: 'pill-btn',
-        onclick: () => {
-          dragMode = !dragMode;
-          clearSelection();
-          clearStartPick();
-          $gridWrap.classList.toggle('drag-mode', dragMode);
-          $modeBtn.textContent = dragMode ? '✏️ 劃線模式' : '👆 點頭尾模式';
-          setToast(dragMode
-            ? '✏️ 劃線模式：按住第 1 個字往右或往下拖曳 4 格！'
-            : '👆 點頭尾模式：可自由滑動盤面，點第 1 字再點第 4 字即可圈選！');
-        }
-      }, dragMode ? '✏️ 劃線模式' : '👆 點頭尾模式');
-
-      $zoomBtn = el('button', {
-        class: 'pill-btn',
-        onclick: () => {
-          zoomed = !zoomed;
-          $gridWrap.classList.toggle('zoomed', zoomed);
-          $zoomBtn.textContent = zoomed ? '🔍 縮小全覽' : '🔍 放大格子';
-        }
-      }, '🔍 放大格子');
-    }
+    const $modeBtn = el('button', {
+      class: 'pill-btn',
+      onclick: () => {
+        dragMode = !dragMode;
+        clearSelection();
+        clearStartPick();
+        $gridWrap.classList.toggle('drag-mode', dragMode);
+        $modeBtn.textContent = dragMode ? '✏️ 劃線模式' : '👆 點頭尾模式';
+        setToast(dragMode
+          ? '✏️ 劃線模式：按住第 1 個字往右或往下拖曳 4 格！'
+          : '👆 點頭尾模式：點第 1 字再點第 4 字即可圈選！');
+      }
+    }, '✏️ 劃線模式');
 
     const $toolbar = el('div', { class: 'ws-toolbar' },
-      el('div', { class: 'ws-toolbar-group' }, $hintBtn, $modeBtn, $zoomBtn),
-      el('div', { class: 'ws-tip' }, isK ? '10×10 橫＋直尋寶' : '12×12 橫＋直尋寶')
+      el('div', { class: 'ws-toolbar-group' }, $hintBtn, $modeBtn),
+      el('div', { class: 'ws-tip' }, '10×10 橫＋直尋寶・18 秒蓄力')
     );
 
     function buildReviewModal(items, title) {

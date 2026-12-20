@@ -533,7 +533,9 @@
         level === 'g3'
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null,
-        card('search', 'c-orange', '🔍', '成語方格尋寶', level === 'k' ? '10×10 帶注音，圈出藏起來的成語' : '12×12 漢字迷宮，圈出所有成語')
+        level === 'g3'
+          ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
+          : null
       ),
       el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : '🔤 English (Age 8)'),
       el('div', { class: 'menu-grid' },
