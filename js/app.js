@@ -415,19 +415,20 @@
       return { bossDead: !endlessBoss && bossHp === 0, slain };
     }
 
-    function hitHero() {
+    function hitHero(customDmg) {
+      const dmg = customDmg != null ? customDmg : bAtk;
       combo = 0;
-      heroHp = Math.max(0, heroHp - bAtk);
+      heroHp = Math.max(0, heroHp - dmg);
       flash($boss, 'attack');
       flash($hero, 'hurt');
       spawnBeam();
       spawnParticles('hero', ['#ff3b30', '#ff9500', '#ffe066', '#ffffff'], 10);
       shakeStage('shake-lg hurt-flash');
-      showFx(isEn ? `🔥 HIT! -${bAtk} ❤️` : `🔥 怪獸重擊！-${bAtk} ❤️`, 'chomp');
+      showFx(isEn ? `🔥 HIT! -${dmg} ❤️` : `🔥 怪獸攻擊！-${dmg} ❤️`, 'chomp');
       sfx('chomp');
       if (heroHp === 0) $hero.classList.add('ko');
       sync();
-      return { heroDead: heroHp === 0, dmg: bAtk };
+      return { heroDead: heroHp === 0, dmg };
     }
 
     renderBossMeta();

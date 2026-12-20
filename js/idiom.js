@@ -453,9 +453,15 @@
     let dragStart = null;
     let dragCells = [];
     let endTimer = null;
+    const ATTACK_SEC = 10;
+    let attackLeft = ATTACK_SEC;
+    let attackTick = null;
 
     const $progress = el('div', { class: 'chip' });
     const $remain = el('div', { class: 'chip' });
+    const $countdown = el('div', { class: 'chip' });
+    const $barFill = el('div');
+    const $bar = el('div', { class: 'timer-bar' }, $barFill);
     const $toast = el('div', { class: 'ws-toast' },
       dragMode
         ? '✏️ 拖曳劃線（或點頭再點尾）圈出橫向或直向的 4 字成語！'
@@ -526,6 +532,14 @@
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
       $remain.textContent = `🔍 已圈 ${foundCount} / ${placed.length}（剩 ${placed.length - foundCount} 個）`;
+      $countdown.textContent = `⏳ 蓄力 ${attackLeft} 秒`;
+      $barFill.style.width = (attackLeft / ATTACK_SEC) * 100 + '%';
+      $bar.classList.toggle('low', attackLeft <= 3);
+    }
+
+    function resetAttackTimer() {
+      attackLeft = ATTACK_SEC;
+      updateHud();
     }
 
     function setToast(text, cls = '') {
@@ -570,11 +584,13 @@
 
         battle.hitBoss();
         App.confetti(22);
+        resetAttackTimer();
         setToast(`⚔️ 圈到了「${match.item.w}」！${match.item.m}`, 'good');
         updateHud();
 
         if (foundCount >= placed.length || battle.isBossDead()) {
           ended = true;
+          clearInterval(attackTick);
           endTimer = setTimeout(() => finish(false), 900);
         }
         return;
@@ -603,6 +619,7 @@
 
       if (battle.isHeroDead()) {
         ended = true;
+        clearInterval(attackTick);
         endTimer = setTimeout(() => finish(true), 900);
       }
     }
@@ -816,8 +833,28 @@
     }
 
     updateHud();
+    attackTick = setInterval(() => {
+      if (ended) return;
+      attackLeft--;
+      if (attackLeft <= 0) {
+        battle.hitHero(1);
+        setToast(`⏰ 超過 ${ATTACK_SEC} 秒沒找到！${monster.zh} 趁機攻擊 -1 ❤️`, 'bad');
+        if (battle.isHeroDead()) {
+          ended = true;
+          clearInterval(attackTick);
+          attackLeft = 0;
+          updateHud();
+          endTimer = setTimeout(() => finish(true), 900);
+          return;
+        }
+        attackLeft = ATTACK_SEC;
+      }
+      updateHud();
+    }, 1000);
+
     App.setScreen([
-      el('div', { class: 'hud' }, $progress, $remain),
+      el('div', { class: 'hud' }, $progress, $remain, $countdown),
+      $bar,
       battle.el,
       $toolbar,
       $scroll,
@@ -826,6 +863,7 @@
     ], { title: `${App.levelTitle()}｜成語方格尋寶` });
 
     App.onCleanup(() => {
+      clearInterval(attackTick);
       clearTimeout(endTimer);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
