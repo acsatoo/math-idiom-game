@@ -126,9 +126,153 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
       if (kind === 'good') { tone(660, 0, 0.12); tone(880, 0.1, 0.2); }
       else if (kind === 'bad') { tone(300, 0, 0.18, 'triangle'); tone(220, 0.15, 0.25, 'triangle'); }
-      else if (kind === 'flip') { tone(520, 0, 0.06, 'square', 0.06); }
+      else if (kind === 'slash') {
+        tone(520, 0, 0.07, 'sawtooth', 0.11);
+        tone(980, 0.05, 0.12, 'triangle', 0.16);
+        tone(1240, 0.11, 0.14, 'sine', 0.14);
+      } else if (kind === 'chomp') {
+        tone(170, 0, 0.12, 'sawtooth', 0.18);
+        tone(110, 0.09, 0.22, 'square', 0.14);
+      } else if (kind === 'flip') { tone(520, 0, 0.06, 'square', 0.06); }
       else if (kind === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25)); }
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
+  }
+
+  /* ---------- ROBLOX 方塊角色 SVG ---------- */
+  const HERO_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="30" y="10" width="32" height="28" rx="6" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <circle cx="40" cy="22" r="3" fill="#1b2230"/>
+    <circle cx="52" cy="22" r="3" fill="#1b2230"/>
+    <path d="M40 29 Q46 34 52 29" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
+    <rect x="24" y="38" width="44" height="32" rx="4" fill="#0074bd" stroke="#1b2230" stroke-width="4"/>
+    <rect x="12" y="40" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <rect x="68" y="40" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
+    <rect x="28" y="70" width="16" height="22" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
+    <rect x="48" y="70" width="16" height="22" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
+    <rect x="78" y="14" width="10" height="36" rx="2" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" transform="rotate(14 83 32)"/>
+    <rect x="70" y="46" width="22" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(14 81 49)"/>
+  </svg>`;
+
+  const DRAGON_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="56,34 94,16 86,52" fill="#ff9f43" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="62,40 90,28 84,48" fill="#f5cd30" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="34" y="44" width="42" height="34" rx="5" fill="#e03c31" stroke="#1b2230" stroke-width="4"/>
+    <rect x="36" y="54" width="18" height="22" rx="3" fill="#f5cd30" stroke="#1b2230" stroke-width="3"/>
+    <rect x="14" y="20" width="38" height="28" rx="5" fill="#e03c31" stroke="#1b2230" stroke-width="4"/>
+    <polygon points="34,20 40,6 46,20" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="44,20 50,8 54,20" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="20" y="27" width="9" height="8" rx="2" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+    <rect x="21" y="29" width="4" height="5" fill="#1b2230"/>
+    <polygon points="16,44 22,52 27,44" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+    <polygon points="27,44 33,52 38,44" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+    <rect x="36" y="78" width="14" height="14" rx="3" fill="#c02a20" stroke="#1b2230" stroke-width="4"/>
+    <rect x="58" y="78" width="14" height="14" rx="3" fill="#c02a20" stroke="#1b2230" stroke-width="4"/>
+    <polygon points="76,66 96,58 92,76" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
+  </svg>`;
+
+  /* ---------- 打龍闖關戰場元件 ---------- */
+  function createBattle({ heroMaxHp = 5, bossMaxHp = 10, steps = 0, isEn = false, endlessBoss = false } = {}) {
+    let heroHp = heroMaxHp;
+    let bossHp = bossMaxHp;
+    let bossLv = 1;
+
+    const $heroHpTxt = el('span', null, `${heroHp} / ${heroMaxHp}`);
+    const $bossHpTxt = el('span', null, `${bossHp} / ${bossMaxHp}`);
+    const $heroFill = el('div', { class: 'hp-fill hero' });
+    const $bossFill = el('div', { class: 'hp-fill boss' });
+    const $bossName = el('span', null, isEn ? '🐉 DRAGON' : '🐉 噴火巨龍');
+
+    const $hero = el('div', { class: 'fighter hero', html: HERO_SVG });
+    const $boss = el('div', { class: 'fighter boss', html: DRAGON_SVG });
+    const $field = el('div', { class: 'battle-field' }, $hero, $boss);
+
+    const stepNodes = [];
+    let $track = null;
+    if (steps > 0) {
+      const cap = Math.min(steps, 15);
+      for (let i = 0; i < cap; i++) stepNodes.push(el('div', { class: 'obby-step' }));
+      $track = el('div', { class: 'obby-track' }, stepNodes);
+    }
+
+    const $stage = el('div', { class: 'battle-stage' },
+      el('div', { class: 'battle-bars' },
+        el('div', { class: 'hp-box' },
+          el('div', { class: 'hp-label' }, el('span', null, isEn ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
+          el('div', { class: 'hp-track' }, $heroFill)),
+        el('div', { class: 'battle-vs' }, 'VS'),
+        el('div', { class: 'hp-box' },
+          el('div', { class: 'hp-label' }, $bossName, $bossHpTxt),
+          el('div', { class: 'hp-track' }, $bossFill))
+      ),
+      $field,
+      $track
+    );
+
+    function sync() {
+      $heroHpTxt.textContent = `${heroHp} / ${heroMaxHp}`;
+      $bossHpTxt.textContent = `${bossHp} / ${bossMaxHp}`;
+      $heroFill.style.width = Math.max(0, (heroHp / heroMaxHp) * 100) + '%';
+      $bossFill.style.width = Math.max(0, (bossHp / bossMaxHp) * 100) + '%';
+    }
+
+    function flash(node, cls) {
+      node.classList.remove('attack', 'hurt');
+      void node.offsetWidth;
+      node.classList.add(cls);
+    }
+
+    function showFx(text, cls) {
+      const fx = el('div', { class: 'battle-fx ' + cls }, text);
+      $field.appendChild(fx);
+      setTimeout(() => fx.remove(), 800);
+    }
+
+    function setStep(current, total) {
+      if (!stepNodes.length) return;
+      const ratio = total ? current / total : 0;
+      const doneCount = Math.floor(ratio * stepNodes.length);
+      stepNodes.forEach((n, i) => {
+        n.className = 'obby-step' + (i < doneCount ? ' done' : (i === doneCount ? ' now' : ''));
+      });
+    }
+
+    function hitBoss() {
+      bossHp = Math.max(0, bossHp - 1);
+      flash($hero, 'attack');
+      flash($boss, 'hurt');
+      showFx(isEn ? '⚔️ SLASH! -1' : '⚔️ 砍龍一刀！-1', 'slash');
+      sfx('slash');
+      if (bossHp === 0) {
+        if (endlessBoss) {
+          bossLv++;
+          bossHp = bossMaxHp;
+          $bossName.textContent = isEn ? `🐉 DRAGON LV.${bossLv}` : `🐉 巨龍 LV.${bossLv}`;
+          showFx(isEn ? `🏆 DRAGON KO! LV.${bossLv}` : `🏆 斬龍成功！LV.${bossLv}`, 'slash');
+        } else {
+          $boss.classList.add('ko');
+        }
+      }
+      sync();
+      return { bossDead: !endlessBoss && bossHp === 0, bossLv };
+    }
+
+    function hitHero() {
+      heroHp = Math.max(0, heroHp - 1);
+      flash($boss, 'attack');
+      flash($hero, 'hurt');
+      showFx(isEn ? '🔥 CHOMP! -1 ❤️' : '🔥 被龍咬一口！-1 ❤️', 'chomp');
+      sfx('chomp');
+      if (heroHp === 0) $hero.classList.add('ko');
+      sync();
+      return { heroDead: heroHp === 0 };
+    }
+
+    sync();
+    return {
+      el: $stage, hitBoss, hitHero, setStep,
+      heroHp: () => heroHp, bossHp: () => bossHp,
+      isHeroDead: () => heroHp <= 0, isBossDead: () => !endlessBoss && bossHp <= 0
+    };
   }
 
   /* ---------- 彩帶 ---------- */
@@ -147,10 +291,10 @@
     }
   }
 
-  /* ---------- 吉祥物 ---------- */
+  /* ---------- 吉祥物（方塊騎士） ---------- */
   function mascot(text) {
     return el('div', { class: 'mascot' },
-      el('div', { class: 'owl' }, '🦉'),
+      el('div', { class: 'owl', html: HERO_SVG }),
       el('div', { class: 'bubble' }, text));
   }
 
@@ -162,7 +306,7 @@
     if (synth) synth.cancel();
     $app.innerHTML = '';
     [].concat(nodes).forEach(n => n && $app.appendChild(n));
-    $title.textContent = title || '🦉 貓頭鷹樂園';
+    $title.textContent = title || '🧱 方塊冒險島';
     $home.hidden = !showHome;
     $zhuyin.hidden = state.level !== 'g3';
     applyZhuyin();
@@ -180,7 +324,7 @@
   function showHome() {
     state.level = null;
     setScreen([
-      mascot('嗨！我是貓頭鷹老師，你是哪一班的小朋友呢？'),
+      mascot('嗨！我是方塊騎士！選好年級，一起去打倒噴火巨龍吧！'),
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
           el('span', { class: 'emoji' }, '🧸'), '幼兒園大班',
@@ -275,7 +419,7 @@
   window.App = {
     state, games: {},
     el, rand, shuffle, sample, rubyWord, rubyChar,
-    speak, speakEn, speakBtn, sfx, confetti, mascot,
+    speak, speakEn, speakBtn, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,

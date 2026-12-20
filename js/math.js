@@ -49,9 +49,10 @@
     let timerId = null, nextId = null, current = null;
 
     const $time = el('div', { class: 'chip' }, `⏱️ ${left} 秒`);
-    const $score = el('div', { class: 'chip' }, `⭐ 答對 0 題`);
+    const $score = el('div', { class: 'chip' }, `⚔️ 砍中 0 刀`);
     const $barFill = el('div');
     const $bar = el('div', { class: 'timer-bar' }, $barFill);
+    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: 10, endlessBoss: true });
     const $expr = el('div', { class: 'expr' });
     const $card = el('div', { class: 'question-card' },
       App.speakBtn(() => current && current.speech),
@@ -59,7 +60,7 @@
     const $opts = el('div', { class: 'options' });
     const $fb = el('div');
 
-    App.setScreen([el('div', { class: 'hud' }, $time, $score), $bar, $card, $opts, $fb],
+    App.setScreen([el('div', { class: 'hud' }, $time, $score), $bar, battle.el, $card, $opts, $fb],
       { title: `${App.levelTitle()}｜計時算式挑戰` });
 
     function next() {
@@ -83,16 +84,16 @@
       if (v === current.answer) {
         correct++;
         btn.classList.add('correct');
-        App.sfx('good');
-        $score.textContent = `⭐ 答對 ${correct} 題`;
+        battle.hitBoss();
+        $score.textContent = `⚔️ 砍中 ${correct} 刀`;
         nextId = setTimeout(next, 600);
       } else {
         btn.classList.add('wrong');
         buttons.find(b => b.textContent === String(current.answer)).classList.add('correct');
-        App.sfx('bad');
+        battle.hitHero();
         $fb.appendChild(el('div', { class: 'feedback bad' },
-          `正確答案：${current.text} = ${current.answer}`));
-        nextId = setTimeout(next, 1600);
+          `🔥 被龍咬一口！正確答案：${current.text} = ${current.answer}`));
+        nextId = setTimeout(() => (battle.isHeroDead() ? finish() : next()), 1400);
       }
     }
 
@@ -106,11 +107,13 @@
 
     function finish() {
       stop();
+      const lost = battle.isHeroDead();
       const target = level === 'k' ? 15 : 20;
-      const c = App.cheer(Math.min(1, correct / target) * (answered ? correct / answered : 0) ** 0.5);
+      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } :
+        App.cheer(Math.min(1, correct / target) * (answered ? correct / answered : 0) ** 0.5);
       App.showResult({
-        emoji: c.emoji, title: '時間到！' + c.title,
-        score: `答對 ${correct} 題（共作答 ${answered} 題）`,
+        emoji: c.emoji, title: lost ? c.title : '時間到！' + c.title,
+        score: `砍中巨龍 ${correct} 刀（共作答 ${answered} 題）`,
         retry: startTimed
       });
     }
@@ -147,6 +150,7 @@
     let open = [], matched = 0, flips = 0, busy = false, waitId = null;
     const $flips = el('div', { class: 'chip' }, '🃏 翻了 0 次');
     const $pairs = el('div', { class: 'chip' }, `✅ 0 / ${PAIRS} 對`);
+    const battle = App.createBattle({ heroMaxHp: 12, bossMaxHp: PAIRS, steps: PAIRS });
     const $board = el('div', { class: 'board ' + (level === 'k' ? 'cols-3' : 'cols-4') });
 
     cards.forEach(c => {
@@ -159,8 +163,7 @@
     });
 
     App.setScreen([
-      App.mascot('把「算式」和它的「答案」配成一對！'),
-      el('div', { class: 'hud' }, $flips, $pairs), $board
+      el('div', { class: 'hud' }, $flips, $pairs), battle.el, $board
     ], { title: `${App.levelTitle()}｜數字配對翻牌` });
 
     function flip(btn, c) {
@@ -177,25 +180,29 @@
         open = [];
         setTimeout(() => {
           x.btn.classList.add('done'); y.btn.classList.add('done');
-          App.sfx('good');
+          battle.hitBoss();
         }, 350);
         matched++;
+        battle.setStep(matched, PAIRS);
         $pairs.textContent = `✅ ${matched} / ${PAIRS} 對`;
         if (matched === PAIRS) waitId = setTimeout(finish, 1000);
       } else {
         busy = true;
+        battle.hitHero();
         waitId = setTimeout(() => {
           x.btn.classList.remove('open'); y.btn.classList.remove('open');
           open = []; busy = false;
-        }, 1000);
+          if (battle.isHeroDead()) finish();
+        }, 950);
       }
     }
 
     function finish() {
-      const c = App.cheer(PAIRS / flips * 1.6);
+      const lost = battle.isHeroDead();
+      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } : App.cheer(PAIRS / flips * 1.6);
       App.showResult({
-        emoji: c.emoji, title: '全部配對完成！' + c.title,
-        score: `翻了 ${flips} 次就找到 ${PAIRS} 對`,
+        emoji: c.emoji, title: lost ? c.title : '巨龍被打倒了！' + c.title,
+        score: `翻了 ${flips} 次，找到 ${matched} / ${PAIRS} 對`,
         retry: startCards
       });
     }
@@ -213,11 +220,12 @@
     let round = 0, totalMatched = 0, mistakes = 0, nextId = null;
     const $roundChip = el('div', { class: 'chip' });
     const $scoreChip = el('div', { class: 'chip' });
+    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: ROUNDS * PAIRS, steps: ROUNDS * PAIRS });
     const $stageWrap = el('div');
 
     App.setScreen([
-      App.mascot('點一下或用手指拖曳，把左邊算式和右邊答案連起來！'),
       el('div', { class: 'hud' }, $roundChip, $scoreChip),
+      battle.el,
       $stageWrap
     ], { title: `${App.levelTitle()}｜算式連連看` });
 
@@ -318,21 +326,23 @@
           redrawLines();
           roundMatched++;
           totalMatched++;
+          battle.hitBoss();
+          battle.setStep(totalMatched, ROUNDS * PAIRS);
           updateHud();
-          App.sfx('good');
           if (roundMatched === PAIRS) {
             App.confetti(35);
             nextId = setTimeout(() => { round++; playRound(); }, 950);
           }
         } else {
           mistakes++;
-          App.sfx('bad');
+          battle.hitHero();
           lBtn.classList.add('wrong');
           rBtn.classList.add('wrong');
           setTimeout(() => {
             lBtn.classList.remove('wrong');
             rBtn.classList.remove('wrong');
-          }, 450);
+            if (battle.isHeroDead()) finish();
+          }, 500);
         }
       }
 
@@ -430,11 +440,12 @@
 
     function finish() {
       const total = ROUNDS * PAIRS;
+      const lost = battle.isHeroDead();
       const ratio = total / (total + mistakes);
-      const c = App.cheer(ratio);
+      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } : App.cheer(ratio);
       App.showResult({
-        emoji: c.emoji, title: '全部連對了！' + c.title,
-        score: `完成 ${total} 組連連看（答錯 ${mistakes} 次）`,
+        emoji: c.emoji, title: lost ? c.title : '巨龍被打倒了！' + c.title,
+        score: `砍中巨龍 ${totalMatched} / ${total} 刀（被咬 ${mistakes} 次）`,
         retry: startConnect
       });
     }

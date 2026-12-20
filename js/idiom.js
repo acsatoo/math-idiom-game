@@ -14,37 +14,47 @@
     const wrong = [];
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
+    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: questions.length, steps: questions.length });
     const $body = el('div');
 
-    App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
       { title: `${App.levelTitle()}｜${name}` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
       $progress.textContent = `📝 第 ${Math.min(idx + 1, questions.length)} / ${questions.length} 題`;
-      $score.textContent = `⭐ 答對 ${correct} 題`;
+      $score.textContent = `⚔️ 砍中 ${correct} 刀`;
+      battle.setStep(idx, questions.length);
     }
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length) return finish();
+      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
       render(questions[idx], $body, (isRight, item) => {
-        if (isRight) correct++;
-        else wrong.push(item);
+        if (isRight) {
+          correct++;
+          battle.hitBoss();
+          App.confetti(25);
+        } else {
+          wrong.push(item);
+          battle.hitHero();
+        }
         updateHud();
-        App.sfx(isRight ? 'good' : 'bad');
-        if (isRight) App.confetti(25);
         if (speakOnDone) App.speak(item.w + '。' + item.m);
-        const goNext = () => { idx++; show(); };
+        const goNext = () => {
+          if (battle.isHeroDead() || battle.isBossDead()) return finish();
+          idx++; show();
+        };
         $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
-          isRight ? '🎉 答對了！' : '正確答案是：',
+          isRight ? '⚔️ 漂亮一擊！' : '🔥 被巨龍咬了一口！正確答案是：',
           el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
           el('span', { class: 'meaning' }, '意思：' + item.m),
           el('div', { style: 'margin-top:12px' },
-            el('button', { class: 'pill-btn on', onclick: goNext }, '下一題 ▶'))));
+            el('button', { class: 'pill-btn on', onclick: goNext },
+              battle.isHeroDead() ? '查看結果 ▶' : '下一題 ▶'))));
         timeoutId = setTimeout(goNext, delayMs != null ? delayMs : (isRight ? 3500 : 5000));
       });
     }
@@ -79,7 +89,9 @@
     }
 
     function finish() {
-      const c = App.cheer(correct / questions.length);
+      const lost = battle.isHeroDead();
+      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } :
+        (battle.isBossDead() ? { emoji: '🏆', title: '巨龍被打倒了！大勝利！' } : App.cheer(correct / questions.length));
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -92,7 +104,7 @@
       }
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `${questions.length} 題答對 ${correct} 題`,
+        score: `砍中巨龍 ${correct} 刀（剩餘血量 ${battle.heroHp()} ❤️）`,
         retry, extra, modal
       });
     }

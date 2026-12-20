@@ -29,20 +29,22 @@
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
+    const battle = App.createBattle({ heroMaxHp: 8, bossMaxHp: questions.length, steps: questions.length, isEn: true });
     const $body = el('div');
 
-    App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
       { title: `${badge}｜Look & Choose` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
-      $progress.textContent = `📝 Question ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
-      $score.textContent = `⭐ Score: ${correct}`;
+      $progress.textContent = `📝 Stage ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
+      $score.textContent = `⚔️ Hits: ${correct}`;
+      battle.setStep(idx, questions.length);
     }
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length) return finish();
+      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
@@ -80,21 +82,26 @@
           if (!right) {
             $opts.children[options.indexOf(item)].classList.add('correct');
             wrong.push(item);
+            battle.hitHero();
           } else {
             correct++;
+            battle.hitBoss();
             App.confetti(25);
           }
           updateHud();
-          App.sfx(right ? 'good' : 'bad');
           App.speakEn(item.w);
 
-          const goNext = () => { idx++; show(); };
+          const goNext = () => {
+            if (battle.isHeroDead() || battle.isBossDead()) return finish();
+            idx++; show();
+          };
           $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
-            right ? '🎉 Great job!' : 'Correct answer:',
+            right ? '⚔️ Direct Hit!' : '🔥 Dragon Chomp! Answer:',
             el('span', { class: 'en-ans' }, ` ${item.w}`),
             item.def ? el('span', { class: 'meaning' }, item.def) : null,
             el('div', { style: 'margin-top:12px' },
-              el('button', { class: 'pill-btn on', onclick: goNext }, 'Next ▶'))));
+              el('button', { class: 'pill-btn on', onclick: goNext },
+                battle.isHeroDead() ? 'See Results ▶' : 'Next ▶'))));
           timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
         });
         $opts.appendChild(btn);
@@ -137,7 +144,9 @@
     }
 
     function finish() {
-      const c = cheerEn(correct / questions.length);
+      const lost = battle.isHeroDead();
+      const c = lost ? { emoji: '💀', title: 'Defeated by the Dragon!' } :
+        (battle.isBossDead() ? { emoji: '🏆', title: 'Dragon Slain! Victory!' } : cheerEn(correct / questions.length));
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -151,7 +160,7 @@
       App.showResult({
         emoji: c.emoji,
         title: c.title,
-        score: `Score: ${correct} / ${questions.length}`,
+        score: `Hits: ${correct} / ${questions.length} · Hero HP: ${battle.heroHp()} ❤️`,
         retry: () => startEnPicture(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -173,15 +182,17 @@
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
+    const battle = App.createBattle({ heroMaxHp: 8, bossMaxHp: questions.length, steps: questions.length, isEn: true });
     const $body = el('div');
 
-    App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
       { title: `${badge}｜Complete the Word` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
-      $progress.textContent = `📝 Question ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
-      $score.textContent = `⭐ Score: ${correct}`;
+      $progress.textContent = `📝 Stage ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
+      $score.textContent = `⚔️ Hits: ${correct}`;
+      battle.setStep(idx, questions.length);
     }
 
     function pickBlanks(word) {
@@ -209,7 +220,7 @@
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length) return finish();
+      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
@@ -253,9 +264,11 @@
         [...$opts.children].forEach(b => (b.disabled = true));
         if (isRight) {
           correct++;
+          battle.hitBoss();
           App.confetti(25);
         } else {
           wrong.push(item);
+          battle.hitHero();
           // Reveal remaining blanks
           for (let k = cursor; k < blanks.length; k++) {
             const pos = blanks[k];
@@ -265,16 +278,19 @@
           }
         }
         updateHud();
-        App.sfx(isRight ? 'good' : 'bad');
         App.speakEn(item.w);
 
-        const goNext = () => { idx++; show(); };
+        const goNext = () => {
+          if (battle.isHeroDead() || battle.isBossDead()) return finish();
+          idx++; show();
+        };
         $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
-          isRight ? '🎉 Great job!' : 'Correct answer:',
+          isRight ? '⚔️ Direct Hit!' : '🔥 Dragon Chomp! Answer:',
           el('span', { class: 'en-ans' }, ` ${item.w}`),
           item.def ? el('span', { class: 'meaning' }, item.def) : null,
           el('div', { style: 'margin-top:12px' },
-            el('button', { class: 'pill-btn on', onclick: goNext }, 'Next ▶'))));
+            el('button', { class: 'pill-btn on', onclick: goNext },
+              battle.isHeroDead() ? 'See Results ▶' : 'Next ▶'))));
         timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
       }
 
@@ -343,7 +359,9 @@
     }
 
     function finish() {
-      const c = cheerEn(correct / questions.length);
+      const lost = battle.isHeroDead();
+      const c = lost ? { emoji: '💀', title: 'Defeated by the Dragon!' } :
+        (battle.isBossDead() ? { emoji: '🏆', title: 'Dragon Slain! Victory!' } : cheerEn(correct / questions.length));
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -357,7 +375,7 @@
       App.showResult({
         emoji: c.emoji,
         title: c.title,
-        score: `Score: ${correct} / ${questions.length}`,
+        score: `Hits: ${correct} / ${questions.length} · Hero HP: ${battle.heroHp()} ❤️`,
         retry: () => startEnSpell(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
