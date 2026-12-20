@@ -641,14 +641,18 @@
           ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
           : null
       ),
-      el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : '🔤 English (Age 8)'),
+      el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (Age 7)' : '🔤 English (Age 8)')),
       el('div', { class: 'menu-grid' },
         level === 'k'
           ? card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '1000 Illustrated Words')
-          : card('enPicture8', 'c-blue', '🖼️', 'Look & Choose', '500 Age-8 Words + Definitions'),
+          : (level === 'g12'
+            ? card('enPicture7', 'c-blue', '🖼️', 'Look & Choose', '750 Grade-1 Illustrated Words')
+            : card('enPicture8', 'c-blue', '🖼️', 'Look & Choose', '500 Age-8 Words + Definitions')),
         level === 'k'
           ? card('enSpell', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–2 missing letters')
-          : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters')
+          : (level === 'g12'
+            ? card('enSpell7', 'c-purple', '✍️', 'Complete the Word', '750 Words · 1–2 missing letters')
+            : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters'))
       ),
       level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
       level === 'g3' ? el('div', { class: 'menu-grid' },

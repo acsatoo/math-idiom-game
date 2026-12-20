@@ -5,6 +5,7 @@
   const IMG_VER = '20';
 
   function getDeck(tier) {
+    if (tier === 'age7') return { all: window.ENGLISH_AGE7 || [], imgDir: 'img/en', badge: '👧 English (Age 7)', harder: false };
     if (tier === 'age8') return { all: window.ENGLISH_AGE8 || [], imgDir: 'img/en-age8', badge: '🎒 English (Age 8)', harder: true };
     if (tier === 'age10') return { all: window.ENGLISH_G3 || [], imgDir: 'img/en-g3', badge: '🔥 English (Age 10)', harder: true };
     return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
@@ -394,6 +395,8 @@
 
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };
+  App.games.enPicture7 = { start: () => startEnPicture('age7') };
+  App.games.enSpell7 = { start: () => startEnSpell('age7') };
   App.games.enPicture8 = { start: () => startEnPicture('age8') };
   App.games.enSpell8 = { start: () => startEnSpell('age8') };
 })();
