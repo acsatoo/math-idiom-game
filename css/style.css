@@ -1293,7 +1293,25 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .lily-pad.sink {
   background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 70%, #991b1b 100%);
   transform: translateY(14px) scale(0.88);
-  opacity: 0.6;
+  opacity: 0.72;
+}
+.croc-pop {
+  position: absolute; inset: -16px -6px -6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none; z-index: 6;
+  animation: crocBite .7s cubic-bezier(.22,1.4,.36,1) forwards;
+}
+.croc-pop svg { width: 92px; height: 92px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45)); }
+.croc-tag {
+  margin-top: -8px; padding: 2px 8px; border-radius: 999px;
+  background: #e03c31; color: #fff; font-size: 0.78rem; font-weight: 900;
+  border: 2px solid #1b2230; white-space: nowrap;
+}
+@keyframes crocBite {
+  0% { opacity: 0; transform: translateY(36px) scale(0.45) rotate(-8deg); }
+  45% { opacity: 1; transform: translateY(-10px) scale(1.18) rotate(5deg); }
+  75% { opacity: 1; transform: translateY(0) scale(1.02) rotate(-2deg); }
+  100% { opacity: 1; transform: translateY(2px) scale(1) rotate(0deg); }
 }
 .lily-pad:disabled { cursor: default; }
 

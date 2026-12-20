@@ -878,6 +878,23 @@
       <rect x="66" y="72" width="22" height="14" rx="6" fill="#22c55e" stroke="#1b2230" stroke-width="4"/>
     </svg>`;
 
+    const CROC_SVG = `<svg viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="42" width="82" height="24" rx="8" fill="#15803d" stroke="#1b2230" stroke-width="4"/>
+      <rect x="16" y="64" width="78" height="22" rx="7" fill="#166534" stroke="#1b2230" stroke-width="4"/>
+      <polygon points="22,64 28,74 34,64" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <polygon points="40,64 46,75 52,64" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <polygon points="58,64 64,75 70,64" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <polygon points="76,64 82,74 88,64" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
+      <rect x="24" y="24" width="22" height="20" rx="6" fill="#22c55e" stroke="#1b2230" stroke-width="4"/>
+      <rect x="64" y="24" width="22" height="20" rx="6" fill="#22c55e" stroke="#1b2230" stroke-width="4"/>
+      <circle cx="35" cy="34" r="6" fill="#fef08a" stroke="#1b2230" stroke-width="2.5"/>
+      <circle cx="75" cy="34" r="6" fill="#fef08a" stroke="#1b2230" stroke-width="2.5"/>
+      <rect x="33" y="30" width="4" height="8" fill="#1b2230"/>
+      <rect x="73" y="30" width="4" height="8" fill="#1b2230"/>
+      <circle cx="30" cy="52" r="3" fill="#1b2230"/>
+      <circle cx="80" cy="52" r="3" fill="#1b2230"/>
+    </svg>`;
+
     const items = window.IDIOMS_K || [];
     let deck = shuffle(items);
     let idx = 0, correct = 0, nextTimer = null, speakTimer = null, speakGen = 0;
@@ -1065,18 +1082,27 @@
                 nextTimer = setTimeout(renderStep, 480);
               }
             } else {
-              // 踩錯荷葉：該片下沉＋怪獸攻擊，未倒下可繼續選正確那片
+              // 踩錯荷葉：鱷魚衝出水面一口吃掉！
               pad.disabled = true;
               pad.classList.add('sink');
+              pad.appendChild(el('div', { class: 'croc-pop' },
+                el('div', { html: CROC_SVG }),
+                el('div', { class: 'croc-tag' }, '🐊 被鱷魚吃掉了！')
+              ));
               $frog.classList.remove('splash');
               void $frog.offsetWidth;
               $frog.classList.add('splash');
+              $frog.style.opacity = '0.25';
+              setTimeout(() => { if (!battle.isHeroDead()) $frog.style.opacity = '1'; }, 850);
               if (!missedThisIdiom) {
                 missedThisIdiom = true;
                 wrong.push(item);
               }
               battle.hitHero();
               updateHud();
+              $fb.innerHTML = '';
+              $fb.appendChild(el('div', { class: 'feedback bad' },
+                `🐊 啊呀！跳錯荷葉被鱷魚吃掉了！扣 ${battle.bossAtk()} ❤️（再試試看別片荷葉！）`));
               if (battle.isHeroDead()) {
                 locked = true;
                 stopSpeech();
@@ -1137,7 +1163,7 @@
       stopSpeech();
       const lost = battle.isHeroDead();
       const c = lost
-        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        ? { emoji: '🐊', title: `小青蛙被鱷魚吃掉了！` }
         : { emoji: '🏆', title: `青蛙成功過河！打倒 LV.${monster.tier} ${monster.zh}！` };
       let modal = null, extra = null;
       if (wrong.length > 0) {
