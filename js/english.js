@@ -23,13 +23,14 @@
   function startEnPicture(tier) {
     const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
     const { all, imgDir, badge } = getDeck(t);
-    const questions = sample(all, Math.min(ROUND, all.length));
+    let deck = shuffle(all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
 
+    const battle = App.createBattle({ isEn: true });
+    const monster = battle.monster();
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const battle = App.createBattle({ heroMaxHp: 8, bossMaxHp: questions.length, steps: questions.length, isEn: true });
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
@@ -37,19 +38,19 @@
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
-      $progress.textContent = `📝 Stage ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
-      $score.textContent = `⚔️ Hits: ${correct}`;
-      battle.setStep(idx, questions.length);
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
     }
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(all));
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
 
-      const item = questions[idx];
+      const item = deck[idx];
       const sameCat = all.filter(i => i.w !== item.w && i.cat === item.cat);
       let others = sample(sameCat, 3);
       if (others.length < 3) {
@@ -96,12 +97,12 @@
             idx++; show();
           };
           $body.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
-            right ? '⚔️ Direct Hit!' : '🔥 Dragon Chomp! Answer:',
+            right ? '⚔️ Direct Hit!' : `🔥 ${monster.en} hit (-${battle.bossAtk()} ❤️)! Answer:`,
             el('span', { class: 'en-ans' }, ` ${item.w}`),
             item.def ? el('span', { class: 'meaning' }, item.def) : null,
             el('div', { style: 'margin-top:12px' },
               el('button', { class: 'pill-btn on', onclick: goNext },
-                battle.isHeroDead() ? 'See Results ▶' : 'Next ▶'))));
+                (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))));
           timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
         });
         $opts.appendChild(btn);
@@ -145,8 +146,9 @@
 
     function finish() {
       const lost = battle.isHeroDead();
-      const c = lost ? { emoji: '💀', title: 'Defeated by the Dragon!' } :
-        (battle.isBossDead() ? { emoji: '🏆', title: 'Dragon Slain! Victory!' } : cheerEn(correct / questions.length));
+      const c = lost
+        ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
+        : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -160,7 +162,7 @@
       App.showResult({
         emoji: c.emoji,
         title: c.title,
-        score: `Hits: ${correct} / ${questions.length} · Hero HP: ${battle.heroHp()} ❤️`,
+        score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
         retry: () => startEnPicture(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -176,13 +178,14 @@
     const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
     const { all, imgDir, badge, harder } = getDeck(t);
     const isG3 = harder;
-    const questions = sample(all, Math.min(ROUND, all.length));
+    let deck = shuffle(all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
 
+    const battle = App.createBattle({ isEn: true });
+    const monster = battle.monster();
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const battle = App.createBattle({ heroMaxHp: 8, bossMaxHp: questions.length, steps: questions.length, isEn: true });
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
@@ -190,9 +193,8 @@
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
-      $progress.textContent = `📝 Stage ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
-      $score.textContent = `⚔️ Hits: ${correct}`;
-      battle.setStep(idx, questions.length);
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
     }
 
     function pickBlanks(word) {
@@ -220,12 +222,13 @@
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(all));
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
 
-      const item = questions[idx];
+      const item = deck[idx];
       const word = item.w.toLowerCase();
       const blanks = pickBlanks(word);
       const blankSet = new Set(blanks);
@@ -285,12 +288,12 @@
           idx++; show();
         };
         $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
-          isRight ? '⚔️ Direct Hit!' : '🔥 Dragon Chomp! Answer:',
+          isRight ? '⚔️ Direct Hit!' : `🔥 ${monster.en} hit (-${battle.bossAtk()} ❤️)! Answer:`,
           el('span', { class: 'en-ans' }, ` ${item.w}`),
           item.def ? el('span', { class: 'meaning' }, item.def) : null,
           el('div', { style: 'margin-top:12px' },
             el('button', { class: 'pill-btn on', onclick: goNext },
-              battle.isHeroDead() ? 'See Results ▶' : 'Next ▶'))));
+              (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))));
         timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
       }
 
@@ -360,8 +363,9 @@
 
     function finish() {
       const lost = battle.isHeroDead();
-      const c = lost ? { emoji: '💀', title: 'Defeated by the Dragon!' } :
-        (battle.isBossDead() ? { emoji: '🏆', title: 'Dragon Slain! Victory!' } : cheerEn(correct / questions.length));
+      const c = lost
+        ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
+        : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -375,7 +379,7 @@
       App.showResult({
         emoji: c.emoji,
         title: c.title,
-        score: `Hits: ${correct} / ${questions.length} · Hero HP: ${battle.heroHp()} ❤️`,
+        score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
         retry: () => startEnSpell(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',

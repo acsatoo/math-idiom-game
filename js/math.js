@@ -52,7 +52,7 @@
     const $score = el('div', { class: 'chip' }, `⚔️ 砍中 0 刀`);
     const $barFill = el('div');
     const $bar = el('div', { class: 'timer-bar' }, $barFill);
-    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: 10, endlessBoss: true });
+    const battle = App.createBattle({ endlessBoss: true });
     const $expr = el('div', { class: 'expr' });
     const $card = el('div', { class: 'question-card' },
       App.speakBtn(() => current && current.speech),
@@ -109,11 +109,12 @@
       stop();
       const lost = battle.isHeroDead();
       const target = level === 'k' ? 15 : 20;
-      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } :
+      const m = battle.monster();
+      const c = lost ? { emoji: '💀', title: `被 LV.${m.tier} ${m.zh} 打敗了！` } :
         App.cheer(Math.min(1, correct / target) * (answered ? correct / answered : 0) ** 0.5);
       App.showResult({
         emoji: c.emoji, title: lost ? c.title : '時間到！' + c.title,
-        score: `砍中巨龍 ${correct} 刀（共作答 ${answered} 題）`,
+        score: `砍中 ${correct} 刀・打倒 ${battle.slainCount()} 隻怪獸`,
         retry: startTimed
       });
     }
@@ -150,7 +151,7 @@
     let open = [], matched = 0, flips = 0, busy = false, waitId = null;
     const $flips = el('div', { class: 'chip' }, '🃏 翻了 0 次');
     const $pairs = el('div', { class: 'chip' }, `✅ 0 / ${PAIRS} 對`);
-    const battle = App.createBattle({ heroMaxHp: 12, bossMaxHp: PAIRS, steps: PAIRS });
+    const battle = App.createBattle({ heroMaxHp: 12, bossMaxHp: PAIRS });
     const $board = el('div', { class: 'board ' + (level === 'k' ? 'cols-3' : 'cols-4') });
 
     cards.forEach(c => {
@@ -199,9 +200,10 @@
 
     function finish() {
       const lost = battle.isHeroDead();
-      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } : App.cheer(PAIRS / flips * 1.6);
+      const m = battle.monster();
+      const c = lost ? { emoji: '💀', title: `被 LV.${m.tier} ${m.zh} 打敗了！` } : App.cheer(PAIRS / flips * 1.6);
       App.showResult({
-        emoji: c.emoji, title: lost ? c.title : '巨龍被打倒了！' + c.title,
+        emoji: c.emoji, title: lost ? c.title : `打倒 LV.${m.tier} ${m.zh}！` + c.title,
         score: `翻了 ${flips} 次，找到 ${matched} / ${PAIRS} 對`,
         retry: startCards
       });
@@ -213,14 +215,14 @@
   /* ==================== 算式連連看 ==================== */
   function startConnect() {
     const level = App.state.level;
-    const ROUNDS = 3;
     const PAIRS = 5;
     const COLORS = ['#ff7aa2', '#ff9f43', '#45c486', '#4fb0f5', '#9a7bff'];
 
     let round = 0, totalMatched = 0, mistakes = 0, nextId = null;
+    const battle = App.createBattle();
+    const monster = battle.monster();
     const $roundChip = el('div', { class: 'chip' });
     const $scoreChip = el('div', { class: 'chip' });
-    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: ROUNDS * PAIRS, steps: ROUNDS * PAIRS });
     const $stageWrap = el('div');
 
     App.setScreen([
@@ -235,11 +237,11 @@
       if (activeResize) window.removeEventListener('resize', activeResize);
     });
 
-    function makeRoundProblems() {
+    function makeRoundProblems(count) {
       const list = [];
       const used = new Set();
       let guard = 0;
-      while (list.length < PAIRS && guard++ < 1000) {
+      while (list.length < count && guard++ < 1000) {
         const p = makeProblem(level);
         if (used.has(p.answer)) continue;
         used.add(p.answer);
@@ -249,17 +251,18 @@
     }
 
     function updateHud() {
-      $roundChip.textContent = `🔗 第 ${round + 1} / ${ROUNDS} 關`;
-      $scoreChip.textContent = `⭐ 已連對 ${totalMatched} / ${ROUNDS * PAIRS}`;
+      $roundChip.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $scoreChip.textContent = `⚔️ 砍中 ${totalMatched} / ${battle.bossMaxHp()} 刀`;
     }
 
     function playRound() {
       if (activeResize) { window.removeEventListener('resize', activeResize); activeResize = null; }
-      if (round >= ROUNDS) return finish();
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
       updateHud();
       $stageWrap.innerHTML = '';
 
-      const problems = makeRoundProblems();
+      const roundPairs = Math.min(PAIRS, battle.bossHp());
+      const problems = makeRoundProblems(roundPairs);
       const leftItems = problems.map((p, i) => ({ id: i, label: p.text, color: COLORS[i % COLORS.length] }));
       const rightItems = shuffle(problems.map((p, i) => ({ id: i, label: String(p.answer) })));
 
@@ -327,11 +330,13 @@
           roundMatched++;
           totalMatched++;
           battle.hitBoss();
-          battle.setStep(totalMatched, ROUNDS * PAIRS);
           updateHud();
-          if (roundMatched === PAIRS) {
-            App.confetti(35);
-            nextId = setTimeout(() => { round++; playRound(); }, 950);
+          if (battle.isBossDead()) {
+            App.confetti(45);
+            nextId = setTimeout(finish, 950);
+          } else if (roundMatched === roundPairs) {
+            App.confetti(25);
+            nextId = setTimeout(() => { round++; playRound(); }, 900);
           }
         } else {
           mistakes++;
@@ -439,13 +444,15 @@
     }
 
     function finish() {
-      const total = ROUNDS * PAIRS;
+      const total = battle.bossMaxHp();
       const lost = battle.isHeroDead();
       const ratio = total / (total + mistakes);
-      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } : App.cheer(ratio);
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `打倒 LV.${monster.tier} ${monster.zh}！` + App.cheer(ratio).title };
       App.showResult({
-        emoji: c.emoji, title: lost ? c.title : '巨龍被打倒了！' + c.title,
-        score: `砍中巨龍 ${totalMatched} / ${total} 刀（被咬 ${mistakes} 次）`,
+        emoji: c.emoji, title: c.title,
+        score: `砍中 ${totalMatched} / ${total} 刀（被咬 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
         retry: startConnect
       });
     }

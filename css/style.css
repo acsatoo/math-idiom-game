@@ -152,9 +152,18 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
 }
 .hp-box { flex: 1; max-width: 44%; }
 .hp-label {
-  display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 900;
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  font-size: 0.85rem; font-weight: 900;
   color: #1b2230; text-shadow: 0 1px 0 rgba(255,255,255,0.7); margin-bottom: 3px;
 }
+.boss-title { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tier-badge {
+  display: inline-block; padding: 1px 6px; border-radius: 5px;
+  color: #fff; font-size: 0.72rem; font-weight: 900;
+  border: 2px solid #1b2230; text-shadow: none;
+}
+.atk-tag { color: #b81d13; font-size: 0.78rem; }
+.fighter img.monster-img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .hp-track {
   height: 14px; border-radius: 6px; background: #232527;
   border: 2.5px solid #1b2230; overflow: hidden;

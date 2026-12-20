@@ -8,32 +8,38 @@
     return App.state.level === 'k' ? k : k.concat(window.IDIOMS_G3 || []);
   }
 
-  // 一輪共用流程：依序出 ROUND 題，最後顯示結果
-  function runRound({ name, questions, render, retry, speakOnDone = true, delayMs = null }) {
+  // 一輪共用流程：隨機出現一隻怪獸，一路出題打到怪獸或騎士倒下為止
+  function runRound({ name, poolItems, render, retry, speakOnDone = true, delayMs = null }) {
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
+    let deck = shuffle(poolItems);
+    const battle = App.createBattle();
+    const monster = battle.monster();
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const battle = App.createBattle({ heroMaxHp: 5, bossMaxHp: questions.length, steps: questions.length });
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
       { title: `${App.levelTitle()}｜${name}` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
+    function nextItem() {
+      if (idx >= deck.length) { deck = deck.concat(shuffle(poolItems)); }
+      return deck[idx];
+    }
+
     function updateHud() {
-      $progress.textContent = `📝 第 ${Math.min(idx + 1, questions.length)} / ${questions.length} 題`;
-      $score.textContent = `⚔️ 砍中 ${correct} 刀`;
-      battle.setStep(idx, questions.length);
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `⚔️ 砍中 ${correct} / ${battle.bossMaxHp()} 刀`;
     }
 
     function show() {
       clearTimeout(timeoutId);
-      if (idx >= questions.length || battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
-      render(questions[idx], $body, (isRight, item) => {
+      render(nextItem(), $body, (isRight, item) => {
         if (isRight) {
           correct++;
           battle.hitBoss();
@@ -49,12 +55,12 @@
           idx++; show();
         };
         $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
-          isRight ? '⚔️ 漂亮一擊！' : '🔥 被巨龍咬了一口！正確答案是：',
+          isRight ? '⚔️ 漂亮一擊！' : `🔥 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)！正確答案：`,
           el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
           el('span', { class: 'meaning' }, '意思：' + item.m),
           el('div', { style: 'margin-top:12px' },
             el('button', { class: 'pill-btn on', onclick: goNext },
-              battle.isHeroDead() ? '查看結果 ▶' : '下一題 ▶'))));
+              (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一題 ▶'))));
         timeoutId = setTimeout(goNext, delayMs != null ? delayMs : (isRight ? 3500 : 5000));
       });
     }
@@ -90,8 +96,9 @@
 
     function finish() {
       const lost = battle.isHeroDead();
-      const c = lost ? { emoji: '💀', title: '被噴火巨龍咬倒了！' } :
-        (battle.isBossDead() ? { emoji: '🏆', title: '巨龍被打倒了！大勝利！' } : App.cheer(correct / questions.length));
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `打倒 LV.${monster.tier} ${monster.zh}！大勝利！` };
       let modal = null, extra = null;
       if (wrong.length > 0) {
         modal = buildWrongModal();
@@ -104,7 +111,7 @@
       }
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `砍中巨龍 ${correct} 刀（剩餘血量 ${battle.heroHp()} ❤️）`,
+        score: `砍中 ${correct} / ${battle.bossMaxHp()} 刀・剩餘血量 ${battle.heroHp()} ❤️`,
         retry, extra, modal
       });
     }
@@ -128,7 +135,7 @@
 
     runRound({
       name: '看圖猜成語',
-      questions,
+      poolItems: usable,
       retry: startPicture,
       render(item, $body, done) {
         const others = sample(all.filter(i => i.w !== item.w), 3);
@@ -171,11 +178,10 @@
   function startBlank() {
     const level = App.state.level;
     const all = pool();
-    const questions = sample(all, ROUND);
 
     runRound({
       name: '成語填空',
-      questions,
+      poolItems: all,
       retry: startBlank,
       speakOnDone: false,
       delayMs: 2000,
@@ -256,11 +262,10 @@
   /* ==================== 成語意思挑戰（三年級） ==================== */
   function startMeaning() {
     const all = pool();
-    const questions = sample(all, ROUND);
 
     runRound({
       name: '看說明猜成語',
-      questions,
+      poolItems: all,
       retry: startMeaning,
       speakOnDone: false,
       delayMs: 2000,
@@ -310,11 +315,9 @@
         return base ? { ...base, s: row.s } : null;
       })
       .filter(Boolean);
-    const questions = sample(usable, Math.min(ROUND, usable.length));
-
     runRound({
       name: '句子填成語',
-      questions,
+      poolItems: usable,
       retry: startContext,
       speakOnDone: false,
       delayMs: 2000,

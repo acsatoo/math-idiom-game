@@ -170,29 +170,46 @@
     <polygon points="76,66 96,58 92,76" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
   </svg>`;
 
-  /* ---------- 打龍闖關戰場元件 ---------- */
-  function createBattle({ heroMaxHp = 5, bossMaxHp = 10, steps = 0, isEn = false, endlessBoss = false } = {}) {
-    let heroHp = heroMaxHp;
-    let bossHp = bossMaxHp;
-    let bossLv = 1;
+  /* ---------- 隨機抽怪獸（30 種 × 5 等級） ---------- */
+  function pickMonster(excludeId) {
+    const list = window.MONSTERS || [{ id: 'fire-dragon', zh: '噴火巨龍', en: 'Fire Dragon', tier: 4 }];
+    const tiers = window.MONSTER_TIERS || { 4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐', zh: '傳說', en: 'Legend', color: '#f5821f' } };
+    const pool = list.length > 1 && excludeId ? list.filter(x => x.id !== excludeId) : list;
+    const base = pool[rand(0, pool.length - 1)];
+    const t = tiers[base.tier] || tiers[1];
+    return {
+      id: base.id, zh: base.zh, en: base.en, tier: base.tier,
+      hp: t.hp, atk: t.atk, heroHp: t.heroHp,
+      stars: t.stars, tierZh: t.zh, tierEn: t.en, color: t.color
+    };
+  }
 
-    const $heroHpTxt = el('span', null, `${heroHp} / ${heroMaxHp}`);
-    const $bossHpTxt = el('span', null, `${bossHp} / ${bossMaxHp}`);
+  /* ---------- 打怪闖關戰場元件 ---------- */
+  function createBattle({ heroMaxHp, bossMaxHp, atk, isEn = false, endlessBoss = false } = {}) {
+    let m = pickMonster();
+    const hMax = heroMaxHp || m.heroHp;
+    let bMax = bossMaxHp || m.hp;
+    let bAtk = atk || m.atk;
+    let heroHp = hMax;
+    let bossHp = bMax;
+    let slain = 0;
+
+    const $heroHpTxt = el('span', null, `${heroHp} / ${hMax}`);
+    const $bossHpTxt = el('span', null, `${bossHp} / ${bMax}`);
     const $heroFill = el('div', { class: 'hp-fill hero' });
     const $bossFill = el('div', { class: 'hp-fill boss' });
-    const $bossName = el('span', null, isEn ? '🐉 DRAGON' : '🐉 噴火巨龍');
+    const $bossInfo = el('div', { class: 'hp-label boss-label' });
 
     const $hero = el('div', { class: 'fighter hero', html: HERO_SVG });
-    const $boss = el('div', { class: 'fighter boss', html: DRAGON_SVG });
+    const $bossImg = el('img', { class: 'monster-img', alt: m.en });
+    $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
+    const $boss = el('div', { class: 'fighter boss' }, $bossImg);
     const $field = el('div', { class: 'battle-field' }, $hero, $boss);
 
     const stepNodes = [];
-    let $track = null;
-    if (steps > 0) {
-      const cap = Math.min(steps, 15);
-      for (let i = 0; i < cap; i++) stepNodes.push(el('div', { class: 'obby-step' }));
-      $track = el('div', { class: 'obby-track' }, stepNodes);
-    }
+    const cap = Math.min(bMax, 15);
+    for (let i = 0; i < cap; i++) stepNodes.push(el('div', { class: 'obby-step' }));
+    const $track = endlessBoss ? null : el('div', { class: 'obby-track' }, stepNodes);
 
     const $stage = el('div', { class: 'battle-stage' },
       el('div', { class: 'battle-bars' },
@@ -201,18 +218,40 @@
           el('div', { class: 'hp-track' }, $heroFill)),
         el('div', { class: 'battle-vs' }, 'VS'),
         el('div', { class: 'hp-box' },
-          el('div', { class: 'hp-label' }, $bossName, $bossHpTxt),
+          $bossInfo,
           el('div', { class: 'hp-track' }, $bossFill))
       ),
       $field,
       $track
     );
 
+    function renderBossMeta() {
+      $bossInfo.innerHTML = '';
+      $bossInfo.appendChild(el('span', { class: 'boss-title' },
+        el('span', { class: 'tier-badge', style: `background:${m.color}` },
+          isEn ? `LV.${m.tier}` : `LV.${m.tier}`),
+        ' ', isEn ? m.en : m.zh,
+        el('span', { class: 'atk-tag' }, isEn ? ` ATK ${bAtk}` : ` 攻${bAtk}`)
+      ));
+      $bossInfo.appendChild($bossHpTxt);
+      $bossImg.src = `img/monsters/${m.id}.svg?v=23`;
+      $bossImg.alt = m.en;
+      if (!$bossImg.parentNode) { $boss.innerHTML = ''; $boss.appendChild($bossImg); }
+      $boss.classList.remove('ko');
+    }
+
     function sync() {
-      $heroHpTxt.textContent = `${heroHp} / ${heroMaxHp}`;
-      $bossHpTxt.textContent = `${bossHp} / ${bossMaxHp}`;
-      $heroFill.style.width = Math.max(0, (heroHp / heroMaxHp) * 100) + '%';
-      $bossFill.style.width = Math.max(0, (bossHp / bossMaxHp) * 100) + '%';
+      $heroHpTxt.textContent = `${heroHp} / ${hMax}`;
+      $bossHpTxt.textContent = `${bossHp} / ${bMax}`;
+      $heroFill.style.width = Math.max(0, (heroHp / hMax) * 100) + '%';
+      $bossFill.style.width = Math.max(0, (bossHp / bMax) * 100) + '%';
+      if (stepNodes.length) {
+        const done = bMax - bossHp;
+        const doneCount = Math.floor((done / bMax) * stepNodes.length);
+        stepNodes.forEach((n, i) => {
+          n.className = 'obby-step' + (i < doneCount ? ' done' : (i === doneCount ? ' now' : ''));
+        });
+      }
     }
 
     function flash(node, cls) {
@@ -224,54 +263,56 @@
     function showFx(text, cls) {
       const fx = el('div', { class: 'battle-fx ' + cls }, text);
       $field.appendChild(fx);
-      setTimeout(() => fx.remove(), 800);
-    }
-
-    function setStep(current, total) {
-      if (!stepNodes.length) return;
-      const ratio = total ? current / total : 0;
-      const doneCount = Math.floor(ratio * stepNodes.length);
-      stepNodes.forEach((n, i) => {
-        n.className = 'obby-step' + (i < doneCount ? ' done' : (i === doneCount ? ' now' : ''));
-      });
+      setTimeout(() => fx.remove(), 850);
     }
 
     function hitBoss() {
       bossHp = Math.max(0, bossHp - 1);
       flash($hero, 'attack');
       flash($boss, 'hurt');
-      showFx(isEn ? '⚔️ SLASH! -1' : '⚔️ 砍龍一刀！-1', 'slash');
+      showFx(isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1', 'slash');
       sfx('slash');
       if (bossHp === 0) {
+        slain++;
         if (endlessBoss) {
-          bossLv++;
-          bossHp = bossMaxHp;
-          $bossName.textContent = isEn ? `🐉 DRAGON LV.${bossLv}` : `🐉 巨龍 LV.${bossLv}`;
-          showFx(isEn ? `🏆 DRAGON KO! LV.${bossLv}` : `🏆 斬龍成功！LV.${bossLv}`, 'slash');
+          m = pickMonster(m.id);
+          bMax = bossMaxHp || m.hp;
+          bAtk = atk || m.atk;
+          bossHp = bMax;
+          renderBossMeta();
+          showFx(isEn ? `🏆 KO! Next: LV.${m.tier} ${m.en}` : `🏆 打倒了！出現 LV.${m.tier} ${m.zh}`, 'slash');
         } else {
           $boss.classList.add('ko');
         }
       }
       sync();
-      return { bossDead: !endlessBoss && bossHp === 0, bossLv };
+      return { bossDead: !endlessBoss && bossHp === 0, slain };
     }
 
     function hitHero() {
-      heroHp = Math.max(0, heroHp - 1);
+      heroHp = Math.max(0, heroHp - bAtk);
       flash($boss, 'attack');
       flash($hero, 'hurt');
-      showFx(isEn ? '🔥 CHOMP! -1 ❤️' : '🔥 被龍咬一口！-1 ❤️', 'chomp');
+      showFx(isEn ? `🔥 HIT! -${bAtk} ❤️` : `🔥 被咬一口！-${bAtk} ❤️`, 'chomp');
       sfx('chomp');
       if (heroHp === 0) $hero.classList.add('ko');
       sync();
-      return { heroDead: heroHp === 0 };
+      return { heroDead: heroHp === 0, dmg: bAtk };
     }
 
+    renderBossMeta();
     sync();
     return {
-      el: $stage, hitBoss, hitHero, setStep,
-      heroHp: () => heroHp, bossHp: () => bossHp,
-      isHeroDead: () => heroHp <= 0, isBossDead: () => !endlessBoss && bossHp <= 0
+      el: $stage, hitBoss, hitHero,
+      setStep: () => {},
+      monster: () => m,
+      bossMaxHp: () => bMax,
+      bossAtk: () => bAtk,
+      heroHp: () => heroHp,
+      bossHp: () => bossHp,
+      slainCount: () => slain,
+      isHeroDead: () => heroHp <= 0,
+      isBossDead: () => !endlessBoss && bossHp <= 0
     };
   }
 
