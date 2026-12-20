@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefbf3"/>
+
+  <circle cx="92" cy="104" r="54" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5"/>
+  <circle cx="92" cy="104" r="32" fill="none" stroke="#06d6a0" stroke-width="3"/>
+  <circle cx="92" cy="104" r="14" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="86" y1="104" x2="98" y2="104" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92" y1="98" x2="92" y2="110" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="104" r="6" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="104" r="6" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="50" r="6" fill="#0ea5e9" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="72" r="7" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="3 3"/>
+  <path d="M 142 66 Q 158 48, 170 46" fill="none" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="174,45 162,40 165,52" fill="#fb923c" stroke="none"/>
+  <circle cx="176" cy="44" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

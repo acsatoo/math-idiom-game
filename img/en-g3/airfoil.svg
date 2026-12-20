@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eff6ff"/>
+
+  <path d="M22 86 Q70 50 176 80" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="170,74 180,81 169,85" fill="#38bdf8"/>
+  <path d="M22 66 Q72 34 176 62" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 126 Q90 132 176 122" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="170,117 180,122 170,127" fill="#38bdf8"/>
+  <path d="M38 106 C36 86 78 70 162 104 C112 114 54 122 38 106 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 100 C66 88 94 86 124 94" fill="none" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="94" y1="84" x2="94" y2="34" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="84,42 94,24 104,42" fill="#16a34a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="22" y1="106" x2="34" y2="106" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="88" y1="148" x2="146" y2="148" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="142,142 154,148 142,154" fill="#ef4444"/>
+</svg>

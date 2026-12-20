@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e5f5"/>
+
+  <!-- Stone display slab / matrix -->
+  <path d="M 28 148 L 52 132 L 154 132 L 174 152 L 148 168 L 46 168 Z" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coiled spiral fossilized dung tiers (bottom to top) -->
+  <path d="M 46 138 C 40 120 56 108 100 108 C 144 108 160 120 154 138 C 148 148 52 148 46 138 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 114 C 52 96 66 86 100 86 C 134 86 148 96 144 114 C 138 122 62 122 56 114 Z" fill="#a1887f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 92 C 64 74 78 66 100 66 C 124 66 136 74 132 92 C 126 98 74 98 68 92 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 70 C 80 54 92 42 106 36 C 108 48 118 54 118 68 C 112 74 88 74 82 70 Z" fill="#a1887f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mineral fossil speckles & bone fragments embedded inside -->
+  <circle cx="74" cy="128" r="3" fill="#ffe0b2" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="126" r="4" fill="#d7ccc8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="104" r="3.5" fill="#d7ccc8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="82" r="2.5" fill="#ffe0b2" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shiny fossil gleam lines -->
+  <path d="M 66 126 C 68 120 74 118 80 118" fill="none" stroke="#d7ccc8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 78 82 C 80 76 86 74 90 74" fill="none" stroke="#d7ccc8" stroke-width="3" stroke-linecap="round"/>
+</svg>

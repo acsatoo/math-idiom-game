@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+
+  <!-- Glass vaccine vial on right -->
+  <rect x="120" y="98" width="44" height="68" rx="8" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="120" width="36" height="42" rx="4" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="84" width="24" height="14" rx="2" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="76" width="32" height="10" rx="4" fill="#ff7043" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Syringe tilted at 45 degrees on left -->
+  <g transform="translate(80 96) rotate(-40)">
+    <!-- Plunger rod & thumb rest -->
+    <rect x="-4" y="34" width="8" height="32" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-14" y="64" width="28" height="7" rx="3" fill="#29b6f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Syringe barrel -->
+    <rect x="-14" y="-32" width="28" height="66" rx="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Liquid inside barrel -->
+    <rect x="-11" y="-12" width="22" height="42" fill="#81d4fa" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Finger flange -->
+    <rect x="-20" y="30" width="40" height="7" rx="3" fill="#29b6f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Graduation ticks (NO numbers!) -->
+    <line x1="-12" y1="-20" x2="-4" y2="-20" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-12" y1="-8" x2="-2" y2="-8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-12" y1="4" x2="-4" y2="4" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-12" y1="16" x2="-2" y2="16" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Needle hub & needle -->
+    <rect x="-6" y="-42" width="12" height="10" rx="2" fill="#90a4ae" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-42" x2="0" y2="-68" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Sparkle drop near needle tip -->
+  <path d="M 30 34 C 34 40 34 46 30 48 C 26 46 26 40 30 34 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

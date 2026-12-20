@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <!-- Translucent lobed pseudopod body -->
+  <path d="M 100 32 C 124 30 122 58 142 54 C 166 50 176 74 156 88 C 142 98 176 114 166 136 C 156 158 132 134 118 154 C 106 172 80 172 76 146 C 72 126 36 148 30 124 C 24 100 54 96 42 74 C 30 52 54 36 74 52 C 86 62 84 34 100 32 Z" fill="#80deea" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner ectoplasm / endoplasm glow -->
+  <path d="M 96 50 C 114 50 126 68 136 82 C 146 98 138 122 116 132 C 94 142 66 126 62 104 C 58 82 76 50 96 50 Z" fill="#b2ebf2" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large purple nucleus -->
+  <ellipse cx="98" cy="96" rx="18" ry="15" fill="#ab47bc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="92" r="5" fill="#e1bee7"/>
+  <!-- Contractile vacuole (starburst water pump) -->
+  <circle cx="132" cy="76" r="10" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 132 68 L 132 84 M 124 76 L 140 76" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Food vacuoles -->
+  <circle cx="72" cy="116" r="7" fill="#ffcc80" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="126" r="6" fill="#a5d6a7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="78" r="4.5" fill="#ffab91" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="114" r="3" fill="#80cbc4" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="134" r="3" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

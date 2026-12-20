@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+
+  <!-- mRNA strand passing horizontally between subunits -->
+  <path d="M 20 124 C 52 114 84 130 116 122 C 146 114 166 124 182 120" fill="none" stroke="#ff7043" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 20 124 C 52 114 84 130 116 122 C 146 114 166 124 182 120" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- mRNA codon ticks -->
+  <path d="M 38 118 L 38 110 M 52 118 L 52 110 M 148 118 L 148 110 M 164 118 L 164 110" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emerging amino acid polypeptide bead chain! -->
+  <circle cx="100" cy="48" r="8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="36" r="8" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="42" r="8" fill="#81c784" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="32" r="8" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="40" r="8" fill="#ba68c8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large ribosomal subunit (top dome) -->
+  <path d="M 60 110 C 56 70 82 54 102 54 C 124 54 146 72 142 110 C 124 116 78 116 60 110 Z" fill="#5c6bc0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="78" rx="14" ry="8" transform="rotate(-20 86 78)" fill="#9fa8da"/>
+  <!-- Small ribosomal subunit (bottom cap) -->
+  <path d="M 66 128 C 82 124 118 124 134 128 C 138 148 120 160 100 160 C 80 160 62 148 66 128 Z" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

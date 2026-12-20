@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <!-- Water wave lines -->
+  <path d="M 20 46 Q 40 38 60 46 T 100 46 T 140 46 T 180 46" fill="none" stroke="#80deea" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Far paddles -->
+  <path d="M 74 122 L 60 144 L 78 136 Z" fill="#00838f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 114 L 114 138 L 128 128 Z" fill="#00838f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long undulating aquatic body & vertical tail fluke -->
+  <path d="M 18 82 C 30 96 34 114 24 134 C 38 122 50 116 64 116 C 84 124 106 120 126 106 C 140 96 154 90 176 86 L 154 100 L 178 108 C 164 116 146 116 134 112 C 110 128 82 134 56 122 C 42 118 28 108 18 82 Z" fill="#00acc1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper body darker dorsal shading -->
+  <path d="M 60 110 C 86 92 114 88 138 92 C 154 88 166 86 176 86 C 164 82 146 80 132 86 C 106 84 80 92 60 110 Z" fill="#00838f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open toothy jaws -->
+  <path d="M 150 96 L 174 88 L 156 102 L 176 106 L 148 108 Z" fill="#ff8a80" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 95 L 159 99 L 162 93 L 165 97 L 168 91 L 171 95" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 106 L 160 102 L 164 107 L 168 103 L 172 107" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near paddles -->
+  <path d="M 86 122 C 78 140 68 152 60 156 C 74 156 88 144 96 126 Z" fill="#26c6da" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 110 C 118 130 112 144 106 150 C 118 148 130 134 134 114 Z" fill="#26c6da" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & air bubbles -->
+  <circle cx="146" cy="88" r="3" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="88" r="1.4" fill="#3b2f4a"/>
+  <circle cx="164" cy="64" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="52" r="2.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

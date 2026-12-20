@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+  <rect x="24" y="44" width="152" height="112" fill="#2d6a4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="6"/>
+  <polygon points="24,44 38,44 24,58" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="176,44 162,44 176,58" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 52 L98 56 L98 148 L32 146 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 52 L102 56 L102 148 L168 146 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="80" y1="56" x2="80" y2="146" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="54" x2="150" y2="146" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="74" x2="92" y2="74" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="92" x2="92" y2="92" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="110" x2="92" y2="110" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="40" y1="128" x2="92" y2="128" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="74" x2="160" y2="74" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="92" x2="160" y2="92" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="110" x2="160" y2="110" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="128" x2="160" y2="128" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="44" y1="68" x2="72" y2="68" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="44" y1="86" x2="66" y2="86" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="114" y1="68" x2="142" y2="68" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="114" y1="86" x2="138" y2="86" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="95,146 105,146 105,172 100,165 95,172" fill="#e63946" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

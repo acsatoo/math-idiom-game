@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f5f9"/>
+
+  <circle cx="132" cy="144" r="16" fill="none" stroke="#94a3b8" stroke-width="7"/>
+  <circle cx="132" cy="144" r="16" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="116" r="16" fill="none" stroke="#94a3b8" stroke-width="7"/>
+  <circle cx="158" cy="116" r="16" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 132 L 72 80 C 60 68, 42 74, 40 88" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 144 106 L 96 58 C 82 44, 62 34, 48 44" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 120 132 L 72 80 C 60 68, 42 74, 40 88" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 106 L 96 58 C 82 44, 62 34, 48 44" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="94" r="7" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="34,54 64,54 58,82 40,82" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="49" cy="54" rx="15" ry="5" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

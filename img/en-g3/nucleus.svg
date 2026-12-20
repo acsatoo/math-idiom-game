@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e5f5"/>
+
+  <!-- Outer Endoplasmic Reticulum folded collar -->
+  <path d="M 38 144 C 24 128 24 80 42 56 C 58 38 90 28 118 34" fill="none" stroke="#4dd0e1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 38 144 C 24 128 24 80 42 56 C 58 38 90 28 118 34" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main spherical nuclear envelope -->
+  <circle cx="106" cy="104" r="56" fill="#9575cd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cutaway inner nucleoplasm -->
+  <circle cx="106" cy="104" r="44" fill="#d1c4e9" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tangled chromatin DNA threads -->
+  <path d="M 76 92 C 88 76 112 78 122 92 C 134 106 114 134 92 128 C 74 124 72 104 86 98" fill="none" stroke="#7e57c2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 88 116 C 102 128 128 120 132 102" fill="none" stroke="#7e57c2" stroke-width="4" stroke-linecap="round"/>
+  <!-- Dense dark central nucleolus -->
+  <circle cx="106" cy="104" r="16" fill="#5e35b1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="101" cy="99" r="5" fill="#b39ddb"/>
+  <!-- Nuclear pores around rim -->
+  <circle cx="62" cy="70" r="4" fill="#ede7f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="64" r="4" fill="#ede7f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="104" r="4" fill="#ede7f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="148" r="4" fill="#ede7f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72" cy="144" r="4" fill="#ede7f6" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

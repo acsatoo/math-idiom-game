@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5f3ff"/>
+
+  <path d="M74 68 Q62 48 76 34 Q88 22 76 14" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M126 68 Q138 48 124 34 Q112 22 124 14" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="24" r="7" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="97" y1="30" x2="72" y2="108" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="103" y1="30" x2="128" y2="108" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="31" x2="100" y2="80" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 108 C72 84 128 84 128 108 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="82" r="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="99" r="3.5" fill="#7c2d12"/>
+  <circle cx="100" cy="97" r="3.5" fill="#7c2d12"/>
+  <circle cx="112" cy="99" r="3.5" fill="#7c2d12"/>
+  <rect x="66" y="106" width="68" height="9" rx="4" fill="#fcd34d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 115 C68 144 132 144 132 115 Z" fill="#d97706" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 138 L82 152 L118 152 L112 138 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="152" width="48" height="10" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="170" r="5" fill="#f59e0b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

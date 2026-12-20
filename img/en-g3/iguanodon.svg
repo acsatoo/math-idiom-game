@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+
+  <ellipse cx="100" cy="172" rx="62" ry="8" fill="#dcedc8"/>
+  <!-- Far legs -->
+  <path d="M 68 124 L 62 162 L 72 164" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 124 124 L 126 162 L 136 164" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy tail + bulky body + upright neck/beak head -->
+  <path d="M 20 120 C 40 122 54 114 64 100 C 80 84 112 84 132 96 C 142 84 148 64 158 58 C 170 54 180 62 180 72 C 176 80 162 82 152 82 C 146 100 138 124 118 132 C 98 140 68 138 56 128 C 40 132 26 128 20 120 Z" fill="#8bc34a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near stout hind leg -->
+  <path d="M 74 118 C 82 126 84 140 78 150 L 76 168 L 90 168" fill="none" stroke="#689f38" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 118 C 82 126 84 140 78 150 L 76 168 L 90 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near forelimb + ICONIC CONICAL THUMB SPIKE -->
+  <path d="M 130 116 L 136 144 L 132 166 L 144 168" fill="none" stroke="#7cb342" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 130 116 L 136 144 L 132 166 L 144 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Prominent vertical/angled thumb spike! -->
+  <polygon points="136,154 156,142 140,160" fill="#fff9c4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & cheek ridge & leaf -->
+  <circle cx="162" cy="65" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="163" cy="65" r="1.4" fill="#3b2f4a"/>
+  <path d="M 176 74 C 184 72 188 78 184 82 C 180 80 176 78 176 74 Z" fill="#4caf50" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stripes -->
+  <path d="M 86 98 L 90 112 M 100 94 L 103 110 M 114 96 L 116 110" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

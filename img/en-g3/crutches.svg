@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+
+  <!-- Back right crutch (slightly angled) -->
+  <g transform="translate(118 100) rotate(12)">
+    <!-- Twin aluminum frame tubes -->
+    <line x1="-12" y1="-64" x2="-3" y2="56" stroke="#b0bec5" stroke-width="5"/>
+    <line x1="-12" y1="-64" x2="-3" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="12" y1="-64" x2="3" y2="56" stroke="#b0bec5" stroke-width="5"/>
+    <line x1="12" y1="-64" x2="3" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="20" x2="0" y2="68" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cushioned underarm pad -->
+    <rect x="-18" y="-72" width="36" height="12" rx="6" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mid handgrip -->
+    <rect x="-12" y="-16" width="24" height="10" rx="4" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Rubber floor tip -->
+    <path d="M -6 66 L 6 66 L 8 76 L -8 76 Z" fill="#455a64" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Front left crutch (slightly angled) -->
+  <g transform="translate(82 100) rotate(-10)">
+    <!-- Twin aluminum frame tubes -->
+    <line x1="-12" y1="-64" x2="-3" y2="56" stroke="#cfd8dc" stroke-width="5"/>
+    <line x1="-12" y1="-64" x2="-3" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="12" y1="-64" x2="3" y2="56" stroke="#cfd8dc" stroke-width="5"/>
+    <line x1="12" y1="-64" x2="3" y2="56" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="20" x2="0" y2="68" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cushioned underarm pad -->
+    <rect x="-18" y="-72" width="36" height="12" rx="6" fill="#29b6f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mid handgrip -->
+    <rect x="-12" y="-16" width="24" height="10" rx="4" fill="#29b6f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Adjustment holes (dots, NO numbers) -->
+    <circle cx="0" cy="30" r="1.8" fill="#3b2f4a"/>
+    <circle cx="0" cy="40" r="1.8" fill="#3b2f4a"/>
+    <circle cx="0" cy="50" r="1.8" fill="#3b2f4a"/>
+    <!-- Rubber floor tip -->
+    <path d="M -6 66 L 6 66 L 8 76 L -8 76 Z" fill="#455a64" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

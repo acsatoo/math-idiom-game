@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+
+  <!-- Rocky grassy rim around tar pit -->
+  <ellipse cx="100" cy="134" rx="76" ry="38" fill="#a1887f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dark glossy asphalt tar pool -->
+  <ellipse cx="100" cy="134" rx="64" ry="28" fill="#263238" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glossy tar ripples & bubbles -->
+  <ellipse cx="72" cy="144" rx="18" ry="6" fill="none" stroke="#546e7a" stroke-width="2.5"/>
+  <circle cx="136" cy="136" r="8" fill="#37474f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="126" r="6" fill="#37474f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="148" r="5" fill="#455a64" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Partially submerged mammoth skull + curved ivory tusks sticking out of tar! -->
+  <path d="M 80 124 C 76 98 92 80 110 80 C 128 80 140 98 134 124 Z" fill="#eceff1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="102" r="5" fill="#37474f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="102" r="5" fill="#37474f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge curved tusks rising out of tar -->
+  <path d="M 86 116 C 64 114 48 94 54 68 C 58 84 72 98 92 104 Z" fill="#fff9c4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 130 116 C 152 114 166 90 158 62 C 154 80 142 96 124 104 Z" fill="#fff9c4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating tar drip on tusk -->
+  <path d="M 80 118 L 80 128 M 134 118 L 134 128" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"/>
+</svg>

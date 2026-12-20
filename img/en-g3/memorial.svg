@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eef7"/>
+  <rect x="30" y="152" width="140" height="14" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <rect x="42" y="140" width="116" height="12" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <rect x="48" y="64" width="12" height="76" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="64" width="12" height="76" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="64" width="12" height="76" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="140" y="64" width="12" height="76" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="52" width="120" height="12" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <path d="M48 52 Q100 28 152 52 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="86,120 114,120 106,140 94,140" fill="#b07d4f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 120 Q84 104 98 84 Q102 96 108 90 Q114 106 100 120 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 118 Q94 108 100 98 Q106 108 100 118 Z" fill="#e63946" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 156 Q80 144 96 144" fill="none" stroke="#52b788" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 156 Q120 144 104 144" fill="none" stroke="#52b788" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

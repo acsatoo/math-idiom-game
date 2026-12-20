@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e1f5fe"/>
+
+  <!-- Water surface waves -->
+  <path d="M 18 122 Q 42 112 66 122 T 114 122 T 162 122 T 186 122" fill="none" stroke="#81d4fa" stroke-width="4" stroke-linecap="round"/>
+  <!-- Far flippers -->
+  <path d="M 76 130 L 66 156 L 86 146 Z" fill="#0277bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 128 L 106 154 L 122 144 Z" fill="#0277bd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tail + broad body + long curving swan-like neck + small head -->
+  <path d="M 28 134 C 42 132 52 124 64 116 C 82 106 112 108 124 122 C 134 102 130 74 140 52 C 148 36 164 34 176 42 C 174 48 164 52 154 50 C 144 68 152 106 134 134 C 118 148 76 148 56 140 C 44 138 34 140 28 134 Z" fill="#29b6f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale underbelly -->
+  <path d="M 70 136 C 90 144 118 140 130 126" fill="none" stroke="#b3e5fc" stroke-width="6" stroke-linecap="round"/>
+  <!-- Near large diamond-shaped flippers -->
+  <path d="M 80 130 C 66 146 56 164 50 174 C 68 168 84 152 94 134 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 128 C 108 146 104 166 102 176 C 116 168 126 150 130 130 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & tiny teeth -->
+  <circle cx="164" cy="40" r="2.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="165" cy="40" r="1.3" fill="#3b2f4a"/>
+  <path d="M 164 49 L 166 47 L 169 49 L 172 47" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck spots -->
+  <circle cx="140" cy="74" r="3" fill="#0288d1"/>
+  <circle cx="142" cy="92" r="3.5" fill="#0288d1"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <!-- Ornate 8-pointed jewel-like radial silica frustule -->
+  <polygon points="100,24 120,52 154,46 148,80 176,100 148,120 154,154 120,148 100,176 80,148 46,154 52,120 24,100 52,80 46,46 80,52" fill="#80deea" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner hexagonal/circular glass shell rings -->
+  <circle cx="100" cy="100" r="52" fill="#b2ebf2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="36" fill="#e0f7fa" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Radial silica ribs -->
+  <g stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="48" x2="100" y2="152"/>
+    <line x1="48" y1="100" x2="152" y2="100"/>
+    <line x1="63" y1="63" x2="137" y2="137"/>
+    <line x1="137" y1="63" x2="63" y2="137"/>
+  </g>
+  <!-- Golden-amber chloroplasts inside frustule -->
+  <circle cx="100" cy="78" r="8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="100" r="8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="122" r="8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="100" r="8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central nucleus jewel -->
+  <circle cx="100" cy="100" r="10" fill="#4dd0e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="4" fill="#ffffff"/>
+</svg>

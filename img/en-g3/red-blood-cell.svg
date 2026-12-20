@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffebee"/>
+
+  <!-- Back top-left biconcave disc -->
+  <g transform="translate(64 62) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="30" ry="22" fill="#ef5350" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="15" ry="9" fill="#c62828" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Back top-right tilted side profile showing biconcave dumbbell shape -->
+  <g transform="translate(140 68) rotate(28)">
+    <path d="M -28 -6 C -16 -14 16 -14 28 -6 C 34 0 34 8 28 12 C 16 4 -16 4 -28 12 C -34 8 -34 0 -28 -6 Z" fill="#e53935" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Main foreground large erythrocyte -->
+  <g transform="translate(96 126) rotate(10)">
+    <ellipse cx="0" cy="0" rx="44" ry="34" fill="#f44336" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="22" ry="15" fill="#b71c1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -28 -16 C -16 -24 6 -24 18 -18" fill="none" stroke="#ff8a80" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Small lower-right erythrocyte -->
+  <g transform="translate(154 146) rotate(-25)">
+    <ellipse cx="0" cy="0" rx="22" ry="14" fill="#ef5350" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="10" ry="5" fill="#c62828" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Small upper-center & lower-left erythrocytes + plasma flow lines -->
+  <g transform="translate(40 134) rotate(35)">
+    <ellipse cx="0" cy="0" rx="18" ry="11" fill="#e53935" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="8" ry="4" fill="#b71c1c" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M 24 92 Q 44 82 64 90" fill="none" stroke="#ffcdd2" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 134 114 Q 154 106 174 114" fill="none" stroke="#ffcdd2" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

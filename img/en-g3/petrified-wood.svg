@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce4ec"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="164" rx="64" ry="12" fill="#f8bbd0"/>
+  <!-- Outer stone-bark fossil log body -->
+  <path d="M 32 84 L 32 134 C 32 154 168 154 168 134 L 168 84 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bark vertical cracks & mineral veins -->
+  <path d="M 52 104 L 52 142 M 78 112 L 78 146 M 114 112 L 114 146 M 144 106 L 144 142" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top cut oval showing mineralized agate crystal rings -->
+  <ellipse cx="100" cy="84" rx="68" ry="34" fill="#d7ccc8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="84" rx="56" ry="27" fill="#ffcc80" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="84" rx="44" ry="21" fill="#ff7043" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="84" rx="30" ry="14" fill="#ba68c8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="84" rx="16" ry="7.5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Radial mineral crystal fracture lines -->
+  <path d="M 100 84 L 148 70 M 100 84 L 58 66 M 100 84 L 136 102 M 100 84 L 68 102" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny sparkling quartz crystal cluster on rim -->
+  <polygon points="146,118 152,102 158,118" fill="#e1bee7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="154,120 162,106 166,120" fill="#ce93d8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

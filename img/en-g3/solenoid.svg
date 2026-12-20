@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff7ed"/>
+
+  <path d="M 54 100 C 54 34, 146 34, 146 100" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <path d="M 54 100 C 54 166, 146 166, 146 100" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <line x1="22" y1="100" x2="178" y2="100" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="178,100 166,94 166,106" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="44" y="76" width="112" height="48" rx="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="100" rx="8" ry="24" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 124 L 56 154 L 38 154" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 124 L 144 154 L 162 154" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 76 C 64 68, 70 132, 76 124" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 74 76 C 82 68, 88 132, 94 124" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 92 76 C 100 68, 106 132, 112 124" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 110 76 C 118 68, 124 132, 130 124" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 128 76 C 136 68, 142 132, 148 124" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 56 76 C 64 68, 70 132, 76 124" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 74 76 C 82 68, 88 132, 94 124" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 92 76 C 100 68, 106 132, 112 124" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 110 76 C 118 68, 124 132, 130 124" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 128 76 C 136 68, 142 132, 148 124" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="38" cy="154" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="154" r="6" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

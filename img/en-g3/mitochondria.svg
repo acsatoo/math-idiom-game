@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+
+  <!-- Outer smooth capsule membrane -->
+  <rect x="28" y="54" width="144" height="92" rx="46" transform="rotate(-18 100 100)" fill="#ff7043" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner matrix cavity -->
+  <rect x="42" y="68" width="116" height="64" rx="32" transform="rotate(-18 100 100)" fill="#ffe082" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deeply folded cristae labyrinth! -->
+  <path d="M 52 104 C 60 88 72 92 70 112 C 68 124 80 122 86 100 C 92 78 104 82 100 106 C 98 118 110 116 116 94 C 122 72 136 74 132 98 C 130 110 142 106 146 88" fill="none" stroke="#e65100" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 104 C 60 88 72 92 70 112 C 68 124 80 122 86 100 C 92 78 104 82 100 106 C 98 118 110 116 116 94 C 122 72 136 74 132 98 C 130 110 142 106 146 88" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ATP energy sparkle stars -->
+  <polygon points="84,48 88,54 94,56 88,58 84,64 80,58 74,56 80,54" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="146,126 150,132 156,134 150,136 146,142 142,136 136,134 142,132" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Matrix granules & circular mtDNA plasmids -->
+  <circle cx="80" cy="88" r="3" fill="#ff7043"/>
+  <circle cx="122" cy="108" r="3" fill="#ff7043"/>
+  <circle cx="104" cy="80" r="3" fill="#ff7043"/>
+  <circle cx="68" cy="106" r="4.5" fill="none" stroke="#ab47bc" stroke-width="2.5"/>
+  <circle cx="130" cy="90" r="4.5" fill="none" stroke="#ab47bc" stroke-width="2.5"/>
+  <path d="M 48 76 C 62 66 80 58 98 54" fill="none" stroke="#ffab91" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <!-- Ocean wave lines -->
+  <path d="M 22 44 Q 42 36 62 44 T 102 44 T 142 44 T 178 44" fill="none" stroke="#80deea" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Tiny scale fish for comparison -->
+  <path d="M 164 152 C 170 146 178 148 182 152 C 178 156 170 158 164 152 Z" fill="#ffab40" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="182,152 188,147 188,157" fill="#ffab40" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tall dorsal fin -->
+  <path d="M 88 76 C 84 50 74 36 68 34 C 72 52 70 68 66 80 Z" fill="#546e7a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Massive shark body & crescent tail -->
+  <path d="M 18 62 C 32 82 34 102 22 126 C 36 114 44 104 52 104 C 76 118 112 124 148 114 L 136 96 L 178 88 C 162 72 136 66 106 68 C 80 70 60 80 46 92 C 38 78 28 68 18 62 Z" fill="#607d8b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White underbelly -->
+  <path d="M 52 104 C 78 118 116 122 148 114 L 136 104 C 108 106 78 104 52 104 Z" fill="#eceff1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge pectoral fin -->
+  <path d="M 102 110 C 90 132 78 146 70 152 C 88 148 106 134 114 114 Z" fill="#546e7a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Giant gaping toothy jaws -->
+  <path d="M 134 94 L 174 88 C 168 104 156 114 142 114 Z" fill="#e57373" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="140,94 144,102 148,93" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="150,92 154,100 158,91" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="160,90 164,98 168,89" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="144,113 148,106 152,113" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="154,111 158,104 162,110" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 5 Gill slits & fierce eye -->
+  <path d="M 114 82 L 112 96 M 120 82 L 118 96 M 126 83 L 124 96" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="80" r="3" fill="#3b2f4a"/>
+</svg>

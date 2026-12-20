@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <rect x="30" y="30" width="140" height="140" fill="#264653" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" rx="14"/>
+  <path d="M92 154 C54 154 48 110 68 80 C86 52 126 38 144 50 C134 62 126 70 134 86 C144 108 130 154 92 154 Z" fill="#e76f51" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 140 C68 140 66 112 78 90 C90 70 112 64 122 72 C116 84 122 96 122 112 C122 128 108 140 92 140 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="114" r="16" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="114" r="7" fill="#e63946" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="94" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="82" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="110" cy="78" r="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="52" r="8" fill="#2a9d8f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="52" r="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="148" r="8" fill="#e9c46a" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="148" r="3" fill="#e63946" stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="148" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

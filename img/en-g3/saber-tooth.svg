@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e1"/>
+
+  <ellipse cx="100" cy="170" rx="58" ry="8" fill="#ffecb3"/>
+  <!-- Short bobtail -->
+  <path d="M 46 106 C 34 102 26 94 26 84 C 32 82 40 90 50 98 Z" fill="#ffb74d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Far legs -->
+  <path d="M 60 132 L 56 164 L 68 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 130 L 122 162 L 134 164" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Muscular Smilodon body -->
+  <path d="M 44 104 C 66 86 102 82 126 78 C 138 64 156 62 170 72 C 176 78 176 88 170 94 L 148 92 L 166 106 C 154 114 140 112 130 108 C 122 126 96 138 62 130 C 48 126 42 114 44 104 Z" fill="#ffa726" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <path d="M 134 68 C 130 56 140 52 146 62 Z" fill="#fb8c00" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open mouth + HUGE CURVED SABER TEETH -->
+  <path d="M 148 90 L 172 90 L 164 106 L 144 104 Z" fill="#ef5350" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge curved saber fangs -->
+  <path d="M 158 88 C 160 104 156 118 148 124 C 150 112 152 100 152 88 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 166 88 C 168 102 164 116 158 120 C 160 108 160 98 160 88 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye & nose -->
+  <circle cx="152" cy="76" r="3" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="153" cy="76" r="1.4" fill="#3b2f4a"/>
+  <polygon points="170,78 176,82 170,84" fill="#d84315" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near muscular legs -->
+  <path d="M 60 124 L 52 148 L 46 168 L 60 168" fill="none" stroke="#f57c00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 124 L 52 148 L 46 168 L 60 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 116 L 116 144 L 112 168 L 126 168" fill="none" stroke="#f57c00" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 116 L 116 144 L 112 168 L 126 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spots -->
+  <circle cx="76" cy="102" r="3.5" fill="#e65100"/>
+  <circle cx="92" cy="98" r="4" fill="#e65100"/>
+  <circle cx="84" cy="112" r="3" fill="#e65100"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2f1"/>
+
+  <!-- Water bubbles -->
+  <circle cx="164" cy="54" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="42" r="2.8" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dorsal & ventral fins + shark-like asymmetrical tail -->
+  <path d="M 78 86 L 64 62 L 60 88 Z" fill="#455a64" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 66 C 36 82 40 100 32 126 C 44 116 52 108 62 110 C 82 114 102 108 114 98 C 106 84 82 82 56 90 C 44 80 34 70 22 66 Z" fill="#607d8b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy bony-plated armored head & thorax shield -->
+  <path d="M 102 68 C 122 58 152 60 176 74 L 152 94 L 176 110 C 156 124 128 128 104 120 C 96 106 96 82 102 68 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Overlapping armor plate suture lines -->
+  <path d="M 122 64 C 126 84 126 104 120 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 124 88 L 148 84 M 112 76 L 122 76" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fierce interlocking bony jaw blades (NO teeth, sharp bone shear!) -->
+  <path d="M 142 92 L 174 78 L 166 90 L 156 90 L 148 98 Z" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 104 L 174 110 L 164 100 L 154 102 L 146 98 Z" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pectoral fin -->
+  <path d="M 106 116 C 96 134 86 144 76 144 C 86 132 94 120 96 112 Z" fill="#455a64" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye inside bony ring -->
+  <circle cx="144" cy="76" r="5" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="76" r="2.2" fill="#3b2f4a"/>
+</svg>

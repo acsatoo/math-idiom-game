@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+
+  <!-- Hair-like cilia fringe around perimeter -->
+  <g stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="72" y1="36" x2="62" y2="26"/><line x1="94" y1="30" x2="92" y2="18"/>
+    <line x1="118" y1="34" x2="124" y2="22"/><line x1="138" y1="48" x2="148" y2="40"/>
+    <line x1="146" y1="74" x2="158" y2="70"/><line x1="144" y1="102" x2="156" y2="104"/>
+    <line x1="136" y1="132" x2="148" y2="138"/><line x1="116" y1="158" x2="124" y2="170"/>
+    <line x1="88" y1="168" x2="86" y2="180"/><line x1="64" y1="156" x2="54" y2="166"/>
+    <line x1="56" y1="128" x2="44" y2="132"/><line x1="60" y1="98" x2="46" y2="96"/>
+    <line x1="56" y1="68" x2="44" y2="62"/>
+  </g>
+  <!-- Slipper-shaped cell body with oral groove indentation -->
+  <path d="M 96 30 C 130 30 148 56 144 96 C 140 138 124 168 92 168 C 64 168 54 140 60 112 C 66 96 76 92 68 78 C 58 62 66 30 96 30 Z" fill="#aed581" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oral groove funnel -->
+  <path d="M 66 64 C 82 78 86 96 78 112" fill="none" stroke="#558b2f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Large bean-shaped macronucleus + tiny micronucleus -->
+  <path d="M 98 76 C 118 76 122 108 104 114 C 92 118 90 100 94 92 C 92 84 92 76 98 76 Z" fill="#7e57c2" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="94" r="5" fill="#d1c4e9" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two star-shaped contractile vacuoles -->
+  <circle cx="104" cy="48" r="8" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 38 L 104 58 M 94 48 L 114 48" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="146" r="8" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 136 L 96 156 M 86 146 L 106 146" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Food vacuoles -->
+  <circle cx="122" cy="122" r="5" fill="#ffcc80" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="130" r="4.5" fill="#ffcc80" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

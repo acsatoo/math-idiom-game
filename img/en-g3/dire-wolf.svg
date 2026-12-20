@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eceff1"/>
+
+  <!-- Rocky snow outcrop -->
+  <path d="M 28 166 L 46 150 L 154 150 L 174 166 Z" fill="#b0bec5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bushy tail -->
+  <path d="M 52 104 C 34 102 22 114 20 130 C 34 130 48 122 58 112 Z" fill="#78909c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Far legs -->
+  <path d="M 64 126 L 60 152 L 68 152" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 122 L 122 152 L 130 152" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Heavy muscular wolf body & thick ruff -->
+  <path d="M 50 98 C 68 86 96 86 116 80 L 130 60 L 146 60 L 172 68 L 172 76 L 148 82 C 144 98 134 114 122 122 C 102 128 70 128 52 116 Z" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thick pale chest ruff -->
+  <path d="M 122 86 C 134 94 138 110 126 122 L 116 114 L 122 104 L 114 96 Z" fill="#eceff1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointed wolf ears -->
+  <polygon points="130,62 126,40 138,54" fill="#607d8b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="138,60 138,38 148,54" fill="#78909c" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose, open snarling jaw & eye -->
+  <circle cx="171" cy="70" r="3" fill="#3b2f4a"/>
+  <path d="M 150 78 L 170 76 L 162 84 L 148 82 Z" fill="#ef5350" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="67" r="2.8" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="67" r="1.2" fill="#3b2f4a"/>
+  <!-- Near legs -->
+  <path d="M 62 118 L 54 138 L 52 154 L 62 154" fill="none" stroke="#78909c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 118 L 54 138 L 52 154 L 62 154" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 116 L 114 136 L 114 154 L 124 154" fill="none" stroke="#78909c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 116 L 114 136 L 114 154 L 124 154" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

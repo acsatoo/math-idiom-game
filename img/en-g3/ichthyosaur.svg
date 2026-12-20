@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+
+  <!-- Motion ripples -->
+  <path d="M 22 62 C 36 56 50 56 64 62" fill="none" stroke="#90caf9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 126 144 C 142 138 158 140 172 146" fill="none" stroke="#90caf9" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dorsal fin -->
+  <path d="M 86 78 C 80 56 68 46 62 46 C 68 58 70 70 68 82 Z" fill="#1e88e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Far flippers -->
+  <path d="M 114 114 L 110 134 L 124 126 Z" fill="#1565c0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dolphin-like streamlined body + crescent vertical tail + long pointed snout -->
+  <path d="M 20 68 C 34 86 40 100 32 114 C 24 126 20 136 18 144 C 30 134 40 124 46 112 C 66 118 96 122 126 114 C 148 108 168 102 184 96 C 166 88 148 80 126 74 C 98 68 68 74 44 92 C 36 80 28 72 20 68 Z" fill="#42a5f5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale countershaded belly -->
+  <path d="M 60 110 C 86 118 122 114 150 102 C 122 104 88 104 60 110 Z" fill="#e1f5fe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near pectoral paddle flipper -->
+  <path d="M 118 106 C 110 124 100 138 92 142 C 106 142 122 128 130 108 Z" fill="#64b5f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small pelvic flipper -->
+  <path d="M 74 114 C 68 124 62 132 56 134 C 66 134 76 126 80 116 Z" fill="#64b5f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic large eye with sclerotic ring -->
+  <circle cx="138" cy="88" r="7" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="139" cy="88" r="3.2" fill="#3b2f4a"/>
+  <!-- Snout line & teeth -->
+  <path d="M 150 96 L 180 96" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 154 96 L 157 93 L 160 96 L 163 93 L 166 96 L 169 93 L 172 96" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

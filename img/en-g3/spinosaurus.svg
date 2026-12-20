@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2f1"/>
+
+  <!-- Ground / shallow water ripple -->
+  <ellipse cx="102" cy="172" rx="64" ry="8" fill="#b2dfdb"/>
+  <!-- Giant fan-shaped sail on back -->
+  <path d="M 64 98 C 60 56 80 30 104 32 C 128 34 138 62 132 96 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sail stripes & neural spines -->
+  <path d="M 74 96 L 74 54 M 88 94 L 90 36 M 104 92 L 106 34 M 118 94 L 122 48" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 68 C 88 54 114 54 131 68" fill="none" stroke="#ffe082" stroke-width="5" stroke-linecap="round"/>
+  <!-- Long paddle tail -->
+  <path d="M 68 112 C 46 114 26 106 16 96 C 24 114 44 126 70 124 Z" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main body & neck -->
+  <path d="M 66 102 C 84 90 116 90 132 96 C 142 86 148 76 156 72 C 170 70 182 74 184 82 C 174 86 162 86 156 86 C 150 98 140 118 122 128 C 102 136 74 132 64 116 Z" fill="#26a69a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crocodile snout lower jaw & teeth -->
+  <path d="M 156 84 L 180 88 L 166 92 L 152 88 Z" fill="#80cbc4" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="76" r="3" fill="#fff59d" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="159" cy="76" r="1.2" fill="#3b2f4a"/>
+  <path d="M 164 83 L 166 86 L 169 83 L 172 86 L 175 83 L 178 86" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Far leg -->
+  <path d="M 88 126 L 84 150 L 76 164 L 88 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near hind leg -->
+  <path d="M 104 124 L 108 148 L 102 168 L 116 170" fill="none" stroke="#00897b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 124 L 108 148 L 102 168 L 116 170" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strong forelimb with 3 claws -->
+  <path d="M 130 112 L 142 128 L 138 140" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 138 140 L 144 146 M 138 140 L 138 148 M 138 140 L 132 145" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

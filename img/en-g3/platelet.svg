@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e1"/>
+
+  <!-- Sticky fibrin mesh strands crisscrossing -->
+  <path d="M 28 54 C 66 86 134 114 172 146" fill="none" stroke="#ffb74d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 32 148 C 72 112 128 84 168 52" fill="none" stroke="#ffb74d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 100 28 C 96 76 104 124 100 172" fill="none" stroke="#ffe082" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Central large spiky activated platelet -->
+  <path d="M 100 62 L 112 82 L 136 74 L 122 96 L 146 110 L 120 114 L 124 138 L 102 122 L 82 140 L 84 114 L 58 110 L 80 96 L 68 74 L 90 82 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="10" fill="#ffccbc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Companion smaller spiky platelets -->
+  <path d="M 52 52 L 60 62 L 74 58 L 64 70 L 74 82 L 60 76 L 50 86 L 50 72 L 36 68 L 48 62 Z" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 118 L 154 128 L 168 124 L 158 136 L 168 148 L 154 142 L 144 152 L 144 138 L 130 134 L 142 128 Z" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Trapped red blood cells & fibrin anchor knots in clot -->
+  <circle cx="52" cy="136" r="11" fill="#ef5350" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="60" r="11" fill="#ef5350" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="68" r="4" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="134" r="4" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="4" fill="#ff7043"/>
+</svg>

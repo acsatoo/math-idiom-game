@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f7fa"/>
+
+  <!-- Tall stainless steel wheeled IV pole -->
+  <line x1="80" y1="26" x2="80" y2="162" stroke="#90a4ae" stroke-width="6" stroke-linecap="round"/>
+  <line x1="80" y1="26" x2="80" y2="162" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hook arm -->
+  <path d="M 80 28 C 80 20 124 20 124 34" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wheeled tripod base -->
+  <path d="M 48 168 L 80 156 L 112 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="172" r="5" fill="#546e7a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="172" r="5" fill="#546e7a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="172" r="5" fill="#546e7a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hanging translucent IV saline bag -->
+  <rect x="104" y="34" width="40" height="58" rx="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 107 58 L 141 58 L 141 84 C 141 88 138 90 134 90 L 114 90 C 110 90 107 88 107 84 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bag tick marks (NO numbers!) -->
+  <line x1="110" y1="48" x2="118" y2="48" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="110" y1="68" x2="118" y2="68" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drip chamber + falling saline drop -->
+  <rect x="119" y="92" width="10" height="22" rx="4" fill="#e1f5fe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="102" r="2.5" fill="#29b6f6"/>
+  <!-- Long flexible IV tubing + roller clamp -->
+  <path d="M 124 114 C 124 138 158 134 156 154 C 154 166 132 168 128 158" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="134" y="128" width="10" height="14" rx="2" fill="#ff7043" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

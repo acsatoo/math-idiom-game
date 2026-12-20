@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e0"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="102" cy="170" rx="54" ry="8" fill="#ffe0b2"/>
+  <!-- Far hind leg -->
+  <path d="M 88 118 L 76 140 L 86 154 L 74 162" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 162 L 66 164 M 74 162 L 76 166" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long counterbalancing tail with feathers -->
+  <path d="M 78 106 C 52 100 30 90 18 76 C 32 82 54 88 82 94 Z" fill="#e65100" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 80 L 20 68 L 36 78 L 28 64 L 44 76" fill="#ff9800" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Torso & neck -->
+  <path d="M 74 96 C 88 82 114 82 128 74 C 138 66 142 54 150 48 C 162 44 176 48 182 56 C 176 62 162 64 152 64 C 148 76 138 96 122 112 C 106 126 80 124 72 108 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Belly stripe -->
+  <path d="M 88 116 C 106 118 122 106 132 88" fill="none" stroke="#ffe0b2" stroke-width="5" stroke-linecap="round"/>
+  <!-- Tiger stripes on back -->
+  <path d="M 92 88 L 96 98 M 104 85 L 107 96 M 116 82 L 118 92 M 128 76 L 132 84" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Open jaw & teeth -->
+  <path d="M 154 60 L 176 64 L 164 68 L 150 66 Z" fill="#ffab91" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 160 59 L 162 62 L 165 59 L 168 62 L 172 59" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="154" cy="52" r="3.5" fill="#fff176" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="155" cy="52" r="1.5" fill="#3b2f4a"/>
+  <!-- Feathered forelimb with 3 claws -->
+  <path d="M 126 98 L 140 108 L 136 118" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 118 L 144 122 M 136 118 L 140 126 M 136 118 L 132 124" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near muscular hind leg + raised sickle claw! -->
+  <path d="M 96 110 C 108 114 112 128 102 138 L 114 152 L 104 166" fill="none" stroke="#ff7043" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 110 C 108 114 112 128 102 138 L 114 152 L 104 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 166 L 116 168 M 104 166 L 110 172" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic curved sickle claw raised -->
+  <path d="M 110 154 C 122 148 128 140 124 132 C 120 140 116 146 108 150 Z" fill="#fff8e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

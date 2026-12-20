@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfeff"/>
+
+  <ellipse cx="100" cy="176" rx="56" ry="8" fill="#a5f3fc" stroke="none"/>
+  <path d="M54 34 L136 30 L150 56 L154 166 L46 166 L44 58 Z" fill="#475569" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 42 L132 38 L142 58 L146 160 L54 160 L52 60 Z" fill="#64748b" stroke="none"/>
+  <line x1="50" y1="78" x2="148" y2="78" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50" y1="118" x2="150" y2="118" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Top band: abstract cartouche & small carved shapes -->
+  <rect x="64" y="48" width="26" height="10" rx="5" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="104" cy="54" r="4" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <polygon points="116,58 122,48 128,58" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="64" y1="68" x2="82" y2="68" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M94 68 Q102 62 110 68 Q118 74 126 68" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+  <!-- Middle band: abstract wavy dashes -->
+  <path d="M60 90 Q70 86 80 90 M90 90 Q100 94 110 90 M120 90 L138 90" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M60 104 L84 104 M94 104 Q104 100 114 104 M124 104 L138 104" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bottom band: abstract fine tick strokes -->
+  <line x1="60" y1="130" x2="138" y2="130" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <line x1="60" y1="142" x2="138" y2="142" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <line x1="60" y1="152" x2="124" y2="152" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+</svg>

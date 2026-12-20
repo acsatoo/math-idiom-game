@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede7f6"/>
+
+  <!-- Ruffled spherical leukocyte membrane -->
+  <path d="M 100 32 C 118 30 130 40 144 46 C 158 52 166 68 164 84 C 172 98 170 116 158 128 C 154 146 138 158 122 158 C 106 168 86 166 74 156 C 56 154 42 140 42 122 C 32 108 32 86 44 74 C 46 56 62 42 78 42 C 88 34 94 32 100 32 Z" fill="#f3e5f5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner translucent cytoplasm rim -->
+  <circle cx="100" cy="98" r="50" fill="#e1bee7" opacity="0.45"/>
+  <!-- Iconic 3-lobed purple neutrophil nucleus connected by thin strands! -->
+  <circle cx="78" cy="86" r="16" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="84" r="15" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="122" r="16" fill="#7e57c2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 86 L 108 86 M 114 96 L 108 108 M 86 100 L 92 110" fill="none" stroke="#5e35b1" stroke-width="6" stroke-linecap="round"/>
+  <!-- Tiny cytoplasmic granules -->
+  <circle cx="64" cy="122" r="3.5" fill="#ab47bc" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="118" r="3.5" fill="#ab47bc" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="60" r="3.5" fill="#ab47bc" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="74" cy="60" r="2.8" fill="#ce93d8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="138" r="2.8" fill="#ce93d8" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

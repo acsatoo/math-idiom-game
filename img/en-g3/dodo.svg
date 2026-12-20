@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+
+  <ellipse cx="100" cy="172" rx="52" ry="8" fill="#c5cae9"/>
+  <!-- Sturdy yellow bird legs -->
+  <path d="M 88 136 L 86 164 L 74 166 M 86 164 L 94 168" fill="none" stroke="#fbc02d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 88 136 L 86 164 L 74 166 M 86 164 L 94 168" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 110 136 L 112 164 L 104 168 M 112 164 L 124 166" fill="none" stroke="#fbc02d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 110 136 L 112 164 L 104 168 M 112 164 L 124 166" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fluffy curly tail plume -->
+  <path d="M 48 104 C 36 92 40 76 52 80 C 46 68 60 66 66 78 C 70 68 80 74 74 88 Z" fill="#eceff1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plump flightless body & neck -->
+  <path d="M 52 106 C 52 82 78 72 104 78 C 110 62 114 46 126 42 C 138 38 148 46 146 58 C 142 74 140 94 138 112 C 136 134 114 144 92 142 C 68 140 52 126 52 106 Z" fill="#90a4ae" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale chest patch -->
+  <path d="M 116 92 C 130 98 134 122 116 134 C 106 126 106 104 116 92 Z" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small stubby wing -->
+  <path d="M 74 102 C 88 94 104 98 106 112 C 100 124 78 122 72 112 Z" fill="#b0bec5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge hooked dodo beak! -->
+  <path d="M 142 46 C 156 44 174 48 178 60 C 178 68 172 72 168 66 C 162 62 152 64 142 60 Z" fill="#ffd54f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 164 49 C 174 51 178 57 176 64 C 172 68 168 66 168 60 C 164 56 164 52 164 49 Z" fill="#5d4037" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 58 L 166 60" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="132" cy="52" r="3.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="52" r="1.5" fill="#3b2f4a"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+
+  <!-- Portable ultrasound monitor screen -->
+  <rect x="40" y="28" width="120" height="86" rx="10" fill="#5c6bc0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="50" y="38" width="100" height="62" rx="6" fill="#263238" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stylized sonar fan cone inside screen -->
+  <path d="M 100 42 L 66 94 Q 100 104 134 94 Z" fill="#37474f"/>
+  <path d="M 84 68 Q 100 76 116 68" fill="none" stroke="#80deea" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 76 82 Q 100 94 124 82" fill="none" stroke="#4dd0e1" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="100" cy="76" r="5" fill="#b2ebf2"/>
+  <!-- Monitor stand / control buttons -->
+  <circle cx="62" cy="107" r="3" fill="#ffd54f"/>
+  <circle cx="74" cy="107" r="3" fill="#66bb6a"/>
+  <!-- Cord connecting probe to unit -->
+  <path d="M 142 114 C 158 134 140 162 116 156" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Handheld ultrasound transducer probe -->
+  <path d="M 64 146 C 64 134 78 128 96 132 L 118 138 C 124 140 124 156 116 158 L 94 162 C 76 164 64 158 64 146 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 138 C 56 142 56 152 64 156 Z" fill="#29b6f6" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emitted sound wave arcs -->
+  <path d="M 48 138 Q 42 147 48 156" fill="none" stroke="#29b6f6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 38 132 Q 30 147 38 162" fill="none" stroke="#29b6f6" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

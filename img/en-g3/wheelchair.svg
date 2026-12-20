@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e3f2fd"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="172" rx="62" ry="7" fill="#bbdefb"/>
+  <!-- Push handle, backrest & tubular frame -->
+  <path d="M 46 42 L 62 42 L 70 112 L 136 112 L 146 154 L 160 154" fill="none" stroke="#90a4ae" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 42 L 62 42 L 70 112 L 136 112 L 146 154 L 160 154" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Padded backrest & seat cushion -->
+  <rect x="60" y="54" width="14" height="54" rx="5" fill="#1e88e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="102" width="66" height="14" rx="5" fill="#1e88e5" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Armrest -->
+  <path d="M 70 84 L 122 84 L 122 112" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="78" width="48" height="9" rx="4" fill="#42a5f5" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front caster wheel -->
+  <circle cx="144" cy="156" r="12" fill="#455a64" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="156" r="5" fill="#cfd8dc" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Large rear main wheel with spokes & handrim -->
+  <circle cx="78" cy="134" r="36" fill="none" stroke="#37474f" stroke-width="7"/>
+  <circle cx="78" cy="134" r="36" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="134" r="28" fill="none" stroke="#90a4ae" stroke-width="2.5"/>
+  <!-- Wheel spokes -->
+  <g stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="78" y1="100" x2="78" y2="168"/>
+    <line x1="44" y1="134" x2="112" y2="134"/>
+    <line x1="54" y1="110" x2="102" y2="158"/>
+    <line x1="102" y1="110" x2="54" y2="158"/>
+  </g>
+  <circle cx="78" cy="134" r="7" fill="#ffd54f" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

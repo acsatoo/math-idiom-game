@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1f8e9"/>
+
+  <!-- Rigid hexagonal plant cell wall -->
+  <polygon points="100,26 164,56 164,144 100,174 36,144 36,56" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,36 154,62 154,138 100,164 46,138 46,62" fill="#dcedc8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Huge prominent turgid central water VACUOLE -->
+  <path d="M 88 54 C 120 52 144 74 142 106 C 140 134 118 150 92 146 C 68 142 58 116 62 92 C 66 68 74 56 88 54 Z" fill="#4fc3f7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Water highlight & droplets inside vacuole -->
+  <path d="M 78 74 C 88 64 110 64 122 76" fill="none" stroke="#e1f5fe" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="126" cy="90" r="4" fill="#e1f5fe"/>
+  <circle cx="114" cy="118" r="3" fill="#e1f5fe"/>
+  <!-- Nucleus pushed to the corner by the huge vacuole -->
+  <circle cx="64" cy="130" r="14" fill="#9575cd" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="130" r="5" fill="#5e35b1"/>
+  <!-- Green chloroplasts along margin -->
+  <ellipse cx="138" cy="68" rx="9" ry="5" transform="rotate(35 138 68)" fill="#2e7d32" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="70" rx="9" ry="5" transform="rotate(-35 64 70)" fill="#2e7d32" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="136" cy="136" rx="9" ry="5" transform="rotate(-30 136 136)" fill="#2e7d32" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="46" rx="8" ry="4.5" fill="#2e7d32" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+
+  <!-- Wavy hydrophobic tails (top & bottom rows) -->
+  <g stroke="#ffa726" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M 28 74 L 26 96 M 34 74 L 36 96"/>
+    <path d="M 48 74 L 46 96 M 54 74 L 56 96"/>
+    <path d="M 68 74 L 66 96 M 74 74 L 76 96"/>
+    <path d="M 124 74 L 122 96 M 130 74 L 132 96"/>
+    <path d="M 144 74 L 142 96 M 150 74 L 152 96"/>
+    <path d="M 164 74 L 162 96 M 170 74 L 172 96"/>
+    <path d="M 28 128 L 26 106 M 34 128 L 36 106"/>
+    <path d="M 48 128 L 46 106 M 54 128 L 56 106"/>
+    <path d="M 68 128 L 66 106 M 74 128 L 76 106"/>
+    <path d="M 124 128 L 122 106 M 130 128 L 132 106"/>
+    <path d="M 144 128 L 142 106 M 150 128 L 152 106"/>
+    <path d="M 164 128 L 162 106 M 170 128 L 172 106"/>
+  </g>
+  <!-- Top hydrophilic heads -->
+  <g fill="#ffca28" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31" cy="68" r="8"/><circle cx="51" cy="68" r="8"/><circle cx="71" cy="68" r="8"/>
+    <circle cx="127" cy="68" r="8"/><circle cx="147" cy="68" r="8"/><circle cx="167" cy="68" r="8"/>
+  </g>
+  <!-- Bottom hydrophilic heads -->
+  <g fill="#ffca28" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31" cy="134" r="8"/><circle cx="51" cy="134" r="8"/><circle cx="71" cy="134" r="8"/>
+    <circle cx="127" cy="134" r="8"/><circle cx="147" cy="134" r="8"/><circle cx="167" cy="134" r="8"/>
+  </g>
+  <!-- Transmembrane protein channel spanning the bilayer -->
+  <path d="M 84 54 C 78 76 78 126 84 148 L 114 148 C 120 126 120 76 114 54 Z" fill="#ab47bc" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="54" width="12" height="94" rx="4" fill="#e1bee7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glycoprotein carbohydrate antenna chain -->
+  <circle cx="147" cy="52" r="5" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="155" cy="40" r="5" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="30" r="5" fill="#66bb6a" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

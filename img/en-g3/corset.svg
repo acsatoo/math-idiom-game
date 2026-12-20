@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce7f3"/>
+  <path d="M58 46 Q78 36 100 54 Q122 36 142 46 Q132 84 124 102 Q134 128 146 156 Q122 146 100 166 Q78 146 54 156 Q66 128 76 102 Q68 84 58 46 Z" fill="#c9184a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 46 Q68 32 80 42 Q90 36 100 52 Q110 36 120 42 Q132 32 142 46" fill="none" stroke="#fff0f3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 46 Q82 96 68 150" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 46 Q118 96 132 150" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 52 Q92 98 84 154" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 52 Q108 98 116 154" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="54" width="14" height="108" fill="#800f2f" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="2"/>
+  <line x1="95" y1="62" x2="105" y2="76" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="105" y1="62" x2="95" y2="76" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="80" x2="105" y2="94" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="105" y1="80" x2="95" y2="94" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="98" x2="105" y2="112" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="105" y1="98" x2="95" y2="112" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="95" y1="116" x2="105" y2="130" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="105" y1="116" x2="95" y2="130" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 132 Q88 144 92 154" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 132 Q112 144 108 154" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f0fdfa"/>
+
+  <rect x="22" y="42" width="156" height="108" rx="14" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="150" width="22" height="10" rx="4" fill="#334155" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="150" width="22" height="10" rx="4" fill="#334155" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="54" width="94" height="78" rx="10" fill="#0f292e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="55" y1="56" x2="55" y2="130" stroke="#1e4d54" stroke-width="1.5"/>
+  <line x1="79" y1="56" x2="79" y2="130" stroke="#1e4d54" stroke-width="1.5"/>
+  <line x1="103" y1="56" x2="103" y2="130" stroke="#1e4d54" stroke-width="1.5"/>
+  <line x1="34" y1="74" x2="124" y2="74" stroke="#1e4d54" stroke-width="1.5"/>
+  <line x1="34" y1="93" x2="124" y2="93" stroke="#1e4d54" stroke-width="1.5"/>
+  <line x1="34" y1="112" x2="124" y2="112" stroke="#1e4d54" stroke-width="1.5"/>
+  <path d="M 36 93 Q 47 64, 58 93 T 80 93 T 102 93 T 122 93" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 36 110 Q 47 98, 58 110 T 80 110 T 102 110 T 122 110" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <circle cx="144" cy="68" r="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="144" y1="68" x2="150" y2="62" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="68" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="94" r="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="144" y1="94" x2="138" y2="90" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="94" r="6" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="122" r="7" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="122" r="7" fill="#4ade80" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

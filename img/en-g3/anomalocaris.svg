@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8eaf6"/>
+
+  <!-- Undulating lateral swimming flaps (left & right pairs) -->
+  <path d="M 88 58 L 56 64 L 60 76 L 86 72 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 84 74 L 46 84 L 52 96 L 82 90 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 92 L 46 104 L 54 116 L 84 108 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 84 110 L 56 122 L 64 132 L 88 122 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 58 L 144 64 L 140 76 L 114 72 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 74 L 154 84 L 148 96 L 118 90 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 92 L 154 104 L 146 116 L 116 108 Z" fill="#ff7043" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116 110 L 144 122 L 136 132 L 112 122 Z" fill="#ff8a65" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fan-shaped tail blades -->
+  <path d="M 92 134 L 72 164 L 90 158 L 100 172 L 110 158 L 128 164 L 108 134 Z" fill="#ff5722" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Segmented central body -->
+  <path d="M 84 54 C 84 40 116 40 116 54 L 112 136 C 112 144 88 144 88 136 Z" fill="#ffab40" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 68 L 114 68 M 85 84 L 115 84 M 86 100 L 114 100 M 87 116 L 113 116" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two big stalked compound eyes -->
+  <path d="M 86 48 L 70 40" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68" cy="39" r="6" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114 48 L 130 40" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="39" r="6" fill="#fff59d" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iconic pair of curved grasping frontal appendages -->
+  <path d="M 92 44 C 84 28 74 20 82 18 C 88 22 92 32 96 42" fill="#ffcc80" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 44 C 116 28 126 20 118 18 C 112 22 108 32 104 42" fill="#ffcc80" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

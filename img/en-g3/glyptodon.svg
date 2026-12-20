@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#efebe9"/>
+
+  <ellipse cx="100" cy="166" rx="64" ry="8" fill="#d7ccc8"/>
+  <!-- Armored ringed club tail -->
+  <path d="M 46 136 C 32 138 20 132 16 122 C 24 120 34 124 46 124 Z" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 122 L 26 134 M 36 124 L 35 135" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stubby clawed legs -->
+  <rect x="64" y="138" width="16" height="24" rx="5" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="138" width="16" height="24" rx="5" fill="#8d6e63" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Armored head & helmet cap -->
+  <path d="M 140 112 C 154 108 172 114 176 128 C 176 138 164 144 150 142 C 142 138 138 126 140 112 Z" fill="#a1887f" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 144 112 C 156 106 170 110 174 120 C 164 122 152 122 144 118 Z" fill="#d7ccc8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="126" r="2.8" fill="#3b2f4a"/>
+  <!-- Huge domed mosaic carapace shell -->
+  <path d="M 42 134 C 42 74 72 52 104 52 C 136 52 154 78 152 134 Z" fill="#bcaaa4" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mosaic polygonal osteoderm armor plates -->
+  <path d="M 44 120 L 150 120 M 48 102 L 148 102 M 58 84 L 140 84 M 74 68 L 126 68" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 66 68 L 58 134 M 88 54 L 84 134 M 112 54 L 112 134 M 132 68 L 138 134" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Scalloped rim edge -->
+  <path d="M 44 134 Q 56 140 68 134 Q 80 140 92 134 Q 104 140 116 134 Q 128 140 140 134 Q 148 138 152 134" fill="#8d6e63" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

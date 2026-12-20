@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f5e9"/>
+
+  <!-- Ground patch -->
+  <ellipse cx="102" cy="172" rx="68" ry="8" fill="#c8e6c9"/>
+  <!-- Far legs -->
+  <rect x="78" y="128" width="12" height="36" rx="5" fill="#43a047" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="128" width="12" height="36" rx="5" fill="#43a047" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Extra long whip tail + long horizontal arched neck + barrel body -->
+  <path d="M 16 102 C 34 114 54 110 70 100 C 82 88 112 88 124 102 C 138 94 156 64 168 42 C 174 36 184 38 184 44 C 184 50 174 52 170 50 C 160 72 146 112 128 128 C 114 138 82 138 68 126 C 48 124 28 116 16 102 Z" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Near pillar legs -->
+  <rect x="70" y="124" width="15" height="44" rx="6" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="124" width="15" height="44" rx="6" fill="#66bb6a" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Toenail arcs -->
+  <path d="M 73 166 L 73 162 M 78 166 L 78 162 M 82 166 L 82 162" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 117 166 L 117 162 M 122 166 L 122 162 M 126 166 L 126 162" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gentle spots on back -->
+  <circle cx="88" cy="106" r="5" fill="#a5d6a7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="102" r="6.5" fill="#a5d6a7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="110" r="4" fill="#a5d6a7" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small head eye & smile -->
+  <circle cx="176" cy="42" r="2.2" fill="#3b2f4a"/>
+  <path d="M 176 47 L 182 46" fill="none" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny dorsal spines -->
+  <path d="M 86 92 L 88 86 L 91 92 M 98 91 L 100 85 L 103 91 M 110 93 L 112 87 L 115 94" fill="#aed581" stroke="#3b2f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
