@@ -1174,6 +1174,16 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   filter: grayscale(0.55); opacity: 0.78;
 }
 
+.coin-ico {
+  display: inline-block; width: 1.15em; height: 1.15em;
+  vertical-align: -0.2em; flex-shrink: 0;
+}
+.coin-ico.lg { width: 32px; height: 32px; vertical-align: middle; }
+.coin-ico svg { width: 100%; height: 100%; display: block; }
+.wheel-cell.t-coin .wc-main {
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+}
+
 @media (max-width: 520px) {
   .shop-grid { grid-template-columns: 1fr; }
   .voucher-card { flex-direction: column; align-items: flex-start; }

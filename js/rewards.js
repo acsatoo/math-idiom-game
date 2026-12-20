@@ -473,7 +473,7 @@
       // 1. 頂部資產列（金幣、獎狀換金幣、雲端同步）
       $root.appendChild(el('div', { class: 'hub-wallet' },
         el('div', { class: 'wallet-stats' },
-          el('div', { class: 'wallet-pill coin' }, `🪙 金幣：${st.coins}`),
+          el('div', { class: 'wallet-pill coin' }, App.coinIcon(), ` 金幣：${st.coins}`),
           el('div', { class: 'wallet-pill cert' }, `📜 獎狀：${st.certs} 張`),
           el('div', { class: 'wallet-pill voucher' }, `🎟️ 兌換券：${st.vouchers.length} 張`)
         ),
@@ -484,14 +484,14 @@
               const res = exchangeCerts(player, 1);
               if (res.ok) { st = res.state; App.sfx('good'); setToast(`📜 1 張獎狀換得 +${res.gain} 金幣！`); }
             }
-          }, `📜 換 1 張 (+${CONFIG.CERT_PRICE}🪙)`) : null,
+          }, `📜 換 1 張 (+${CONFIG.CERT_PRICE}`, App.coinIcon(), ')') : null,
           st.certs > 1 ? el('button', {
             class: 'pill-btn on',
             onclick: () => {
               const res = exchangeCerts(player, st.certs);
               if (res.ok) { st = res.state; App.sfx('win'); setToast(`📜 全部 ${res.n} 張獎狀換得 +${res.gain} 金幣！`); }
             }
-          }, `⚡ 全部換 (+${st.certs * CONFIG.CERT_PRICE}🪙)`) : null,
+          }, `⚡ 全部換 (+${st.certs * CONFIG.CERT_PRICE}`, App.coinIcon(), ')') : null,
           el('button', {
             class: 'pill-btn',
             onclick: openSheetModal
@@ -525,7 +525,7 @@
       }
 
       // 3. 每日字卡賣場（每天 3 張隨機字卡，每張 100 金幣）
-      $root.appendChild(el('div', { class: 'section-title' }, `🛒 今日字卡賣場（${shop.date}・每張 ${CONFIG.SHOP_PRICE} 🪙）`));
+      $root.appendChild(el('div', { class: 'section-title' }, `🛒 今日字卡賣場（${shop.date}・每張 ${CONFIG.SHOP_PRICE} `, App.coinIcon(), '）'));
       $root.appendChild(el('div', { class: 'shop-grid' },
         shop.items.map((ch, idx) => {
           const isBought = boughtToday.includes(idx);
@@ -550,7 +550,7 @@
                   setToast(res.reason, 'bad');
                 }
               }
-            }, isBought ? '✅ 今日已購' : (canAfford ? `🪙 ${CONFIG.SHOP_PRICE} 購買` : `🔒 需 ${CONFIG.SHOP_PRICE} 🪙`))
+            }, isBought ? '✅ 今日已購' : (canAfford ? [App.coinIcon(), ` ${CONFIG.SHOP_PRICE} 購買`] : [`🔒 需 ${CONFIG.SHOP_PRICE} `, App.coinIcon()]))
           );
         })
       ));
@@ -582,7 +582,7 @@
                         setToast(`💰 賣出字卡「${ch}」，獲得 +${res.gain} 金幣！`);
                       }
                     }
-                  }, `賣 +${CONFIG.SELL_PRICE}🪙`) : el('div', { class: 'sell-mini off' }, '未獲得')
+                  }, `賣 +${CONFIG.SELL_PRICE}`, App.coinIcon()) : el('div', { class: 'sell-mini off' }, '未獲得')
                 );
               })
             ),

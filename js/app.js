@@ -147,6 +147,16 @@
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
   }
 
+  const COIN_SVG = `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="18" cy="18" r="16" fill="#ffbe0b" stroke="#1b2230" stroke-width="3"/>
+    <circle cx="18" cy="18" r="11.5" fill="#ffe066" stroke="#d97706" stroke-width="2"/>
+    <polygon points="18,9.5 20.4,14.6 26,15.3 21.8,19.1 22.9,24.6 18,21.8 13.1,24.6 14.2,19.1 10,15.3 15.6,14.6" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="12.5" cy="11.5" rx="3.2" ry="1.8" fill="#ffffff" opacity="0.7" transform="rotate(-32 12.5 11.5)"/>
+  </svg>`;
+  function coinIcon(lg = false) {
+    return el('span', { class: 'coin-ico' + (lg ? ' lg' : ''), html: COIN_SVG, 'aria-hidden': 'true' });
+  }
+
   /* ---------- ROBLOX 方塊角色 SVG ---------- */
   const HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
     <polygon points="26,42 6,84 32,80" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
@@ -576,8 +586,13 @@
 
     const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
     const cardTotal = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-    const $hubSub = el('div', { class: 'hub-banner-sub' },
-      `🪙 ${st.coins} 金幣・🃏 ${cardTotal} 張字卡・📜 ${st.certs} 張獎狀・🎟️ ${st.vouchers.length} 張兌換券`);
+    const $hubSub = el('div', { class: 'hub-banner-sub' });
+    function renderHubSub(s) {
+      const ct = Object.values(s.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+      $hubSub.innerHTML = '';
+      $hubSub.append(coinIcon(), ` ${s.coins} 金幣・🃏 ${ct} 張字卡・📜 ${s.certs} 張獎狀・🎟️ ${s.vouchers.length} 張兌換券`);
+    }
+    renderHubSub(st);
     const $hubBanner = el('button', {
       class: 'hub-banner',
       onclick: () => window.Rewards && Rewards.showHub(L.player)
@@ -591,8 +606,7 @@
 
     if (window.Rewards && Rewards.getApiUrl()) {
       Rewards.syncFromSheet(L.player).then(fresh => {
-        const ct = Object.values(fresh.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-        $hubSub.textContent = `🪙 ${fresh.coins} 金幣・🃏 ${ct} 張字卡・📜 ${fresh.certs} 張獎狀・🎟️ ${fresh.vouchers.length} 張兌換券`;
+        renderHubSub(fresh);
         cardUpdaters.forEach(fn => fn());
       });
     }
@@ -714,7 +728,7 @@
       }
       if (s.type === 'coin') {
         return el('div', { class: 'wheel-cell t-coin' },
-          el('div', { class: 'wc-main' }, `🪙${s.amount}`),
+          el('div', { class: 'wc-main' }, coinIcon(true), String(s.amount)),
           el('div', { class: 'wc-sub' }, 'ROBLOX 金幣')
         );
       }
@@ -761,8 +775,8 @@
         sfx('win');
         confetti(65);
         $results.appendChild(el('div', { class: 'reward-card coin-card' },
-          el('div', { class: 'reward-badge', style: 'background:#0074bd' }, `🪙 ${prefix}獲得金幣！`),
-          el('div', { class: 'reward-prize' }, `🪙 +${drop.amount} 金幣`),
+          el('div', { class: 'reward-badge', style: 'background:#0074bd' }, coinIcon(), ` ${prefix}獲得金幣！`),
+          el('div', { class: 'reward-prize' }, coinIcon(true), ` +${drop.amount} 金幣`),
           el('div', { style: 'font-weight:800;color:#3d2a00' },
             `${player} 目前共有 ${drop.totalCoins} 金幣`)
         ));
@@ -902,7 +916,7 @@
 
   window.App = {
     state, games: {},
-    el, rand, shuffle, sample, rubyWord, rubyChar,
+    el, rand, shuffle, sample, rubyWord, rubyChar, coinIcon,
     speak, speakEn, speakBtn, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, cheer,
     levelName: () => LEVELS[state.level].name,
