@@ -47,19 +47,21 @@
   /* ==================== 計時算式挑戰 ==================== */
   function startTimed() {
     const level = App.state.level;
-    const TOTAL = level === 'k' ? 90 : 60;
-    let left = TOTAL, correct = 0, answered = 0, locked = false, lastText = '';
+    const battle = App.createBattle();
+    const m = battle.monster();
+    const baseTime = level === 'k' ? 90 : 60;
+    const TOTAL = baseTime + (m.tier - 1) * 5;
+    let left = TOTAL, correct = 0, answered = 0, locked = false, ended = false, lastText = '';
     let timerId = null, nextId = null, current = null;
 
     const $time = el('div', { class: 'chip' }, `⏱️ ${left} 秒`);
-    const $score = el('div', { class: 'chip' }, `⚔️ 砍中 0 刀`);
+    const $score = el('div', { class: 'chip' }, `⚔️ 砍中 0 / ${battle.bossMaxHp()} 刀`);
     const $barFill = el('div');
     const $bar = el('div', { class: 'timer-bar' }, $barFill);
-    const battle = App.createBattle({ endlessBoss: true });
     const $expr = el('div', { class: 'expr' });
     const $card = el('div', { class: 'question-card' },
       App.speakBtn(() => current && current.speech),
-      el('div', { class: 'prompt' }, '答案是多少？'), $expr);
+      el('div', { class: 'prompt' }, `限時 ${TOTAL} 秒打倒 LV.${m.tier} ${m.zh}！`), $expr);
     const $opts = el('div', { class: 'options' });
     const $fb = el('div');
 
@@ -67,6 +69,7 @@
       { title: `${App.levelTitle()}｜計時算式挑戰` });
 
     function next() {
+      if (ended) return;
       locked = false;
       $fb.innerHTML = '';
       do { current = makeProblem(level); } while (current.text === lastText);
@@ -79,7 +82,7 @@
     }
 
     function choose(btn, v) {
-      if (locked) return;
+      if (locked || ended) return;
       locked = true;
       answered++;
       const buttons = [...$opts.children];
@@ -88,19 +91,30 @@
         correct++;
         btn.classList.add('correct');
         battle.hitBoss();
-        $score.textContent = `⚔️ 砍中 ${correct} 刀`;
-        nextId = setTimeout(next, 600);
+        $score.textContent = `⚔️ 砍中 ${correct} / ${battle.bossMaxHp()} 刀`;
+        if (battle.isBossDead()) {
+          stop();
+          nextId = setTimeout(finish, 700);
+        } else {
+          nextId = setTimeout(next, 550);
+        }
       } else {
         btn.classList.add('wrong');
         buttons.find(b => b.textContent === String(current.answer)).classList.add('correct');
         battle.hitHero();
         $fb.appendChild(el('div', { class: 'feedback bad' },
-          `🔥 被龍咬一口！正確答案：${current.text} = ${current.answer}`));
-        nextId = setTimeout(() => (battle.isHeroDead() ? finish() : next()), 1400);
+          `🔥 被 ${m.zh} 攻擊 -${battle.bossAtk()} ❤️！正確答案：${current.text} = ${current.answer}`));
+        if (battle.isHeroDead()) {
+          stop();
+          nextId = setTimeout(finish, 1100);
+        } else {
+          nextId = setTimeout(next, 1200);
+        }
       }
     }
 
     function tick() {
+      if (ended) return;
       left--;
       $time.textContent = `⏱️ ${left} 秒`;
       $barFill.style.width = (left / TOTAL) * 100 + '%';
@@ -109,16 +123,20 @@
     }
 
     function finish() {
+      if (ended) return;
+      ended = true;
       stop();
-      const lost = battle.isHeroDead();
-      const target = level === 'k' ? 15 : 20;
-      const m = battle.monster();
-      const c = lost ? { emoji: '💀', title: `被 LV.${m.tier} ${m.zh} 打敗了！` } :
-        App.cheer(Math.min(1, correct / target) * (answered ? correct / answered : 0) ** 0.5);
+      const won = battle.isBossDead() && !battle.isHeroDead() && left > 0;
+      const timeout = !won && !battle.isHeroDead();
+      const c = won
+        ? { emoji: '🏆', title: `限時討伐成功！打倒 LV.${m.tier} ${m.zh}！` }
+        : (timeout
+          ? { emoji: '⏰', title: `時間到！沒來得及打倒 LV.${m.tier} ${m.zh}！` }
+          : { emoji: '💀', title: `被 LV.${m.tier} ${m.zh} 打敗了！` });
       App.showResult({
-        emoji: c.emoji, title: lost ? c.title : '時間到！' + c.title,
-        score: `砍中 ${correct} 刀・打倒 ${battle.slainCount()} 隻怪獸`,
-        won: !lost && battle.slainCount() > 0, tier: m.tier, monsterName: m.zh, perfect: battle.isPerfect(),
+        emoji: c.emoji, title: c.title,
+        score: `砍中 ${correct} / ${battle.bossMaxHp()} 刀・剩餘 ${Math.max(0, left)} 秒・血量 ${battle.heroHp()} ❤️`,
+        won, tier: m.tier, monsterName: m.zh, perfect: battle.isPerfect(),
         retry: startTimed
       });
     }
