@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3e8ff"/>
+  <!-- Hair bun in back -->
+  <circle cx="100" cy="40" r="18" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 38 Q 100 32 112 38" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cardigan & blouse -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#a855f7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 100 184 L 114 128 Z" fill="#fce7f3" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pearl necklace -->
+  <circle cx="84" cy="130" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="134" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="135" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="134" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="130" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & ears -->
+  <circle cx="65" cy="96" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="96" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="34" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Silver hair waves -->
+  <path d="M 66 86 Q 74 68 100 70 Q 126 68 134 86 Q 134 52 100 52 Q 66 52 66 86 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes, glasses & warm smile -->
+  <circle cx="86" cy="92" r="4" fill="#3b2f4a"/>
+  <circle cx="114" cy="92" r="4" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="90.5" r="1.5" fill="#ffffff"/>
+  <circle cx="112.5" cy="90.5" r="1.5" fill="#ffffff"/>
+  <circle cx="86" cy="92" r="10.5" fill="none" stroke="#9333ea" stroke-width="3"/>
+  <circle cx="114" cy="92" r="10.5" fill="none" stroke="#9333ea" stroke-width="3"/>
+  <line x1="96.5" y1="92" x2="103.5" y2="92" stroke="#9333ea" stroke-width="3"/>
+  <ellipse cx="76" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="124" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 91 108 Q 100 116 109 108" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Yarn ball & knitting needles -->
+  <line x1="138" y1="176" x2="168" y2="140" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="168" cy="140" r="3.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="168" y1="176" x2="136" y2="142" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="136" cy="142" r="3.5" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="166" r="18" fill="#f472b6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 138 158 Q 152 166 166 158 M 136 168 Q 152 174 168 168" fill="none" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
+</svg>

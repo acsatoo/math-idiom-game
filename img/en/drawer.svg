@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eff8f3"/>
+  <ellipse cx="100" cy="172" rx="64" ry="9" fill="#cfe6d9"/>
+  <!-- Wooden cabinet box -->
+  <rect x="44" y="42" width="112" height="122" rx="8" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="38" y="34" width="124" height="14" rx="5" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dark opening recess for top pulled-out drawer -->
+  <rect x="54" y="54" width="92" height="32" rx="3" fill="#5c4338" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower closed drawer -->
+  <rect x="54" y="114" width="92" height="36" rx="4" fill="#f4b968" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="132" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pulled-out open drawer protruding forward -->
+  <polygon points="56,64 144,64 156,82 44,82" fill="#b8733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute colorful socks peeking inside open drawer -->
+  <path d="M72 78 C72 64 88 62 92 78 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 78 C108 60 124 62 126 78 Z" fill="#5ebeff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front face of pulled-out drawer -->
+  <rect x="44" y="82" width="112" height="34" rx="4" fill="#f4b968" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="99" r="5.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

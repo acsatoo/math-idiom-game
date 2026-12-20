@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef0f5"/>
+  <ellipse cx="100" cy="166" rx="70" ry="11" fill="#f5d5e1"/>
+  <!-- Isometric tissue box -->
+  <polygon points="34,114 114,142 168,118 168,144 114,166 34,138" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="34,114 114,142 114,166 34,138" fill="#5ebeff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="34,114 88,92 168,118 114,142" fill="#90e0ef" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Polka dots on front face -->
+  <circle cx="54" cy="132" r="4" fill="#fffdf7"/>
+  <circle cx="76" cy="142" r="4" fill="#ffd166"/>
+  <circle cx="96" cy="148" r="4" fill="#fffdf7"/>
+  <!-- Oval slot opening -->
+  <ellipse cx="102" cy="116" rx="28" ry="9" fill="#3b2f4a"/>
+  <!-- Soft ruffled white tissues billowing up -->
+  <path d="M84 116 C74 88 64 74 74 56 C86 48 96 64 102 68 C110 52 128 50 134 66 C138 80 124 96 118 116 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 116 C92 94 98 80 108 74" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110 116 C112 98 118 88 126 82" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+</svg>

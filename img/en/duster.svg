@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f8eefc"/>
+  <ellipse cx="100" cy="170" rx="54" ry="9" fill="#e6d3f0"/>
+  <g transform="rotate(-38 100 100)">
+    <!-- Wooden handle -->
+    <rect x="20" y="93" width="76" height="14" rx="7" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29" cy="100" r="3" fill="#f8eefc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Gold ferrule -->
+    <rect x="86" y="91" width="16" height="18" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fluffy colorful feathers -->
+    <path d="M98 92 C110 66 138 58 158 66 C146 76 142 84 146 90 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M98 108 C110 134 138 142 158 134 C146 124 142 116 146 110 Z" fill="#5ebeff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 96 C122 76 154 76 176 88 C164 96 158 100 164 108 C154 124 122 124 100 104 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 100 C124 88 148 90 166 100 C148 110 124 112 104 100 Z" fill="#6ae0b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="108" y1="100" x2="152" y2="100" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="110" y1="88" x2="144" y2="74" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="110" y1="112" x2="144" y2="126" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Sparkle stars -->
+  <path d="M48 56 L51 48 L54 56 L62 59 L54 62 L51 70 L48 62 L40 59 Z" fill="#ffd166"/>
+  <path d="M156 132 L159 125 L162 132 L169 135 L162 138 L159 145 L156 138 L149 135 Z" fill="#ffd166"/>
+  <circle cx="110" cy="36" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ecfaf2"/>
+  <ellipse cx="100" cy="172" rx="52" ry="9" fill="#ccebd9"/>
+  <!-- Stems -->
+  <path d="M100 110 Q96 84 100 62" fill="none" stroke="#40916c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 110 Q76 92 66 78" fill="none" stroke="#40916c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 110 Q124 92 134 78" fill="none" stroke="#40916c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <path d="M100 104 Q76 98 72 110 Q86 116 100 104 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 104 Q124 98 128 110 Q114 116 100 104 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big coral center flower -->
+  <circle cx="100" cy="46" r="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="114" cy="56" r="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="70" r="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="70" r="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="56" r="10" fill="#ff7b89" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="58" r="9" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side small blossoms -->
+  <circle cx="64" cy="74" r="10" fill="#b388eb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="74" r="4" fill="#ffd166"/>
+  <circle cx="136" cy="74" r="10" fill="#5ebeff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="74" r="4" fill="#ffd166"/>
+  <!-- Rich soil mound -->
+  <ellipse cx="100" cy="112" rx="34" ry="8" fill="#6f4e37" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Terracotta pot body & rim -->
+  <polygon points="62,118 138,118 126,168 74,168" fill="#e76f51" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="106" width="92" height="16" rx="6" fill="#f4a261" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute zig-zag stripe on pot -->
+  <path d="M72 138 L82 146 L92 138 L100 146 L110 138 L120 146 L128 138" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

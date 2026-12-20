@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f5efe6"/>
+  <!-- Hint of front door bottom & threshold -->
+  <rect x="42" y="24" width="116" height="58" rx="4" fill="#52b788" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="34" width="92" height="36" rx="3" fill="#74c69d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="78" width="132" height="12" rx="4" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Angled perspective coir doormat -->
+  <polygon points="36,102 164,102 180,162 20,162" fill="#e5a46d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mat dark border -->
+  <polygon points="44,109 156,109 169,154 31,154" fill="none" stroke="#b8733e" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute heart motif in center (no letters) -->
+  <path d="M100 144 C82 134 78 122 86 117 C92 114 98 118 100 123 C102 118 108 114 114 117 C122 122 118 134 100 144 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coir texture dashes -->
+  <line x1="50" y1="122" x2="62" y2="122" stroke="#b8733e" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="138" y1="122" x2="150" y2="122" stroke="#b8733e" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="142" x2="58" y2="142" stroke="#b8733e" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="142" y1="142" x2="156" y2="142" stroke="#b8733e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

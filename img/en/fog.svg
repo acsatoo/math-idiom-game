@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dbe4f0"/>
+  <!-- Distant misty pine trees & hills peeking through fog -->
+  <path d="M 0 150 Q 56 128 112 146 Q 156 130 200 144 L 200 200 L 0 200 Z" fill="#94a3b8"/>
+  <polygon points="32,146 52,82 72,146" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="122,146 146,74 170,146" fill="#64748b" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="78,148 98,96 118,148" fill="#7c8ea6" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Warm glowing cozy streetlamp/beacon peeking out of the fog -->
+  <line x1="100" y1="120" x2="100" y2="174" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="112" r="18" fill="#fde047" fill-opacity="0.45"/>
+  <circle cx="100" cy="112" r="9" fill="#fef08a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Thick horizontal layered fog banks -->
+  <rect x="18" y="64" width="112" height="16" rx="8" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="74" y="88" width="108" height="16" rx="8" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="16" y="130" width="144" height="18" rx="9" fill="#f8fafc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="44" y="156" width="138" height="18" rx="9" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="34" y1="114" x2="72" y2="114" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <line x1="128" y1="116" x2="172" y2="116" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+</svg>

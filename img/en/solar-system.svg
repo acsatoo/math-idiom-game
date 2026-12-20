@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#181c3f"/>
+  <!-- Stars -->
+  <circle cx="28" cy="30" r="2.5" fill="#ffffff"/>
+  <circle cx="172" cy="32" r="3" fill="#fde047"/>
+  <circle cx="28" cy="170" r="3" fill="#fde047"/>
+  <circle cx="170" cy="168" r="2.5" fill="#ffffff"/>
+  <!-- Orbit rings -->
+  <circle cx="100" cy="100" r="36" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="100" cy="100" r="72" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Central glowing sun -->
+  <circle cx="100" cy="100" r="22" fill="#fbbf24" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="100" r="14" fill="#fde047"/>
+  <!-- Inner planets: Mercury & Venus -->
+  <circle cx="136" cy="100" r="6" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="72" cy="78" r="7.5" fill="#fb923c" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Earth & Mars on orbit 2 & 3 -->
+  <circle cx="136" cy="58" r="9" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="134" cy="56" r="3" fill="#4ade80"/>
+  <circle cx="48" cy="118" r="7.5" fill="#ef4444" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Jupiter -->
+  <circle cx="152" cy="150" r="12" fill="#fdba74" stroke="#3b2f4a" stroke-width="3"/>
+  <line x1="142" y1="150" x2="162" y2="150" stroke="#ea580c" stroke-width="2.5"/>
+  <!-- Ringed Saturn -->
+  <ellipse cx="44" cy="48" rx="16" ry="5" transform="rotate(-24 44 48)" fill="none" stroke="#fde68a" stroke-width="3.5"/>
+  <circle cx="44" cy="48" r="9" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Blue Uranus -->
+  <circle cx="170" cy="74" r="7.5" fill="#22d3ee" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#231d47"/>
+  <!-- Twinkling stars -->
+  <circle cx="32" cy="40" r="3.5" fill="#ffffff"/>
+  <circle cx="88" cy="34" r="3" fill="#fde047"/>
+  <circle cx="164" cy="156" r="3.5" fill="#ffffff"/>
+  <circle cx="116" cy="164" r="3" fill="#a5f3fc"/>
+  <path d="M 150 94 L 152 100 L 158 102 L 152 104 L 150 110 L 148 104 L 142 102 L 148 100 Z" fill="#fde047"/>
+  <!-- Outer fiery meteor tail -->
+  <path d="M 52 118 L 166 28 L 110 100 L 172 64 L 84 146 Z" fill="#fb7185" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Middle bright orange flame tail -->
+  <path d="M 58 122 L 152 44 L 98 108 L 154 76 L 80 142 Z" fill="#fb923c" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Inner bright yellow flame -->
+  <path d="M 64 126 L 128 70 L 88 118 L 126 96 L 78 138 Z" fill="#fde047"/>
+  <!-- Trailing sparks -->
+  <circle cx="144" cy="34" r="4" fill="#fde047"/>
+  <circle cx="174" cy="46" r="3.5" fill="#fb923c"/>
+  <circle cx="160" cy="84" r="4" fill="#fde047"/>
+  <line x1="118" y1="54" x2="140" y2="36" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Chunky meteor rock head -->
+  <path d="M 38 126 C 36 108 54 96 72 102 C 88 108 94 128 84 144 C 74 158 50 158 42 144 C 38 138 38 132 38 126 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rock craters & highlight -->
+  <circle cx="56" cy="122" r="6" fill="#64748b" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="70" cy="138" r="4.5" fill="#64748b" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 48 112 Q 58 106 68 108" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

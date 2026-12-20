@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fce7f3"/>
+  <!-- Musical notes floating -->
+  <circle cx="34" cy="56" r="6" fill="#a855f7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40 56 L 40 32 L 54 28 L 54 50" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="50" r="6" fill="#ec4899" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="48" r="6" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 168 48 L 168 26 L 178 30" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Long flowing hair in back -->
+  <path d="M 56 96 Q 48 136 62 152 L 138 152 Q 152 136 144 96 Z" fill="#4c1d95" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkly stage jacket -->
+  <path d="M 54 184 Q 58 128 100 128 Q 142 128 146 184 Z" fill="#ec4899" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,144 103,151 110,151 105,155 107,162 100,158 93,162 95,155 90,151 97,151" fill="#fde047" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & happy singing face -->
+  <circle cx="68" cy="93" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="93" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="90" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="99" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="99" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="88" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="88" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="86.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="86.5" r="1.6" fill="#ffffff"/>
+  <path d="M 90 100 Q 100 112 110 100 Z" fill="#f43f5e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 105 Q 100 102 106 105" fill="#fda4af" stroke="none"/>
+  <path d="M 67 84 Q 82 62 104 68 Q 124 64 133 84 Q 130 52 100 52 Q 70 52 67 84 Z" fill="#4c1d95" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Star hair clip -->
+  <circle cx="122" cy="68" r="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Microphone on stand -->
+  <line x1="150" y1="184" x2="142" y2="118" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <rect x="132" y="102" width="14" height="22" rx="7" transform="rotate(-12 139 113)" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="98" r="10" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="129" y1="98" x2="145" y2="98" stroke="#3b2f4a" stroke-width="2.5"/>
+</svg>

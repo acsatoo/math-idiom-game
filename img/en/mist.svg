@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff8f3"/>
+  <!-- Soft morning sun behind pale hills -->
+  <circle cx="144" cy="54" r="22" fill="#fef08a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Layered pastel morning hills -->
+  <path d="M 0 118 Q 52 84 114 114 Q 158 92 200 112 L 200 200 L 0 200 Z" fill="#6ee7b7" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 0 146 Q 70 118 138 146 Q 174 134 200 142 L 200 200 L 0 200 Z" fill="#34d399" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Calm pond at bottom -->
+  <ellipse cx="100" cy="176" rx="72" ry="16" fill="#7dd3fc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Airy curling morning mist ribbons -->
+  <path d="M 24 106 Q 66 96 106 106 Q 134 112 152 102" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M 24 106 Q 66 96 106 106 Q 134 112 152 102" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 46 130 Q 88 120 132 130 Q 158 136 178 126" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M 46 130 Q 88 120 132 130 Q 158 136 178 126" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 26 154 Q 72 146 120 156" fill="none" stroke="#ecfeff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 26 154 Q 72 146 120 156" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny mist sparkles -->
+  <circle cx="52" cy="70" r="3" fill="#ffffff"/>
+  <circle cx="106" cy="56" r="3" fill="#ffffff"/>
+</svg>

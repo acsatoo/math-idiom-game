@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef4ea"/>
+  <ellipse cx="102" cy="170" rx="70" ry="10" fill="#f0dcc8"/>
+  <!-- Under-frame & footrest scissor linkage -->
+  <line x1="110" y1="146" x2="146" y2="124" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="116" y1="126" x2="148" y2="144" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="46" y="150" width="68" height="14" rx="5" fill="#475569" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Reclined plush backrest -->
+  <path d="M36 122 L24 58 C22 44 34 38 48 44 C60 48 64 60 66 76 L72 118 Z" fill="#e76f51" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Puffy headrest pillow -->
+  <ellipse cx="44" cy="54" rx="18" ry="12" transform="rotate(-14 44 54)" fill="#f4a261" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seat cushion -->
+  <path d="M58 112 H118 C126 112 130 120 126 132 H54 Z" fill="#f4a261" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Raised footrest -->
+  <rect x="128" y="114" width="44" height="20" rx="8" transform="rotate(14 150 124)" fill="#e76f51" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big rounded side armrest -->
+  <path d="M46 96 C46 84 56 80 70 80 H112 C122 80 126 88 124 98 L120 144 H48 Z" fill="#d95d39" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="82" width="66" height="16" rx="8" fill="#f4a261" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side recline lever -->
+  <line x1="88" y1="120" x2="96" y2="108" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="98" cy="106" r="5" fill="#3b2f4a"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3efff"/>
+  <ellipse cx="100" cy="182" rx="50" ry="8" fill="#e1d6f7"/>
+  <circle cx="32" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="168" cy="152" r="4" fill="#4ecdc4"/>
+  <!-- Shirt & Neck -->
+  <path d="M62 178 C70 162, 130 162, 138 178 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="86" y="146" width="28" height="22" rx="8" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Big voluminous wavy hair back layer -->
+  <path d="M40 120 C28 96, 36 56, 62 42 C78 30, 122 30, 138 42 C164 56, 172 96, 160 120 C166 138, 148 156, 132 148 L68 148 C52 156, 34 138, 40 120 Z" fill="#c66b3d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute face -->
+  <circle cx="100" cy="108" r="44" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Fluffy bangs & side curls -->
+  <path d="M54 98 C54 64, 80 50, 100 52 C120 50, 146 64, 146 98 C132 80, 114 76, 100 84 C86 76, 68 80, 54 98 Z" fill="#c66b3d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hair shine waves -->
+  <path d="M72 48 C88 40, 112 40, 128 48" fill="none" stroke="#e08e60" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Happy eyes, cheeks, smile -->
+  <circle cx="84" cy="106" r="4" fill="#3b2f4a"/>
+  <circle cx="116" cy="106" r="4" fill="#3b2f4a"/>
+  <ellipse cx="74" cy="116" rx="7" ry="4.5" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="126" cy="116" rx="7" ry="4.5" fill="#ff8fab" opacity="0.7"/>
+  <path d="M88 124 C94 132, 106 132, 112 124" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Highlight ring on fluffy hair crown -->
+  <ellipse cx="124" cy="54" rx="28" ry="18" transform="rotate(18 124 54)" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <ellipse cx="124" cy="54" rx="28" ry="18" transform="rotate(18 124 54)" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to hair -->
+  <path d="M174 36 L152 50 L148 44 L138 58 L156 58 L152 52 L176 38 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

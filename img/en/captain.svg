@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d1fae5"/>
+  <!-- Navy uniform with gold epaulets -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="130" width="22" height="8" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="130" width="22" height="8" rx="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & white beard -->
+  <circle cx="69" cy="95" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="131" cy="95" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 96 Q 68 128 100 132 Q 132 128 132 96 Q 120 110 100 108 Q 80 110 68 96 Z" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="87" cy="88" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="88" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="86.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="86.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="79" cy="98" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="121" cy="98" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+  <path d="M 91 107 Q 100 114 109 107" fill="none" stroke="#3b2f4a" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Captain's white & navy peaked cap -->
+  <path d="M 58 64 L 66 36 Q 100 28 134 36 L 142 64 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="60" width="72" height="10" rx="2" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 70 Q 100 80 136 70 Q 120 84 100 84 Q 80 84 64 70 Z" fill="#0f172a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="48" r="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden Ship's Wheel in front -->
+  <circle cx="100" cy="166" r="24" fill="none" stroke="#92400e" stroke-width="8"/>
+  <circle cx="100" cy="166" r="24" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="136" x2="100" y2="194" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="70" y1="166" x2="130" y2="166" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="78" y1="144" x2="122" y2="188" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="122" y1="144" x2="78" y2="188" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="166" r="7" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

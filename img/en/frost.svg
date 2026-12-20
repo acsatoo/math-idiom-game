@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d8f3ff"/>
+  <!-- Frosted icy corner crystals -->
+  <polygon points="14,186 24,146 42,168 58,136 72,186" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="128,186 144,140 160,168 176,148 186,186" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crisp snowflake / frost crystal center -->
+  <line x1="100" y1="32" x2="100" y2="156" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="46" y1="63" x2="154" y2="125" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="154" y1="63" x2="46" y2="125" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Inner bright ice-blue arms -->
+  <line x1="100" y1="32" x2="100" y2="156" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="46" y1="63" x2="154" y2="125" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="63" x2="46" y2="125" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Frost V-branches on all 6 tips -->
+  <polyline points="86,48 100,60 114,48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="86,140 100,128 114,140" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="54,82 70,76 66,60" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134,128 130,112 146,106" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134,60 130,76 146,82" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="54,106 70,112 66,128" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkling ice hexagon hub -->
+  <polygon points="100,78 114,86 114,102 100,110 86,102 86,86" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="94" r="5" fill="#38bdf8"/>
+  <!-- Sparkles -->
+  <path d="M 38 36 L 40 42 L 46 44 L 40 46 L 38 52 L 36 46 L 30 44 L 36 42 Z" fill="#ffffff"/>
+  <path d="M 164 38 L 166 44 L 172 46 L 166 48 L 164 54 L 162 48 L 156 46 L 162 44 Z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dbeafe"/>
+  <!-- Postal uniform -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mailbag strap & brown satchel -->
+  <line x1="68" y1="132" x2="134" y2="184" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+  <rect x="122" y="138" width="46" height="38" rx="8" fill="#b45309" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 122 146 L 145 158 L 168 146" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & postal cap -->
+  <circle cx="68" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <path d="M 91 109 Q 100 117 109 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 67 82 Q 82 68 100 68 Q 118 68 133 82 Z" fill="#78350f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 74 L 68 46 Q 100 40 132 46 L 136 74 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 74 Q 100 66 138 74 Q 124 84 100 84 Q 76 84 62 74 Z" fill="#1e3a8a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="57" r="6" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big cute envelope in left hand -->
+  <rect x="20" y="128" width="52" height="36" rx="5" transform="rotate(-10 46 146)" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20 132 L 46 150 L 72 126" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="149" r="4.5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

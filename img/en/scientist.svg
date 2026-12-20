@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Lab coat -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 100 164 L 114 128 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 132 L 104 132 L 103 158 L 97 158 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wild spiky hair -->
+  <path d="M 62 90 L 52 70 L 68 68 L 62 46 L 84 54 L 96 34 L 110 52 L 128 38 L 130 60 L 148 64 L 136 86 Z" fill="#ea580c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & ears -->
+  <circle cx="65" cy="94" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="94" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="94" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big round safety goggles -->
+  <circle cx="85" cy="92" r="13" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="115" cy="92" r="13" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="98" y1="92" x2="102" y2="92" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="85" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="115" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="83.5" cy="90.5" r="1.6" fill="#ffffff"/>
+  <circle cx="113.5" cy="90.5" r="1.6" fill="#ffffff"/>
+  <path d="M 90 112 Q 100 120 110 112" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Bubbling green Erlenmeyer flask -->
+  <path d="M 148 124 L 148 138 L 132 168 Q 130 174 138 174 L 174 174 Q 182 174 180 168 L 164 138 L 164 124 Z" fill="#e0f2fe" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 139 154 L 173 154 L 180 168 Q 182 174 174 174 L 138 174 Q 130 174 132 168 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="145" y1="124" x2="167" y2="124" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Floating bubbles -->
+  <circle cx="155" cy="112" r="4.5" fill="#86efac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="100" r="3.5" fill="#86efac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="90" r="2.5" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing blue test tube on left -->
+  <rect x="30" y="130" width="14" height="42" rx="7" transform="rotate(-14 37 151)" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

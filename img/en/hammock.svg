@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef9ff"/>
+  <ellipse cx="100" cy="168" rx="72" ry="9" fill="#cde5f5"/>
+  <!-- Wooden posts left & right -->
+  <rect x="24" y="54" width="14" height="112" rx="6" fill="#b8733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="162" y="54" width="14" height="112" rx="6" fill="#b8733e" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ropes -->
+  <line x1="36" y1="74" x2="54" y2="96" stroke="#d4a373" stroke-width="4" stroke-linecap="round"/>
+  <line x1="36" y1="78" x2="52" y2="108" stroke="#d4a373" stroke-width="4" stroke-linecap="round"/>
+  <line x1="164" y1="74" x2="146" y2="96" stroke="#d4a373" stroke-width="4" stroke-linecap="round"/>
+  <line x1="164" y1="78" x2="148" y2="108" stroke="#d4a373" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cozy pillow inside -->
+  <ellipse cx="64" cy="108" rx="14" ry="9" transform="rotate(20 64 108)" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Curved rainbow-striped hammock fabric -->
+  <path d="M48 94 C76 134 124 134 152 94 C146 136 122 148 100 148 C78 148 54 136 48 94 Z" fill="#ff7b89" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 108 C80 138 120 138 144 108 C136 128 118 138 100 138 C82 138 64 128 56 108 Z" fill="#ffd166"/>
+  <path d="M64 118 C84 140 116 140 136 118 C126 130 114 134 100 134 C86 134 74 130 64 118 Z" fill="#4ecdc4"/>
+  <!-- Re-stroke crisp outer hammock edge -->
+  <path d="M48 94 C76 134 124 134 152 94 C146 136 122 148 100 148 C78 148 54 136 48 94 Z" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute sun in sky -->
+  <circle cx="100" cy="46" r="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

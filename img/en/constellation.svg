@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1e2a54"/>
+  <!-- Subtle background stars -->
+  <circle cx="28" cy="36" r="2.5" fill="#cbd5e1"/>
+  <circle cx="88" cy="30" r="2.5" fill="#93c5fd"/>
+  <circle cx="172" cy="38" r="3" fill="#ffffff"/>
+  <circle cx="30" cy="148" r="2.5" fill="#93c5fd"/>
+  <circle cx="170" cy="156" r="2.5" fill="#cbd5e1"/>
+  <circle cx="110" cy="168" r="2.5" fill="#ffffff"/>
+  <!-- Secondary mini triangle constellation at bottom left -->
+  <polyline points="42,158 64,136 78,162 42,158" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="158" r="4.5" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="64" cy="136" r="4.5" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="78" cy="162" r="4.5" fill="#bae6fd" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Main Big Dipper constellation lines -->
+  <polyline points="34,74 62,64 88,78 110,94 114,126 154,122 162,88 110,94" fill="none" stroke="#fde68a" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing star halos -->
+  <circle cx="34" cy="74" r="10" fill="#fde047" fill-opacity="0.28"/>
+  <circle cx="110" cy="94" r="10" fill="#fde047" fill-opacity="0.28"/>
+  <circle cx="162" cy="88" r="11" fill="#fde047" fill-opacity="0.28"/>
+  <!-- 5-pointed stars at key vertices -->
+  <polygon points="34,63 37,70 45,71 39,76 41,84 34,80 27,84 29,76 23,71 31,70" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="62" cy="64" r="6" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="88" cy="78" r="6" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="110,83 113,90 121,91 115,96 117,104 110,100 103,104 105,96 99,91 107,90" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="114" cy="126" r="6.5" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="154" cy="122" r="6.5" fill="#fef08a" stroke="#3b2f4a" stroke-width="2.5"/>
+  <polygon points="162,76 165,84 173,85 167,90 169,98 162,94 155,98 157,90 151,85 159,84" fill="#fde047" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

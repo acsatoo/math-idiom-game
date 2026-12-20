@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3ec"/>
+  <ellipse cx="100" cy="170" rx="64" ry="9" fill="#f3dccf"/>
+  <!-- Curled back page shadow -->
+  <rect x="38" y="48" width="128" height="118" rx="14" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main calendar body -->
+  <rect x="34" y="42" width="128" height="118" rx="14" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Red/coral header band -->
+  <path d="M34 56 C34 48 40 42 48 42 H148 C156 42 162 48 162 56 V76 H34 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spiral binder rings -->
+  <rect x="54" y="30" width="10" height="22" rx="5" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="93" y="30" width="10" height="22" rx="5" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="30" width="10" height="22" rx="5" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Header decorative dots (no letters) -->
+  <circle cx="64" cy="60" r="3" fill="#ffe5e5"/>
+  <circle cx="98" cy="60" r="3" fill="#ffe5e5"/>
+  <circle cx="132" cy="60" r="3" fill="#ffe5e5"/>
+  <!-- 4x3 Grid squares (NO numbers) -->
+  <rect x="46" y="86" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="86" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="86" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="86" width="20" height="16" rx="4" fill="#ffd6e0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="46" y="110" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="110" width="20" height="16" rx="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="110" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="110" width="20" height="16" rx="4" fill="#ffd6e0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="46" y="134" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="134" width="20" height="16" rx="4" fill="#dbeafe" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="134" width="20" height="16" rx="4" fill="#6ae0b8" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="134" width="20" height="16" rx="4" fill="#ffd6e0" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Star highlight on yellow day -->
+  <circle cx="84" cy="118" r="3.5" fill="#ff6b6b"/>
+</svg>

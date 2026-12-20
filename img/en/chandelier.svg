@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f1edff"/>
+  <!-- Ceiling mount & chain -->
+  <path d="M84 22 H116 L108 32 H92 Z" fill="#f4b942" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="32" x2="100" y2="74" stroke="#f4b942" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="32" x2="100" y2="74" stroke="#3b2f4a" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Outer curving arms -->
+  <path d="M100 118 C64 134 38 118 38 92" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M100 118 C64 134 38 118 38 92" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M100 118 C136 134 162 118 162 92" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M100 118 C136 134 162 118 162 92" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Inner curving arms -->
+  <path d="M100 112 C82 122 68 112 68 96" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 112 C82 122 68 112 68 96" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 112 C118 122 132 112 132 96" fill="none" stroke="#3b2f4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 112 C118 122 132 112 132 96" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <!-- Center stem & finial -->
+  <ellipse cx="100" cy="104" rx="10" ry="30" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,134 94,146 100,158 106,146" fill="#a5f3fc" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crystal teardrops under arms -->
+  <polygon points="38,118 33,130 38,140 43,130" fill="#a5f3fc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="162,118 157,130 162,140 167,130" fill="#a5f3fc" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 4 Candle cups & white candles -->
+  <rect x="30" y="90" width="16" height="6" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="70" width="8" height="20" rx="2" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="60" y="94" width="16" height="6" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="74" width="8" height="20" rx="2" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="94" width="16" height="6" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="74" width="8" height="20" rx="2" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="90" width="16" height="6" rx="3" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="70" width="8" height="20" rx="2" fill="#fffdf7" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing flames -->
+  <path d="M38 54 C33 62 34 68 38 68 C42 68 43 62 38 54 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 58 C63 66 64 72 68 72 C72 72 73 66 68 58 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 58 C127 66 128 72 132 72 C136 72 137 66 132 58 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 54 C157 62 158 68 162 68 C166 68 167 62 162 54 Z" fill="#ff9f1c" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

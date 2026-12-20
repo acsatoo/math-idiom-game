@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dff3ff"/>
+  <path d="M 60 152 Q 124 144 184 152 L 184 184 L 60 184 Z" fill="#3bc9db" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 164 Q 116 158 136 164 Q 156 170 174 162" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="16,66 112,66 106,104 118,136 110,184 16,184" fill="#e09f67" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 96 L 94 92 M 24 128 L 106 122 M 34 158 L 98 154" fill="none" stroke="#b07241" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 16 66 Q 64 56 116 66 L 112 76 Q 64 72 16 78 Z" fill="#51cf66" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="62" x2="68" y2="48" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="68" cy="40" r="12" fill="#40c057" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102 152 Q 114 142 126 152" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 128 46 Q 136 38 142 46 Q 148 38 156 46" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 148 68 Q 154 62 158 68 Q 162 62 168 68" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

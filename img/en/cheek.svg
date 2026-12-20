@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff0f5"/>
+  <ellipse cx="100" cy="180" rx="54" ry="8" fill="#f3d6e2"/>
+  <circle cx="34" cy="42" r="4" fill="#ffd166"/>
+  <circle cx="168" cy="44" r="4" fill="#4ecdc4"/>
+  <!-- Ears -->
+  <circle cx="42" cy="108" r="12" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="158" cy="108" r="12" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Neck and collar -->
+  <rect x="84" y="150" width="32" height="26" rx="10" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M68 174 C76 164, 124 164, 132 174 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute round head -->
+  <circle cx="100" cy="104" r="56" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Fluffy hair -->
+  <path d="M44 96 C40 56, 70 36, 102 38 C134 40, 158 60, 156 96 C144 76, 124 68, 100 70 C78 72, 58 78, 44 96 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Happy eyes & brows -->
+  <path d="M72 86 C77 82, 84 82, 88 86" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M112 86 C116 82, 123 82, 128 86" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="80" cy="98" r="5" fill="#3b2f4a"/>
+  <circle cx="120" cy="98" r="5" fill="#3b2f4a"/>
+  <circle cx="82" cy="96" r="1.8" fill="#ffffff"/>
+  <circle cx="122" cy="96" r="1.8" fill="#ffffff"/>
+  <!-- Button nose & cheerful smile -->
+  <path d="M97 108 C100 112, 103 112, 105 108" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 124 C92 135, 108 135, 116 124" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="66" cy="116" rx="11" ry="8" fill="#ff8fab"/>
+  <ellipse cx="134" cy="116" rx="11" ry="8" fill="#ff8fab"/>
+  <!-- Highlight ring on right cheek -->
+  <circle cx="134" cy="116" r="20" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="134" cy="116" r="20" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to the cheek -->
+  <path d="M180 148 L158 134 L162 127 L144 128 L153 144 L156 137 L178 151 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Floating music notes -->
+  <circle cx="158" cy="48" r="6" fill="#3b82f6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 164 48 L 164 26 L 176 30" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="38" cy="54" r="5.5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 43.5 54 L 43.5 34 L 54 36" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Body & vest -->
+  <path d="M 54 184 Q 58 128 100 128 Q 142 128 146 184 Z" fill="#3b82f6" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72 128 L 88 184 L 60 184 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 128 L 112 184 L 140 184 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & fedora hat -->
+  <circle cx="69" cy="95" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="131" cy="95" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="103" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="103" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="92" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="90.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="90.5" r="1.6" fill="#ffffff"/>
+  <path d="M 91 105 Q 100 113 109 105" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 68 82 Q 82 66 100 68 Q 118 66 132 82 Q 128 58 100 58 Q 72 58 68 82 Z" fill="#78350f" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="60" rx="44" ry="8" fill="#334155" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 58 L 80 34 Q 100 30 120 34 L 126 58 Z" fill="#475569" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="50" width="48" height="6" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Acoustic Guitar across body -->
+  <line x1="126" y1="140" x2="168" y2="96" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+  <line x1="126" y1="140" x2="168" y2="96" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="163" y="86" width="14" height="14" rx="3" transform="rotate(45 170 93)" fill="#451a03" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="98" cy="158" rx="32" ry="24" transform="rotate(-24 98 158)" fill="#f59e0b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="156" r="10" fill="#451a03" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="160" width="6" height="16" rx="2" transform="rotate(-24 77 168)" fill="#451a03" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

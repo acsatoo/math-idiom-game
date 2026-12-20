@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d1fae5"/>
+  <!-- Gear background -->
+  <circle cx="158" cy="152" r="24" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="152" r="9" fill="#d1fae5" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shirt & blue overalls -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#f87171" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 134 L 132 134 L 140 184 L 60 184 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="152" width="32" height="20" rx="4" fill="#1d4ed8" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="76" cy="140" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="140" r="4" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & cute cheek smudge -->
+  <circle cx="68" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <path d="M 91 109 Q 100 117 109 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="120" cy="108" rx="5" ry="2.5" fill="#64748b" opacity="0.7"/>
+  <!-- Hair & red mechanic cap -->
+  <path d="M 67 84 Q 82 64 100 66 Q 118 64 133 84 Z" fill="#451a03" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 65 76 Q 68 44 100 44 Q 132 44 135 76 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 76 Q 100 66 152 76 Q 146 84 126 80 L 66 80 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big shiny silver wrench -->
+  <line x1="38" y1="168" x2="54" y2="112" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/>
+  <line x1="38" y1="168" x2="54" y2="112" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 102 A 14 14 0 1 1 66 112 L 58 110 L 56 102 Z" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

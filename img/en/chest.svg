@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf6"/>
+  <ellipse cx="100" cy="182" rx="58" ry="8" fill="#cdeee6"/>
+  <circle cx="34" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="166" cy="42" r="4" fill="#ff8fab"/>
+  <!-- Arms -->
+  <path d="M56 106 C38 118, 34 146, 38 166" fill="none" stroke="#3b2f4a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M56 106 C38 118, 34 146, 38 166" fill="none" stroke="#ffcdb2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M144 106 C162 118, 166 146, 162 166" fill="none" stroke="#3b2f4a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M144 106 C162 118, 166 146, 162 166" fill="none" stroke="#ffcdb2" stroke-width="12" stroke-linecap="round"/>
+  <!-- Torso / T-shirt -->
+  <path d="M54 98 C54 88, 146 88, 146 98 L142 174 L58 174 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sleeves -->
+  <path d="M56 94 L38 112 L52 124 L64 110 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M144 94 L162 112 L148 124 L136 110 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Crew neckline -->
+  <path d="M84 92 Q100 104 116 92" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Neck and Head -->
+  <rect x="88" y="72" width="24" height="22" rx="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="52" r="28" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M72 50 C72 28, 92 22, 106 24 C120 26, 128 38, 128 52 C118 40, 102 38, 88 40 C78 42, 74 46, 72 50 Z" fill="#5c3d2e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="90" cy="52" r="3" fill="#3b2f4a"/>
+  <circle cx="110" cy="52" r="3" fill="#3b2f4a"/>
+  <ellipse cx="83" cy="59" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="117" cy="59" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.7"/>
+  <path d="M92 63 C96 68, 104 68, 108 63" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cute heart emblem on chest -->
+  <path d="M100 122 C96 115, 86 117, 86 125 C86 132, 95 137, 100 142 C105 137, 114 132, 114 125 C114 117, 104 115, 100 122 Z" fill="#ff8fab" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Highlight ring on chest -->
+  <circle cx="100" cy="128" r="28" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="100" cy="128" r="28" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to chest -->
+  <path d="M174 150 L146 138 L148 130 L128 134 L141 149 L144 142 L172 154 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

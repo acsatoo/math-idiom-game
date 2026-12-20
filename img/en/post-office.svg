@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8f8ff"/>
+  <rect x="20" y="164" width="160" height="14" rx="7" fill="#90e0ef" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="34" y="76" width="132" height="90" rx="8" fill="#ffd166" stroke="#3b2f4a" stroke-width="4"/>
+  <polygon points="24,78 100,48 176,78" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="44" y="100" width="38" height="36" rx="5" fill="#d0ebff" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="94" y="104" width="42" height="62" rx="5" fill="#4dabf7" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="128" cy="136" r="3.5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <rect x="148" y="120" width="22" height="44" rx="8" fill="#ef476f" stroke="#3b2f4a" stroke-width="3.5"/>
+  <line x1="153" y1="132" x2="165" y2="132" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <g transform="translate(100,36)">
+    <rect x="-28" y="-18" width="56" height="36" rx="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="4"/>
+    <polyline points="-26,-16 0,4 26,-16" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="0" cy="4" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

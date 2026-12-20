@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dfe7f5"/>
+  <!-- Storm cloud -->
+  <path d="M 46 84 C 28 84 22 66 34 54 C 38 36 62 28 80 40 C 94 24 124 28 134 46 C 154 44 170 60 162 78 C 156 86 144 84 132 84 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 52 72 Q 86 64 138 72" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <!-- Chunky faceted hailstones falling -->
+  <polygon points="56,100 66,104 64,116 52,118 46,108" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="100,96 112,102 108,114 96,116 90,104" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="144,102 154,108 150,120 138,120 134,110" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="74,130 86,136 82,148 68,148 64,138" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="122,126 134,132 130,144 116,144 112,134" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Ground & bouncing hailstones with impact arcs -->
+  <line x1="24" y1="172" x2="176" y2="172" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="54" cy="162" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="102" cy="160" r="8" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="148" cy="162" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3"/>
+  <path d="M 88 152 Q 94 144 100 148" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 116 152 Q 112 144 106 148" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

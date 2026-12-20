@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eefaf4"/>
+  <ellipse cx="100" cy="168" rx="64" ry="10" fill="#cbe8da"/>
+  <!-- Wooden legs -->
+  <path d="M52 142 L46 164 L56 164 L62 142 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 142 L154 164 L144 164 L138 142 Z" fill="#b8733e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Backrest -->
+  <path d="M46 112 V56 C46 40 64 34 100 34 C136 34 154 40 154 56 V112 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tuft dimples -->
+  <circle cx="78" cy="64" r="3" fill="#3b2f4a"/>
+  <circle cx="122" cy="64" r="3" fill="#3b2f4a"/>
+  <circle cx="100" cy="80" r="3" fill="#3b2f4a"/>
+  <path d="M78 64 Q89 72 100 80 Q111 72 122 64" fill="none" stroke="#3b7a5e" stroke-width="2" stroke-linecap="round"/>
+  <!-- Throw pillow -->
+  <rect x="106" y="76" width="32" height="28" rx="7" transform="rotate(14 122 90)" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="88" x2="132" y2="92" stroke="#f4a261" stroke-width="3" stroke-linecap="round"/>
+  <!-- Seat cushion -->
+  <rect x="48" y="102" width="104" height="26" rx="10" fill="#74c69d" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & Right plush armrests -->
+  <path d="M30 92 C28 76 42 72 52 78 C58 82 58 94 56 106 L56 132 H34 C30 120 30 104 30 92 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="89" r="9" fill="#74c69d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 92 C172 76 158 72 148 78 C142 82 142 94 144 106 L144 132 H166 C170 120 170 104 170 92 Z" fill="#40916c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="157" cy="89" r="9" fill="#74c69d" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Base apron -->
+  <rect x="38" y="124" width="124" height="20" rx="8" fill="#52b788" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

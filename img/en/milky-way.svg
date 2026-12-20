@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#17193a"/>
+  <!-- Diagonal glowing Milky Way stardust river -->
+  <path d="M -10 148 Q 52 84 104 66 Q 152 48 210 -6 L 210 56 Q 154 104 106 122 Q 56 140 -10 198 Z" fill="#4338ca" fill-opacity="0.65"/>
+  <path d="M -10 162 Q 56 102 106 84 Q 154 64 210 10 L 210 40 Q 152 88 106 106 Q 56 124 -10 182 Z" fill="#a855f7" fill-opacity="0.55"/>
+  <path d="M 10 156 Q 68 106 112 90 Q 152 74 196 26" fill="none" stroke="#f9a8d4" stroke-width="18" stroke-linecap="round" stroke-opacity="0.45"/>
+  <path d="M 18 150 Q 72 104 114 88 Q 152 74 192 28" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" stroke-opacity="0.55"/>
+  <!-- Dense star dots inside Milky Way band -->
+  <circle cx="38" cy="134" r="3" fill="#ffffff"/>
+  <circle cx="62" cy="116" r="3.5" fill="#fde047"/>
+  <circle cx="84" cy="100" r="2.5" fill="#ffffff"/>
+  <circle cx="106" cy="92" r="4" fill="#fde047"/>
+  <circle cx="128" cy="78" r="3" fill="#bae6fd"/>
+  <circle cx="148" cy="64" r="3.5" fill="#ffffff"/>
+  <circle cx="168" cy="46" r="4" fill="#fde047"/>
+  <circle cx="52" cy="136" r="2.5" fill="#fbcfe8"/>
+  <circle cx="122" cy="96" r="2.5" fill="#ffffff"/>
+  <circle cx="160" cy="66" r="2.5" fill="#fde047"/>
+  <!-- Outer sparkle stars -->
+  <path d="M 42 48 L 45 55 L 52 58 L 45 61 L 42 68 L 39 61 L 32 58 L 39 55 Z" fill="#fde047"/>
+  <path d="M 152 124 L 154 130 L 160 132 L 154 134 L 152 140 L 150 134 L 144 132 L 150 130 Z" fill="#ffffff"/>
+  <circle cx="84" cy="44" r="3" fill="#93c5fd"/>
+  <!-- Night silhouette hills & pine trees at bottom -->
+  <path d="M 0 172 Q 52 152 104 168 Q 154 150 200 166 L 200 200 L 0 200 Z" fill="#0f172a" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="24,174 34,142 44,174" fill="#1e293b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="154,170 166,136 178,170" fill="#1e293b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="174,172 184,146 194,172" fill="#1e293b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

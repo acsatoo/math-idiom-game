@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d9f4ef"/>
+  <!-- Curled parchment treasure map (NO letters or text!) -->
+  <path d="M 36 46 C 36 36 48 36 52 44 L 158 38 C 168 38 172 48 168 58 L 162 146 C 162 156 150 158 144 152 L 42 158 C 32 158 28 148 32 138 Z" fill="#fef3c7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top and bottom scroll curl rolls -->
+  <ellipse cx="44" cy="46" rx="10" ry="7" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <path d="M 148 152 C 148 164 166 164 166 150 C 166 140 152 142 152 150" fill="#fde68a" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Blue sea & green island patch on the map -->
+  <path d="M 48 74 C 66 56 112 52 138 68 C 154 78 148 122 126 134 C 98 146 56 138 46 114 C 40 100 42 84 48 74 Z" fill="#86efac" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tiny wave ripples in sea corners -->
+  <path d="M 44 142 Q 52 138 60 142" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 134 52 Q 142 48 150 52" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny mountain & palm landmark -->
+  <polygon points="60,92 70,74 80,92" fill="#d6d3d1" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="72,92 82,78 92,92" fill="#a8a29e" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Simple decorative 4-point compass star (NO letters!) -->
+  <path d="M 138 72 L 141 80 L 149 83 L 141 86 L 138 94 L 135 86 L 127 83 L 135 80 Z" fill="#fbbf24" stroke="#3b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Dotted red treasure trail -->
+  <path d="M 56 122 Q 74 104 92 116 Q 110 128 124 108" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+  <!-- Start dot -->
+  <circle cx="56" cy="122" r="5" fill="#3b82f6" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Bold red X mark at treasure spot (drawn with two crossed lines) -->
+  <line x1="118" y1="96" x2="136" y2="114" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+  <line x1="136" y1="96" x2="118" y2="114" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+</svg>

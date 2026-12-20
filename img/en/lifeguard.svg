@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#cffafe"/>
+  <!-- Cute water waves at bottom -->
+  <path d="M 8 176 Q 32 166 56 176 T 104 176 T 152 176 T 192 176 L 192 192 L 8 192 Z" fill="#38bdf8" opacity="0.55"/>
+  <!-- Red lifeguard shirt -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White cross emblem on shirt -->
+  <rect x="96" y="144" width="8" height="24" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="152" width="24" height="8" rx="2" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Whistle lanyard -->
+  <path d="M 84 128 L 100 144 L 116 128" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Head & sun visor -->
+  <circle cx="68" cy="97" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="97" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="94" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <path d="M 88 105 Q 100 118 112 105 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 67 84 Q 82 62 100 64 Q 118 62 133 84 Q 128 54 100 54 Q 72 54 67 84 Z" fill="#f59e0b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sunglasses pushed on forehead -->
+  <rect x="74" y="64" width="22" height="12" rx="4" fill="#0f172a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="64" width="22" height="12" rx="4" fill="#0f172a" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="70" x2="104" y2="70" stroke="#0f172a" stroke-width="3.5"/>
+  <!-- Red & white lifebuoy ring on right -->
+  <circle cx="158" cy="148" r="24" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 158 124 A 24 24 0 0 1 182 148 L 170 148 A 12 12 0 0 0 158 136 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 158 172 A 24 24 0 0 1 134 148 L 146 148 A 12 12 0 0 0 158 160 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="148" r="11" fill="#cffafe" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

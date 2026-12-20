@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9ff"/>
+  <!-- Cute fluffy smiling cloud puffing a gentle breeze -->
+  <path d="M 32 106 C 22 106 18 92 28 84 C 28 68 48 62 60 72 C 70 58 94 64 96 82 C 106 86 106 106 90 106 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="48" cy="88" r="2.8" fill="#3b2f4a"/>
+  <circle cx="68" cy="88" r="2.8" fill="#3b2f4a"/>
+  <ellipse cx="42" cy="94" rx="4" ry="2.5" fill="#fda4af"/>
+  <ellipse cx="74" cy="94" rx="4" ry="2.5" fill="#fda4af"/>
+  <circle cx="84" cy="93" r="3.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Gentle flowing pastel breeze curls -->
+  <path d="M 98 86 Q 134 80 156 66 C 170 58 176 74 162 80 C 154 84 148 76 154 70" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 94 102 Q 134 104 162 114 C 176 120 172 138 156 134 C 146 132 148 120 156 122" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 48 134 Q 96 132 134 144" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <!-- Floating cherry-blossom petals & green leaf -->
+  <path d="M 122 48 C 128 38 140 40 138 52 C 130 56 122 54 122 48 Z" fill="#f9a8d4" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 114 148 C 122 138 136 140 134 152 C 124 158 116 154 114 148 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 158 94 C 166 86 176 90 172 100 C 164 104 158 100 158 94 Z" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Gentle swaying grass blades at bottom -->
+  <path d="M 34 178 Q 42 156 58 150" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 52 178 Q 62 158 78 154" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 70 178 Q 82 160 96 158" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+</svg>

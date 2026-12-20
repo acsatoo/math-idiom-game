@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+  <ellipse cx="100" cy="182" rx="58" ry="8" fill="#f0e1bf"/>
+  <circle cx="32" cy="40" r="4" fill="#4ecdc4"/>
+  <circle cx="168" cy="156" r="4" fill="#ff8fab"/>
+  <!-- Arms hanging gently -->
+  <path d="M54 110 C42 126, 40 150, 44 170" fill="none" stroke="#3b2f4a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M54 110 C42 126, 40 150, 44 170" fill="none" stroke="#ffcdb2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M146 110 C158 126, 160 150, 156 170" fill="none" stroke="#3b2f4a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M146 110 C158 126, 160 150, 156 170" fill="none" stroke="#ffcdb2" stroke-width="12" stroke-linecap="round"/>
+  <!-- Shirt torso with clear rounded shoulders -->
+  <path d="M52 104 C52 90, 74 88, 100 88 C126 88, 148 90, 148 104 L144 174 L56 174 Z" fill="#845ec2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M54 98 L38 118 L52 130 L64 114 Z" fill="#845ec2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M146 98 L162 118 L148 130 L136 114 Z" fill="#845ec2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck and Head -->
+  <rect x="88" y="70" width="24" height="22" rx="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="100" cy="50" r="28" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M72 48 C72 26, 92 20, 106 22 C120 24, 128 36, 128 50 C118 38, 102 36, 88 38 C78 40, 74 44, 72 48 Z" fill="#5c3d2e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="90" cy="50" r="3" fill="#3b2f4a"/>
+  <circle cx="110" cy="50" r="3" fill="#3b2f4a"/>
+  <path d="M92 61 C96 66, 104 66, 108 61" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlight ring right on the right shoulder -->
+  <circle cx="144" cy="100" r="22" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="144" cy="100" r="22" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Bold arrow pointing down-left to the shoulder -->
+  <path d="M178 58 L160 78 L154 73 L152 91 L168 85 L162 80 L180 60 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

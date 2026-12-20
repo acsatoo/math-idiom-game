@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3e8"/>
+  <ellipse cx="100" cy="182" rx="46" ry="8" fill="#f3dfc9"/>
+  <circle cx="34" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="168" cy="46" r="4" fill="#4ecdc4"/>
+  <!-- Shirt & Neck -->
+  <path d="M62 178 C68 162, 132 162, 138 178 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="84" y="138" width="32" height="30" rx="10" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Ears -->
+  <circle cx="48" cy="92" r="11" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="152" cy="92" r="11" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Face contour with prominent rounded chin -->
+  <path d="M50 86 C50 48, 72 34, 100 34 C128 34, 150 48, 150 86 C150 118, 128 144, 100 144 C72 144, 50 118, 50 86 Z" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hair -->
+  <path d="M48 82 C46 44, 74 28, 104 30 C134 32, 154 48, 152 82 C140 64, 122 58, 100 60 C78 62, 60 68, 48 82 Z" fill="#5c3d2e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Happy eyes, cheeks, smile -->
+  <circle cx="80" cy="86" r="4.5" fill="#3b2f4a"/>
+  <circle cx="120" cy="86" r="4.5" fill="#3b2f4a"/>
+  <ellipse cx="68" cy="98" rx="8" ry="5" fill="#ff8fab" opacity="0.65"/>
+  <ellipse cx="132" cy="98" rx="8" ry="5" fill="#ff8fab" opacity="0.65"/>
+  <path d="M84 108 C92 118, 108 118, 116 108" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Little chin dimple/curve -->
+  <path d="M94 134 C98 136, 102 136, 106 134" fill="none" stroke="#e09a80" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlight circle on chin -->
+  <ellipse cx="100" cy="134" rx="22" ry="15" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <ellipse cx="100" cy="134" rx="22" ry="15" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to chin -->
+  <path d="M164 162 L134 146 L138 139 L118 140 L129 156 L132 149 L162 165 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

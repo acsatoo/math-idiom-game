@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef4ff"/>
+  <ellipse cx="100" cy="174" rx="58" ry="8" fill="#ccd9f5"/>
+  <path d="M62 56 C44 56 38 78 38 110 C38 150 56 168 96 168 C134 168 148 148 148 114 C148 86 138 66 122 58" fill="none" stroke="#3b2f4a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 56 C44 56 38 78 38 110 C38 150 56 168 96 168 C134 168 148 148 148 114 C148 86 138 66 122 58" fill="none" stroke="#ffd147" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 54 L66 140 Q76 154 102 152 Q128 150 124 114 L108 54 Z" fill="#ffca3a" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 42 C50 64 54 78 54 78 L112 78 C112 78 116 64 130 42 Z" fill="#ffd147" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="83" cy="40" rx="48" ry="12" fill="#ffe58f" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="83" cy="40" rx="34" ry="7" fill="#f59f00"/>
+  <path d="M146 112 L166 106 L166 94" fill="none" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 112 L166 106 L166 94" fill="none" stroke="#ffd147" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="158,86 174,86 170,96 162,96" fill="#dce4ec" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="78" y="96" width="10" height="28" rx="4" fill="#dce4ec" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="92" y="96" width="10" height="28" rx="4" fill="#dce4ec" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="106" y="96" width="10" height="28" rx="4" fill="#dce4ec" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="83" cy="92" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="97" cy="92" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="111" cy="92" r="4" fill="#ffffff" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="154" cy="48" r="6" fill="#ff595e" stroke="#3b2f4a" stroke-width="2.5"/>
+  <path d="M160 48 V28 L172 32" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

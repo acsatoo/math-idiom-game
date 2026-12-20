@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+  <ellipse cx="100" cy="178" rx="60" ry="8" fill="#f0e1bf"/>
+  <circle cx="34" cy="40" r="4" fill="#4ecdc4"/>
+  <circle cx="168" cy="42" r="4" fill="#ff8fab"/>
+  <!-- Long sleeves -->
+  <path d="M62 56 L30 132 L48 140 L68 92" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 56 L170 132 L152 140 L132 92" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sleeve cuffs -->
+  <rect x="26" y="130" width="24" height="10" rx="4" transform="rotate(24 38 135)" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="150" y="130" width="24" height="10" rx="4" transform="rotate(-24 162 135)" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cardigan main body -->
+  <path d="M60 54 L84 44 L100 76 L116 44 L140 54 L142 162 L58 162 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner back collar shadow -->
+  <path d="M84 44 Q100 54 116 44 L100 76 Z" fill="#2c9c94" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Center placket & bottom trim -->
+  <rect x="94" y="76" width="12" height="86" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="58" y="152" width="84" height="12" rx="4" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Cute buttons down the front -->
+  <circle cx="100" cy="88" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="108" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="128" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <circle cx="100" cy="146" r="4" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  <!-- Cozy front pockets -->
+  <rect x="66" y="118" width="22" height="24" rx="5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3"/>
+  <rect x="112" y="118" width="22" height="24" rx="5" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3"/>
+</svg>

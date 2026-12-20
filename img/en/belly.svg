@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+  <ellipse cx="96" cy="182" rx="48" ry="8" fill="#f0e1bf"/>
+  <circle cx="34" cy="42" r="4" fill="#4ecdc4"/>
+  <circle cx="168" cy="48" r="4" fill="#ff8fab"/>
+  <!-- Shorts -->
+  <path d="M62 146 L130 146 L128 174 L100 174 L96 158 L92 174 L64 174 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Round cute bare belly peeking out -->
+  <ellipse cx="96" cy="126" rx="34" ry="26" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute belly button -->
+  <path d="M93 130 C95 133, 98 133, 99 130" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arms resting happily -->
+  <path d="M64 88 C46 98, 44 120, 58 130" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M64 88 C46 98, 44 120, 58 130" fill="none" stroke="#ffcdb2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M128 88 C146 98, 148 120, 134 130" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M128 88 C146 98, 148 120, 134 130" fill="none" stroke="#ffcdb2" stroke-width="11" stroke-linecap="round"/>
+  <!-- Short cropped t-shirt above belly -->
+  <path d="M62 82 C62 76, 130 76, 130 82 L134 108 C114 102, 78 102, 58 108 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck and Head -->
+  <rect x="88" y="64" width="16" height="16" rx="5" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="96" cy="46" r="24" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair & face -->
+  <path d="M72 44 C72 24, 92 20, 104 22 C116 24, 122 34, 120 46 C112 36, 98 34, 86 36 C78 38, 74 40, 72 44 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="87" cy="46" r="2.8" fill="#3b2f4a"/>
+  <circle cx="105" cy="46" r="2.8" fill="#3b2f4a"/>
+  <ellipse cx="81" cy="52" rx="4" ry="2.6" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="111" cy="52" rx="4" ry="2.6" fill="#ff8fab" opacity="0.7"/>
+  <path d="M89 56 C93 61, 99 61, 103 56" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlight ring around belly -->
+  <circle cx="96" cy="128" r="26" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="96" cy="128" r="26" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to belly -->
+  <path d="M172 132 L144 130 L144 122 L124 132 L143 142 L144 134 L172 136 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eaf6ff"/>
+  <ellipse cx="100" cy="170" rx="58" ry="10" fill="#cbe3f7"/>
+  <!-- Body -->
+  <path d="M56 76 L64 158 C65 163 70 166 76 166 H124 C130 166 135 163 136 158 L144 76 Z" fill="#48cae4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rim -->
+  <rect x="48" y="66" width="104" height="14" rx="6" fill="#90e0ef" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vertical ridges -->
+  <line x1="78" y1="90" x2="81" y2="152" stroke="#0096c7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="90" x2="100" y2="152" stroke="#0096c7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="122" y1="90" x2="119" y2="152" stroke="#0096c7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Foot pedal -->
+  <rect x="86" y="160" width="28" height="10" rx="4" fill="#adb5bd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slightly tilted lid -->
+  <g transform="rotate(-10 52 66)">
+    <path d="M46 64 C48 44 68 38 100 38 C132 38 152 44 154 64 Z" fill="#00b4d8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 38 V30 C84 26 88 24 100 24 C112 24 116 26 116 30 V38" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 52 Q84 44 112 46" fill="none" stroke="#caf0f8" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Crumpled paper ball beside it -->
+  <path d="M150 156 C146 148 154 140 162 144 C168 140 176 148 172 156 C176 162 168 168 160 166 C152 168 146 162 150 156 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M155 150 L163 156 M165 148 L158 158" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round"/>
+</svg>

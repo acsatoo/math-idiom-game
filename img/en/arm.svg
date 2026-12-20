@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8ff"/>
+  <ellipse cx="92" cy="180" rx="54" ry="8" fill="#d7eaf8"/>
+  <circle cx="32" cy="36" r="4" fill="#ffd166"/>
+  <circle cx="170" cy="158" r="4" fill="#4ecdc4"/>
+  <!-- Kid torso and shirt -->
+  <path d="M36 172 L40 124 C42 110, 54 102, 74 102 C94 102, 102 110, 104 124 L106 172 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left resting arm -->
+  <path d="M42 116 C30 126, 26 146, 30 162" fill="none" stroke="#ffcdb2" stroke-width="14" stroke-linecap="round"/>
+  <path d="M42 116 C30 126, 26 146, 30 162" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="30" cy="164" r="8" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Left sleeve -->
+  <path d="M48 106 L32 120 L44 130 L56 116 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck and Head -->
+  <rect x="64" y="88" width="16" height="18" rx="6" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="72" cy="64" r="28" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair -->
+  <path d="M44 60 C42 36, 62 28, 76 30 C92 32, 102 44, 100 62 C94 50, 82 46, 68 48 C56 50, 48 54, 44 60 Z" fill="#8d5524" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Eyes, cheeks, smile -->
+  <circle cx="62" cy="64" r="3.2" fill="#3b2f4a"/>
+  <circle cx="82" cy="64" r="3.2" fill="#3b2f4a"/>
+  <ellipse cx="55" cy="72" rx="5" ry="3.2" fill="#ff8fab" opacity="0.65"/>
+  <ellipse cx="89" cy="72" rx="5" ry="3.2" fill="#ff8fab" opacity="0.65"/>
+  <path d="M64 76 C68 82, 76 82, 80 76" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Raised Extended Right Arm (Hero feature) -->
+  <path d="M98 116 C118 118, 134 114, 146 98 C154 88, 160 76, 164 66" fill="none" stroke="#3b2f4a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M98 116 C118 118, 134 114, 146 98 C154 88, 160 76, 164 66" fill="none" stroke="#ffcdb2" stroke-width="14" stroke-linecap="round"/>
+  <!-- Right sleeve -->
+  <path d="M92 104 L112 106 L110 126 L90 122 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute waving hand -->
+  <circle cx="166" cy="58" r="11" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="155" cy="56" rx="4" ry="6" transform="rotate(-35 155 56)" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Highlight ring around arm -->
+  <ellipse cx="138" cy="100" rx="34" ry="26" transform="rotate(-28 138 100)" fill="none" stroke="#ffd166" stroke-width="7" opacity="0.85"/>
+  <ellipse cx="138" cy="100" rx="34" ry="26" transform="rotate(-28 138 100)" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <!-- Bold pointer arrow -->
+  <path d="M168 138 L148 116 L154 110 L132 106 L138 128 L144 122 L164 144 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

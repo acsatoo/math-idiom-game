@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1a173b"/>
+  <!-- Outer stars -->
+  <circle cx="32" cy="36" r="3" fill="#ffffff"/>
+  <circle cx="168" cy="40" r="3.5" fill="#fde047"/>
+  <circle cx="36" cy="164" r="3.5" fill="#fde047"/>
+  <circle cx="164" cy="162" r="3" fill="#a5f3fc"/>
+  <path d="M 154 24 L 156 30 L 162 32 L 156 34 L 154 40 L 152 34 L 146 32 L 152 30 Z" fill="#ffffff"/>
+  <!-- Soft nebula glow behind spiral -->
+  <ellipse cx="100" cy="100" rx="74" ry="48" transform="rotate(-28 100 100)" fill="#6d28d9" fill-opacity="0.45"/>
+  <!-- Spiral arms -->
+  <g transform="translate(100,100) rotate(-26)">
+    <path d="M 0 0 C -22 -24 -64 -20 -74 6 C -80 26 -54 44 -20 42" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 0 0 C -22 -24 -64 -20 -74 6 C -80 26 -54 44 -20 42" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 0 0 C 22 24 64 20 74 -6 C 80 -26 54 -44 20 -42" fill="none" stroke="#f472b6" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 0 0 C 22 24 64 20 74 -6 C 80 -26 54 -44 20 -42" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M -8 -6 C -24 -12 -52 -6 -58 10" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 8 6 C 24 12 52 6 58 -10" fill="none" stroke="#fbcfe8" stroke-width="5" stroke-linecap="round"/>
+    <!-- Bright core -->
+    <ellipse cx="0" cy="0" rx="22" ry="16" fill="#fbbf24" stroke="#3b2f4a" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="12" ry="8" fill="#fef08a"/>
+    <!-- Star dots along arms -->
+    <circle cx="-54" cy="18" r="4" fill="#fde047"/>
+    <circle cx="-30" cy="-16" r="3.5" fill="#ffffff"/>
+    <circle cx="54" cy="-18" r="4" fill="#fde047"/>
+    <circle cx="30" cy="16" r="3.5" fill="#ffffff"/>
+  </g>
+</svg>

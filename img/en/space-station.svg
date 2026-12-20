@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1b2348"/>
+  <!-- Stars -->
+  <circle cx="30" cy="34" r="3" fill="#fde047"/>
+  <circle cx="170" cy="36" r="3.5" fill="#ffffff"/>
+  <circle cx="164" cy="144" r="3" fill="#fde047"/>
+  <path d="M 38 112 L 40 118 L 46 120 L 40 122 L 38 128 L 36 122 L 30 120 L 36 118 Z" fill="#ffffff"/>
+  <!-- Curve of blue Earth at bottom -->
+  <path d="M -10 184 Q 90 138 210 186 L 210 210 L -10 210 Z" fill="#38bdf8" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M 36 176 Q 74 166 108 176" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+  <!-- Space station angled structure -->
+  <g transform="translate(100,88) rotate(-20)">
+    <!-- Long central truss beam -->
+    <rect x="-74" y="-5" width="148" height="10" rx="3" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Four huge blue solar array wings -->
+    <rect x="-70" y="-54" width="24" height="46" rx="4" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="-70" y="8" width="24" height="46" rx="4" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="46" y="-54" width="24" height="46" rx="4" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5"/>
+    <rect x="46" y="8" width="24" height="46" rx="4" fill="#2563eb" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Solar grid lines -->
+    <line x1="-58" y1="-54" x2="-58" y2="-8" stroke="#93c5fd" stroke-width="2"/>
+    <line x1="-58" y1="8" x2="-58" y2="54" stroke="#93c5fd" stroke-width="2"/>
+    <line x1="58" y1="-54" x2="58" y2="-8" stroke="#93c5fd" stroke-width="2"/>
+    <line x1="58" y1="8" x2="58" y2="54" stroke="#93c5fd" stroke-width="2"/>
+    <!-- Central pressurized crew modules -->
+    <rect x="-14" y="-34" width="28" height="68" rx="10" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="4"/>
+    <rect x="-32" y="-12" width="64" height="24" rx="8" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5"/>
+    <!-- Cupola & porthole windows -->
+    <circle cx="0" cy="0" r="8" fill="#38bdf8" stroke="#3b2f4a" stroke-width="3"/>
+    <circle cx="0" cy="-22" r="4.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+    <circle cx="0" cy="22" r="4.5" fill="#38bdf8" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

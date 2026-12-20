@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f3efff"/>
+  <ellipse cx="100" cy="182" rx="46" ry="8" fill="#e1d6f7"/>
+  <circle cx="34" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4" fill="#4ecdc4"/>
+  <!-- Kid seen from BEHIND -->
+  <!-- Legs & Shoes -->
+  <rect x="76" y="144" width="16" height="26" rx="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="108" y="144" width="16" height="26" rx="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <ellipse cx="82" cy="172" rx="11" ry="6" fill="#457b9d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="118" cy="172" rx="11" ry="6" fill="#457b9d" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Shorts -->
+  <path d="M68 128 L132 128 L130 152 L104 152 L100 140 L96 152 L70 152 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Arms slightly out -->
+  <path d="M66 88 L46 116" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M66 88 L46 116" fill="none" stroke="#ffcdb2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M134 88 L154 116" fill="none" stroke="#3b2f4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M134 88 L154 116" fill="none" stroke="#ffcdb2" stroke-width="11" stroke-linecap="round"/>
+  <!-- Shirt back -->
+  <path d="M64 82 C64 74, 136 74, 136 82 L134 130 L66 130 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sleeves -->
+  <path d="M66 80 L50 96 L60 106 L70 94 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M134 80 L150 96 L140 106 L130 94 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Back collar line -->
+  <path d="M84 78 Q100 84 116 78" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Neck -->
+  <rect x="91" y="64" width="18" height="16" rx="6" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Ears sticking out on sides -->
+  <circle cx="70" cy="48" r="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="130" cy="48" r="7" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Back of head covered completely in hair -->
+  <circle cx="100" cy="46" r="28" fill="#8d5524" stroke="#3b2f4a" stroke-width="4"/>
+  <path d="M84 36 C94 30, 108 30, 118 38" fill="none" stroke="#a66b38" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M78 52 C92 56, 108 56, 122 50" fill="none" stroke="#6f4119" stroke-width="3" stroke-linecap="round"/>
+  <!-- Highlight circle right on the back -->
+  <circle cx="100" cy="105" r="24" fill="#ffd166" opacity="0.32"/>
+  <circle cx="100" cy="105" r="24" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="100" cy="105" r="24" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to the back -->
+  <path d="M168 124 L134 112 L137 104 L118 108 L131 122 L134 114 L168 126 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

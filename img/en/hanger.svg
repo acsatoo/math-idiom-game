@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ebf9f7"/>
+  <ellipse cx="100" cy="166" rx="64" ry="9" fill="#cdece7"/>
+  <!-- Metal hook -->
+  <path d="M100 66 V56 C100 42 114 34 114 46 C114 54 106 58 100 58" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 66 V56 C100 42 114 34 114 46 C114 54 106 58 100 58" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bottom crossbar -->
+  <rect x="34" y="124" width="132" height="12" rx="6" fill="#d48b52" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wooden triangular shoulders with strap notches -->
+  <path d="M100 66 C86 66 42 104 28 118 C22 124 26 134 36 134 H164 C174 134 178 124 172 118 C158 104 114 66 100 66 Z M50 120 L100 84 L150 120 Z" fill="#f4b968" fill-rule="evenodd" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Strap notches & cute wood grain highlight -->
+  <path d="M44 103 L50 109" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M156 103 L150 109" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="100" cy="74" r="3" fill="#b8733e"/>
+  <!-- Tiny sparkle -->
+  <path d="M154 58 L156 52 L158 58 L164 60 L158 62 L156 68 L154 62 L148 60 Z" fill="#ffd166"/>
+</svg>

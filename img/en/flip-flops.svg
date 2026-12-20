@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff6e0"/>
+  <ellipse cx="100" cy="178" rx="64" ry="8" fill="#efe0ba"/>
+  <circle cx="32" cy="40" r="4" fill="#4ecdc4"/>
+  <circle cx="168" cy="42" r="4" fill="#ff8fab"/>
+  <!-- Left flip-flop -->
+  <g transform="rotate(-10 70 104)">
+    <path d="M52 44 C70 36, 94 46, 94 74 C94 106, 90 132, 86 154 C84 166, 60 168, 52 154 C44 134, 38 70, 52 44 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Sunny yellow footbed stripe -->
+    <path d="M50 118 L88 118 L86 130 L52 130 Z" fill="#ffd166"/>
+    <!-- Y-strap -->
+    <path d="M44 98 C54 84, 68 74, 70 64 C72 74, 82 86, 92 100" fill="none" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 98 C54 84, 68 74, 70 64 C72 74, 82 86, 92 100" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="70" cy="64" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+  <!-- Right flip-flop -->
+  <g transform="rotate(10 132 104)">
+    <path d="M148 44 C130 36, 106 46, 106 74 C106 106, 110 132, 114 154 C116 166, 140 168, 148 154 C156 134, 162 70, 148 44 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M112 118 L150 118 L148 130 L114 130 Z" fill="#ffd166"/>
+    <path d="M108 100 C118 86, 128 74, 130 64 C132 74, 146 84, 156 98" fill="none" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 100 C118 86, 128 74, 130 64 C132 74, 146 84, 156 98" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="130" cy="64" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fef3c7"/>
+  <!-- Baker uniform & pink apron -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 138 L 126 138 L 134 184 L 66 184 Z" fill="#fb7185" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck scarf -->
+  <path d="M 86 128 Q 100 140 114 128" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+  <!-- Head & hair -->
+  <circle cx="69" cy="101" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="131" cy="101" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="98" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <path d="M 90 108 Q 100 120 110 108 Z" fill="#f43f5e" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94 113 Q 100 110 106 113" fill="#fda4af" stroke="none"/>
+  <path d="M 68 88 Q 74 74 84 74 L 116 74 Q 126 74 132 88 Q 128 66 100 66 Q 72 66 68 88 Z" fill="#92400e" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Puffy white chef/baker toque hat -->
+  <path d="M 74 70 Q 52 56 64 38 Q 74 22 100 26 Q 126 22 136 38 Q 148 56 126 70 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="64" width="52" height="12" rx="3" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rolling pin in left hand -->
+  <line x1="28" y1="164" x2="62" y2="128" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+  <line x1="28" y1="164" x2="62" y2="128" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="172" x2="27" y2="165" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="63" y1="127" x2="70" y2="120" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cupcake on tray in right hand -->
+  <ellipse cx="158" cy="166" rx="24" ry="7" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="146,144 170,144 166,164 150,164" fill="#f59e0b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 144 Q 142 128 158 128 Q 174 128 174 144 Z" fill="#f472b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="124" r="5" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

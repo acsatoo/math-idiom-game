@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ede9fe"/>
+  <!-- Cute little purple bat -->
+  <path d="M 142 52 Q 134 40 128 50 Q 136 58 148 56 Q 160 58 168 50 Q 162 40 154 52 Z" fill="#6d28d9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="148" cy="52" r="7" fill="#6d28d9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145.5" cy="51" r="1.5" fill="#fde047"/>
+  <circle cx="150.5" cy="51" r="1.5" fill="#fde047"/>
+  <!-- High Dracula collar & cape -->
+  <polygon points="52,138 66,86 134,86 148,138 100,156" fill="#dc2626" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 184 Q 54 128 100 128 Q 146 128 152 184 Z" fill="#1e1b4b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 100 166 L 114 128 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,136 88,130 88,142" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,136 112,130 112,142" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pale lavender-tinted cute face & widow's peak hair -->
+  <circle cx="65" cy="96" r="7.5" fill="#f3e8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="96" r="7.5" fill="#f3e8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="94" r="33" fill="#f3e8ff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 67 84 Q 82 64 100 78 Q 118 64 133 84 Q 130 52 100 52 Q 70 52 67 84 Z" fill="#1e1b4b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly eyes & cute little fangs -->
+  <circle cx="86" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="112.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="76" cy="104" rx="5.5" ry="3" fill="#f472b6" opacity="0.6"/>
+  <ellipse cx="124" cy="104" rx="5.5" ry="3" fill="#f472b6" opacity="0.6"/>
+  <path d="M 88 109 Q 100 116 112 109" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="91,110 94,119 97,111" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="103,111 106,119 109,110" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+</svg>

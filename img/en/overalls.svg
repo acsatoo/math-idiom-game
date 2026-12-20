@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#eef8ff"/>
+  <ellipse cx="100" cy="180" rx="56" ry="8" fill="#d7eaf8"/>
+  <circle cx="34" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4" fill="#ff8fab"/>
+  <!-- Shoulder straps -->
+  <rect x="64" y="34" width="14" height="36" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4"/>
+  <rect x="122" y="34" width="14" height="36" rx="4" fill="#4ea8de" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Main bib & pant legs -->
+  <path d="M62 66 L138 66 L142 104 L148 168 L112 168 L100 124 L88 168 L52 168 L58 104 Z" fill="#457b9d" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rolled cuffs at bottom -->
+  <rect x="50" y="160" width="40" height="10" rx="4" fill="#a8dadc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <rect x="110" y="160" width="40" height="10" rx="4" fill="#a8dadc" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Golden brass strap buttons -->
+  <circle cx="71" cy="72" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <circle cx="129" cy="72" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3"/>
+  <!-- Front bib chest pocket -->
+  <path d="M80 80 L120 80 L120 100 C120 106, 114 110, 100 110 C86 110, 80 106, 80 100 Z" fill="#4ea8de" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Cute yellow star patch on bib pocket -->
+  <path d="M100 86 L103 92 L110 93 L105 97 L106 104 L100 100 L94 104 L95 97 L90 93 L97 92 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Side pockets & stitch line -->
+  <path d="M58 112 C68 114, 74 122, 72 132" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M142 112 C132 114, 126 122, 128 132" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+</svg>

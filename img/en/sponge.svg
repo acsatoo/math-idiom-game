@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faff"/>
+  <ellipse cx="100" cy="158" rx="68" ry="11" fill="#c7ebf5"/>
+  <!-- Cute soap bubbles -->
+  <circle cx="48" cy="64" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="58" r="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="82" r="7" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="88" r="6" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Angled 3D kitchen sponge -->
+  <g transform="rotate(-10 100 108)">
+    <!-- Yellow foam body -->
+    <rect x="38" y="88" width="124" height="44" rx="14" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mint green scrubbing pad top -->
+    <path d="M38 96 C38 82 46 76 58 76 H142 C154 76 162 82 162 96 V100 H38 Z" fill="#52b788" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sponge pores -->
+    <circle cx="62" cy="114" r="4.5" fill="#f4a261"/>
+    <circle cx="84" cy="120" r="3.5" fill="#f4a261"/>
+    <circle cx="104" cy="112" r="5" fill="#f4a261"/>
+    <circle cx="128" cy="118" r="4" fill="#f4a261"/>
+    <circle cx="144" cy="112" r="3" fill="#f4a261"/>
+    <!-- Cute foam dollop on top -->
+    <path d="M74 78 C72 68 82 62 92 66 C98 58 112 60 116 68 C126 68 130 76 122 78 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

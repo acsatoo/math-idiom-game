@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0e7ff"/>
+  <!-- Katana hilt behind back -->
+  <line x1="138" y1="74" x2="158" y2="44" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+  <line x1="138" y1="74" x2="158" y2="44" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130" y="70" width="16" height="5" rx="2" transform="rotate(34 138 72)" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ninja body & sash -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 134 L 132 164 M 132 134 L 68 164" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+  <!-- Flying red headband tails -->
+  <path d="M 134 68 Q 160 62 172 72 Q 158 78 134 74 Z" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 74 Q 156 80 164 92 Q 148 88 132 78 Z" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ninja hood -->
+  <circle cx="100" cy="92" r="36" fill="#1e293b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="64" width="72" height="10" rx="4" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eye slit & cute determined eyes -->
+  <rect x="70" y="80" width="60" height="22" rx="10" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="91" r="4.5" fill="#3b2f4a"/>
+  <circle cx="114" cy="91" r="4.5" fill="#3b2f4a"/>
+  <circle cx="84.5" cy="89.5" r="1.6" fill="#ffffff"/>
+  <circle cx="112.5" cy="89.5" r="1.6" fill="#ffffff"/>
+  <line x1="78" y1="84" x2="92" y2="87" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="122" y1="84" x2="108" y2="87" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Shuriken throwing star -->
+  <polygon points="40,126 46,140 60,146 46,152 40,166 34,152 20,146 34,140" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="146" r="4" fill="#e0e7ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

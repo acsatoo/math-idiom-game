@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f5ff"/>
+  <!-- Cute curling smoke puffs -->
+  <circle cx="104" cy="64" r="10" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="116" cy="52" r="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="36" r="14" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="28" r="10" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Roof slope behind/under chimney -->
+  <polygon points="24,174 100,118 176,174" fill="#7c5c75" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="24" y1="174" x2="100" y2="118" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Brick chimney stack -->
+  <polygon points="72,88 128,88 128,156 72,138" fill="#e76f51" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chimney stone cap -->
+  <rect x="64" y="76" width="72" height="14" rx="5" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brick mortar lines & accent bricks -->
+  <rect x="78" y="96" width="22" height="12" rx="2" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="96" width="18" height="12" rx="2" fill="#d95d39" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="114" width="14" height="12" rx="2" fill="#d95d39" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="114" width="26" height="12" rx="2" fill="#f4a261" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="132" width="20" height="14" rx="2" fill="#d95d39" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

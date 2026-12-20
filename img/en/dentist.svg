@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#dcfce7"/>
+  <!-- White dentist coat & teal shirt -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 128 L 100 164 L 114 128 Z" fill="#14b8a6" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 82 128 L 96 164 M 118 128 L 104 164" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Head & face -->
+  <circle cx="68" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="105" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <path d="M 88 105 Q 100 118 112 105 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hair -->
+  <path d="M 67 88 Q 76 66 100 66 Q 124 66 133 88 Q 130 56 100 56 Q 70 56 67 88 Z" fill="#7c2d12" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dentist head mirror -->
+  <path d="M 66 74 Q 100 64 134 74" fill="none" stroke="#3b2f4a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="60" r="14" fill="#cbd5e1" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="60" r="7" fill="#bae6fd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Giant Toothbrush in left hand -->
+  <line x1="36" y1="176" x2="54" y2="114" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="36" y1="176" x2="54" y2="114" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="96" width="14" height="22" rx="4" transform="rotate(16 55 107)" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 100 Q 38 92 48 88 Q 54 84 56 94" fill="#f472b6" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute smiling tooth icon on right -->
+  <path d="M 142 132 Q 142 118 154 118 Q 160 118 162 122 Q 164 118 170 118 Q 182 118 182 132 Q 182 150 175 162 Q 170 168 166 156 Q 162 148 158 156 Q 154 168 149 162 Q 142 150 142 132 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="155" cy="134" r="2.2" fill="#3b2f4a"/>
+  <circle cx="169" cy="134" r="2.2" fill="#3b2f4a"/>
+  <path d="M 158 141 Q 162 145 166 141" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

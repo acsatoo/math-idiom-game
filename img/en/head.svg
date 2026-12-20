@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf6"/>
+  <ellipse cx="100" cy="182" rx="52" ry="8" fill="#cdeee6"/>
+  <circle cx="32" cy="36" r="4" fill="#ffd166"/>
+  <circle cx="168" cy="158" r="4" fill="#ff8fab"/>
+  <!-- Shoulders & Shirt at bottom so head stands out clearly -->
+  <path d="M46 178 C52 146, 72 138, 100 138 C128 138, 148 146, 154 178 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="88" y="122" width="24" height="22" rx="8" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Ears -->
+  <circle cx="56" cy="84" r="9" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="144" cy="84" r="9" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Head -->
+  <circle cx="100" cy="82" r="42" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair -->
+  <path d="M58 76 C56 44, 82 34, 104 36 C126 38, 144 52, 142 78 C130 62, 114 58, 96 60 C78 62, 66 66, 58 76 Z" fill="#5c3d2e" stroke="#3b2f4a" stroke-width="3.5"/>
+  <!-- Face -->
+  <circle cx="84" cy="82" r="3.8" fill="#3b2f4a"/>
+  <circle cx="116" cy="82" r="3.8" fill="#3b2f4a"/>
+  <ellipse cx="75" cy="92" rx="6.5" ry="4" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="125" cy="92" rx="6.5" ry="4" fill="#ff8fab" opacity="0.7"/>
+  <path d="M88 99 C94 107, 106 107, 112 99" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Large highlight ring encircling the entire head -->
+  <circle cx="100" cy="82" r="54" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <circle cx="100" cy="82" r="54" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to the head -->
+  <path d="M180 56 L156 68 L152 61 L142 76 L160 76 L156 70 L180 58 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

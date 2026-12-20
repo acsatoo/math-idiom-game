@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdba74"/>
+  <!-- Twilight purple-pink upper sky band -->
+  <path d="M 0 0 L 200 0 L 200 72 Q 100 84 0 72 Z" fill="#f472b6"/>
+  <!-- Glowing deep orange setting sun -->
+  <circle cx="100" cy="122" r="42" fill="#f97316" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="122" r="30" fill="#fb7185"/>
+  <!-- Soft twilight clouds -->
+  <path d="M 24 56 Q 38 44 54 52 Q 66 48 70 60 L 24 60 Z" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 130 62 Q 144 50 160 58 Q 172 54 176 66 L 130 66 Z" fill="#fbcfe8" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Calm deep-blue ocean below horizon -->
+  <rect x="0" y="128" width="200" height="72" fill="#3b82f6"/>
+  <line x1="0" y1="128" x2="200" y2="128" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Shimmering sunset reflection on water -->
+  <line x1="68" y1="140" x2="132" y2="140" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+  <line x1="78" y1="152" x2="122" y2="152" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="88" y1="164" x2="112" y2="164" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute tiny sailboat silhouette on left horizon -->
+  <polygon points="34,126 44,104 48,126" fill="#3b2f4a"/>
+  <path d="M 28 126 L 52 126 L 48 132 L 32 132 Z" fill="#3b2f4a"/>
+  <!-- Ocean wave curls -->
+  <path d="M 18 168 Q 36 160 54 168" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 142 164 Q 160 156 178 164" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#d1fae5"/>
+  <!-- Green elf tunic & red jagged collar -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#16a34a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="70,128 82,146 94,132 100,148 106,132 118,146 130,128" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="60" y="162" width="80" height="10" fill="#451a03" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="160" width="16" height="14" rx="2" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pointy elf ears -->
+  <polygon points="68,90 44,82 66,104" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="132,90 156,82 134,104" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & cheerful smile -->
+  <circle cx="100" cy="94" r="32" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="87" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="94" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="92.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="77" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="123" cy="104" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M 90 108 Q 100 116 110 108" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pointed green elf hat with jingle bell -->
+  <path d="M 64 74 Q 76 30 132 28 Q 118 52 136 74 Z" fill="#16a34a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="62" y="68" width="76" height="12" rx="6" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="30" r="8" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wrapped gift box on right -->
+  <rect x="144" y="142" width="34" height="32" rx="4" fill="#ef4444" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="157" y="142" width="8" height="32" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="154" width="34" height="8" fill="#fbbf24" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

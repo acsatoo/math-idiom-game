@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fdf0ff"/>
+  <ellipse cx="76" cy="176" rx="34" ry="7" fill="#ead6ee"/>
+  <path d="M 74 148 Q 40 132 34 114 Q 62 114 78 140 Z" fill="#40c057" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 86 148 Q 120 132 126 114 Q 98 114 82 140 Z" fill="#51cf66" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="52,142 100,142 92,174 60,174" fill="#ffa8a8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="134" width="60" height="10" rx="4" fill="#ff8787" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 76 134 Q 72 64 118 44 Q 148 34 162 56" fill="none" stroke="#3b2f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 76 134 Q 72 64 118 44 Q 148 34 162 56" fill="none" stroke="#51cf66" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="102" cy="47.3" rx="9.2" ry="14.7" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="87.3" cy="71.2" rx="12.9" ry="9.2" transform="rotate(-25 87.3 71.2)" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="116.7" cy="71.2" rx="12.9" ry="9.2" transform="rotate(25 116.7 71.2)" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="86.4" cy="58.3" rx="14.7" ry="12.0" fill="#ffdeeb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="117.6" cy="58.3" rx="14.7" ry="12.0" fill="#ffdeeb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 94.6 62 C 91.0 74.9 113.0 74.9 109.4 62 Z" fill="#e64980" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="60.2" r="4.1" fill="#ffd43b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="142" cy="66.4" rx="8.5" ry="13.6" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128.4" cy="88.5" rx="11.9" ry="8.5" transform="rotate(-25 128.4 88.5)" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="155.6" cy="88.5" rx="11.9" ry="8.5" transform="rotate(25 155.6 88.5)" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="127.5" cy="76.6" rx="13.6" ry="11.0" fill="#ffdeeb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="156.4" cy="76.6" rx="13.6" ry="11.0" fill="#ffdeeb" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 135.2 80 C 131.8 91.9 152.2 91.9 148.8 80 Z" fill="#e64980" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="78.3" r="3.8" fill="#ffd43b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="56" r="8" fill="#f783ac" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

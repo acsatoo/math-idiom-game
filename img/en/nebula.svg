@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#1f1638"/>
+  <!-- Outer cosmic stars -->
+  <circle cx="32" cy="36" r="3" fill="#fde047"/>
+  <circle cx="168" cy="38" r="3.5" fill="#ffffff"/>
+  <circle cx="36" cy="162" r="3.5" fill="#67e8f9"/>
+  <circle cx="164" cy="164" r="3" fill="#fde047"/>
+  <!-- Billowing colorful cosmic gas clouds -->
+  <path d="M 42 114 C 24 94 36 62 64 62 C 74 42 108 36 126 54 C 154 46 174 72 162 98 C 176 120 156 150 128 144 C 110 164 74 162 62 142 C 38 144 28 126 42 114 Z" fill="#a855f7" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 56 108 C 44 92 56 70 78 72 C 92 56 122 58 130 78 C 150 80 156 106 140 122 C 142 140 116 148 100 136 C 80 144 58 132 56 108 Z" fill="#ec4899" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 76 102 C 68 88 84 74 102 80 C 118 72 136 88 126 106 C 134 122 112 134 96 124 C 78 128 68 114 76 102 Z" fill="#22d3ee" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Soft golden inner heart cloud -->
+  <circle cx="102" cy="102" r="14" fill="#fde68a" fill-opacity="0.85"/>
+  <!-- Glowing newborn stars inside the nebula -->
+  <path d="M 102 86 L 106 96 L 116 100 L 106 104 L 102 114 L 98 104 L 88 100 L 98 96 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 64 78 L 66 84 L 72 86 L 66 88 L 64 94 L 62 88 L 56 86 L 62 84 Z" fill="#fde047"/>
+  <path d="M 138 114 L 140 120 L 146 122 L 140 124 L 138 130 L 136 124 L 130 122 L 136 120 Z" fill="#fde047"/>
+  <circle cx="80" cy="134" r="3.5" fill="#ffffff"/>
+  <circle cx="128" cy="70" r="3.5" fill="#67e8f9"/>
+</svg>

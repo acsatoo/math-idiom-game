@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e8faf6"/>
+  <ellipse cx="102" cy="176" rx="68" ry="9" fill="#cdeee6"/>
+  <circle cx="34" cy="40" r="4" fill="#ffd166"/>
+  <circle cx="166" cy="44" r="4" fill="#ff8fab"/>
+  <!-- Back sneaker (slightly behind & higher) -->
+  <g transform="translate(-10 -22)">
+    <path d="M52 106 L58 76 C70 84, 84 82, 96 74 L124 98 C144 98, 158 106, 158 122 L50 122 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M132 102 C148 102, 158 110, 158 120 L134 120 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="48" y="120" width="112" height="14" rx="6" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <line x1="94" y1="86" x2="108" y2="80" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+    <line x1="104" y1="94" x2="118" y2="88" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Front Hero sneaker -->
+  <g transform="translate(8 24)">
+    <path d="M46 112 L52 76 C66 86, 82 84, 96 74 L128 102 C150 102, 166 112, 166 128 L44 128 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Heel accent -->
+    <path d="M46 112 L50 86 C58 90, 66 98, 66 112 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- White rubber toe cap -->
+    <path d="M136 106 C154 106, 166 114, 166 126 L138 126 Z" fill="#fffdf7" stroke="#3b2f4a" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Thick white sole -->
+    <rect x="42" y="126" width="126" height="16" rx="7" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4"/>
+    <line x1="52" y1="136" x2="158" y2="136" stroke="#4ecdc4" stroke-width="3" stroke-linecap="round"/>
+    <!-- Crisp laces -->
+    <line x1="94" y1="86" x2="110" y2="80" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="104" y1="95" x2="120" y2="89" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="114" y1="104" x2="130" y2="98" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

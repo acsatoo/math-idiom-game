@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e6f9ed"/>
+  <path d="M14 152 Q60 140 100 148 Q148 138 186 152 L186 176 Q186 182 174 182 L26 182 Q14 182 14 176 Z" fill="#88d498" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 54 Q34 42 48 44 Q56 36 68 44 Q78 44 80 54 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 132 L182 132 L182 138 L158 138" fill="#a4b0be" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="176" y1="138" x2="176" y2="152" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="176" cy="153" r="4" fill="#57606f" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 142 L32 88 Q32 58 66 58 L128 58 Q158 58 164 96 L166 142 Z" fill="#fff8e7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 112 L165 112 L166 142 L32 142 Z" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="48" width="28" height="10" rx="4" fill="#ff9f43" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="76" width="38" height="26" rx="6" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 76 Q56 88 46 102" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 76 Q74 88 84 102" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="72" width="28" height="68" rx="6" fill="#ffe66d" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="90" r="7" fill="#a8e6ff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="110" r="2.5" fill="#3b2f4a"/>
+  <rect x="24" y="122" width="8" height="12" rx="3" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 142 A22 22 0 0 1 118 142 Z" fill="#2f3542" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="146" r="18" fill="#4e465c" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="146" r="8" fill="#fff8e7" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

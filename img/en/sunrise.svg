@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffe4e6"/>
+  <!-- Soft dawn sky band -->
+  <path d="M 0 88 L 200 88 L 200 200 L 0 200 Z" fill="#fef3c7"/>
+  <!-- Radiating sunbeams upward -->
+  <line x1="100" y1="36" x2="100" y2="54" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="56" y1="54" x2="68" y2="66" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="144" y1="54" x2="132" y2="66" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="36" y1="92" x2="52" y2="96" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="164" y1="92" x2="148" y2="96" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Rising golden sun behind hills -->
+  <circle cx="100" cy="122" r="40" fill="#fbbf24" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="100" cy="122" r="30" fill="#fde047"/>
+  <!-- Morning clouds -->
+  <path d="M 28 66 Q 38 56 50 62 Q 60 58 64 68 L 28 68 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 136 52 Q 146 42 158 48 Q 168 46 172 56 L 136 56 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Waking birds -->
+  <path d="M 48 44 Q 54 38 58 44 Q 62 38 68 44" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 124 38 Q 128 34 132 38 Q 136 34 140 38" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Rolling green hills covering bottom half of rising sun -->
+  <path d="M 0 132 Q 52 114 106 134 Q 154 118 200 132 L 200 200 L 0 200 Z" fill="#4ade80" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 0 156 Q 68 142 124 160 Q 168 148 200 158 L 200 200 L 0 200 Z" fill="#22c55e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+</svg>

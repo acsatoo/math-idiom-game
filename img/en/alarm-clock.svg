@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff3e6"/>
+  <ellipse cx="100" cy="170" rx="56" ry="9" fill="#f0dcc8"/>
+  <!-- Top handle & hammer -->
+  <path d="M72 48 C72 26 128 26 128 48" fill="none" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="34" x2="100" y2="54" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="34" r="5" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Twin bells -->
+  <path d="M40 68 C32 50 48 34 66 42 C74 46 78 56 72 64 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 68 C168 50 152 34 134 42 C126 46 122 56 128 64 Z" fill="#ffd166" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ringing motion lines -->
+  <path d="M26 52 Q22 40 32 32" fill="none" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M18 56 Q12 40 24 26" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M174 52 Q178 40 168 32" fill="none" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M182 56 Q188 40 176 26" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <!-- Feet -->
+  <path d="M64 148 L52 166" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 148 L52 166" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <path d="M136 148 L148 166" stroke="#3b2f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M136 148 L148 166" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <!-- Outer body -->
+  <circle cx="100" cy="108" r="54" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dial face -->
+  <circle cx="100" cy="108" r="42" fill="#fffdf7" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 12 Tick marks (no numbers) -->
+  <line x1="100" y1="72" x2="100" y2="79" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="137" x2="100" y2="144" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="64" y1="108" x2="71" y2="108" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="129" y1="108" x2="136" y2="108" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="77" r="2.2" fill="#3b2f4a"/>
+  <circle cx="131" cy="90" r="2.2" fill="#3b2f4a"/>
+  <circle cx="131" cy="126" r="2.2" fill="#3b2f4a"/>
+  <circle cx="118" cy="139" r="2.2" fill="#3b2f4a"/>
+  <circle cx="82" cy="139" r="2.2" fill="#3b2f4a"/>
+  <circle cx="69" cy="126" r="2.2" fill="#3b2f4a"/>
+  <circle cx="69" cy="90" r="2.2" fill="#3b2f4a"/>
+  <circle cx="82" cy="77" r="2.2" fill="#3b2f4a"/>
+  <!-- Hands -->
+  <line x1="100" y1="108" x2="84" y2="92" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="100" y1="108" x2="122" y2="88" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="100" cy="108" r="4.5" fill="#3b2f4a"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#fff8e6"/>
+  <ellipse cx="100" cy="182" rx="52" ry="8" fill="#f0e1bf"/>
+  <circle cx="34" cy="40" r="4" fill="#4ecdc4"/>
+  <circle cx="168" cy="44" r="4" fill="#ff8fab"/>
+  <!-- Ears -->
+  <circle cx="40" cy="108" r="12" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <circle cx="160" cy="108" r="12" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Cute head close-up -->
+  <circle cx="100" cy="108" r="58" fill="#ffcdb2" stroke="#3b2f4a" stroke-width="4"/>
+  <!-- Hair bangs parted above eyebrows -->
+  <path d="M42 96 C40 54, 72 36, 100 36 C128 36, 160 54, 158 96 C144 74, 122 64, 100 66 C78 64, 56 74, 42 96 Z" fill="#5c3d2e" stroke="#3b2f4a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Big expressive eyes -->
+  <ellipse cx="76" cy="106" rx="10" ry="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <ellipse cx="124" cy="106" rx="10" ry="12" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5"/>
+  <circle cx="76" cy="107" r="5.5" fill="#3b2f4a"/>
+  <circle cx="124" cy="107" r="5.5" fill="#3b2f4a"/>
+  <circle cx="78" cy="104" r="2" fill="#ffffff"/>
+  <circle cx="126" cy="104" r="2" fill="#ffffff"/>
+  <!-- Prominent thick arched eyebrows -->
+  <path d="M62 84 C70 76, 84 76, 90 83" fill="none" stroke="#5c3d2e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M110 83 C116 76, 130 76, 138 84" fill="none" stroke="#5c3d2e" stroke-width="7" stroke-linecap="round"/>
+  <!-- Cheeks, nose, smile -->
+  <ellipse cx="62" cy="126" rx="9" ry="5.5" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="138" cy="126" rx="9" ry="5.5" fill="#ff8fab" opacity="0.7"/>
+  <path d="M97 120 C100 123, 103 123, 105 120" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 136 C92 145, 108 145, 116 136" fill="none" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Highlight oval around right eyebrow -->
+  <ellipse cx="124" cy="80" rx="24" ry="14" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <ellipse cx="124" cy="80" rx="24" ry="14" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Bold arrow pointing to the eyebrow -->
+  <path d="M174 50 L152 66 L147 60 L140 76 L158 74 L154 68 L176 52 Z" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

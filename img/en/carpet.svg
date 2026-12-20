@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#f4f1ff"/>
+  <!-- Fringe tassels left & right -->
+  <path d="M24 128 L12 132 M29 120 L17 124 M34 112 L22 116 M39 104 L27 108 M44 96 L32 100" stroke="#e2c799" stroke-width="4" stroke-linecap="round"/>
+  <path d="M156 104 L168 100 M161 96 L173 92 M166 88 L178 84 M171 80 L183 76 M176 72 L188 68" stroke="#e2c799" stroke-width="4" stroke-linecap="round"/>
+  <!-- Shadow under angled rug -->
+  <polygon points="28,142 126,158 182,78 84,62" fill="#dcd3f7"/>
+  <!-- Main angled carpet -->
+  <polygon points="24,132 122,152 178,72 80,52" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream border -->
+  <polygon points="40,124 116,140 162,78 86,62" fill="#fff3cd" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Teal inner field -->
+  <polygon points="50,119 112,132 152,82 90,69" fill="#4ecdc4" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center sunny diamond medallion -->
+  <polygon points="101,84 122,102 101,118 80,100" fill="#ffd166" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="101" cy="101" r="6" fill="#ff6b6b" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rolled edge peek on top-left corner or corner detail dots -->
+  <circle cx="64" cy="113" r="3" fill="#fff3cd"/>
+  <circle cx="138" cy="87" r="3" fill="#fff3cd"/>
+</svg>

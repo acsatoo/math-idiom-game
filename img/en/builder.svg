@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#e0f2fe"/>
+  <!-- Shirt & high-vis safety vest -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#2563eb" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 134 L 88 134 L 88 184 L 54 184 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 134 L 112 134 L 112 184 L 146 184 Z" fill="#f97316" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="58" y1="162" x2="86" y2="162" stroke="#fde047" stroke-width="6"/>
+  <line x1="114" y1="162" x2="142" y2="162" stroke="#fde047" stroke-width="6"/>
+  <!-- Head & friendly face -->
+  <circle cx="68" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="99" r="7.5" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="33" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <ellipse cx="121" cy="107" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="87" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="113" cy="96" r="4.5" fill="#3b2f4a"/>
+  <circle cx="85.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <circle cx="111.5" cy="94.5" r="1.6" fill="#ffffff"/>
+  <path d="M 88 107 Q 100 120 112 107 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Yellow hard hat -->
+  <path d="M 64 76 Q 66 40 100 40 Q 134 40 136 76 Z" fill="#facc15" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="92" y="38" width="16" height="24" rx="5" fill="#fde047" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 56 76 Q 100 84 144 76 Q 144 68 136 68 L 64 68 Q 56 68 56 76 Z" fill="#eab308" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hammer held in left hand -->
+  <line x1="36" y1="172" x2="46" y2="118" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+  <line x1="36" y1="172" x2="46" y2="118" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 112 L 62 118 L 66 108 L 32 102 Z" fill="#94a3b8" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stack of red bricks on right -->
+  <rect x="144" y="158" width="38" height="18" rx="3" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="140" width="34" height="18" rx="3" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="28" fill="#ffedd5"/>
+  <!-- Sweater vest & shirt -->
+  <path d="M 52 184 Q 56 128 100 128 Q 144 128 148 184 Z" fill="#16a34a" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 80 128 L 100 154 L 120 128 Z" fill="#ffffff" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bow tie -->
+  <polygon points="100,136 86,129 86,143" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="100,136 114,129 114,143" fill="#ef4444" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="136" r="4" fill="#dc2626" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head & ears -->
+  <circle cx="64" cy="94" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="136" cy="94" r="8" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="90" r="35" fill="#ffd5b8" stroke="#3b2f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute bald head shine + side silver hair tufts -->
+  <path d="M 88 64 Q 98 60 108 63" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 64 88 Q 58 70 72 68 Q 74 78 68 88 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 136 88 Q 142 70 128 68 Q 126 78 132 88 Z" fill="#e2e8f0" stroke="#3b2f4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bushy eyebrows -->
+  <path d="M 76 77 Q 86 73 94 78" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 106 78 Q 114 73 124 77" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <!-- Eyes & glasses -->
+  <circle cx="85" cy="90" r="4" fill="#3b2f4a"/>
+  <circle cx="115" cy="90" r="4" fill="#3b2f4a"/>
+  <circle cx="85" cy="90" r="10.5" fill="none" stroke="#b45309" stroke-width="3"/>
+  <circle cx="115" cy="90" r="10.5" fill="none" stroke="#b45309" stroke-width="3"/>
+  <line x1="95.5" y1="90" x2="104.5" y2="90" stroke="#b45309" stroke-width="3"/>
+  <!-- Big fluffy white mustache & smile -->
+  <ellipse cx="75" cy="100" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+  <ellipse cx="125" cy="100" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+  <path d="M 100 100 Q 86 96 78 106 Q 88 112 100 105 Q 112 112 122 106 Q 114 96 100 100 Z" fill="#f1f5f9" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 114 Q 100 120 108 114" fill="none" stroke="#3b2f4a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wooden cane -->
+  <path d="M 156 184 L 156 132 Q 156 116 170 116 Q 180 116 180 128" fill="none" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 156 184 L 156 132 Q 156 116 170 116 Q 180 116 180 128" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
