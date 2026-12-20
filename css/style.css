@@ -151,6 +151,7 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 .options {
   display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr);
 }
+.options.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .opt {
   min-height: 96px; padding: 12px; border-radius: 22px;
   background: #fff; font-size: 2.4rem; font-weight: 900;
@@ -161,7 +162,28 @@ main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 .opt.idiom { font-size: 2rem; padding: 16px 10px 12px; line-height: 1.5; }
 .opt.meaning-opt { font-size: 1.2rem; font-weight: 700; line-height: 1.4; padding: 14px 16px; }
 .opt.en-word { font-size: 2rem; font-weight: 800; letter-spacing: 0.5px; }
+.opt.en-letter { font-size: 2.3rem; font-weight: 900; min-height: 82px; }
 .en-ans { font-size: 1.45rem; font-weight: 900; }
+
+/* 英文拼字填空 */
+.spell-word {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 6px; margin-top: 16px;
+}
+.spell-ch {
+  min-width: 38px; height: 48px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.85rem; font-weight: 900; border-radius: 12px;
+  background: #f4f1fa; border: 2px solid #e1d8f2;
+}
+.spell-ch.blank { background: #fff; border: 3px dashed var(--orange); color: var(--orange); }
+.spell-ch.blank.active {
+  background: #fff4d6; border-style: solid; box-shadow: 0 0 0 4px rgba(255, 179, 92, 0.35);
+  animation: pop .6s infinite alternate;
+}
+.spell-ch.filled { background: #dcffe9; border: 3px solid var(--green); color: var(--ink); }
+.spell-ch.missed { background: #ffe1e1; border: 3px solid var(--red); color: #b83232; }
+.spell-space { width: 14px; }
 .opt.correct { background: #dcffe9; border-color: var(--green); animation: pop .35s; }
 .opt.wrong { background: #ffe1e1; border-color: var(--red); animation: shake .35s; }
 .opt:disabled { cursor: default; }
@@ -288,6 +310,8 @@ rt { font-size: 0.52em; font-weight: 800; color: #5a4575; letter-spacing: 0; lin
   .opt.idiom { font-size: 1.5rem; }
   .opt.meaning-opt { font-size: 1.1rem; min-height: 68px; }
   .opt.en-word { font-size: 1.55rem; }
+  .opt.en-letter { font-size: 2rem; min-height: 72px; }
+  .spell-ch { min-width: 30px; height: 40px; font-size: 1.45rem; }
   .idiom-line .ch { width: 74px; height: 96px; font-size: 2.3rem; }
   .mascot .owl { font-size: 3rem; }
   .mascot .bubble { font-size: 1.05rem; }

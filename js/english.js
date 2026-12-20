@@ -154,5 +154,212 @@
     show();
   }
 
+  /* ==================== Complete the Word (1–3 missing letters) ==================== */
+  function startEnSpell() {
+    const isG3 = App.state.level === 'g3';
+    const all = isG3 ? (window.ENGLISH_G3 || []) : (window.ENGLISH_K || []);
+    const imgDir = isG3 ? 'img/en-g3' : 'img/en';
+    const questions = sample(all, Math.min(ROUND, all.length));
+    let idx = 0, correct = 0, timeoutId = null;
+    const wrong = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), $body],
+      { title: isG3 ? '🎒 English｜Complete the Word' : '🧸 English｜Complete the Word' });
+    App.onCleanup(() => clearTimeout(timeoutId));
+
+    function updateHud() {
+      $progress.textContent = `📝 Question ${Math.min(idx + 1, questions.length)} / ${questions.length}`;
+      $score.textContent = `⭐ Score: ${correct}`;
+    }
+
+    function pickBlanks(word) {
+      const letterIdx = [];
+      for (let i = 0; i < word.length; i++) {
+        if (/[a-z]/i.test(word[i])) letterIdx.push(i);
+      }
+      const len = letterIdx.length;
+      let count = 1;
+      if (len >= 8) count = isG3 ? (Math.random() < 0.65 ? 3 : 2) : 2;
+      else if (len >= 5) count = isG3 ? 2 : (Math.random() < 0.5 ? 2 : 1);
+      count = Math.min(count, Math.max(1, len - 1));
+      return sample(letterIdx, count).sort((a, b) => a - b);
+    }
+
+    function makeLetterChoices(needed) {
+      const set = new Set(needed);
+      const pool = shuffle([...'aeiourstlnchdmpbgfwyvkxzjq']);
+      for (const ch of pool) {
+        if (set.size >= 6) break;
+        set.add(ch);
+      }
+      return shuffle([...set]);
+    }
+
+    function show() {
+      clearTimeout(timeoutId);
+      if (idx >= questions.length) return finish();
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+
+      const item = questions[idx];
+      const word = item.w.toLowerCase();
+      const blanks = pickBlanks(word);
+      const blankSet = new Set(blanks);
+      const neededLetters = blanks.map(i => word[i]);
+      const choices = makeLetterChoices(neededLetters);
+
+      let cursor = 0;
+      const tileMap = new Map();
+      const tiles = [...word].map((ch, i) => {
+        if (ch === ' ') return el('span', { class: 'spell-space' });
+        if (blankSet.has(i)) {
+          const t = el('span', { class: 'spell-ch blank' + (i === blanks[0] ? ' active' : '') }, '_');
+          tileMap.set(i, t);
+          return t;
+        }
+        return el('span', { class: 'spell-ch' }, ch);
+      });
+
+      $body.appendChild(el('div', { class: 'question-card' },
+        window.speechSynthesis ? el('button', {
+          class: 'speak-btn', 'aria-label': 'Listen',
+          onclick: () => App.speakEn(item.w)
+        }, '🔊') : null,
+        el('div', { class: 'prompt' }, `${item.cat} · Tap the missing letter${blanks.length > 1 ? 's' : ''}!`),
+        el('img', {
+          class: 'illus en-illus',
+          src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+          alt: 'Illustration'
+        }),
+        el('div', { class: 'spell-word' }, tiles)));
+
+      const $opts = el('div', { class: 'options cols-3' });
+
+      function endQuestion(isRight) {
+        $opts.dataset.locked = '1';
+        [...$opts.children].forEach(b => (b.disabled = true));
+        if (isRight) {
+          correct++;
+          App.confetti(25);
+        } else {
+          wrong.push(item);
+          // Reveal remaining blanks
+          for (let k = cursor; k < blanks.length; k++) {
+            const pos = blanks[k];
+            const t = tileMap.get(pos);
+            t.className = 'spell-ch missed';
+            t.textContent = word[pos];
+          }
+        }
+        updateHud();
+        App.sfx(isRight ? 'good' : 'bad');
+        App.speakEn(item.w);
+
+        const goNext = () => { idx++; show(); };
+        $body.appendChild(el('div', { class: 'feedback ' + (isRight ? 'good' : 'bad') },
+          isRight ? '🎉 Great job!' : 'Correct answer:',
+          el('span', { class: 'en-ans' }, ` ${item.w}`),
+          item.def ? el('span', { class: 'meaning' }, item.def) : null,
+          el('div', { style: 'margin-top:12px' },
+            el('button', { class: 'pill-btn on', onclick: goNext }, 'Next ▶'))));
+        timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
+      }
+
+      choices.forEach(letter => {
+        const btn = el('button', { class: 'opt en-letter' }, letter);
+        btn.addEventListener('click', () => {
+          if ($opts.dataset.locked) return;
+          const targetPos = blanks[cursor];
+          const expected = word[targetPos];
+          if (letter === expected) {
+            const t = tileMap.get(targetPos);
+            t.className = 'spell-ch filled';
+            t.textContent = letter;
+            cursor++;
+            if (cursor < blanks.length) {
+              App.sfx('flip');
+              tileMap.get(blanks[cursor]).classList.add('active');
+            } else {
+              btn.classList.add('correct');
+              endQuestion(true);
+            }
+          } else {
+            btn.classList.add('wrong');
+            const rightBtn = [...$opts.children].find(b => b.textContent === expected);
+            if (rightBtn) rightBtn.classList.add('correct');
+            endQuestion(false);
+          }
+        });
+        $opts.appendChild(btn);
+      });
+      $body.appendChild($opts);
+    }
+
+    function buildWrongModal() {
+      const list = el('div', { class: 'review-list' },
+        wrong.map(item =>
+          el('div', { class: 'review-item review-en-row' },
+            el('img', {
+              class: 'review-thumb',
+              src: `${imgDir}/${item.img}.svg?v=${IMG_VER}`,
+              alt: item.w
+            }),
+            el('div', { class: 'review-en-info' },
+              el('div', { class: 'review-word' }, item.w),
+              el('div', { class: 'review-meaning' }, item.def || item.cat)
+            ),
+            window.speechSynthesis ? el('button', {
+              class: 'review-speak', 'aria-label': 'Listen',
+              onclick: () => App.speakEn(item.w)
+            }, '🔊') : null
+          )
+        )
+      );
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+          el('h3', { class: 'modal-title' }, `🦉 Words to Review (${wrong.length})`),
+          list,
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: () => { backdrop.hidden = true; }
+          }, '👍 Got it!')
+        )
+      );
+      backdrop.addEventListener('click', () => { backdrop.hidden = true; });
+      return backdrop;
+    }
+
+    function finish() {
+      const c = cheerEn(correct / questions.length);
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        modal = buildWrongModal();
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', {
+            class: 'pill-btn on',
+            onclick: () => { modal.hidden = false; }
+          }, `📖 Review ${wrong.length} missed words`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji,
+        title: c.title,
+        score: `Score: ${correct} / ${questions.length}`,
+        retry: startEnSpell,
+        retryLabel: '🔁 Play Again',
+        menuLabel: '🎮 Other Games',
+        extra, modal
+      });
+    }
+
+    show();
+  }
+
   App.games.enPicture = { start: startEnPicture };
+  App.games.enSpell = { start: startEnSpell };
 })();
