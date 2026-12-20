@@ -589,14 +589,16 @@
 
       opts.forEach((val, idx) => {
         let fx = 0, fy = 0, placed = false;
-        // 優先找離蛇頭至少 3 格遠的空位，避免一換題就誤撞
-        for (let tries = 0; tries < 120; tries++) {
+        // 避開蛇目前的行進直線（整排或整列）且離蛇頭至少 3 格遠，避免一換題就誤撞
+        for (let tries = 0; tries < 200; tries++) {
           const cx = rand(0, COLS - 1);
           const cy = rand(0, ROWS - 1);
           const key = `${cx},${cy}`;
           if (occupied.has(key)) continue;
+          const onTravelLine = (dir.x !== 0 && cy === head.y) || (dir.y !== 0 && cx === head.x);
+          if (onTravelLine) continue;
           const dist = Math.abs(cx - head.x) + Math.abs(cy - head.y);
-          if (tries < 90 && dist < 3) continue;
+          if (tries < 140 && dist < 3) continue;
           fx = cx; fy = cy; placed = true;
           occupied.add(key);
           break;
