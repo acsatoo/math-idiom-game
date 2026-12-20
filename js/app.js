@@ -645,22 +645,22 @@
           ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
           : null
       ),
-      el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (Age 7)' : '🔤 English (Age 8)')),
+      el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (中班基礎)' : '🔤 English (Age 8)')),
       el('div', { class: 'menu-grid' },
         level === 'k'
           ? card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '1000 Illustrated Words')
           : (level === 'g12'
-            ? card('enPicture7', 'c-blue', '🖼️', 'Look & Choose', '750 Grade-1 Illustrated Words')
+            ? card('enPicture7', 'c-blue', '🖼️', 'Look & Choose', '750 Easy Everyday Words')
             : card('enPicture8', 'c-blue', '🖼️', 'Look & Choose', '500 Age-8 Words + Definitions')),
         level === 'k'
           ? card('enSpell', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–2 missing letters')
           : (level === 'g12'
-            ? card('enSpell7', 'c-purple', '✍️', 'Complete the Word', '750 Words · 1–2 missing letters')
+            ? card('enSpell7', 'c-purple', '✍️', 'Complete the Word', '750 Easy Words · 1 missing letter')
             : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters')),
         level === 'k'
           ? card('enSentence', 'c-green', '💬', 'Fill in the Blank', 'Choose the right word for the sentence')
           : (level === 'g12'
-            ? card('enSentence7', 'c-green', '💬', 'Fill in the Blank', 'Grade-1 Sentence Challenge')
+            ? card('enSentence7', 'c-green', '💬', 'Fill in the Blank', 'Simple Everyday Sentences')
             : card('enSentence8', 'c-green', '💬', 'Fill in the Blank', 'Age-8 Sentence Challenge'))
       ),
       level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,

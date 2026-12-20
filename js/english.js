@@ -5,7 +5,7 @@
   const IMG_VER = '20';
 
   function getDeck(tier) {
-    if (tier === 'age7') return { all: window.ENGLISH_AGE7 || [], imgDir: 'img/en', badge: '👧 English (Age 7)', harder: false };
+    if (tier === 'age7') return { all: window.ENGLISH_AGE7 || [], imgDir: 'img/en', badge: '👧 English (Easy)', harder: false };
     if (tier === 'age8') return { all: window.ENGLISH_AGE8 || [], imgDir: 'img/en-age8', badge: '🎒 English (Age 8)', harder: true };
     if (tier === 'age10') return { all: window.ENGLISH_G3 || [], imgDir: 'img/en-g3', badge: '🔥 English (Age 10)', harder: true };
     return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
@@ -206,8 +206,10 @@
       }
       const len = letterIdx.length;
       let count = 1;
-      if (len >= 8) count = isG3 ? (Math.random() < 0.65 ? 3 : 2) : 2;
-      else if (len >= 5) count = isG3 ? 2 : (Math.random() < 0.5 ? 2 : 1);
+      if (t !== 'age7') {
+        if (len >= 8) count = isG3 ? (Math.random() < 0.65 ? 3 : 2) : 2;
+        else if (len >= 5) count = isG3 ? 2 : (Math.random() < 0.5 ? 2 : 1);
+      }
       count = Math.min(count, Math.max(1, len - 1));
       return sample(letterIdx, count).sort((a, b) => a - b);
     }
@@ -396,7 +398,8 @@
   /* ==================== English Fill in the Blank (Sentences) ==================== */
   function startEnSentence(tier) {
     const t = tier || (App.state.level === 'g3' ? 'age10' : (App.state.level === 'g12' ? 'age7' : 'k'));
-    const bank = (window.EN_SENTENCES && window.EN_SENTENCES[t]) || (window.EN_SENTENCES && window.EN_SENTENCES.k) || [];
+    const sentKey = t === 'age7' ? 'k' : t;
+    const bank = (window.EN_SENTENCES && window.EN_SENTENCES[sentKey]) || (window.EN_SENTENCES && window.EN_SENTENCES.k) || [];
     const { badge } = getDeck(t);
     let deck = shuffle(bank);
     let idx = 0, correct = 0, timeoutId = null;
