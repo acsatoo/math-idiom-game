@@ -9,9 +9,9 @@
     let a, b, op, ans;
     if (level === 'k') {
       if (Math.random() < 0.5) {
-        op = '+'; a = rand(0, 9); b = rand(1, 10 - a); ans = a + b;
+        op = '+'; a = rand(1, 99); b = rand(1, 100 - a); ans = a + b;
       } else {
-        op = '−'; a = rand(2, 10); b = rand(1, a); ans = a - b;
+        op = '−'; a = rand(2, 100); b = rand(1, a); ans = a - b;
       }
     } else {
       const t = rand(0, 3);
@@ -30,7 +30,7 @@
   // 產生 4 個選項（含正確答案）
   function makeOptions(answer, level) {
     const set = new Set([answer]);
-    const spread = level === 'k' ? 3 : (answer > 20 ? 10 : 4);
+    const spread = answer > 20 ? 10 : 4;
     let guard = 0;
     while (set.size < 4 && guard++ < 200) {
       const d = rand(1, spread) * (Math.random() < 0.5 ? -1 : 1);

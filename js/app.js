@@ -184,7 +184,7 @@
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
           el('span', { class: 'emoji' }, '🧸'), '幼兒園大班',
-          el('span', { class: 'sub' }, '10 以內加減・簡單成語・生活英文')),
+          el('span', { class: 'sub' }, '100 以內加減・簡單成語・生活英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🎒'), '小學三年級',
           el('span', { class: 'sub' }, '九九乘法・二位數加減・除法・150 個成語'))
