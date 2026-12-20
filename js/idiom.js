@@ -247,9 +247,11 @@
     const questions = sample(all, ROUND);
 
     runRound({
-      name: '成語意思挑戰',
+      name: '看說明猜成語',
       questions,
       retry: startMeaning,
+      speakOnDone: false,
+      delayMs: 2000,
       render(item, $body, done) {
         const others = sample(all.filter(i => i.w !== item.w), 3);
         const options = shuffle([item, ...others]);
