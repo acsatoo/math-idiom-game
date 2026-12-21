@@ -1564,21 +1564,23 @@
     const W = 600, H = 400;
     const GROUND_Y = H - 36;
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af'];
-    const MIN_SPD = level === 'k' ? 54 : (level === 'g12' ? 70 : 86);
-    const MAX_SPD = level === 'k' ? 76 : (level === 'g12' ? 96 : 116);
-    const SPAWN_INTERVAL = level === 'k' ? 1.55 : (level === 'g12' ? 1.38 : 1.22);
+    const BASE_SPD = level === 'k' ? 58 : (level === 'g12' ? 74 : 90);
+    const SPAWN_INTERVAL = level === 'k' ? 1.45 : (level === 'g12' ? 1.28 : 1.12);
 
     const battle = App.createBattle();
     const monster = battle.monster();
     let correct = 0, mistakes = 0, ended = false, paused = false;
     let target = 10, lastTarget = 0;
-    let drops = [];  // { x, y, w, h, vy, text, val, color }
-    let pops = [];   // { x, y, text, color, alpha }
-    let spawnAcc = 0, missCorrectStreak = 0;
+    let drops = [];    // { x, y, w, h, vy, phase, text, val, color }
+    let bullets = [];  // { x, y, vy }
+    let fxList = [];   // 彩蛋 / 炸彈爆炸特效粒子
+    let rings = [];    // 爆炸衝擊波 / 彩蛋光環
+    let pops = [];     // { x, y, text, color, alpha }
+    let spawnAcc = 0, missCorrectStreak = 0, muzzleUntil = 0, shakeUntil = 0, lastShotAt = 0;
     let rafId = null, lastTime = 0, endTimer = null;
 
-    // 玩家人偶位置與控制狀態
-    const player = { x: W / 2, y: GROUND_Y - 34, w: 68, h: 56, vx: 0 };
+    // ROBLOX 射手人偶
+    const player = { x: W / 2, y: GROUND_Y - 34, w: 68, h: 56 };
     const keys = { left: false, right: false };
     let pointerActive = false;
 
@@ -1595,14 +1597,24 @@
 
     const $targetNum = el('span', { class: 'catch-target-num' }, '10');
     const $targetBar = el('div', { class: 'catch-target-bar' },
-      el('span', { class: 'catch-target-label' }, '🎯 接住答案等於'),
+      el('span', { class: 'catch-target-label' }, '🎯 射擊答案等於'),
       $targetNum,
-      el('span', { class: 'catch-target-label' }, '的算式！')
+      el('span', { class: 'catch-target-label' }, '的糖果算式！')
     );
 
     const canvas = el('canvas', { class: 'catch-canvas', width: W, height: H });
     const ctx = canvas.getContext('2d');
     const $stage = el('div', { class: 'catch-stage' }, canvas);
+
+    function fireBullet() {
+      if (ended || paused) return;
+      const now = performance.now();
+      if (now - lastShotAt < 180) return;
+      lastShotAt = now;
+      muzzleUntil = now + 90;
+      bullets.push({ x: player.x + 22, y: player.y - 34, vy: -580 });
+      App.sfx('flip');
+    }
 
     function makeLRBtn(label, side) {
       const b = el('button', { class: 'catch-lr-btn' }, label);
@@ -1614,14 +1626,26 @@
       b.addEventListener('pointercancel', up);
       return b;
     }
+    const $fireBtn = el('button', { class: 'catch-lr-btn fire' }, '🔫 開火！');
+    $fireBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      $fireBtn.classList.add('pressed');
+      fireBullet();
+    });
+    const releaseFire = () => $fireBtn.classList.remove('pressed');
+    $fireBtn.addEventListener('pointerup', releaseFire);
+    $fireBtn.addEventListener('pointerleave', releaseFire);
+    $fireBtn.addEventListener('pointercancel', releaseFire);
+
     const $controls = el('div', { class: 'catch-controls' },
       makeLRBtn('⬅️ 往左', 'left'),
+      $fireBtn,
       makeLRBtn('往右 ➡️', 'right')
     );
 
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $score.textContent = `🌠 接中 ${correct} / ${battle.bossMaxHp()} 題`;
+      $score.textContent = `🔫 射中 ${correct} / ${battle.bossMaxHp()} 題`;
     }
 
     function pickTarget() {
@@ -1631,14 +1655,14 @@
       lastTarget = target;
       $targetNum.textContent = String(target);
       drops = [];
-      spawnAcc = 0.85; // 馬上掉第一顆
+      bullets = [];
+      spawnAcc = 0.85;
       missCorrectStreak = 0;
     }
 
     function spawnDrop() {
       if (drops.length >= 5) return;
-      // 保證不要太久沒出正確算式：若連續 2 顆都不是正解，第 3 顆必出正解
-      const wantCorrect = missCorrectStreak >= 2 || Math.random() < 0.42;
+      const wantCorrect = missCorrectStreak >= 2 || Math.random() < 0.44;
       let val = target;
       if (!wantCorrect) {
         const deltas = level === 'k' ? [-4, -3, -2, -1, 1, 2, 3, 4] : [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6];
@@ -1652,20 +1676,66 @@
       const text = makeExprForValue(val, level);
       const bw = Math.max(94, text.length * 14 + 28);
       const bh = 44;
-      // 找一個不跟上方現有方塊重疊的 X 位置
-      let bx = rand(Math.ceil(bw / 2) + 12, W - Math.ceil(bw / 2) - 12);
+      let bx = rand(Math.ceil(bw / 2) + 22, W - Math.ceil(bw / 2) - 22);
       for (let t = 0; t < 15; t++) {
-        const cand = rand(Math.ceil(bw / 2) + 12, W - Math.ceil(bw / 2) - 12);
-        const clash = drops.some(d => d.y < 110 && Math.abs(d.x - cand) < (d.w + bw) / 2 + 12);
+        const cand = rand(Math.ceil(bw / 2) + 22, W - Math.ceil(bw / 2) - 22);
+        const clash = drops.some(d => d.y < 110 && Math.abs(d.x - cand) < (d.w + bw) / 2 + 26);
         if (!clash) { bx = cand; break; }
       }
+      // 掉落速度明顯分層：慢速飄落 / 中速 / 快速俯衝
+      const speedMult = [0.62, 0.95, 1.48][rand(0, 2)] * (0.9 + Math.random() * 0.2);
       drops.push({
         x: bx, y: -30, w: bw, h: bh,
-        vy: MIN_SPD + Math.random() * (MAX_SPD - MIN_SPD),
+        vy: BASE_SPD * speedMult,
         phase: Math.random() * Math.PI * 2,
         text, val,
         color: BLOCK_COLORS[rand(0, BLOCK_COLORS.length - 1)]
       });
+    }
+
+    // 🥚🌈 射中正確答案：彩蛋破殼＋彩虹星星粒子大爆發！
+    function spawnEasterEggFx(x, y) {
+      rings.push({ x, y, r: 10, maxR: 78, color: '#ffe066', alpha: 1, kind: 'egg' });
+      const eggColors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#b5179e', '#72efdd'];
+      // 兩半彩色蛋殼往左右彈飛
+      [-1, 1].forEach(side => {
+        fxList.push({
+          kind: 'shell', x: x + side * 6, y,
+          vx: side * (90 + Math.random() * 60), vy: -110 - Math.random() * 50,
+          rot: side * 0.3, vrot: side * 5, side, alpha: 1, color: '#ffe066'
+        });
+      });
+      // 24 顆彩虹星星＆方塊彩帶
+      for (let i = 0; i < 24; i++) {
+        const a = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+        const spd = 90 + Math.random() * 210;
+        fxList.push({
+          kind: i % 2 === 0 ? 'star' : 'confetti',
+          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 45,
+          r: 5 + Math.random() * 5, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 10,
+          color: eggColors[i % eggColors.length], alpha: 1
+        });
+      }
+    }
+
+    // 💣💥 射中錯誤答案：炸彈爆炸衝擊波＋火焰＋黑煙！
+    function spawnBombFx(x, y) {
+      shakeUntil = performance.now() + 360;
+      rings.push({ x, y, r: 12, maxR: 92, color: '#ff3b30', alpha: 1, kind: 'bomb' });
+      // 炸彈火球與黑煙
+      const fireColors = ['#1b2230', '#374151', '#ff3b30', '#ff7b00', '#ffe066'];
+      for (let i = 0; i < 24; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 60 + Math.random() * 210;
+        const isSmoke = i < 9;
+        fxList.push({
+          kind: isSmoke ? 'smoke' : 'spark',
+          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - (isSmoke ? 40 : 0),
+          r: isSmoke ? (12 + Math.random() * 14) : (4 + Math.random() * 6),
+          color: isSmoke ? fireColors[i % 2] : fireColors[2 + (i % 3)],
+          alpha: 1
+        });
+      }
     }
 
     function roundRect(x, y, w, h, r) {
@@ -1682,7 +1752,24 @@
       ctx.closePath();
     }
 
+    function drawStar(cx, cy, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const ang = (Math.PI * i) / 5 - Math.PI / 2;
+        const sx = cx + Math.cos(ang) * rad, sy = cy + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+    }
+
     function drawScene() {
+      const now = performance.now();
+      ctx.save();
+      if (now < shakeUntil) {
+        ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8);
+      }
+
       // 藍天草地 ROBLOX 場景
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, '#38bdf8');
@@ -1690,19 +1777,17 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, GROUND_Y);
 
-      // 可愛方塊白雲
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.fillRect(60, 42, 74, 22); ctx.fillRect(78, 30, 38, 16);
       ctx.fillRect(390, 64, 88, 24); ctx.fillRect(412, 50, 44, 18);
 
-      // 草地底邊
       ctx.fillStyle = '#22c55e';
       ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
       ctx.fillStyle = '#15803d';
       ctx.fillRect(0, GROUND_Y, W, 5);
 
-      // 天降糖果算式（兩側扭結糖果紙＋條紋糖身＋高對比數字牌）
-      const tSec = performance.now() / 1000;
+      // 天降糖果算式
+      const tSec = now / 1000;
       drops.forEach(d => {
         ctx.save();
         ctx.translate(d.x, d.y);
@@ -1710,69 +1795,41 @@
 
         const hw = d.w / 2, hh = d.h / 2;
 
-        // 左側扭結糖果紙尾
         ctx.beginPath();
-        ctx.moveTo(-hw + 2, 0);
-        ctx.lineTo(-hw - 17, -14);
-        ctx.lineTo(-hw - 13, 0);
-        ctx.lineTo(-hw - 17, 14);
+        ctx.moveTo(-hw + 2, 0); ctx.lineTo(-hw - 17, -14); ctx.lineTo(-hw - 13, 0); ctx.lineTo(-hw - 17, 14);
         ctx.closePath();
-        ctx.fillStyle = d.color;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#1b2230';
-        ctx.stroke();
+        ctx.fillStyle = d.color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
 
-        // 右側扭結糖果紙尾
         ctx.beginPath();
-        ctx.moveTo(hw - 2, 0);
-        ctx.lineTo(hw + 17, -14);
-        ctx.lineTo(hw + 13, 0);
-        ctx.lineTo(hw + 17, 14);
+        ctx.moveTo(hw - 2, 0); ctx.lineTo(hw + 17, -14); ctx.lineTo(hw + 13, 0); ctx.lineTo(hw + 17, 14);
         ctx.closePath();
-        ctx.fillStyle = d.color;
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = d.color; ctx.fill(); ctx.stroke();
 
-        // 飽滿糖果本體
         roundRect(-hw, -hh, d.w, d.h, hh);
-        ctx.fillStyle = d.color;
-        ctx.fill();
+        ctx.fillStyle = d.color; ctx.fill();
 
-        // 斜向糖果條紋（裁切在糖果內）
         ctx.save();
         roundRect(-hw, -hh, d.w, d.h, hh);
         ctx.clip();
         ctx.fillStyle = 'rgba(255,255,255,0.34)';
         for (let sx = -hw - 20; sx < hw + 20; sx += 22) {
           ctx.beginPath();
-          ctx.moveTo(sx, -hh);
-          ctx.lineTo(sx + 10, -hh);
-          ctx.lineTo(sx - 4, hh);
-          ctx.lineTo(sx - 14, hh);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(sx, -hh); ctx.lineTo(sx + 10, -hh); ctx.lineTo(sx - 4, hh); ctx.lineTo(sx - 14, hh);
+          ctx.closePath(); ctx.fill();
         }
-        // 上方糖衣亮澤反光
         ctx.fillStyle = 'rgba(255,255,255,0.45)';
         ctx.fillRect(-hw + 10, -hh + 4, d.w - 20, 6);
         ctx.restore();
 
-        // 糖果外框
         roundRect(-hw, -hh, d.w, d.h, hh);
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = '#1b2230';
-        ctx.stroke();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#1b2230'; ctx.stroke();
 
-        // 兩側打結小圓點
         ctx.fillStyle = '#fff';
         ctx.beginPath(); ctx.arc(-hw + 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
         ctx.beginPath(); ctx.arc(hw - 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        // 中央白色圓角算式標籤（超清楚易讀！）
         roundRect(-hw + 10, -hh + 7, d.w - 20, d.h - 14, 12);
-        ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
 
         ctx.fillStyle = '#1b2230';
         ctx.font = '900 21px "Noto Sans TC", sans-serif';
@@ -1783,58 +1840,135 @@
         ctx.restore();
       });
 
-      // 畫 ROBLOX 接算式小騎士（頭頂金色接物盤）
-      const cx = player.x, cy = player.y;
-      // 金色接物盤
-      roundRect(cx - 42, cy - 30, 84, 14, 6);
-      ctx.fillStyle = '#ffe066';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#1b2230';
-      ctx.stroke();
+      // 發光雷射子彈
+      bullets.forEach(b => {
+        ctx.save();
+        ctx.fillStyle = '#6ee7ff';
+        ctx.strokeStyle = '#1b2230';
+        ctx.lineWidth = 2.5;
+        roundRect(b.x - 5, b.y - 14, 10, 24, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(b.x - 2, b.y - 10, 4, 14);
+        ctx.restore();
+      });
 
-      // 黃色方塊頭
-      roundRect(cx - 17, cy - 16, 34, 24, 5);
-      ctx.fillStyle = '#f5cd30';
-      ctx.fill();
-      ctx.stroke();
+      // 彩蛋光環 / 炸彈爆炸衝擊波
+      rings.forEach(rg => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, rg.alpha);
+        if (rg.kind === 'bomb') {
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const rad = i % 2 === 0 ? rg.r : rg.r * 0.62;
+            const ang = (Math.PI * 2 * i) / 16;
+            const px = rg.x + Math.cos(ang) * rad, py = rg.y + Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(255, 120, 0, 0.45)';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ff3b30';
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = rg.color;
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // 彩蛋殼、彩虹星星、炸彈煙火粒子
+      fxList.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        if (p.kind === 'shell') {
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          ctx.arc(0, 0, 18, p.side > 0 ? -0.4 : Math.PI - 0.4, p.side > 0 ? Math.PI - 0.4 : Math.PI * 2 - 0.4);
+          ctx.closePath();
+          ctx.fillStyle = '#ffe066'; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          ctx.fillStyle = '#ff595e';
+          ctx.beginPath(); ctx.arc(p.side * 5, 2, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(p.side * 10, -4, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (p.kind === 'star') {
+          ctx.rotate(p.rot);
+          drawStar(0, 0, p.r);
+          ctx.fillStyle = p.color; ctx.fill();
+          ctx.lineWidth = 1.5; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        } else if (p.kind === 'confetti') {
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // 畫 ROBLOX 持槍神射手人偶
+      const cx = player.x, cy = player.y;
+      // 藍色身體
+      roundRect(cx - 19, cy + 6, 38, 24, 4);
+      ctx.fillStyle = '#0074bd'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+      // 黃色方塊頭＋帥氣頭帶
+      roundRect(cx - 16, cy - 18, 32, 24, 5);
+      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e03c31';
+      ctx.fillRect(cx - 16, cy - 14, 32, 6);
       // 眼睛與微笑
       ctx.fillStyle = '#1b2230';
-      ctx.beginPath(); ctx.arc(cx - 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy - 2, 5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 2; ctx.stroke();
-
-      // 藍色方塊身體與舉起雙手
-      roundRect(cx - 20, cy + 8, 40, 22, 4);
-      ctx.fillStyle = '#0074bd';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      // 舉高托盤的雙手
-      roundRect(cx - 32, cy - 16, 11, 28, 4);
+      ctx.beginPath(); ctx.arc(cx - 6, cy - 5, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 6, cy - 5, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy - 1, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 2; ctx.stroke();
+      // 左手
+      roundRect(cx - 29, cy + 7, 10, 22, 4);
+      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+      // 右手高舉 ROBLOX 能量雷射槍（朝上瞄準！）
+      roundRect(cx + 18, cy - 2, 10, 22, 4);
       ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
-      roundRect(cx + 21, cy - 16, 11, 28, 4);
-      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
-
+      // 槍身
+      roundRect(cx + 16, cy - 32, 13, 30, 4);
+      ctx.fillStyle = '#334155'; ctx.fill(); ctx.stroke();
+      roundRect(cx + 18, cy - 28, 9, 10, 2);
+      ctx.fillStyle = '#6ee7ff'; ctx.fill();
+      // 槍口火光
+      if (now < muzzleUntil) {
+        ctx.fillStyle = '#ffe066';
+        drawStar(cx + 22.5, cy - 38, 12);
+        ctx.fill();
+      }
       // 綠色雙腳
-      roundRect(cx - 17, cy + 30, 14, 14, 3);
-      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.stroke();
-      roundRect(cx + 3, cy + 30, 14, 14, 3);
+      roundRect(cx - 16, cy + 30, 13, 14, 3);
+      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+      roundRect(cx + 3, cy + 30, 13, 14, 3);
       ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.stroke();
 
       // 浮動回饋文字
       pops.forEach(p => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.font = '900 25px "Noto Sans TC", sans-serif';
+        ctx.font = '900 24px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 5;
         ctx.strokeStyle = '#1b2230';
-        ctx.strokeText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y);
+        ctx.strokeText(p.text, Math.max(95, Math.min(W - 95, p.x)), p.y);
         ctx.fillStyle = p.color;
-        ctx.fillText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y);
+        ctx.fillText(p.text, Math.max(95, Math.min(W - 95, p.x)), p.y);
         ctx.restore();
       });
+
+      ctx.restore();
 
       if (paused) {
         ctx.fillStyle = 'rgba(17, 19, 21, 0.55)';
@@ -1852,68 +1986,83 @@
       lastTime = now;
 
       if (!ended && !paused) {
-        // 鍵盤／左右按鈕移動
         const moveSpd = 380;
         if (keys.left) player.x -= moveSpd * dt;
         if (keys.right) player.x += moveSpd * dt;
-        player.x = Math.max(46, Math.min(W - 46, player.x));
+        player.x = Math.max(40, Math.min(W - 46, player.x));
 
-        // 定時生成算式
         spawnAcc += dt;
         if (spawnAcc >= SPAWN_INTERVAL) {
           spawnAcc = 0;
           spawnDrop();
         }
 
-        // 更新掉落與接取碰撞
-        const catchTop = player.y - 34;
-        const catchBot = player.y + 24;
+        // 更新掉落糖果（掉出畫面不扣分）
         for (let i = drops.length - 1; i >= 0; i--) {
-          const d = drops[i];
-          d.y += d.vy * dt;
+          drops[i].y += drops[i].vy * dt;
+          if (drops[i].y - drops[i].h / 2 > H + 12) drops.splice(i, 1);
+        }
 
-          // 沒接到直接掉出畫面 → 不扣分，繼續出算式
-          if (d.y - d.h / 2 > H + 10) {
-            drops.splice(i, 1);
-            continue;
-          }
+        // 更新子彈與碰撞檢測
+        for (let bi = bullets.length - 1; bi >= 0; bi--) {
+          const b = bullets[bi];
+          b.y += b.vy * dt;
+          if (b.y < -20) { bullets.splice(bi, 1); continue; }
 
-          // 判斷是否被接物盤接住
-          const hitX = Math.abs(d.x - player.x) < (d.w / 2 + 38);
-          const hitY = (d.y + d.h / 2 >= catchTop) && (d.y - d.h / 2 <= catchBot);
-          if (hitX && hitY) {
-            drops.splice(i, 1);
-            if (d.val === target) {
-              correct++;
-              pops.push({ x: player.x, y: player.y - 46, text: `⚔️ 答對！${d.text}=${d.val}`, color: '#ffe066', alpha: 1 });
-              battle.hitBoss();
-              App.confetti(22);
-              updateHud();
-              if (battle.isBossDead()) {
-                ended = true;
-                drops = [];
-                endTimer = setTimeout(finish, 850);
-                break;
+          let hit = false;
+          for (let di = drops.length - 1; di >= 0; di--) {
+            const d = drops[di];
+            if (Math.abs(b.x - d.x) <= d.w / 2 + 12 && Math.abs(b.y - d.y) <= d.h / 2 + 12) {
+              hit = true;
+              bullets.splice(bi, 1);
+              drops.splice(di, 1);
+
+              if (d.val === target) {
+                correct++;
+                spawnEasterEggFx(d.x, d.y);
+                pops.push({ x: d.x, y: d.y - 22, text: `🥚🌈 彩蛋！${d.text}=${d.val}`, color: '#ffe066', alpha: 1 });
+                battle.hitBoss();
+                App.confetti(28);
+                updateHud();
+                if (battle.isBossDead()) {
+                  ended = true;
+                  drops = [];
+                  endTimer = setTimeout(finish, 900);
+                } else {
+                  pickTarget();
+                }
+              } else {
+                mistakes++;
+                spawnBombFx(d.x, d.y);
+                pops.push({ x: d.x, y: d.y - 22, text: `💣💥 碰！${d.text}=${d.val}`, color: '#ff6b6b', alpha: 1 });
+                battle.hitHero();
+                updateHud();
+                if (battle.isHeroDead()) {
+                  ended = true;
+                  drops = [];
+                  endTimer = setTimeout(finish, 900);
+                }
               }
-              pickTarget();
               break;
-            } else {
-              mistakes++;
-              pops.push({ x: player.x, y: player.y - 46, text: `🔥 錯了！${d.text}=${d.val}`, color: '#ff6b6b', alpha: 1 });
-              battle.hitHero();
-              updateHud();
-              if (battle.isHeroDead()) {
-                ended = true;
-                drops = [];
-                endTimer = setTimeout(finish, 850);
-                break;
-              }
             }
           }
+          if (hit && ended) break;
         }
       }
 
-      pops.forEach(p => { p.y -= 42 * dt; p.alpha -= dt * 1.15; });
+      // 更新特效粒子與衝擊波
+      rings.forEach(rg => { rg.r += 220 * dt; rg.alpha -= dt * 2.2; });
+      rings = rings.filter(rg => rg.alpha > 0);
+
+      fxList.forEach(p => {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.kind !== 'smoke') p.vy += 260 * dt;
+        if (p.vrot) p.rot += p.vrot * dt;
+        p.alpha -= dt * (p.kind === 'smoke' ? 1.4 : 1.15);
+      });
+      fxList = fxList.filter(p => p.alpha > 0);
+
+      pops.forEach(p => { p.y -= 44 * dt; p.alpha -= dt * 1.1; });
       pops = pops.filter(p => p.alpha > 0);
 
       drawScene();
@@ -1923,14 +2072,15 @@
     function movePlayerToClientX(clientX) {
       if (ended || paused) return;
       const rect = canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * W;
-      player.x = Math.max(46, Math.min(W - 46, x));
+      const x = ((clientX - rect.left) / rect.width) * W - 20;
+      player.x = Math.max(40, Math.min(W - 46, x));
     }
 
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       pointerActive = true;
       movePlayerToClientX(e.clientX);
+      fireBullet();
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!pointerActive && e.pointerType !== 'mouse') return;
@@ -1944,6 +2094,7 @@
     function onKeyDown(e) {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); keys.left = true; }
       else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); keys.right = true; }
+      else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); fireBullet(); }
     }
     function onKeyUp(e) {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
@@ -1955,11 +2106,11 @@
     function finish() {
       const lost = battle.isHeroDead();
       const c = lost
-        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
-        : { emoji: '🏆', title: `接算式達人！打倒 LV.${monster.tier} ${monster.zh}！` };
+        ? { emoji: '💣', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `神槍手大勝利！打倒 LV.${monster.tier} ${monster.zh}！` };
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `接對 ${correct} / ${battle.bossMaxHp()} 題（接錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        score: `射中 ${correct} / ${battle.bossMaxHp()} 題（射錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
         won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
         retry: startCatchMath
       });
@@ -1975,8 +2126,8 @@
       $targetBar,
       $stage,
       $controls,
-      el('div', { class: 'ninja-tip' }, '左右滑動畫面、按方向鍵或下方按鈕控制騎士！沒接到不扣血喔！')
-    ], { title: `${App.levelTitle()}｜天降算式接接樂` });
+      el('div', { class: 'ninja-tip' }, '🔫 點擊畫面／按空白鍵／按「開火」射擊正確糖果！射中正解爆彩蛋，射錯爆炸彈！')
+    ], { title: `${App.levelTitle()}｜算式射擊大作戰` });
 
     App.onCleanup(() => {
       cancelAnimationFrame(rafId);
