@@ -950,8 +950,19 @@
       <circle cx="76" cy="46" r="2.8" fill="#14532d"/>
     </svg>`;
 
-    const items = window.IDIOMS_K || [];
-    let deck = shuffle(items);
+    const level = App.state.level;
+    const isK = level === 'k';
+    const isG3 = level === 'g3';
+    const showZhuyin = isK;
+    const optsPerRow = isK ? 3 : 4;
+    const speakCount = isG3 ? 1 : 2;
+    const speakRate = isK ? 0.78 : (isG3 ? 0.96 : 0.88);
+    // 難度分級：Ollie 用基礎；珊珊加 50 題進階；Vic 優先使用 IDIOMS_G3 進階成語
+    const kItems = window.IDIOMS_K || [];
+    const g3Items = window.IDIOMS_G3 || [];
+    const items = isK ? kItems : (isG3 ? g3Items.concat(kItems) : kItems.concat(g3Items.slice(0, 50)));
+    const initialPool = isG3 && g3Items.length ? g3Items : items;
+    let deck = shuffle(initialPool);
     let idx = 0, correct = 0, nextTimer = null, speakTimer = null, speakGen = 0;
     const wrong = [];
 
@@ -980,8 +991,8 @@
       $score.textContent = `🐸 跳過 ${correct} / ${battle.bossMaxHp()} 關`;
     }
 
-    // 播放語音 2 次（不顯示題目文字）
-    function speakTwice(text, $card, $sub) {
+    // 播放語音（Ollie/珊珊 2 次，Vic 進階 1 次，不顯示題目文字）
+    function speakPrompt(text, $card, $sub) {
       stopSpeech();
       const myGen = speakGen;
       const synth = window.speechSynthesis;
@@ -999,12 +1010,14 @@
       function sayOnce(round, onDone) {
         if (myGen !== speakGen) return;
         $card.classList.add('speaking');
-        $sub.textContent = round === 1 ? '🗣️ 正在唸第 1 次，仔細聽喔...' : '🗣️ 正在唸第 2 次，仔細聽喔...';
+        $sub.textContent = speakCount === 1
+          ? '🗣️ 正在唸題目，仔細聽喔...'
+          : (round === 1 ? '🗣️ 正在唸第 1 次，仔細聽喔...' : '🗣️ 正在唸第 2 次，仔細聽喔...');
         synth.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = zhVoice ? zhVoice.lang : 'zh-TW';
         if (zhVoice) u.voice = zhVoice;
-        u.rate = 0.78;
+        u.rate = speakRate;
         let finished = false;
         const done = () => {
           if (finished || myGen !== speakGen) return;
@@ -1019,30 +1032,81 @@
         speakTimer = setTimeout(done, 2600);
       }
 
-      sayOnce(1, () => {
-        if (myGen !== speakGen) return;
-        speakTimer = setTimeout(() => {
-          sayOnce(2, () => {
-            if (myGen !== speakGen) return;
-            $card.classList.remove('speaking');
-            $sub.textContent = '🐸 聽完了！點一片荷葉跳過去吧（點這裡可再聽 2 次）';
-          });
-        }, 550);
-      });
+      const finishMsg = speakCount === 1
+        ? '🐸 聽完了！點一片荷葉跳過去吧（點這裡可再聽 1 次）'
+        : '🐸 聽完了！點一片荷葉跳過去吧（點這裡可再聽 2 次）';
+
+      if (speakCount === 1) {
+        sayOnce(1, () => {
+          if (myGen !== speakGen) return;
+          $card.classList.remove('speaking');
+          $sub.textContent = finishMsg;
+        });
+      } else {
+        sayOnce(1, () => {
+          if (myGen !== speakGen) return;
+          speakTimer = setTimeout(() => {
+            sayOnce(2, () => {
+              if (myGen !== speakGen) return;
+              $card.classList.remove('speaking');
+              $sub.textContent = finishMsg;
+            });
+          }, 550);
+        });
+      }
     }
 
-    // 收集所有大班單字＋注音，用來產生每一步的干擾荷葉
+    // 收集題庫單字＋注音，用來產生每一步的干擾荷葉（Vic 優先挑同音／同聲母字提高難度）
     const allChars = [];
+    const byZy = new Map();
+    const byInit = new Map();
+    const seenChar = new Set();
     items.forEach(it => {
       const zys = Array.isArray(it.z) ? it.z : [];
-      [...it.w].forEach((ch, i) => allChars.push({ ch, zy: zys[i] || '' }));
+      [...it.w].forEach((ch, i) => {
+        const zy = zys[i] || '';
+        if (seenChar.has(ch)) return;
+        seenChar.add(ch);
+        const entry = { ch, zy };
+        allChars.push(entry);
+        if (zy) {
+          const baseZy = zy.replace(/[ˊˇˋ˙]/g, '');
+          if (!byZy.has(baseZy)) byZy.set(baseZy, []);
+          byZy.get(baseZy).push(entry);
+          const init = baseZy.charAt(0);
+          if (!byInit.has(init)) byInit.set(init, []);
+          byInit.get(init).push(entry);
+        }
+      });
     });
+
+    function pickDistractors(target) {
+      const need = optsPerRow - 1;
+      const usedCh = new Set([target.ch]);
+      const out = [];
+      const addFrom = (arr) => {
+        for (const cand of shuffle(arr)) {
+          if (out.length >= need) break;
+          if (!usedCh.has(cand.ch)) {
+            usedCh.add(cand.ch);
+            out.push(cand);
+          }
+        }
+      };
+      if (isG3 && target.zy) {
+        const baseZy = target.zy.replace(/[ˊˇˋ˙]/g, '');
+        if (byZy.has(baseZy)) addFrom(byZy.get(baseZy));
+        if (out.length < need && byInit.has(baseZy.charAt(0))) addFrom(byInit.get(baseZy.charAt(0)));
+      }
+      if (out.length < need) addFrom(allChars);
+      return out;
+    }
 
     function show() {
       clearTimeout(nextTimer);
       stopSpeech();
       if (battle.isHeroDead() || battle.isBossDead()) return finish();
-      if (idx >= deck.length) deck = deck.concat(shuffle(items));
+      if (idx >= deck.length) deck = deck.concat(shuffle(initialPool));
       updateHud();
       $body.innerHTML = '';
       window.scrollTo(0, 0);
@@ -1057,11 +1121,13 @@
       const $listenSub = el('div', { class: 'frog-listen-sub' }, '🗣️ 準備唸題目...');
       const $listenCard = el('button', {
         class: 'frog-listen-card',
-        onclick: () => speakTwice(item.w, $listenCard, $listenSub)
+        onclick: () => speakPrompt(item.w, $listenCard, $listenSub)
       },
         el('div', { class: 'frog-listen-ico' }, '🔊'),
         el('div', { class: 'frog-listen-text' },
-          el('div', { class: 'frog-listen-title' }, '聽語音，從下往上連跳 4 排荷葉過河！'),
+          el('div', { class: 'frog-listen-title' },
+            isK ? '聽語音，從下往上連跳 4 排荷葉過河！'
+              : (isG3 ? '無注音進階！聽 1 次語音，躲開同音陷阱跳過河！' : '無注音挑戰！聽語音，從 4×4 荷葉中跳過河！')),
           $listenSub
         )
       );
@@ -1090,26 +1156,18 @@
         $frog.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
       }
 
-      // 同時產生 4 排 × 3 片荷葉（畫面由上到下為第 4 排 → 第 3 排 → 第 2 排 → 第 1 排）
+      // 同時產生 4 排 × (3 或 4) 片荷葉（畫面由上到下為第 4 排 → 第 3 排 → 第 2 排 → 第 1 排）
       const rowNodes = [];
       for (let step = 3; step >= 0; step--) {
         const target = { ch: chars[step], zy: zys[step] || '' };
-        const usedCh = new Set([target.ch]);
-        const distractors = [];
-        for (const cand of shuffle(allChars)) {
-          if (distractors.length >= 2) break;
-          if (!usedCh.has(cand.ch)) {
-            usedCh.add(cand.ch);
-            distractors.push(cand);
-          }
-        }
+        const distractors = pickDistractors(target);
         const options = shuffle([target, ...distractors]);
-        const $row = el('div', { class: 'frog-row' });
+        const $row = el('div', { class: optsPerRow === 4 ? 'frog-row cols-4' : 'frog-row' });
 
         options.forEach((opt, colIdx) => {
           const pad = el('button', { class: 'lily-pad' },
             el('span', { class: 'pad-bg', html: LILY_PAD_SVG((step + colIdx) % 4 === 0) }),
-            el('span', { class: 'pad-label' }, rubyChar(opt.ch, opt.zy))
+            el('span', { class: 'pad-label' }, showZhuyin ? rubyChar(opt.ch, opt.zy) : opt.ch)
           );
           pad.addEventListener('click', () => {
             if (finishedRound || step !== stepIdx || pad.disabled) return;
@@ -1142,7 +1200,7 @@
                 $fb.innerHTML = '';
                 $fb.appendChild(el('div', { class: 'feedback good' },
                   '🐸 成功跳過 4 排荷葉上岸了！',
-                  el('span', { style: 'font-size:1.6rem' }, rubyWord(item.w, item.z)),
+                  el('span', { style: 'font-size:1.6rem' }, showZhuyin ? rubyWord(item.w, item.z) : item.w),
                   el('div', { style: 'margin-top:10px' },
                     el('button', { class: 'pill-btn on', onclick: goNext },
                       (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一條河 ▶'))
@@ -1209,8 +1267,8 @@
 
       syncRows();
       requestAnimationFrame(() => moveFrogTo($bank));
-      // 一進入題目就自動語音播放 2 次
-      speakTwice(item.w, $listenCard, $listenSub);
+      // 一進入題目就自動播放語音
+      speakPrompt(item.w, $listenCard, $listenSub);
     }
 
     function buildWrongModal() {
@@ -1218,7 +1276,7 @@
         wrong.map(item =>
           el('div', { class: 'review-item' },
             el('div', { class: 'review-head' },
-              el('span', { class: 'review-word' }, rubyWord(item.w, item.z)),
+              el('span', { class: 'review-word' }, showZhuyin ? rubyWord(item.w, item.z) : item.w),
               window.speechSynthesis ? el('button', {
                 class: 'review-speak', 'aria-label': '朗讀',
                 onclick: () => App.speak(item.w + '。' + item.m)

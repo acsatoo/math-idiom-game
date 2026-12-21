@@ -1309,6 +1309,9 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   padding: 4px 6px; border-radius: 18px;
   transition: background .2s, opacity .2s;
 }
+.frog-row.cols-4 {
+  grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
 .frog-row.row-future { opacity: 0.82; }
 .frog-row.row-active {
   background: rgba(254, 249, 195, 0.3);
@@ -1387,6 +1390,7 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 
 @media (max-width: 520px) {
   .lily-pad { min-height: 90px; font-size: 1.85rem; padding: 10px 4px 4px; }
+  .frog-row.cols-4 .lily-pad { min-height: 76px; font-size: 1.55rem; padding: 6px 2px; }
   .frog-hero { width: 58px; height: 58px; }
 }
 
