@@ -576,7 +576,7 @@ ruby {
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  margin: 0 0.22em 0 0.08em;
+  margin: 0 0.28em 0 0.08em;
   line-height: 1;
 }
 rt, rt.zy-rt {
@@ -584,12 +584,12 @@ rt, rt.zy-rt {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 0.36em;
-  font-weight: 800;
-  color: #3a4660;
+  font-size: 0.48em;
+  font-weight: 900;
+  color: #1f2a44;
   line-height: 1;
-  margin-left: 0.16em;
-  min-width: 1.25em;
+  margin-left: 0.18em;
+  min-width: 1.35em;
 }
 .zy-col {
   display: inline-flex;
@@ -626,9 +626,9 @@ rt, rt.zy-rt {
 /* 填空題 */
 .idiom-line { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .idiom-line .ch {
-  width: 108px; height: 108px; display: flex; align-items: center; justify-content: center;
+  width: 120px; height: 118px; display: flex; align-items: center; justify-content: center;
   padding: 4px;
-  font-size: 2.75rem; font-weight: 900; border-radius: 12px; background: #fff4c2;
+  font-size: 2.65rem; font-weight: 900; border-radius: 12px; background: #fff4c2;
   border: 3px solid #1b2230; box-shadow: 0 4px 0 #1b2230;
 }
 .idiom-line .ch.blank { background: #fff; border: 3px dashed var(--orange); color: var(--orange); box-shadow: none; }
@@ -1400,9 +1400,9 @@ rt, rt.zy-rt {
 }
 .lily-pad:hover:not(:disabled) { transform: translateY(-4px) scale(1.05); }
 .lily-pad:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
-.lily-pad ruby { margin: 0 0.18em 0 0; }
+.lily-pad ruby { margin: 0 0.22em 0 0; }
 .lily-pad rt, .lily-pad rt.zy-rt {
-  font-size: 0.4em; font-weight: 900; color: #0f172a;
+  font-size: 0.52em; font-weight: 900; color: #0f172a;
   line-height: 1; margin-left: 0.16em;
 }
 .lily-pad.correct .pad-bg {
