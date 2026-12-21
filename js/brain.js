@@ -216,8 +216,11 @@
     return `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
   }
 
-  // 答對後在目標框中播放「積木從四周慢慢飛入精準拼合」自動循環動畫
-  function renderAssembleAnimation($targetBox, targetCells, chosenPieces, solution) {
+  // 答對後在目標框中播放「積木從四周慢慢飛入精準拼合」自動循環動畫（最多 maxLoops 次）
+  function renderAssembleAnimation($targetBox, targetCells, chosenPieces, solution, opts = {}) {
+    const maxLoops = opts.maxLoops || 5;
+    const onProgress = opts.onProgress || (() => {});
+    const onComplete = opts.onComplete || (() => {});
     const sizePx = 106;
     const tNorm = normCells(targetCells);
     const rows = Math.max(...tNorm.map(c => c[0])) + 1;
@@ -253,6 +256,7 @@
     const gNodes = Array.from($targetBox.querySelectorAll('.geom-piece-anim'));
 
     let stopped = false;
+    let loopCount = 0;
     const timers = [];
     const staggerMs = 380;
     const slideMs = 1150;
@@ -270,6 +274,8 @@
 
     function playOnce() {
       if (stopped) return;
+      loopCount++;
+      onProgress(loopCount, maxLoops);
       resetPositions();
       // 強制重繪後再移除 resetting 開始慢速滑入
       void $targetBox.offsetWidth;
@@ -284,8 +290,16 @@
           }, 120 + idx * staggerMs);
           timers.push(t);
         });
-        const loopTimer = setTimeout(playOnce, totalCycleMs + 220);
-        timers.push(loopTimer);
+        const nextStepTimer = setTimeout(() => {
+          if (stopped) return;
+          if (loopCount >= maxLoops) {
+            stopped = true;
+            onComplete();
+          } else {
+            playOnce();
+          }
+        }, totalCycleMs + 220);
+        timers.push(nextStepTimer);
       });
     }
 
@@ -305,6 +319,7 @@
     let round = null, selected = [];
     let nextTimer = null;
     let stopAnim = null;
+    let $nextBtnEl = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -332,6 +347,13 @@
       $selBar.textContent = `已選：${selected.length} / ${round ? round.need : 2} 塊（再點一次可取消）`;
     }
 
+    function clearNextBtn() {
+      if ($nextBtnEl && $nextBtnEl.parentNode) {
+        $nextBtnEl.parentNode.removeChild($nextBtnEl);
+      }
+      $nextBtnEl = null;
+    }
+
     function clearAnim() {
       if (stopAnim) {
         stopAnim();
@@ -342,6 +364,7 @@
     function spawnRound() {
       if (ended) return;
       clearAnim();
+      clearNextBtn();
       locked = false;
       $fb.innerHTML = '';
       round = generateGeomRound(level);
@@ -388,27 +411,40 @@
       if (solution) {
         correct++;
         selected.forEach(f => f.el.classList.add('snap-win'));
-        // 在目標框循環播放積木慢速飛入拼合動畫！
-        clearAnim();
-        stopAnim = renderAssembleAnimation($targetBox, round.target.cells, selected, solution);
         battle.hitBoss();
         App.confetti(26);
         updateHud();
-        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 喀嚓！完美拼出目標形狀！（動畫循環播放中）'));
+        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 喀嚓！完美拼出目標形狀！'));
 
-        if (battle.isBossDead()) {
-          ended = true;
-          const $doneBtn = el('button', { class: 'btn btn-yellow geom-next-btn' }, '🏆 看結算');
-          $doneBtn.addEventListener('click', () => {
-            clearAnim();
-            finish();
-          });
-          $fb.appendChild($doneBtn);
-        } else {
-          const $nextBtn = el('button', { class: 'btn btn-green geom-next-btn' }, '➡️ 下一題');
-          $nextBtn.addEventListener('click', spawnRound);
-          $fb.appendChild($nextBtn);
-        }
+        const isWin = battle.isBossDead();
+        if (isWin) ended = true;
+
+        const goAdvance = () => {
+          clearAnim();
+          clearNextBtn();
+          if (isWin) finish();
+          else spawnRound();
+        };
+
+        const $sub = el('span', { class: 'geom-next-sub' }, '動畫 1 / 5');
+        $nextBtnEl = el('button', {
+          class: isWin ? 'geom-next-btn finish-mode' : 'geom-next-btn'
+        },
+          el('span', {}, isWin ? '🏆 看結算' : '下一題 ➡️'),
+          $sub
+        );
+        $nextBtnEl.addEventListener('click', goAdvance);
+        $topCard.insertBefore($nextBtnEl, $targetBox);
+
+        // 在目標框循環播放積木慢速飛入拼合動畫，播放 5 次後自動前進
+        clearAnim();
+        stopAnim = renderAssembleAnimation($targetBox, round.target.cells, selected, solution, {
+          maxLoops: 5,
+          onProgress: (cur, max) => {
+            $sub.textContent = `動畫 ${cur} / ${max}`;
+          },
+          onComplete: goAdvance
+        });
       } else {
         mistakes++;
         selected.forEach(f => f.el.classList.add('wrong-pop'));

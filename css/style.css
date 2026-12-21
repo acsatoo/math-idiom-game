@@ -1521,7 +1521,36 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   transition: none !important;
 }
 .geom-next-btn {
-  display: block; margin: 12px auto 0; min-width: 180px;
+  flex-shrink: 0;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 108px; padding: 10px 14px;
+  border-radius: 16px; border: 3px solid #1b2230;
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  color: #fff; font-weight: 900; font-size: 1.05rem;
+  text-shadow: 0 2px 0 rgba(27,34,48,0.45);
+  box-shadow: 0 5px 0 #1b2230, inset 0 2px 0 rgba(255,255,255,0.45);
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .12s, box-shadow .12s, filter .12s;
+  animation: geomNextPop .35s cubic-bezier(.22,1.35,.36,1);
+}
+.geom-next-btn.finish-mode {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #1b2230; text-shadow: none;
+}
+.geom-next-btn:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 7px 0 #1b2230, inset 0 2px 0 rgba(255,255,255,0.55); }
+.geom-next-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; }
+.geom-next-sub {
+  font-size: 0.72rem; font-weight: 800; opacity: 0.92;
+  background: rgba(27,34,48,0.22); padding: 1px 7px; border-radius: 999px;
+}
+@keyframes geomNextPop {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 520px) {
+  .geom-top-card { flex-wrap: wrap; }
+  .geom-top-info { flex-basis: 100%; }
+  .geom-next-btn { flex: 1; }
 }
 
 .geom-arena {
