@@ -1285,7 +1285,7 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .frog-river {
   position: relative; overflow: hidden;
   border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
-  padding: 12px 12px 14px;
+  padding: 0;
   background:
     radial-gradient(ellipse at 20% 25%, rgba(255,255,255,0.22) 0 18px, transparent 20px),
     radial-gradient(ellipse at 78% 45%, rgba(255,255,255,0.18) 0 22px, transparent 24px),
@@ -1293,16 +1293,30 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
     linear-gradient(180deg, #38bdf8 0%, #0ea5e9 45%, #0284c7 100%);
 }
 .frog-goal {
-  position: relative; z-index: 2; height: 50px; margin-bottom: 10px;
-  border-radius: 14px; border: 3px solid #1b2230;
-  background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 65%, #22c55e 100%);
-  box-shadow: inset 0 4px 0 rgba(255,255,255,0.45);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.05rem; font-weight: 900; color: #14532d;
+  position: relative; z-index: 2; height: 82px; width: 100%;
+  overflow: hidden;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+}
+.frog-bank-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none; z-index: 0;
+}
+.frog-sign {
+  position: relative; z-index: 2;
+  margin: 10px 0 0 12px;
+  padding: 4px 12px; border-radius: 10px;
+  background: #fde68a; border: 2.5px solid #78350f;
+  box-shadow: 0 3px 0 #78350f;
+  font-size: 0.92rem; font-weight: 900; color: #78350f;
+  white-space: nowrap;
+}
+.frog-bank .frog-sign {
+  margin: 0 0 10px 12px;
 }
 .frog-board {
   display: flex; flex-direction: column; gap: 8px;
-  position: relative; z-index: 2; margin-bottom: 10px;
+  position: relative; z-index: 2;
+  padding: 10px 12px;
 }
 .frog-row {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -1372,12 +1386,9 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 }
 
 .frog-bank {
-  position: relative; z-index: 2; height: 60px;
-  border-radius: 14px; border: 3px solid #1b2230;
-  background: linear-gradient(180deg, #86efac 0%, #4ade80 65%, #22c55e 100%);
-  box-shadow: inset 0 4px 0 rgba(255,255,255,0.4);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.92rem; font-weight: 900; color: #14532d;
+  position: relative; z-index: 2; height: 84px; width: 100%;
+  overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: flex-start;
 }
 .frog-hero {
   position: absolute; left: 0; top: 0; width: 70px; height: 70px;
