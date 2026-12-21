@@ -696,8 +696,8 @@
       ),
       el('div', { class: 'section-title' }, '🧠 腦力激盪'),
       el('div', { class: 'menu-grid' },
-        card('geomDrop', 'c-purple', '🧩', '幾何拼圖掉落挑戰', level === 'k' ? '點選 2 塊拼出目標形狀' : (level === 'g12' ? '點選 2～3 塊拼出目標形狀' : '點選 2～4 塊拼出目標形狀')),
-        card('colorDrop', 'c-pink', '🎨', '調色盤掉落挑戰', '點選 2 顆彩球調出目標顏色！')
+        card('geomDrop', 'c-purple', '🧩', '幾何拼圖挑戰', level === 'k' ? '從 8 塊中選 2 塊拼出目標形狀' : (level === 'g12' ? '從 8 塊中選 2～3 塊拼出目標形狀' : '從 8 塊中選 2～4 塊拼出目標形狀')),
+        card('colorDrop', 'c-pink', '🎨', '調色盤挑戰', '從 8 顆彩球中選 2 顆調出目標顏色！')
       ),
       el('div', { class: 'section-title' }, '🏠 生活'),
       el('div', { class: 'menu-grid' },

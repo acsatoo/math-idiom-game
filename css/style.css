@@ -1529,18 +1529,34 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
     linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
 }
 
+.geom-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background:
+    radial-gradient(rgba(255,255,255,0.2) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #1e293b 0%, #334155 100%);
+  user-select: none; -webkit-user-select: none;
+}
+.geom-grid.color-grid {
+  background:
+    radial-gradient(rgba(255,255,255,0.24) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+}
 .geom-piece {
-  position: absolute; left: 0; top: 0; width: 78px; height: 78px;
-  border-radius: 14px; border: 3px solid rgba(255,255,255,0.35);
-  background: rgba(255,255,255,0.12); padding: 4px;
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 14px; border: 3px solid rgba(255,255,255,0.38);
+  background: rgba(255,255,255,0.12); padding: 6px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; touch-action: manipulation;
-  transition: border-color .15s, background .15s, box-shadow .15s;
+  transition: transform .12s, border-color .15s, background .15s, box-shadow .15s;
 }
+.geom-piece svg { width: 100%; height: 100%; max-width: 82px; max-height: 82px; }
+.geom-piece:hover:not(:disabled) { transform: scale(1.04); }
 .geom-piece.selected {
   border-color: #ffe066; background: rgba(255, 224, 102, 0.35);
   box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.65), 0 0 18px #ffe066;
-  z-index: 4;
+  transform: scale(1.05); z-index: 4;
 }
 .geom-piece.snap-win {
   background: rgba(74, 222, 128, 0.55); border-color: #4ade80;
@@ -1568,16 +1584,18 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .mix-chip.res { box-shadow: 0 2px 0 #1b2230; }
 
 .color-ball {
-  position: absolute; left: 0; top: 0; width: 66px; height: 66px;
+  position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 96px; margin: 0 auto;
   border-radius: 50%; border: 3.5px solid #1b2230;
   box-shadow: 0 5px 0 #1b2230;
-  font-size: 1.05rem; font-weight: 900;
+  font-size: 1.2rem; font-weight: 900;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; touch-action: manipulation;
+  transition: transform .12s, box-shadow .15s;
 }
+.color-ball:hover:not(:disabled) { transform: scale(1.05); }
 .color-ball.selected {
   box-shadow: 0 0 0 5px #ffe066, 0 0 18px rgba(255, 193, 7, 0.95);
-  z-index: 4;
+  transform: scale(1.07); z-index: 4;
 }
 .color-ball.snap-win { animation: pop .45s ease; }
 .color-ball.wrong-pop { animation: shake .38s ease; }

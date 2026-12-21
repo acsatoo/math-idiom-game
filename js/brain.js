@@ -169,12 +169,13 @@
       solPieces = [a, b];
     }
 
-    // 準備干擾碎片（避免跟正解長一模一樣）
+    // 準備干擾碎片，湊滿剛好 8 張選項卡
     const solKeys = new Set(solPieces.map(cellsKey));
     const distractors = [];
     const pool = shuffle(PIECE_SHAPES);
+    const needDist = Math.max(0, 8 - solPieces.length);
     for (const sh of pool) {
-      if (distractors.length >= (level === 'k' ? 2 : 3)) break;
+      if (distractors.length >= needDist) break;
       const k = cellsKey(sh);
       if (solKeys.has(k)) continue;
       solKeys.add(k);
@@ -213,18 +214,14 @@
     const monster = battle.monster();
     let correct = 0, mistakes = 0, ended = false, locked = false;
     let round = null, selected = [];
-    let rafId = null, lastTime = 0, nextTimer = null;
-    let fallers = []; // { id, cells, color, x, y, vy, el, dead }
-
-    const ARENA_H = 310;
-    const SPEED = level === 'k' ? 28 : (level === 'g12' ? 35 : 42);
+    let nextTimer = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
     const $needBadge = el('span', { class: 'geom-need-badge' });
     const $targetBox = el('div', { class: 'geom-target-box' });
     const $selBar = el('div', { class: 'geom-sel-bar' });
-    const $arena = el('div', { class: 'geom-arena', style: `height:${ARENA_H}px` });
+    const $grid = el('div', { class: 'geom-grid' });
     const $fb = el('div');
 
     const $topCard = el('div', { class: 'geom-top-card' },
@@ -252,24 +249,16 @@
       round = generateGeomRound(level);
       selected = [];
       $targetBox.innerHTML = renderShapeSvg(round.target.cells, '#ffe066', 96);
-      $needBadge.textContent = `👇 請點擊 ${round.need} 塊拼圖`;
+      $needBadge.textContent = `👇 請從下方 8 塊中點選 ${round.need} 塊`;
       updateSelBar();
 
-      $arena.innerHTML = '';
-      const arenaW = $arena.clientWidth || 560;
-      const count = round.pieces.length;
-      const slotW = arenaW / count;
-      fallers = round.pieces.map((p, idx) => {
+      $grid.innerHTML = '';
+      round.pieces.forEach((p, idx) => {
         const node = el('button', {
           class: 'geom-piece',
-          html: renderShapeSvg(p.cells, p.color, 68)
+          html: renderShapeSvg(p.cells, p.color, 72)
         });
-        const x = Math.max(4, Math.min(arenaW - 84, idx * slotW + (slotW - 76) / 2));
-        // 錯開起始高度，讓碎片一批一批優雅飄落
-        const y = -76 - (idx % 3) * 68 - Math.floor(idx / 3) * 42;
-        const vy = SPEED * (0.82 + Math.random() * 0.36);
-        const f = { id: idx, cells: p.cells, color: p.color, x, y, vy, el: node };
-        node.style.transform = `translate(${x}px, ${y}px)`;
+        const f = { id: idx, cells: p.cells, color: p.color, el: node };
 
         node.addEventListener('click', () => {
           if (locked || ended) return;
@@ -289,8 +278,7 @@
           }
         });
 
-        $arena.appendChild(node);
-        return f;
+        $grid.appendChild(node);
       });
     }
 
@@ -335,22 +323,6 @@
       }
     }
 
-    function loop(now) {
-      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
-      lastTime = now;
-      if (!ended && !locked) {
-        for (const f of fallers) {
-          // 選中的碎片暫停下落方便比較
-          if (selected.includes(f)) continue;
-          f.y += f.vy * dt;
-          // 掉出底部就從頂端重新飄落（沒點到不扣血！）
-          if (f.y > ARENA_H + 8) f.y = -84 - rand(0, 35);
-          f.el.style.transform = `translate(${Math.round(f.x)}px, ${Math.round(f.y)}px)`;
-        }
-      }
-      rafId = requestAnimationFrame(loop);
-    }
-
     function finish() {
       const lost = battle.isHeroDead();
       const c = lost
@@ -369,17 +341,12 @@
       el('div', { class: 'hud' }, $progress, $score),
       battle.el,
       $topCard,
-      $arena,
+      $grid,
       $fb
-    ], { title: `${App.levelTitle()}｜幾何拼圖掉落挑戰` });
+    ], { title: `${App.levelTitle()}｜幾何拼圖挑戰` });
 
     spawnRound();
-    rafId = requestAnimationFrame(loop);
-
-    App.onCleanup(() => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(nextTimer);
-    });
+    App.onCleanup(() => clearTimeout(nextTimer));
   }
 
   /* ==================== 2. 調色盤掉落挑戰 ==================== */
@@ -443,30 +410,28 @@
     const level = App.state.level;
     const maxLv = level === 'k' ? 1 : (level === 'g12' ? 2 : 3);
     const pool = COLOR_MIXES.filter(m => m.lv <= maxLv);
-    const allBaseColors = [...new Set(pool.flatMap(m => [m.a, m.b]))];
+    const allBaseColors = [...new Set(COLOR_MIXES.flatMap(m => [m.a, m.b]))];
+    const tierBaseColors = [...new Set(pool.flatMap(m => [m.a, m.b]))];
 
     const battle = App.createBattle();
     const monster = battle.monster();
     let deck = shuffle(pool);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
-    const history = []; // 記錄本關所有題目與解答，結束後完整呈現！
-    let current = null, selected = [], fallers = [];
-    let rafId = null, lastTime = 0, nextTimer = null;
-
-    const ARENA_H = 300;
-    const SPEED = level === 'k' ? 32 : (level === 'g12' ? 40 : 48);
+    const history = [];
+    let current = null, selected = [];
+    let nextTimer = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
     const $targetOrb = el('div', { class: 'color-target-orb' });
     const $targetName = el('div', { class: 'color-target-name' });
     const $mixSlots = el('div', { class: 'color-mix-slots' });
-    const $arena = el('div', { class: 'geom-arena color-arena', style: `height:${ARENA_H}px` });
+    const $grid = el('div', { class: 'geom-grid color-grid' });
     const $fb = el('div');
 
     const $topCard = el('div', { class: 'geom-top-card' },
       el('div', { class: 'geom-top-info' },
-        el('div', { class: 'geom-title' }, '🎨 點選 2 顆彩球，調出目標顏色！'),
+        el('div', { class: 'geom-title' }, '🎨 從下方 8 顆彩球中點選 2 顆，調出目標顏色！'),
         $targetName,
         $mixSlots
       ),
@@ -502,23 +467,26 @@
       $targetName.append('目標顏色：', rubyWord(current.res, current.z));
       updateMixSlots();
 
-      // 準備球池：保證包含正解兩球 + 3~4 顆干擾色球
-      const distractors = shuffle(allBaseColors.filter(c => c !== current.a && c !== current.b)).slice(0, level === 'k' ? 3 : 4);
-      const ballNames = shuffle([current.a, current.b, ...distractors]);
+      // 湊滿 8 顆不重複彩球（含正解 2 顆 + 6 顆干擾色球）
+      const used = new Set([current.a, current.b]);
+      const dist = [];
+      for (const c of shuffle(tierBaseColors)) {
+        if (dist.length >= 6) break;
+        if (!used.has(c)) { used.add(c); dist.push(c); }
+      }
+      for (const c of shuffle(allBaseColors)) {
+        if (dist.length >= 6) break;
+        if (!used.has(c)) { used.add(c); dist.push(c); }
+      }
+      const ballNames = shuffle([current.a, current.b, ...dist]);
 
-      $arena.innerHTML = '';
-      const arenaW = $arena.clientWidth || 560;
-      const slotW = arenaW / ballNames.length;
-      fallers = ballNames.map((name, i) => {
+      $grid.innerHTML = '';
+      ballNames.forEach((name) => {
         const node = el('button', {
           class: 'color-ball',
           style: orbStyle(name)
         }, name);
-        const x = Math.max(6, Math.min(arenaW - 72, i * slotW + (slotW - 64) / 2));
-        const y = -68 - (i % 3) * 62 - Math.floor(i / 3) * 40;
-        const vy = SPEED * (0.8 + Math.random() * 0.42);
-        const f = { name, x, y, vy, el: node };
-        node.style.transform = `translate(${x}px, ${y}px)`;
+        const f = { name, el: node };
 
         node.addEventListener('click', () => {
           if (locked || ended) return;
@@ -536,8 +504,7 @@
           if (selected.length === 2) checkMix();
         });
 
-        $arena.appendChild(node);
-        return f;
+        $grid.appendChild(node);
       });
     }
 
@@ -586,27 +553,12 @@
       }
     }
 
-    function loop(now) {
-      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
-      lastTime = now;
-      if (!ended && !locked) {
-        for (const f of fallers) {
-          if (selected.includes(f)) continue;
-          f.y += f.vy * dt;
-          if (f.y > ARENA_H + 8) f.y = -74 - rand(0, 35);
-          f.el.style.transform = `translate(${Math.round(f.x)}px, ${Math.round(f.y)}px)`;
-        }
-      }
-      rafId = requestAnimationFrame(loop);
-    }
-
     function finish() {
       const lost = battle.isHeroDead();
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `小小調色大師！打倒 LV.${monster.tier} ${monster.zh}！` };
 
-      // 依使用者要求：每次遊戲結束後直接呈現「所有題目的調色解答」
       const answerList = el('div', { class: 'color-review-box' },
         el('div', { class: 'color-review-title' }, `📖 本關全部調色解答（共 ${history.length} 題）`),
         el('div', { class: 'color-review-grid' },
@@ -636,17 +588,12 @@
       el('div', { class: 'hud' }, $progress, $score),
       battle.el,
       $topCard,
-      $arena,
+      $grid,
       $fb
-    ], { title: `${App.levelTitle()}｜調色盤掉落挑戰` });
+    ], { title: `${App.levelTitle()}｜調色盤挑戰` });
 
     spawnRound();
-    rafId = requestAnimationFrame(loop);
-
-    App.onCleanup(() => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(nextTimer);
-    });
+    App.onCleanup(() => clearTimeout(nextTimer));
   }
 
   App.games.geomDrop = { start: startGeomDrop };
