@@ -569,29 +569,57 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
 @keyframes pop { 50% { transform: scale(1.06); } }
 @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
 
-/* 注音（台灣習慣：直式排在國字右側） */
+/* 注音（台灣教育部標準：直式排在國字右側，ˊˇˋ在末符右方，˙在首符上方） */
 ruby {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  margin: 0 0.14em;
+  margin: 0 0.22em 0 0.08em;
   line-height: 1;
 }
-rt {
+rt, rt.zy-rt {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-size: 0.42em;
+  font-size: 0.36em;
   font-weight: 800;
   color: #3a4660;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
-  margin-left: 0.1em;
+  line-height: 1;
+  margin-left: 0.16em;
+  min-width: 1.25em;
+}
+.zy-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  line-height: 1.02;
+}
+.zy-sym {
+  position: relative;
+  display: inline-block;
+  line-height: 1.02;
+  text-align: center;
+}
+.zy-tone {
+  position: absolute;
+  left: 0.88em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95em;
+  line-height: 1;
+  pointer-events: none;
+}
+.zy-dot {
+  display: block;
+  font-size: 1.05em;
+  line-height: 0.6;
+  margin-bottom: 0.12em;
+  text-align: center;
 }
 .no-zhuyin rt { display: none; }
 
@@ -1372,10 +1400,10 @@ rt {
 }
 .lily-pad:hover:not(:disabled) { transform: translateY(-4px) scale(1.05); }
 .lily-pad:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
-.lily-pad ruby { margin: 0; }
-.lily-pad rt {
-  font-size: 0.46em; font-weight: 900; color: #0f172a;
-  line-height: 0.95; margin-left: 0.1em;
+.lily-pad ruby { margin: 0 0.18em 0 0; }
+.lily-pad rt, .lily-pad rt.zy-rt {
+  font-size: 0.4em; font-weight: 900; color: #0f172a;
+  line-height: 1; margin-left: 0.16em;
 }
 .lily-pad.correct .pad-bg {
   filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 5px 0 rgba(12, 74, 110, 0.45));

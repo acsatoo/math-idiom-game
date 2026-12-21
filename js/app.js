@@ -64,7 +64,24 @@
   }
   function rubyChar(ch, zy) {
     if (!zy) return document.createTextNode(ch);
-    return el('ruby', null, ch, el('rt', null, zy));
+    const isNeutral = zy.indexOf('˙') !== -1;
+    const toneMatch = zy.match(/[ˊˇˋ]/);
+    const tone = toneMatch ? toneMatch[0] : '';
+    const base = zy.replace(/[ˊˇˋ˙]/g, '');
+    const syms = [...base];
+    const lastIdx = syms.length - 1;
+    const $col = el('span', { class: 'zy-col' },
+      syms.map((s, idx) =>
+        (tone && idx === lastIdx)
+          ? el('span', { class: 'zy-sym has-tone' }, s, el('span', { class: 'zy-tone' }, tone))
+          : el('span', { class: 'zy-sym' }, s)
+      )
+    );
+    const $rt = el('rt', { class: 'zy-rt' },
+      isNeutral ? el('span', { class: 'zy-dot' }, '˙') : null,
+      $col
+    );
+    return el('ruby', { class: 'zy-ruby' }, ch, $rt);
   }
 
   /* ---------- 語音 ---------- */
