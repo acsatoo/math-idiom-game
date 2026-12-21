@@ -1660,8 +1660,9 @@
         if (!clash) { bx = cand; break; }
       }
       drops.push({
-        x: bx, y: -26, w: bw, h: bh,
+        x: bx, y: -30, w: bw, h: bh,
         vy: MIN_SPD + Math.random() * (MAX_SPD - MIN_SPD),
+        phase: Math.random() * Math.PI * 2,
         text, val,
         color: BLOCK_COLORS[rand(0, BLOCK_COLORS.length - 1)]
       });
@@ -1700,24 +1701,86 @@
       ctx.fillStyle = '#15803d';
       ctx.fillRect(0, GROUND_Y, W, 5);
 
-      // 天降算式方塊
+      // 天降糖果算式（兩側扭結糖果紙＋條紋糖身＋高對比數字牌）
+      const tSec = performance.now() / 1000;
       drops.forEach(d => {
-        const px = d.x - d.w / 2, py = d.y - d.h / 2;
-        roundRect(px, py, d.w, d.h, 11);
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.rotate(Math.sin(tSec * 2.6 + (d.phase || 0)) * 0.06);
+
+        const hw = d.w / 2, hh = d.h / 2;
+
+        // 左側扭結糖果紙尾
+        ctx.beginPath();
+        ctx.moveTo(-hw + 2, 0);
+        ctx.lineTo(-hw - 17, -14);
+        ctx.lineTo(-hw - 13, 0);
+        ctx.lineTo(-hw - 17, 14);
+        ctx.closePath();
         ctx.fillStyle = d.color;
         ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
+
+        // 右側扭結糖果紙尾
+        ctx.beginPath();
+        ctx.moveTo(hw - 2, 0);
+        ctx.lineTo(hw + 17, -14);
+        ctx.lineTo(hw + 13, 0);
+        ctx.lineTo(hw + 17, 14);
+        ctx.closePath();
+        ctx.fillStyle = d.color;
+        ctx.fill();
+        ctx.stroke();
+
+        // 飽滿糖果本體
+        roundRect(-hw, -hh, d.w, d.h, hh);
+        ctx.fillStyle = d.color;
+        ctx.fill();
+
+        // 斜向糖果條紋（裁切在糖果內）
+        ctx.save();
+        roundRect(-hw, -hh, d.w, d.h, hh);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,0.34)';
+        for (let sx = -hw - 20; sx < hw + 20; sx += 22) {
+          ctx.beginPath();
+          ctx.moveTo(sx, -hh);
+          ctx.lineTo(sx + 10, -hh);
+          ctx.lineTo(sx - 4, hh);
+          ctx.lineTo(sx - 14, hh);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // 上方糖衣亮澤反光
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillRect(-hw + 10, -hh + 4, d.w - 20, 6);
+        ctx.restore();
+
+        // 糖果外框
+        roundRect(-hw, -hh, d.w, d.h, hh);
         ctx.lineWidth = 3.5;
         ctx.strokeStyle = '#1b2230';
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(255,255,255,0.38)';
-        ctx.fillRect(px + 6, py + 4, d.w - 12, 7);
+        // 兩側打結小圓點
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-hw + 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(hw - 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // 中央白色圓角算式標籤（超清楚易讀！）
+        roundRect(-hw + 10, -hh + 7, d.w - 20, d.h - 14, 12);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fill();
 
         ctx.fillStyle = '#1b2230';
-        ctx.font = '900 22px "Noto Sans TC", sans-serif';
+        ctx.font = '900 21px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(d.text, d.x, d.y + 1);
+        ctx.fillText(d.text, 0, 1);
+
+        ctx.restore();
       });
 
       // 畫 ROBLOX 接算式小騎士（頭頂金色接物盤）
