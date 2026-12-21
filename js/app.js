@@ -70,16 +70,39 @@
   /* ---------- 語音 ---------- */
   const synth = window.speechSynthesis;
   let zhVoice = null, enVoice = null;
+  const BAD_VOICE_RE = /grandpa|grandma|albert|fred|bad news|good news|bahh|bells|boing|bubbles|cellos|deranged|hysterical|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|reed|rocko|sandy|shelley|flo|jacques|novelty/i;
+  const EN_PREFERRED = [
+    /google us english/i,
+    /ava|zoe|allison|nicky|samantha|siri/i,
+    /aria|jenny|ana|guy/i,
+    /aaron|alex|victoria|karen|moira|tessa|daniel/i
+  ];
+  function scoreEnVoice(v) {
+    if (!v || !/^en/i.test(v.lang)) return -9999;
+    const name = v.name || '';
+    if (BAD_VOICE_RE.test(name)) return -5000;
+    let s = /en[-_]US/i.test(v.lang) ? 100 : (/en[-_](GB|AU|CA)/i.test(v.lang) ? 60 : 20);
+    if (/premium|enhanced|neural|natural/i.test(name)) s += 80;
+    for (let i = 0; i < EN_PREFERRED.length; i++) {
+      if (EN_PREFERRED[i].test(name)) { s += (60 - i * 10); break; }
+    }
+    if (v.localService) s += 5;
+    return s;
+  }
   function pickVoice() {
     if (!synth) return;
-    const voices = synth.getVoices();
+    const voices = synth.getVoices() || [];
+    const zhList = voices.filter(v => /^zh/i.test(v.lang) && !BAD_VOICE_RE.test(v.name || ''));
     zhVoice =
-      voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
-      voices.find(v => /zh[-_](HK|Hant)/i.test(v.lang)) ||
-      voices.find(v => /^zh/i.test(v.lang)) || null;
-    enVoice =
-      voices.find(v => /en[-_]US/i.test(v.lang)) ||
-      voices.find(v => /^en/i.test(v.lang)) || null;
+      zhList.find(v => /zh[-_]TW/i.test(v.lang) && /meijia|hsiao|yating|google|premium|enhanced/i.test(v.name || '')) ||
+      zhList.find(v => /zh[-_]TW/i.test(v.lang)) ||
+      zhList.find(v => /zh[-_](HK|Hant)/i.test(v.lang)) ||
+      zhList[0] || null;
+    const enCandidates = voices
+      .filter(v => /^en/i.test(v.lang))
+      .map(v => ({ v, s: scoreEnVoice(v) }))
+      .sort((a, b) => b.s - a.s);
+    enVoice = (enCandidates.length && enCandidates[0].s > -1000) ? enCandidates[0].v : null;
   }
   if (synth) {
     pickVoice();
@@ -87,6 +110,7 @@
   }
   function speak(text) {
     if (!synth) return;
+    if (!zhVoice) pickVoice();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = zhVoice ? zhVoice.lang : 'zh-TW';
@@ -96,11 +120,13 @@
   }
   function speakEn(text) {
     if (!synth) return;
+    if (!enVoice || BAD_VOICE_RE.test(enVoice.name || '')) pickVoice();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = enVoice ? enVoice.lang : 'en-US';
     if (enVoice) u.voice = enVoice;
-    u.rate = 0.82;
+    u.rate = 0.85;
+    u.pitch = 1.0;
     synth.speak(u);
   }
   function speakBtn(getText) {
