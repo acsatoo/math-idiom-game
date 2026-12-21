@@ -506,15 +506,18 @@
     let current = null, lastText = '';
     let foods = []; // [{ x, y, val, color }]
     let popFx = null; // { x, y, text, color, until }
-    let timerId = null, endTimer = null;
+    let rafId = null, endTimer = null;
+    let lastFrameTime = performance.now();
+    let stepAccum = 0;
 
-    // 固定長度 4 格的方塊蛇（不會變長）
+    // 平滑無格線蛇（吃對會變長，60fps 補間移動）
     let snake = [
       { x: 5, y: 5 },
       { x: 4, y: 5 },
       { x: 3, y: 5 },
       { x: 2, y: 5 }
     ];
+    let prevSnake = snake.map(s => ({ x: s.x, y: s.y }));
     let dir = { x: 1, y: 0 };
     let nextDir = { x: 1, y: 0 };
 
@@ -526,7 +529,8 @@
         if (ended) return;
         paused = !paused;
         $pauseBtn.textContent = paused ? '▶️ 繼續' : '⏸️ 暫停';
-        draw();
+        lastFrameTime = performance.now();
+        draw(Math.min(1, stepAccum / STEP_MS));
       }
     }, '⏸️ 暫停');
 
@@ -623,7 +627,32 @@
       ctx.closePath();
     }
 
-    function draw() {
+    function interpSeg(prev, curr, t) {
+      if (!prev) return { x: curr.x, y: curr.y };
+      const dx = curr.x - prev.x;
+      const dy = curr.y - prev.y;
+      // 穿牆換邊時直接跳到新邊，避免畫線橫跨整個畫布
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) return { x: curr.x, y: curr.y };
+      return { x: prev.x + dx * t, y: prev.y + dy * t };
+    }
+
+    function strokeSnakeSubpaths(pts) {
+      if (pts.length === 0) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x * CELL + CELL / 2, pts[0].y * CELL + CELL / 2);
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        // 若相鄰節點跨越邊界就另起一段路徑
+        if (Math.abs(p1.x - p0.x) > 1.2 || Math.abs(p1.y - p0.y) > 1.2) {
+          ctx.moveTo(p1.x * CELL + CELL / 2, p1.y * CELL + CELL / 2);
+        } else {
+          ctx.lineTo(p1.x * CELL + CELL / 2, p1.y * CELL + CELL / 2);
+        }
+      }
+      ctx.stroke();
+    }
+
+    function draw(alpha = 1) {
       // 純色平滑草地背景（無格線、無棋盤格，視覺更清爽不跳動）
       ctx.fillStyle = '#2a4d3c';
       ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
@@ -631,15 +660,15 @@
       // 畫 4 個答案方塊
       foods.forEach(f => {
         const px = f.x * CELL + 3, py = f.y * CELL + 3, sz = CELL - 6;
-        roundRect(px, py, sz, sz, 8);
+        roundRect(px, py, sz, sz, 10);
         ctx.fillStyle = f.color;
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#1b2230';
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.fillRect(px + 4, py + 3, sz - 8, 6);
+        ctx.fillStyle = 'rgba(255,255,255,0.32)';
+        ctx.fillRect(px + 5, py + 3, sz - 10, 5);
 
         ctx.fillStyle = '#1b2230';
         ctx.font = '900 21px "Noto Sans TC", sans-serif';
@@ -648,37 +677,63 @@
         ctx.fillText(String(f.val), f.x * CELL + CELL / 2, f.y * CELL + CELL / 2 + 1);
       });
 
-      // 畫方塊蛇（吃對會變長，從尾畫到頭）
-      for (let i = snake.length - 1; i >= 0; i--) {
-        const seg = snake[i];
-        const pad = i === 0 ? 2 : 4;
-        const px = seg.x * CELL + pad, py = seg.y * CELL + pad, sz = CELL - pad * 2;
-        roundRect(px, py, sz, sz, i === 0 ? 9 : 7);
-        ctx.fillStyle = i === 0 ? '#00e68a' : (i % 2 === 1 ? '#00b871' : '#009e60');
-        ctx.fill();
+      // 計算 60fps 平滑補間後的連續蛇身座標
+      const pts = snake.map((seg, i) => interpSeg(prevSnake[i], seg, alpha));
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // 外層深色輪廓
+      ctx.strokeStyle = '#1b2230';
+      ctx.lineWidth = 34;
+      strokeSnakeSubpaths(pts);
+
+      // 主體連貫翠綠蛇身（無格子接縫！）
+      ctx.strokeStyle = '#00c478';
+      ctx.lineWidth = 28;
+      strokeSnakeSubpaths(pts);
+
+      // 柔和中央背紋亮條
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 8;
+      strokeSnakeSubpaths(pts);
+      ctx.restore();
+
+      // 畫圓潤蛇頭與靈活大眼睛
+      if (pts.length > 0) {
+        const head = pts[0];
+        const cx = head.x * CELL + CELL / 2;
+        const cy = head.y * CELL + CELL / 2;
+
+        // 偶爾吐出的小紅舌頭
+        const tongueLen = 14 + Math.sin(performance.now() / 160) * 3;
+        ctx.strokeStyle = '#ff5a5f';
         ctx.lineWidth = 3;
-        ctx.strokeStyle = '#1b2230';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + dir.x * 16, cy + dir.y * 16);
+        ctx.lineTo(cx + dir.x * (16 + tongueLen * 0.55), cy + dir.y * (16 + tongueLen * 0.55));
         ctx.stroke();
 
-        if (i === 0) {
-          // 眼睛依方向朝前看
-          const cx = seg.x * CELL + CELL / 2;
-          const cy = seg.y * CELL + CELL / 2;
-          const e1x = cx + dir.x * 7 - dir.y * 8;
-          const e1y = cy + dir.y * 7 + dir.x * 8;
-          const e2x = cx + dir.x * 7 + dir.y * 8;
-          const e2y = cy + dir.y * 7 - dir.x * 8;
-          [[e1x, e1y], [e2x, e2y]].forEach(([ex, ey]) => {
-            ctx.fillStyle = '#fff';
-            ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.stroke();
-            ctx.fillStyle = '#1b2230';
-            ctx.beginPath(); ctx.arc(ex + dir.x * 2, ey + dir.y * 2, 2.6, 0, Math.PI * 2); ctx.fill();
-          });
-        } else {
-          ctx.fillStyle = 'rgba(255,255,255,0.22)';
-          ctx.fillRect(px + 9, py + 9, sz - 18, sz - 18);
-        }
+        ctx.fillStyle = '#00e68a';
+        ctx.strokeStyle = '#1b2230';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const e1x = cx + dir.x * 6 - dir.y * 8;
+        const e1y = cy + dir.y * 6 + dir.x * 8;
+        const e2x = cx + dir.x * 6 + dir.y * 8;
+        const e2y = cy + dir.y * 6 - dir.x * 8;
+        [[e1x, e1y], [e2x, e2y]].forEach(([ex, ey]) => {
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#1b2230';
+          ctx.beginPath(); ctx.arc(ex + dir.x * 2, ey + dir.y * 2, 2.6, 0, Math.PI * 2); ctx.fill();
+        });
       }
 
       // 吃到答案的短暫文字特效
@@ -708,6 +763,8 @@
 
     function step() {
       if (ended || paused) return;
+      // 記錄移動前的位置供 60fps 平滑補間
+      prevSnake = snake.map(s => ({ x: s.x, y: s.y }));
       dir = nextDir;
       // 穿牆環繞（不會撞牆死掉）
       const nx = (snake[0].x + dir.x + COLS) % COLS;
@@ -723,14 +780,14 @@
         if (eaten.val === current.answer) {
           correct++;
           snake.push(tail);
+          prevSnake.push({ x: tail.x, y: tail.y });
           popFx = { x: nx, y: ny, text: '⚔️ 答對！+1', color: '#ffe066', until: Date.now() + 650 };
           battle.hitBoss();
           App.confetti(20);
           updateHud();
           if (battle.isBossDead()) {
             ended = true;
-            clearInterval(timerId);
-            draw();
+            draw(1);
             endTimer = setTimeout(finish, 800);
             return;
           }
@@ -743,14 +800,29 @@
           updateHud();
           if (battle.isHeroDead()) {
             ended = true;
-            clearInterval(timerId);
-            draw();
+            draw(1);
             endTimer = setTimeout(finish, 800);
             return;
           }
         }
       }
-      draw();
+    }
+
+    function loop(now) {
+      if (ended) return;
+      const dt = Math.min(100, Math.max(0, now - lastFrameTime));
+      lastFrameTime = now;
+      if (!paused) {
+        stepAccum += dt;
+        while (stepAccum >= STEP_MS && !ended) {
+          stepAccum -= STEP_MS;
+          step();
+        }
+      }
+      if (!ended) {
+        draw(Math.min(1, stepAccum / STEP_MS));
+        rafId = requestAnimationFrame(loop);
+      }
     }
 
     function onKeyDown(e) {
@@ -793,7 +865,8 @@
     draw();
 
     window.addEventListener('keydown', onKeyDown);
-    timerId = setInterval(step, STEP_MS);
+    lastFrameTime = performance.now();
+    rafId = requestAnimationFrame(loop);
 
     App.setScreen([
       el('div', { class: 'hud' }, $progress, $score, $pauseBtn),
@@ -804,7 +877,8 @@
     ], { title: `${App.levelTitle()}｜算式貪食蛇` });
 
     App.onCleanup(() => {
-      clearInterval(timerId);
+      ended = true;
+      cancelAnimationFrame(rafId);
       clearTimeout(endTimer);
       window.removeEventListener('keydown', onKeyDown);
     });
