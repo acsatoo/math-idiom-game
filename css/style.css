@@ -1803,6 +1803,45 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   .typo-char, .typo-fix-char { min-width: 40px; height: 44px; font-size: 1.3rem; }
 }
 
+.tw-ref-box {
+  margin: 0 auto; padding: 12px 10px 14px;
+  max-width: 440px; border-radius: 16px;
+  border: 3px solid #1b2230; background: #f0f9ff;
+  box-shadow: 0 4px 0 #1b2230;
+  text-align: center;
+}
+.tw-ref-title {
+  font-size: 1.08rem; font-weight: 900; color: #1b2230; margin-bottom: 6px;
+}
+.tw-ref-legend {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 6px; font-size: 0.82rem; font-weight: 800; color: #334155;
+}
+.tw-leg-item { display: inline-flex; align-items: center; gap: 4px; }
+.tw-leg-item i {
+  display: inline-block; width: 12px; height: 12px; border-radius: 4px;
+  border: 1.5px solid #1b2230;
+}
+.tw-ref-map-wrap {
+  background: #e0f2fe; border-radius: 12px; border: 2px solid #bae6fd;
+  padding: 6px 4px; margin-bottom: 8px;
+}
+.tw-ref-svg { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; }
+.tw-ref-county { cursor: pointer; transition: filter .15s; }
+.tw-ref-county:hover { filter: brightness(1.08); }
+.tw-ref-county.active { fill: #fde047 !important; stroke-width: 2.8; }
+.tw-ref-label {
+  font-size: 13px; font-weight: 900; fill: #0f172a;
+  paint-order: stroke fill; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.tw-ref-tip {
+  padding: 8px 10px; border-radius: 10px;
+  background: #fffdf0; border: 2px solid #fde047;
+  font-size: 0.9rem; font-weight: 800; color: #1b2230; line-height: 1.45;
+  text-align: left;
+}
+
 /* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
 .clock-card { padding: 18px 14px; }
 .clock-prompt {

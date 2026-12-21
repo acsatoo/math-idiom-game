@@ -645,13 +645,119 @@
       nextTimer = setTimeout(goNext, right ? 2300 : 3800);
     }
 
+    function buildReferenceMap() {
+      const regionFill = {
+        '北部': '#93c5fd',
+        '中部': '#86efac',
+        '南部': '#fdba74',
+        '東部': '#d8b4fe'
+      };
+      // 精緻避讓標籤座標（特別拉開台北市/新北市/基隆市/新竹市/嘉義市，完全不重疊）
+      const labelPos = {
+        '基隆市': { x: 332, y: 24,  lx: 280, ly: 41 },
+        '台北市': { x: 334, y: 52,  lx: 254, ly: 50 },
+        '新北市': { x: 332, y: 80,  lx: 274, ly: 72 },
+        '桃園市': { x: 120, y: 48,  lx: 205, ly: 66 },
+        '新竹市': { x: 76,  y: 90,  lx: 169, ly: 92 },
+        '新竹縣': { x: 199, y: 112, inline: true },
+        '苗栗縣': { x: 170, y: 138, inline: true },
+        '台中市': { x: 166, y: 174, inline: true },
+        '彰化縣': { x: 46,  y: 212, lx: 102, ly: 212 },
+        '南投縣': { x: 174, y: 232, inline: true },
+        '雲林縣': { x: 38,  y: 256, lx: 86,  ly: 256 },
+        '嘉義市': { x: 34,  y: 286, lx: 101, ly: 287 },
+        '嘉義縣': { x: 130, y: 298, inline: true },
+        '台南市': { x: 32,  y: 334, lx: 84,  ly: 332 },
+        '高雄市': { x: 122, y: 368, inline: true },
+        '屏東縣': { x: 136, y: 446, inline: true },
+        '宜蘭縣': { x: 328, y: 122, lx: 274, ly: 118 },
+        '花蓮縣': { x: 238, y: 244, inline: true },
+        '台東縣': { x: 266, y: 374, lx: 202, ly: 368 }
+      };
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '-10 0 400 540');
+      svg.setAttribute('class', 'tw-ref-svg');
+
+      const $tipBox = el('div', { class: 'tw-ref-tip' }, '👆 點地圖上的任何縣市，可以看小知識喔！');
+
+      // 1. 縣市色塊
+      mapData.counties.forEach(c => {
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', c.d);
+        p.setAttribute('fill', regionFill[c.r] || '#cbd5e1');
+        p.setAttribute('stroke', '#1b2230');
+        p.setAttribute('stroke-width', '1.8');
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('class', 'tw-ref-county');
+        p.addEventListener('click', () => {
+          svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
+          p.classList.add('active');
+          $tipBox.textContent = `📍 ${c.name}（${c.r}）：${c.tip}`;
+        });
+        svg.appendChild(p);
+      });
+
+      // 2. 導引線＋圓點
+      mapData.counties.forEach(c => {
+        const lp = labelPos[c.name];
+        if (!lp || lp.inline) return;
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', lp.lx);
+        line.setAttribute('y1', lp.ly);
+        line.setAttribute('x2', lp.x);
+        line.setAttribute('y2', lp.y);
+        line.setAttribute('stroke', '#334155');
+        line.setAttribute('stroke-width', '1.5');
+        line.setAttribute('stroke-dasharray', '3,2');
+        line.setAttribute('pointer-events', 'none');
+        svg.appendChild(line);
+
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', lp.lx);
+        dot.setAttribute('cy', lp.ly);
+        dot.setAttribute('r', '2.8');
+        dot.setAttribute('fill', '#1b2230');
+        dot.setAttribute('pointer-events', 'none');
+        svg.appendChild(dot);
+      });
+
+      // 3. 清楚白邊標籤文字
+      mapData.counties.forEach(c => {
+        const lp = labelPos[c.name] || { x: c.cx, y: c.cy, inline: true };
+        const txt = document.createElementNS(svgNS, 'text');
+        txt.setAttribute('x', lp.x);
+        txt.setAttribute('y', lp.y + 4);
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('class', 'tw-ref-label');
+        txt.textContent = c.name;
+        svg.appendChild(txt);
+      });
+
+      const legend = el('div', { class: 'tw-ref-legend' },
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#93c5fd' }), '北部'),
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#86efac' }), '中部'),
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#fdba74' }), '南部'),
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#d8b4fe' }), '東部')
+      );
+
+      return el('div', { class: 'tw-ref-box' },
+        el('div', { class: 'tw-ref-title' }, '🗺️ 台灣本島 19 縣市對照圖'),
+        legend,
+        el('div', { class: 'tw-ref-map-wrap' }, svg),
+        $tipBox
+      );
+    }
+
     function finish() {
       ended = true;
       const lost = battle.isHeroDead();
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `環島小達人！打倒 LV.${monster.tier} ${monster.zh}！` };
-      let modal = null, extra = null;
+      let modal = null;
+      const extraChildren = [];
       if (wrong.length > 0) {
         const list = el('div', { class: 'review-list' },
           wrong.map(item =>
@@ -675,10 +781,15 @@
           )
         );
         modal.addEventListener('click', () => { modal.hidden = true; });
-        extra = el('div', { style: 'margin-bottom:18px' },
-          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看答錯的 ${wrong.length} 個縣市小提示`)
+        extraChildren.push(
+          el('div', { style: 'margin-bottom:14px' },
+            el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看答錯的 ${wrong.length} 個縣市小提示`)
+          )
         );
       }
+      // 無論勝負，結算畫面都附上標示清楚的完整台灣地圖
+      extraChildren.push(buildReferenceMap());
+      const extra = el('div', { style: 'margin-bottom:16px' }, ...extraChildren);
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `答對 ${correct} / ${totalNeeded} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
