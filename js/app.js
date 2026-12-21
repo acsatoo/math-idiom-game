@@ -125,24 +125,34 @@
     pickVoice();
     synth.onvoiceschanged = pickVoice;
   }
-  function speak(text) {
+  function getSpeechRate(key, fallback) {
+    try {
+      const cfg = window.Rewards && window.Rewards.getAdminConfig && window.Rewards.getAdminConfig();
+      const v = cfg && cfg.speech && Number(cfg.speech[key]);
+      if (Number.isFinite(v) && v >= 0.4 && v <= 1.5) return v;
+    } catch (e) {}
+    return fallback;
+  }
+  function speak(text, customRate) {
     if (!synth) return;
     if (!zhVoice) pickVoice();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = zhVoice ? zhVoice.lang : 'zh-TW';
     if (zhVoice) u.voice = zhVoice;
-    u.rate = state.level === 'k' ? 0.8 : 0.9;
+    u.rate = Number.isFinite(customRate)
+      ? customRate
+      : (state.level === 'k' ? getSpeechRate('zhK', 0.8) : getSpeechRate('zhOther', 0.9));
     synth.speak(u);
   }
-  function speakEn(text, rate = 0.85) {
+  function speakEn(text, customRate) {
     if (!synth) return;
     if (!enVoice || BAD_VOICE_RE.test(enVoice.name || '')) pickVoice();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = enVoice ? enVoice.lang : 'en-US';
     if (enVoice) u.voice = enVoice;
-    u.rate = rate;
+    u.rate = Number.isFinite(customRate) ? customRate : getSpeechRate('en', 0.85);
     u.pitch = 1.0;
     synth.speak(u);
   }
@@ -1126,7 +1136,7 @@
   window.App = {
     state, games: {},
     el, rand, shuffle, sample, rubyWord, rubyChar, coinIcon,
-    speak, speakEn, speakBtn, sfx, confetti, mascot, createBattle,
+    speak, speakEn, getSpeechRate, speakBtn, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,

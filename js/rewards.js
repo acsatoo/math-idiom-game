@@ -49,7 +49,16 @@
       wheel: { card: 4, coin: 3, cert: 2 },
       feverChance: 15, // 滿血過關觸發全 9 格字卡 BONUS 機率（%）
       prices: { shop: CONFIG.SHOP_PRICE, sell: CONFIG.SELL_PRICE, cert: CONFIG.CERT_PRICE },
-      limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT }
+      limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT },
+      speech: {
+        zhK: 0.80,
+        zhOther: 0.90,
+        frogK: 0.78,
+        frogG12: 0.88,
+        frogG3: 0.96,
+        en: 0.85,
+        phonics: 0.60
+      }
     };
   }
 
@@ -71,6 +80,11 @@
     PLAYERS.forEach(p => {
       const v = Number(c.limits[p]);
       c.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : CONFIG.HOURLY_LIMIT;
+    });
+    c.speech = Object.assign({}, def.speech, (raw && raw.speech) || {});
+    Object.keys(def.speech).forEach(k => {
+      const v = Number(c.speech[k]);
+      c.speech[k] = Number.isFinite(v) ? Math.max(0.4, Math.min(1.5, Math.round(v * 100) / 100)) : def.speech[k];
     });
     return c;
   }
@@ -970,12 +984,84 @@
       );
     }
 
+    function renderSpeechTab() {
+      const sp = cfg.speech || defaultAdminConfig().speech;
+      const items = [
+        { key: 'zhK',     label: '🇹🇼 中文（Ollie 大班）',        lang: 'zh', sample: '歡迎來到方塊冒險島，一起加油吧！' },
+        { key: 'zhOther', label: '🇹🇼 中文（珊珊／Vic）',          lang: 'zh', sample: '畫蛇添足，多做了不需要的事。' },
+        { key: 'frogK',   label: '🐸 青蛙過河（Ollie）',          lang: 'zh', sample: '井底之蛙' },
+        { key: 'frogG12', label: '🐸 青蛙過河（珊珊）',           lang: 'zh', sample: '畫龍點睛' },
+        { key: 'frogG3',  label: '🐸 青蛙過河（Vic）',            lang: 'zh', sample: '狐假虎威' },
+        { key: 'en',      label: '🔤 英文（一般單字／句子）',      lang: 'en', sample: 'Hello! Welcome to Block Island.' },
+        { key: 'phonics', label: '🔊 英文（自然發音配對）',        lang: 'en', sample: 'ship' }
+      ];
+      const inputs = {};
+      const rows = items.map(it => {
+        const curVal = Number(sp[it.key] != null ? sp[it.key] : defaultAdminConfig().speech[it.key]).toFixed(2);
+        const $badge = el('span', { class: 'chip', style: 'min-width:60px;text-align:center' }, `${curVal}×`);
+        const $range = el('input', {
+          type: 'range', min: '0.4', max: '1.5', step: '0.05', value: curVal,
+          style: 'flex:1;min-width:120px;accent-color:#0ea5e9;cursor:pointer'
+        });
+        $range.addEventListener('input', () => {
+          $badge.textContent = `${Number($range.value).toFixed(2)}×`;
+        });
+        inputs[it.key] = $range;
+        const $testBtn = el('button', {
+          class: 'pill-btn',
+          onclick: () => {
+            const rate = Number($range.value);
+            if (it.lang === 'en' && App.speakEn) App.speakEn(it.sample, rate);
+            else if (App.speak) App.speak(it.sample, rate);
+          }
+        }, '🔊 試聽');
+        return el('div', { class: 'admin-limit-row', style: 'align-items:center;gap:10px;flex-wrap:wrap' },
+          el('div', { style: 'min-width:210px;font-weight:900' }, it.label),
+          $range,
+          $badge,
+          $testBtn
+        );
+      });
+
+      return el('div', { class: 'admin-card' },
+        el('h3', { class: 'admin-h3' }, '🔊 各單元語音速度設定（0.40× 最慢 ～ 1.50× 最快）'),
+        el('div', { style: 'font-size:0.88rem;font-weight:700;color:#475569;margin-bottom:10px' },
+          '拉動滑桿後可先按「試聽」確認速度，最後記得點下方「儲存語速設定」同步至雲端。'),
+        el('div', { style: 'display:flex;flex-direction:column;gap:8px' }, ...rows),
+        el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
+          el('button', {
+            class: 'action-btn c-green',
+            style: 'flex:1;min-width:180px',
+            onclick: async () => {
+              cfg.speech = cfg.speech || {};
+              Object.keys(inputs).forEach(k => {
+                cfg.speech[k] = Math.max(0.4, Math.min(1.5, Math.round(Number(inputs[k].value) * 100) / 100));
+              });
+              await saveAdminConfig(cfg, `調整語速 phonics=${cfg.speech.phonics}, en=${cfg.speech.en}, zhK=${cfg.speech.zhK}`);
+              App.sfx('win');
+              notify('✅ 已儲存所有單元語速並同步至 Google Sheet！');
+            }
+          }, '💾 儲存語速設定'),
+          el('button', {
+            class: 'pill-btn',
+            onclick: async () => {
+              cfg.speech = defaultAdminConfig().speech;
+              await saveAdminConfig(cfg, '重設語速為預設值');
+              App.sfx('good');
+              notify('↺ 已恢復各單元預設語速！');
+            }
+          }, '↺ 恢復預設')
+        )
+      );
+    }
+
     function render() {
       $root.innerHTML = '';
       $root.appendChild(el('div', { class: 'admin-topbar' },
         el('div', { class: 'admin-tabs' },
           el('button', { class: 'pill-btn ' + (activeTab === 'odds' ? 'on' : ''), onclick: () => { activeTab = 'odds'; render(); } }, '🎡 獎品機率'),
           el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 遊玩次數'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'speech' ? 'on' : ''), onclick: () => { activeTab = 'speech'; render(); } }, '🔊 語速設定'),
           el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理')
         ),
         el('button', { class: 'pill-btn', onclick: refreshAllFromCloud }, '🔄 同步雲端')
@@ -987,6 +1073,7 @@
 
       if (activeTab === 'odds') $root.appendChild(renderOddsTab());
       else if (activeTab === 'limits') $root.appendChild(renderLimitsTab());
+      else if (activeTab === 'speech') $root.appendChild(renderSpeechTab());
       else $root.appendChild(renderPlayersTab());
     }
 

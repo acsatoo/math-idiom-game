@@ -580,7 +580,7 @@
     const $listenBtn = el('button', {
       class: 'pill-btn on',
       style: 'font-size:1.15rem;padding:12px 20px',
-      onclick: () => current && App.speakEn(current.w, 0.6)
+      onclick: () => current && App.speakEn(current.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6)
     }, '🔊 Listen');
 
     const $topCard = el('div', { class: 'question-card phonics-top' },
@@ -691,7 +691,7 @@
             battle.hitHero();
             updateHud();
             // 答錯時再唸一次單字幫助聽力辨認
-            App.speakEn(current.w, 0.6);
+            App.speakEn(current.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6);
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback bad' },
               `🔥 Oops! "${tile.text}" doesn't fit next — listen again! (-${battle.bossAtk()} ❤️)`));
@@ -706,7 +706,7 @@
       });
 
       // 進題自動播放一次發音
-      App.speakEn(current.w, 0.6);
+      App.speakEn(current.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6);
     }
 
     function finish() {
@@ -727,7 +727,7 @@
                     el('span', { class: 'review-word' }, item.w),
                     window.speechSynthesis ? el('button', {
                       class: 'review-speak', 'aria-label': 'Listen',
-                      onclick: () => App.speakEn(item.w, 0.6)
+                      onclick: () => App.speakEn(item.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6)
                     }, '🔊') : null
                   ),
                   el('div', { class: 'review-meaning' }, item.parts.join(' + '))

@@ -956,7 +956,11 @@
     const showZhuyin = isK;
     const optsPerRow = isK ? 3 : 4;
     const speakCount = isG3 ? 1 : 2;
-    const speakRate = isK ? 0.78 : (isG3 ? 0.96 : 0.88);
+    const speakRate = isK
+      ? (App.getSpeechRate ? App.getSpeechRate('frogK', 0.78) : 0.78)
+      : (isG3
+        ? (App.getSpeechRate ? App.getSpeechRate('frogG3', 0.96) : 0.96)
+        : (App.getSpeechRate ? App.getSpeechRate('frogG12', 0.88) : 0.88));
     // 難度分級：Ollie 用基礎；珊珊加 50 題進階；Vic 優先使用 IDIOMS_G3 進階成語
     const kItems = window.IDIOMS_K || [];
     const g3Items = window.IDIOMS_G3 || [];
