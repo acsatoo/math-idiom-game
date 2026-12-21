@@ -1488,6 +1488,199 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; background: var(--yellow); color: #1b2230;
 }
 
+/* ---------- 🧠 腦力激盪：幾何拼圖 & 調色盤 ---------- */
+.geom-top-card {
+  background: #fff; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 12px 16px; margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.geom-top-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.geom-title { font-size: 1.05rem; font-weight: 900; color: var(--ink); }
+.geom-need-badge {
+  display: inline-block; align-self: flex-start;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--yellow); border: 2.5px solid #1b2230;
+  font-size: 0.98rem; font-weight: 900;
+}
+.geom-sel-bar { font-size: 0.88rem; font-weight: 800; color: var(--muted); }
+.geom-target-box {
+  width: 106px; height: 106px; flex-shrink: 0;
+  border-radius: 14px; border: 3px solid #1b2230;
+  background: #1b2230; display: flex; align-items: center; justify-content: center;
+}
+
+.geom-arena {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background:
+    radial-gradient(rgba(255,255,255,0.2) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #1e293b 0%, #334155 100%);
+  user-select: none; -webkit-user-select: none;
+}
+.color-arena {
+  background:
+    radial-gradient(rgba(255,255,255,0.24) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+}
+.phonics-arena {
+  background:
+    radial-gradient(rgba(255,255,255,0.24) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+}
+
+.geom-piece {
+  position: absolute; left: 0; top: 0; width: 78px; height: 78px;
+  border-radius: 14px; border: 3px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.12); padding: 4px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.geom-piece.selected {
+  border-color: #ffe066; background: rgba(255, 224, 102, 0.35);
+  box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.65), 0 0 18px #ffe066;
+  z-index: 4;
+}
+.geom-piece.snap-win {
+  background: rgba(74, 222, 128, 0.55); border-color: #4ade80;
+  animation: pop .45s ease;
+}
+.geom-piece.wrong-pop {
+  background: rgba(239, 68, 68, 0.55); border-color: #ef4444;
+  animation: shake .38s ease;
+}
+
+.color-target-orb {
+  width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
+  border: 4px solid #1b2230; box-shadow: 0 5px 0 #1b2230;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem; font-weight: 900;
+}
+.color-target-name { font-size: 1.35rem; font-weight: 900; color: var(--ink); }
+.color-mix-slots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mix-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; height: 32px; padding: 0 10px; border-radius: 999px;
+  border: 2.5px solid #1b2230; font-size: 0.92rem; font-weight: 900;
+}
+.mix-chip.empty { background: #f1f5f9; border-style: dashed; color: #64748b; }
+.mix-chip.res { box-shadow: 0 2px 0 #1b2230; }
+
+.color-ball {
+  position: absolute; left: 0; top: 0; width: 66px; height: 66px;
+  border-radius: 50%; border: 3.5px solid #1b2230;
+  box-shadow: 0 5px 0 #1b2230;
+  font-size: 1.05rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: manipulation;
+}
+.color-ball.selected {
+  box-shadow: 0 0 0 5px #ffe066, 0 0 18px rgba(255, 193, 7, 0.95);
+  z-index: 4;
+}
+.color-ball.snap-win { animation: pop .45s ease; }
+.color-ball.wrong-pop { animation: shake .38s ease; }
+
+.color-review-box {
+  margin: 14px auto 18px; padding: 14px; border-radius: 14px;
+  border: 3px solid #1b2230; background: #fffdf0;
+  text-align: left;
+}
+.color-review-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 10px; text-align: center; }
+.color-review-grid { display: flex; flex-direction: column; gap: 8px; }
+.color-formula-row {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 6px 8px; border-radius: 10px; background: #fff; border: 2px solid #cbd5e1;
+  font-weight: 900;
+}
+
+/* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
+.clock-card { padding: 18px 14px; }
+.clock-prompt {
+  font-size: 1.35rem; font-weight: 900; color: var(--ink);
+  padding: 4px 44px 8px; line-height: 1.5;
+}
+.clock-wrap { display: flex; justify-content: center; margin: 8px 0; }
+.clock-svg { width: min(290px, 76vw); height: auto; touch-action: none; cursor: grab; }
+.clock-svg:active { cursor: grabbing; }
+.clock-readout {
+  font-size: 1.15rem; font-weight: 900; color: #0074bd; margin: 8px 0 10px;
+}
+.clock-adj-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+}
+
+.tw-card { padding: 14px 12px; }
+.tw-prompt {
+  font-size: 1.35rem; font-weight: 900; color: var(--ink);
+  padding: 2px 44px 8px;
+}
+.tw-target-name {
+  display: inline-block; padding: 2px 12px; border-radius: 10px;
+  background: var(--yellow); border: 2.5px solid #1b2230; margin-left: 6px;
+}
+.tw-map-wrap {
+  max-width: 440px; margin: 0 auto;
+  background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+  border: 3px solid #1b2230; border-radius: 14px; padding: 6px;
+}
+.tw-svg { display: block; width: 100%; height: auto; }
+.tw-county { cursor: pointer; transition: fill .15s, opacity .15s; }
+.tw-county:hover { filter: brightness(1.08); }
+.tw-county.tw-flash {
+  fill: #f97316 !important;
+  stroke: #fff !important;
+  stroke-width: 3.5 !important;
+  animation: twPulse .65s ease-in-out infinite alternate;
+}
+.tw-county.tw-right { fill: #22c55e !important; stroke: #14532d !important; stroke-width: 3 !important; }
+.tw-county.tw-wrong { fill: #ef4444 !important; stroke: #7f1d1d !important; stroke-width: 3 !important; }
+@keyframes twPulse {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+.tw-opts { margin-top: 12px; }
+.tw-opt { font-size: 1.55rem; min-height: 70px; }
+
+/* ---------- 🔤 English: Phonics Match ---------- */
+.phonics-top { padding: 14px; }
+.phonics-head {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin: 6px 0 12px;
+}
+.phonics-img {
+  width: 112px; height: 112px; object-fit: contain;
+  border-radius: 14px; border: 3px solid #1b2230; background: #fff; padding: 4px;
+}
+.phonics-slots {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+}
+.phonics-slot {
+  min-width: 58px; height: 46px; padding: 0 10px;
+  border-radius: 10px; border: 3px dashed var(--orange);
+  background: #fff; color: var(--orange);
+  font-size: 1.35rem; font-weight: 900;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.phonics-slot.active {
+  background: #fff9c4; border-style: solid;
+  box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.35);
+}
+.phonics-slot.done {
+  background: #b8f7d4; border: 3px solid #008a57; color: var(--ink);
+}
+.phonics-plus { font-size: 1.2rem; font-weight: 900; color: var(--muted); }
+.phonics-tile {
+  position: absolute; left: 0; top: 0;
+  min-width: 74px; height: 50px; padding: 0 12px;
+  border-radius: 12px; border: 3px solid #1b2230; box-shadow: 0 5px 0 #1b2230;
+  font-size: 1.4rem; font-weight: 900; color: var(--ink);
+  cursor: pointer; touch-action: manipulation;
+}
+.phonics-tile.used { opacity: 0; pointer-events: none; transition: opacity .2s; }
+.phonics-tile.wrong-pop { animation: shake .38s ease; }
+
 @media (max-width: 520px) {
   .admin-grid-3 { grid-template-columns: 1fr; }
   .admin-card-grid { grid-template-columns: repeat(3, 1fr); }

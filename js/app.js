@@ -694,6 +694,16 @@
           ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
           : null
       ),
+      el('div', { class: 'section-title' }, '🧠 腦力激盪'),
+      el('div', { class: 'menu-grid' },
+        card('geomDrop', 'c-purple', '🧩', '幾何拼圖掉落挑戰', level === 'k' ? '點選 2 塊拼出目標形狀' : (level === 'g12' ? '點選 2～3 塊拼出目標形狀' : '點選 2～4 塊拼出目標形狀')),
+        card('colorDrop', 'c-pink', '🎨', '調色盤掉落挑戰', '點選 2 顆彩球調出目標顏色！')
+      ),
+      el('div', { class: 'section-title' }, '🏠 生活'),
+      el('div', { class: 'menu-grid' },
+        card('clockMaker', 'c-orange', '🕰️', '小小鐘錶匠', level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題')),
+        card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '22 縣市看名點圖 × 看圖選名')
+      ),
       el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (中班基礎)' : '🔤 English (Age 8)')),
       el('div', { class: 'menu-grid' },
         level === 'k'
@@ -710,13 +720,19 @@
           ? card('enSentence', 'c-green', '💬', 'Fill in the Blank', 'Choose the right word for the sentence')
           : (level === 'g12'
             ? card('enSentence7', 'c-green', '💬', 'Fill in the Blank', 'Simple Everyday Sentences')
-            : card('enSentence8', 'c-green', '💬', 'Fill in the Blank', 'Age-8 Sentence Challenge'))
+            : card('enSentence8', 'c-green', '💬', 'Fill in the Blank', 'Age-8 Sentence Challenge')),
+        level === 'k'
+          ? card('enPhonics', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
+          : (level === 'g12'
+            ? card('enPhonics7', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
+            : card('enPhonics8', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2–3 sound blocks'))
       ),
       level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
       level === 'g3' ? el('div', { class: 'menu-grid' },
         card('enPicture', 'c-orange', '🖼️', 'Look & Choose (Hard)', '1000 Advanced Words (Age 10)'),
         card('enSpell', 'c-green', '✍️', 'Complete the Word (Hard)', 'Fill in 1–3 missing letters'),
-        card('enSentence', 'c-pink', '💬', 'Fill in the Blank (Hard)', 'Age-10 Advanced Sentences')
+        card('enSentence', 'c-pink', '💬', 'Fill in the Blank (Hard)', 'Age-10 Advanced Sentences'),
+        card('enPhonics', 'c-blue', '🔊', 'Phonics Match (Hard)', 'Listen & tap 3–5 sound blocks')
       ) : null
     ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
   }

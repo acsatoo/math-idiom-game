@@ -555,13 +555,247 @@
     show();
   }
 
+  /* ==================== Phonics Match (Falling Sound Blocks) ==================== */
+  function startPhonicsMatch(tier) {
+    const t = tier || (App.state.level === 'g3' ? 'age10' : (App.state.level === 'g12' ? 'age7' : 'k'));
+    const bank = (window.PHONICS_BANK && window.PHONICS_BANK[t]) || (window.PHONICS_BANK && window.PHONICS_BANK.k) || [];
+    const { badge } = getDeck(t);
+    const allChunks = [...new Set(bank.flatMap(x => x.parts))];
+
+    let deck = shuffle(bank);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let current = null, nextPartIdx = 0, fallers = [];
+    let rafId = null, lastTime = 0, nextTimer = null;
+    const wrong = [];
+
+    const ARENA_H = 290;
+    const SPEED = (t === 'k' || t === 'age7') ? 32 : (t === 'age8' ? 40 : 48);
+
+    const battle = App.createBattle({ isEn: true });
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $img = el('img', { class: 'phonics-img', alt: 'Listen and build the word' });
+    const $slots = el('div', { class: 'phonics-slots' });
+    const $arena = el('div', { class: 'geom-arena phonics-arena', style: `height:${ARENA_H}px` });
+    const $fb = el('div');
+
+    const $listenBtn = el('button', {
+      class: 'pill-btn on',
+      onclick: () => current && App.speakEn(current.w)
+    }, '🔊 Listen');
+
+    const $topCard = el('div', { class: 'question-card phonics-top' },
+      el('div', { class: 'prompt' }, 'Listen & tap the sound blocks in order!'),
+      el('div', { class: 'phonics-head' }, $img, $listenBtn),
+      $slots
+    );
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
+    }
+
+    function renderSlots() {
+      $slots.innerHTML = '';
+      current.parts.forEach((part, i) => {
+        const done = i < nextPartIdx;
+        const active = i === nextPartIdx;
+        $slots.appendChild(el('div', {
+          class: 'phonics-slot' + (done ? ' done' : (active ? ' active' : ''))
+        }, done ? part : '___'));
+        if (i < current.parts.length - 1) {
+          $slots.appendChild(el('span', { class: 'phonics-plus' }, '＋'));
+        }
+      });
+    }
+
+    function spawnRound() {
+      if (ended) return;
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(bank));
+
+      locked = false;
+      $fb.innerHTML = '';
+      current = deck[idx];
+      nextPartIdx = 0;
+      $img.src = `${current.src}?v=${IMG_VER}`;
+      renderSlots();
+      updateHud();
+
+      // Target sound blocks + distractors
+      const neededSet = new Set(current.parts);
+      const distCount = (t === 'k' || t === 'age7') ? 2 : 3;
+      const distractors = shuffle(allChunks.filter(c => !neededSet.has(c))).slice(0, distCount);
+      const tiles = shuffle([
+        ...current.parts.map((text, origIdx) => ({ text, isNeed: true, used: false, origIdx })),
+        ...distractors.map(text => ({ text, isNeed: false, used: false }))
+      ]);
+
+      $arena.innerHTML = '';
+      const arenaW = $arena.clientWidth || 560;
+      const slotW = arenaW / tiles.length;
+      const TILE_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af'];
+
+      fallers = tiles.map((tile, i) => {
+        const node = el('button', {
+          class: 'phonics-tile',
+          style: `background:${TILE_COLORS[i % TILE_COLORS.length]}`
+        }, tile.text);
+        const x = Math.max(4, Math.min(arenaW - 86, i * slotW + (slotW - 76) / 2));
+        const y = -58 - (i % 3) * 62 - Math.floor(i / 3) * 38;
+        const vy = SPEED * (0.82 + Math.random() * 0.36);
+        const f = { text: tile.text, used: false, x, y, vy, el: node };
+        node.style.transform = `translate(${x}px, ${y}px)`;
+
+        node.addEventListener('click', () => {
+          if (locked || ended || f.used) return;
+          const expect = current.parts[nextPartIdx];
+          if (f.text === expect) {
+            f.used = true;
+            node.classList.add('used');
+            App.sfx('good');
+            nextPartIdx++;
+            renderSlots();
+
+            if (nextPartIdx >= current.parts.length) {
+              locked = true;
+              correct++;
+              battle.hitBoss();
+              App.confetti(26);
+              App.speakEn(current.w);
+              updateHud();
+
+              const goNext = () => {
+                if (battle.isHeroDead() || battle.isBossDead()) return finish();
+                idx++;
+                spawnRound();
+              };
+              $fb.appendChild(el('div', { class: 'feedback good' },
+                `⚔️ Awesome! ${current.parts.join(' + ')} = `,
+                el('span', { class: 'en-ans' }, current.w),
+                el('div', { style: 'margin-top:10px' },
+                  el('button', { class: 'pill-btn on', onclick: goNext },
+                    (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))
+              ));
+              nextTimer = setTimeout(goNext, 2200);
+            }
+          } else {
+            mistakes++;
+            if (!wrong.some(w => w.w === current.w)) wrong.push(current);
+            node.classList.remove('wrong-pop');
+            void node.offsetWidth;
+            node.classList.add('wrong-pop');
+            battle.hitHero();
+            updateHud();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `🔥 Oops! "${f.text}" doesn't fit next! Hit by ${monster.en} (-${battle.bossAtk()} ❤️)`));
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+
+        $arena.appendChild(node);
+        return f;
+      });
+
+      App.speakEn(current.w);
+    }
+
+    function loop(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+      if (!ended && !locked) {
+        for (const f of fallers) {
+          if (f.used) continue;
+          f.y += f.vy * dt;
+          if (f.y > ARENA_H + 8) f.y = -60 - (Math.random() * 35);
+          f.el.style.transform = `translate(${Math.round(f.x)}px, ${Math.round(f.y)}px)`;
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
+        : { emoji: '🏆', title: `Phonics Master! LV.${monster.tier} ${monster.en} Defeated!` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        const list = el('div', { class: 'review-list' },
+          wrong.map(item =>
+            el('div', { class: 'review-item' },
+              el('div', { class: 'review-en-row' },
+                el('img', { class: 'review-thumb', src: `${item.src}?v=${IMG_VER}`, alt: item.w }),
+                el('div', { class: 'review-en-info' },
+                  el('div', { class: 'review-head' },
+                    el('span', { class: 'review-word' }, item.w),
+                    window.speechSynthesis ? el('button', {
+                      class: 'review-speak', 'aria-label': 'Listen',
+                      onclick: () => App.speakEn(item.w)
+                    }, '🔊') : null
+                  ),
+                  el('div', { class: 'review-meaning' }, item.parts.join(' + '))
+                )
+              )
+            )
+          )
+        );
+        modal = el('div', { class: 'modal-backdrop' },
+          el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+            el('h3', { class: 'modal-title' }, `🔊 Phonics Review (${wrong.length})`),
+            list,
+            el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 Got it!')
+          )
+        );
+        modal.addEventListener('click', () => { modal.hidden = true; });
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 Review ${wrong.length} missed words`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `Hits: ${correct} / ${battle.bossMaxHp()} · Missed: ${mistakes} · Hero HP: ${battle.heroHp()} ❤️`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: () => startPhonicsMatch(t),
+        retryLabel: '🔁 Play Again',
+        menuLabel: '🎮 Other Games',
+        extra, modal
+      });
+    }
+
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $topCard,
+      $arena,
+      $fb
+    ], { title: `${badge}｜Phonics Match` });
+
+    spawnRound();
+    rafId = requestAnimationFrame(loop);
+
+    App.onCleanup(() => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(nextTimer);
+    });
+  }
+
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };
   App.games.enSentence = { start: () => startEnSentence() };
+  App.games.enPhonics = { start: () => startPhonicsMatch() };
   App.games.enPicture7 = { start: () => startEnPicture('age7') };
   App.games.enSpell7 = { start: () => startEnSpell('age7') };
   App.games.enSentence7 = { start: () => startEnSentence('age7') };
+  App.games.enPhonics7 = { start: () => startPhonicsMatch('age7') };
   App.games.enPicture8 = { start: () => startEnPicture('age8') };
   App.games.enSpell8 = { start: () => startEnSpell('age8') };
   App.games.enSentence8 = { start: () => startEnSentence('age8') };
+  App.games.enPhonics8 = { start: () => startPhonicsMatch('age8') };
 })();
