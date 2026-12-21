@@ -550,8 +550,9 @@
 
   function orbStyle(name) {
     const hex = COLOR_HEX[name] || '#cbd5e1';
-    const textCol = (name === '白' || name === '黃' || name === '淺黃' || name === '淺橘' || name === '淺綠' || name === '黃綠' || name === '粉紅') ? '#1b2230' : '#ffffff';
-    return `background:radial-gradient(circle at 32% 28%, rgba(255,255,255,0.68) 0%, ${hex} 46%, ${hex} 100%);color:${textCol}`;
+    const lightNames = new Set(['白', '黃', '淺黃', '淺橘', '淺綠', '黃綠', '粉紅', '淺藍', '淺紫', '金黃', '灰']);
+    const textCol = lightNames.has(name) ? '#1b2230' : '#ffffff';
+    return `background:${hex};color:${textCol}`;
   }
 
   function startColorDrop() {
@@ -571,19 +572,22 @@
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const $targetOrb = el('div', { class: 'color-target-orb' });
+    const $targetSwatch = el('div', { class: 'color-target-swatch' });
     const $targetName = el('div', { class: 'color-target-name' });
     const $mixSlots = el('div', { class: 'color-mix-slots' });
-    const $grid = el('div', { class: 'geom-grid color-grid' });
+    const $grid = el('div', { class: 'color-swatch-grid' });
     const $fb = el('div');
 
-    const $topCard = el('div', { class: 'geom-top-card' },
+    const $topCard = el('div', { class: 'color-top-card' },
       el('div', { class: 'geom-top-info' },
-        el('div', { class: 'geom-title' }, '🎨 從下方 8 顆彩球中點選 2 顆，調出目標顏色！'),
+        el('div', { class: 'color-badge' }, '🎨 選 2 種顏色調出來'),
         $targetName,
         $mixSlots
       ),
-      $targetOrb
+      el('div', { class: 'color-target-wrap' },
+        $targetSwatch,
+        el('div', { class: 'color-target-cap' }, '目標純色')
+      )
     );
 
     function updateHud() {
@@ -593,9 +597,19 @@
 
     function updateMixSlots() {
       $mixSlots.innerHTML = '';
-      const s1 = selected[0] ? el('span', { class: 'mix-chip', style: orbStyle(selected[0].name) }, selected[0].name) : el('span', { class: 'mix-chip empty' }, '第 1 球');
-      const s2 = selected[1] ? el('span', { class: 'mix-chip', style: orbStyle(selected[1].name) }, selected[1].name) : el('span', { class: 'mix-chip empty' }, '第 2 球');
-      $mixSlots.append(s1, el('span', { style: 'font-weight:900;font-size:1.1rem' }, '＋'), s2, el('span', { style: 'font-weight:900;font-size:1.1rem' }, '＝'), el('span', { class: 'mix-chip', style: orbStyle(current.res) }, '?'));
+      const s1 = selected[0]
+        ? el('span', { class: 'mix-chip', style: orbStyle(selected[0].name) }, selected[0].name)
+        : el('span', { class: 'mix-chip empty' }, '第 1 色');
+      const s2 = selected[1]
+        ? el('span', { class: 'mix-chip', style: orbStyle(selected[1].name) }, selected[1].name)
+        : el('span', { class: 'mix-chip empty' }, '第 2 色');
+      $mixSlots.append(
+        s1,
+        el('span', { class: 'mix-op' }, '＋'),
+        s2,
+        el('span', { class: 'mix-op' }, '＝'),
+        el('span', { class: 'mix-chip res', style: orbStyle(current.res) }, current.res)
+      );
     }
 
     function spawnRound() {
@@ -609,13 +623,12 @@
       }
       selected = [];
 
-      $targetOrb.style = orbStyle(current.res);
-      $targetOrb.textContent = current.res;
+      $targetSwatch.style = `background:${COLOR_HEX[current.res] || '#cbd5e1'}`;
       $targetName.innerHTML = '';
-      $targetName.append('目標顏色：', rubyWord(current.res, current.z));
+      $targetName.append('調出：', rubyWord(current.res, current.z));
       updateMixSlots();
 
-      // 湊滿 8 顆不重複彩球（含正解 2 顆 + 6 顆干擾色球）
+      // 湊滿 8 顆不重複色卡（含正解 2 色 + 6 個干擾色）
       const used = new Set([current.a, current.b]);
       const dist = [];
       for (const c of shuffle(tierBaseColors)) {
@@ -630,10 +643,11 @@
 
       $grid.innerHTML = '';
       ballNames.forEach((name) => {
-        const node = el('button', {
-          class: 'color-ball',
-          style: orbStyle(name)
-        }, name);
+        const hex = COLOR_HEX[name] || '#cbd5e1';
+        const node = el('button', { class: 'color-tile' },
+          el('span', { class: 'color-tile-chip', style: `background:${hex}` }),
+          el('span', { class: 'color-tile-label' }, name)
+        );
         const f = { name, el: node };
 
         node.addEventListener('click', () => {
