@@ -1681,6 +1681,14 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .phonics-img {
   width: 112px; height: 112px; object-fit: contain;
   border-radius: 14px; border: 3px solid #1b2230; background: #fff; padding: 4px;
+  animation: pop .35s ease;
+}
+.phonics-mystery {
+  width: 112px; height: 112px;
+  border-radius: 14px; border: 3px dashed #6366f1;
+  background: #eef2ff; color: #4f46e5;
+  font-size: 3rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
 }
 .phonics-slots {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
@@ -1700,14 +1708,25 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   background: #b8f7d4; border: 3px solid #008a57; color: var(--ink);
 }
 .phonics-plus { font-size: 1.2rem; font-weight: 900; color: var(--muted); }
-.phonics-tile {
-  position: absolute; left: 0; top: 0;
-  min-width: 74px; height: 50px; padding: 0 12px;
-  border-radius: 12px; border: 3px solid #1b2230; box-shadow: 0 5px 0 #1b2230;
-  font-size: 1.4rem; font-weight: 900; color: var(--ink);
-  cursor: pointer; touch-action: manipulation;
+.phonics-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background:
+    radial-gradient(rgba(255,255,255,0.24) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+  user-select: none; -webkit-user-select: none;
 }
-.phonics-tile.used { opacity: 0; pointer-events: none; transition: opacity .2s; }
+.phonics-tile {
+  position: relative; width: 100%; min-height: 70px; padding: 8px 10px;
+  border-radius: 14px; border: 3px solid #1b2230; box-shadow: 0 5px 0 #1b2230;
+  font-size: 1.6rem; font-weight: 900; color: var(--ink);
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .1s, opacity .2s;
+}
+.phonics-tile:hover:not(:disabled):not(.used) { transform: scale(1.04); }
+.phonics-tile:active:not(:disabled):not(.used) { transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; }
+.phonics-tile.used { opacity: 0.25; pointer-events: none; }
 .phonics-tile.wrong-pop { animation: shake .38s ease; }
 
 @media (max-width: 520px) {
