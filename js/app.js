@@ -135,14 +135,14 @@
     u.rate = state.level === 'k' ? 0.8 : 0.9;
     synth.speak(u);
   }
-  function speakEn(text) {
+  function speakEn(text, rate = 0.85) {
     if (!synth) return;
     if (!enVoice || BAD_VOICE_RE.test(enVoice.name || '')) pickVoice();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = enVoice ? enVoice.lang : 'en-US';
     if (enVoice) u.voice = enVoice;
-    u.rate = 0.85;
+    u.rate = rate;
     u.pitch = 1.0;
     synth.speak(u);
   }
