@@ -1918,6 +1918,16 @@
 
       // 畫 ROBLOX 持槍神射手人偶
       const cx = player.x, cy = player.y;
+      // 淡淡的垂直雷射瞄準虛線，對準糖果超直覺！
+      ctx.save();
+      ctx.setLineDash([7, 7]);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + 22.5, cy - 36);
+      ctx.lineTo(cx + 22.5, 0);
+      ctx.stroke();
+      ctx.restore();
       // 藍色身體
       roundRect(cx - 19, cy + 6, 38, 24, 4);
       ctx.fillStyle = '#0074bd'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
@@ -2076,11 +2086,21 @@
       player.x = Math.max(40, Math.min(W - 46, x));
     }
 
+    let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       pointerActive = true;
       movePlayerToClientX(e.clientX);
-      fireBullet();
+      const now = performance.now();
+      const dist = Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY);
+      if (now - lastTapTime <= 340 && dist <= 48) {
+        fireBullet();
+        lastTapTime = 0; // 重置避免三連點連發兩槍
+      } else {
+        lastTapTime = now;
+        lastTapX = e.clientX;
+        lastTapY = e.clientY;
+      }
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!pointerActive && e.pointerType !== 'mouse') return;
@@ -2126,7 +2146,7 @@
       $targetBar,
       $stage,
       $controls,
-      el('div', { class: 'ninja-tip' }, '🔫 點擊畫面／按空白鍵／按「開火」射擊正確糖果！射中正解爆彩蛋，射錯爆炸彈！')
+      el('div', { class: 'ninja-tip' }, '🎯 拖曳畫面移動瞄準，在畫面上「連點兩下」或按下方「🔫 開火！」即可射擊！')
     ], { title: `${App.levelTitle()}｜算式射擊大作戰` });
 
     App.onCleanup(() => {
