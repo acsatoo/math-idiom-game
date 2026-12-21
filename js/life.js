@@ -680,7 +680,11 @@
       svg.setAttribute('viewBox', '-10 0 400 540');
       svg.setAttribute('class', 'tw-ref-svg');
 
-      const $tipBox = el('div', { class: 'tw-ref-tip' }, '👆 點地圖上的任何縣市，可以看小知識喔！');
+      const isOllie = App.state.level === 'k';
+      const $tipBox = el('div', { class: 'tw-ref-tip' },
+        isOllie
+          ? '🔊 點地圖上的任何縣市，就會唸出小知識喔！'
+          : '👆 點地圖上的任何縣市，可以看小知識喔！');
 
       // 1. 縣市色塊
       mapData.counties.forEach(c => {
@@ -694,7 +698,10 @@
         p.addEventListener('click', () => {
           svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
           p.classList.add('active');
-          $tipBox.textContent = `📍 ${c.name}（${c.r}）：${c.tip}`;
+          $tipBox.textContent = `${isOllie ? '🔊 ' : '📍 '}${c.name}（${c.r}）：${c.tip}`;
+          if (isOllie && App.speak) {
+            App.speak(`${c.name}，${c.r}。${c.tip}`);
+          }
         });
         svg.appendChild(p);
       });
