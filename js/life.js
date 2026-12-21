@@ -399,20 +399,72 @@
   }
 
   /* ==================== 2. 台灣縣市點點名 ==================== */
+  // 分級地理之最 & 著名景點題庫（lv: 1=Ollie, 2=珊珊, 3=Vic）
+  const TW_TRIVIA = [
+    // LV 1: Ollie（最知名景點與基本地理）
+    { q: '「台北 101」和「木柵動物園」在哪個縣市？', ans: '台北市', lv: 1, tip: '台北市是台灣首都，有高高的 101 大樓和超可愛的動物園！' },
+    { q: '「墾丁」和可愛的「企鵝海生館」在哪個縣市？', ans: '屏東縣', lv: 1, tip: '屏東縣在台灣最南邊，墾丁的海水超藍超漂亮！' },
+    { q: '「日月潭」在哪個縣市？', ans: '南投縣', lv: 1, tip: '日月潭是台灣最有名的湖泊，就在南投縣喔！' },
+    { q: '台灣唯一「不靠海」的縣市是哪一個？', ans: '南投縣', lv: 1, tip: '南投縣四周都是陸地，沒有靠海，是台灣唯一的內陸縣！' },
+    { q: '有「阿里山」小火車和日出的是哪個縣市？', ans: '嘉義縣', lv: 1, tip: '阿里山位在嘉義縣，森林小火車和雲海日出世界聞名！' },
+    { q: '「六福村」主題樂園在哪個縣市？', ans: '新竹縣', lv: 1, tip: '六福村在新竹縣關西鎮，有很多刺激設施和動物園！' },
+    { q: '台灣「面積最大」的是哪個縣市？', ans: '花蓮縣', lv: 1, tip: '花蓮縣是台灣面積最大的縣市，南北超級長！' },
+    { q: '台灣「面積最小」的是哪個縣市？', ans: '嘉義市', lv: 1, tip: '嘉義市只有 60 平方公里，是全台面積最小的縣市喔！' },
+    { q: '出國搭飛機的「桃園國際機場」在哪個縣市？', ans: '桃園市', lv: 1, tip: '台灣最大的國際機場就在桃園市喔！' },
+    { q: '可以去「大湖採草莓」的是哪個縣市？', ans: '苗栗縣', lv: 1, tip: '苗栗縣大湖鄉是台灣最有名的草莓故鄉！' },
+    { q: '有超有名「太陽餅」跟「珍珠奶茶」發源地的是哪個縣市？', ans: '台中市', lv: 1, tip: '台中市的太陽餅和珍珠奶茶都超級有名！' },
+
+    // LV 2: 珊珊（生活旅遊景點與人口/位置）
+    { q: '台灣「人口最多」的縣市是哪一個？', ans: '新北市', lv: 2, tip: '新北市有超過 400 萬人，是全台灣人口最多的縣市！' },
+    { q: '台灣最南邊的「鵝鑾鼻燈塔」在哪個縣市？', ans: '屏東縣', lv: 2, tip: '鵝鑾鼻燈塔在屏東縣恆春半島，是台灣本島最南端！' },
+    { q: '「九份老街」和「野柳女王頭」在哪個縣市？', ans: '新北市', lv: 2, tip: '九份山城、野柳女王頭和淡水老街都在新北市！' },
+    { q: '有壯觀「太魯閣峽谷」的是哪個縣市？', ans: '花蓮縣', lv: 2, tip: '花蓮縣的太魯閣國家公園以大理石峽谷聞名世界！' },
+    { q: '夏天有「鹿野高台熱氣球」的是哪個縣市？', ans: '台東縣', lv: 2, tip: '台東縣鹿野高台每年夏天都有超繽紛的熱氣球嘉年華！' },
+    { q: '有名的「貢丸」和「米粉」特產是哪個縣市？', ans: '新竹市', lv: 2, tip: '新竹市風很大被稱為「風城」，貢丸和米粉最有名！' },
+    { q: '「八卦山大佛」和香噴噴肉圓在哪個縣市？', ans: '彰化縣', lv: 2, tip: '彰化縣有八卦山大佛、扇形車庫和超好吃的肉圓！' },
+    { q: '「劍湖山世界」主題樂園在哪個縣市？', ans: '雲林縣', lv: 2, tip: '雲林縣古坑有好玩的劍湖山世界，也是台灣蔬菜大王！' },
+    { q: '「雞肉飯」超級香的是哪個縣市？', ans: '嘉義市', lv: 2, tip: '嘉義市的火雞肉飯遠近馳名，是去阿里山的必經一站！' },
+    { q: '有「牛肉湯」、「棺材板」美食古都的是哪個縣市？', ans: '台南市', lv: 2, tip: '台南市是台灣最古老的府城，小吃和古蹟特別多！' },
+    { q: '有「駁二藝術特區」和大大海港的是哪個縣市？', ans: '高雄市', lv: 2, tip: '高雄市有熱鬧的高雄港、捷運美麗島站和駁二藝術特區！' },
+    { q: '有「礁溪溫泉」和「三星蔥」的是哪個縣市？', ans: '宜蘭縣', lv: 2, tip: '宜蘭縣穿過雪山隧道就到，溫泉跟蔥油餅都超讚！' },
+    { q: '有熱鬧「廟口夜市」的台灣最北港口城市是哪個？', ans: '基隆市', lv: 2, tip: '基隆市是台灣最北邊的港口城市，廟口夜市美食超多！' },
+
+    // LV 3: Vic（進階地理之最 & 熱門景點）
+    { q: '台灣本島「接壤最多其他縣市」（共 6 個）的是哪一個？', ans: '南投縣', lv: 3, tip: '南投縣連接台中、花蓮、高雄、嘉義、雲林、彰化，一共 6 個縣市！' },
+    { q: '台灣本島「人口最少」的是哪個縣市？', ans: '台東縣', lv: 3, tip: '台東縣約 21 萬人，是台灣本島人口最少的縣市，風景超清幽！' },
+    { q: '冬天有機會賞雪的「合歡山」和「清境農場」在哪個縣市？', ans: '南投縣', lv: 3, tip: '南投縣的清境農場和合歡山（含武嶺）都是超人氣高山景點！' },
+    { q: '「高美濕地」和絕美夕陽木棧道在哪個縣市？', ans: '台中市', lv: 3, tip: '台中市清水區的高美濕地有豐富生態，被譽為最美夕陽景點！' },
+    { q: '「西螺大橋」橫跨濁水溪，它位在哪個縣市？', ans: '雲林縣', lv: 3, tip: '紅色鋼構的西螺大橋是雲林縣的經典地標！' },
+    { q: '「安平古堡」和「赤崁樓」歷史古蹟在哪個縣市？', ans: '台南市', lv: 3, tip: '台南市擁有最多一級古蹟，安平古堡和赤崁樓都在這裡！' },
+    { q: '「三仙台」八拱跨海步橋位在哪個縣市？', ans: '台東縣', lv: 3, tip: '台東縣成功鎮的三仙台是迎曙光看太平洋的超美地標！' },
+    { q: '「七星潭」弧形礫石海灣在哪個縣市？', ans: '花蓮縣', lv: 3, tip: '花蓮縣新城鄉的七星潭海水湛藍，可以看到飛機起降喔！' },
+    { q: '「龜山島」外海小島屬於哪個縣市？', ans: '宜蘭縣', lv: 3, tip: '從宜蘭縣頭城搭船就能出海賞鯨、繞行龜山島！' },
+    { q: '「勝興車站」和舊山線鐵道自行車在哪個縣市？', ans: '苗栗縣', lv: 3, tip: '苗栗縣三義的勝興車站曾是台灣縱貫鐵路最高點喔！' },
+    { q: '「鹿港龍山寺」和「扇形車庫」在哪個縣市？', ans: '彰化縣', lv: 3, tip: '彰化縣保存了珍貴的鹿港老街古蹟與全台唯一扇形車庫！' },
+    { q: '台灣本島「最北端（富貴角燈塔）」在哪個縣市？', ans: '新北市', lv: 3, tip: '台灣本島最北端「富貴角燈塔」就在新北市石門區喔！' },
+    { q: '「奇美博物館」以白色歐式建築聞名，在哪個縣市？', ans: '台南市', lv: 3, tip: '台南市仁德區的奇美博物館就像一座夢幻白色城堡！' },
+    { q: '「澄清湖」和「佛光山」在哪個縣市？', ans: '高雄市', lv: 3, tip: '澄清湖和壯觀的佛光山佛陀紀念館都位於高雄市！' }
+  ];
+
   function startTaiwanMap() {
     const mapData = window.TAIWAN_MAP;
     if (!mapData || !mapData.counties) return;
 
     const counties = mapData.counties;
-    const isK = App.state.level === 'k';
+    const level = App.state.level;
+    const isK = level === 'k';
+    const maxLv = isK ? 1 : (level === 'g12' ? 2 : 3);
+    const triviaPool = shuffle(TW_TRIVIA.filter(t => t.lv <= maxLv));
+    let triviaIdx = 0;
+
     const battle = App.createBattle();
     const monster = battle.monster();
     const totalNeeded = battle.bossMaxHp();
-    const firstHalfCount = Math.ceil(totalNeeded / 2); // 前半段看名點圖，後半段看圖選名
+    const firstHalfCount = Math.ceil(totalNeeded / 2); // 前半段看名/知識點圖，後半段看圖選名
 
     let deck = shuffle(counties);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
-    let current = null, mode = 'tap', nextTimer = null;
+    let current = null, currentTrivia = null, mode = 'tap', nextTimer = null;
     const wrong = [];
 
     const $progress = el('div', { class: 'chip' });
@@ -485,7 +537,9 @@
 
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $modeChip.textContent = mode === 'tap' ? '👆 前半段：看名點圖' : '🏷️ 後半段：看圖選名';
+      $modeChip.textContent = mode === 'tap'
+        ? (currentTrivia ? '🧠 知識尋寶點地圖' : '👆 前半段：看名點圖')
+        : '🏷️ 後半段：看圖選名';
       $score.textContent = `🗺️ 答對 ${correct} / ${totalNeeded} 題`;
     }
 
@@ -500,13 +554,24 @@
       resetMapClasses();
 
       current = deck[idx];
-      // 前半段「看名點圖」，後半段「看圖選名」
+      currentTrivia = null;
+      // 前半段「看名點圖」＋ 穿插 50% 地理之最／景點知識題；後半段「看圖選名」
       mode = correct < firstHalfCount ? 'tap' : 'pick';
+      if (mode === 'tap' && triviaPool.length > 0 && Math.random() < 0.55) {
+        if (triviaIdx >= triviaPool.length) triviaIdx = 0;
+        currentTrivia = triviaPool[triviaIdx++];
+        const matchCounty = counties.find(c => c.name === currentTrivia.ans);
+        if (matchCounty) current = matchCounty;
+      }
       updateHud();
 
       if (mode === 'tap') {
         $prompt.innerHTML = '';
-        $prompt.append('請在地圖上找出：', el('span', { class: 'tw-target-name' }, isK ? rubyWord(current.name, current.z) : current.name));
+        if (currentTrivia) {
+          $prompt.append(currentTrivia.q);
+        } else {
+          $prompt.append('請在地圖上找出：', el('span', { class: 'tw-target-name' }, isK ? rubyWord(current.name, current.z) : current.name));
+        }
         $optsBox.hidden = true;
       } else {
         $prompt.textContent = '地圖上閃爍的縣市是哪一個？';
@@ -567,11 +632,12 @@
         idx++;
         show();
       };
+      const factText = currentTrivia ? currentTrivia.tip : current.tip;
       $fb.appendChild(el('div', { class: 'feedback ' + (right ? 'good' : 'bad') },
         right
           ? `🗺️ 答對了！這裡是「${current.name}」（${current.r}）`
           : `🔥 你點到「${pickedName}」，答案是「${current.name}」（${current.r}）`,
-        el('span', { class: 'meaning' }, `✨ 小提示：${current.tip}`),
+        el('span', { class: 'meaning' }, `✨ 小提示：${factText}`),
         el('div', { style: 'margin-top:10px' },
           el('button', { class: 'pill-btn on', onclick: goNext },
             (battle.isHeroDead() || battle.isBossDead()) ? '查看結果 ▶' : '下一站 ▶'))
@@ -622,7 +688,9 @@
     }
 
     const $card = el('div', { class: 'question-card tw-card' },
-      App.speakBtn(() => mode === 'tap' ? `請在地圖上找出 ${current.name}` : '地圖上閃爍的縣市是哪一個？'),
+      App.speakBtn(() => mode === 'tap'
+        ? (currentTrivia ? currentTrivia.q : `請在地圖上找出 ${current.name}`)
+        : '地圖上閃爍的縣市是哪一個？'),
       $prompt,
       el('div', { class: 'tw-map-wrap' }, $mapSvg)
     );
