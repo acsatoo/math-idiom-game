@@ -569,17 +569,38 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
 @keyframes pop { 50% { transform: scale(1.06); } }
 @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
 
-/* 注音 */
-ruby { ruby-position: over; margin: 0 0.08em; }
-rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; line-height: 1.2; }
+/* 注音（台灣習慣：直式排在國字右側） */
+ruby {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.14em;
+  line-height: 1;
+}
+rt {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.42em;
+  font-weight: 800;
+  color: #3a4660;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  margin-left: 0.1em;
+}
 .no-zhuyin rt { display: none; }
 
 /* 填空題 */
 .idiom-line { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .idiom-line .ch {
-  width: 96px; height: 118px; display: flex; align-items: center; justify-content: center;
-  padding-top: 10px;
-  font-size: 2.9rem; font-weight: 900; border-radius: 12px; background: #fff4c2;
+  width: 108px; height: 108px; display: flex; align-items: center; justify-content: center;
+  padding: 4px;
+  font-size: 2.75rem; font-weight: 900; border-radius: 12px; background: #fff4c2;
   border: 3px solid #1b2230; box-shadow: 0 4px 0 #1b2230;
 }
 .idiom-line .ch.blank { background: #fff; border: 3px dashed var(--orange); color: var(--orange); box-shadow: none; }
@@ -1353,8 +1374,8 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
 .lily-pad:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
 .lily-pad ruby { margin: 0; }
 .lily-pad rt {
-  font-size: 0.65em; font-weight: 900; color: #0f172a;
-  line-height: 1.1;
+  font-size: 0.46em; font-weight: 900; color: #0f172a;
+  line-height: 0.95; margin-left: 0.1em;
 }
 .lily-pad.correct .pad-bg {
   filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 5px 0 rgba(12, 74, 110, 0.45));

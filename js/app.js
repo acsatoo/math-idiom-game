@@ -152,25 +152,90 @@
     o.start(t0);
     o.stop(t0 + dur + 0.05);
   }
+  const lastSfxIdx = {};
+  function pickVariant(kind, count) {
+    if (count <= 1) return 0;
+    let i = Math.floor(Math.random() * count);
+    if (lastSfxIdx[kind] === i) i = (i + 1) % count;
+    lastSfxIdx[kind] = i;
+    return i;
+  }
+  function sweepTone(fStart, fEnd, delay, dur, type = 'sine', vol = 0.18) {
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(fStart, t0);
+    o.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.05);
+  }
   function sfx(kind, combo = 0) {
     if (!state.sound) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (kind === 'good') { tone(660, 0, 0.12); tone(880, 0.1, 0.2); }
-      else if (kind === 'bad') { tone(300, 0, 0.18, 'triangle'); tone(220, 0.15, 0.25, 'triangle'); }
-      else if (kind === 'slash') {
+      if (kind === 'good') {
+        const v = pickVariant('good', 6);
+        if (v === 0) { tone(660, 0, 0.12); tone(880, 0.1, 0.2); }
+        else if (v === 1) { [523, 659, 784].forEach((f, i) => tone(f, i * 0.065, 0.18, 'triangle', 0.17)); }
+        else if (v === 2) { tone(988, 0, 0.08, 'sine', 0.16); tone(1319, 0.075, 0.24, 'sine', 0.18); }
+        else if (v === 3) { [880, 1109, 1319].forEach((f, i) => tone(f, i * 0.055, 0.17, 'sine', 0.15)); }
+        else if (v === 4) { [784, 988, 1175].forEach((f, i) => tone(f, i * 0.07, 0.2, 'triangle', 0.16)); }
+        else { [587, 740, 880, 1175].forEach((f, i) => tone(f, i * 0.055, 0.18, 'sine', 0.15)); }
+      } else if (kind === 'bad') {
+        const v = pickVariant('bad', 5);
+        if (v === 0) { tone(300, 0, 0.18, 'triangle', 0.18); tone(220, 0.14, 0.24, 'triangle', 0.17); }
+        else if (v === 1) { sweepTone(420, 175, 0, 0.34, 'sine', 0.18); }
+        else if (v === 2) { tone(240, 0, 0.11, 'square', 0.09); tone(195, 0.12, 0.18, 'square', 0.09); }
+        else if (v === 3) { tone(340, 0, 0.11, 'sine', 0.17); tone(260, 0.1, 0.12, 'sine', 0.16); tone(200, 0.21, 0.22, 'sine', 0.16); }
+        else { sweepTone(220, 130, 0, 0.22, 'triangle', 0.22); }
+      } else if (kind === 'slash') {
         const boost = Math.min(combo, 8) * 55;
-        tone(520 + boost, 0, 0.07, 'sawtooth', 0.12);
-        tone(980 + boost, 0.04, 0.12, 'triangle', 0.16);
-        tone(1280 + boost, 0.1, 0.14, 'sine', 0.15);
+        const v = pickVariant('slash', 5);
+        if (v === 0) {
+          tone(520 + boost, 0, 0.07, 'sawtooth', 0.12);
+          tone(980 + boost, 0.04, 0.12, 'triangle', 0.16);
+          tone(1280 + boost, 0.1, 0.14, 'sine', 0.15);
+        } else if (v === 1) {
+          sweepTone(1150 + boost, 320 + boost * 0.5, 0, 0.13, 'sawtooth', 0.12);
+          tone(1320 + boost, 0.06, 0.15, 'sine', 0.16);
+        } else if (v === 2) {
+          sweepTone(360, 120, 0, 0.1, 'triangle', 0.22);
+          [784 + boost * 0.5, 1047 + boost * 0.6].forEach((f, i) => tone(f, 0.04 + i * 0.06, 0.16, 'sine', 0.16));
+        } else if (v === 3) {
+          tone(660 + boost, 0, 0.05, 'square', 0.08);
+          tone(880 + boost, 0.04, 0.06, 'square', 0.08);
+          tone(1480 + boost, 0.08, 0.16, 'triangle', 0.16);
+        } else {
+          [523 + boost * 0.4, 784 + boost * 0.5, 1047 + boost * 0.6].forEach((f, i) => tone(f, i * 0.04, 0.18, 'triangle', 0.16));
+          tone(1568 + boost * 0.5, 0.11, 0.18, 'sine', 0.14);
+        }
       } else if (kind === 'ko') {
         [523, 659, 784, 1047, 1318].forEach((f, i) => tone(f, i * 0.07, 0.26, 'triangle', 0.18));
       } else if (kind === 'fever') {
         [523, 659, 784, 1047, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.065, 0.34, 'triangle', 0.2));
       } else if (kind === 'chomp') {
-        tone(160, 0, 0.14, 'sawtooth', 0.2);
-        tone(95, 0.08, 0.24, 'square', 0.16);
+        const v = pickVariant('chomp', 4);
+        if (v === 0) {
+          tone(160, 0, 0.14, 'sawtooth', 0.2);
+          tone(95, 0.08, 0.24, 'square', 0.16);
+        } else if (v === 1) {
+          sweepTone(180, 68, 0, 0.26, 'sawtooth', 0.18);
+          tone(90, 0.1, 0.22, 'triangle', 0.2);
+        } else if (v === 2) {
+          tone(220, 0, 0.09, 'sawtooth', 0.14);
+          tone(120, 0.08, 0.11, 'square', 0.12);
+          sweepTone(170, 82, 0.16, 0.2, 'sawtooth', 0.16);
+        } else {
+          sweepTone(260, 95, 0, 0.12, 'triangle', 0.2);
+          sweepTone(210, 75, 0.12, 0.16, 'square', 0.12);
+        }
       } else if (kind === 'flip') { tone(520, 0, 0.06, 'square', 0.06); }
       else if (kind === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25)); }
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
