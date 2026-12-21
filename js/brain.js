@@ -55,13 +55,13 @@
   }
 
   // 檢查選中的碎片集合是否能「只靠平移（允許重疊）」使聯集完全等於 target
-  function canFormUnion(targetCells, pieces) {
+  // 成功時回傳每一塊的精準放置偏移 [{ dr, dc }]，失敗回傳 null
+  function solveUnion(targetCells, pieces) {
     const tNorm = normCells(targetCells);
     const tSet = new Set(tNorm.map(c => `${c[0]},${c[1]}`));
     const maxR = Math.max(...tNorm.map(c => c[0]));
     const maxC = Math.max(...tNorm.map(c => c[1]));
 
-    // 對每個碎片預先算出所有完全落在 target 內的平移版本
     const placements = [];
     for (const p of pieces) {
       const pn = normCells(p);
@@ -77,31 +77,37 @@
             if (!tSet.has(k)) { ok = false; break; }
             shifted.push(k);
           }
-          if (ok) opts.push(shifted);
+          if (ok) opts.push({ dr, dc, shifted });
         }
       }
-      if (!opts.length) return false;
+      if (!opts.length) return null;
       placements.push(opts);
     }
 
-    // 回溯搜尋（依候選位置最少的碎片優先）
     const order = placements.map((opts, i) => ({ i, opts })).sort((a, b) => a.opts.length - b.opts.length);
     const targetSize = tSet.size;
     const cover = new Map();
+    const chosen = new Array(pieces.length);
 
     function dfs(idx) {
       if (idx === order.length) return cover.size === targetSize;
-      for (const shifted of order[idx].opts) {
-        for (const k of shifted) cover.set(k, (cover.get(k) || 0) + 1);
+      const pieceIndex = order[idx].i;
+      for (const opt of order[idx].opts) {
+        chosen[pieceIndex] = { dr: opt.dr, dc: opt.dc };
+        for (const k of opt.shifted) cover.set(k, (cover.get(k) || 0) + 1);
         if (dfs(idx + 1)) return true;
-        for (const k of shifted) {
+        for (const k of opt.shifted) {
           const nv = cover.get(k) - 1;
           if (nv === 0) cover.delete(k); else cover.set(k, nv);
         }
       }
       return false;
     }
-    return dfs(0);
+    return dfs(0) ? chosen : null;
+  }
+
+  function canFormUnion(targetCells, pieces) {
+    return solveUnion(targetCells, pieces) !== null;
   }
 
   // 隨機產生一題「絕對有解」的目標形狀 + 正解碎片 + 干擾碎片
@@ -190,22 +196,72 @@
     return { target, need: solPieces.length, pieces: allPieces };
   }
 
-  function renderShapeSvg(cells, color, sizePx = 68, strokeColor = '#1b2230') {
+  // 所有圖形一律使用「完全相同的固定方格比例」，避免大小不一混淆小朋友
+  const FIXED_DIM = 4; // 以 4×4 格子為統一比例尺（單格大小永遠一模一樣）
+  function renderShapeSvg(cells, color, sizePx = 88, strokeColor = '#1b2230', dim = FIXED_DIM) {
     const norm = normCells(cells);
     const rows = Math.max(...norm.map(c => c[0])) + 1;
     const cols = Math.max(...norm.map(c => c[1])) + 1;
-    const dim = Math.max(rows, cols, 2);
-    const pad = 4;
-    const cell = (sizePx - pad * 2) / dim;
-    const ox = pad + ((dim - cols) * cell) / 2;
-    const oy = pad + ((dim - rows) * cell) / 2;
+    const actualDim = Math.max(dim, rows, cols);
+    const pad = 6;
+    const cell = (sizePx - pad * 2) / actualDim;
+    const ox = pad + ((actualDim - cols) * cell) / 2;
+    const oy = pad + ((actualDim - rows) * cell) / 2;
     const rects = norm.map(([r, c]) => {
       const x = ox + c * cell;
       const y = oy + r * cell;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="4" fill="${color}" stroke="${strokeColor}" stroke-width="2.5"/>` +
-        `<rect x="${(x + 3).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${Math.max(2, cell - 6).toFixed(1)}" height="${Math.max(2, cell * 0.25).toFixed(1)}" rx="2" fill="rgba(255,255,255,0.42)"/>`;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="${color}" stroke="${strokeColor}" stroke-width="2.2"/>` +
+        `<rect x="${(x + 2.5).toFixed(1)}" y="${(y + 2.5).toFixed(1)}" width="${Math.max(2, cell - 5).toFixed(1)}" height="${Math.max(2, cell * 0.24).toFixed(1)}" rx="1.5" fill="rgba(255,255,255,0.42)"/>`;
     }).join('');
     return `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  }
+
+  // 答對後在目標框中播放「積木從四周飛入精準拼合」動畫
+  function renderAssembleAnimation($targetBox, targetCells, chosenPieces, solution) {
+    const sizePx = 106;
+    const tNorm = normCells(targetCells);
+    const rows = Math.max(...tNorm.map(c => c[0])) + 1;
+    const cols = Math.max(...tNorm.map(c => c[1])) + 1;
+    const actualDim = Math.max(FIXED_DIM, rows, cols);
+    const pad = 6;
+    const cell = (sizePx - pad * 2) / actualDim;
+    const ox = pad + ((actualDim - cols) * cell) / 2;
+    const oy = pad + ((actualDim - rows) * cell) / 2;
+
+    const bgRects = tNorm.map(([r, c]) => {
+      const x = ox + c * cell, y = oy + r * cell;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="rgba(255,255,255,0.16)" stroke="#ffe066" stroke-width="2" stroke-dasharray="3,2"/>`;
+    }).join('');
+
+    const startOffsets = [
+      [-65, -40], [65, -40], [-65, 45], [65, 45]
+    ];
+
+    const groups = chosenPieces.map((p, idx) => {
+      const sol = solution[idx];
+      const pn = normCells(p.cells);
+      const off = startOffsets[idx % startOffsets.length];
+      const rects = pn.map(([r, c]) => {
+        const x = ox + (c + sol.dc) * cell;
+        const y = oy + (r + sol.dr) * cell;
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="${p.color}" fill-opacity="0.88" stroke="#1b2230" stroke-width="2.2"/>`;
+      }).join('');
+      return `<g class="geom-piece-anim" data-idx="${idx}" style="transform:translate(${off[0]}px, ${off[1]}px);opacity:0.25">${rects}</g>`;
+    }).join('');
+
+    $targetBox.innerHTML = `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${bgRects}${groups}</svg>`;
+    const gNodes = $targetBox.querySelectorAll('.geom-piece-anim');
+    // 下一幀滑進精準拼合位置！
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        gNodes.forEach((g, idx) => {
+          setTimeout(() => {
+            g.style.transform = 'translate(0px, 0px)';
+            g.style.opacity = '1';
+          }, idx * 140);
+        });
+      });
+    });
   }
 
   function startGeomDrop() {
@@ -248,7 +304,7 @@
       $fb.innerHTML = '';
       round = generateGeomRound(level);
       selected = [];
-      $targetBox.innerHTML = renderShapeSvg(round.target.cells, '#ffe066', 96);
+      $targetBox.innerHTML = renderShapeSvg(round.target.cells, '#ffe066', 106, '#1b2230', FIXED_DIM);
       $needBadge.textContent = `👇 請從下方 8 塊中點選 ${round.need} 塊`;
       updateSelBar();
 
@@ -256,7 +312,7 @@
       round.pieces.forEach((p, idx) => {
         const node = el('button', {
           class: 'geom-piece',
-          html: renderShapeSvg(p.cells, p.color, 72)
+          html: renderShapeSvg(p.cells, p.color, 106, '#1b2230', FIXED_DIM)
         });
         const f = { id: idx, cells: p.cells, color: p.color, el: node };
 
@@ -285,11 +341,13 @@
     function checkSelection() {
       locked = true;
       const pickedCells = selected.map(f => f.cells);
-      const ok = canFormUnion(round.target.cells, pickedCells);
+      const solution = solveUnion(round.target.cells, pickedCells);
 
-      if (ok) {
+      if (solution) {
         correct++;
         selected.forEach(f => f.el.classList.add('snap-win'));
+        // 在目標框播放積木飛入拼合動畫！
+        renderAssembleAnimation($targetBox, round.target.cells, selected, solution);
         battle.hitBoss();
         App.confetti(26);
         updateHud();
@@ -297,9 +355,9 @@
 
         if (battle.isBossDead()) {
           ended = true;
-          nextTimer = setTimeout(finish, 950);
+          nextTimer = setTimeout(finish, 1500);
         } else {
-          nextTimer = setTimeout(spawnRound, 900);
+          nextTimer = setTimeout(spawnRound, 1650);
         }
       } else {
         mistakes++;
