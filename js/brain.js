@@ -124,7 +124,7 @@
       const union = new Set();
       let ok = true;
       for (let i = 0; i < need; i++) {
-        const base = normCells(PIECE_SHAPES[rand(0, level === 'k' ? 10 : PIECE_SHAPES.length - 1)]);
+        const base = normCells(PIECE_SHAPES[rand(0, PIECE_SHAPES.length - 1)]);
         const maxR = Math.max(...base.map(c => c[0]));
         const maxC = Math.max(...base.map(c => c[1]));
         if (i === 0) {
@@ -157,7 +157,7 @@
           if (!placedOk) { ok = false; break; }
         }
       }
-      if (ok && picked.length === need && union.size >= 4 && union.size <= (level === 'k' ? 8 : 13)) {
+      if (ok && picked.length === need && union.size >= 4 && union.size <= (level === 'k' ? 9 : 13)) {
         const tCells = normCells([...union].map(s => s.split(',').map(Number)));
         if (canFormUnion(tCells, picked)) {
           target = { name: `目標拼圖`, cells: tCells };
@@ -509,7 +509,7 @@
 
   // 美術顏料混色配方（順序無關：a+b 與 b+a 相同）
   const COLOR_MIXES = [
-    // level 1: Ollie 基礎色
+    // level 1: Ollie 基礎＋深淺入門色（16 題，不容易重複）
     { a: '紅', b: '黃', res: '橘',   lv: 1, z: ['ㄐㄩˊ'] },
     { a: '藍', b: '黃', res: '綠',   lv: 1, z: ['ㄌㄩˋ'] },
     { a: '紅', b: '藍', res: '紫',   lv: 1, z: ['ㄗˇ'] },
@@ -518,15 +518,14 @@
     { a: '黑', b: '白', res: '灰',   lv: 1, z: ['ㄏㄨㄟ'] },
     { a: '紅', b: '綠', res: '咖啡', lv: 1, z: ['ㄎㄚ','ㄈㄟ'] },
     { a: '黃', b: '白', res: '淺黃', lv: 1, z: ['ㄑㄧㄢˇ','ㄏㄨㄤˊ'] },
-    // level 2: 珊珊 深淺變化
-    { a: '橘', b: '白', res: '淺橘', lv: 2, z: ['ㄑㄧㄢˇ','ㄐㄩˊ'] },
-    { a: '紫', b: '白', res: '淺紫', lv: 2, z: ['ㄑㄧㄢˇ','ㄗˇ'] },
-    { a: '綠', b: '白', res: '淺綠', lv: 2, z: ['ㄑㄧㄢˇ','ㄌㄩˋ'] },
-    { a: '紅', b: '黑', res: '深紅', lv: 2, z: ['ㄕㄣ','ㄏㄨㄥˊ'] },
-    { a: '藍', b: '黑', res: '深藍', lv: 2, z: ['ㄕㄣ','ㄌㄢˊ'] },
-    { a: '藍', b: '綠', res: '青綠', lv: 2, z: ['ㄑㄧㄥ','ㄌㄩˋ'] },
-    { a: '黃', b: '綠', res: '黃綠', lv: 2, z: ['ㄏㄨㄤˊ','ㄌㄩˋ'] },
-    { a: '粉紅', b: '紅', res: '桃紅', lv: 2, z: ['ㄊㄠˊ','ㄏㄨㄥˊ'] },
+    { a: '橘', b: '白', res: '淺橘', lv: 1, z: ['ㄑㄧㄢˇ','ㄐㄩˊ'] },
+    { a: '紫', b: '白', res: '淺紫', lv: 1, z: ['ㄑㄧㄢˇ','ㄗˇ'] },
+    { a: '綠', b: '白', res: '淺綠', lv: 1, z: ['ㄑㄧㄢˇ','ㄌㄩˋ'] },
+    { a: '紅', b: '黑', res: '深紅', lv: 1, z: ['ㄕㄣ','ㄏㄨㄥˊ'] },
+    { a: '藍', b: '黑', res: '深藍', lv: 1, z: ['ㄕㄣ','ㄌㄢˊ'] },
+    { a: '藍', b: '綠', res: '青綠', lv: 1, z: ['ㄑㄧㄥ','ㄌㄩˋ'] },
+    { a: '黃', b: '綠', res: '黃綠', lv: 1, z: ['ㄏㄨㄤˊ','ㄌㄩˋ'] },
+    { a: '粉紅', b: '紅', res: '桃紅', lv: 1, z: ['ㄊㄠˊ','ㄏㄨㄥˊ'] },
     // level 3: Vic 完整進階調色盤
     { a: '綠', b: '黑', res: '深綠', lv: 3, z: ['ㄕㄣ','ㄌㄩˋ'] },
     { a: '紫', b: '黑', res: '深紫', lv: 3, z: ['ㄕㄣ','ㄗˇ'] },
