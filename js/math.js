@@ -1454,10 +1454,482 @@
     });
   }
 
+  /* ==================== 天降算式接接樂（目標數字＋多元 2~3 運算元算式） ==================== */
+  function makeExprForValue(val, level) {
+    // 依年級產生「結果 = val」的多元算式（最多 3 個運算元）
+    const choices = [];
+
+    if (level === 'k') {
+      // 大班（20 以內加減，2 個運算元）
+      if (val >= 2) {
+        const a = rand(1, val - 1);
+        choices.push(`${a} + ${val - a}`);
+      }
+      if (val <= 18) {
+        const b = rand(1, 20 - val);
+        choices.push(`${val + b} − ${b}`);
+      }
+      return choices.length ? choices[rand(0, choices.length - 1)] : `${val} + 0`;
+    }
+
+    if (level === 'g12') {
+      // 國小 1～2 年級：加減、2~5 乘法、簡單 3 運算元加減
+      if (val >= 4) {
+        const a = rand(2, val - 2);
+        choices.push(`${a} + ${val - a}`);
+      }
+      const subB = rand(2, Math.min(25, Math.max(3, 60 - val)));
+      choices.push(`${val + subB} − ${subB}`);
+
+      // 基礎 2~5 乘法
+      const mults = [];
+      for (let f = 2; f <= 5; f++) {
+        if (val % f === 0 && val / f >= 2 && val / f <= 9) mults.push(`${f} × ${val / f}`);
+      }
+      if (mults.length) {
+        const m = mults[rand(0, mults.length - 1)];
+        choices.push(m, m);
+      }
+
+      // 3 運算元加減（例如 10 + 6 + 4 或 15 + 8 − 3）
+      if (val >= 6) {
+        const a = rand(2, Math.max(2, Math.floor(val / 2)));
+        const b = rand(1, Math.max(1, val - a - 1));
+        const c = val - a - b;
+        if (c >= 1) choices.push(`${a} + ${b} + ${c}`);
+      }
+      const addA = rand(3, Math.max(4, val));
+      const addB = rand(2, 15);
+      const subC = addA + addB - val;
+      if (subC >= 1 && subC <= 20) choices.push(`${addA} + ${addB} − ${subC}`);
+
+      return choices[rand(0, choices.length - 1)];
+    }
+
+    // 國小三年級（g3）：加減、九九乘法、整除、以及 3 運算元混合（如 3×6+2、4×6−4）
+    if (val >= 4) {
+      const a = rand(2, val - 2);
+      choices.push(`${a} + ${val - a}`);
+    }
+    const subB = rand(3, 28);
+    choices.push(`${val + subB} − ${subB}`);
+
+    // 九九乘法
+    const mults = [];
+    for (let f = 2; f <= 9; f++) {
+      if (val % f === 0 && val / f >= 2 && val / f <= 9) mults.push(`${f} × ${val / f}`);
+    }
+    if (mults.length) {
+      const m = mults[rand(0, mults.length - 1)];
+      choices.push(m, m);
+    }
+
+    // 整除（如 60 ÷ 3）
+    if (val >= 2 && val <= 20) {
+      const divB = rand(2, 6);
+      choices.push(`${val * divB} ÷ ${divB}`);
+    }
+
+    // 3 運算元：a × b + c（例如 3 × 6 + 2 = 20）
+    const mixPlus = [];
+    for (let a = 2; a <= 9; a++) {
+      for (let b = 2; b <= 9; b++) {
+        const c = val - a * b;
+        if (c >= 1 && c <= 12) mixPlus.push(`${a}×${b}+${c}`);
+      }
+    }
+    if (mixPlus.length) {
+      const mp = mixPlus[rand(0, mixPlus.length - 1)];
+      choices.push(mp, mp);
+    }
+
+    // 3 運算元：a × b − c（例如 4 × 6 − 4 = 20）
+    const mixMinus = [];
+    for (let a = 2; a <= 9; a++) {
+      for (let b = 2; b <= 9; b++) {
+        const c = a * b - val;
+        if (c >= 1 && c <= 12) mixMinus.push(`${a}×${b}−${c}`);
+      }
+    }
+    if (mixMinus.length) {
+      const mm = mixMinus[rand(0, mixMinus.length - 1)];
+      choices.push(mm, mm);
+    }
+
+    return choices[rand(0, choices.length - 1)];
+  }
+
+  function startCatchMath() {
+    const level = App.state.level;
+    const W = 600, H = 400;
+    const GROUND_Y = H - 36;
+    const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af'];
+    const MIN_SPD = level === 'k' ? 54 : (level === 'g12' ? 70 : 86);
+    const MAX_SPD = level === 'k' ? 76 : (level === 'g12' ? 96 : 116);
+    const SPAWN_INTERVAL = level === 'k' ? 1.55 : (level === 'g12' ? 1.38 : 1.22);
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    let correct = 0, mistakes = 0, ended = false, paused = false;
+    let target = 10, lastTarget = 0;
+    let drops = [];  // { x, y, w, h, vy, text, val, color }
+    let pops = [];   // { x, y, text, color, alpha }
+    let spawnAcc = 0, missCorrectStreak = 0;
+    let rafId = null, lastTime = 0, endTimer = null;
+
+    // 玩家人偶位置與控制狀態
+    const player = { x: W / 2, y: GROUND_Y - 34, w: 68, h: 56, vx: 0 };
+    const keys = { left: false, right: false };
+    let pointerActive = false;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $pauseBtn = el('button', {
+      class: 'pill-btn',
+      onclick: () => {
+        if (ended) return;
+        paused = !paused;
+        $pauseBtn.textContent = paused ? '▶️ 繼續' : '⏸️ 暫停';
+      }
+    }, '⏸️ 暫停');
+
+    const $targetNum = el('span', { class: 'catch-target-num' }, '10');
+    const $targetBar = el('div', { class: 'catch-target-bar' },
+      el('span', { class: 'catch-target-label' }, '🎯 接住答案等於'),
+      $targetNum,
+      el('span', { class: 'catch-target-label' }, '的算式！')
+    );
+
+    const canvas = el('canvas', { class: 'catch-canvas', width: W, height: H });
+    const ctx = canvas.getContext('2d');
+    const $stage = el('div', { class: 'catch-stage' }, canvas);
+
+    function makeLRBtn(label, side) {
+      const b = el('button', { class: 'catch-lr-btn' }, label);
+      const down = (e) => { e.preventDefault(); keys[side] = true; b.classList.add('pressed'); };
+      const up = () => { keys[side] = false; b.classList.remove('pressed'); };
+      b.addEventListener('pointerdown', down);
+      b.addEventListener('pointerup', up);
+      b.addEventListener('pointerleave', up);
+      b.addEventListener('pointercancel', up);
+      return b;
+    }
+    const $controls = el('div', { class: 'catch-controls' },
+      makeLRBtn('⬅️ 往左', 'left'),
+      makeLRBtn('往右 ➡️', 'right')
+    );
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🌠 接中 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function pickTarget() {
+      const minT = level === 'k' ? 4 : (level === 'g12' ? 8 : 12);
+      const maxT = level === 'k' ? 20 : (level === 'g12' ? 45 : 64);
+      do { target = rand(minT, maxT); } while (target === lastTarget);
+      lastTarget = target;
+      $targetNum.textContent = String(target);
+      drops = [];
+      spawnAcc = 0.85; // 馬上掉第一顆
+      missCorrectStreak = 0;
+    }
+
+    function spawnDrop() {
+      if (drops.length >= 5) return;
+      // 保證不要太久沒出正確算式：若連續 2 顆都不是正解，第 3 顆必出正解
+      const wantCorrect = missCorrectStreak >= 2 || Math.random() < 0.42;
+      let val = target;
+      if (!wantCorrect) {
+        const deltas = level === 'k' ? [-4, -3, -2, -1, 1, 2, 3, 4] : [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6];
+        const valid = deltas.map(d => target + d).filter(v => v >= 1 && (level !== 'k' || v <= 20));
+        val = valid.length ? valid[rand(0, valid.length - 1)] : target + 1;
+        missCorrectStreak++;
+      } else {
+        missCorrectStreak = 0;
+      }
+
+      const text = makeExprForValue(val, level);
+      const bw = Math.max(94, text.length * 14 + 28);
+      const bh = 44;
+      // 找一個不跟上方現有方塊重疊的 X 位置
+      let bx = rand(Math.ceil(bw / 2) + 12, W - Math.ceil(bw / 2) - 12);
+      for (let t = 0; t < 15; t++) {
+        const cand = rand(Math.ceil(bw / 2) + 12, W - Math.ceil(bw / 2) - 12);
+        const clash = drops.some(d => d.y < 110 && Math.abs(d.x - cand) < (d.w + bw) / 2 + 12);
+        if (!clash) { bx = cand; break; }
+      }
+      drops.push({
+        x: bx, y: -26, w: bw, h: bh,
+        vy: MIN_SPD + Math.random() * (MAX_SPD - MIN_SPD),
+        text, val,
+        color: BLOCK_COLORS[rand(0, BLOCK_COLORS.length - 1)]
+      });
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawScene() {
+      // 藍天草地 ROBLOX 場景
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      sky.addColorStop(0, '#38bdf8');
+      sky.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, GROUND_Y);
+
+      // 可愛方塊白雲
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.fillRect(60, 42, 74, 22); ctx.fillRect(78, 30, 38, 16);
+      ctx.fillRect(390, 64, 88, 24); ctx.fillRect(412, 50, 44, 18);
+
+      // 草地底邊
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(0, GROUND_Y, W, 5);
+
+      // 天降算式方塊
+      drops.forEach(d => {
+        const px = d.x - d.w / 2, py = d.y - d.h / 2;
+        roundRect(px, py, d.w, d.h, 11);
+        ctx.fillStyle = d.color;
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.38)';
+        ctx.fillRect(px + 6, py + 4, d.w - 12, 7);
+
+        ctx.fillStyle = '#1b2230';
+        ctx.font = '900 22px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(d.text, d.x, d.y + 1);
+      });
+
+      // 畫 ROBLOX 接算式小騎士（頭頂金色接物盤）
+      const cx = player.x, cy = player.y;
+      // 金色接物盤
+      roundRect(cx - 42, cy - 30, 84, 14, 6);
+      ctx.fillStyle = '#ffe066';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#1b2230';
+      ctx.stroke();
+
+      // 黃色方塊頭
+      roundRect(cx - 17, cy - 16, 34, 24, 5);
+      ctx.fillStyle = '#f5cd30';
+      ctx.fill();
+      ctx.stroke();
+      // 眼睛與微笑
+      ctx.fillStyle = '#1b2230';
+      ctx.beginPath(); ctx.arc(cx - 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy - 2, 5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 2; ctx.stroke();
+
+      // 藍色方塊身體與舉起雙手
+      roundRect(cx - 20, cy + 8, 40, 22, 4);
+      ctx.fillStyle = '#0074bd';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // 舉高托盤的雙手
+      roundRect(cx - 32, cy - 16, 11, 28, 4);
+      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
+      roundRect(cx + 21, cy - 16, 11, 28, 4);
+      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
+
+      // 綠色雙腳
+      roundRect(cx - 17, cy + 30, 14, 14, 3);
+      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.stroke();
+      roundRect(cx + 3, cy + 30, 14, 14, 3);
+      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.stroke();
+
+      // 浮動回饋文字
+      pops.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.font = '900 25px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#1b2230';
+        ctx.strokeText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y);
+        ctx.restore();
+      });
+
+      if (paused) {
+        ctx.fillStyle = 'rgba(17, 19, 21, 0.55)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffe066';
+        ctx.font = '900 34px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('⏸️ 暫停中', W / 2, H / 2);
+      }
+    }
+
+    function loop(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+
+      if (!ended && !paused) {
+        // 鍵盤／左右按鈕移動
+        const moveSpd = 380;
+        if (keys.left) player.x -= moveSpd * dt;
+        if (keys.right) player.x += moveSpd * dt;
+        player.x = Math.max(46, Math.min(W - 46, player.x));
+
+        // 定時生成算式
+        spawnAcc += dt;
+        if (spawnAcc >= SPAWN_INTERVAL) {
+          spawnAcc = 0;
+          spawnDrop();
+        }
+
+        // 更新掉落與接取碰撞
+        const catchTop = player.y - 34;
+        const catchBot = player.y + 24;
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy * dt;
+
+          // 沒接到直接掉出畫面 → 不扣分，繼續出算式
+          if (d.y - d.h / 2 > H + 10) {
+            drops.splice(i, 1);
+            continue;
+          }
+
+          // 判斷是否被接物盤接住
+          const hitX = Math.abs(d.x - player.x) < (d.w / 2 + 38);
+          const hitY = (d.y + d.h / 2 >= catchTop) && (d.y - d.h / 2 <= catchBot);
+          if (hitX && hitY) {
+            drops.splice(i, 1);
+            if (d.val === target) {
+              correct++;
+              pops.push({ x: player.x, y: player.y - 46, text: `⚔️ 答對！${d.text}=${d.val}`, color: '#ffe066', alpha: 1 });
+              battle.hitBoss();
+              App.confetti(22);
+              updateHud();
+              if (battle.isBossDead()) {
+                ended = true;
+                drops = [];
+                endTimer = setTimeout(finish, 850);
+                break;
+              }
+              pickTarget();
+              break;
+            } else {
+              mistakes++;
+              pops.push({ x: player.x, y: player.y - 46, text: `🔥 錯了！${d.text}=${d.val}`, color: '#ff6b6b', alpha: 1 });
+              battle.hitHero();
+              updateHud();
+              if (battle.isHeroDead()) {
+                ended = true;
+                drops = [];
+                endTimer = setTimeout(finish, 850);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      pops.forEach(p => { p.y -= 42 * dt; p.alpha -= dt * 1.15; });
+      pops = pops.filter(p => p.alpha > 0);
+
+      drawScene();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function movePlayerToClientX(clientX) {
+      if (ended || paused) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * W;
+      player.x = Math.max(46, Math.min(W - 46, x));
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      pointerActive = true;
+      movePlayerToClientX(e.clientX);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointerActive && e.pointerType !== 'mouse') return;
+      if (pointerActive) e.preventDefault();
+      movePlayerToClientX(e.clientX);
+    });
+    const endPtr = () => { pointerActive = false; };
+    window.addEventListener('pointerup', endPtr);
+    window.addEventListener('pointercancel', endPtr);
+
+    function onKeyDown(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); keys.left = true; }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); keys.right = true; }
+    }
+    function onKeyUp(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+    }
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `接算式達人！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `接對 ${correct} / ${battle.bossMaxHp()} 題（接錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startCatchMath
+      });
+    }
+
+    pickTarget();
+    updateHud();
+    rafId = requestAnimationFrame(loop);
+
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score, $pauseBtn),
+      battle.el,
+      $targetBar,
+      $stage,
+      $controls,
+      el('div', { class: 'ninja-tip' }, '左右滑動畫面、按方向鍵或下方按鈕控制騎士！沒接到不扣血喔！')
+    ], { title: `${App.levelTitle()}｜天降算式接接樂` });
+
+    App.onCleanup(() => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(endTimer);
+      window.removeEventListener('pointerup', endPtr);
+      window.removeEventListener('pointercancel', endPtr);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
   App.games.snake = { start: startSnake };
   App.games.wordProblem = { start: startWordProblem };
   App.games.fruitNinja = { start: startFruitNinja };
+  App.games.catchMath = { start: startCatchMath };
 })();
