@@ -1341,7 +1341,67 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   .frog-hero { width: 58px; height: 58px; }
 }
 
+/* ---------- Administrator 管理員後台 ---------- */
+.admin-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 14px;
+}
+.admin-tabs, .admin-subtabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-card {
+  background: #fff; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 18px 16px;
+}
+.admin-h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 900; color: var(--ink); }
+.admin-sub { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+.admin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.admin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.admin-field {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 0.92rem; font-weight: 800; color: #334155;
+}
+.admin-num {
+  width: 100%; max-width: 110px; padding: 8px 10px;
+  border-radius: 10px; border: 3px solid #1b2230;
+  font-size: 1.15rem; font-weight: 900; text-align: center;
+}
+.admin-preview {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  background: #f1f5f9; border: 2px solid #cbd5e1;
+  font-size: 0.94rem; font-weight: 800; color: #1e293b;
+}
+.admin-limit-list { display: flex; flex-direction: column; gap: 10px; }
+.admin-limit-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 14px; border-radius: 12px;
+  background: #f8fafc; border: 2.5px solid #1b2230;
+}
+.admin-player-name { font-size: 1.15rem; font-weight: 900; color: var(--ink); }
+.admin-limit-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-limit-ctrl .admin-num { width: 74px; }
+
+.admin-card-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+}
+.admin-mini-card {
+  background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 10px;
+  padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.admin-mini-card.has { background: #fff9db; border-color: #1b2230; }
+.amc-ch { font-size: 1.4rem; font-weight: 900; color: var(--ink); }
+.amc-ctrl { display: flex; align-items: center; gap: 4px; }
+.amc-btn {
+  width: 26px; height: 26px; border-radius: 6px;
+  border: 2px solid #1b2230; background: #fff;
+  font-size: 1rem; font-weight: 900; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.amc-btn:active { background: var(--yellow); }
+.amc-val { min-width: 20px; text-align: center; font-weight: 900; font-size: 0.95rem; }
+
 @media (max-width: 520px) {
+  .admin-grid-3 { grid-template-columns: 1fr; }
+  .admin-card-grid { grid-template-columns: repeat(3, 1fr); }
   .question-card .word-problem-q { font-size: 1.22rem; padding: 8px 40px 4px 4px; }
   .shop-grid { grid-template-columns: 1fr; }
   .voucher-card { flex-direction: column; align-items: flex-start; }

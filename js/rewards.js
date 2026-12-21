@@ -41,6 +41,68 @@
   /* ---------- 本機儲存與 Google Sheet 同步 ---------- */
   const LS_PREFIX = 'block_island_rewards_v1_';
   const LS_URL_KEY = 'block_island_sheet_url_v1';
+  const LS_ADMIN_KEY = 'block_island_admin_cfg_v1';
+  const PLAYERS = ['Ollie', '珊珊', 'Vic'];
+
+  function defaultAdminConfig() {
+    return {
+      wheel: { card: 4, coin: 3, cert: 2 },
+      prices: { shop: CONFIG.SHOP_PRICE, sell: CONFIG.SELL_PRICE, cert: CONFIG.CERT_PRICE },
+      limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT }
+    };
+  }
+
+  function normalizeAdminConfig(raw) {
+    const def = defaultAdminConfig();
+    const c = Object.assign({}, def, raw || {});
+    c.wheel = Object.assign({}, def.wheel, (raw && raw.wheel) || {});
+    c.wheel.card = Math.max(0, Math.min(9, Number(c.wheel.card) || 0));
+    c.wheel.coin = Math.max(0, Math.min(9, Number(c.wheel.coin) || 0));
+    c.wheel.cert = Math.max(0, Math.min(9, Number(c.wheel.cert) || 0));
+    if (c.wheel.card + c.wheel.coin + c.wheel.cert === 0) c.wheel = def.wheel;
+    c.prices = Object.assign({}, def.prices, (raw && raw.prices) || {});
+    c.prices.shop = Math.max(1, Number(c.prices.shop) || def.prices.shop);
+    c.prices.sell = Math.max(0, Number(c.prices.sell) || def.prices.sell);
+    c.prices.cert = Math.max(0, Number(c.prices.cert) || def.prices.cert);
+    c.limits = Object.assign({}, def.limits, (raw && raw.limits) || {});
+    PLAYERS.forEach(p => {
+      const v = Number(c.limits[p]);
+      c.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : CONFIG.HOURLY_LIMIT;
+    });
+    return c;
+  }
+
+  function getAdminConfig() {
+    try {
+      const txt = localStorage.getItem(LS_ADMIN_KEY);
+      return txt ? normalizeAdminConfig(JSON.parse(txt)) : defaultAdminConfig();
+    } catch (e) {
+      return defaultAdminConfig();
+    }
+  }
+
+  function saveAdminConfig(cfg, logDetail) {
+    const norm = normalizeAdminConfig(cfg);
+    try { localStorage.setItem(LS_ADMIN_KEY, JSON.stringify(norm)); } catch (e) {}
+    const st = defaultState();
+    st.shopBought = { _adminCfg: norm };
+    return pushToSheet('__CONFIG__', st, '管理員設定', logDetail || '更新後台設定');
+  }
+
+  async function syncAdminConfig() {
+    const url = getApiUrl();
+    if (!url) return getAdminConfig();
+    try {
+      const res = await fetch(`${url}?player=${encodeURIComponent('__CONFIG__')}&_=${Date.now()}`);
+      const data = await res.json();
+      if (data && data.ok && data.state && data.state.shopBought && data.state.shopBought._adminCfg) {
+        const norm = normalizeAdminConfig(data.state.shopBought._adminCfg);
+        try { localStorage.setItem(LS_ADMIN_KEY, JSON.stringify(norm)); } catch (e) {}
+        return norm;
+      }
+    } catch (e) {}
+    return getAdminConfig();
+  }
 
   function getApiUrl() {
     if (CONFIG.SHEET_API_URL) return CONFIG.SHEET_API_URL.trim();
@@ -177,23 +239,30 @@
 
   /* ---------- 九宮格轉盤盤面與發放獎勵 ---------- */
   function buildWheelSlots() {
-    // 4 格不重複字卡 + 3 格金幣(10/20/30) + 2 格獎狀 = 9 格
+    const cfg = getAdminConfig();
+    let nCard = cfg.wheel.card, nCoin = cfg.wheel.coin, nCert = cfg.wheel.cert;
+    const sum = nCard + nCoin + nCert;
+    if (sum !== 9) {
+      // 若總和不是 9，按比例分配成 9 格
+      nCard = Math.round((nCard / sum) * 9);
+      nCoin = Math.round((nCoin / sum) * 9);
+      nCert = Math.max(0, 9 - nCard - nCoin);
+      while (nCard + nCoin + nCert > 9) {
+        if (nCard >= nCoin && nCard >= nCert) nCard--;
+        else if (nCoin >= nCert) nCoin--;
+        else nCert--;
+      }
+      while (nCard + nCoin + nCert < 9) nCard++;
+    }
     const pool = ALL_CARDS.slice();
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    const slots = [
-      { type: 'card', ch: pool[0] },
-      { type: 'card', ch: pool[1] },
-      { type: 'card', ch: pool[2] },
-      { type: 'card', ch: pool[3] },
-      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[0] || 10 },
-      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[1] || 20 },
-      { type: 'coin', amount: CONFIG.COIN_AMOUNTS[2] || 30 },
-      { type: 'cert' },
-      { type: 'cert' }
-    ];
+    const slots = [];
+    for (let i = 0; i < nCard; i++) slots.push({ type: 'card', ch: pool[i % pool.length] });
+    for (let i = 0; i < nCoin; i++) slots.push({ type: 'coin', amount: CONFIG.COIN_AMOUNTS[i % CONFIG.COIN_AMOUNTS.length] || 10 });
+    for (let i = 0; i < nCert; i++) slots.push({ type: 'cert' });
     for (let i = slots.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [slots[i], slots[j]] = [slots[j], slots[i]];
@@ -250,9 +319,10 @@
 
   function exchangeCerts(player, count) {
     const st = loadLocal(player);
+    const certPrice = getAdminConfig().prices.cert;
     const n = Math.min(st.certs, Math.max(1, count));
     if (n <= 0) return { ok: false, state: st };
-    const gain = n * CONFIG.CERT_PRICE;
+    const gain = n * certPrice;
     st.certs -= n;
     st.coins += gain;
     pushToSheet(player, st, '獎狀換金幣', `${n} 張獎狀兌換 ${gain} 金幣`);
@@ -261,31 +331,33 @@
 
   function sellCard(player, ch) {
     const st = loadLocal(player);
+    const sellPrice = getAdminConfig().prices.sell;
     const have = Number(st.cards[ch]) || 0;
     if (have <= 0) return { ok: false, state: st };
     st.cards[ch] = have - 1;
     if (st.cards[ch] <= 0) delete st.cards[ch];
-    st.coins += CONFIG.SELL_PRICE;
-    pushToSheet(player, st, '賣出字卡', `賣出字卡「${ch}」獲得 ${CONFIG.SELL_PRICE} 金幣`);
-    return { ok: true, gain: CONFIG.SELL_PRICE, state: st };
+    st.coins += sellPrice;
+    pushToSheet(player, st, '賣出字卡', `賣出字卡「${ch}」獲得 ${sellPrice} 金幣`);
+    return { ok: true, gain: sellPrice, state: st };
   }
 
   function buyShopCard(player, slotIdx) {
     const st = loadLocal(player);
+    const shopPrice = getAdminConfig().prices.shop;
     const shop = getDailyShop(player);
     const ch = shop.items[slotIdx];
     if (!ch) return { ok: false, reason: '無此商品', state: st };
     const bought = Array.isArray(st.shopBought[shop.date]) ? st.shopBought[shop.date] : [];
     if (bought.includes(slotIdx)) return { ok: false, reason: '今天已經買過這張囉！', state: st };
-    if (st.coins < CONFIG.SHOP_PRICE) return { ok: false, reason: `金幣不夠（需要 ${CONFIG.SHOP_PRICE} 金幣）`, state: st };
+    if (st.coins < shopPrice) return { ok: false, reason: `金幣不夠（需要 ${shopPrice} 金幣）`, state: st };
 
-    st.coins -= CONFIG.SHOP_PRICE;
+    st.coins -= shopPrice;
     st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
     // 只保留今日賣場購買紀錄，並保留 _playLog 遊玩次數紀錄
     const prevLog = st.shopBought._playLog;
     st.shopBought = { [shop.date]: [...bought, slotIdx] };
     if (prevLog) st.shopBought._playLog = prevLog;
-    pushToSheet(player, st, '賣場買字卡', `花費 ${CONFIG.SHOP_PRICE} 金幣購買字卡「${ch}」`);
+    pushToSheet(player, st, '賣場買字卡', `花費 ${shopPrice} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
 
@@ -333,15 +405,19 @@
   function getPlayStatus(player, gameKey) {
     const now = Date.now();
     const st = loadLocal(player);
+    const cfg = getAdminConfig();
+    const limit = (cfg.limits && typeof cfg.limits[player] === 'number') ? cfg.limits[player] : CONFIG.HOURLY_LIMIT;
     const logMap = (st.shopBought && st.shopBought._playLog) || {};
     const list = pruneLog(logMap[gameKey], now);
     const used = list.length;
-    const limit = CONFIG.HOURLY_LIMIT;
     const remaining = Math.max(0, limit - used);
     let waitMin = 0;
-    if (remaining === 0 && list.length > 0) {
-      const oldest = Math.min(...list);
-      waitMin = Math.max(1, Math.ceil((oldest + CONFIG.HOURLY_WINDOW_MS - now) / 60000));
+    if (remaining === 0) {
+      if (limit === 0) waitMin = 60;
+      else if (list.length > 0) {
+        const oldest = Math.min(...list);
+        waitMin = Math.max(1, Math.ceil((oldest + CONFIG.HOURLY_WINDOW_MS - now) / 60000));
+      }
     }
     return { used, limit, remaining, waitMin };
   }
@@ -467,6 +543,7 @@
     function render() {
       $root.innerHTML = '';
       const hasUrl = !!getApiUrl();
+      const prices = getAdminConfig().prices;
       const shop = getDailyShop(player);
       const boughtToday = Array.isArray(st.shopBought[shop.date]) ? st.shopBought[shop.date] : [];
 
@@ -484,14 +561,14 @@
               const res = exchangeCerts(player, 1);
               if (res.ok) { st = res.state; App.sfx('good'); setToast(`📜 1 張獎狀換得 +${res.gain} 金幣！`); }
             }
-          }, `📜 換 1 張 (+${CONFIG.CERT_PRICE}`, App.coinIcon(), ')') : null,
+          }, `📜 換 1 張 (+${prices.cert}`, App.coinIcon(), ')') : null,
           st.certs > 1 ? el('button', {
             class: 'pill-btn on',
             onclick: () => {
               const res = exchangeCerts(player, st.certs);
               if (res.ok) { st = res.state; App.sfx('win'); setToast(`📜 全部 ${res.n} 張獎狀換得 +${res.gain} 金幣！`); }
             }
-          }, `⚡ 全部換 (+${st.certs * CONFIG.CERT_PRICE}`, App.coinIcon(), ')') : null,
+          }, `⚡ 全部換 (+${st.certs * prices.cert}`, App.coinIcon(), ')') : null,
           el('button', {
             class: 'pill-btn',
             onclick: openSheetModal
@@ -524,14 +601,14 @@
         ));
       }
 
-      // 3. 每日字卡賣場（每天 3 張隨機字卡，每張 100 金幣）
-      $root.appendChild(el('div', { class: 'section-title' }, `🛒 今日字卡賣場（${shop.date}・每張 ${CONFIG.SHOP_PRICE} `, App.coinIcon(), '）'));
+      // 3. 每日字卡賣場（每天 3 張隨機字卡）
+      $root.appendChild(el('div', { class: 'section-title' }, `🛒 今日字卡賣場（${shop.date}・每張 ${prices.shop} `, App.coinIcon(), '）'));
       $root.appendChild(el('div', { class: 'shop-grid' },
         shop.items.map((ch, idx) => {
           const isBought = boughtToday.includes(idx);
           const have = Number(st.cards[ch]) || 0;
           const relatedNames = prizesForCard(ch).map(p => p.emoji + p.name).join(' / ');
-          const canAfford = st.coins >= CONFIG.SHOP_PRICE;
+          const canAfford = st.coins >= prices.shop;
           return el('div', { class: 'shop-card' + (isBought ? ' sold' : '') },
             el('div', { class: 'card-tile big' }, ch),
             el('div', { class: 'shop-meta' }, relatedNames),
@@ -545,12 +622,12 @@
                   st = res.state;
                   App.sfx('win');
                   App.confetti(40);
-                  setToast(`🛒 成功買到字卡「${ch}」！（花費 ${CONFIG.SHOP_PRICE} 金幣）`);
+                  setToast(`🛒 成功買到字卡「${ch}」！（花費 ${prices.shop} 金幣）`);
                 } else {
                   setToast(res.reason, 'bad');
                 }
               }
-            }, isBought ? '✅ 今日已購' : (canAfford ? [App.coinIcon(), ` ${CONFIG.SHOP_PRICE} 購買`] : [`🔒 需 ${CONFIG.SHOP_PRICE} `, App.coinIcon()]))
+            }, isBought ? '✅ 今日已購' : (canAfford ? [App.coinIcon(), ` ${prices.shop} 購買`] : [`🔒 需 ${prices.shop} `, App.coinIcon()]))
           );
         })
       ));
@@ -582,7 +659,7 @@
                         setToast(`💰 賣出字卡「${ch}」，獲得 +${res.gain} 金幣！`);
                       }
                     }
-                  }, `賣 +${CONFIG.SELL_PRICE}`, App.coinIcon()) : el('div', { class: 'sell-mini off' }, '未獲得')
+                  }, `賣 +${prices.sell}`, App.coinIcon()) : el('div', { class: 'sell-mini off' }, '未獲得')
                 );
               })
             ),
@@ -609,11 +686,299 @@
 
     // 打開頁面時順便從 Google Sheet 抓一次最新資料
     if (getApiUrl()) {
-      syncFromSheet(player).then(fresh => {
+      Promise.all([syncAdminConfig(), syncFromSheet(player)]).then(([, fresh]) => {
         st = fresh;
         render();
       });
     }
+  }
+
+  /* ==================== 🛡️ 管理員後台 (I'm administrator) ==================== */
+  function showAdmin() {
+    const { el } = App;
+    let cfg = getAdminConfig();
+    let states = {};
+    PLAYERS.forEach(p => { states[p] = loadLocal(p); });
+    let activeTab = 'odds'; // 'odds' | 'limits' | 'players'
+    let selectedPlayer = 'Ollie';
+    let toast = '';
+    let toastCls = 'good';
+    const $root = el('div', { class: 'admin-panel' });
+
+    function notify(msg, cls = 'good') {
+      toast = msg;
+      toastCls = cls;
+      render();
+    }
+
+    async function refreshAllFromCloud() {
+      if (!getApiUrl()) return notify('尚未設定 Google Sheet 網址（目前為本機模式）', 'bad');
+      notify('☁️ 正在從 Google Sheet 同步全部資料...', '');
+      const [freshCfg, ...freshStates] = await Promise.all([
+        syncAdminConfig(),
+        ...PLAYERS.map(p => syncFromSheet(p))
+      ]);
+      cfg = freshCfg;
+      PLAYERS.forEach((p, i) => { states[p] = freshStates[i]; });
+      notify('✅ 已同步所有玩家與後台最新資料！', 'good');
+    }
+
+    function renderOddsTab() {
+      const w = cfg.wheel;
+      const p = cfg.prices;
+      const total = Math.max(1, w.card + w.coin + w.cert);
+      const pct = (n) => ((n / total) * 100).toFixed(1) + '%';
+
+      const $cardIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9, value: w.card });
+      const $coinIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9, value: w.coin });
+      const $certIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9, value: w.cert });
+      const $preview = el('div', { class: 'admin-preview' });
+
+      const $shopIn = el('input', { class: 'admin-num', type: 'number', min: 1, max: 9999, value: p.shop });
+      const $sellIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9999, value: p.sell });
+      const $certPriceIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9999, value: p.cert });
+
+      function updatePreview() {
+        const a = Math.max(0, Number($cardIn.value) || 0);
+        const b = Math.max(0, Number($coinIn.value) || 0);
+        const c = Math.max(0, Number($certIn.value) || 0);
+        const s = a + b + c;
+        const t = Math.max(1, s);
+        $preview.textContent = s === 9
+          ? `✅ 總計 9 格：字卡 ${((a / t) * 100).toFixed(1)}%・金幣 ${((b / t) * 100).toFixed(1)}%・獎狀 ${((c / t) * 100).toFixed(1)}%`
+          : `⚠️ 目前總計 ${s} 格（建議加起來為 9 格，儲存時會自動按比例換算為 9 格）`;
+      }
+      [$cardIn, $coinIn, $certIn].forEach(inp => inp.addEventListener('input', updatePreview));
+      updatePreview();
+
+      return el('div', { class: 'admin-card' },
+        el('h3', { class: 'admin-h3' }, '🎡 九宮格轉盤獎品格數分配（共 9 格）'),
+        el('div', { class: 'admin-grid-3' },
+          el('label', { class: 'admin-field' }, el('span', null, `🃏 大獎字卡（目前 ${pct(w.card)}）`), $cardIn),
+          el('label', { class: 'admin-field' }, el('span', null, `🪙 ROBLOX 金幣（目前 ${pct(w.coin)}）`), $coinIn),
+          el('label', { class: 'admin-field' }, el('span', null, `📜 感謝獎狀（目前 ${pct(w.cert)}）`), $certIn)
+        ),
+        $preview,
+        el('h3', { class: 'admin-h3', style: 'margin-top:16px' }, '💰 經濟數值設定'),
+        el('div', { class: 'admin-grid-3' },
+          el('label', { class: 'admin-field' }, el('span', null, '🛒 賣場買 1 張字卡（金幣）'), $shopIn),
+          el('label', { class: 'admin-field' }, el('span', null, '💰 賣出 1 張字卡（金幣）'), $sellIn),
+          el('label', { class: 'admin-field' }, el('span', null, '📜 1 張獎狀換（金幣）'), $certPriceIn)
+        ),
+        el('div', { style: 'margin-top:16px' },
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: async () => {
+              cfg.wheel = {
+                card: Math.max(0, Math.min(9, Number($cardIn.value) || 0)),
+                coin: Math.max(0, Math.min(9, Number($coinIn.value) || 0)),
+                cert: Math.max(0, Math.min(9, Number($certIn.value) || 0))
+              };
+              cfg.prices = {
+                shop: Math.max(1, Number($shopIn.value) || 100),
+                sell: Math.max(0, Number($sellIn.value) || 10),
+                cert: Math.max(0, Number($certPriceIn.value) || 5)
+              };
+              await saveAdminConfig(cfg, `調整機率 字卡${cfg.wheel.card}/金幣${cfg.wheel.coin}/獎狀${cfg.wheel.cert}`);
+              App.sfx('win');
+              notify('✅ 獎品機率與經濟設定已儲存並同步到 Google Sheet！');
+            }
+          }, '💾 儲存機率與經濟設定')
+        )
+      );
+    }
+
+    function renderLimitsTab() {
+      const inputs = {};
+      const rows = PLAYERS.map(p => {
+        const inp = el('input', {
+          class: 'admin-num', type: 'number', min: 0, max: 99,
+          value: cfg.limits[p] != null ? cfg.limits[p] : CONFIG.HOURLY_LIMIT
+        });
+        inputs[p] = inp;
+
+        const now = Date.now();
+        const logMap = (states[p].shopBought && states[p].shopBought._playLog) || {};
+        const activeGames = Object.entries(logMap)
+          .map(([k, arr]) => [k, pruneLog(arr, now).length])
+          .filter(([, cnt]) => cnt > 0);
+        const summary = activeGames.length
+          ? activeGames.map(([k, cnt]) => `${k}: ${cnt}次`).join('、')
+          : '本小時尚未遊玩';
+
+        return el('div', { class: 'admin-limit-row' },
+          el('div', { class: 'admin-limit-info' },
+            el('div', { class: 'admin-player-name' }, `👤 ${p}`),
+            el('div', { class: 'admin-sub' }, `本小時紀錄：${summary}`)
+          ),
+          el('div', { class: 'admin-limit-ctrl' },
+            el('span', { style: 'font-weight:800;font-size:0.9rem' }, '每小時上限'),
+            inp,
+            el('span', { style: 'font-weight:800;font-size:0.9rem' }, '次'),
+            el('button', {
+              class: 'pill-btn',
+              onclick: () => {
+                states[p] = resetPlayLimits(p);
+                App.sfx('good');
+                notify(`🔄 已重置 ${p} 本小時所有遊戲的冷卻次數！`);
+              }
+            }, '🔄 重置次數')
+          )
+        );
+      });
+
+      return el('div', { class: 'admin-card' },
+        el('h3', { class: 'admin-h3' }, '⏳ 控制每人每遊戲「每小時可玩次數」'),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:12px' }, '設為 0 表示暫停該玩家遊玩；設為 99 代表幾乎不限制。'),
+        el('div', { class: 'admin-limit-list' }, rows),
+        el('div', { style: 'margin-top:16px' },
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: async () => {
+              PLAYERS.forEach(p => {
+                const v = Number(inputs[p].value);
+                cfg.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : 5;
+              });
+              await saveAdminConfig(cfg, `調整每小時次數上限 Ollie:${cfg.limits.Ollie} 珊珊:${cfg.limits['珊珊']} Vic:${cfg.limits.Vic}`);
+              App.sfx('win');
+              notify('✅ 每人遊玩次數上限已儲存並同步至 Google Sheet！');
+            }
+          }, '💾 儲存次數設定')
+        )
+      );
+    }
+
+    function renderPlayersTab() {
+      const p = selectedPlayer;
+      const st = states[p];
+      const $coinsIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 99999, value: st.coins });
+      const $certsIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9999, value: st.certs });
+
+      const $tabs = el('div', { class: 'admin-subtabs' },
+        PLAYERS.map(name => el('button', {
+          class: 'pill-btn ' + (name === p ? 'on' : ''),
+          onclick: () => { selectedPlayer = name; render(); }
+        }, `👤 ${name}`))
+      );
+
+      // 15 張字卡快速 +/- 調整
+      const $cardGrid = el('div', { class: 'admin-card-grid' },
+        ALL_CARDS.map(ch => {
+          const cnt = Number(st.cards[ch]) || 0;
+          return el('div', { class: 'admin-mini-card' + (cnt > 0 ? ' has' : '') },
+            el('div', { class: 'amc-ch' }, ch),
+            el('div', { class: 'amc-ctrl' },
+              el('button', {
+                class: 'amc-btn',
+                onclick: () => {
+                  const next = Math.max(0, (Number(st.cards[ch]) || 0) - 1);
+                  if (next > 0) st.cards[ch] = next;
+                  else delete st.cards[ch];
+                  render();
+                }
+              }, '−'),
+              el('span', { class: 'amc-val' }, String(cnt)),
+              el('button', {
+                class: 'amc-btn',
+                onclick: () => {
+                  st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
+                  render();
+                }
+              }, '+')
+            )
+          );
+        })
+      );
+
+      // 兌換券清單（可核銷、也可直接頒發）
+      const $vouchers = st.vouchers.length
+        ? el('div', { class: 'voucher-list' },
+            st.vouchers.map((v, idx) =>
+              el('div', { class: 'voucher-card' },
+                el('div', null,
+                  el('div', { class: 'voucher-name' }, `${v.emoji} ${v.name}`),
+                  el('div', { class: 'voucher-time' }, `取得：${v.createdAt || '—'}`)
+                ),
+                el('button', {
+                  class: 'pill-btn on',
+                  onclick: () => {
+                    st.vouchers.splice(idx, 1);
+                    pushToSheet(p, st, '管理員核銷', `管理員核銷兌換券【${v.name}】`);
+                    App.sfx('good');
+                    notify(`✅ 已幫 ${p} 核銷【${v.name}】並同步雲端！`);
+                  }
+                }, '✅ 核銷扣除')
+              )
+            )
+          )
+        : el('div', { class: 'hub-empty' }, `${p} 目前沒有未使用的兌換券`);
+
+      const $issueBtns = el('div', { class: 'wallet-actions', style: 'margin-top:10px' },
+        CONFIG.PRIZES.map(pr => el('button', {
+          class: 'pill-btn',
+          onclick: () => {
+            const now = new Date();
+            const stamp = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            st.vouchers.unshift({
+              id: 'v_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              prizeId: pr.id, emoji: pr.emoji, name: pr.name, createdAt: stamp + '（管理員頒發）'
+            });
+            pushToSheet(p, st, '管理員頒發', `管理員頒發兌換券【${pr.name}】`);
+            App.sfx('win');
+            notify(`🎁 已手動頒發【${pr.name}】兌換券給 ${p}！`);
+          }
+        }, `➕ 頒發 ${pr.emoji}${pr.name}`))
+      );
+
+      return el('div', { class: 'admin-card' },
+        $tabs,
+        el('div', { class: 'admin-grid-2', style: 'margin-top:12px' },
+          el('label', { class: 'admin-field' }, el('span', null, [App.coinIcon(), ` ${p} 的金幣`]), $coinsIn),
+          el('label', { class: 'admin-field' }, el('span', null, `📜 ${p} 的獎狀張數`), $certsIn)
+        ),
+        el('h3', { class: 'admin-h3', style: 'margin-top:14px' }, `🃏 ${p} 的 15 張字卡數量`),
+        $cardGrid,
+        el('div', { style: 'margin-top:14px' },
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: async () => {
+              st.coins = Math.max(0, Number($coinsIn.value) || 0);
+              st.certs = Math.max(0, Number($certsIn.value) || 0);
+              await pushToSheet(p, st, '管理員調整資產', `金幣=${st.coins}, 獎狀=${st.certs}, 字卡總數=${Object.values(st.cards).reduce((a, b) => a + b, 0)}`);
+              App.sfx('win');
+              notify(`✅ 已儲存 ${p} 的金幣、獎狀與字卡並同步至 Google Sheet！`);
+            }
+          }, `💾 儲存 ${p} 的資產與字卡`)
+        ),
+        el('h3', { class: 'admin-h3', style: 'margin-top:18px' }, `🎟️ ${p} 的兌換券管理（${st.vouchers.length} 張）`),
+        $vouchers,
+        $issueBtns
+      );
+    }
+
+    function render() {
+      $root.innerHTML = '';
+      $root.appendChild(el('div', { class: 'admin-topbar' },
+        el('div', { class: 'admin-tabs' },
+          el('button', { class: 'pill-btn ' + (activeTab === 'odds' ? 'on' : ''), onclick: () => { activeTab = 'odds'; render(); } }, '🎡 獎品機率'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 遊玩次數'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理')
+        ),
+        el('button', { class: 'pill-btn', onclick: refreshAllFromCloud }, '🔄 同步雲端')
+      ));
+
+      if (toast) {
+        $root.appendChild(el('div', { class: 'ws-toast ' + toastCls, style: 'margin-bottom:12px' }, toast));
+      }
+
+      if (activeTab === 'odds') $root.appendChild(renderOddsTab());
+      else if (activeTab === 'limits') $root.appendChild(renderLimitsTab());
+      else $root.appendChild(renderPlayersTab());
+    }
+
+    render();
+    App.setScreen([$root], { title: "🛡️ Administrator 管理後台", screen: 'level' });
+    refreshAllFromCloud();
   }
 
   window.Rewards = {
@@ -622,6 +987,8 @@
     prizesForCard,
     loadLocal,
     syncFromSheet,
+    getAdminConfig,
+    syncAdminConfig,
     buildWheelSlots,
     grantReward,
     rollChest,
@@ -635,6 +1002,7 @@
     resetPlayLimits,
     getApiUrl,
     setApiUrl,
-    showHub
+    showHub,
+    showAdmin
   };
 })();

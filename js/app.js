@@ -511,8 +511,48 @@
     $zhuyin.classList.toggle('on', state.zhuyinG3);
   }
 
+  function promptAdminLogin() {
+    const $err = el('div', { style: 'color:#e03c31;font-weight:900;min-height:22px;font-size:0.95rem' });
+    const $input = el('input', {
+      class: 'sheet-input',
+      type: 'password',
+      placeholder: '請輸入管理員密碼',
+      autocomplete: 'off'
+    });
+    const submit = () => {
+      if ($input.value === 'howdareyou') {
+        backdrop.remove();
+        if (window.Rewards && Rewards.showAdmin) Rewards.showAdmin();
+      } else {
+        sfx('bad');
+        $err.textContent = '❌ 密碼錯誤，請再試一次！';
+        $input.value = '';
+        $input.focus();
+      }
+    };
+    $input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+
+    const backdrop = el('div', { class: 'modal-backdrop' },
+      el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+        el('div', { style: 'font-size:2.8rem' }, '🛡️'),
+        el('h3', { class: 'modal-title' }, "I'm administrator"),
+        el('div', { style: 'font-size:0.95rem;font-weight:700;color:#5b6980' }, '管理員專用後台，請輸入密碼進入'),
+        $input,
+        $err,
+        el('div', { class: 'btn-row' },
+          el('button', { class: 'action-btn c-green', onclick: submit }, '🔓 進入後台'),
+          el('button', { class: 'action-btn c-blue', onclick: () => backdrop.remove() }, '取消')
+        )
+      )
+    );
+    backdrop.addEventListener('click', () => backdrop.remove());
+    document.body.appendChild(backdrop);
+    setTimeout(() => $input.focus(), 50);
+  }
+
   function showHome() {
     state.level = null;
+    if (window.Rewards && Rewards.syncAdminConfig) Rewards.syncAdminConfig();
     setScreen([
       mascot('嗨！我是方塊騎士！先選你是誰，一起去打怪獸集字換大獎吧！'),
       el('div', { class: 'menu-grid' },
@@ -524,7 +564,10 @@
           el('span', { class: 'sub' }, '國小 1～2 年級・100 以內加減＆基礎乘法・成語・英文')),
         el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
           el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
-          el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文'))
+          el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文')),
+        el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
+          el('span', { class: 'emoji' }, '🛡️'), "I'm administrator",
+          el('span', { class: 'sub' }, '家長管理後台・獎品機率・獎勵狀態・次數控制'))
       )
     ], { showHome: false, screen: 'home' });
   }
@@ -609,7 +652,10 @@
     );
 
     if (window.Rewards && Rewards.getApiUrl()) {
-      Rewards.syncFromSheet(L.player).then(fresh => {
+      Promise.all([
+        Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
+        Rewards.syncFromSheet(L.player)
+      ]).then(([, fresh]) => {
         renderHubSub(fresh);
         cardUpdaters.forEach(fn => fn());
       });
