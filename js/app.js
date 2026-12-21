@@ -702,7 +702,7 @@
       el('div', { class: 'section-title' }, '🏠 生活'),
       el('div', { class: 'menu-grid' },
         card('clockMaker', 'c-orange', '🕰️', '小小鐘錶匠', level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題')),
-        card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '22 縣市看名點圖 × 看圖選名')
+        card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '本島 19 縣市看名點圖 × 看圖選名')
       ),
       el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (中班基礎)' : '🔤 English (Age 8)')),
       el('div', { class: 'menu-grid' },

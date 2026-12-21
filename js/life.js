@@ -476,6 +476,11 @@
       pathByName.forEach(p => {
         p.classList.remove('tw-flash', 'tw-right', 'tw-wrong');
       });
+      // 永遠將所有縣市依原順序排回（確保台北/基隆/新竹市/嘉義市在最上層好點擊）
+      counties.forEach(c => {
+        const p = pathByName.get(c.name);
+        if (p) $mapSvg.appendChild(p);
+      });
     }
 
     function updateHud() {
@@ -506,7 +511,10 @@
       } else {
         $prompt.textContent = '地圖上閃爍的縣市是哪一個？';
         const p = pathByName.get(current.name);
-        if (p) p.classList.add('tw-flash');
+        if (p) {
+          $mapSvg.appendChild(p); // 移到最上層，發光白框不會被鄰縣遮住！
+          p.classList.add('tw-flash');
+        }
 
         const others = sample(counties.filter(x => x.name !== current.name), 3);
         const options = shuffle([current, ...others]);
@@ -527,6 +535,7 @@
       const right = pickedName === current.name;
       const correctPath = pathByName.get(current.name);
       if (correctPath) {
+        $mapSvg.appendChild(correctPath);
         correctPath.classList.remove('tw-flash');
         correctPath.classList.add('tw-right');
       }
