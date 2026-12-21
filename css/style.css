@@ -1161,6 +1161,55 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   margin-top: 12px; display: flex; flex-direction: column; gap: 10px;
 }
 
+/* 🌟 滿血 15% 超級大爆發 FEVER MODE（全 9 格字卡 BONUS！） */
+.wheel-box.fever-mode {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #4c1d95 0%, #be185d 35%, #ea580c 68%, #ca8a04 100%);
+  background-size: 240% 240%;
+  border: 5px solid #ffe066;
+  box-shadow: 0 0 0 4px #111315, 0 0 36px rgba(255, 215, 0, 0.95), 0 0 65px rgba(255, 87, 34, 0.75);
+  animation: feverBg 2.4s ease infinite, stageShakeLg .55s ease;
+}
+@keyframes feverBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.fever-banner {
+  margin: -4px 0 10px; padding: 8px 10px; border-radius: 12px;
+  border: 3px solid #1b2230;
+  background: linear-gradient(90deg, #fff176, #ff9100, #ff4081, #ffe066);
+  background-size: 220% 100%;
+  color: #1b2230; font-size: 1.08rem; font-weight: 900; text-align: center;
+  box-shadow: 0 4px 0 #1b2230, 0 0 18px rgba(255, 224, 102, 0.95);
+  animation: feverBannerPop .6s cubic-bezier(.22,1.5,.36,1), feverBg 1.8s linear infinite;
+}
+@keyframes feverBannerPop {
+  0% { opacity: 0; transform: scale(0.35) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.wheel-box.fever-mode .wheel-cell.t-card {
+  background: linear-gradient(135deg, #fff9c4 0%, #ffd54f 50%, #ff9800 100%);
+  border-color: #fff;
+  box-shadow: 0 4px 0 #111315, 0 0 14px rgba(255, 224, 102, 0.9);
+  animation: feverCellPop .45s cubic-bezier(.22,1.5,.36,1) both;
+}
+.wheel-box.fever-mode .wheel-cell.t-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: 9px; pointer-events: none;
+  background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.75) 50%, transparent 75%);
+  background-size: 220% 100%;
+  animation: shimmerSweep 1.6s linear infinite;
+}
+@keyframes feverCellPop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes shimmerSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -100% 0; }
+}
+
 .play-badge {
   display: inline-block; margin-top: 8px; padding: 3px 10px;
   border-radius: 999px; font-size: 0.8rem; font-weight: 900;

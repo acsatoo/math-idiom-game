@@ -140,6 +140,8 @@
         tone(1280 + boost, 0.1, 0.14, 'sine', 0.15);
       } else if (kind === 'ko') {
         [523, 659, 784, 1047, 1318].forEach((f, i) => tone(f, i * 0.07, 0.26, 'triangle', 0.18));
+      } else if (kind === 'fever') {
+        [523, 659, 784, 1047, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.065, 0.34, 'triangle', 0.2));
       } else if (kind === 'chomp') {
         tone(160, 0, 0.14, 'sawtooth', 0.2);
         tone(95, 0.08, 0.24, 'square', 0.16);
@@ -773,24 +775,32 @@
     let spinning = false;
     let spinTimer = null;
 
+    const feverChance = (window.Rewards && Rewards.getAdminConfig) ? Rewards.getAdminConfig().feverChance : 15;
+    const isFever = perfect && (Math.random() * 100 < feverChance);
+
     const slots = window.Rewards
-      ? Rewards.buildWheelSlots()
+      ? Rewards.buildWheelSlots(isFever)
       : [
         { type: 'card', ch: '海' }, { type: 'coin', amount: 10 }, { type: 'cert' },
         { type: 'coin', amount: 20 }, { type: 'card', ch: '吃' }, { type: 'cert' },
         { type: 'cert' }, { type: 'coin', amount: 30 }, { type: 'card', ch: 'I' }
       ];
 
+    if (isFever) {
+      setTimeout(() => { sfx('fever'); confetti(200); }, 180);
+    }
+
     // 視覺跑馬燈順序（外圈順時針＋中間）
     const PATH = [0, 1, 2, 5, 8, 7, 6, 3, 4];
     let pathCursor = 0;
 
     const $spinsBadge = el('span', { class: 'wheel-spins' + (perfect ? ' perfect' : '') });
-    const cellNodes = slots.map((s) => {
+    const cellNodes = slots.map((s, idx) => {
+      const animStyle = isFever ? `animation-delay:${(idx * 0.06).toFixed(2)}s` : null;
       if (s.type === 'card') {
-        return el('div', { class: 'wheel-cell t-card' },
+        return el('div', { class: 'wheel-cell t-card', style: animStyle },
           el('div', { class: 'wc-main' }, s.ch),
-          el('div', { class: 'wc-sub' }, '🃏 大獎字卡')
+          el('div', { class: 'wc-sub' }, isFever ? '🌟 必中字卡' : '🃏 大獎字卡')
         );
       }
       if (s.type === 'coin') {
@@ -915,9 +925,10 @@
     updateLabels();
 
     return el('div', { class: 'wheel-area' },
-      el('div', { class: 'wheel-box' },
+      el('div', { class: 'wheel-box' + (isFever ? ' fever-mode' : '') },
+        isFever ? el('div', { class: 'fever-banner' }, '🌟⚡ 超級大爆發 BONUS！全 9 格都是大獎字卡！⚡🌟') : null,
         el('div', { class: 'wheel-head' },
-          el('span', null, '🎡 幸運九宮格轉盤'),
+          el('span', null, isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤'),
           $spinsBadge
         ),
         el('div', { class: 'wheel-grid' }, cellNodes),

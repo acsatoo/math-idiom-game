@@ -47,6 +47,7 @@
   function defaultAdminConfig() {
     return {
       wheel: { card: 4, coin: 3, cert: 2 },
+      feverChance: 15, // 滿血過關觸發全 9 格字卡 BONUS 機率（%）
       prices: { shop: CONFIG.SHOP_PRICE, sell: CONFIG.SELL_PRICE, cert: CONFIG.CERT_PRICE },
       limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT }
     };
@@ -60,6 +61,8 @@
     c.wheel.coin = Math.max(0, Math.min(9, Number(c.wheel.coin) || 0));
     c.wheel.cert = Math.max(0, Math.min(9, Number(c.wheel.cert) || 0));
     if (c.wheel.card + c.wheel.coin + c.wheel.cert === 0) c.wheel = def.wheel;
+    const fc = raw && raw.feverChance !== undefined ? Number(raw.feverChance) : def.feverChance;
+    c.feverChance = Number.isFinite(fc) ? Math.max(0, Math.min(100, fc)) : def.feverChance;
     c.prices = Object.assign({}, def.prices, (raw && raw.prices) || {});
     c.prices.shop = Math.max(1, Number(c.prices.shop) || def.prices.shop);
     c.prices.sell = Math.max(0, Number(c.prices.sell) || def.prices.sell);
@@ -238,7 +241,15 @@
   }
 
   /* ---------- 九宮格轉盤盤面與發放獎勵 ---------- */
-  function buildWheelSlots() {
+  function buildWheelSlots(forceAllCards = false) {
+    const pool = ALL_CARDS.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    if (forceAllCards) {
+      return pool.slice(0, 9).map(ch => ({ type: 'card', ch }));
+    }
     const cfg = getAdminConfig();
     let nCard = cfg.wheel.card, nCoin = cfg.wheel.coin, nCert = cfg.wheel.cert;
     const sum = nCard + nCoin + nCert;
@@ -253,11 +264,6 @@
         else nCert--;
       }
       while (nCard + nCoin + nCert < 9) nCard++;
-    }
-    const pool = ALL_CARDS.slice();
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
     const slots = [];
     for (let i = 0; i < nCard; i++) slots.push({ type: 'card', ch: pool[i % pool.length] });
@@ -737,6 +743,7 @@
       const $shopIn = el('input', { class: 'admin-num', type: 'number', min: 1, max: 9999, value: p.shop });
       const $sellIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9999, value: p.sell });
       const $certPriceIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 9999, value: p.cert });
+      const $feverIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 100, value: cfg.feverChance != null ? cfg.feverChance : 15 });
 
       function updatePreview() {
         const a = Math.max(0, Number($cardIn.value) || 0);
@@ -759,6 +766,11 @@
           el('label', { class: 'admin-field' }, el('span', null, `📜 感謝獎狀（目前 ${pct(w.cert)}）`), $certIn)
         ),
         $preview,
+        el('div', { style: 'margin-top:12px' },
+          el('label', { class: 'admin-field' },
+            el('span', null, '🌟 滿血過關觸發「全 9 格字卡 BONUS」機率（%，預設 15%）'),
+            $feverIn)
+        ),
         el('h3', { class: 'admin-h3', style: 'margin-top:16px' }, '💰 經濟數值設定'),
         el('div', { class: 'admin-grid-3' },
           el('label', { class: 'admin-field' }, el('span', null, '🛒 賣場買 1 張字卡（金幣）'), $shopIn),
@@ -779,7 +791,9 @@
                 sell: Math.max(0, Number($sellIn.value) || 10),
                 cert: Math.max(0, Number($certPriceIn.value) || 5)
               };
-              await saveAdminConfig(cfg, `調整機率 字卡${cfg.wheel.card}/金幣${cfg.wheel.coin}/獎狀${cfg.wheel.cert}`);
+              const fv = Number($feverIn.value);
+              cfg.feverChance = Number.isFinite(fv) ? Math.max(0, Math.min(100, fv)) : 15;
+              await saveAdminConfig(cfg, `調整機率 字卡${cfg.wheel.card}/金幣${cfg.wheel.coin}/獎狀${cfg.wheel.cert} BONUS=${cfg.feverChance}%`);
               App.sfx('win');
               notify('✅ 獎品機率與經濟設定已儲存並同步到 Google Sheet！');
             }
