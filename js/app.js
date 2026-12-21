@@ -704,7 +704,7 @@
           ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
           : null
       ),
-      el('div', { class: 'section-title' }, '📜 成語'),
+      el('div', { class: 'section-title' }, '📖 語文'),
       el('div', { class: 'menu-grid' },
         level === 'g3'
           ? card('meaning', 'c-green', '📖', '看說明猜成語', '看說明選成語・看成語選說明')
@@ -721,6 +721,9 @@
           : null,
         level === 'g3'
           ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
+          : null,
+        level === 'g3'
+          ? card('typoHunt', 'c-purple', '🧐', '挑錯字達人', '找出句子裡用錯的字（的/得、乾/幹等）')
           : null
       ),
       el('div', { class: 'section-title' }, '🧠 腦力激盪'),

@@ -1709,6 +1709,89 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   font-weight: 900;
 }
 
+/* ---------- 📖 語文：挑錯字達人 ---------- */
+.typo-card {
+  text-align: center; padding: 20px 16px;
+}
+.typo-badge {
+  display: inline-block; padding: 5px 14px; border-radius: 999px;
+  background: #fde047; border: 2.5px solid #1b2230;
+  font-size: 0.96rem; font-weight: 900; color: #1b2230;
+  margin-bottom: 14px;
+}
+.typo-sentence {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px 6px; padding: 14px 10px;
+  border-radius: 16px; border: 3px dashed #cbd5e1;
+  background: #fffdf7;
+}
+.typo-unit {
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.typo-char {
+  min-width: 48px; height: 52px; padding: 0 6px;
+  border-radius: 12px; border: 3px solid #1b2230;
+  background: #ffffff; color: #1b2230;
+  box-shadow: 0 4px 0 #1b2230;
+  font-size: 1.5rem; font-weight: 900; line-height: 1;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .12s, background .15s, border-color .15s, box-shadow .12s;
+}
+.typo-char:hover:not(:disabled) {
+  background: #fef9c3; transform: translateY(-2px); box-shadow: 0 6px 0 #1b2230;
+}
+.typo-char:active:not(:disabled) {
+  transform: translateY(2px); box-shadow: 0 2px 0 #1b2230;
+}
+.typo-char:disabled { cursor: default; }
+.typo-char.wrong-tap {
+  background: #fee2e2; border-color: #dc2626; color: #991b1b;
+  box-shadow: 0 2px 0 #991b1b; opacity: 0.72;
+  animation: shake .35s ease;
+}
+.typo-char.bad-found {
+  background: #fecaca; border-color: #dc2626; color: #b91c1c;
+  text-decoration: line-through; text-decoration-thickness: 3.5px;
+  box-shadow: 0 3px 0 #991b1b;
+}
+.typo-fix-badge {
+  display: inline-flex; align-items: center; gap: 2px;
+  animation: geomNextPop .38s cubic-bezier(.22,1.4,.36,1);
+}
+.typo-arrow {
+  font-size: 1.2rem; font-weight: 900; color: #16a34a;
+}
+.typo-fix-char {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; height: 52px; padding: 0 6px;
+  border-radius: 12px; border: 3px solid #14532d;
+  background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff;
+  box-shadow: 0 4px 0 #14532d;
+  font-size: 1.5rem; font-weight: 900; line-height: 1;
+}
+.typo-punct {
+  font-size: 1.5rem; font-weight: 900; color: #64748b;
+  padding: 0 1px; user-select: none;
+}
+.typo-hint {
+  margin-top: 12px; font-size: 0.88rem; font-weight: 800; color: var(--muted);
+}
+.typo-result-box {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.typo-result-head { font-size: 1.15rem; font-weight: 900; }
+.typo-note {
+  font-size: 0.94rem; font-weight: 700; color: #14532d;
+  background: rgba(255,255,255,0.65); padding: 6px 12px; border-radius: 10px;
+}
+.typo-next-btn { margin-top: 4px; flex-direction: row; padding: 10px 22px; }
+.typo-review-note {
+  margin-top: 4px; font-size: 0.86rem; font-weight: 700; color: #475569;
+}
+@media (max-width: 520px) {
+  .typo-char, .typo-fix-char { min-width: 40px; height: 44px; font-size: 1.3rem; }
+}
+
 /* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
 .clock-card { padding: 18px 14px; }
 .clock-prompt {

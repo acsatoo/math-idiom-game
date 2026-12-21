@@ -1327,10 +1327,199 @@
     show();
   }
 
+  /* ---------- 6. 挑錯字達人（Vic 專屬：點出句子中的錯字並在旁邊顯現正字） ---------- */
+  function startTypoHunt() {
+    const rawItems = window.TYPO_SENTENCES || [];
+    const PUNCT_RE = /[，。！？、；：「」『』（）—…,.!?]/;
+
+    function parseItem(it) {
+      const m = it.s.match(/^(.*)〔(.)〕(.*)$/);
+      if (!m) return null;
+      const before = [...m[1]];
+      const badChar = m[2];
+      const after = [...m[3]];
+      return {
+        chars: before.concat([badChar], after),
+        badIdx: before.length,
+        bad: it.bad || badChar,
+        fix: it.fix,
+        note: it.note || '',
+        plain: m[1] + badChar + m[3]
+      };
+    }
+
+    const items = rawItems.map(parseItem).filter(Boolean);
+    let deck = shuffle(items);
+    let idx = 0, correct = 0, mistakes = 0, nextTimer = null;
+    const wrong = [];
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜挑錯字達人` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🧐 抓出 ${correct} / ${battle.bossMaxHp()} 字`;
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(items));
+      updateHud();
+      $body.innerHTML = '';
+      window.scrollTo(0, 0);
+
+      const item = deck[idx];
+      let solved = false;
+      let missedThis = false;
+
+      const $sentence = el('div', { class: 'typo-sentence' });
+      const $fb = el('div');
+
+      const $card = el('div', { class: 'card typo-card' },
+        el('div', { class: 'typo-badge' }, '🧐 點出句子裡「用錯的字」'),
+        $sentence,
+        el('div', { class: 'typo-hint' }, '找到錯字後，旁邊會顯示正確的字喔！')
+      );
+
+      item.chars.forEach((ch, i) => {
+        if (PUNCT_RE.test(ch)) {
+          $sentence.appendChild(el('span', { class: 'typo-punct' }, ch));
+          return;
+        }
+        const $unit = el('span', { class: 'typo-unit' });
+        const $btn = el('button', { class: 'typo-char' }, ch);
+        $unit.appendChild($btn);
+
+        $btn.addEventListener('click', () => {
+          if (solved || $btn.disabled) return;
+          if (i === item.badIdx) {
+            solved = true;
+            correct++;
+            $btn.classList.add('bad-found');
+            $btn.disabled = true;
+            // 在錯字正旁邊跳出正確的字！
+            const $fixBadge = el('span', { class: 'typo-fix-badge' },
+              el('span', { class: 'typo-arrow' }, '→'),
+              el('span', { class: 'typo-fix-char' }, item.fix)
+            );
+            $unit.appendChild($fixBadge);
+            // 停用其他字
+            $sentence.querySelectorAll('.typo-char').forEach(b => { b.disabled = true; });
+
+            battle.hitBoss();
+            App.confetti(24);
+            updateHud();
+
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            const goNext = () => {
+              if (isDone) return finish();
+              idx++;
+              show();
+            };
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+              el('div', { class: 'typo-result-head' }, `🎉 答對了！「${item.bad}」應改成「${item.fix}」`),
+              item.note ? el('div', { class: 'typo-note' }, `💡 ${item.note}`) : null,
+              el('button', {
+                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
+                onclick: goNext
+              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+            ));
+          } else {
+            mistakes++;
+            if (!missedThis) {
+              missedThis = true;
+              wrong.push(item);
+            }
+            $btn.classList.add('wrong-tap');
+            $btn.disabled = true;
+            battle.hitHero();
+            updateHud();
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😅 「${ch}」沒有用錯喔！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)，再找找看！`));
+
+            if (battle.isHeroDead()) {
+              solved = true;
+              $sentence.querySelectorAll('.typo-char').forEach(b => { b.disabled = true; });
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+
+        $sentence.appendChild($unit);
+      });
+
+      $body.append($card, $fb);
+    }
+
+    function buildWrongModal() {
+      const list = el('div', { class: 'review-list' },
+        wrong.map(item =>
+          el('div', { class: 'review-item' },
+            el('div', { class: 'review-head' },
+              el('span', { class: 'review-word' }, `${item.bad} → ${item.fix}`)
+            ),
+            el('div', { class: 'review-meaning' }, item.plain),
+            item.note ? el('div', { class: 'typo-review-note' }, `💡 ${item.note}`) : null
+          )
+        )
+      );
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+          el('h3', { class: 'modal-title' }, `🧐 容易看漏的錯字小複習（${wrong.length} 題）`),
+          list,
+          el('button', {
+            class: 'action-btn c-green',
+            onclick: () => { backdrop.hidden = true; }
+          }, '👍 我看完了')
+        )
+      );
+      backdrop.addEventListener('click', () => { backdrop.hidden = true; });
+      return backdrop;
+    }
+
+    function finish() {
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `錯字剋星！打倒 LV.${monster.tier} ${monster.zh}！` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        modal = buildWrongModal();
+        extra = el('div', { style: 'margin-bottom:18px' },
+          el('button', {
+            class: 'pill-btn on',
+            onclick: () => { modal.hidden = false; }
+          }, `📖 查看錯過的 ${wrong.length} 題解析`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `抓出 ${correct} / ${battle.bossMaxHp()} 個錯字（點錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startTypoHunt, extra, modal
+      });
+    }
+
+    show();
+  }
+
   App.games.picture = { start: startPicture };
   App.games.meaning = { start: startMeaning };
   App.games.blank = { start: startBlank };
   App.games.context = { start: startContext };
   App.games.search = { start: startSearch };
   App.games.frogRiver = { start: startFrogRiver };
+  App.games.typoHunt = { start: startTypoHunt };
 })();
