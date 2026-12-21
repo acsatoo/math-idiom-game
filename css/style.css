@@ -1511,7 +1511,13 @@ rt { font-size: 0.52em; font-weight: 800; color: #3a4660; letter-spacing: 0; lin
   position: relative; overflow: hidden;
 }
 .geom-piece-anim {
-  transition: transform .65s cubic-bezier(.22,1.25,.36,1), opacity .35s ease;
+  transition: transform 1.15s cubic-bezier(.22,1.08,.36,1), opacity .55s ease;
+}
+.geom-piece-anim.resetting {
+  transition: none !important;
+}
+.geom-next-btn {
+  display: block; margin: 12px auto 0; min-width: 180px;
 }
 
 .geom-arena {

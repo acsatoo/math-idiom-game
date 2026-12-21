@@ -216,7 +216,7 @@
     return `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
   }
 
-  // 答對後在目標框中播放「積木從四周飛入精準拼合」動畫
+  // 答對後在目標框中播放「積木從四周慢慢飛入精準拼合」自動循環動畫
   function renderAssembleAnimation($targetBox, targetCells, chosenPieces, solution) {
     const sizePx = 106;
     const tNorm = normCells(targetCells);
@@ -246,22 +246,55 @@
         const y = oy + (r + sol.dr) * cell;
         return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="${p.color}" fill-opacity="0.88" stroke="#1b2230" stroke-width="2.2"/>`;
       }).join('');
-      return `<g class="geom-piece-anim" data-idx="${idx}" style="transform:translate(${off[0]}px, ${off[1]}px);opacity:0.25">${rects}</g>`;
+      return `<g class="geom-piece-anim resetting" data-idx="${idx}" style="transform:translate(${off[0]}px, ${off[1]}px);opacity:0.3">${rects}</g>`;
     }).join('');
 
     $targetBox.innerHTML = `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${bgRects}${groups}</svg>`;
-    const gNodes = $targetBox.querySelectorAll('.geom-piece-anim');
-    // 下一幀滑進精準拼合位置！
-    requestAnimationFrame(() => {
+    const gNodes = Array.from($targetBox.querySelectorAll('.geom-piece-anim'));
+
+    let stopped = false;
+    const timers = [];
+    const staggerMs = 380;
+    const slideMs = 1150;
+    const holdMs = 1800;
+    const totalCycleMs = Math.max(0, gNodes.length - 1) * staggerMs + slideMs + holdMs;
+
+    function resetPositions() {
+      gNodes.forEach((g, idx) => {
+        const off = startOffsets[idx % startOffsets.length];
+        g.classList.add('resetting');
+        g.style.transform = `translate(${off[0]}px, ${off[1]}px)`;
+        g.style.opacity = '0.3';
+      });
+    }
+
+    function playOnce() {
+      if (stopped) return;
+      resetPositions();
+      // 強制重繪後再移除 resetting 開始慢速滑入
+      void $targetBox.offsetWidth;
       requestAnimationFrame(() => {
+        if (stopped) return;
         gNodes.forEach((g, idx) => {
-          setTimeout(() => {
+          g.classList.remove('resetting');
+          const t = setTimeout(() => {
+            if (stopped) return;
             g.style.transform = 'translate(0px, 0px)';
             g.style.opacity = '1';
-          }, idx * 140);
+          }, 120 + idx * staggerMs);
+          timers.push(t);
         });
+        const loopTimer = setTimeout(playOnce, totalCycleMs + 220);
+        timers.push(loopTimer);
       });
-    });
+    }
+
+    playOnce();
+    return function stop() {
+      stopped = true;
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+    };
   }
 
   function startGeomDrop() {
@@ -271,6 +304,7 @@
     let correct = 0, mistakes = 0, ended = false, locked = false;
     let round = null, selected = [];
     let nextTimer = null;
+    let stopAnim = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -298,8 +332,16 @@
       $selBar.textContent = `已選：${selected.length} / ${round ? round.need : 2} 塊（再點一次可取消）`;
     }
 
+    function clearAnim() {
+      if (stopAnim) {
+        stopAnim();
+        stopAnim = null;
+      }
+    }
+
     function spawnRound() {
       if (ended) return;
+      clearAnim();
       locked = false;
       $fb.innerHTML = '';
       round = generateGeomRound(level);
@@ -346,18 +388,26 @@
       if (solution) {
         correct++;
         selected.forEach(f => f.el.classList.add('snap-win'));
-        // 在目標框播放積木飛入拼合動畫！
-        renderAssembleAnimation($targetBox, round.target.cells, selected, solution);
+        // 在目標框循環播放積木慢速飛入拼合動畫！
+        clearAnim();
+        stopAnim = renderAssembleAnimation($targetBox, round.target.cells, selected, solution);
         battle.hitBoss();
         App.confetti(26);
         updateHud();
-        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 喀嚓！完美拼出目標形狀！'));
+        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 喀嚓！完美拼出目標形狀！（動畫循環播放中）'));
 
         if (battle.isBossDead()) {
           ended = true;
-          nextTimer = setTimeout(finish, 1500);
+          const $doneBtn = el('button', { class: 'btn btn-yellow geom-next-btn' }, '🏆 看結算');
+          $doneBtn.addEventListener('click', () => {
+            clearAnim();
+            finish();
+          });
+          $fb.appendChild($doneBtn);
         } else {
-          nextTimer = setTimeout(spawnRound, 1650);
+          const $nextBtn = el('button', { class: 'btn btn-green geom-next-btn' }, '➡️ 下一題');
+          $nextBtn.addEventListener('click', spawnRound);
+          $fb.appendChild($nextBtn);
         }
       } else {
         mistakes++;
@@ -382,6 +432,7 @@
     }
 
     function finish() {
+      clearAnim();
       const lost = battle.isHeroDead();
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
@@ -404,7 +455,10 @@
     ], { title: `${App.levelTitle()}｜幾何拼圖挑戰` });
 
     spawnRound();
-    App.onCleanup(() => clearTimeout(nextTimer));
+    App.onCleanup(() => {
+      clearTimeout(nextTimer);
+      clearAnim();
+    });
   }
 
   /* ==================== 2. 調色盤掉落挑戰 ==================== */
