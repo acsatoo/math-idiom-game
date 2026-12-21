@@ -624,15 +624,9 @@
     }
 
     function draw() {
-      // ROBLOX 方塊草地格紋
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          ctx.fillStyle = (r + c) % 2 === 0 ? '#2f5241' : '#284738';
-          ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
-          ctx.fillStyle = 'rgba(255,255,255,0.06)';
-          ctx.fillRect(c * CELL + 15, r * CELL + 15, 14, 14);
-        }
-      }
+      // 純色平滑草地背景（無格線、無棋盤格，視覺更清爽不跳動）
+      ctx.fillStyle = '#2a4d3c';
+      ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
 
       // 畫 4 個答案方塊
       foods.forEach(f => {
@@ -654,7 +648,7 @@
         ctx.fillText(String(f.val), f.x * CELL + CELL / 2, f.y * CELL + CELL / 2 + 1);
       });
 
-      // 畫固定長度 4 格的方塊蛇（從尾畫到頭）
+      // 畫方塊蛇（吃對會變長，從尾畫到頭）
       for (let i = snake.length - 1; i >= 0; i--) {
         const seg = snake[i];
         const pad = i === 0 ? 2 : 4;
@@ -719,16 +713,17 @@
       const nx = (snake[0].x + dir.x + COLS) % COLS;
       const ny = (snake[0].y + dir.y + ROWS) % ROWS;
 
-      // 固定長度：加新頭、去尾巴
+      // 加新頭、暫存尾巴（吃對時補回尾巴讓蛇變長！）
       snake.unshift({ x: nx, y: ny });
-      snake.pop();
+      const tail = snake.pop();
 
       const hitIdx = foods.findIndex(f => f.x === nx && f.y === ny);
       if (hitIdx !== -1) {
         const eaten = foods[hitIdx];
         if (eaten.val === current.answer) {
           correct++;
-          popFx = { x: nx, y: ny, text: '⚔️ 答對！', color: '#ffe066', until: Date.now() + 650 };
+          snake.push(tail);
+          popFx = { x: nx, y: ny, text: '⚔️ 答對！+1', color: '#ffe066', until: Date.now() + 650 };
           battle.hitBoss();
           App.confetti(20);
           updateHud();
