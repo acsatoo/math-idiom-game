@@ -4038,6 +4038,437 @@
     rafId = requestAnimationFrame(loop);
   }
 
+  /* ==================== 🏎️ 極速數學賽車（三車道偽 3D 競速） ==================== */
+  function startMathRace() {
+    const level = App.state.level;
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const CW = 560, CH = 390;
+    const HORIZON_Y = 104;
+    const ROAD_TOP_W = 112;
+    const ROAD_BOT_W = 490;
+    const CAR_Y = CH - 52;
+
+    let correct = 0, mistakes = 0, ended = false;
+    let lane = 1; // 0 左 / 1 中 / 2 右
+    let carXNorm = 0; // -1 左 / 0 中 / 1 右（平滑插值）
+    let carTilt = 0;
+    let roadDist = 0;
+    let speed = level === 'k' ? 0.30 : (level === 'g12' ? 0.35 : 0.41); // 障礙每秒前進比例
+    let turboTimer = 0;
+    let crashTimer = 0;
+    let streak = 0;
+    let wave = null; // { eq, ans, opts:[v0,v1,v2], rightLane, z }
+    let nextWaveDelay = 0.25;
+    let pops = []; // { x, y, text, color, alpha }
+    let sparks = [];
+    let lastTime = performance.now();
+    let rafId = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $marqueeText = el('span', { class: 'race-marquee-text' }, '🏎️ 準備衝刺！');
+    const $marquee = el('div', { class: 'race-marquee' }, $marqueeText);
+    const $canvas = el('canvas', { class: 'race-canvas', width: CW, height: CH });
+    const ctx = $canvas.getContext('2d');
+    const $stage = el('div', { class: 'race-stage' }, $marquee, $canvas);
+
+    function setLane(nextLane) {
+      if (ended) return;
+      lane = Math.max(0, Math.min(2, nextLane));
+    }
+
+    const $controls = el('div', { class: 'race-controls' },
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(0) }, '⬅️ 左車道'),
+      el('button', { type: 'button', class: 'race-btn mid', onclick: () => setLane(1) }, '⬆️ 中車道'),
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(2) }, '➡️ 右車道')
+    );
+    const $tip = el('div', { class: 'trench-tip' }, '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🏁 通過 ${correct} / ${battle.bossMaxHp()}（失誤 ${mistakes}）`;
+    }
+
+    function makeThreeOptions(ans) {
+      const set = new Set([ans]);
+      const spread = ans > 25 ? 8 : 4;
+      let guard = 0;
+      while (set.size < 3 && guard++ < 150) {
+        const d = rand(1, spread) * (Math.random() < 0.5 ? -1 : 1);
+        const v = ans + d;
+        if (v >= 0 && (level !== 'k' || v <= 20)) set.add(v);
+      }
+      for (let v = 0; set.size < 3; v++) {
+        const cand = ans + v + 1;
+        if (!set.has(cand)) set.add(cand);
+      }
+      return shuffle([...set]);
+    }
+
+    function spawnWave() {
+      const p = makeProblem(level);
+      const opts = makeThreeOptions(p.answer);
+      const rightLane = opts.indexOf(p.answer);
+      wave = {
+        eq: `${p.text} ＝ ？`,
+        ans: p.answer,
+        opts,
+        rightLane,
+        z: 0 // 0 地平線 → 1 抵達車頭
+      };
+      // 跑馬燈重新進場動畫
+      $marqueeText.textContent = `🏁 ${wave.eq}`;
+      $marqueeText.classList.remove('slide-in');
+      void $marqueeText.offsetWidth;
+      $marqueeText.classList.add('slide-in');
+    }
+
+    // 投影：z ∈ [0, 1]，使用透視曲線讓越近衝得越快更有速度感！
+    function roadMetrics(z) {
+      const persp = Math.pow(Math.max(0, z), 1.65);
+      const y = HORIZON_Y + persp * (CH - HORIZON_Y + 12);
+      const w = ROAD_TOP_W + persp * (ROAD_BOT_W - ROAD_TOP_W);
+      return { y, w, left: (CW - w) / 2, right: (CW + w) / 2, persp };
+    }
+
+    function spawnSparks(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 80 + Math.random() * 190;
+        sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 3 + Math.random() * 4, color, alpha: 1 });
+      }
+    }
+
+    function drawScene(now) {
+      const isTurbo = turboTimer > 0;
+      const isCrash = crashTimer > 0;
+      const shakeX = isCrash ? (Math.random() - 0.5) * 14 : (isTurbo ? (Math.random() - 0.5) * 3.5 : 0);
+      const shakeY = isCrash ? (Math.random() - 0.5) * 10 : 0;
+
+      ctx.save();
+      ctx.translate(shakeX, shakeY);
+
+      // 1. 黃昏極速天空＋遠山剪影
+      const sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y);
+      sky.addColorStop(0, '#0f172a');
+      sky.addColorStop(0.55, '#4c1d95');
+      sky.addColorStop(0.88, '#ea580c');
+      sky.addColorStop(1, '#fde047');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, CW, HORIZON_Y);
+
+      // 夕陽大圓盤
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.beginPath(); ctx.arc(CW / 2, HORIZON_Y + 6, 46, Math.PI, Math.PI * 2); ctx.fill();
+
+      // 遠山
+      ctx.fillStyle = '#1e1b4b';
+      ctx.beginPath();
+      ctx.moveTo(0, HORIZON_Y);
+      ctx.lineTo(75, HORIZON_Y - 38); ctx.lineTo(155, HORIZON_Y - 12);
+      ctx.lineTo(245, HORIZON_Y - 46); ctx.lineTo(320, HORIZON_Y - 16);
+      ctx.lineTo(410, HORIZON_Y - 42); ctx.lineTo(490, HORIZON_Y - 14);
+      ctx.lineTo(CW, HORIZON_Y - 30); ctx.lineTo(CW, HORIZON_Y);
+      ctx.closePath(); ctx.fill();
+
+      // 2. 草地／地面基底
+      const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, CH);
+      ground.addColorStop(0, '#14532d');
+      ground.addColorStop(0.35, '#15803d');
+      ground.addColorStop(1, '#052e16');
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, HORIZON_Y, CW, CH - HORIZON_Y);
+
+      // 3. 偽 3D 柏油賽道與紅白路緣石
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo((CW - ROAD_TOP_W) / 2, HORIZON_Y);
+      ctx.lineTo((CW + ROAD_TOP_W) / 2, HORIZON_Y);
+      ctx.lineTo((CW + ROAD_BOT_W) / 2, CH + 12);
+      ctx.lineTo((CW - ROAD_BOT_W) / 2, CH + 12);
+      ctx.closePath();
+      ctx.fill();
+
+      // 滾動條紋（紅白路緣石＋車道虛線＋路面明暗帶）
+      const STRIPES = 12;
+      for (let i = 0; i < STRIPES; i++) {
+        const z0 = (i + (roadDist % 1)) / STRIPES;
+        const z1 = (i + 1 + (roadDist % 1)) / STRIPES;
+        const m0 = roadMetrics(Math.max(0, z0));
+        const m1 = roadMetrics(Math.min(1.08, z1));
+        const alt = (i + Math.floor(roadDist)) % 2 === 0;
+
+        // 淺色橫向路面區帶強化速度感
+        if (alt) {
+          ctx.fillStyle = 'rgba(255,255,255,0.035)';
+          ctx.beginPath();
+          ctx.moveTo(m0.left, m0.y); ctx.lineTo(m0.right, m0.y);
+          ctx.lineTo(m1.right, m1.y); ctx.lineTo(m1.left, m1.y);
+          ctx.closePath(); ctx.fill();
+        }
+
+        // 左右紅白路緣石
+        const curbW0 = Math.max(4, m0.w * 0.045);
+        const curbW1 = Math.max(6, m1.w * 0.045);
+        ctx.fillStyle = alt ? '#ef4444' : '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(m0.left - curbW0, m0.y); ctx.lineTo(m0.left, m0.y);
+        ctx.lineTo(m1.left, m1.y); ctx.lineTo(m1.left - curbW1, m1.y);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(m0.right, m0.y); ctx.lineTo(m0.right + curbW0, m0.y);
+        ctx.lineTo(m1.right + curbW1, m1.y); ctx.lineTo(m1.right, m1.y);
+        ctx.closePath(); ctx.fill();
+
+        // 兩條白色虛線車道分隔
+        if (alt) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = Math.max(1.5, m1.persp * 5);
+          [1 / 3, 2 / 3].forEach(frac => {
+            ctx.beginPath();
+            ctx.moveTo(m0.left + m0.w * frac, m0.y);
+            ctx.lineTo(m1.left + m1.w * frac, m1.y);
+            ctx.stroke();
+          });
+        }
+      }
+
+      // 4. 三道答案障礙閘門（從地平線高速衝來！）
+      if (wave) {
+        const m = roadMetrics(wave.z);
+        const laneW = m.w / 3;
+        const gateH = Math.max(18, 16 + m.persp * 48);
+        const fontSz = Math.max(11, Math.round(11 + m.persp * 24));
+        const laneColors = ['#3b82f6', '#a855f7', '#06b6d4'];
+
+        for (let i = 0; i < 3; i++) {
+          const gx = m.left + i * laneW + laneW * 0.06;
+          const gw = laneW * 0.88;
+          const gy = m.y - gateH;
+          const isPlayerLane = i === lane;
+
+          ctx.fillStyle = isPlayerLane ? '#fde047' : laneColors[i];
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = Math.max(1.8, m.persp * 3.5);
+          ctx.beginPath();
+          ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12));
+          ctx.fill(); ctx.stroke();
+
+          // 底部警戒條紋
+          ctx.fillStyle = 'rgba(15,23,42,0.28)';
+          ctx.fillRect(gx + 2, gy + gateH - Math.max(3, gateH * 0.16), gw - 4, Math.max(3, gateH * 0.16));
+
+          // 答案大數字
+          ctx.fillStyle = isPlayerLane ? '#0f172a' : '#ffffff';
+          ctx.font = `900 ${fontSz}px "Noto Sans TC", sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(wave.opts[i]), gx + gw / 2, gy + gateH * 0.46);
+        }
+      }
+
+      // 5. 兩側高速風切線（強化極速感！）
+      const lineCount = isTurbo ? 18 : 9;
+      ctx.strokeStyle = isTurbo ? 'rgba(103, 232, 249, 0.72)' : 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = isTurbo ? 3 : 2;
+      for (let i = 0; i < lineCount; i++) {
+        const side = i % 2 === 0 ? 1 : -1;
+        const p = ((now * (isTurbo ? 0.0042 : 0.0022) + i * 0.37) % 1);
+        const lx = CW / 2 + side * (78 + p * 235);
+        const ly = HORIZON_Y + p * (CH - HORIZON_Y);
+        const len = 18 + p * (isTurbo ? 46 : 24);
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + side * len * 0.35, ly + len);
+        ctx.stroke();
+      }
+
+      // 6. 玩家賽車（帶尾焰、傾斜轉向與反光擋風玻璃）
+      const mCar = roadMetrics(0.86);
+      const cx = CW / 2 + carXNorm * (mCar.w / 3);
+      ctx.save();
+      ctx.translate(cx, CAR_Y);
+      ctx.rotate(carTilt);
+
+      // 影子
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(0, 22, 34, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+      // 氮氣噴射火焰
+      const flameH = (isTurbo ? 28 : 11) + Math.sin(now * 0.04) * 5;
+      ctx.fillStyle = isTurbo ? '#38bdf8' : '#f97316';
+      ctx.beginPath(); ctx.moveTo(-12, 20); ctx.lineTo(-4, 20 + flameH); ctx.lineTo(4, 20); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-4, 20); ctx.lineTo(4, 20 + flameH); ctx.lineTo(12, 20); ctx.fill();
+
+      // 輪胎
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-30, -14, 10, 18); ctx.fillRect(20, -14, 10, 18);
+      ctx.fillRect(-32, 6, 12, 18); ctx.fillRect(20, 6, 12, 18);
+
+      // 車身（依玩家區分塗裝）
+      const bodyCol = level === 'k' ? '#ef4444' : (level === 'g12' ? '#ec4899' : '#0ea5e9');
+      ctx.fillStyle = bodyCol; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-24, -22, 48, 46, 12);
+      ctx.fill(); ctx.stroke();
+
+      // 擋風玻璃與尾翼
+      ctx.fillStyle = '#bae6fd';
+      ctx.beginPath();
+      ctx.roundRect(-17, -14, 34, 16, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-26, 10, 52, 7); ctx.strokeRect(-26, 10, 52, 7);
+      // 尾燈
+      ctx.fillStyle = '#ff3b30';
+      ctx.fillRect(-20, 19, 10, 4); ctx.fillRect(10, 19, 10, 4);
+      ctx.restore();
+
+      // 火花與飄字
+      sparks.forEach(s => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, s.alpha);
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      pops.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.font = '900 24px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a';
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+
+      if (isCrash) {
+        ctx.fillStyle = `rgba(239,68,68,${Math.min(0.42, crashTimer)})`;
+        ctx.fillRect(0, 0, CW, CH);
+      }
+
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (ended) return;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const curSpeed = speed * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1));
+      roadDist += dt * (4.2 + curSpeed * 12);
+      if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
+      if (crashTimer > 0) crashTimer = Math.max(0, crashTimer - dt);
+
+      // 車子平滑換車道＋微傾斜
+      const targetNorm = lane - 1;
+      const diff = targetNorm - carXNorm;
+      carXNorm += diff * Math.min(1, dt * 15);
+      carTilt = diff * 0.16;
+
+      if (wave) {
+        wave.z += curSpeed * dt;
+        if (wave.z >= 0.87) {
+          const hitRight = lane === wave.rightLane;
+          const mHit = roadMetrics(0.86);
+          const hx = CW / 2 + (lane - 1) * (mHit.w / 3);
+          if (hitRight) {
+            correct++;
+            streak++;
+            turboTimer = 0.65;
+            speed = Math.min(0.62, speed + 0.012);
+            App.sfx('good');
+            App.confetti(20);
+            spawnSparks(hx, CAR_Y - 12, '#38bdf8', 16);
+            spawnSparks(hx, CAR_Y - 12, '#fde047', 12);
+            pops.push({ x: hx, y: CAR_Y - 40, text: streak >= 3 ? `⚡ TURBO ×${streak}!` : '⚡ 通過！', color: '#fde047', alpha: 1 });
+            battle.hitBoss();
+          } else {
+            mistakes++;
+            streak = 0;
+            crashTimer = 0.45;
+            App.sfx('bad');
+            spawnSparks(hx, CAR_Y - 12, '#ef4444', 18);
+            pops.push({ x: hx, y: CAR_Y - 40, text: `💥 正解是 ${wave.ans}！`, color: '#f87171', alpha: 1 });
+            battle.hitHero();
+          }
+          updateHud();
+          wave = null;
+          nextWaveDelay = 0.35;
+          if (battle.isHeroDead() || battle.isBossDead()) return finish();
+        }
+      } else {
+        nextWaveDelay -= dt;
+        if (nextWaveDelay <= 0) spawnWave();
+      }
+
+      sparks.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.alpha -= dt * 2.1; });
+      sparks = sparks.filter(s => s.alpha > 0);
+      pops.forEach(p => { p.y -= 42 * dt; p.alpha -= dt * 1.3; });
+      pops = pops.filter(p => p.alpha > 0);
+
+      drawScene(now);
+      if (!ended) rafId = requestAnimationFrame(loop);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); setLane(lane - 1); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setLane(lane + 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); setLane(1); }
+    }
+
+    // 直接點擊或左右滑動畫布切換車道
+    let swipeX = null;
+    $canvas.addEventListener('pointerdown', (e) => {
+      swipeX = e.clientX;
+      const rect = $canvas.getBoundingClientRect();
+      const rel = (e.clientX - rect.left) / rect.width;
+      setLane(rel < 0.34 ? 0 : (rel < 0.67 ? 1 : 2));
+    });
+    $canvas.addEventListener('pointerup', (e) => {
+      if (swipeX === null) return;
+      const dx = e.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 28) setLane(lane + (dx > 0 ? 1 : -1));
+    });
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 撞爆了！` }
+        : { emoji: '🏆', title: `極速車神！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `通過 ${correct} / ${battle.bossMaxHp()} 關（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startMathRace
+      });
+    }
+
+    updateHud();
+    window.addEventListener('keydown', onKeyDown);
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $stage,
+      $controls,
+      $tip
+    ], { title: `${App.levelTitle()}｜極速數學賽車` });
+    App.onCleanup(() => {
+      ended = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+    });
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
@@ -4046,6 +4477,7 @@
   App.games.whackMath = { start: startWhackMath };
   App.games.scaleMath = { start: startScaleMath };
   App.games.trenchBug = { start: startTrenchBug };
+  App.games.mathRace = { start: startMathRace };
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
 })();

@@ -650,7 +650,7 @@
     };
   }
 
-  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug']);
+  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace']);
 
   function guineaPigWheelSvg(lv) {
     // 5 個速度等級：0 悠哉吹口哨 / 1 輕鬆散步 / 2 小步快跑 / 3 拼命爆汗 / 4 卡輪狂轉 / 5 噴飛出去
@@ -1380,6 +1380,7 @@
         card('catchMath', 'c-purple', '🔫', '算式射擊大作戰', '開槍射擊等於目標數字的糖果算式！'),
         card('whackMath', 'c-green', '🔨', '算式打地鼠', '九宮格冒地鼠！敲出對應算式或答案'),
         card('trenchBug', 'c-orange', '🪨', '深溝打蟲大戰', '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！'),
+        card('mathRace', 'c-blue', '🏎️', '極速數學賽車', '左中右三車道狂飆，衝過正確答案！'),
         level === 'g3'
           ? card('scaleMath', 'c-blue', '⚖️', '天秤比大小', '分數小數・公尺公分・公斤公克・公升毫升換算！')
           : null,
