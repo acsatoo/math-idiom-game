@@ -554,8 +554,83 @@
     return `background:${hex};color:${textCol}`;
   }
 
+  function princessDressSvg(hex) {
+    return `<svg viewBox="0 0 100 100" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+      <!-- 小皇冠裝飾 -->
+      <polygon points="36,16 40,6 46,13 50,4 54,13 60,6 64,16" fill="#facc15" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- 蓬蓬袖子 -->
+      <circle cx="32" cy="30" r="10" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
+      <circle cx="68" cy="30" r="10" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
+      <!-- 上衣 -->
+      <path d="M36,24 L64,24 L61,48 L39,48 Z" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 大裙擺 -->
+      <path d="M39,48 L61,48 L84,90 Q50,96 16,90 Z" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 裙襬摺線 -->
+      <path d="M44,54 L36,90 M50,54 L50,92 M56,54 L64,90" stroke="#1b2230" stroke-width="2" opacity="0.32" stroke-linecap="round"/>
+      <!-- 腰帶 -->
+      <rect x="37" y="45" width="26" height="6" rx="3" fill="#1b2230" opacity="0.18"/>
+      <line x1="38" y1="48" x2="62" y2="48" stroke="#1b2230" stroke-width="2.5"/>
+    </svg>`;
+  }
+
+  const BOY_TOYS = [
+    {
+      label: '球',
+      unit: '顆',
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="38" fill="${hex}" stroke="#1b2230" stroke-width="3.5"/>
+        <path d="M12,50 Q50,36 88,50" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
+        <path d="M50,12 Q34,50 50,88" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
+        <path d="M50,12 Q66,50 50,88" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
+      </svg>`
+    },
+    {
+      label: '玩具車',
+      unit: '台',
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24,52 L32,32 Q36,26 44,26 L62,26 Q69,26 73,32 L80,52 Z" fill="${hex}" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M32,50 L37,35 L51,35 L51,50 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.2"/>
+        <path d="M55,50 L55,35 L68,35 L73,50 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.2"/>
+        <rect x="10" y="50" width="80" height="24" rx="8" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
+        <circle cx="30" cy="74" r="12" fill="#334155" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="30" cy="74" r="5" fill="#cbd5e1"/>
+        <circle cx="70" cy="74" r="12" fill="#334155" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="70" cy="74" r="5" fill="#cbd5e1"/>
+      </svg>`
+    },
+    {
+      label: '機器人',
+      unit: '隻',
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="10" x2="50" y2="20" stroke="#1b2230" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="50" cy="9" r="4.5" fill="#facc15" stroke="#1b2230" stroke-width="2"/>
+        <rect x="28" y="20" width="44" height="28" rx="7" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
+        <circle cx="41" cy="33" r="4.5" fill="#1b2230"/>
+        <circle cx="59" cy="33" r="4.5" fill="#1b2230"/>
+        <rect x="42" y="41" width="16" height="3.5" rx="1.5" fill="#1b2230"/>
+        <rect x="24" y="52" width="52" height="32" rx="6" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
+        <rect x="10" y="55" width="12" height="22" rx="5" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
+        <rect x="78" y="55" width="12" height="22" rx="5" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
+        <rect x="33" y="84" width="13" height="11" rx="3" fill="${hex}" stroke="#1b2230" stroke-width="2.8"/>
+        <rect x="54" y="84" width="13" height="11" rx="3" fill="${hex}" stroke="#1b2230" stroke-width="2.8"/>
+      </svg>`
+    },
+    {
+      label: '小火箭',
+      unit: '艘',
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="36,66 18,82 36,80" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="64,66 82,82 64,80" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50,10 Q72,30 68,78 L32,78 Q28,30 50,10 Z" fill="${hex}" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="50" cy="44" r="10" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.8"/>
+        <polygon points="40,78 50,94 60,78" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>`
+    }
+  ];
+
   function startColorDrop() {
     const level = App.state.level;
+    const isGirl = level === 'g12';
     const maxLv = level === 'k' ? 1 : (level === 'g12' ? 2 : 3);
     const pool = COLOR_MIXES.filter(m => m.lv <= maxLv);
     const allBaseColors = [...new Set(COLOR_MIXES.flatMap(m => [m.a, m.b]))];
@@ -571,7 +646,8 @@
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const $targetSwatch = el('div', { class: 'color-target-swatch' });
+    const $targetSwatch = el('div', { class: 'color-target-swatch svg-mode' });
+    const $targetCap = el('div', { class: 'color-target-cap' }, isGirl ? '公主洋裝' : '玩具顏色');
     const $targetName = el('div', { class: 'color-target-name' });
     const $mixSlots = el('div', { class: 'color-mix-slots' });
     const $grid = el('div', { class: 'color-swatch-grid' });
@@ -579,13 +655,13 @@
 
     const $topCard = el('div', { class: 'color-top-card' },
       el('div', { class: 'geom-top-info' },
-        el('div', { class: 'color-badge' }, '🎨 選 2 種顏色調出來'),
+        el('div', { class: 'color-badge' }, isGirl ? '👗 公主換裝調色任務' : '🧸 玩具＆球調色任務'),
         $targetName,
         $mixSlots
       ),
       el('div', { class: 'color-target-wrap' },
         $targetSwatch,
-        el('div', { class: 'color-target-cap' }, '目標純色')
+        $targetCap
       )
     );
 
@@ -622,9 +698,18 @@
       }
       selected = [];
 
-      $targetSwatch.style = `background:${COLOR_HEX[current.res] || '#cbd5e1'}`;
+      const hex = COLOR_HEX[current.res] || '#cbd5e1';
       $targetName.innerHTML = '';
-      $targetName.append('調出：', rubyWord(current.res, current.z));
+      if (isGirl) {
+        $targetSwatch.innerHTML = princessDressSvg(hex);
+        $targetCap.textContent = '公主洋裝';
+        $targetName.append('公主想穿 ', rubyWord(current.res, current.z), ' 洋裝，幫我調色！');
+      } else {
+        const toy = BOY_TOYS[idx % BOY_TOYS.length];
+        $targetSwatch.innerHTML = toy.svg(hex);
+        $targetCap.textContent = toy.label;
+        $targetName.append(`想要這${toy.unit}${toy.label}是 `, rubyWord(current.res, current.z), '，幫我調色！');
+      }
       updateMixSlots();
 
       // 湊滿 8 顆不重複色卡（含正解 2 色 + 6 個干擾色）

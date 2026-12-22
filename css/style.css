@@ -1691,6 +1691,12 @@ rt, rt.zy-rt {
   border: 4px solid #1b2230;
   box-shadow: 0 5px 0 #1b2230;
 }
+.color-target-swatch.svg-mode {
+  width: 108px; height: 108px;
+  background: #f8fafc;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px;
+}
 .color-target-cap {
   font-size: 0.78rem; font-weight: 900; color: #475569; letter-spacing: 0.04em;
 }
