@@ -2668,11 +2668,12 @@ rt, rt.zy-rt {
 .gp-svg-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .gp-wheel { transform-origin: 40px 41px; }
-.gp-wheel-box.lv-0 .gp-wheel { animation: gpSpin 2.6s linear infinite; }
-.gp-wheel-box.lv-1 .gp-wheel { animation: gpSpin 0.95s linear infinite; }
-.gp-wheel-box.lv-2 .gp-wheel { animation: gpSpin 0.36s linear infinite; }
-.gp-wheel-box.lv-3 .gp-wheel { animation: gpSpin 0.24s linear infinite; }
-.gp-wheel-box.lv-4 .gp-wheel { animation: gpSpin 0.18s linear infinite; }
+.gp-wheel-box.lv-0 .gp-wheel { animation: gpSpin 2.8s linear infinite; }
+.gp-wheel-box.lv-1 .gp-wheel { animation: gpSpin 1.6s linear infinite; }
+.gp-wheel-box.lv-2 .gp-wheel { animation: gpSpin 0.85s linear infinite; }
+.gp-wheel-box.lv-3 .gp-wheel { animation: gpSpin 0.36s linear infinite; }
+.gp-wheel-box.lv-4 .gp-wheel { animation: gpSpin 0.24s linear infinite; }
+.gp-wheel-box.lv-5 .gp-wheel { animation: gpSpin 0.18s linear infinite; }
 
 .gp-pig-stuck { transform-origin: 40px 41px; }
 .gp-pig-launch {
@@ -2688,27 +2689,29 @@ rt, rt.zy-rt {
 }
 
 .gp-pig { transform-origin: 37px 52px; }
-.gp-wheel-box.lv-0 .gp-pig { animation: gpLazy 0.9s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-1 .gp-pig { animation: gpBounce 0.28s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-2 .gp-pig { animation: gpPanic 0.13s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-3 .gp-pig { animation: gpRage 0.07s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-0 .gp-pig { animation: gpLazy 0.95s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-1 .gp-pig { animation: gpLazy 0.55s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-2 .gp-pig { animation: gpBounce 0.28s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-3 .gp-pig { animation: gpPanic 0.13s ease-in-out infinite alternate; }
 
-.gp-wheel-box.lv-2 .gp-svg-wrap { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
-.gp-wheel-box.lv-3 .gp-svg-wrap {
+.gp-wheel-box.lv-3 .gp-svg-wrap { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
+.gp-wheel-box.lv-4 .gp-svg-wrap {
   filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.95)) drop-shadow(0 0 18px rgba(251, 191, 36, 0.85));
   animation: gpShakeHard 0.08s linear infinite alternate;
 }
 
 .gp-leg.l1 { transform-origin: 30px 59px; }
 .gp-leg.l2 { transform-origin: 46px 59px; }
-.gp-wheel-box.lv-0 .gp-leg.l1 { animation: gpLegLazy 0.75s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-0 .gp-leg.l2 { animation: gpLegLazy 0.75s ease-in-out infinite alternate-reverse; }
-.gp-wheel-box.lv-1 .gp-leg.l1 { animation: gpLeg 0.22s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-1 .gp-leg.l2 { animation: gpLeg 0.22s ease-in-out infinite alternate-reverse; }
-.gp-wheel-box.lv-2 .gp-leg.l1 { animation: gpLegWild 0.095s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-2 .gp-leg.l2 { animation: gpLegWild 0.095s ease-in-out infinite alternate-reverse; }
-.gp-wheel-box.lv-3 .gp-leg.l1 { animation: gpLegWild 0.048s ease-in-out infinite alternate; }
-.gp-wheel-box.lv-3 .gp-leg.l2 { animation: gpLegWild 0.048s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-0 .gp-leg.l1 { animation: gpLegLazy 0.8s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-0 .gp-leg.l2 { animation: gpLegLazy 0.8s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-1 .gp-leg.l1 { animation: gpLegLazy 0.45s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-1 .gp-leg.l2 { animation: gpLegLazy 0.45s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-2 .gp-leg.l1 { animation: gpLeg 0.22s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-2 .gp-leg.l2 { animation: gpLeg 0.22s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-3 .gp-leg.l1 { animation: gpLegWild 0.09s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-3 .gp-leg.l2 { animation: gpLegWild 0.09s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-4 .gp-leg.l1 { animation: gpLegWild 0.048s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-4 .gp-leg.l2 { animation: gpLegWild 0.048s ease-in-out infinite alternate-reverse; }
 
 .gp-note { animation: gpFloat 1.5s ease-in-out infinite; }
 .gp-note.n2 { animation-delay: -0.5s; }

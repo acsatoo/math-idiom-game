@@ -653,25 +653,30 @@
   const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath']);
 
   function guineaPigWheelSvg(lv) {
-    // lv: 0 悠哉吹口哨 / 1 小步快跑 / 2 拼命爆汗 / 3 暴走跟著輪子狂轉 / 4 噴飛出去
-    const bodyFill = lv >= 3 ? '#f97316' : '#f59e0b';
-    const cheekFill = lv >= 3 ? '#ef4444' : '#fca5a5';
-    const cheekOp = lv >= 3 ? '0.92' : (lv === 2 ? '0.68' : '0.45');
+    // 5 個速度等級：0 悠哉吹口哨 / 1 輕鬆散步 / 2 小步快跑 / 3 拼命爆汗 / 4 卡輪狂轉 / 5 噴飛出去
+    const bodyFill = lv >= 4 ? '#f97316' : (lv === 3 ? '#fb923c' : '#f59e0b');
+    const cheekFill = lv >= 4 ? '#ef4444' : '#fca5a5';
+    const cheekOp = lv >= 4 ? '0.94' : (lv === 3 ? '0.72' : (lv === 2 ? '0.52' : '0.4'));
     const face = lv === 0
       // 閉眼開心吹口哨
       ? `<path d="M40,42 Q43,39 46,42" fill="none" stroke="#1b2230" stroke-width="2.2" stroke-linecap="round"/>
          <circle cx="51" cy="46.5" r="2.2" fill="#7c2d12"/>`
       : lv === 1
-      // 專注小步跑
-      ? `<circle cx="43.5" cy="41.5" r="2.6" fill="#1b2230"/><circle cx="42.7" cy="40.6" r="0.9" fill="#fff"/>
-         <path d="M47,47 Q50,49 52.5,46.5" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>`
+      // 輕鬆微笑散步
+      ? `<circle cx="43.5" cy="41.8" r="2.3" fill="#1b2230"/><circle cx="42.8" cy="41" r="0.8" fill="#fff"/>
+         <path d="M47,47 Q50,49.5 53,46.8" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>`
       : lv === 2
+      // 專注認真小步快跑
+      ? `<circle cx="43.5" cy="41.2" r="2.7" fill="#1b2230"/><circle cx="42.7" cy="40.3" r="0.9" fill="#fff"/>
+         <path d="M39,36.8 L46,38.2" stroke="#1b2230" stroke-width="1.8" stroke-linecap="round"/>
+         <path d="M46.5,47.5 Q49.5,46.2 52.5,47.5" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>`
+      : lv === 3
       // 瞪大眼爆汗喘氣
       ? `<circle cx="43.5" cy="41" r="3.4" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
          <circle cx="44.2" cy="41" r="1.5" fill="#1b2230"/>
          <path d="M45,46.5 Q49,53 53,46.5 Z" fill="#b91c1c" stroke="#1b2230" stroke-width="1.5"/>
          <path d="M46.5,50 Q49,52 51.5,50" fill="#f9a8d4"/>`
-      // lv 3 / 4：暴走崩潰大叫／轉暈蚊香眼＋咬牙暴怒
+      // lv 4 / 5：崩潰轉暈蚊香眼＋咬牙暴怒
       : `<circle cx="43.5" cy="41.8" r="3.6" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
          <path d="M41.7,40 L45.3,43.6 M45.3,40 L41.7,43.6" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
          <path d="M38,35.5 L47.5,39.2" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
@@ -698,9 +703,12 @@
          <text class="gp-note n2" x="65" y="16" font-size="13" font-weight="900" fill="#67e8f9" stroke="#1b2230" stroke-width="0.6">♫</text>
          <text class="gp-note n3" x="48" y="13" font-size="11" font-weight="900" fill="#f9a8d4" stroke="#1b2230" stroke-width="0.5">♬</text>`
       : lv === 1
-      ? `<circle class="gp-dust d1" cx="15" cy="68" r="4" fill="#e2e8f0" opacity="0.7"/>
-         <circle class="gp-dust d2" cx="8" cy="64" r="2.8" fill="#cbd5e1" opacity="0.6"/>`
+      ? `<text class="gp-note n1" x="58" y="26" font-size="12" font-weight="900" fill="#fde047" stroke="#1b2230" stroke-width="0.5">♪</text>`
       : lv === 2
+      ? `<circle class="gp-dust d1" cx="15" cy="68" r="4.5" fill="#e2e8f0" opacity="0.78"/>
+         <circle class="gp-dust d2" cx="8" cy="64" r="3.2" fill="#cbd5e1" opacity="0.65"/>
+         <line class="gp-speed" x1="5" y1="42" x2="17" y2="42" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>`
+      : lv === 3
       ? `<path class="gp-sweat s1" d="M25,31 Q20,38 25,42 Q30,38 25,31 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.2"/>
          <path class="gp-sweat s2" d="M31,22 Q27,27 31,30.5 Q35,27 31,22 Z" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1"/>
          <path class="gp-sweat s3" d="M18,41 Q14,46 18,49 Q22,46 18,41 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
@@ -709,7 +717,7 @@
          <line class="gp-speed" x1="3" y1="30" x2="17" y2="30" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
          <line class="gp-speed" x1="1" y1="42" x2="15" y2="42" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
          <line class="gp-speed" x1="4" y1="54" x2="17" y2="54" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>`
-      : lv === 3
+      : lv === 4
       ? `<g class="gp-anger">
            <path d="M2,8 L7,8 L7,2 M16,8 L11,8 L11,2 M2,12 L7,12 L7,18 M16,12 L11,12 L11,18" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round"/>
          </g>
@@ -721,7 +729,7 @@
          <line class="gp-speed fast" x1="0" y1="28" x2="18" y2="28" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/>
          <line class="gp-speed fast" x1="-2" y1="41" x2="16" y2="41" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/>
          <line class="gp-speed fast" x1="1" y1="54" x2="18" y2="54" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>`
-      // lv 4：噴飛瞬間星芒與煙霧
+      // lv 5：噴飛瞬間星芒與煙霧
       : `<text x="58" y="22" font-size="18" class="gp-fly-star">💫</text>
          <circle class="gp-dust d1" cx="22" cy="50" r="8" fill="#ffffff" opacity="0.9"/>
          <circle class="gp-dust d2" cx="10" cy="40" r="6" fill="#fde68a" opacity="0.85"/>`;
@@ -734,17 +742,17 @@
       <line x1="20" y1="21" x2="60" y2="61" stroke="#94a3b8" stroke-width="2"/>
       <line x1="60" y1="21" x2="20" y2="61" stroke="#94a3b8" stroke-width="2"/>
       <circle cx="40" cy="41" r="4" fill="#fde047" stroke="#1b2230" stroke-width="1.6"/>
-      ${lv === 3 ? `<g class="gp-pig-stuck">${pigInner}</g>` : ''}
+      ${lv === 4 ? `<g class="gp-pig-stuck">${pigInner}</g>` : ''}
     `;
 
     return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
       <!-- 底座支架 -->
       <path d="M18,74 L30,68 M62,74 L50,68" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
       <rect x="13" y="72" width="54" height="5" rx="2.5" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
-      <!-- 旋轉滾輪（lv 3 時天竺鼠卡在輪子裡一起狂轉！） -->
+      <!-- 旋轉滾輪（lv 4 時天竺鼠卡在輪子裡一起狂轉！） -->
       <g class="gp-wheel">${wheelGroup}</g>
-      <!-- lv 0-2 正常奔跑 / lv 4 噴飛出去 -->
-      ${lv === 3 ? '' : `<g class="${lv === 4 ? 'gp-pig-launch' : 'gp-pig'}">${pigInner}</g>`}
+      <!-- lv 0-3 正常奔跑 / lv 5 噴飛出去 -->
+      ${lv === 4 ? '' : `<g class="${lv === 5 ? 'gp-pig-launch' : 'gp-pig'}">${pigInner}</g>`}
       ${fx}
     </svg>`;
   }
@@ -800,26 +808,38 @@
 
     function setPigLevel(lv) {
       if (!showPig || !$gpBox) return;
-      if (gpLevel === 4 && lv !== 0) return; // 噴飛中鎖定，等 1 秒後自動回到初始狀態
+      if (gpLevel === 5 && lv !== 0) return; // 噴飛中鎖定，等 1 秒後自動回到初始狀態
       const prev = gpLevel;
       gpLevel = lv;
       $gpBox.className = `gp-wheel-box lv-${lv}`;
       gpSvgWrap.innerHTML = guineaPigWheelSvg(lv);
 
-      if (lv === 3 && prev !== 3) {
+      if (lv === 4 && prev !== 4) {
         clearPigActionTimers();
         gpSpinTimer = setTimeout(() => {
           if (!$stage.isConnected) return;
-          setPigLevel(4);
+          setPigLevel(5);
           gpRespawnTimer = setTimeout(() => {
             if (!$stage.isConnected) return;
             lastHitAt = Date.now();
             setPigLevel(0);
           }, 1000);
         }, 3000);
-      } else if (lv < 3) {
+      } else if (lv < 4) {
         clearPigActionTimers();
       }
+    }
+
+    function stepPigBySpeed() {
+      if (!showPig || gpLevel >= 4) return;
+      const dt = (Date.now() - lastHitAt) / 1000;
+      lastHitAt = Date.now();
+      // 循序漸進（每次最多升 1 級，連續答快才會飆到第 5 級狂轉噴飛！）
+      let next = gpLevel;
+      if (dt < 6.0) next = Math.min(4, gpLevel + 1);
+      else if (dt < 11.0) next = gpLevel === 0 ? 1 : gpLevel;
+      else next = Math.max(0, gpLevel - 1);
+      setPigLevel(next);
     }
 
     if (showPig) {
@@ -831,10 +851,12 @@
           clearPigActionTimers();
           return;
         }
-        if (bossHp === 0 || heroHp === 0 || gpLevel === 3 || gpLevel === 4) return;
+        if (bossHp === 0 || heroHp === 0 || gpLevel === 4 || gpLevel === 5) return;
         const idleSec = (Date.now() - lastHitAt) / 1000;
-        const target = idleSec > 13 ? 0 : (idleSec > 8 ? Math.min(gpLevel, 1) : gpLevel);
-        if (target < gpLevel) setPigLevel(target);
+        if (idleSec > 12 && gpLevel > 0) {
+          lastHitAt = Date.now() - 4000; // 慢慢一級一級降速
+          setPigLevel(gpLevel - 1);
+        }
       }, 1000);
     }
 
@@ -983,20 +1005,11 @@
     }
 
     function boostPig() {
-      if (!showPig) return;
-      const dt = (Date.now() - lastHitAt) / 1000;
-      lastHitAt = Date.now();
-      const speedLv = dt < 3.0 ? 3 : (dt < 6.0 ? 2 : (dt < 12.0 ? 1 : 0));
-      setPigLevel(Math.max(speedLv, Math.min(3, gpLevel + 1)));
+      stepPigBySpeed();
     }
 
     function hitBoss() {
-      if (showPig) {
-        const dt = (Date.now() - lastHitAt) / 1000;
-        lastHitAt = Date.now();
-        const nextLv = dt < 3.0 ? 3 : (dt < 6.0 ? 2 : (dt < 12.0 ? 1 : 0));
-        setPigLevel(nextLv);
-      }
+      stepPigBySpeed();
       combo++;
       const isCrit = combo >= 3;
       bossHp = Math.max(0, bossHp - 1);
