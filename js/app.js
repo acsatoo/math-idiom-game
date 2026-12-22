@@ -710,7 +710,36 @@
     document.body.appendChild(backdrop);
   }
 
+  function showRestLockScreen(player, waitMin, totalUsed, totalLimit) {
+    const $tips = el('div', { class: 'rest-tips' },
+      el('div', { class: 'rest-tip-item' }, '💧 喝一杯水'),
+      el('div', { class: 'rest-tip-item' }, '🌳 看看遠方綠葉'),
+      el('div', { class: 'rest-tip-item' }, '🤸 起來伸懶腰'),
+      el('div', { class: 'rest-tip-item' }, '📖 翻翻喜歡的故事書')
+    );
+    const $box = el('div', { class: 'rest-lock-card' },
+      el('div', { class: 'rest-lock-emoji' }, '😴👀🌙'),
+      el('h2', { class: 'rest-lock-title' }, `${player}，你已經玩太久囉！`),
+      el('p', { class: 'rest-lock-desc' },
+        `1 小時內已經完成 ${totalUsed} / ${totalLimit} 次遊戲，眼睛和小腦袋需要充充電啦！`),
+      el('div', { class: 'rest-lock-timer' }, `⏳ 暫停開放中・約 ${waitMin} 分鐘後再來玩！`),
+      $tips,
+      el('div', { class: 'rest-lock-actions' },
+        el('button', { class: 'action-btn c-blue', onclick: showHome }, '🏠 回首頁選其他人'),
+        el('button', { class: 'action-btn c-orange', onclick: () => window.Rewards && Rewards.showHub(player) }, '🎁 查看我的獎勵')
+      )
+    );
+    setScreen([$box], { title: '😴 休息時間到囉', screen: 'level' });
+  }
+
   function launchGame(key, name) {
+    if (window.Rewards && Rewards.getTotalPlayStatus) {
+      const ts = Rewards.getTotalPlayStatus(currentPlayer());
+      if (ts.locked) {
+        showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
+        return;
+      }
+    }
     if (window.Rewards && Rewards.getPlayStatus) {
       const st = Rewards.getPlayStatus(currentPlayer(), key);
       if (st.remaining <= 0) {
@@ -728,6 +757,13 @@
     state.currentGameKey = null;
     state.currentGameName = '';
     const L = LEVELS[level];
+    if (window.Rewards && Rewards.getTotalPlayStatus) {
+      const ts = Rewards.getTotalPlayStatus(L.player);
+      if (ts.locked) {
+        showRestLockScreen(L.player, ts.waitMin, ts.totalUsed, ts.totalLimit);
+        return;
+      }
+    }
     const cardUpdaters = [];
     const card = (key, cls, emoji, name, sub) => {
       const $badge = el('span', { class: 'play-badge' });
@@ -1088,6 +1124,13 @@
       Rewards.recordPlay(currentPlayer(), gKey, gName);
     }
     const safeRetry = () => {
+      if (window.Rewards && Rewards.getTotalPlayStatus) {
+        const ts = Rewards.getTotalPlayStatus(currentPlayer());
+        if (ts.locked) {
+          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
+          return;
+        }
+      }
       if (window.Rewards && Rewards.getPlayStatus && gKey) {
         const ps = Rewards.getPlayStatus(currentPlayer(), gKey);
         if (ps.remaining <= 0) {

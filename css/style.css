@@ -1897,6 +1897,46 @@ rt, rt.zy-rt {
   text-align: left;
 }
 
+/* ---------- 😴 玩太久強制休息畫面 ---------- */
+.rest-lock-card {
+  max-width: 560px; margin: 18px auto; padding: 28px 22px;
+  border-radius: 24px; border: 4px solid #1b2230;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  box-shadow: 0 8px 0 #1b2230;
+  text-align: center;
+}
+.rest-lock-emoji {
+  font-size: 3.4rem; line-height: 1.1; margin-bottom: 10px;
+}
+.rest-lock-title {
+  margin: 0 0 8px; font-size: 1.85rem; font-weight: 900; color: #92400e;
+}
+.rest-lock-desc {
+  margin: 0 0 14px; font-size: 1.1rem; font-weight: 800; color: #78350f; line-height: 1.5;
+}
+.rest-lock-timer {
+  display: inline-block; padding: 10px 20px; margin-bottom: 18px;
+  border-radius: 999px; border: 3px solid #1b2230;
+  background: #fde047; color: #1b2230;
+  box-shadow: 0 4px 0 #1b2230;
+  font-size: 1.15rem; font-weight: 900;
+}
+.rest-tips {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin-bottom: 20px;
+}
+.rest-tip-item {
+  padding: 10px 8px; border-radius: 14px;
+  border: 2.5px solid #1b2230; background: #fff;
+  font-size: 1rem; font-weight: 900; color: #1b2230;
+}
+.rest-lock-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.rest-lock-actions .action-btn {
+  flex: 1; min-width: 170px;
+}
+
 /* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
 .clock-card { padding: 18px 14px; }
 .clock-prompt {

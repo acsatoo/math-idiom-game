@@ -27,7 +27,9 @@
     SELL_PRICE: 10,             // 賣出 1 張字卡換 10 金幣
     DAILY_SHOP_COUNT: 3,        // 每日賣場上架 3 張隨機字卡
     HOURLY_LIMIT: 5,            // 每個遊戲每小時最多玩 5 次
-    HOURLY_WINDOW_MS: 60 * 60 * 1000
+    TOTAL_HOURLY_LIMIT: 10,     // 1 小時內累計完成 10 次遊戲即暫停開放 1 小時
+    HOURLY_WINDOW_MS: 60 * 60 * 1000,
+    REST_LOCK_MS: 60 * 60 * 1000
   };
 
   // 所有不重複的 15 張字卡
@@ -420,10 +422,12 @@
 
     st.coins -= shopPrice;
     st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
-    // 只保留今日賣場購買紀錄，並保留 _playLog 遊玩次數紀錄
+    // 只保留今日賣場購買紀錄，並保留 _playLog 與 _restUntil 遊玩次數／休息鎖定紀錄
     const prevLog = st.shopBought._playLog;
+    const prevRest = st.shopBought._restUntil;
     st.shopBought = { [shop.date]: [...bought, slotIdx] };
     if (prevLog) st.shopBought._playLog = prevLog;
+    if (prevRest) st.shopBought._restUntil = prevRest;
     pushToSheet(player, st, '賣場買字卡', `花費 ${shopPrice} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
@@ -489,6 +493,28 @@
     return { used, limit, remaining, waitMin };
   }
 
+  function getTotalPlayStatus(player) {
+    const now = Date.now();
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    const logMap = sb._playLog || {};
+    let totalUsed = 0;
+    Object.keys(logMap).forEach(k => {
+      totalUsed += pruneLog(logMap[k], now).length;
+    });
+    const restUntil = Number(sb._restUntil) || 0;
+    const locked = restUntil > now;
+    const waitMin = locked ? Math.max(1, Math.ceil((restUntil - now) / 60000)) : 0;
+    return {
+      locked,
+      totalUsed,
+      totalLimit: CONFIG.TOTAL_HOURLY_LIMIT,
+      remaining: Math.max(0, CONFIG.TOTAL_HOURLY_LIMIT - totalUsed),
+      waitMin,
+      restUntil
+    };
+  }
+
   function recordPlay(player, gameKey, gameName) {
     if (!gameKey) return;
     const now = Date.now();
@@ -496,22 +522,36 @@
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     if (!st.shopBought._playLog || typeof st.shopBought._playLog !== 'object') st.shopBought._playLog = {};
     // 清理所有過期紀錄，保持 JSON 精簡
+    let totalUsed = 0;
     for (const k of Object.keys(st.shopBought._playLog)) {
       const cleaned = pruneLog(st.shopBought._playLog[k], now);
-      if (cleaned.length) st.shopBought._playLog[k] = cleaned;
-      else delete st.shopBought._playLog[k];
+      if (cleaned.length) {
+        st.shopBought._playLog[k] = cleaned;
+        totalUsed += cleaned.length;
+      } else {
+        delete st.shopBought._playLog[k];
+      }
     }
     const list = st.shopBought._playLog[gameKey] || [];
     list.push(now);
     st.shopBought._playLog[gameKey] = list;
-    pushToSheet(player, st, '完成一局', `${gameName || gameKey}（本小時第 ${list.length} 次）`);
+    totalUsed += 1;
+
+    // 1 小時內累計完成 10 次遊戲 → 該玩家全部遊戲暫停開放 1 小時
+    if (totalUsed >= CONFIG.TOTAL_HOURLY_LIMIT) {
+      st.shopBought._restUntil = now + CONFIG.REST_LOCK_MS;
+      pushToSheet(player, st, '休息鎖定', `1 小時內累計 ${totalUsed} 次遊戲，暫停開放 1 小時（最後：${gameName || gameKey}）`);
+    } else {
+      pushToSheet(player, st, '完成一局', `${gameName || gameKey}（本小時該遊戲第 ${list.length} 次／總計 ${totalUsed} 次）`);
+    }
   }
 
   function resetPlayLimits(player) {
     const st = loadLocal(player);
-    if (st.shopBought && st.shopBought._playLog) {
+    if (st.shopBought && (st.shopBought._playLog || st.shopBought._restUntil)) {
       delete st.shopBought._playLog;
-      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數限制`);
+      delete st.shopBought._restUntil;
+      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數與休息鎖定`);
     }
     return st;
   }
@@ -1197,6 +1237,7 @@
     fusePrize,
     redeemVoucher,
     getPlayStatus,
+    getTotalPlayStatus,
     recordPlay,
     resetPlayLimits,
     getApiUrl,
