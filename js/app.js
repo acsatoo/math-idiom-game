@@ -789,45 +789,41 @@
 
     const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
     const cardTotal = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-    const $hubSub = el('div', { class: 'hub-banner-sub' });
+    const $hubSub = el('span', { class: 'sub' });
     function renderHubSub(s) {
       const ct = Object.values(s.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
       $hubSub.innerHTML = '';
-      $hubSub.append(coinIcon(), ` ${s.coins} 金幣・🃏 ${ct} 張字卡・📜 ${s.certs} 張獎狀・🎟️ ${s.vouchers.length} 張兌換券`);
+      $hubSub.append(coinIcon(), ` ${s.coins}・🃏 ${ct}・📜 ${s.certs}・🎟️ ${s.vouchers.length}`);
     }
     renderHubSub(st);
     const $hubBanner = el('button', {
-      class: 'hub-banner',
+      class: 'big-card c-orange',
       onclick: () => window.Rewards && Rewards.showHub(L.player)
     },
-      el('div', null,
-        el('div', { class: 'hub-banner-title' }, `🎁 ${L.player} 的獎勵與兌換中心`),
-        $hubSub
-      ),
-      el('div', { class: 'hub-banner-go' }, '前往 ▶')
+      el('span', { class: 'emoji' }, '🎁'),
+      '獎勵與兌換中心',
+      $hubSub
     );
 
-    const $dexSub = el('div', { class: 'hub-banner-sub' });
+    const $dexSub = el('span', { class: 'sub' });
     function renderDexSub() {
       if (!window.Rewards || !Rewards.getDexStatus) {
-        $dexSub.textContent = '100 隻方塊怪獸等你來收服！';
+        $dexSub.textContent = '100 隻怪獸等你收服';
         return;
       }
       const ds = Rewards.getDexStatus(L.player);
       $dexSub.textContent = ds.pendingSpins > 0
-        ? `已解鎖 ${ds.unlockedCount} / ${ds.total} 隻・🎁 有 ${ds.pendingSpins} 次免費抽獎可領！`
-        : `已解鎖 ${ds.unlockedCount} / ${ds.total} 隻・再 ${ds.toNext} 隻送 1 次抽獎！`;
+        ? `${ds.unlockedCount} / ${ds.total}・🎁 可抽 ${ds.pendingSpins} 次！`
+        : `已收服 ${ds.unlockedCount} / ${ds.total} 隻`;
     }
     renderDexSub();
     const $dexBanner = el('button', {
-      class: 'hub-banner dex-banner',
+      class: 'big-card c-purple',
       onclick: () => window.Rewards && Rewards.showDex && Rewards.showDex(L.player)
     },
-      el('div', null,
-        el('div', { class: 'hub-banner-title' }, `📖 ${L.player} 的怪獸圖鑑（100 隻）`),
-        $dexSub
-      ),
-      el('div', { class: 'hub-banner-go' }, '打開 ▶')
+      el('span', { class: 'emoji' }, '📖'),
+      '怪獸圖鑑',
+      $dexSub
     );
 
     if (window.Rewards && Rewards.getApiUrl()) {
@@ -843,8 +839,10 @@
 
     setScreen([
       mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
-      $hubBanner,
-      $dexBanner,
+      el('div', { class: 'menu-grid', style: 'margin-bottom:8px' },
+        $hubBanner,
+        $dexBanner
+      ),
       el('div', { class: 'section-title' }, '🔢 數學'),
       el('div', { class: 'menu-grid' },
         card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐')),
