@@ -3482,19 +3482,17 @@
     }
 
     function maxBugsAllowed() {
-      if (level === 'k') return monster.tier >= 4 ? 2 : 1;
-      if (level === 'g12') return monster.tier >= 3 ? 2 : 1;
-      return monster.tier >= 4 ? 3 : 2;
+      return 4;
     }
 
     function baseBugSpeed() {
-      if (level === 'k') return 22 + monster.tier * 2.6;
-      if (level === 'g12') return 26 + monster.tier * 3.4;
-      return 31 + monster.tier * 4.2;
+      if (level === 'k') return 18 + monster.tier * 2.2;
+      if (level === 'g12') return 22 + monster.tier * 2.8;
+      return 26 + monster.tier * 3.4;
     }
 
     function getFrontBug() {
-      const alive = bugs.filter(b => !b.dead);
+      const alive = bugs.filter(b => !b.dead && !b.incoming);
       if (!alive.length) return null;
       return alive.reduce((best, b) => (b.x < best.x ? b : best), alive[0]);
     }
@@ -3582,37 +3580,30 @@
 
     function throwStone(val, btn) {
       if (ended) return;
-      // 優先比對最前面的害蟲，若答對其他隻也能順利打掉！
-      let target = bugs.find(b => !b.dead && b.id === currentTargetId);
-      let isRight = false;
-      if (target && target.ans === val) {
-        isRight = true;
-      } else {
-        const alt = bugs.filter(b => !b.dead && b.ans === val).sort((a, b) => a.x - b.x)[0];
-        if (alt) {
-          target = alt;
-          isRight = true;
-        }
-      }
-      if (!target) target = getFrontBug();
+      // 必須先打最靠近防線的那一隻害蟲！
+      const target = getFrontBug();
       if (!target) return;
+      const isRight = target.ans === val;
 
-      heroThrowUntil = performance.now() + 260;
+      heroThrowUntil = performance.now() + 320;
       rocks.push({
         sx: HERO_X + 26,
         sy: CH / 2 - 4,
         tx: target.x,
         ty: target.y,
         t: 0,
-        dur: 0.22,
+        dur: 0.34,
         bugId: target.id,
         val,
         right: isRight
       });
       if (isRight) {
-        target.dead = true; // 鎖定防連點重複扣血，石頭飛到時炸開
+        // 標記石頭飛行中：害蟲繼續顯示在畫面上，等石頭砸到才炸開消失！
+        target.incoming = true;
         btn.classList.add('thrown-good');
-        setTimeout(() => btn.classList.remove('thrown-good'), 220);
+        setTimeout(() => btn.classList.remove('thrown-good'), 260);
+        // 立刻切換石頭按鈕到下一隻最靠近的害蟲
+        renderStones(true);
       } else {
         btn.classList.add('thrown-bad');
         setTimeout(() => btn.classList.remove('thrown-bad'), 320);
@@ -3625,19 +3616,23 @@
         correct++;
         App.sfx('good');
         App.confetti(18);
-        spawnSparks(rk.tx, rk.ty, '#fde047', 16);
-        spawnSparks(rk.tx, rk.ty, '#fb923c', 10);
-        pops.push({ x: rk.tx, y: rk.ty - 24, text: '💥 消滅！', color: '#fde047', alpha: 1 });
+        const hitX = bug ? bug.x : rk.tx;
+        const hitY = bug ? bug.y : rk.ty;
+        spawnSparks(hitX, hitY, '#fde047', 18);
+        spawnSparks(hitX, hitY, '#fb923c', 12);
+        pops.push({ x: hitX, y: hitY - 24, text: '💥 消滅！', color: '#fde047', alpha: 1 });
         battle.hitBoss();
         updateHud();
         bugs = bugs.filter(b => b.id !== rk.bugId);
-        renderStones(true);
+        renderStones(false);
         if (battle.isBossDead()) return finish();
         if (bugs.length === 0) spawnTimer = Math.min(spawnTimer, 0.35);
       } else {
         mistakes++;
         App.sfx('bad');
-        spawnSparks(rk.tx, rk.ty, '#ef4444', 10);
+        const hitX = bug ? bug.x : rk.tx;
+        const hitY = bug ? bug.y : rk.ty;
+        spawnSparks(hitX, hitY, '#ef4444', 10);
         if (bug && !bug.dead) {
           bug.speed = Math.min(baseBugSpeed() * 3.2, bug.speed * 1.65);
           bug.raged = true;
@@ -3850,21 +3845,21 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // 生成害蟲
+      // 生成害蟲（不等前一隻消失就持續跑出，畫面最多同時 4 隻）
       const aliveCount = bugs.filter(b => !b.dead).length;
       spawnTimer -= dt;
       if (spawnTimer <= 0 && aliveCount < maxBugsAllowed()) {
         spawnBug();
-        spawnTimer = Math.max(1.8, 3.6 - monster.tier * 0.25);
+        spawnTimer = Math.max(1.9, 3.1 - monster.tier * 0.22);
       }
 
-      // 移動害蟲
+      // 移動害蟲（石頭飛向它時仍然保持顯示，直到真正砸到才消失）
       for (const b of bugs) {
         if (b.dead) continue;
         b.phase += dt * 11;
-        b.x -= b.speed * dt;
+        if (!b.incoming) b.x -= b.speed * dt;
         if (b.rageTimer > 0) b.rageTimer = Math.max(0, b.rageTimer - dt);
-        if (b.x <= 114) {
+        if (!b.incoming && b.x <= 114) {
           b.dead = true;
           hurtFlash = 0.35;
           spawnSparks(104, b.y, '#ef4444', 14);
@@ -3899,8 +3894,10 @@
       const front = getFrontBug();
       bugs.forEach(b => { if (!b.dead) drawBug(b, front && b.id === front.id); });
 
-      // 繪製飛行中的石頭
+      // 繪製飛行中的石頭（即時追蹤目標位置，確保一定精準砸中）
       rocks.forEach(rk => {
+        const tgt = bugs.find(b => b.id === rk.bugId);
+        if (tgt) { rk.tx = tgt.x; rk.ty = tgt.y; }
         const u = Math.min(1, rk.t / rk.dur);
         const rx = rk.sx + (rk.tx - rk.sx) * u;
         const ry = rk.sy + (rk.ty - rk.sy) * u - Math.sin(u * Math.PI) * 44;
