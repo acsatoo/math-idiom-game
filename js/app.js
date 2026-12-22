@@ -651,7 +651,7 @@
     };
   }
 
-  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'radicalRace', 'colorRace']);
+  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'radicalRace', 'colorRace', 'magnetGame']);
 
   function guineaPigWheelSvg(lv) {
     // 5 個速度等級：0 悠哉吹口哨 / 1 輕鬆散步 / 2 小步快跑 / 3 拼命爆汗 / 4 卡輪狂轉 / 5 噴飛出去
@@ -1446,6 +1446,7 @@
         card('clockMaker', 'c-orange', '🕰️', '小小鐘錶匠', level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題')),
         card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '本島 19 縣市看名點圖 × 看圖選名'),
         card('shinchanQuiz', 'c-pink', '🖍️', '小新生活問答', level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識')),
+        card('magnetGame', 'c-purple', '🧲', '磁鐵接物大挑戰', '異極相吸接食物・同極相斥彈飛炸彈！'),
         (isTest || level !== 'g3')
           ? card('measureQuiz', 'c-blue', '📏', '量詞大考驗', level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰')
           : null

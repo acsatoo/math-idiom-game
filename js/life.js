@@ -1253,8 +1253,384 @@
     show();
   }
 
+  /* ==================== 5. 磁鐵接物大挑戰（同極相斥・異極相吸） ==================== */
+  function startMagnetGame() {
+    const level = App.state.level;
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const CW = 440, CH = 500;
+    const MAGNET_X = CW / 2;
+    const MAGNET_Y = CH - 62;
+    const SENSE_Y = 235;
+    const HIT_Y = MAGNET_Y - 34;
+
+    const GOOD_ITEMS = ['🍎', '🍓', '🍌', '🍕', '🍩', '🍦', '🍔', '🍉'];
+    const BAD_ITEMS = ['💣', '🪨', '💩'];
+
+    let correct = 0, mistakes = 0, ended = false;
+    let playerTop = 'N'; // 玩家磁鐵朝上的那一極：'N'（紅）或 'S'（藍）
+    let flipAnim = 0;
+    let items = []; // { id, emoji, isGood, botPole, x, y, vy, state:'fall'|'repel', rot, phase }
+    let sparks = [];
+    let pops = [];
+    let spawnTimer = 0.25;
+    let nextId = 1;
+    let hurtFlash = 0;
+    let lastTime = performance.now();
+    let rafId = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $canvas = el('canvas', { class: 'mag-canvas', width: CW, height: CH });
+    const ctx = $canvas.getContext('2d');
+    const $stage = el('div', { class: 'mag-stage' }, $canvas);
+    const $flipBtn = el('button', { type: 'button', class: 'mag-flip-btn pole-N' });
+    const $tip = el('div', { class: 'trench-tip' }, '🧲 異極相吸（接食物）、同極相斥（彈飛炸彈／石頭／大便）！只對最近的那一顆起作用喔！');
+
+    function syncFlipBtn() {
+      $flipBtn.className = `mag-flip-btn pole-${playerTop}`;
+      $flipBtn.innerHTML = playerTop === 'N'
+        ? '🔄 翻轉磁鐵（目前：<span class="pole-pill n">N 極朝上</span>）'
+        : '🔄 翻轉磁鐵（目前：<span class="pole-pill s">S 極朝上</span>）';
+    }
+
+    function flipMagnet() {
+      if (ended) return;
+      playerTop = playerTop === 'N' ? 'S' : 'N';
+      flipAnim = 1;
+      App.sfx('flip');
+      syncFlipBtn();
+    }
+
+    $flipBtn.addEventListener('click', flipMagnet);
+    $canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      flipMagnet();
+    });
+
+    function onKeyDown(e) {
+      if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        flipMagnet();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🧲 成功 ${correct} / ${battle.bossMaxHp()}（失誤 ${mistakes}）`;
+    }
+
+    function baseSpeed() {
+      if (level === 'k') return 62 + monster.tier * 6;
+      if (level === 'g12') return 74 + monster.tier * 8;
+      return 88 + monster.tier * 10;
+    }
+
+    function spawnItem() {
+      const isGood = Math.random() < 0.52;
+      const pool = isGood ? GOOD_ITEMS : BAD_ITEMS;
+      const emoji = pool[rand(0, pool.length - 1)];
+      const botPole = Math.random() < 0.5 ? 'N' : 'S';
+      items.push({
+        id: nextId++,
+        emoji,
+        isGood,
+        botPole,
+        x: MAGNET_X + (Math.random() - 0.5) * 32,
+        y: -36,
+        vy: baseSpeed() * (0.94 + Math.random() * 0.14),
+        state: 'fall',
+        rot: 0,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function getClosest() {
+      const falling = items.filter(it => it.state === 'fall');
+      if (!falling.length) return null;
+      return falling.reduce((best, it) => (it.y > best.y ? it : best), falling[0]);
+    }
+
+    function spawnSparks(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 70 + Math.random() * 170;
+        sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 3 + Math.random() * 4.5, color, alpha: 1 });
+      }
+    }
+
+    function drawBarMagnet(cx, cy, topPole, scale = 1, isPlayer = false) {
+      const w = (isPlayer ? 92 : 42) * scale;
+      const h = (isPlayer ? 56 : 36) * scale;
+      const halfH = h / 2;
+      const topColor = topPole === 'N' ? '#ef4444' : '#2563eb';
+      const botColor = topPole === 'N' ? '#2563eb' : '#ef4444';
+      const botPole = topPole === 'N' ? 'S' : 'N';
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (isPlayer && flipAnim > 0) {
+        const sy = Math.cos(flipAnim * Math.PI * 0.5);
+        ctx.scale(1 + flipAnim * 0.12, Math.max(0.2, Math.abs(sy)));
+      }
+      // 上半
+      ctx.fillStyle = topColor;
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = isPlayer ? 3.5 : 2.2;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -halfH, w, halfH, [8, 8, 0, 0]); ctx.fill(); ctx.stroke();
+      // 下半
+      ctx.fillStyle = botColor;
+      ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, halfH, [0, 0, 8, 8]); ctx.fill(); ctx.stroke();
+      // 文字
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.round((isPlayer ? 22 : 14) * scale)}px "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(topPole, 0, -halfH / 2 + 1);
+      ctx.fillText(botPole, 0, halfH / 2 + 1);
+      ctx.restore();
+    }
+
+    function drawFieldLines(target, isAttract, now) {
+      const pulse = 0.55 + Math.sin(now * 0.015) * 0.35;
+      ctx.save();
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = isAttract
+        ? `rgba(56, 189, 248, ${pulse})`
+        : `rgba(248, 113, 113, ${pulse})`;
+      ctx.setLineDash([8, 6]);
+      ctx.lineDashOffset = isAttract ? (now * 0.09) : -(now * 0.11);
+      [-28, 0, 28].forEach(dx => {
+        ctx.beginPath();
+        ctx.moveTo(MAGNET_X + dx, MAGNET_Y - 30);
+        ctx.quadraticCurveTo(MAGNET_X + dx * 1.45, (MAGNET_Y + target.y) / 2, target.x + dx * 0.5, target.y + 18);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // 顯示感應文字徽章
+      const label = isAttract ? '🧲 吸引中！' : '💨 排斥中！';
+      ctx.fillStyle = isAttract ? '#0284c7' : '#dc2626';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(CW - 116, MAGNET_Y - 20, 102, 30, 999);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 14px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, CW - 65, MAGNET_Y - 5);
+      ctx.restore();
+    }
+
+    function drawScene(now) {
+      // 天空與感應區背景
+      const bg = ctx.createLinearGradient(0, 0, 0, CH);
+      bg.addColorStop(0, '#0f172a');
+      bg.addColorStop(0.45, '#1e3a8a');
+      bg.addColorStop(1, '#334155');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, CW, CH);
+
+      // 磁場感應區提示帶
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fillRect(0, SENSE_Y, CW, MAGNET_Y - SENSE_Y - 28);
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.moveTo(0, SENSE_Y); ctx.lineTo(CW, SENSE_Y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.65)';
+      ctx.font = '900 12px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('⚡ 磁力感應線（只對最近一顆起作用）', 10, SENSE_Y - 7);
+
+      const closest = getClosest();
+      if (closest && closest.y >= SENSE_Y - 25) {
+        const isAttract = closest.botPole !== playerTop;
+        drawFieldLines(closest, isAttract, now);
+      }
+
+      // 掉落物品＋下方綁定的雙色磁鐵
+      items.forEach(it => {
+        const isTarget = closest && it.id === closest.id;
+        ctx.save();
+        ctx.translate(it.x, it.y);
+        if (it.state === 'repel') ctx.rotate(it.rot);
+
+        if (isTarget) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3.2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.ellipse(0, 4, 42, 48, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // 物品圖示
+        ctx.font = '44px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(it.emoji, 0, -18);
+
+        // 下方綁的磁鐵（注意：傳入 topPole 是 botPole 的相反極，讓朝下那一極清楚顯示！）
+        const itemTopPole = it.botPole === 'N' ? 'S' : 'N';
+        drawBarMagnet(0, 22, itemTopPole, 1, false);
+        ctx.restore();
+      });
+
+      // 玩家底部大磁鐵
+      drawBarMagnet(MAGNET_X, MAGNET_Y, playerTop, 1, true);
+
+      // 底座
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.roundRect(MAGNET_X - 72, MAGNET_Y + 30, 144, 14, 7); ctx.fill();
+
+      // 火花與飄字
+      sparks.forEach(s => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, s.alpha);
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      pops.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.font = '900 22px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a';
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+
+      if (hurtFlash > 0) {
+        ctx.fillStyle = `rgba(239,68,68,${hurtFlash * 0.7})`;
+        ctx.fillRect(0, 0, CW, CH);
+      }
+    }
+
+    function loop(now) {
+      if (ended) return;
+      const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      if (flipAnim > 0) flipAnim = Math.max(0, flipAnim - dt * 5.5);
+      if (hurtFlash > 0) hurtFlash = Math.max(0, hurtFlash - dt);
+
+      // 生成物品（錯開距離，最多同時 3 顆）
+      const falling = items.filter(it => it.state === 'fall');
+      const topClear = falling.every(it => it.y > 145);
+      spawnTimer -= dt;
+      if (spawnTimer <= 0 && falling.length < 3 && topClear) {
+        spawnItem();
+        spawnTimer = Math.max(1.5, 2.5 - monster.tier * 0.14);
+      }
+
+      const closest = getClosest();
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        if (it.state === 'repel') {
+          it.y += it.vy * dt;
+          it.rot += dt * 9;
+          if (it.y < -80) items.splice(i, 1);
+          continue;
+        }
+
+        const isClosest = closest && it.id === closest.id;
+        const inZone = isClosest && it.y >= SENSE_Y;
+        const isAttract = it.botPole !== playerTop;
+
+        if (inZone && !isAttract && it.y >= HIT_Y - 56) {
+          // 同極相斥！彈飛出去！
+          it.state = 'repel';
+          it.vy = -520;
+          if (!it.isGood) {
+            correct++;
+            App.sfx('good');
+            App.confetti(20);
+            spawnSparks(it.x, it.y + 18, '#38bdf8', 16);
+            pops.push({ x: it.x, y: it.y - 16, text: '💨 漂亮彈飛！', color: '#67e8f9', alpha: 1 });
+            battle.hitBoss();
+          } else {
+            spawnSparks(it.x, it.y + 18, '#fde047', 10);
+            pops.push({ x: it.x, y: it.y - 16, text: '😅 食物飛走了！', color: '#fde047', alpha: 1 });
+          }
+          updateHud();
+          if (battle.isBossDead()) return finish();
+          continue;
+        }
+
+        const curVy = (inZone && isAttract) ? it.vy * 1.45 : it.vy;
+        it.y += curVy * dt;
+
+        if (it.y >= HIT_Y) {
+          items.splice(i, 1);
+          if (it.isGood) {
+            correct++;
+            App.sfx('good');
+            App.confetti(20);
+            spawnSparks(it.x, HIT_Y, '#4ade80', 18);
+            pops.push({ x: it.x, y: HIT_Y - 26, text: '🧲 吸到了！', color: '#86efac', alpha: 1 });
+            battle.hitBoss();
+          } else {
+            mistakes++;
+            hurtFlash = 0.35;
+            App.sfx('bad');
+            spawnSparks(it.x, HIT_Y, '#ef4444', 18);
+            pops.push({ x: it.x, y: HIT_Y - 26, text: `💥 吸到${it.emoji}！`, color: '#f87171', alpha: 1 });
+            battle.hitHero();
+          }
+          updateHud();
+          if (battle.isHeroDead() || battle.isBossDead()) return finish();
+        }
+      }
+
+      sparks.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.alpha -= dt * 2.1; });
+      sparks = sparks.filter(s => s.alpha > 0);
+      pops.forEach(p => { p.y -= 40 * dt; p.alpha -= dt * 1.3; });
+      pops = pops.filter(p => p.alpha > 0);
+
+      drawScene(now);
+      if (!ended) rafId = requestAnimationFrame(loop);
+    }
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 炸飛了！` }
+        : { emoji: '🏆', title: `磁鐵大師！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `成功 ${correct} / ${battle.bossMaxHp()} 次（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startMagnetGame
+      });
+    }
+
+    syncFlipBtn();
+    updateHud();
+    spawnItem();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $stage,
+      $flipBtn,
+      $tip
+    ], { title: `${App.levelTitle()}｜磁鐵接物大挑戰` });
+    App.onCleanup(() => {
+      ended = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+    });
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
   App.games.clockMaker = { start: startClockMaker };
   App.games.taiwanMap = { start: startTaiwanMap };
   App.games.shinchanQuiz = { start: startShinchanQuiz };
   App.games.measureQuiz = { start: startMeasureQuiz };
+  App.games.magnetGame = { start: startMagnetGame };
 })();
