@@ -803,6 +803,30 @@
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
 
+    // 怪獸夥伴出戰小技能（容錯緩衝／收益放大）
+    const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(currentPlayer()) : null;
+    let shieldLeft = activePartner ? activePartner.shieldCharges : 0;
+    let $partnerStatus = null;
+    let $partnerChip = null;
+    if (activePartner) {
+      const pSk = activePartner.skill;
+      const pImg = window.getMonsterImgSrc ? window.getMonsterImgSrc(activePartner.monster) : `img/monsters/${activePartner.monster.id}.svg?v=24`;
+      const initLabel = pSk.id === 'shield' ? '×1'
+        : (pSk.id === 'coin' ? `+${activePartner.coinBonus}`
+        : (pSk.id === 'time' ? '+5s'
+        : (pSk.id === 'luck' ? '+5%' : '連3')));
+      $partnerStatus = el('span', { class: 'pc-status' }, initLabel);
+      $partnerChip = el('div', {
+        class: `partner-chip sk-${pSk.id}`,
+        style: `border-color:${pSk.color}`,
+        title: `${activePartner.monster.zh}：${pSk.desc}`
+      },
+        el('img', { src: pImg, alt: activePartner.monster.zh }),
+        el('span', { class: 'pc-icon' }, pSk.icon),
+        $partnerStatus
+      );
+    }
+
     // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（lv3 跟著輪子一起狂轉 3 秒後噴飛，1 秒後重置）
     const showPig = !TIMED_GAMES.has(state.currentGameKey);
     let gpLevel = 0;
@@ -879,6 +903,7 @@
     const $stage = el('div', { class: 'battle-stage' },
       $bg,
       $vignette,
+      $partnerChip,
       showPig ? null : $combo,
       el('div', { class: 'battle-bars' }, $heroBox, el('div', { class: 'battle-vs' }, 'VS'), $bossBox),
       $field,
@@ -1021,17 +1046,27 @@
       stepPigBySpeed();
       combo++;
       const isCrit = combo >= 3;
-      bossHp = Math.max(0, bossHp - 1);
+      const isPartnerCombo = !!(activePartner && activePartner.comboBonus && combo > 0 && combo % 3 === 0);
+      const dmg = isPartnerCombo ? 2 : 1;
+      bossHp = Math.max(0, bossHp - dmg);
+      if (isPartnerCombo && showPig && gpLevel < 4) {
+        setPigLevel(4); // 爆氣模式：天竺鼠直接進入狂轉爆氣！
+      }
       flash($hero, 'attack');
       flash($boss, 'hurt');
-      spawnSlash(isCrit);
-      spawnParticles('boss', isCrit ? ['#ffe066', '#ff9100', '#ffffff', '#6ee7ff'] : ['#6ee7ff', '#ffe066', '#ffffff', m.color], isCrit ? 14 : 9);
-      shakeStage('shake-sm');
+      spawnSlash(isCrit || isPartnerCombo);
+      spawnParticles('boss',
+        isPartnerCombo ? ['#ef4444', '#f97316', '#fde047', '#ffffff']
+          : (isCrit ? ['#ffe066', '#ff9100', '#ffffff', '#6ee7ff'] : ['#6ee7ff', '#ffe066', '#ffffff', m.color]),
+        isPartnerCombo ? 18 : (isCrit ? 14 : 9));
+      shakeStage(isPartnerCombo ? 'shake-lg' : 'shake-sm');
       showFx(
-        isCrit
-          ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
-          : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'),
-        isCrit ? 'crit' : 'slash'
+        isPartnerCombo
+          ? (isEn ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
+          : (isCrit
+            ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
+            : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1')),
+        (isPartnerCombo || isCrit) ? 'crit' : 'slash'
       );
       if (bossHp === 0) {
         slain++;
@@ -1053,12 +1088,24 @@
         sfx('slash', combo);
       }
       sync();
-      return { bossDead: !endlessBoss && bossHp === 0, slain };
+      return { bossDead: !endlessBoss && bossHp === 0, slain, dmg, partnerCombo: isPartnerCombo };
     }
 
     function hitHero(customDmg) {
       const dmg = customDmg != null ? customDmg : bAtk;
       combo = 0;
+      // 🛡️ 盾牌系夥伴：每局抵擋 1 次答錯不扣血（仍顯示正確答案）
+      if (shieldLeft > 0) {
+        shieldLeft--;
+        if ($partnerStatus) $partnerStatus.textContent = '已擋';
+        if ($partnerChip) $partnerChip.classList.add('used');
+        flash($hero, 'attack');
+        spawnParticles('hero', ['#38bdf8', '#7dd3fc', '#ffffff', '#0ea5e9'], 14);
+        showFx(isEn ? '🛡️ PARTNER SHIELD!' : '🛡️ 夥伴擋下傷害！', 'shield-block');
+        sfx('flip');
+        sync();
+        return { heroDead: false, dmg: 0, blocked: true };
+      }
       heroHp = Math.max(0, heroHp - dmg);
       flash($boss, 'attack');
       flash($hero, 'hurt');
@@ -1069,7 +1116,7 @@
       sfx('chomp');
       if (heroHp === 0) $hero.classList.add('ko');
       sync();
-      return { heroDead: heroHp === 0, dmg };
+      return { heroDead: heroHp === 0, dmg, blocked: false };
     }
 
     renderBossMeta();
@@ -1078,6 +1125,7 @@
       el: $stage, hitBoss, hitHero, boostPig,
       setStep: () => {},
       monster: () => m,
+      partner: () => activePartner,
       bossMaxHp: () => bMax,
       bossAtk: () => bAtk,
       heroHp: () => heroHp,
@@ -1355,9 +1403,11 @@
         return;
       }
       const ds = Rewards.getDexStatus(L.player);
+      const ap = Rewards.getActivePartner ? Rewards.getActivePartner(L.player) : null;
+      const pTxt = ap ? `・${ap.skill.icon}${ap.monster.zh}` : '';
       $dexSub.textContent = ds.pendingSpins > 0
-        ? `${ds.unlockedCount} / ${ds.total}・🎁 可抽 ${ds.pendingSpins} 次！`
-        : `已收服 ${ds.unlockedCount} / ${ds.total} 隻`;
+        ? `${ds.unlockedCount} / ${ds.total}・🎁 可抽 ${ds.pendingSpins} 次！${pTxt}`
+        : `已收服 ${ds.unlockedCount} / ${ds.total} 隻${pTxt}`;
     }
     renderDexSub();
     const $dexBanner = el('button', {
@@ -1551,7 +1601,10 @@
     let spinning = false;
     let spinTimer = null;
 
-    const feverChance = (window.Rewards && Rewards.getAdminConfig) ? Rewards.getAdminConfig().feverChance : 15;
+    const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(player) : null;
+    const luckBonus = activePartner ? (activePartner.luckBonus || 0) : 0;
+    const baseFever = (window.Rewards && Rewards.getAdminConfig) ? Rewards.getAdminConfig().feverChance : 15;
+    const feverChance = Math.min(100, baseFever + luckBonus);
     const isFever = perfect && (Math.random() * 100 < feverChance);
 
     const slots = window.Rewards
@@ -1712,7 +1765,7 @@
       el('div', { class: 'wheel-box' + (isFever ? ' fever-mode' : '') },
         isFever ? el('div', { class: 'fever-banner' }, '🌟⚡ 超級大爆發 BONUS！全 9 格都是大獎字卡！⚡🌟') : null,
         el('div', { class: 'wheel-head' },
-          el('span', null, isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤'),
+          el('span', null, (isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤') + (luckBonus > 0 ? `（🍀 +${luckBonus}%）` : '')),
           $spinsBadge
         ),
         el('div', { class: 'wheel-grid' }, cellNodes),
@@ -1896,6 +1949,16 @@
     if (!state.testMode && window.Rewards && Rewards.recordPlay && gKey) {
       Rewards.recordPlay(currentPlayer(), gKey, gName);
     }
+    // 獲勝時若裝備招財系夥伴，結算額外加贈金幣
+    let partnerCoinNotice = null;
+    const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(currentPlayer()) : null;
+    if (won && activePartner && activePartner.coinBonus > 0 && window.Rewards && Rewards.addCoins) {
+      if (!state.testMode) {
+        Rewards.addCoins(currentPlayer(), activePartner.coinBonus, `${activePartner.monster.zh} 招財加成`);
+      }
+      partnerCoinNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:#fef3c7;border-color:#f59e0b;color:#92400e' },
+        `💰 夥伴「${activePartner.monster.zh}」招財加成！額外獲得 +${activePartner.coinBonus} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
+    }
     if (state.testMode) {
       dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#ecfdf5;border-color:#16a34a;color:#065f46' },
         '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
@@ -1925,6 +1988,7 @@
         el('h2', null, title),
         el('div', { class: 'score' }, score),
         dexNotice,
+        partnerCoinNotice,
         won ? buildChest(tier, monsterName, perfect) : null,
         extra,
         el('div', { class: 'btn-row' },

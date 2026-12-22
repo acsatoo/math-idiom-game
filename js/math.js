@@ -75,7 +75,8 @@
     const battle = App.createBattle();
     const m = battle.monster();
     const baseTime = level === 'k' ? 90 : (level === 'g12' ? 75 : 60);
-    const TOTAL = baseTime + (m.tier - 1) * 5;
+    const partnerTime = battle.partner ? ((battle.partner() && battle.partner().timeBonus) || 0) : 0;
+    const TOTAL = baseTime + (m.tier - 1) * 5 + partnerTime;
     let left = TOTAL, correct = 0, answered = 0, locked = false, ended = false, lastText = '';
     let timerId = null, nextId = null, current = null;
 
@@ -86,7 +87,7 @@
     const $expr = el('div', { class: 'expr' });
     const $card = el('div', { class: 'question-card' },
       App.speakBtn(() => current && current.speech),
-      el('div', { class: 'prompt' }, `限時 ${TOTAL} 秒打倒 LV.${m.tier} ${m.zh}！`), $expr);
+      el('div', { class: 'prompt' }, `限時 ${TOTAL} 秒打倒 LV.${m.tier} ${m.zh}！${partnerTime > 0 ? `（⏱️ 夥伴 +${partnerTime} 秒）` : ''}`), $expr);
     const $opts = el('div', { class: 'options' });
     const $fb = el('div');
 
@@ -2820,11 +2821,12 @@
 
   function startWhackMath() {
     const level = App.state.level;
-    const minStay = level === 'k' ? 2100 : (level === 'g12' ? 1750 : 1500);
-    const maxStay = level === 'k' ? 3000 : (level === 'g12' ? 2500 : 2100);
-    const maxConcurrent = level === 'k' ? 2 : (level === 'g12' ? 3 : 3);
     const battle = App.createBattle();
     const monster = battle.monster();
+    const partnerSlow = !!(battle.partner && battle.partner() && battle.partner().timeBonus > 0);
+    const minStay = (level === 'k' ? 2100 : (level === 'g12' ? 1750 : 1500)) + (partnerSlow ? 500 : 0);
+    const maxStay = (level === 'k' ? 3000 : (level === 'g12' ? 2500 : 2100)) + (partnerSlow ? 700 : 0);
+    const maxConcurrent = level === 'k' ? 2 : (level === 'g12' ? 3 : 3);
 
     let correct = 0, mistakes = 0, ended = false, qLocked = false;
     let spawnTimer = null, nextTimer = null;
@@ -4084,6 +4086,7 @@
     let carTilt = 0;
     let roadDist = 0;
     let speed = level === 'k' ? 0.187 : (level === 'g12' ? 0.221 : 0.264); // 速度再降 15%
+    let slowStartTimer = (battle.partner && battle.partner() && battle.partner().timeBonus > 0) ? 5.0 : 0;
     let turboTimer = 0;
     let crashTimer = 0;
     let streak = 0;
@@ -4409,7 +4412,9 @@
       const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const curSpeed = speed * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1));
+      const slowMul = slowStartTimer > 0 ? 0.78 : 1;
+      if (slowStartTimer > 0) slowStartTimer = Math.max(0, slowStartTimer - dt);
+      const curSpeed = speed * slowMul * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1));
       roadDist += dt * (4.2 + curSpeed * 12);
       if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
       if (crashTimer > 0) crashTimer = Math.max(0, crashTimer - dt);

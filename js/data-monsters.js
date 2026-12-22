@@ -134,6 +134,75 @@ window.MONSTERS = [
 // 自動補齊編號 1 ~ 100
 window.MONSTERS.forEach((m, i) => { m.no = i + 1; });
 
+// 怪獸夥伴出戰小技能（容錯緩衝與收益放大，不直接給答案）
+window.MONSTER_SKILLS = {
+  shield: {
+    id: 'shield', icon: '🛡️', name: '盾牌系', color: '#0ea5e9', badge: '盾牌守護',
+    short: '抵擋 1 次答錯不扣血',
+    desc: '每局可抵擋 1 次答錯不扣血（仍會顯示正確答案喔）'
+  },
+  coin: {
+    id: 'coin', icon: '💰', name: '招財系', color: '#f59e0b', badge: '招財進寶',
+    short: '結算額外 +金幣',
+    desc: '過關結算時額外獲得 +10 金幣（★4 以上 +15 金幣）'
+  },
+  time: {
+    id: 'time', icon: '⏱️', name: '慢動作系', color: '#8b5cf6', badge: '時間延緩',
+    short: '限時遊戲開場 +5 秒',
+    desc: '計時挑戰開場 +5 秒，賽車／打地鼠開場節奏放慢更輕鬆'
+  },
+  luck: {
+    id: 'luck', icon: '🍀', name: '幸運星系', color: '#10b981', badge: '幸運加持',
+    short: '大獎 BONUS 機率 +5%',
+    desc: '過關後九宮格轉盤，觸發全字卡大獎 BONUS 機率 +5%'
+  },
+  combo: {
+    id: 'combo', icon: '🔥', name: '連擊系', color: '#ef4444', badge: '爆氣連擊',
+    short: '連對 3 題爆氣＋額外傷害',
+    desc: '連續答對 3 題時，天竺鼠進入爆氣模式並對怪獸造成額外 +1 傷害'
+  }
+};
+
+const COIN_SKILL_IDS = new Set([
+  'pirate-ghost', 'lantern-ghost', 'copper-slime', 'rust-bot', 'amber-worm',
+  'lotus-spirit', 'bamboo-panda', 'ice-penguin',
+  'amber-scorpion', 'samurai-bot', 'laser-beetle', 'flame-djinn', 'neon-fox',
+  'shadow-ninja', 'thunder-griffin', 'lava-minotaur', 'iron-boar', 'storm-hawk',
+  'sand-pharaoh', 'ruby-golem', 'diamond-crusher'
+]);
+
+const TIME_SKILL_IDS = new Set([
+  'ice-giant', 'cyber-mech', 'shadow-eye', 'frost-knight', 'echo-dragon',
+  'prism-golem', 'kraken-boss', 'jade-serpent', 'vortex-shark', 'crystal-witch'
+]);
+
+window.MONSTERS.forEach(m => {
+  if (m.tier === 1) {
+    m.skill = 'shield';
+  } else if (m.tier === 2) {
+    m.skill = COIN_SKILL_IDS.has(m.id) ? 'coin' : 'shield';
+  } else if (m.tier === 3) {
+    m.skill = TIME_SKILL_IDS.has(m.id) ? 'time' : 'coin';
+  } else if (m.tier === 4) {
+    m.skill = COIN_SKILL_IDS.has(m.id) ? 'coin' : 'luck';
+  } else {
+    m.skill = 'combo';
+  }
+});
+
+window.getMonsterSkill = function (m) {
+  if (!m) return null;
+  const sk = window.MONSTER_SKILLS && window.MONSTER_SKILLS[m.skill];
+  if (!sk) return null;
+  const coinBonus = sk.id === 'coin' ? (m.tier >= 4 ? 15 : 10) : 0;
+  return Object.assign({}, sk, {
+    coinBonus,
+    timeBonus: sk.id === 'time' ? 5 : 0,
+    luckBonus: sk.id === 'luck' ? 5 : 0,
+    shortText: sk.id === 'coin' ? `過關額外 +${coinBonus} 金幣` : sk.short
+  });
+};
+
 // 為新增 70 隻怪獸產生獨特的 ROBLOX 方塊風 SVG（回傳 Data URI，零外部檔案載入失敗）
 window.buildMonsterSvg = function (m) {
   const c1 = m.c1 || '#4ade80';

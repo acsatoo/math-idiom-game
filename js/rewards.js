@@ -239,6 +239,12 @@
       targetState.shopBought._restUntil = sr;
       changed = true;
     }
+
+    // 合併出戰夥伴 _partner（若目標尚未設定，保留來源設定）
+    if (!targetState.shopBought._partner && srcSb._partner) {
+      targetState.shopBought._partner = String(srcSb._partner);
+      changed = true;
+    }
     return changed;
   }
 
@@ -1440,8 +1446,69 @@
     return true;
   }
 
+  /* ---------- 🤝 怪獸夥伴出戰小技能 ---------- */
+  function getPartnerId(player) {
+    if (window.App && App.state && App.state.testMode) {
+      return App.state.testPartnerId || '';
+    }
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    return sb._partner ? String(sb._partner) : '';
+  }
+
+  function setPartnerId(player, monsterId) {
+    if (window.App && App.state && App.state.testMode) {
+      App.state.testPartnerId = monsterId || '';
+      return { ok: true, id: App.state.testPartnerId };
+    }
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    if (!monsterId) {
+      st.shopBought._partner = '';
+      pushToSheet(player, st, '更換夥伴', '取消出戰怪獸夥伴');
+      return { ok: true, id: '' };
+    }
+    const dex = (st.shopBought._dex && typeof st.shopBought._dex === 'object') ? st.shopBought._dex : {};
+    if ((Number(dex[monsterId]) || 0) <= 0) return { ok: false, msg: '尚未解鎖這隻怪獸喔！' };
+    st.shopBought._partner = String(monsterId);
+    const m = (window.MONSTERS || []).find(x => x.id === monsterId);
+    const sk = (m && window.getMonsterSkill) ? window.getMonsterSkill(m) : null;
+    pushToSheet(player, st, '更換夥伴', `設為出戰夥伴：${m ? m.zh : monsterId}${sk ? `（${sk.icon} ${sk.name}）` : ''}`);
+    return { ok: true, id: monsterId };
+  }
+
+  function getActivePartner(player) {
+    const id = getPartnerId(player);
+    if (!id) return null;
+    const m = (window.MONSTERS || []).find(x => x.id === id);
+    if (!m) return null;
+    const sk = window.getMonsterSkill ? window.getMonsterSkill(m) : null;
+    if (!sk) return null;
+    return {
+      id: m.id,
+      monster: m,
+      skill: sk,
+      coinBonus: sk.coinBonus || 0,
+      timeBonus: sk.timeBonus || 0,
+      luckBonus: sk.luckBonus || 0,
+      shieldCharges: sk.id === 'shield' ? 1 : 0,
+      comboBonus: sk.id === 'combo'
+    };
+  }
+
+  function addCoins(player, amount, reason = '夥伴招財加成') {
+    const amt = Math.max(0, Math.round(Number(amount) || 0));
+    if (amt <= 0) return 0;
+    if (window.App && App.state && App.state.testMode) return amt;
+    const st = loadLocal(player);
+    st.coins = (Number(st.coins) || 0) + amt;
+    pushToSheet(player, st, '夥伴獎勵', `${reason}：+${amt} 金幣（目前 ${st.coins}）`);
+    return st.coins;
+  }
+
   function showDex(player) {
     const { el } = App;
+    const isTest = !!(window.App && App.state && App.state.testMode);
     const allMonsters = window.MONSTERS || [];
     const tiers = window.MONSTER_TIERS || {};
     let filterTier = 0; // 0 = 全部
@@ -1449,8 +1516,21 @@
 
     function openMonsterModal(m, kills) {
       const t = tiers[m.tier] || { hp: 10, atk: 1, stars: '⭐', zh: '初級', color: '#00b06f' };
+      const sk = window.getMonsterSkill ? window.getMonsterSkill(m) : null;
+      const isEquipped = getPartnerId(player) === m.id;
       const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
       const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
+      const $partnerBtn = sk ? el('button', {
+        class: 'action-btn ' + (isEquipped ? 'c-orange' : 'c-blue'),
+        style: 'margin-top:10px;width:100%',
+        onclick: () => {
+          setPartnerId(player, isEquipped ? '' : m.id);
+          if (App.sfx) App.sfx(isEquipped ? 'flip' : 'good');
+          backdrop.remove();
+          render();
+        }
+      }, isEquipped ? `✅ 出戰中（點擊取消 ${sk.icon} 夥伴）` : `🤝 設為出戰夥伴（${sk.icon} ${sk.badge}）`) : null;
+
       const backdrop = el('div', { class: 'modal-backdrop' },
         el('div', { class: 'modal-box dex-modal', onclick: (e) => e.stopPropagation() },
           el('div', { class: 'dex-modal-head' },
@@ -1468,6 +1548,10 @@
             el('span', { class: 'chip' }, `⚔️ 攻擊 ${t.atk}`),
             el('span', { class: 'chip' }, `🏆 擊敗 ${kills} 次`)
           ),
+          sk ? el('div', { class: 'dex-skill-box', style: `border-color:${sk.color}` },
+            el('div', { class: 'dex-skill-head', style: `color:${sk.color}` }, `${sk.icon} 出戰小技能：${sk.name}｜${sk.shortText}`),
+            el('div', { class: 'dex-skill-desc' }, sk.desc)
+          ) : null,
           el('div', { class: 'dex-modal-desc' },
             el('div', { class: 'dex-desc-text' }, m.desc || '神秘的方塊冒險島怪獸！'),
             window.speechSynthesis ? el('button', {
@@ -1475,9 +1559,10 @@
               onclick: () => App.speak(`${m.zh}。${m.desc || ''}`)
             }, '🔊') : null
           ),
+          $partnerBtn,
           el('button', {
             class: 'action-btn c-green',
-            style: 'margin-top:12px',
+            style: 'margin-top:10px;width:100%',
             onclick: () => { backdrop.remove(); }
           }, '👍 關閉圖鑑卡')
         )
@@ -1488,8 +1573,33 @@
 
     function render() {
       const ds = getDexStatus(player);
+      const activeP = getActivePartner(player);
       const pct = ds.total > 0 ? Math.round((ds.unlockedCount / ds.total) * 100) : 0;
       $root.innerHTML = '';
+
+      // 目前出戰夥伴卡片
+      const $partnerBar = activeP
+        ? el('div', { class: 'dex-partner-bar', style: `border-color:${activeP.skill.color}` },
+            el('img', {
+              class: 'dex-partner-img',
+              src: window.getMonsterImgSrc ? window.getMonsterImgSrc(activeP.monster) : `img/monsters/${activeP.monster.id}.svg?v=24`,
+              alt: activeP.monster.zh
+            }),
+            el('div', { class: 'dex-partner-info' },
+              el('div', { class: 'dex-partner-title' }, `🤝 出戰夥伴：${activeP.monster.zh}（${activeP.skill.icon} ${activeP.skill.name}）`),
+              el('div', { class: 'dex-partner-desc' }, activeP.skill.desc)
+            ),
+            el('button', {
+              class: 'pill-btn',
+              onclick: () => { setPartnerId(player, ''); render(); }
+            }, '卸下')
+          )
+        : el('div', { class: 'dex-partner-bar empty' },
+            el('div', { class: 'dex-partner-info' },
+              el('div', { class: 'dex-partner-title' }, '🤝 尚未選擇出戰夥伴'),
+              el('div', { class: 'dex-partner-desc' }, isTest ? '🧪 測試模式：點擊下方任一怪獸卡片即可裝備測試技能！' : '點擊任何已解鎖的怪獸卡片，就能帶牠一起出戰發動小技能喔！')
+            )
+          );
 
       // 頂部進度與免費抽獎里程碑卡片
       const $claimBtn = ds.pendingSpins > 0
@@ -1515,7 +1625,8 @@
         el('div', { class: 'dex-progress-bar' },
           el('div', { class: 'dex-progress-fill', style: `width:${pct}%` })
         ),
-        $claimBtn
+        $claimBtn,
+        $partnerBar
       ));
 
       // 等級篩選列
@@ -1530,11 +1641,12 @@
       $root.appendChild($filters);
 
       // 100 張編號怪獸卡片網格
+      const curPartnerId = getPartnerId(player);
       const shown = filterTier === 0 ? allMonsters : allMonsters.filter(m => m.tier === filterTier);
       const $grid = el('div', { class: 'dex-grid' },
         shown.map(m => {
           const kills = Number(ds.dex[m.id]) || 0;
-          const unlocked = kills > 0;
+          const unlocked = isTest || kills > 0;
           const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
           if (!unlocked) {
             return el('div', { class: 'dex-card locked' },
@@ -1544,14 +1656,17 @@
             );
           }
           const t = tiers[m.tier] || { color: '#00b06f', stars: '⭐' };
+          const sk = window.getMonsterSkill ? window.getMonsterSkill(m) : null;
+          const isPartner = curPartnerId === m.id;
           const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
           return el('button', {
-            class: 'dex-card unlocked',
-            style: `border-color:${t.color}`,
+            class: 'dex-card unlocked' + (isPartner ? ' is-partner' : ''),
+            style: `border-color:${isPartner ? '#f59e0b' : t.color}`,
             onclick: () => openMonsterModal(m, kills)
           },
             el('div', { class: 'dex-card-no' }, numStr),
-            el('div', { class: 'dex-card-kills' }, `×${kills}`),
+            el('div', { class: 'dex-card-kills' }, isPartner ? '出戰中' : `×${kills}`),
+            sk ? el('div', { class: 'dex-card-skill', style: `background:${sk.color}`, title: sk.name }, sk.icon) : null,
             el('img', { class: 'dex-card-img', src: imgSrc, alt: m.zh }),
             el('div', { class: 'dex-card-name' }, m.zh),
             el('div', { class: 'dex-card-stars' }, t.stars)
@@ -1591,6 +1706,10 @@
     getDexStatus,
     recordDefeat,
     consumeDexSpin,
+    getPartnerId,
+    setPartnerId,
+    getActivePartner,
+    addCoins,
     showDex,
     getApiUrl,
     setApiUrl,
