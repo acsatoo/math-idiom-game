@@ -1572,6 +1572,55 @@ rt, rt.zy-rt {
   transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; background: var(--yellow); color: #1b2230;
 }
 
+/* ---------- 9 宮格拖曳幾何拼圖 ---------- */
+.geom-drag-bar {
+  background: #fff; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 10px 14px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.geom-drag-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.geom-nine-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  max-width: 500px; margin: 0 auto 10px; padding: 12px;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background:
+    radial-gradient(rgba(255,255,255,0.16) 14%, transparent 18%) 0 0 / 22px 22px,
+    linear-gradient(180deg, #1e293b 0%, #334155 100%);
+  user-select: none; -webkit-user-select: none;
+}
+.geom-board-cell {
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 14px; border: 3.5px solid #ffe066;
+  background: #0f172a;
+  box-shadow: inset 0 0 14px rgba(255, 224, 102, 0.25), 0 0 12px rgba(255, 224, 102, 0.3);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; touch-action: none;
+}
+.geom-board-cell.win-glow {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 4px #4ade80, 0 0 24px rgba(74, 222, 128, 0.9);
+  animation: pop .45s ease;
+}
+.geom-board-svg { width: 100%; height: 100%; display: block; touch-action: none; }
+.geom-drag-slot {
+  touch-action: none; cursor: grab;
+}
+.geom-drag-slot:active { cursor: grabbing; }
+.geom-drag-slot.is-placed {
+  opacity: 0.32;
+  border-style: dashed;
+  cursor: default;
+}
+.geom-drag-ghost {
+  position: fixed; z-index: 1200; pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,0.4));
+}
+
 /* ---------- 🧠 腦力激盪：幾何拼圖 & 調色盤 ---------- */
 .geom-top-card {
   background: #fff; border-radius: var(--radius);

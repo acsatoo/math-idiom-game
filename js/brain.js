@@ -315,27 +315,35 @@
     const level = App.state.level;
     const battle = App.createBattle();
     const monster = battle.monster();
-    let correct = 0, mistakes = 0, ended = false, locked = false;
-    let round = null, selected = [];
-    let nextTimer = null;
-    let stopAnim = null;
-    let $nextBtnEl = null;
+    let correct = 0, ended = false, locked = false;
+    let round = null;
+    let targetSet = new Set();
+    let placed = []; // [{ pieceIdx, r0, c0, cells, color }]
+    let slotEls = [];
+    let dragState = null;
+    let previewEl = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const $needBadge = el('span', { class: 'geom-need-badge' });
-    const $targetBox = el('div', { class: 'geom-target-box' });
-    const $selBar = el('div', { class: 'geom-sel-bar' });
-    const $grid = el('div', { class: 'geom-grid' });
+    const $statusChip = el('span', { class: 'geom-need-badge' });
+    const $board = el('div', { class: 'geom-board-cell' });
+    const $nineGrid = el('div', { class: 'geom-nine-grid' });
     const $fb = el('div');
 
-    const $topCard = el('div', { class: 'geom-top-card' },
-      el('div', { class: 'geom-top-info' },
-        el('div', { class: 'geom-title' }, '🧩 目標拼圖（可重疊・不需旋轉）'),
-        $needBadge,
-        $selBar
-      ),
-      $targetBox
+    const $resetBtn = el('button', {
+      class: 'pill-btn',
+      onclick: () => {
+        if (locked || ended) return;
+        placed = [];
+        renderBoard();
+        syncSlotStates();
+        updateStatus();
+      }
+    }, '↺ 清空重擺');
+
+    const $topBar = el('div', { class: 'geom-drag-bar' },
+      el('div', { class: 'geom-title' }, '🧩 把外圍積木拖進正中間，拼出黃色形狀！（可重疊・不用旋轉）'),
+      el('div', { class: 'geom-drag-actions' }, $statusChip, $resetBtn)
     );
 
     function updateHud() {
@@ -343,148 +351,299 @@
       $score.textContent = `🧩 拼對 ${correct} / ${battle.bossMaxHp()} 題`;
     }
 
-    function updateSelBar() {
-      $selBar.textContent = `已選：${selected.length} / ${round ? round.need : 2} 塊（再點一次可取消）`;
+    function updateStatus() {
+      $statusChip.textContent = `已放 ${placed.length} 塊（可自由拖動調整・拼對自動過關）`;
     }
 
-    function clearNextBtn() {
-      if ($nextBtnEl && $nextBtnEl.parentNode) {
-        $nextBtnEl.parentNode.removeChild($nextBtnEl);
-      }
-      $nextBtnEl = null;
-    }
-
-    function clearAnim() {
-      if (stopAnim) {
-        stopAnim();
-        stopAnim = null;
-      }
-    }
-
-    function spawnRound() {
-      if (ended) return;
-      clearAnim();
-      clearNextBtn();
-      locked = false;
-      $fb.innerHTML = '';
-      round = generateGeomRound(level);
-      selected = [];
-      $targetBox.innerHTML = renderShapeSvg(round.target.cells, '#ffe066', 106, '#1b2230', FIXED_DIM);
-      $needBadge.textContent = round.need > 2
-        ? `👇 最多選 ${round.need} 塊（用 2 塊先拼出來也算對！）`
-        : `👇 請從下方 8 塊中點選 ${round.need} 塊`;
-      updateSelBar();
-
-      $grid.innerHTML = '';
-      round.pieces.forEach((p, idx) => {
-        const node = el('button', {
-          class: 'geom-piece',
-          html: renderShapeSvg(p.cells, p.color, 106, '#1b2230', FIXED_DIM)
-        });
-        const f = { id: idx, cells: p.cells, color: p.color, el: node };
-
-        node.addEventListener('click', () => {
-          if (locked || ended) return;
-          const pos = selected.indexOf(f);
-          if (pos !== -1) {
-            selected.splice(pos, 1);
-            node.classList.remove('selected');
-            App.sfx('flip');
-          } else if (selected.length < round.need) {
-            selected.push(f);
-            node.classList.add('selected');
-            App.sfx('flip');
-          }
-          updateSelBar();
-          if (selected.length >= 2) {
-            // 若只用 2 塊（少於 need）就已能拼出目標，立刻判定答對！
-            const earlySol = solveUnion(round.target.cells, selected.map(it => it.cells));
-            if (earlySol) {
-              checkSelection(earlySol);
-            } else if (selected.length === round.need) {
-              checkSelection(null);
-            }
-          }
-        });
-
-        $grid.appendChild(node);
+    function syncSlotStates() {
+      const usedSet = new Set(placed.map(p => p.pieceIdx));
+      slotEls.forEach((node, idx) => {
+        node.classList.toggle('is-placed', usedSet.has(idx));
       });
     }
 
-    function checkSelection(preSolved) {
-      locked = true;
-      const solution = preSolved !== undefined
-        ? preSolved
-        : solveUnion(round.target.cells, selected.map(f => f.cells));
+    function centerOffset(cells) {
+      const norm = normCells(cells);
+      const rows = Math.max(...norm.map(c => c[0])) + 1;
+      const cols = Math.max(...norm.map(c => c[1])) + 1;
+      return {
+        norm,
+        r0: Math.floor((FIXED_DIM - rows) / 2),
+        c0: Math.floor((FIXED_DIM - cols) / 2)
+      };
+    }
 
-      if (solution) {
+    function makeBoardSvg(ghost) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 120 120');
+      svg.setAttribute('class', 'geom-board-svg');
+      const pad = 6;
+      const cell = (120 - pad * 2) / FIXED_DIM;
+
+      // 1. 4×4 淡格線底盤
+      for (let r = 0; r < FIXED_DIM; r++) {
+        for (let c = 0; c < FIXED_DIM; c++) {
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', (pad + c * cell).toFixed(1));
+          rect.setAttribute('y', (pad + r * cell).toFixed(1));
+          rect.setAttribute('width', cell.toFixed(1));
+          rect.setAttribute('height', cell.toFixed(1));
+          rect.setAttribute('rx', '3');
+          rect.setAttribute('fill', 'rgba(255,255,255,0.06)');
+          rect.setAttribute('stroke', 'rgba(255,255,255,0.18)');
+          rect.setAttribute('stroke-width', '1.2');
+          svg.appendChild(rect);
+        }
+      }
+
+      // 2. 目標黃色虛線輪廓
+      targetSet.forEach(k => {
+        const [r, c] = k.split(',').map(Number);
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', (pad + c * cell + 1).toFixed(1));
+        rect.setAttribute('y', (pad + r * cell + 1).toFixed(1));
+        rect.setAttribute('width', (cell - 2).toFixed(1));
+        rect.setAttribute('height', (cell - 2).toFixed(1));
+        rect.setAttribute('rx', '4');
+        rect.setAttribute('fill', 'rgba(255,224,102,0.22)');
+        rect.setAttribute('stroke', '#ffe066');
+        rect.setAttribute('stroke-width', '2.5');
+        rect.setAttribute('stroke-dasharray', '4,2.5');
+        svg.appendChild(rect);
+      });
+
+      // 3. 已擺入的積木（可點擊抓起移動或拖出取消）
+      placed.forEach((p, placedIdx) => {
+        if (dragState && dragState.fromBoardIdx === placedIdx) return;
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'geom-placed-group');
+        g.style.cursor = locked ? 'default' : 'grab';
+        p.cells.forEach(([dr, dc]) => {
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', (pad + (p.c0 + dc) * cell + 1).toFixed(1));
+          rect.setAttribute('y', (pad + (p.r0 + dr) * cell + 1).toFixed(1));
+          rect.setAttribute('width', (cell - 2).toFixed(1));
+          rect.setAttribute('height', (cell - 2).toFixed(1));
+          rect.setAttribute('rx', '4');
+          rect.setAttribute('fill', p.color);
+          rect.setAttribute('fill-opacity', '0.88');
+          rect.setAttribute('stroke', '#1b2230');
+          rect.setAttribute('stroke-width', '2.4');
+          g.appendChild(rect);
+        });
+        g.addEventListener('pointerdown', (e) => {
+          if (locked || ended) return;
+          e.stopPropagation();
+          startDrag(e, p.pieceIdx, p.cells, p.color, placedIdx);
+        });
+        svg.appendChild(g);
+      });
+
+      // 4. 拖曳中的即時對齊預覽
+      if (ghost) {
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('pointer-events', 'none');
+        ghost.cells.forEach(([dr, dc]) => {
+          const rr = ghost.r0 + dr, cc = ghost.c0 + dc;
+          if (rr < 0 || rr >= FIXED_DIM || cc < 0 || cc >= FIXED_DIM) return;
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', (pad + cc * cell + 1).toFixed(1));
+          rect.setAttribute('y', (pad + rr * cell + 1).toFixed(1));
+          rect.setAttribute('width', (cell - 2).toFixed(1));
+          rect.setAttribute('height', (cell - 2).toFixed(1));
+          rect.setAttribute('rx', '4');
+          rect.setAttribute('fill', ghost.valid ? ghost.color : '#ef4444');
+          rect.setAttribute('fill-opacity', '0.45');
+          rect.setAttribute('stroke', ghost.valid ? '#4ade80' : '#ef4444');
+          rect.setAttribute('stroke-width', '2.8');
+          rect.setAttribute('stroke-dasharray', '4,2');
+          g.appendChild(rect);
+        });
+        svg.appendChild(g);
+      }
+
+      return svg;
+    }
+
+    function renderBoard(ghost) {
+      $board.innerHTML = '';
+      $board.appendChild(makeBoardSvg(ghost));
+    }
+
+    function isPieceInsideBoard(cells, r0, c0) {
+      return cells.every(([dr, dc]) => {
+        const r = r0 + dr, c = c0 + dc;
+        return r >= 0 && r < FIXED_DIM && c >= 0 && c < FIXED_DIM;
+      });
+    }
+
+    function computeSnap(clientX, clientY, cells) {
+      const rect = $board.getBoundingClientRect();
+      if (clientX < rect.left - 18 || clientX > rect.right + 18 ||
+          clientY < rect.top - 18 || clientY > rect.bottom + 18) {
+        return null;
+      }
+      const padFrac = 6 / 120;
+      const innerW = rect.width * (1 - padFrac * 2);
+      const innerH = rect.height * (1 - padFrac * 2);
+      const relX = (clientX - (rect.left + rect.width * padFrac)) / (innerW / FIXED_DIM);
+      const relY = (clientY - (rect.top + rect.height * padFrac)) / (innerH / FIXED_DIM);
+      const maxR = Math.max(...cells.map(c => c[0]));
+      const maxC = Math.max(...cells.map(c => c[1]));
+      const r0 = Math.round(relY - (maxR + 1) / 2);
+      const c0 = Math.round(relX - (maxC + 1) / 2);
+      const valid = isPieceInsideBoard(cells, r0, c0);
+      return { r0, c0, valid };
+    }
+
+    function checkWin() {
+      const union = new Set();
+      placed.forEach(p => {
+        p.cells.forEach(([dr, dc]) => union.add(`${p.r0 + dr},${p.c0 + dc}`));
+      });
+      if (union.size !== targetSet.size) return false;
+      for (const k of targetSet) {
+        if (!union.has(k)) return false;
+      }
+      return true;
+    }
+
+    function cleanupDrag() {
+      if (previewEl && previewEl.parentNode) previewEl.parentNode.removeChild(previewEl);
+      previewEl = null;
+      dragState = null;
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+    }
+
+    function onPointerMove(e) {
+      if (!dragState) return;
+      e.preventDefault();
+      if (previewEl) {
+        previewEl.style.left = `${e.clientX}px`;
+        previewEl.style.top = `${e.clientY}px`;
+      }
+      const snap = computeSnap(e.clientX, e.clientY, dragState.cells);
+      dragState.lastSnap = snap;
+      renderBoard(snap ? { r0: snap.r0, c0: snap.c0, cells: dragState.cells, color: dragState.color, valid: snap.valid } : null);
+    }
+
+    function onPointerUp(e) {
+      if (!dragState) return;
+      const ds = dragState;
+      const moved = Math.hypot(e.clientX - ds.startX, e.clientY - ds.startY);
+      const snap = computeSnap(e.clientX, e.clientY, ds.cells);
+      cleanupDrag();
+
+      if (ds.fromBoardIdx !== null) {
+        // 從中央棋盤抓起來的：若幾乎沒移動（輕點）或拖到框外 → 放回外圍！
+        if (moved < 10 || !snap || !snap.valid) {
+          placed.splice(ds.fromBoardIdx, 1);
+          App.sfx('flip');
+        } else {
+          placed[ds.fromBoardIdx].r0 = snap.r0;
+          placed[ds.fromBoardIdx].c0 = snap.c0;
+          App.sfx('flip');
+        }
+      } else if (snap && snap.valid) {
+        // 從外圍拖進來：若尚未放入才新增
+        if (!placed.some(p => p.pieceIdx === ds.pieceIdx)) {
+          placed.push({ pieceIdx: ds.pieceIdx, r0: snap.r0, c0: snap.c0, cells: ds.cells, color: ds.color });
+          App.sfx('flip');
+        }
+      }
+
+      renderBoard();
+      syncSlotStates();
+      updateStatus();
+
+      if (checkWin()) {
+        locked = true;
         correct++;
-        selected.forEach(f => f.el.classList.add('snap-win'));
+        $board.classList.add('win-glow');
         battle.hitBoss();
-        App.confetti(26);
+        App.confetti(32);
         updateHud();
-        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 喀嚓！完美拼出目標形狀！'));
 
         const isWin = battle.isBossDead();
         if (isWin) ended = true;
 
-        const goAdvance = () => {
-          clearAnim();
-          clearNextBtn();
-          if (isWin) finish();
-          else spawnRound();
-        };
-
-        const $sub = el('span', { class: 'geom-next-sub' }, '動畫 1 / 5');
-        $nextBtnEl = el('button', {
-          class: isWin ? 'geom-next-btn finish-mode' : 'geom-next-btn'
-        },
-          el('span', {}, isWin ? '🏆 看結算' : '下一題 ➡️'),
-          $sub
-        );
-        $nextBtnEl.addEventListener('click', goAdvance);
-        $topCard.insertBefore($nextBtnEl, $targetBox);
-
-        // 在目標框循環播放積木慢速飛入拼合動畫，播放 5 次後自動前進
-        clearAnim();
-        stopAnim = renderAssembleAnimation($targetBox, round.target.cells, selected, solution, {
-          maxLoops: 5,
-          onProgress: (cur, max) => {
-            $sub.textContent = `動畫 ${cur} / ${max}`;
-          },
-          onComplete: goAdvance
-        });
-      } else {
-        mistakes++;
-        selected.forEach(f => f.el.classList.add('wrong-pop'));
-        battle.hitHero();
-        updateHud();
-        $fb.appendChild(el('div', { class: 'feedback bad' },
-          `🔥 拼起來跟目標形狀不一樣喔！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
-
-        if (battle.isHeroDead()) {
-          ended = true;
-          nextTimer = setTimeout(finish, 1100);
-        } else {
-          nextTimer = setTimeout(() => {
-            selected.forEach(f => f.el.classList.remove('selected', 'wrong-pop'));
-            selected = [];
-            locked = false;
-            updateSelBar();
-          }, 850);
-        }
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+          el('div', { class: 'typo-result-head' }, '🎉 喀嚓！你親手拼出目標形狀囉！'),
+          el('button', {
+            class: isWin ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
+            onclick: () => (isWin ? finish() : spawnRound())
+          }, isWin ? '🏆 看結算' : '下一題 ➡️')
+        ));
       }
     }
 
+    function startDrag(e, pieceIdx, cells, color, fromBoardIdx) {
+      if (locked || ended) return;
+      if (fromBoardIdx === null && placed.some(p => p.pieceIdx === pieceIdx)) return;
+      e.preventDefault();
+      cleanupDrag();
+      dragState = { pieceIdx, cells, color, fromBoardIdx, startX: e.clientX, startY: e.clientY, lastSnap: null };
+      previewEl = el('div', {
+        class: 'geom-drag-ghost',
+        html: renderShapeSvg(cells, color, 88, '#1b2230', FIXED_DIM)
+      });
+      previewEl.style.left = `${e.clientX}px`;
+      previewEl.style.top = `${e.clientY}px`;
+      document.body.appendChild(previewEl);
+      if (fromBoardIdx !== null) renderBoard();
+      window.addEventListener('pointermove', onPointerMove, { passive: false });
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
+
+    function spawnRound() {
+      if (ended) return;
+      cleanupDrag();
+      locked = false;
+      $fb.innerHTML = '';
+      $board.classList.remove('win-glow');
+      round = generateGeomRound(level);
+      const centered = centerOffset(round.target.cells);
+      targetSet = new Set(centered.norm.map(([r, c]) => `${centered.r0 + r},${centered.c0 + c}`));
+      placed = [];
+      slotEls = [];
+      updateStatus();
+      renderBoard();
+
+      $nineGrid.innerHTML = '';
+      let pIdx = 0;
+      for (let slot = 0; slot < 9; slot++) {
+        if (slot === 4) {
+          $nineGrid.appendChild($board);
+          continue;
+        }
+        const curIdx = pIdx++;
+        const p = round.pieces[curIdx];
+        const norm = normCells(p.cells);
+        const node = el('button', {
+          class: 'geom-piece geom-drag-slot',
+          html: renderShapeSvg(norm, p.color, 96, '#1b2230', FIXED_DIM)
+        });
+        node.addEventListener('pointerdown', (e) => startDrag(e, curIdx, norm, p.color, null));
+        slotEls[curIdx] = node;
+        $nineGrid.appendChild(node);
+      }
+      syncSlotStates();
+    }
+
     function finish() {
-      clearAnim();
+      cleanupDrag();
       const lost = battle.isHeroDead();
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `拼圖大師！打倒 LV.${monster.tier} ${monster.zh}！` };
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `拼對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        score: `拼對 ${correct} / ${battle.bossMaxHp()} 題（剩餘 ${battle.heroHp()} ❤️）`,
         won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
         retry: startGeomDrop
       });
@@ -494,16 +653,13 @@
     App.setScreen([
       el('div', { class: 'hud' }, $progress, $score),
       battle.el,
-      $topCard,
-      $grid,
+      $topBar,
+      $nineGrid,
       $fb
     ], { title: `${App.levelTitle()}｜幾何拼圖挑戰` });
 
     spawnRound();
-    App.onCleanup(() => {
-      clearTimeout(nextTimer);
-      clearAnim();
-    });
+    App.onCleanup(cleanupDrag);
   }
 
   /* ==================== 2. 調色盤掉落挑戰 ==================== */
