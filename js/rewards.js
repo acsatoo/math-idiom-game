@@ -202,7 +202,48 @@
     } catch (e) {}
   }
 
+  function mergeProtectedMeta(targetState, sourceState) {
+    if (!targetState || !sourceState) return false;
+    if (!targetState.shopBought || typeof targetState.shopBought !== 'object') targetState.shopBought = {};
+    const srcSb = (sourceState.shopBought && typeof sourceState.shopBought === 'object') ? sourceState.shopBought : {};
+    let changed = false;
+
+    // 合併怪獸圖鑑 _dex（永遠取較大擊敗數，絕不遺失已解鎖怪獸）
+    const srcDex = (srcSb._dex && typeof srcSb._dex === 'object') ? srcSb._dex : {};
+    if (Object.keys(srcDex).length > 0) {
+      if (!targetState.shopBought._dex || typeof targetState.shopBought._dex !== 'object') {
+        targetState.shopBought._dex = {};
+      }
+      Object.keys(srcDex).forEach(id => {
+        const sv = Number(srcDex[id]) || 0;
+        const tv = Number(targetState.shopBought._dex[id]) || 0;
+        if (sv > tv) {
+          targetState.shopBought._dex[id] = sv;
+          changed = true;
+        }
+      });
+    }
+
+    // 合併 _dexClaimed（永遠取較大值）
+    const sc = Number(srcSb._dexClaimed) || 0;
+    const tc = Number(targetState.shopBought._dexClaimed) || 0;
+    if (sc > tc) {
+      targetState.shopBought._dexClaimed = sc;
+      changed = true;
+    }
+
+    // 合併尚未到期的休息鎖定 _restUntil
+    const sr = Number(srcSb._restUntil) || 0;
+    const tr = Number(targetState.shopBought._restUntil) || 0;
+    if (sr > tr && sr > Date.now()) {
+      targetState.shopBought._restUntil = sr;
+      changed = true;
+    }
+    return changed;
+  }
+
   let syncStatus = { state: 'idle', msg: '' };
+  const pushQueues = {};
 
   async function syncFromSheet(player) {
     const url = getApiUrl();
@@ -218,13 +259,19 @@
         const remoteEmpty = !remote.updatedAt && remote.coins === 0 && remote.certs === 0 &&
           Object.keys(remote.cards).length === 0 && remote.vouchers.length === 0;
         const localHasData = local.coins > 0 || local.certs > 0 ||
-          Object.keys(local.cards).length > 0 || local.vouchers.length > 0;
+          Object.keys(local.cards).length > 0 || local.vouchers.length > 0 ||
+          Object.keys((local.shopBought && local.shopBought._dex) || {}).length > 0;
         if (remoteEmpty && localHasData) {
           pushToSheet(player, local, '初始化同步', '從本機上傳現有資料');
           syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
           return local;
         }
+        // 將本機已解鎖的怪獸圖鑑與領獎紀錄合併進雲端資料，避免舊雲端快照覆蓋新進度！
+        const mergedLocalIn = mergeProtectedMeta(remote, local);
         saveLocal(player, remote);
+        if (mergedLocalIn) {
+          pushToSheet(player, remote, '圖鑑同步補傳', '補傳本機最新怪獸圖鑑紀錄');
+        }
         syncStatus = { state: 'ok', msg: '已與 Google Sheet 同步' };
         return remote;
       }
@@ -235,30 +282,42 @@
   }
 
   function pushToSheet(player, state, logAction, logDetail) {
+    // 寫入前先與目前本機最新圖鑑/休息紀錄合併，防止並發請求互相覆蓋
+    const curLocal = loadLocal(player);
+    mergeProtectedMeta(state, curLocal);
     saveLocal(player, state);
     const url = getApiUrl();
     if (!url) return Promise.resolve(false);
     syncStatus = { state: 'syncing', msg: '儲存至雲端...' };
-    return fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ player, state, logAction, logDetail })
-    })
-      .then(r => r.json())
-      .then(d => {
-        if (d && d.ok) {
-          state.updatedAt = d.updatedAt || new Date().toISOString();
-          saveLocal(player, state);
-          syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
-          return true;
-        }
-        syncStatus = { state: 'err', msg: '雲端同步失敗' };
-        return false;
+    const snapshot = JSON.stringify({ player, state, logAction, logDetail });
+    const prev = pushQueues[player] || Promise.resolve(true);
+    const task = prev.then(() =>
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: snapshot
       })
-      .catch(() => {
-        syncStatus = { state: 'err', msg: '離線模式（本機暫存）' };
-        return false;
-      });
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.ok) {
+            // 只更新 updatedAt，保留最新 localStorage 中的 _dex / _dexClaimed / _restUntil
+            const latest = loadLocal(player);
+            latest.updatedAt = d.updatedAt || new Date().toISOString();
+            mergeProtectedMeta(latest, state);
+            saveLocal(player, latest);
+            syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
+            return true;
+          }
+          syncStatus = { state: 'err', msg: '雲端同步失敗' };
+          return false;
+        })
+        .catch(() => {
+          syncStatus = { state: 'err', msg: '離線模式（本機暫存）' };
+          return false;
+        })
+    );
+    pushQueues[player] = task;
+    return task;
   }
 
   /* ---------- 每日賣場（依日期＋玩家產生 3 張固定隨機字卡） ---------- */

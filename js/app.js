@@ -1295,13 +1295,7 @@
 
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
-    // 打完一局（不管輸贏）都計入該遊戲本小時 1 次
-    const gKey = state.currentGameKey;
-    const gName = state.currentGameName;
-    if (window.Rewards && Rewards.recordPlay && gKey) {
-      Rewards.recordPlay(currentPlayer(), gKey, gName);
-    }
-    // 獲勝時記錄到該玩家獨立的怪獸圖鑑
+    // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（確保後續 recordPlay 同步時一定帶著最新 _dex）
     let dexNotice = null;
     if (won && window.Rewards && Rewards.recordDefeat) {
       const m = (window.MONSTERS || []).find(x => x.zh === monsterName || x.en === monsterName);
@@ -1315,6 +1309,12 @@
             `📖 新圖鑑解鎖！#${String(m.no).padStart(3, '0')} ${m.zh}（目前 ${res.status.unlockedCount} / ${res.status.total}）`);
         }
       }
+    }
+    // 打完一局（不管輸贏）都計入該遊戲本小時 1 次
+    const gKey = state.currentGameKey;
+    const gName = state.currentGameName;
+    if (window.Rewards && Rewards.recordPlay && gKey) {
+      Rewards.recordPlay(currentPlayer(), gKey, gName);
     }
     const safeRetry = () => {
       if (window.Rewards && Rewards.getTotalPlayStatus) {
