@@ -27,6 +27,7 @@
     let deck = shuffle(all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
+    const picHistory = [];
 
     const battle = App.createBattle({ isEn: true });
     const monster = battle.monster();
@@ -52,6 +53,7 @@
       window.scrollTo(0, 0);
 
       const item = deck[idx];
+      if (!picHistory.some(x => x.w === item.w)) picHistory.push(item);
       const sameCat = all.filter(i => i.w !== item.w && i.cat === item.cat);
       let others = sample(sameCat, 3);
       if (others.length < 3) {
@@ -112,28 +114,33 @@
     }
 
     function buildWrongModal() {
+      const wrongSet = new Set(wrong.map(w => w.w));
       const list = el('div', { class: 'review-list' },
-        wrong.map(item =>
-          el('div', { class: 'review-item review-en-row' },
+        picHistory.map(item => {
+          const isBad = wrongSet.has(item.w);
+          return el('div', { class: 'review-item review-en-row ' + (isBad ? 'is-wrong' : 'is-ok') },
             el('img', {
               class: 'review-thumb',
               src: imgSrc(item, imgDir),
               alt: item.w
             }),
             el('div', { class: 'review-en-info' },
-              el('div', { class: 'review-word' }, item.w),
+              el('div', { class: 'review-head' },
+                el('span', { class: 'review-badge ' + (isBad ? 'bad' : 'ok') }, isBad ? '❌ Missed' : '✅ Correct'),
+                el('span', { class: 'review-word' }, item.w)
+              ),
               el('div', { class: 'review-meaning' }, item.def || item.cat)
             ),
             window.speechSynthesis ? el('button', {
               class: 'review-speak', 'aria-label': 'Listen',
               onclick: () => App.speakEn(item.w)
             }, '🔊') : null
-          )
-        )
+          );
+        })
       );
       const backdrop = el('div', { class: 'modal-backdrop' },
         el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-          el('h3', { class: 'modal-title' }, `🦉 Words to Review (${wrong.length})`),
+          el('h3', { class: 'modal-title' }, `📋 All Questions & Answers (${picHistory.length} total · ${wrong.length} missed)`),
           list,
           el('button', {
             class: 'action-btn c-green',
@@ -141,6 +148,7 @@
           }, '👍 Got it!')
         )
       );
+      backdrop.hidden = true;
       backdrop.addEventListener('click', () => { backdrop.hidden = true; });
       return backdrop;
     }
@@ -151,13 +159,13 @@
         ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
         : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
       let modal = null, extra = null;
-      if (wrong.length > 0) {
+      if (picHistory.length > 0) {
         modal = buildWrongModal();
         extra = el('div', { style: 'margin-bottom:18px' },
           el('button', {
             class: 'pill-btn on',
             onclick: () => { modal.hidden = false; }
-          }, `📖 Review ${wrong.length} missed words`)
+          }, wrong.length > 0 ? `📋 View All Questions & Answers (${wrong.length} missed)` : `📋 View All Questions & Answers (${picHistory.length} total)`)
         );
       }
       App.showResult({
@@ -183,6 +191,7 @@
     let deck = shuffle(all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
+    const picHistory = [];
 
     const battle = App.createBattle({ isEn: true });
     const monster = battle.monster();
@@ -233,6 +242,7 @@
       window.scrollTo(0, 0);
 
       const item = deck[idx];
+      if (!picHistory.some(x => x.w === item.w)) picHistory.push(item);
       const word = item.w.toLowerCase();
       const blanks = pickBlanks(word);
       const blankSet = new Set(blanks);
@@ -332,28 +342,33 @@
     }
 
     function buildWrongModal() {
+      const wrongSet = new Set(wrong.map(w => w.w));
       const list = el('div', { class: 'review-list' },
-        wrong.map(item =>
-          el('div', { class: 'review-item review-en-row' },
+        picHistory.map(item => {
+          const isBad = wrongSet.has(item.w);
+          return el('div', { class: 'review-item review-en-row ' + (isBad ? 'is-wrong' : 'is-ok') },
             el('img', {
               class: 'review-thumb',
               src: imgSrc(item, imgDir),
               alt: item.w
             }),
             el('div', { class: 'review-en-info' },
-              el('div', { class: 'review-word' }, item.w),
+              el('div', { class: 'review-head' },
+                el('span', { class: 'review-badge ' + (isBad ? 'bad' : 'ok') }, isBad ? '❌ Missed' : '✅ Correct'),
+                el('span', { class: 'review-word' }, item.w)
+              ),
               el('div', { class: 'review-meaning' }, item.def || item.cat)
             ),
             window.speechSynthesis ? el('button', {
               class: 'review-speak', 'aria-label': 'Listen',
               onclick: () => App.speakEn(item.w)
             }, '🔊') : null
-          )
-        )
+          );
+        })
       );
       const backdrop = el('div', { class: 'modal-backdrop' },
         el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-          el('h3', { class: 'modal-title' }, `🦉 Words to Review (${wrong.length})`),
+          el('h3', { class: 'modal-title' }, `📋 All Questions & Answers (${picHistory.length} total · ${wrong.length} missed)`),
           list,
           el('button', {
             class: 'action-btn c-green',
@@ -361,6 +376,7 @@
           }, '👍 Got it!')
         )
       );
+      backdrop.hidden = true;
       backdrop.addEventListener('click', () => { backdrop.hidden = true; });
       return backdrop;
     }
@@ -371,13 +387,13 @@
         ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
         : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
       let modal = null, extra = null;
-      if (wrong.length > 0) {
+      if (picHistory.length > 0) {
         modal = buildWrongModal();
         extra = el('div', { style: 'margin-bottom:18px' },
           el('button', {
             class: 'pill-btn on',
             onclick: () => { modal.hidden = false; }
-          }, `📖 Review ${wrong.length} missed words`)
+          }, wrong.length > 0 ? `📋 View All Questions & Answers (${wrong.length} missed)` : `📋 View All Questions & Answers (${picHistory.length} total)`)
         );
       }
       App.showResult({
@@ -404,6 +420,7 @@
     let deck = shuffle(bank);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
+    const picHistory = [];
 
     const battle = App.createBattle({ isEn: true });
     const monster = battle.monster();
@@ -429,6 +446,7 @@
       window.scrollTo(0, 0);
 
       const item = deck[idx];
+      if (!picHistory.some(x => x.s === item.s)) picHistory.push(item);
       const options = shuffle(item.opts.slice());
       const parts = item.s.split('____');
       const $blank = el('span', { class: 'sentence-blank' }, '______');
@@ -496,11 +514,14 @@
     }
 
     function buildWrongModal() {
+      const wrongSet = new Set(wrong.map(w => w.s));
       const list = el('div', { class: 'review-list' },
-        wrong.map(item => {
+        picHistory.map(item => {
+          const isBad = wrongSet.has(item.s);
           const full = item.s.replace('____', item.w);
-          return el('div', { class: 'review-item' },
+          return el('div', { class: 'review-item ' + (isBad ? 'is-wrong' : 'is-ok') },
             el('div', { class: 'review-head' },
+              el('span', { class: 'review-badge ' + (isBad ? 'bad' : 'ok') }, isBad ? '❌ Missed' : '✅ Correct'),
               el('span', { class: 'review-word' }, item.w),
               window.speechSynthesis ? el('button', {
                 class: 'review-speak', 'aria-label': 'Listen',
@@ -513,7 +534,7 @@
       );
       const backdrop = el('div', { class: 'modal-backdrop' },
         el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-          el('h3', { class: 'modal-title' }, `🦉 Missed Sentences Review (${wrong.length})`),
+          el('h3', { class: 'modal-title' }, `📋 All Sentences & Answers (${picHistory.length} total · ${wrong.length} missed)`),
           list,
           el('button', {
             class: 'action-btn c-green',
@@ -521,6 +542,7 @@
           }, '👍 Got it!')
         )
       );
+      backdrop.hidden = true;
       backdrop.addEventListener('click', () => { backdrop.hidden = true; });
       return backdrop;
     }
@@ -531,13 +553,13 @@
         ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
         : { emoji: '🏆', title: `LV.${monster.tier} ${monster.en} Defeated!` };
       let modal = null, extra = null;
-      if (wrong.length > 0) {
+      if (picHistory.length > 0) {
         modal = buildWrongModal();
         extra = el('div', { style: 'margin-bottom:18px' },
           el('button', {
             class: 'pill-btn on',
             onclick: () => { modal.hidden = false; }
-          }, `📖 Review ${wrong.length} missed sentences`)
+          }, wrong.length > 0 ? `📋 View All Questions & Answers (${wrong.length} missed)` : `📋 View All Questions & Answers (${picHistory.length} total)`)
         );
       }
       App.showResult({
@@ -567,6 +589,7 @@
     let current = null, nextPartIdx = 0;
     let nextTimer = null;
     const wrong = [];
+    const picHistory = [];
 
     const battle = App.createBattle({ isEn: true });
     const monster = battle.monster();
