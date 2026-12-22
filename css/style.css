@@ -1897,6 +1897,104 @@ rt, rt.zy-rt {
   text-align: left;
 }
 
+/* ---------- 📖 怪獸圖鑑（100 隻編號卡牌） ---------- */
+.dex-banner {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+  color: #fff !important;
+  margin-top: 10px;
+}
+.dex-summary {
+  padding: 16px; margin-bottom: 12px;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background: linear-gradient(180deg, #fffdf7 0%, #fef9c3 100%);
+}
+.dex-sum-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.dex-sum-title { font-size: 1.25rem; font-weight: 900; color: #1b2230; }
+.dex-sum-count {
+  padding: 4px 12px; border-radius: 999px;
+  background: #1b2230; color: #fde047; font-size: 0.92rem; font-weight: 900;
+}
+.dex-progress-bar {
+  height: 14px; border-radius: 999px; border: 2.5px solid #1b2230;
+  background: #e2e8f0; overflow: hidden; margin-bottom: 10px;
+}
+.dex-progress-fill {
+  height: 100%; background: linear-gradient(90deg, #22c55e, #eab308);
+  transition: width .35s ease;
+}
+.dex-next-hint {
+  font-size: 0.92rem; font-weight: 800; color: #78350f; text-align: center;
+}
+.dex-claim-btn { width: 100%; margin-top: 4px; animation: pop .6s ease infinite alternate; }
+.dex-filters {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+}
+.dex-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+}
+.dex-card {
+  position: relative; padding: 8px 6px 10px;
+  border-radius: 14px; border: 3px solid #1b2230;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 118px; text-align: center;
+}
+.dex-card.locked {
+  background: #1e293b; color: #94a3b8;
+  box-shadow: 0 3px 0 #0f172a;
+}
+.dex-card-q { font-size: 1.35rem; font-weight: 900; color: #64748b; letter-spacing: 0.05em; }
+.dex-card-sub { font-size: 0.72rem; font-weight: 800; color: #64748b; }
+.dex-card.unlocked {
+  background: #ffffff; box-shadow: 0 4px 0 #1b2230;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .12s, box-shadow .12s;
+}
+.dex-card.unlocked:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #1b2230; }
+.dex-card-no {
+  position: absolute; top: 4px; left: 6px;
+  font-size: 0.68rem; font-weight: 900; color: #64748b;
+}
+.dex-card-kills {
+  position: absolute; top: 4px; right: 5px;
+  padding: 1px 5px; border-radius: 999px;
+  background: #fde047; border: 1.5px solid #1b2230;
+  font-size: 0.66rem; font-weight: 900; color: #1b2230;
+}
+.dex-card-img { width: 58px; height: 54px; object-fit: contain; margin-top: 10px; }
+.dex-card-name { font-size: 0.78rem; font-weight: 900; color: #1b2230; line-height: 1.15; }
+.dex-card-stars { font-size: 0.62rem; line-height: 1; }
+
+.dex-modal { text-align: center; max-width: 380px; }
+.dex-modal-head { display: flex; justify-content: center; gap: 8px; align-items: center; margin-bottom: 10px; }
+.dex-no-badge {
+  padding: 3px 10px; border-radius: 999px;
+  background: #1b2230; color: #fde047; font-size: 0.85rem; font-weight: 900;
+}
+.dex-modal-img-wrap {
+  width: 140px; height: 130px; margin: 0 auto 10px;
+  border-radius: 18px; border: 4px solid #1b2230; background: #f8fafc;
+  display: flex; align-items: center; justify-content: center; padding: 8px;
+}
+.dex-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.dex-modal-title { margin: 0; font-size: 1.5rem; font-weight: 900; color: #1b2230; }
+.dex-modal-en { font-size: 0.92rem; font-weight: 800; color: #64748b; }
+.dex-modal-stars { font-size: 1rem; margin: 4px 0 8px; }
+.dex-modal-stats { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.dex-modal-desc {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 12px;
+  background: #fffdf0; border: 2px solid #fde047;
+  text-align: left; font-size: 0.95rem; font-weight: 800; color: #1b2230; line-height: 1.45;
+}
+.dex-desc-text { flex: 1; }
+@media (max-width: 560px) {
+  .dex-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dex-card { min-height: 108px; }
+}
+
 /* ---------- 😴 玩太久強制休息畫面 ---------- */
 .rest-lock-card {
   max-width: 560px; margin: 18px auto; padding: 28px 22px;

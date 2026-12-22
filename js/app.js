@@ -428,7 +428,7 @@
         el('span', { class: 'atk-tag' }, isEn ? `ATK ${bAtk}` : `攻${bAtk}`)
       ));
       $bossInfo.appendChild($bossHpTxt);
-      $bossImg.src = `img/monsters/${m.id}.svg?v=24`;
+      $bossImg.src = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
       $bossImg.alt = m.en;
       if (!$bossImg.parentNode) { $boss.innerHTML = ''; $boss.appendChild($bossImg); }
       $boss.classList.remove('ko');
@@ -807,12 +807,36 @@
       el('div', { class: 'hub-banner-go' }, '前往 ▶')
     );
 
+    const $dexSub = el('div', { class: 'hub-banner-sub' });
+    function renderDexSub() {
+      if (!window.Rewards || !Rewards.getDexStatus) {
+        $dexSub.textContent = '100 隻方塊怪獸等你來收服！';
+        return;
+      }
+      const ds = Rewards.getDexStatus(L.player);
+      $dexSub.textContent = ds.pendingSpins > 0
+        ? `已解鎖 ${ds.unlockedCount} / ${ds.total} 隻・🎁 有 ${ds.pendingSpins} 次免費抽獎可領！`
+        : `已解鎖 ${ds.unlockedCount} / ${ds.total} 隻・再 ${ds.toNext} 隻送 1 次抽獎！`;
+    }
+    renderDexSub();
+    const $dexBanner = el('button', {
+      class: 'hub-banner dex-banner',
+      onclick: () => window.Rewards && Rewards.showDex && Rewards.showDex(L.player)
+    },
+      el('div', null,
+        el('div', { class: 'hub-banner-title' }, `📖 ${L.player} 的怪獸圖鑑（100 隻）`),
+        $dexSub
+      ),
+      el('div', { class: 'hub-banner-go' }, '打開 ▶')
+    );
+
     if (window.Rewards && Rewards.getApiUrl()) {
       Promise.all([
         Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
         Rewards.syncFromSheet(L.player)
       ]).then(([, fresh]) => {
         renderHubSub(fresh);
+        renderDexSub();
         cardUpdaters.forEach(fn => fn());
       });
     }
@@ -820,6 +844,7 @@
     setScreen([
       mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
       $hubBanner,
+      $dexBanner,
       el('div', { class: 'section-title' }, '🔢 數學'),
       el('div', { class: 'menu-grid' },
         card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐')),
@@ -1115,6 +1140,24 @@
     );
   }
 
+  function openBonusWheel(player, label, onBack) {
+    const $wheel = buildChest(3, label || '圖鑑里程碑獎勵', false);
+    const $backBtn = el('button', {
+      class: 'action-btn c-blue',
+      style: 'margin-top:16px',
+      onclick: () => (onBack ? onBack() : showLevel(state.level))
+    }, '⬅️ 返回怪獸圖鑑');
+    setScreen([
+      el('div', { class: 'result' },
+        el('div', { class: 'big' }, '🎁'),
+        el('h2', null, label || '圖鑑里程碑免費抽獎！'),
+        el('div', { class: 'score' }, `${player} 每解鎖 10 隻怪獸贈送 1 次抽獎機會`),
+        $wheel,
+        $backBtn
+      )
+    ], { title: '🎰 圖鑑免費轉盤', screen: 'level' });
+  }
+
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     // 打完一局（不管輸贏）都計入該遊戲本小時 1 次
@@ -1122,6 +1165,21 @@
     const gName = state.currentGameName;
     if (window.Rewards && Rewards.recordPlay && gKey) {
       Rewards.recordPlay(currentPlayer(), gKey, gName);
+    }
+    // 獲勝時記錄到該玩家獨立的怪獸圖鑑
+    let dexNotice = null;
+    if (won && window.Rewards && Rewards.recordDefeat) {
+      const m = (window.MONSTERS || []).find(x => x.zh === monsterName || x.en === monsterName);
+      if (m) {
+        const res = Rewards.recordDefeat(currentPlayer(), m.id);
+        if (res.milestoneReached) {
+          dexNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
+            `🎊 圖鑑解鎖達 ${res.status.unlockedCount} / ${res.status.total} 隻！獲得 1 次免費轉盤抽獎！（可至怪獸圖鑑領取）`);
+        } else if (res.isNew) {
+          dexNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
+            `📖 新圖鑑解鎖！#${String(m.no).padStart(3, '0')} ${m.zh}（目前 ${res.status.unlockedCount} / ${res.status.total}）`);
+        }
+      }
     }
     const safeRetry = () => {
       if (window.Rewards && Rewards.getTotalPlayStatus) {
@@ -1147,6 +1205,7 @@
         el('div', { class: 'big' }, emoji),
         el('h2', null, title),
         el('div', { class: 'score' }, score),
+        dexNotice,
         won ? buildChest(tier, monsterName, perfect) : null,
         extra,
         el('div', { class: 'btn-row' },
@@ -1180,7 +1239,7 @@
     state, games: {},
     el, rand, shuffle, sample, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, sfx, confetti, mascot, createBattle,
-    setScreen, onCleanup, showHome, showLevel, showResult, cheer,
+    setScreen, onCleanup, showHome, showLevel, showResult, openBonusWheel, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
     start: showHome

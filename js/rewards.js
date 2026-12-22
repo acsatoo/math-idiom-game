@@ -422,12 +422,16 @@
 
     st.coins -= shopPrice;
     st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
-    // 只保留今日賣場購買紀錄，並保留 _playLog 與 _restUntil 遊玩次數／休息鎖定紀錄
+    // 只保留今日賣場購買紀錄，並保留 _playLog / _restUntil / _dex / _dexClaimed
     const prevLog = st.shopBought._playLog;
     const prevRest = st.shopBought._restUntil;
+    const prevDex = st.shopBought._dex;
+    const prevDexClaimed = st.shopBought._dexClaimed;
     st.shopBought = { [shop.date]: [...bought, slotIdx] };
     if (prevLog) st.shopBought._playLog = prevLog;
     if (prevRest) st.shopBought._restUntil = prevRest;
+    if (prevDex) st.shopBought._dex = prevDex;
+    if (prevDexClaimed) st.shopBought._dexClaimed = prevDexClaimed;
     pushToSheet(player, st, '賣場買字卡', `花費 ${shopPrice} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
@@ -1220,6 +1224,177 @@
     refreshAllFromCloud();
   }
 
+  /* ---------- 📖 怪獸圖鑑（獨立計算，每解鎖 10 隻送 1 次免費轉盤） ---------- */
+  function getDexStatus(player) {
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    const dex = (sb._dex && typeof sb._dex === 'object') ? sb._dex : {};
+    const claimed = Math.max(0, Number(sb._dexClaimed) || 0);
+    const total = (window.MONSTERS || []).length || 100;
+    const unlockedIds = Object.keys(dex).filter(id => (Number(dex[id]) || 0) > 0);
+    const unlockedCount = unlockedIds.length;
+    const earnedSpins = Math.floor(unlockedCount / 10);
+    const pendingSpins = Math.max(0, earnedSpins - claimed);
+    const nextGoal = Math.min(total, (Math.floor(unlockedCount / 10) + 1) * 10);
+    const toNext = unlockedCount >= total ? 0 : nextGoal - unlockedCount;
+    return { dex, unlockedCount, total, claimed, earnedSpins, pendingSpins, toNext };
+  }
+
+  function recordDefeat(player, monsterId) {
+    if (!monsterId) return { isNew: false, milestoneReached: false, status: getDexStatus(player) };
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    if (!st.shopBought._dex || typeof st.shopBought._dex !== 'object') st.shopBought._dex = {};
+    const prevCount = Number(st.shopBought._dex[monsterId]) || 0;
+    const isNew = prevCount === 0;
+    const beforeUnlocked = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
+    st.shopBought._dex[monsterId] = prevCount + 1;
+    const afterUnlocked = beforeUnlocked + (isNew ? 1 : 0);
+    const milestoneReached = isNew && Math.floor(afterUnlocked / 10) > Math.floor(beforeUnlocked / 10);
+    const m = (window.MONSTERS || []).find(x => x.id === monsterId);
+    const label = m ? `#${String(m.no).padStart(3, '0')} ${m.zh}` : monsterId;
+    pushToSheet(player, st, isNew ? '圖鑑解鎖' : '擊敗怪獸',
+      `${isNew ? '首次收服' : '再次擊敗'} ${label}（圖鑑 ${afterUnlocked}/100）${milestoneReached ? ' ★獲得免費轉盤 1 次！' : ''}`);
+    return { isNew, milestoneReached, status: getDexStatus(player), monster: m };
+  }
+
+  function consumeDexSpin(player) {
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    const status = getDexStatus(player);
+    if (status.pendingSpins <= 0) return false;
+    st.shopBought._dexClaimed = status.claimed + 1;
+    pushToSheet(player, st, '圖鑑免費抽獎', `使用第 ${st.shopBought._dexClaimed} 次圖鑑里程碑免費轉盤`);
+    return true;
+  }
+
+  function showDex(player) {
+    const allMonsters = window.MONSTERS || [];
+    const tiers = window.MONSTER_TIERS || {};
+    let filterTier = 0; // 0 = 全部
+    const $root = el('div', { class: 'dex-page' });
+
+    function openMonsterModal(m, kills) {
+      const t = tiers[m.tier] || { hp: 10, atk: 1, stars: '⭐', zh: '初級', color: '#00b06f' };
+      const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
+      const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box dex-modal', onclick: (e) => e.stopPropagation() },
+          el('div', { class: 'dex-modal-head' },
+            el('span', { class: 'dex-no-badge' }, numStr),
+            el('span', { class: 'tier-badge', style: `background:${t.color}` }, `LV.${m.tier} ${t.zh}`)
+          ),
+          el('div', { class: 'dex-modal-img-wrap', style: `border-color:${t.color}` },
+            el('img', { src: imgSrc, alt: m.zh })
+          ),
+          el('h3', { class: 'dex-modal-title' }, m.zh),
+          el('div', { class: 'dex-modal-en' }, m.en),
+          el('div', { class: 'dex-modal-stars' }, t.stars),
+          el('div', { class: 'dex-modal-stats' },
+            el('span', { class: 'chip' }, `❤️ 血量 ${t.hp}`),
+            el('span', { class: 'chip' }, `⚔️ 攻擊 ${t.atk}`),
+            el('span', { class: 'chip' }, `🏆 擊敗 ${kills} 次`)
+          ),
+          el('div', { class: 'dex-modal-desc' },
+            el('div', { class: 'dex-desc-text' }, m.desc || '神秘的方塊冒險島怪獸！'),
+            window.speechSynthesis ? el('button', {
+              class: 'review-speak', 'aria-label': '朗讀說明',
+              onclick: () => App.speak(`${m.zh}。${m.desc || ''}`)
+            }, '🔊') : null
+          ),
+          el('button', {
+            class: 'action-btn c-green',
+            style: 'margin-top:12px',
+            onclick: () => { backdrop.remove(); }
+          }, '👍 關閉圖鑑卡')
+        )
+      );
+      backdrop.addEventListener('click', () => backdrop.remove());
+      document.body.appendChild(backdrop);
+    }
+
+    function render() {
+      const ds = getDexStatus(player);
+      const pct = ds.total > 0 ? Math.round((ds.unlockedCount / ds.total) * 100) : 0;
+      $root.innerHTML = '';
+
+      // 頂部進度與免費抽獎里程碑卡片
+      const $claimBtn = ds.pendingSpins > 0
+        ? el('button', {
+            class: 'action-btn c-orange dex-claim-btn',
+            onclick: () => {
+              if (!consumeDexSpin(player)) return;
+              if (App.openBonusWheel) {
+                App.openBonusWheel(player, '圖鑑里程碑免費抽獎！', () => showDex(player));
+              }
+            }
+          }, `🎰 領取免費轉盤（可抽 ${ds.pendingSpins} 次！）`)
+        : el('div', { class: 'dex-next-hint' },
+            ds.unlockedCount >= ds.total
+              ? '🎊 恭喜！100 隻怪獸全部收服完成！'
+              : `🔒 再解鎖 ${ds.toNext} 隻怪獸，即可獲得 1 次免費轉盤抽獎！`);
+
+      $root.appendChild(el('div', { class: 'dex-summary' },
+        el('div', { class: 'dex-sum-top' },
+          el('div', { class: 'dex-sum-title' }, `📖 ${player} 的怪獸圖鑑`),
+          el('div', { class: 'dex-sum-count' }, `已解鎖 ${ds.unlockedCount} / ${ds.total} 隻（${pct}%）`)
+        ),
+        el('div', { class: 'dex-progress-bar' },
+          el('div', { class: 'dex-progress-fill', style: `width:${pct}%` })
+        ),
+        $claimBtn
+      ));
+
+      // 等級篩選列
+      const $filters = el('div', { class: 'dex-filters' },
+        [{ t: 0, label: '全部 (100)' }, { t: 1, label: '⭐ LV.1' }, { t: 2, label: '⭐⭐ LV.2' },
+         { t: 3, label: '⭐⭐⭐ LV.3' }, { t: 4, label: '⭐⭐⭐⭐ LV.4' }, { t: 5, label: '⭐⭐⭐⭐⭐ LV.5' }]
+          .map(f => el('button', {
+            class: 'pill-btn ' + (filterTier === f.t ? 'on' : ''),
+            onclick: () => { filterTier = f.t; render(); }
+          }, f.label))
+      );
+      $root.appendChild($filters);
+
+      // 100 張編號怪獸卡片網格
+      const shown = filterTier === 0 ? allMonsters : allMonsters.filter(m => m.tier === filterTier);
+      const $grid = el('div', { class: 'dex-grid' },
+        shown.map(m => {
+          const kills = Number(ds.dex[m.id]) || 0;
+          const unlocked = kills > 0;
+          const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
+          if (!unlocked) {
+            return el('div', { class: 'dex-card locked' },
+              el('div', { class: 'dex-card-no' }, numStr),
+              el('div', { class: 'dex-card-q' }, '？？？'),
+              el('div', { class: 'dex-card-sub' }, '尚未擊敗')
+            );
+          }
+          const t = tiers[m.tier] || { color: '#00b06f', stars: '⭐' };
+          const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
+          return el('button', {
+            class: 'dex-card unlocked',
+            style: `border-color:${t.color}`,
+            onclick: () => openMonsterModal(m, kills)
+          },
+            el('div', { class: 'dex-card-no' }, numStr),
+            el('div', { class: 'dex-card-kills' }, `×${kills}`),
+            el('img', { class: 'dex-card-img', src: imgSrc, alt: m.zh }),
+            el('div', { class: 'dex-card-name' }, m.zh),
+            el('div', { class: 'dex-card-stars' }, t.stars)
+          );
+        })
+      );
+      $root.appendChild($grid);
+      $root.appendChild(el('div', { style: 'text-align:center;margin:16px 0' },
+        el('button', { class: 'action-btn c-blue', onclick: () => App.showLevel(App.state.level) }, '⬅️ 返回遊戲選單')
+      ));
+    }
+
+    render();
+    App.setScreen([$root], { title: `📖 ${player} 的怪獸圖鑑`, screen: 'level' });
+  }
+
   window.Rewards = {
     CONFIG,
     ALL_CARDS,
@@ -1240,6 +1415,10 @@
     getTotalPlayStatus,
     recordPlay,
     resetPlayLimits,
+    getDexStatus,
+    recordDefeat,
+    consumeDexSpin,
+    showDex,
     getApiUrl,
     setApiUrl,
     showHub,
