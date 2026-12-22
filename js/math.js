@@ -3751,13 +3751,24 @@
       ctx.save();
       ctx.translate(b.x, b.y);
 
-      // 最前方目標害蟲高亮光環
+      // 最前方目標害蟲高亮光環＋箭頭標記（一眼就知道要先打哪隻！）
       if (isFront) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.92)';
+        ctx.lineWidth = 3.2;
         ctx.setLineDash([6, 4]);
-        ctx.beginPath(); ctx.ellipse(0, 0, 34, 24, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, 0, 35, 25, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
+        // 算式牌正上方金色小箭頭
+        const arrowBob = Math.sin(performance.now() * 0.01) * 3;
+        ctx.fillStyle = '#fde047';
+        ctx.strokeStyle = '#1b2230';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -45 + arrowBob);
+        ctx.lineTo(-7, -55 + arrowBob);
+        ctx.lineTo(7, -55 + arrowBob);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
       }
 
       // 影子
@@ -3845,12 +3856,13 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // 生成害蟲（不等前一隻消失就持續跑出，畫面最多同時 4 隻）
-      const aliveCount = bugs.filter(b => !b.dead).length;
+      // 生成害蟲（錯開時機與間距，保證洞口附近夠空曠才放下一隻，畫面最多 4 隻）
+      const aliveBugs = bugs.filter(b => !b.dead);
+      const caveClear = aliveBugs.every(b => b.x < CAVE_X - 115);
       spawnTimer -= dt;
-      if (spawnTimer <= 0 && aliveCount < maxBugsAllowed()) {
+      if (spawnTimer <= 0 && aliveBugs.length < maxBugsAllowed() && caveClear) {
         spawnBug();
-        spawnTimer = Math.max(1.9, 3.1 - monster.tier * 0.22);
+        spawnTimer = Math.max(2.6, 4.1 - monster.tier * 0.25);
       }
 
       // 移動害蟲（石頭飛向它時仍然保持顯示，直到真正砸到才消失）
