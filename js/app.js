@@ -824,7 +824,7 @@
     const $stage = el('div', { class: 'battle-stage' },
       $bg,
       $vignette,
-      $combo,
+      showPig ? null : $combo,
       el('div', { class: 'battle-bars' }, $heroBox, el('div', { class: 'battle-vs' }, 'VS'), $bossBox),
       $field,
       $track
@@ -890,7 +890,7 @@
       $bossTrail.style.width = bPct;
       $heroBox.classList.toggle('danger', heroHp > 0 && heroHp / hMax <= 0.35);
 
-      if (combo >= 2) {
+      if (!showPig && combo >= 2) {
         $combo.textContent = combo >= 5
           ? (isEn ? `⚡ x${combo} ULTRA!` : `⚡ x${combo} 無雙連擊！`)
           : (isEn ? `🔥 x${combo} COMBO` : `🔥 x${combo} 連擊`);
@@ -958,6 +958,14 @@
       setTimeout(() => fx.remove(), cls.includes('ko-banner') ? 1100 : 850);
     }
 
+    function boostPig() {
+      if (!showPig) return;
+      const dt = (Date.now() - lastHitAt) / 1000;
+      lastHitAt = Date.now();
+      const speedLv = dt < 3.0 ? 3 : (dt < 6.0 ? 2 : (dt < 12.0 ? 1 : 0));
+      setPigLevel(Math.max(speedLv, Math.min(3, gpLevel + 1)));
+    }
+
     function hitBoss() {
       if (showPig) {
         const dt = (Date.now() - lastHitAt) / 1000;
@@ -1021,7 +1029,7 @@
     renderBossMeta();
     sync();
     return {
-      el: $stage, hitBoss, hitHero,
+      el: $stage, hitBoss, hitHero, boostPig,
       setStep: () => {},
       monster: () => m,
       bossMaxHp: () => bMax,
