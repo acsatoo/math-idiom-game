@@ -1293,14 +1293,70 @@
     ], { title: '🎰 圖鑑免費轉盤', screen: 'level' });
   }
 
+  function showNewDexModal(m, res) {
+    const tiers = window.MONSTER_TIERS || {};
+    const t = tiers[m.tier] || { hp: 10, atk: 1, stars: '⭐', zh: '初級', color: '#00b06f' };
+    const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
+    const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
+    const ds = res.status;
+    const pct = ds.total > 0 ? Math.round((ds.unlockedCount / ds.total) * 100) : 0;
+
+    const backdrop = el('div', { class: 'modal-backdrop dex-unlock-backdrop' },
+      el('div', { class: 'modal-box dex-unlock-modal', onclick: (e) => e.stopPropagation() },
+        el('div', { class: 'dex-unlock-ribbon' },
+          res.milestoneReached ? '🎊 新圖鑑解鎖＋獲得免費抽獎！' : '✨ 新怪獸圖鑑解鎖！ ✨'
+        ),
+        el('div', { class: 'dex-modal-head' },
+          el('span', { class: 'dex-no-badge' }, numStr),
+          el('span', { class: 'tier-badge', style: `background:${t.color}` }, `LV.${m.tier} ${t.zh}`)
+        ),
+        el('div', { class: 'dex-unlock-stage' },
+          el('div', { class: 'dex-unlock-glow', style: `background:radial-gradient(circle, ${t.color}66 0%, transparent 70%)` }),
+          el('img', { class: 'dex-unlock-img', src: imgSrc, alt: m.zh })
+        ),
+        el('h3', { class: 'dex-modal-title' }, m.zh),
+        el('div', { class: 'dex-modal-en' }, m.en),
+        el('div', { class: 'dex-modal-stars' }, t.stars),
+        el('div', { class: 'dex-modal-desc' },
+          el('div', { class: 'dex-desc-text' }, m.desc || '神秘的方塊冒險島怪獸！'),
+          window.speechSynthesis ? el('button', {
+            class: 'review-speak', 'aria-label': '朗讀說明',
+            onclick: () => speak(`${m.zh}。${m.desc || ''}`)
+          }, '🔊') : null
+        ),
+        el('div', { class: 'dex-unlock-prog' },
+          el('div', { style: 'font-size:0.86rem;font-weight:900;color:#1b2230;margin-bottom:4px' },
+            res.milestoneReached
+              ? `🎁 已達 ${ds.unlockedCount} 隻！可至圖鑑領取免費轉盤！`
+              : `📖 圖鑑進度：${ds.unlockedCount} / ${ds.total} 隻（再 ${ds.toNext} 隻送免費抽獎！）`),
+          el('div', { class: 'dex-progress-bar', style: 'margin:0' },
+            el('div', { class: 'dex-progress-fill', style: `width:${pct}%` })
+          )
+        ),
+        el('button', {
+          class: 'action-btn c-green',
+          style: 'margin-top:14px;width:100%',
+          onclick: () => backdrop.remove()
+        }, '🎉 太棒了！收進圖鑑')
+      )
+    );
+    backdrop.addEventListener('click', () => backdrop.remove());
+    document.body.appendChild(backdrop);
+    setTimeout(() => { sfx('ko'); confetti(90); }, 120);
+  }
+
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（確保後續 recordPlay 同步時一定帶著最新 _dex）
     let dexNotice = null;
+    let newDexReveal = null;
     if (won && window.Rewards && Rewards.recordDefeat) {
       const m = (window.MONSTERS || []).find(x => x.zh === monsterName || x.en === monsterName);
       if (m) {
         const res = Rewards.recordDefeat(currentPlayer(), m.id);
+        if (res.isNew) {
+          newDexReveal = { m, res };
+        }
         if (res.milestoneReached) {
           dexNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
             `🎊 圖鑑解鎖達 ${res.status.unlockedCount} / ${res.status.total} 隻！獲得 1 次免費轉盤抽獎！（可至怪獸圖鑑領取）`);
@@ -1350,6 +1406,9 @@
       ),
       modal
     ], { title: `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}` });
+    if (newDexReveal) {
+      showNewDexModal(newDexReveal.m, newDexReveal.res);
+    }
   }
 
   // 依分數給一句鼓勵
