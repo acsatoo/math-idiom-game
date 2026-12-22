@@ -1269,7 +1269,7 @@
     let dexTierFilter = 0;
 
     function renderDexTab() {
-      const p = activePlayer;
+      const p = selectedPlayer;
       const st = states[p];
       if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
       if (!st.shopBought._dex || typeof st.shopBought._dex !== 'object') st.shopBought._dex = {};
@@ -1280,8 +1280,8 @@
 
       const $tabs = el('div', { class: 'admin-subtabs' },
         PLAYERS.map(name => el('button', {
-          class: 'pill-btn ' + (activePlayer === name ? 'on' : ''),
-          onclick: () => { activePlayer = name; render(); }
+          class: 'pill-btn ' + (selectedPlayer === name ? 'on' : ''),
+          onclick: () => { selectedPlayer = name; render(); }
         }, `👤 ${name}`))
       );
 
