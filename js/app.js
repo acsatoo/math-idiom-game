@@ -810,8 +810,40 @@
   function showHome() {
     state.level = null;
     if (window.Rewards && Rewards.syncAdminConfig) Rewards.syncAdminConfig();
+
+    const mons = window.MONSTERS || [];
+    const bossPool = mons.filter(m => m.tier >= 4);
+    const featured = (bossPool.length ? bossPool : mons)[rand(0, Math.max(0, (bossPool.length ? bossPool : mons).length - 1))];
+    const bossSrc = featured && window.getMonsterImgSrc ? window.getMonsterImgSrc(featured) : 'img/monsters/fire-dragon.svg?v=24';
+
+    const embers = [12, 26, 42, 58, 74, 88].map((leftPct, i) => {
+      const em = el('span', { class: 'home-ember' });
+      em.style.left = `${leftPct}%`;
+      em.style.animationDelay = `${(i * 0.55).toFixed(2)}s`;
+      return em;
+    });
+
+    const $heroStage = el('div', { class: 'home-hero-stage' },
+      el('div', { class: 'home-stage-stars' }),
+      ...embers,
+      el('div', { class: 'home-squad' },
+        el('div', { class: 'home-hero-ico h1', html: OLLIE_HERO_SVG }),
+        el('div', { class: 'home-hero-ico h2', html: SHAN_HERO_SVG }),
+        el('div', { class: 'home-hero-ico h3', html: VIC_HERO_SVG })
+      ),
+      el('div', { class: 'home-center-banner' },
+        el('div', { class: 'home-vs-icon' }, '⚔️'),
+        el('div', { class: 'home-banner-title' }, '方塊冒險島'),
+        el('div', { class: 'home-banner-sub' }, '100 隻怪獸等你來挑戰！')
+      ),
+      el('div', { class: 'home-boss-wrap' },
+        el('img', { src: bossSrc, alt: featured ? featured.zh : '大怪獸' })
+      )
+    );
+
     setScreen([
-      mascot('嗨！我是方塊騎士！先選你是誰，一起去打怪獸集字換大獎吧！'),
+      $heroStage,
+      mascot('嗨！先選你是誰，組隊打怪獸、收服 100 隻圖鑑集字換大獎吧！'),
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
           el('span', { class: 'emoji' }, '🧒'), "I'm Ollie",

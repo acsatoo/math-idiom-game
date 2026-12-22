@@ -1,19 +1,19 @@
 :root {
-  --sky1: #5cc3ff;
-  --sky2: #b9e6ff;
-  --grass: #3ac067;
+  --sky1: #0f172a;
+  --sky2: #1e2948;
+  --grass: #1f2937;
   --ink: #1b2230;
   --muted: #5a657a;
-  --pink: #e84393;
-  --orange: #f5821f;
-  --yellow: #f5cd30;
-  --green: #00b06f;
-  --blue: #0074bd;
-  --purple: #7b4dff;
-  --red: #e03c31;
+  --pink: #e11d74;
+  --orange: #f97316;
+  --yellow: #fbbf24;
+  --green: #10b981;
+  --blue: #0284c7;
+  --purple: #7c3aed;
+  --red: #dc2626;
   --card: #ffffff;
-  --border: 4px solid #1b2230;
-  --shadow: 0 6px 0 #1b2230;
+  --border: 4px solid #0f172a;
+  --shadow: 0 6px 0 #090d16;
   --radius: 14px;
 }
 
@@ -24,14 +24,15 @@ html, body {
   min-height: 100%;
   font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
-  /* ROBLOX 藍天＋經典方塊顆粒紋理 */
-  background-color: #79ccff;
+  /* 史詩級打怪暮夜戰場＋ROBLOX 方塊顆粒＆星芒紋理 */
+  background-color: #131c31;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.28) 18%, transparent 20%),
-    radial-gradient(rgba(27, 34, 48, 0.06) 18%, transparent 20%),
-    linear-gradient(180deg, #62c4ff 0%, #a9e2ff 58%, #7be088 58.2%, #3fb963 100%);
-  background-size: 36px 36px, 36px 36px, 100% 100%;
-  background-position: 0 0, 18px 18px, 0 0;
+    radial-gradient(rgba(251, 191, 36, 0.16) 1.5px, transparent 2px),
+    radial-gradient(rgba(56, 189, 248, 0.14) 1.2px, transparent 2px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 18%, transparent 20%),
+    linear-gradient(180deg, #0d1528 0%, #192442 42%, #2a1e44 74%, #181f33 100%);
+  background-size: 96px 96px, 72px 72px, 36px 36px, 100% 100%;
+  background-position: 0 0, 36px 24px, 0 0, 0 0;
   background-attachment: fixed;
   user-select: none;
   -webkit-user-select: none;
@@ -39,15 +40,15 @@ html, body {
 
 button { font-family: inherit; color: inherit; cursor: pointer; border: none; }
 
-/* ---------- ROBLOX 深色頂部列 ---------- */
+/* ---------- ROBLOX 戰場暗黑頂部列 ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 12px;
   padding: 10px 16px;
-  background: #232527;
-  color: #ffffff;
-  border-bottom: 4px solid #111315;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #1e2433 0%, #111622 100%);
+  color: #fde68a;
+  border-bottom: 4px solid #f59e0b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 .topbar .title { font-size: 1.25rem; font-weight: 900; flex: 1; letter-spacing: 0.5px; cursor: pointer; }
 .top-right { display: flex; gap: 8px; align-items: center; }
@@ -112,8 +113,8 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
   display: inline-block;
   font-size: 1.25rem; font-weight: 900; margin: 24px 0 12px;
   padding: 6px 14px; border-radius: 10px;
-  background: #232527; color: #fff;
-  border: 3px solid #111315; box-shadow: 0 4px 0 #111315;
+  background: linear-gradient(180deg, #1f293d, #111827); color: #fde68a;
+  border: 3px solid #f59e0b; box-shadow: 0 4px 0 #090d16;
 }
 
 /* ---------- 遊戲上方狀態 ---------- */
@@ -2363,6 +2364,105 @@ rt, rt.zy-rt {
   .shin-say { align-self: center; }
   .shin-opts { grid-template-columns: 1fr; }
   .shin-q-text { font-size: 1.25rem; }
+}
+
+/* ---------- 首頁史詩打怪動畫舞台 ---------- */
+.home-hero-stage {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 18px 16px 20px; margin-bottom: 18px;
+  border-radius: 20px;
+  border: 4px solid #fbbf24;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.28), transparent 48%),
+    radial-gradient(circle at 82% 30%, rgba(239, 68, 68, 0.32), transparent 50%),
+    linear-gradient(180deg, #0b1120 0%, #1d2747 68%, #2d1f46 100%);
+  box-shadow: 0 8px 0 #090d16, 0 0 28px rgba(251, 191, 36, 0.25);
+}
+.home-stage-stars {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(#fde047 1.5px, transparent 2px),
+    radial-gradient(#ffffff 1.2px, transparent 2px),
+    radial-gradient(#38bdf8 1.5px, transparent 2px);
+  background-size: 90px 70px, 65px 55px, 110px 80px;
+  background-position: 10px 10px, 35px 28px, 58px 8px;
+  animation: twinkleSky 2.6s ease-in-out infinite alternate;
+}
+@keyframes twinkleSky {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+.home-ember {
+  position: absolute; bottom: -8px; width: 7px; height: 7px; border-radius: 50%;
+  background: #fbbf24; box-shadow: 0 0 8px #f97316;
+  pointer-events: none;
+  animation: emberFloat 3.6s linear infinite;
+}
+@keyframes emberFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 0.85; }
+  100% { transform: translateY(-160px) translateX(18px) scale(0.4); opacity: 0; }
+}
+.home-squad {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end; gap: -4px; flex-shrink: 0;
+}
+.home-hero-ico {
+  width: 66px; height: 66px;
+  filter: drop-shadow(0 5px 0 rgba(0,0,0,0.45));
+  animation: heroIdle 1.6s ease-in-out infinite alternate;
+}
+.home-hero-ico.h1 { margin-right: -12px; animation-delay: 0s; }
+.home-hero-ico.h2 { margin-right: -12px; transform: translateY(-4px); animation-delay: .3s; }
+.home-hero-ico.h3 { animation-delay: .6s; }
+.home-hero-ico svg { width: 100%; height: 100%; display: block; }
+@keyframes heroIdle {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-9px); }
+}
+.home-center-banner {
+  position: relative; z-index: 2;
+  text-align: center; flex: 1; padding: 0 6px;
+}
+.home-vs-icon {
+  display: inline-block; font-size: 2rem; line-height: 1;
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.9));
+  animation: swordClash 1.4s ease-in-out infinite;
+}
+@keyframes swordClash {
+  0%, 100% { transform: scale(1) rotate(-8deg); }
+  50% { transform: scale(1.22) rotate(8deg); }
+}
+.home-banner-title {
+  font-size: 1.45rem; font-weight: 900; color: #fde047;
+  text-shadow: 0 3px 0 #090d16, 0 0 14px rgba(251, 191, 36, 0.55);
+  margin: 4px 0 2px;
+}
+.home-banner-sub {
+  font-size: 0.88rem; font-weight: 800; color: #e2e8f0;
+  text-shadow: 0 2px 0 #090d16;
+}
+.home-boss-wrap {
+  position: relative; z-index: 2;
+  width: 96px; height: 92px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  animation: bossFloat 2.1s ease-in-out infinite alternate;
+}
+.home-boss-wrap img {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(239, 68, 68, 0.55));
+}
+@keyframes bossFloat {
+  from { transform: translateY(2px) scale(1); }
+  to { transform: translateY(-10px) scale(1.06); }
+}
+@media (max-width: 560px) {
+  .home-hero-stage { flex-direction: column; text-align: center; gap: 8px; padding: 14px 10px; }
+  .home-hero-ico { width: 54px; height: 54px; }
+  .home-boss-wrap { width: 80px; height: 74px; }
+  .home-banner-title { font-size: 1.25rem; }
 }
 
 /* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
