@@ -787,6 +787,9 @@
         ));
       }
 
+      // 2.5 🎰 道具扭蛋機 & 🎒 我的道具背包
+      $root.appendChild(buildGachaSection(player, () => st, (nextSt) => { st = nextSt; }, setToast, render));
+
       // 3. 每日字卡賣場（每天 3 張隨機字卡）
       $root.appendChild(el('div', { class: 'section-title' }, `🛒 今日字卡賣場（${shop.date}・每張 ${prices.shop} `, App.coinIcon(), '）'));
       $root.appendChild(el('div', { class: 'shop-grid' },
@@ -1907,6 +1910,275 @@
     return true;
   }
 
+  /* ---------- 🎰 道具扭蛋機（30 金幣／抽，含 8 種道具＋空扭蛋＋轉蛋＆開蛋動畫） ---------- */
+  const GACHA_PRICE = 30;
+  const GACHA_PITY_MAX = 5;
+  const GACHA_ITEMS = [
+    { id: 'empty',     rarity: 'empty',  weight: 10, icon: '💨', name: '空扭蛋',     short: '差一點點！裡面是空氣～', desc: '咔啦咔啦…裡面是香香的空氣！再接再厲，下次一定中大獎！', color: '#94a3b8' },
+    { id: 'shield',    rarity: 'common', weight: 18, icon: '🛡️', name: '免死金牌',   short: '抵擋 1 次答錯不扣血',   desc: '戰鬥中點擊使用，本局可抵擋 1 次答錯不扣血（仍需看正確答案）。', color: '#0ea5e9' },
+    { id: 'lens',      rarity: 'common', weight: 16, icon: '🔍', name: '提示放大鏡', short: '幫你刪掉 1 個錯誤選項', desc: '選擇題畫面點擊使用，幫你劃掉 1 個錯誤選項（每局限用 1 次）。', color: '#22c55e' },
+    { id: 'hourglass', rarity: 'common', weight: 14, icon: '⏳', name: '沙漏加時器', short: '限時遊戲 +8 秒／放慢', desc: '在限時遊戲點擊使用，立即 +8 秒（賽車／打地鼠會放慢節奏 8 秒）。', color: '#8b5cf6' },
+    { id: 'carrot',    rarity: 'rare',   weight: 10, icon: '⚡', name: '爆氣胡蘿蔔', short: '天竺鼠爆氣＋3 題 2 倍傷', desc: '點擊後天竺鼠立刻狂轉爆氣，接下來 3 題答對都造成 2 倍傷害！', color: '#f97316' },
+    { id: 'magnet',    rarity: 'rare',   weight: 10, icon: '🧲', name: '吸金磁鐵',   short: '過關結算額外 +15 金幣', desc: '戰鬥中啟用後，這場過關結算額外獲得 +15 金幣！', color: '#eab308' },
+    { id: 'heart',     rarity: 'rare',   weight: 10, icon: '❤️', name: '急救愛心果', short: '立刻恢復 3 顆愛心',     desc: '戰鬥中隨時點擊使用，立刻恢復 3 顆愛心！', color: '#ef4444' },
+    { id: 'clover',    rarity: 'legend', weight: 7,  icon: '🍀', name: '黃金四葉草', short: '轉盤 BONUS 機率 +15%',  desc: '啟用後，本局過關的九宮格轉盤，全字卡大獎 BONUS 機率 +15%！', color: '#10b981' },
+    { id: 'ticket',    rarity: 'legend', weight: 5,  icon: '🎟️', name: '島嶼再戰券', short: '已拯救島嶼再拿 1 次轉盤', desc: '在今日已拯救的島嶼過關時使用，可額外再獲得 1 次過關轉盤！', color: '#f59e0b' }
+  ];
+
+  const GACHA_USABLE = GACHA_ITEMS.filter(x => x.id !== 'empty');
+
+  function getItemMeta(id) {
+    return GACHA_ITEMS.find(x => x.id === id) || null;
+  }
+
+  function getItems(player) {
+    if (window.App && App.state && App.state.testMode) {
+      if (!App.state.testItems) App.state.testItems = {};
+      return App.state.testItems;
+    }
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    return (sb._items && typeof sb._items === 'object') ? sb._items : {};
+  }
+
+  function getGachaPity(player) {
+    if (window.App && App.state && App.state.testMode) {
+      return Number(App.state.testGachaPity) || 0;
+    }
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    return Math.max(0, Number(sb._gachaPity) || 0);
+  }
+
+  function addItem(player, itemId, qty = 1) {
+    if (!itemId || itemId === 'empty') return 0;
+    if (window.App && App.state && App.state.testMode) {
+      if (!App.state.testItems) App.state.testItems = {};
+      App.state.testItems[itemId] = (Number(App.state.testItems[itemId]) || 0) + qty;
+      return App.state.testItems[itemId];
+    }
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    if (!st.shopBought._items || typeof st.shopBought._items !== 'object') st.shopBought._items = {};
+    st.shopBought._items[itemId] = (Number(st.shopBought._items[itemId]) || 0) + qty;
+    const meta = getItemMeta(itemId);
+    pushToSheet(player, st, '獲得道具', `${meta ? meta.icon + meta.name : itemId} ×${qty}`);
+    return st.shopBought._items[itemId];
+  }
+
+  function useItem(player, itemId) {
+    if (!itemId) return { ok: false, left: 0 };
+    if (window.App && App.state && App.state.testMode) {
+      if (!App.state.testItems) App.state.testItems = {};
+      const cur = Number(App.state.testItems[itemId]) || 0;
+      if (cur <= 0) return { ok: false, left: 0 };
+      App.state.testItems[itemId] = cur - 1;
+      return { ok: true, left: cur - 1 };
+    }
+    const st = loadLocal(player);
+    const sb = (st && st.shopBought) || {};
+    const items = (sb._items && typeof sb._items === 'object') ? sb._items : {};
+    const cur = Number(items[itemId]) || 0;
+    if (cur <= 0) return { ok: false, left: 0 };
+    items[itemId] = cur - 1;
+    st.shopBought._items = items;
+    const meta = getItemMeta(itemId);
+    pushToSheet(player, st, '使用道具', `${meta ? meta.icon + meta.name : itemId}（剩餘 ${items[itemId]}）`);
+    return { ok: true, left: items[itemId] };
+  }
+
+  function pickWeighted(pool) {
+    const total = pool.reduce((s, x) => s + x.weight, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < pool.length; i++) {
+      r -= pool[i].weight;
+      if (r <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
+  function rollGacha(player) {
+    const isTest = !!(window.App && App.state && App.state.testMode);
+    const st = loadLocal(player);
+    if (!isTest && (Number(st.coins) || 0) < GACHA_PRICE) {
+      return { ok: false, reason: `金幣不夠囉！需要 ${GACHA_PRICE} 金幣才能轉扭蛋～` };
+    }
+    const pity = getGachaPity(player);
+    const hitPity = pity >= GACHA_PITY_MAX - 1;
+    const pool = hitPity
+      ? GACHA_ITEMS.filter(x => x.rarity === 'rare' || x.rarity === 'legend')
+      : GACHA_ITEMS;
+    const picked = pickWeighted(pool);
+    const nextPity = (picked.rarity === 'rare' || picked.rarity === 'legend') ? 0 : (pity + 1);
+
+    if (isTest) {
+      App.state.testGachaPity = nextPity;
+      if (picked.id !== 'empty') {
+        if (!App.state.testItems) App.state.testItems = {};
+        App.state.testItems[picked.id] = (Number(App.state.testItems[picked.id]) || 0) + 1;
+      }
+      return { ok: true, item: picked, isPity: hitPity, pity: nextPity, state: st };
+    }
+
+    st.coins = Math.max(0, (Number(st.coins) || 0) - GACHA_PRICE);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    if (!st.shopBought._items || typeof st.shopBought._items !== 'object') st.shopBought._items = {};
+    if (picked.id !== 'empty') {
+      st.shopBought._items[picked.id] = (Number(st.shopBought._items[picked.id]) || 0) + 1;
+    }
+    st.shopBought._gachaPity = nextPity;
+    pushToSheet(player, st, '扭蛋抽獎',
+      `花費 ${GACHA_PRICE} 金幣 → ${picked.icon} ${picked.name}${hitPity ? '（保底！）' : ''}`);
+    return { ok: true, item: picked, isPity: hitPity, pity: nextPity, state: st };
+  }
+
+  function gachaMachineSvg() {
+    return `<svg viewBox="0 0 180 205" class="gacha-svg" xmlns="http://www.w3.org/2000/svg">
+      <rect x="34" y="100" width="112" height="92" rx="14" fill="#ef4444" stroke="#1b2230" stroke-width="5"/>
+      <rect x="24" y="182" width="132" height="16" rx="8" fill="#b91c1c" stroke="#1b2230" stroke-width="4.5"/>
+      <circle cx="90" cy="64" r="56" fill="#e0f2fe" stroke="#1b2230" stroke-width="5"/>
+      <path d="M52,44 Q64,22 92,24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="6" stroke-linecap="round"/>
+      <g class="gacha-dome-balls">
+        <circle cx="64" cy="78" r="14" fill="#f43f5e" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="92" cy="84" r="14" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="116" cy="76" r="13" fill="#facc15" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="76" cy="58" r="13" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="104" cy="56" r="13" fill="#c084fc" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="90" cy="40" r="11" fill="#fb923c" stroke="#1b2230" stroke-width="3"/>
+      </g>
+      <rect x="58" y="106" width="64" height="36" rx="8" fill="#fffbeb" stroke="#1b2230" stroke-width="4"/>
+      <g class="gacha-crank-group">
+        <circle cx="90" cy="124" r="13" fill="#facc15" stroke="#1b2230" stroke-width="3.5"/>
+        <rect x="75" y="120" width="30" height="8" rx="4" fill="#f59e0b" stroke="#1b2230" stroke-width="2.5"/>
+      </g>
+      <rect x="64" y="150" width="52" height="28" rx="8" fill="#1e293b" stroke="#1b2230" stroke-width="3.5"/>
+      <rect x="70" y="154" width="40" height="12" rx="4" fill="#334155"/>
+    </svg>`;
+  }
+
+  function buildGachaSection(player, getSt, setSt, setToast, rerender) {
+    const { el } = App;
+    const isTest = !!(window.App && App.state && App.state.testMode);
+    const st = getSt();
+    const pity = getGachaPity(player);
+    const inv = getItems(player);
+    const canAfford = isTest || (Number(st.coins) || 0) >= GACHA_PRICE;
+    let busy = false;
+
+    const $machine = el('div', { class: 'gacha-machine', html: gachaMachineSvg() });
+    const $dropSlot = el('div', { class: 'gacha-drop-slot' });
+    const $btn = el('button', {
+      class: 'action-btn ' + (canAfford ? 'c-orange' : ''),
+      disabled: !canAfford
+    }, isTest ? '🧪 免費體驗扭蛋！（測試）' : ['🎰 投幣轉扭蛋（', App.coinIcon(), ` ${GACHA_PRICE}）`]);
+
+    function showOpenCapsuleModal(res) {
+      const item = res.item;
+      const rarLabel = item.rarity === 'legend' ? '🟡 超稀有傳說'
+        : (item.rarity === 'rare' ? '🔵 稀有'
+        : (item.rarity === 'common' ? '⚪ 普通' : '💨 空扭蛋'));
+      let opened = false;
+
+      const $capTop = el('div', { class: `cap-half cap-top r-${item.rarity}` });
+      const $capBot = el('div', { class: `cap-half cap-bot r-${item.rarity}` });
+      const $capsule = el('button', { class: 'gacha-capsule-big', 'aria-label': '點擊打開扭蛋' },
+        $capTop, $capBot, el('div', { class: 'cap-hint' }, '👆 點一下打開扭蛋！'));
+      const $reveal = el('div', { class: 'gacha-reveal', hidden: true },
+        el('div', { class: `gacha-rarity r-${item.rarity}` },
+          res.isPity ? `${rarLabel}・✨ 保底命中！` : rarLabel),
+        el('div', { class: 'gacha-reveal-icon' }, item.icon),
+        el('div', { class: 'gacha-reveal-name' }, item.name),
+        el('div', { class: 'gacha-reveal-desc' }, item.desc),
+        el('button', {
+          class: 'action-btn c-green',
+          style: 'margin-top:14px;width:100%',
+          onclick: () => { backdrop.remove(); rerender(); }
+        }, item.id === 'empty' ? '😅 好吧，下次加油！' : '🎉 收進道具背包！')
+      );
+
+      const backdrop = el('div', { class: 'modal-backdrop' },
+        el('div', { class: 'modal-box gacha-modal', onclick: (e) => e.stopPropagation() },
+          el('div', { class: 'gacha-modal-title' }, '🎁 扭蛋掉出來啦！'),
+          $capsule,
+          $reveal
+        )
+      );
+
+      $capsule.addEventListener('click', () => {
+        if (opened) return;
+        opened = true;
+        $capsule.classList.add('opening');
+        if (item.rarity === 'empty') {
+          App.sfx('wrong');
+        } else {
+          App.sfx(item.rarity === 'legend' ? 'fever' : 'win');
+          App.confetti(item.rarity === 'legend' ? 140 : (item.rarity === 'rare' ? 80 : 40));
+        }
+        setTimeout(() => {
+          $capsule.hidden = true;
+          $reveal.hidden = false;
+        }, 520);
+      });
+
+      document.body.appendChild(backdrop);
+    }
+
+    $btn.addEventListener('click', () => {
+      if (busy) return;
+      const res = rollGacha(player);
+      if (!res.ok) {
+        setToast(res.reason, 'bad');
+        return;
+      }
+      busy = true;
+      $btn.disabled = true;
+      setSt(res.state);
+      App.sfx('flip');
+      $machine.classList.add('spinning');
+      $dropSlot.innerHTML = '';
+
+      // 轉出蛋動畫（先搖晃轉把手 → 扭蛋彈出滾落 → 跳出開蛋視窗）
+      setTimeout(() => {
+        $machine.classList.remove('spinning');
+        const $ball = el('div', { class: `gacha-rolled-ball r-${res.item.rarity}` });
+        $dropSlot.appendChild($ball);
+        App.sfx('good');
+        setTimeout(() => {
+          busy = false;
+          showOpenCapsuleModal(res);
+        }, 680);
+      }, 950);
+    });
+
+    const $bag = el('div', { class: 'gacha-bag-grid' },
+      GACHA_USABLE.map(it => {
+        const cnt = Number(inv[it.id]) || 0;
+        return el('div', { class: `bag-item r-${it.rarity}` + (cnt > 0 ? ' owned' : ' empty') },
+          el('div', { class: 'bag-icon' }, it.icon),
+          el('div', { class: 'bag-name' }, it.name),
+          el('div', { class: 'bag-short' }, it.short),
+          el('div', { class: 'bag-qty' }, `×${cnt}`)
+        );
+      })
+    );
+
+    return el('div', { class: 'gacha-section' },
+      el('div', { class: 'section-title' }, '🎰 道具扭蛋機（每抽 ', App.coinIcon(), ` ${GACHA_PRICE}・含 8 種道具＋空扭蛋）`),
+      el('div', { class: 'gacha-card' },
+        el('div', { class: 'gacha-left' }, $machine, $dropSlot),
+        el('div', { class: 'gacha-right' },
+          el('div', { class: 'gacha-pity' },
+            `✨ 保底進度：${pity} / ${GACHA_PITY_MAX}（第 ${GACHA_PITY_MAX} 抽必出 🔵稀有以上！）`),
+          el('div', { class: 'gacha-rates' },
+            '⚪ 普通 48% ｜ 🔵 稀有 30% ｜ 🟡 傳說 12% ｜ 💨 空扭蛋 10%'),
+          $btn
+        )
+      ),
+      el('div', { class: 'section-title', style: 'margin-top:12px' }, '🎒 我的道具背包（進入遊戲打怪時可使用！）'),
+      $bag
+    );
+  }
+
   function claimDailyChest(player, availableGames) {
     const qs = getDailyQuests(player, availableGames);
     if (!qs.allDone || qs.claimed) return false;
@@ -1952,6 +2224,14 @@
     recordDailyProgress,
     claimRescue3Bonus,
     claimDailyChest,
+    GACHA_PRICE,
+    GACHA_ITEMS,
+    getItemMeta,
+    getItems,
+    addItem,
+    useItem,
+    getGachaPity,
+    rollGacha,
     showDex,
     getApiUrl,
     setApiUrl,

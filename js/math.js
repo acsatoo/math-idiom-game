@@ -94,6 +94,26 @@
     App.setScreen([el('div', { class: 'hud' }, $time, $score), $bar, battle.el, $card, $opts, $fb],
       { title: `${App.levelTitle()}｜計時算式挑戰` });
 
+    if (battle.setHourglassFn) {
+      battle.setHourglassFn((sec) => {
+        left += sec;
+        $time.textContent = `⏱️ ${left} 秒`;
+        $barFill.style.width = Math.min(100, (left / TOTAL) * 100) + '%';
+        $bar.classList.toggle('low', left <= 10);
+      });
+    }
+    if (battle.setOptionHintFn) {
+      battle.setOptionHintFn(() => {
+        const wrongs = [...$opts.children].filter(b => !b.disabled && current && b.textContent !== String(current.answer));
+        if (wrongs.length === 0) return false;
+        const pick = wrongs[Math.floor(Math.random() * wrongs.length)];
+        pick.disabled = true;
+        pick.style.opacity = '0.28';
+        pick.style.textDecoration = 'line-through';
+        return true;
+      });
+    }
+
     function next() {
       if (ended) return;
       locked = false;
@@ -4087,6 +4107,9 @@
     let roadDist = 0;
     let speed = level === 'k' ? 0.187 : (level === 'g12' ? 0.221 : 0.264); // 速度再降 15%
     let slowStartTimer = (battle.partner && battle.partner() && battle.partner().timeBonus > 0) ? 5.0 : 0;
+    if (battle.setHourglassFn) {
+      battle.setHourglassFn((sec) => { slowStartTimer += sec; });
+    }
     let turboTimer = 0;
     let crashTimer = 0;
     let streak = 0;

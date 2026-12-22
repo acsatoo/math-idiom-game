@@ -806,6 +806,14 @@
     // 怪獸夥伴出戰小技能（容錯緩衝／收益放大）
     const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(currentPlayer()) : null;
     let shieldLeft = activePartner ? activePartner.shieldCharges : 0;
+    let doubleDmgLeft = 0; // ⚡ 爆氣胡蘿蔔：接下來 3 題 2 倍傷害
+    let itemMagnet = false; // 🧲 吸金磁鐵：過關 +15 金幣
+    let itemClover = false; // 🍀 黃金四葉草：轉盤 BONUS +15%
+    let itemHourglassUsed = false;
+    let itemLensUsed = false;
+    let optionHintFn = null;
+    let hourglassFn = null;
+    state.battleItemBuffs = { magnet: false, clover: false, hourglass: false };
     let $partnerStatus = null;
     let $partnerChip = null;
     if (activePartner) {
@@ -900,6 +908,106 @@
     for (let i = 0; i < cap; i++) stepNodes.push(el('div', { class: 'obby-step' }));
     const $track = endlessBoss ? null : el('div', { class: 'obby-track' }, stepNodes);
 
+    // 🎒 戰鬥道具列（玩家背包有道具時才顯示，一鍵啟用）
+    const BATTLE_ITEM_IDS = ['shield', 'lens', 'hourglass', 'carrot', 'magnet', 'heart', 'clover'];
+    const $itemBar = el('div', { class: 'battle-items-bar' });
+    function renderItemBar() {
+      $itemBar.innerHTML = '';
+      if (!window.Rewards || !Rewards.getItems || !Rewards.getItemMeta) return;
+      const inv = Rewards.getItems(currentPlayer());
+      let shown = 0;
+      BATTLE_ITEM_IDS.forEach(id => {
+        const cnt = Number(inv[id]) || 0;
+        if (cnt <= 0) return;
+        const meta = Rewards.getItemMeta(id);
+        if (!meta) return;
+        shown++;
+        const armed = (id === 'magnet' && itemMagnet)
+          || (id === 'clover' && itemClover)
+          || (id === 'hourglass' && itemHourglassUsed)
+          || (id === 'lens' && itemLensUsed);
+        const $b = el('button', {
+          type: 'button',
+          class: `battle-item-btn r-${meta.rarity}` + (armed ? ' armed' : ''),
+          disabled: armed,
+          title: meta.desc,
+          onclick: () => activateItem(id, meta)
+        },
+          el('span', { class: 'bi-icon' }, meta.icon),
+          el('span', { class: 'bi-cnt' }, armed ? '已啟用' : `×${cnt}`)
+        );
+        $itemBar.appendChild($b);
+      });
+      $itemBar.hidden = shown === 0;
+    }
+
+    function activateItem(id, meta) {
+      if (!window.Rewards || !Rewards.useItem) return;
+      if (id === 'heart' && heroHp >= hMax) {
+        showFx('❤️ 血量已經滿囉！', 'shield-block');
+        return;
+      }
+      if (id === 'lens') {
+        if (itemLensUsed) return;
+        let eliminated = false;
+        if (typeof optionHintFn === 'function') {
+          eliminated = !!optionHintFn();
+        }
+        if (!eliminated) {
+          showFx('🔍 這題不適用放大鏡喔（未扣除）', 'shield-block');
+          return;
+        }
+        Rewards.useItem(currentPlayer(), id);
+        itemLensUsed = true;
+        showFx('🔍 放大鏡刪掉 1 個錯選項！', 'shield-block');
+        sfx('good');
+        renderItemBar();
+        return;
+      }
+      if (id === 'hourglass') {
+        if (itemHourglassUsed) return;
+        Rewards.useItem(currentPlayer(), id);
+        itemHourglassUsed = true;
+        state.battleItemBuffs.hourglass = true;
+        if (typeof hourglassFn === 'function') hourglassFn(8);
+        showFx('⏳ 沙漏啟動！+8 秒／放慢！', 'shield-block');
+        sfx('good');
+        renderItemBar();
+        return;
+      }
+      const res = Rewards.useItem(currentPlayer(), id);
+      if (!res.ok) return;
+      if (id === 'shield') {
+        shieldLeft++;
+        showFx('🛡️ 免死金牌已啟動！', 'shield-block');
+        sfx('good');
+      } else if (id === 'carrot') {
+        doubleDmgLeft += 3;
+        if (showPig && gpLevel < 4) setPigLevel(4);
+        showFx('⚡ 爆氣胡蘿蔔！3 題雙倍傷害！', 'crit');
+        sfx('fever');
+      } else if (id === 'magnet') {
+        itemMagnet = true;
+        state.battleItemBuffs.magnet = true;
+        showFx('🧲 吸金磁鐵已啟動！過關 +15', 'shield-block');
+        sfx('good');
+      } else if (id === 'heart') {
+        const healed = Math.min(3, hMax - heroHp);
+        heroHp = Math.min(hMax, heroHp + 3);
+        showFx(`❤️ 急救愛心果！+${healed} 愛心`, 'slash');
+        spawnParticles('hero', ['#fb7185', '#f43f5e', '#fde047', '#ffffff'], 12);
+        sfx('good');
+        sync();
+      } else if (id === 'clover') {
+        itemClover = true;
+        state.battleItemBuffs.clover = true;
+        showFx('🍀 四葉草啟動！BONUS +15%', 'shield-block');
+        sfx('good');
+      }
+      renderItemBar();
+    }
+    renderItemBar();
+
     const $stage = el('div', { class: 'battle-stage' },
       $bg,
       $vignette,
@@ -907,7 +1015,8 @@
       showPig ? null : $combo,
       el('div', { class: 'battle-bars' }, $heroBox, el('div', { class: 'battle-vs' }, 'VS'), $bossBox),
       $field,
-      $track
+      $track,
+      $itemBar
     );
 
     function renderBg(tier) {
@@ -1047,26 +1156,30 @@
       combo++;
       const isCrit = combo >= 3;
       const isPartnerCombo = !!(activePartner && activePartner.comboBonus && combo > 0 && combo % 3 === 0);
-      const dmg = isPartnerCombo ? 2 : 1;
+      const isCarrot = doubleDmgLeft > 0;
+      if (isCarrot) doubleDmgLeft--;
+      const dmg = (isPartnerCombo ? 2 : 1) * (isCarrot ? 2 : 1);
       bossHp = Math.max(0, bossHp - dmg);
-      if (isPartnerCombo && showPig && gpLevel < 4) {
+      if ((isPartnerCombo || isCarrot) && showPig && gpLevel < 4) {
         setPigLevel(4); // 爆氣模式：天竺鼠直接進入狂轉爆氣！
       }
       flash($hero, 'attack');
       flash($boss, 'hurt');
-      spawnSlash(isCrit || isPartnerCombo);
+      spawnSlash(isCrit || isPartnerCombo || isCarrot);
       spawnParticles('boss',
-        isPartnerCombo ? ['#ef4444', '#f97316', '#fde047', '#ffffff']
+        (isPartnerCombo || isCarrot) ? ['#ef4444', '#f97316', '#fde047', '#ffffff']
           : (isCrit ? ['#ffe066', '#ff9100', '#ffffff', '#6ee7ff'] : ['#6ee7ff', '#ffe066', '#ffffff', m.color]),
-        isPartnerCombo ? 18 : (isCrit ? 14 : 9));
-      shakeStage(isPartnerCombo ? 'shake-lg' : 'shake-sm');
+        (isPartnerCombo || isCarrot) ? 18 : (isCrit ? 14 : 9));
+      shakeStage((isPartnerCombo || isCarrot) ? 'shake-lg' : 'shake-sm');
       showFx(
-        isPartnerCombo
-          ? (isEn ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
-          : (isCrit
-            ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
-            : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1')),
-        (isPartnerCombo || isCrit) ? 'crit' : 'slash'
+        isCarrot
+          ? (isEn ? `⚡ CARROT x2! -${dmg}` : `⚡ 爆氣胡蘿蔔雙倍！-${dmg}`)
+          : (isPartnerCombo
+            ? (isEn ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
+            : (isCrit
+              ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
+              : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'))),
+        (isCarrot || isPartnerCombo || isCrit) ? 'crit' : 'slash'
       );
       if (bossHp === 0) {
         slain++;
@@ -1123,6 +1236,8 @@
     sync();
     return {
       el: $stage, hitBoss, hitHero, boostPig,
+      setOptionHintFn: (fn) => { optionHintFn = fn; },
+      setHourglassFn: (fn) => { hourglassFn = fn; },
       setStep: () => {},
       monster: () => m,
       partner: () => activePartner,
@@ -1797,8 +1912,9 @@
 
     const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(player) : null;
     const luckBonus = activePartner ? (activePartner.luckBonus || 0) : 0;
+    const cloverBonus = (state.battleItemBuffs && state.battleItemBuffs.clover) ? 15 : 0;
     const baseFever = (window.Rewards && Rewards.getAdminConfig) ? Rewards.getAdminConfig().feverChance : 15;
-    const feverChance = Math.min(100, baseFever + luckBonus);
+    const feverChance = Math.min(100, baseFever + luckBonus + cloverBonus);
     const isFever = perfect && (Math.random() * 100 < feverChance);
 
     const slots = window.Rewards
@@ -1955,11 +2071,12 @@
 
     updateLabels();
 
+    const totalBonusPct = luckBonus + cloverBonus;
     return el('div', { class: 'wheel-area' },
       el('div', { class: 'wheel-box' + (isFever ? ' fever-mode' : '') },
         isFever ? el('div', { class: 'fever-banner' }, '🌟⚡ 超級大爆發 BONUS！全 9 格都是大獎字卡！⚡🌟') : null,
         el('div', { class: 'wheel-head' },
-          el('span', null, (isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤') + (luckBonus > 0 ? `（🍀 +${luckBonus}%）` : '')),
+          el('span', null, (isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤') + (totalBonusPct > 0 ? `（🍀 +${totalBonusPct}%）` : '')),
           $spinsBadge
         ),
         el('div', { class: 'wheel-grid' }, cellNodes),
@@ -2171,16 +2288,42 @@
           `🗺️ 「${islName}」拯救進度：今日 ${dp.islandCount} / ${dp.islandTarget} 款遊戲`);
       }
     }
-    // 獲勝時若裝備招財系夥伴，結算額外加贈金幣
+    // 獲勝時若裝備招財系夥伴或吸金磁鐵道具，結算額外加贈金幣
     let partnerCoinNotice = null;
     const activePartner = (window.Rewards && Rewards.getActivePartner) ? Rewards.getActivePartner(currentPlayer()) : null;
-    if (won && activePartner && activePartner.coinBonus > 0 && window.Rewards && Rewards.addCoins) {
+    const magnetBonus = (won && state.battleItemBuffs && state.battleItemBuffs.magnet) ? 15 : 0;
+    const pBonus = (won && activePartner && activePartner.coinBonus > 0) ? activePartner.coinBonus : 0;
+    const totalBonusCoins = pBonus + magnetBonus;
+    if (won && totalBonusCoins > 0 && window.Rewards && Rewards.addCoins) {
       if (!state.testMode) {
-        Rewards.addCoins(currentPlayer(), activePartner.coinBonus, `${activePartner.monster.zh} 招財加成`);
+        Rewards.addCoins(currentPlayer(), totalBonusCoins, `${pBonus ? activePartner.monster.zh + ' 招財' : ''}${pBonus && magnetBonus ? '＋' : ''}${magnetBonus ? '吸金磁鐵' : ''}`);
       }
       partnerCoinNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:#fef3c7;border-color:#f59e0b;color:#92400e' },
-        `💰 夥伴「${activePartner.monster.zh}」招財加成！額外獲得 +${activePartner.coinBonus} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
+        `💰 ${pBonus ? `夥伴「${activePartner.monster.zh}」+${pBonus}` : ''}${pBonus && magnetBonus ? ' ＋ ' : ''}${magnetBonus ? `🧲 吸金磁鐵 +${magnetBonus}` : ''}＝額外獲得 +${totalBonusCoins} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
     }
+    const usedTicketHost = el('div', { class: 'wheel-area' });
+    const ticketCount = (window.Rewards && Rewards.getItems) ? (Number(Rewards.getItems(currentPlayer()).ticket) || 0) : 0;
+    const $rescuedBlock = (won && islandAlreadyRescued)
+      ? el('div', { class: 'island-rescued-block' },
+          el('div', { style: 'font-size:2.2rem;margin-bottom:6px' }, '🏝️✅'),
+          el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, '此島今日已拯救完成！'),
+          el('div', { style: 'font-size:0.9rem;color:#475569;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
+          ticketCount > 0 ? el('button', {
+            class: 'action-btn c-orange',
+            style: 'margin-bottom:8px;width:100%',
+            onclick: () => {
+              const r = Rewards.useItem(currentPlayer(), 'ticket');
+              if (!r.ok) return;
+              sfx('fever');
+              confetti(60);
+              usedTicketHost.innerHTML = '';
+              usedTicketHost.appendChild(buildChest(tier, monsterName, perfect));
+            }
+          }, `🎟️ 使用「島嶼再戰券」解鎖轉盤（剩 ${ticketCount} 張）`) : null,
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🗺️ 回到世界地圖')
+        )
+      : null;
+    if ($rescuedBlock) usedTicketHost.appendChild($rescuedBlock);
     if (state.testMode) {
       dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#ecfdf5;border-color:#16a34a;color:#065f46' },
         '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
@@ -2212,16 +2355,7 @@
         dexNotice,
         partnerCoinNotice,
         islandNotice,
-        (won && !islandAlreadyRescued) ? buildChest(tier, monsterName, perfect) : (won && islandAlreadyRescued
-          ? el('div', { class: 'wheel-area' },
-              el('div', { class: 'island-rescued-block' },
-                el('div', { style: 'font-size:2.2rem;margin-bottom:6px' }, '🏝️✅'),
-                el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, '此島今日已拯救完成！'),
-                el('div', { style: 'font-size:0.9rem;color:#475569;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
-                el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🗺️ 回到世界地圖')
-              )
-            )
-          : null),
+        (won && !islandAlreadyRescued) ? buildChest(tier, monsterName, perfect) : (won && islandAlreadyRescued ? usedTicketHost : null),
         extra,
         el('div', { class: 'btn-row' },
           el('button', { class: 'action-btn c-orange', onclick: safeRetry }, retryLabel),
