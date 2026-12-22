@@ -322,6 +322,7 @@
     let slotEls = [];
     let dragState = null;
     let previewEl = null;
+    let nextTimer = null;
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -583,12 +584,9 @@
 
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
-          el('div', { class: 'typo-result-head' }, '🎉 喀嚓！你親手拼出目標形狀囉！'),
-          el('button', {
-            class: isWin ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
-            onclick: () => (isWin ? finish() : spawnRound())
-          }, isWin ? '🏆 看結算' : '下一題 ➡️')
+          el('div', { class: 'typo-result-head' }, '🎉 喀嚓！你親手拼出目標形狀囉！')
         ));
+        nextTimer = setTimeout(() => (isWin ? finish() : spawnRound()), 1200);
       }
     }
 
@@ -675,7 +673,7 @@
     ], { title: `${App.levelTitle()}｜幾何拼圖挑戰` });
 
     spawnRound();
-    App.onCleanup(cleanupDrag);
+    App.onCleanup(() => { clearTimeout(nextTimer); cleanupDrag(); });
   }
 
   /* ==================== 2. 調色盤掉落挑戰 ==================== */
