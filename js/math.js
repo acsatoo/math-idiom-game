@@ -1648,7 +1648,19 @@
     let spawnAcc = 0, missCorrectStreak = 0, muzzleUntil = 0, shakeUntil = 0, lastShotAt = 0;
     let rafId = null, lastTime = 0, endTimer = null;
 
-    // ROBLOX 射手人偶
+    // 草帽一夥 7 位角色：每次開局隨機選定 1 位！
+    const STRAW_HATS = [
+      { id: 'luffy',   name: '魯夫',   skill: '橡膠拳頭', icon: '👒' },
+      { id: 'sanji',   name: '香吉士', skill: '烈焰腳踢', icon: '🦵' },
+      { id: 'zoro',    name: '索隆',   skill: '三刀劍氣', icon: '⚔️' },
+      { id: 'usopp',   name: '騙人布', skill: '彈弓星彈', icon: '🎯' },
+      { id: 'franky',  name: '佛朗基', skill: '鐵鍊飛拳', icon: '🤖' },
+      { id: 'nami',    name: '那美',   skill: '龍捲風',   icon: '🌪️' },
+      { id: 'chopper', name: '喬巴',   skill: '丟帽子',   icon: '🎩' }
+    ];
+    const hero = STRAW_HATS[rand(0, STRAW_HATS.length - 1)];
+
+    // 角色位置
     const player = { x: W / 2, y: GROUND_Y - 34, w: 68, h: 56 };
     const keys = { left: false, right: false };
     let pointerActive = false;
@@ -1666,9 +1678,9 @@
 
     const $targetNum = el('span', { class: 'catch-target-num' }, '10');
     const $targetBar = el('div', { class: 'catch-target-bar' },
-      el('span', { class: 'catch-target-label' }, '🎯 射擊答案等於'),
+      el('span', { class: 'catch-target-label' }, `${hero.icon} ${hero.name}（${hero.skill}）打答案等於`),
       $targetNum,
-      el('span', { class: 'catch-target-label' }, '的糖果算式！')
+      el('span', { class: 'catch-target-label' }, '的算式！')
     );
 
     const canvas = el('canvas', { class: 'catch-canvas', width: W, height: H });
@@ -1962,78 +1974,135 @@
         ctx.restore();
       });
 
-      // 橡膠橡膠——帶弧度的極速伸長拳頭！
+      // 7 位草帽一夥的專屬招式飛行物！
       bullets.forEach(b => {
         ctx.save();
-        const sx = player.x + 22, sy = player.y + 6;
-        const ex = b.x, ey = b.y + 8;
-        const dist = Math.hypot(ex - sx, ey - sy);
-        // 動態弧度：飛行越長弧線越明顯，快到頂端時帶一點甩鞭感
-        const cDir = b.curveDir || 1;
-        const amp = (b.curveAmp || 52) * Math.min(1, dist / 140) * (0.7 + 0.3 * Math.sin(now / 45));
-        const ctrlX = (sx + ex) / 2 + cDir * amp;
-        const ctrlY = (sy + ey) / 2;
+        if (hero.id === 'luffy' || hero.id === 'franky') {
+          const isFranky = hero.id === 'franky';
+          const sx = player.x + 22, sy = player.y + 6;
+          const ex = b.x, ey = b.y + 8;
+          const dist = Math.hypot(ex - sx, ey - sy);
+          const cDir = b.curveDir || 1;
+          const amp = (b.curveAmp || 52) * Math.min(1, dist / 140) * (0.7 + 0.3 * Math.sin(now / 45));
+          const ctrlX = (sx + ex) / 2 + cDir * amp;
+          const ctrlY = (sy + ey) / 2;
 
-        // 橡膠手臂外框
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#1b2230';
-        ctx.lineWidth = 15;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
-        ctx.stroke();
+          ctx.lineCap = 'round';
+          if (isFranky) {
+            // 佛朗基鐵鍊飛拳！
+            ctx.setLineDash([8, 6]);
+            ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 10;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey); ctx.stroke();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey); ctx.stroke();
+            ctx.setLineDash([]);
+          } else {
+            // 魯夫橡膠手臂
+            ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 15;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey); ctx.stroke();
+            ctx.strokeStyle = '#f5cba7'; ctx.lineWidth = 9.5;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ctrlX - cDir * 2, ctrlY, ex, ey); ctx.stroke();
+          }
 
-        // 橡膠手臂膚色主體
-        ctx.strokeStyle = '#f5cba7';
-        ctx.lineWidth = 9.5;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
-        ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(b.x - 18, b.y + 16); ctx.lineTo(b.x - 22, b.y + 44);
+          ctx.moveTo(b.x + 18, b.y + 12); ctx.lineTo(b.x + 22, b.y + 40);
+          ctx.stroke();
 
-        // 手臂高光線
-        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.quadraticCurveTo(ctrlX - cDir * 2, ctrlY, ex, ey);
-        ctx.stroke();
-
-        // 衝刺白色風切線
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(b.x - 18, b.y + 16); ctx.lineTo(b.x - 22, b.y + 44);
-        ctx.moveTo(b.x + 18, b.y + 12); ctx.lineTo(b.x + 22, b.y + 40);
-        ctx.stroke();
-
-        // 依切線方向微微旋轉拳頭，出拳更有動感！
-        const ang = Math.atan2(ey - ctrlY, ex - ctrlX) + Math.PI / 2;
-        ctx.translate(b.x, b.y);
-        ctx.rotate(ang * 0.45);
-
-        // 超大緊握拳頭（朝上出拳！）
-        roundRect(-16, -17, 32, 27, 9);
-        ctx.fillStyle = '#f5cba7';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#1b2230';
-        ctx.stroke();
-        // 指節線條
-        ctx.beginPath();
-        ctx.moveTo(-7, -15); ctx.lineTo(-7, -2);
-        ctx.moveTo(0, -16); ctx.lineTo(0, -1);
-        ctx.moveTo(7, -15); ctx.lineTo(7, -2);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#b9774d';
-        ctx.stroke();
-        // 拇指
-        roundRect(-19, -2, 14, 9, 4);
-        ctx.fillStyle = '#f5cba7';
-        ctx.fill();
-        ctx.lineWidth = 2.4;
-        ctx.strokeStyle = '#1b2230';
-        ctx.stroke();
+          const ang = Math.atan2(ey - ctrlY, ex - ctrlX) + Math.PI / 2;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(ang * 0.45);
+          const fistColor = isFranky ? '#38bdf8' : '#f5cba7';
+          const fistW = isFranky ? 38 : 32;
+          roundRect(-fistW / 2, -17, fistW, 28, 8);
+          ctx.fillStyle = fistColor; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          if (isFranky) {
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-10, -10, 20, 6);
+          }
+          ctx.beginPath();
+          ctx.moveTo(-7, -15); ctx.lineTo(-7, -2);
+          ctx.moveTo(0, -16); ctx.lineTo(0, -1);
+          ctx.moveTo(7, -15); ctx.lineTo(7, -2);
+          ctx.lineWidth = 2; ctx.strokeStyle = isFranky ? '#0369a1' : '#b9774d'; ctx.stroke();
+          roundRect(-fistW / 2 - 4, -2, 13, 9, 4);
+          ctx.fillStyle = fistColor; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        } else if (hero.id === 'sanji') {
+          // 香吉士：惡魔風腳（烈焰旋轉皮鞋飛踢！）
+          ctx.translate(b.x, b.y);
+          // 火焰尾跡
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.moveTo(-16, 12); ctx.lineTo(0, 48 + Math.sin(now / 30) * 6); ctx.lineTo(16, 12); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.moveTo(-9, 10); ctx.lineTo(0, 34); ctx.lineTo(9, 10); ctx.closePath(); ctx.fill();
+          ctx.rotate(Math.sin(now / 50) * 0.25);
+          // 黑西裝褲管＋亮黑皮鞋
+          roundRect(-10, -2, 20, 22, 5);
+          ctx.fillStyle = '#1e293b'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          roundRect(-16, -18, 34, 18, 7);
+          ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.4)';
+          ctx.fillRect(-10, -14, 16, 4);
+        } else if (hero.id === 'zoro') {
+          // 索隆：三刀流翡翠劍氣！
+          ctx.translate(b.x, b.y);
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(0, 14, 34, Math.PI * 1.18, Math.PI * 1.82); ctx.stroke();
+          ctx.strokeStyle = '#6ee7b7'; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.arc(0, 14, 34, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 14, 35, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke();
+          // 雙側風痕
+          ctx.strokeStyle = 'rgba(110,231,183,0.75)'; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(-24, 6); ctx.lineTo(-28, 30);
+          ctx.moveTo(24, 6); ctx.lineTo(28, 30);
+          ctx.stroke();
+        } else if (hero.id === 'usopp') {
+          // 騙人布：彈弓必殺火藥星！
+          ctx.translate(b.x, b.y);
+          ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(0, 38); ctx.stroke();
+          ctx.rotate(now / 90);
+          ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
+          drawStar(0, 0, 18); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+        } else if (hero.id === 'nami') {
+          // 那美：天候棒龍捲風！
+          ctx.translate(b.x, b.y);
+          const sw = Math.sin(now / 45) * 4;
+          const bands = [
+            { y: -16, w: 30, c: '#0ea5e9' },
+            { y: -6,  w: 24, c: '#38bdf8' },
+            { y: 4,   w: 18, c: '#7dd3fc' },
+            { y: 14,  w: 12, c: '#bae6fd' },
+            { y: 23,  w: 7,  c: '#e0f2fe' }
+          ];
+          bands.forEach((bd, idx) => {
+            const ox = (idx % 2 === 0 ? 1 : -1) * sw;
+            ctx.fillStyle = bd.c; ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(ox, bd.y, bd.w, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+        } else {
+          // 喬巴：粉紅 X 大帽子迴旋飛擲！
+          ctx.translate(b.x, b.y);
+          ctx.rotate(now / 75);
+          ctx.fillStyle = '#f472b6'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.ellipse(0, 4, 24, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          roundRect(-15, -14, 30, 19, 8);
+          ctx.fill(); ctx.stroke();
+          // 招牌白色 X
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-6, -10); ctx.lineTo(6, 0);
+          ctx.moveTo(6, -10); ctx.lineTo(-6, 0);
+          ctx.stroke();
+        }
         ctx.restore();
       });
 
@@ -2099,9 +2168,8 @@
         ctx.restore();
       });
 
-      // 畫草帽小子魯夫！
+      // 畫本場隨機選定的草帽一夥角色！
       const cx = player.x, cy = player.y;
-      // 淡淡的垂直瞄準虛線，出拳超直覺！
       ctx.save();
       ctx.setLineDash([7, 7]);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
@@ -2112,103 +2180,159 @@
       ctx.stroke();
       ctx.restore();
 
-      // 藍色牛仔短褲與雙腳涼鞋
-      roundRect(cx - 17, cy + 28, 14, 12, 3);
-      ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
-      roundRect(cx + 3, cy + 28, 14, 12, 3);
-      ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.stroke();
-      // 小腿與草鞋
-      ctx.fillStyle = '#f5cba7';
-      ctx.fillRect(cx - 14, cy + 39, 9, 6);
-      ctx.fillRect(cx + 5, cy + 39, 9, 6);
-      ctx.fillStyle = '#b45309';
-      ctx.fillRect(cx - 15, cy + 44, 11, 3.5);
-      ctx.fillRect(cx + 4, cy + 44, 11, 3.5);
+      const drawSimpleHead = (skin) => {
+        roundRect(cx - 15, cy - 17, 30, 23, 6);
+        ctx.fillStyle = skin; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+      };
+      const drawEyesSmile = () => {
+        ctx.fillStyle = '#1b2230';
+        ctx.beginPath(); ctx.arc(cx - 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy - 1, 5, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+      };
 
-      // 黃色腰帶
-      roundRect(cx - 19, cy + 24, 38, 7, 3);
-      ctx.fillStyle = '#facc15'; ctx.fill(); ctx.stroke();
-
-      // 胸口膚色＋X 型傷疤
-      roundRect(cx - 18, cy + 4, 36, 22, 4);
-      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(cx - 5, cy + 11); ctx.lineTo(cx + 5, cy + 20);
-      ctx.moveTo(cx + 5, cy + 11); ctx.lineTo(cx - 5, cy + 20);
-      ctx.stroke();
-
-      // 經典紅色開襟背心＋黃色鈕扣
-      ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
-      roundRect(cx - 20, cy + 4, 12, 22, 3);
-      ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
-      roundRect(cx + 8, cy + 4, 12, 22, 3);
-      ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.arc(cx - 11, cy + 12, 2.2, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx - 11, cy + 20, 2.2, 0, Math.PI * 2); ctx.fill();
-
-      // 左手
-      roundRect(cx - 29, cy + 6, 9, 20, 4);
-      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.lineWidth = 2.8; ctx.stroke();
-
-      // 右手預備出拳（若正有拳頭飛出就不重複畫短手）
-      if (bullets.length === 0) {
-        roundRect(cx + 18, cy - 8, 10, 24, 4);
+      if (hero.id === 'luffy') {
+        roundRect(cx - 17, cy + 28, 14, 12, 3);
+        ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 14, 12, 3);
+        ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f5cba7'; ctx.fillRect(cx - 14, cy + 39, 9, 6); ctx.fillRect(cx + 5, cy + 39, 9, 6);
+        ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 15, cy + 44, 11, 3.5); ctx.fillRect(cx + 4, cy + 44, 11, 3.5);
+        roundRect(cx - 19, cy + 24, 38, 7, 3); ctx.fillStyle = '#facc15'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 18, cy + 4, 36, 22, 4); ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(cx - 5, cy + 11); ctx.lineTo(cx + 5, cy + 20); ctx.moveTo(cx + 5, cy + 11); ctx.lineTo(cx - 5, cy + 20); ctx.stroke();
+        ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
+        roundRect(cx - 20, cy + 4, 12, 22, 3); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 8, cy + 4, 12, 22, 3); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(cx - 11, cy + 12, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx - 11, cy + 20, 2.2, 0, Math.PI * 2); ctx.fill();
+        roundRect(cx - 29, cy + 6, 9, 20, 4); ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 18, bullets.length === 0 ? cy - 8 : cy + 2, 10, bullets.length === 0 ? 24 : 14, 4);
         ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
-        roundRect(cx + 15, cy - 19, 16, 14, 5);
-        ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+        drawSimpleHead('#f5cba7');
+        ctx.fillStyle = '#1b1e24';
+        ctx.beginPath(); ctx.moveTo(cx - 16, cy - 11); ctx.lineTo(cx - 12, cy - 4); ctx.lineTo(cx - 7, cy - 11);
+        ctx.lineTo(cx - 2, cy - 5); ctx.lineTo(cx + 4, cy - 11); ctx.lineTo(cx + 9, cy - 5);
+        ctx.lineTo(cx + 15, cy - 11); ctx.lineTo(cx + 15, cy - 17); ctx.lineTo(cx - 15, cy - 17); ctx.closePath(); ctx.fill();
+        drawEyesSmile();
+        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(cx - 9, cy + 0.5); ctx.lineTo(cx - 4, cy + 0.5); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.ellipse(cx, cy - 16, 28, 7.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy - 16, 16, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(cx - 15.5, cy - 21, 31, 5.5); ctx.strokeRect(cx - 15.5, cy - 21, 31, 5.5);
+      } else if (hero.id === 'sanji') {
+        // 香吉士：黑西裝＋金髮斜瀏海
+        roundRect(cx - 16, cy + 28, 13, 18, 3); ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 13, 18, 3); ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 19, cy + 4, 38, 25, 4); ctx.fillStyle = '#1e293b'; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(cx - 7, cy + 4); ctx.lineTo(cx + 7, cy + 4); ctx.lineTo(cx, cy + 22); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 2.5, cy + 6, 5, 13);
+        roundRect(cx - 28, cy + 6, 9, 20, 4); ctx.fillStyle = '#1e293b'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 19, cy + 6, 9, 20, 4); ctx.fillStyle = '#1e293b'; ctx.fill(); ctx.stroke();
+        drawSimpleHead('#f7d3b5');
+        // 遮左眼的帥氣金髮
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx - 17, cy - 12); ctx.quadraticCurveTo(cx, cy - 28, cx + 17, cy - 12);
+        ctx.lineTo(cx + 15, cy - 6); ctx.lineTo(cx - 2, cy - 10); ctx.lineTo(cx - 12, cy + 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1b2230'; ctx.beginPath(); ctx.arc(cx + 6, cy - 3, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 2, cy + 2); ctx.lineTo(cx + 8, cy + 1); ctx.stroke();
+      } else if (hero.id === 'zoro') {
+        // 索隆：綠髮綠袍＋三把刀
+        roundRect(cx - 16, cy + 28, 13, 18, 3); ctx.fillStyle = '#14532d'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 13, 18, 3); ctx.fillStyle = '#14532d'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 20, cy + 4, 40, 26, 4); ctx.fillStyle = '#15803d'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 20, cy + 18, 40, 7, 2); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 29, cy + 6, 9, 20, 4); ctx.fillStyle = '#f1c49a'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 19, cy - 2, 10, 22, 4); ctx.fillStyle = '#f1c49a'; ctx.fill(); ctx.stroke();
+        // 高舉武士刀
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx + 24, cy - 2); ctx.lineTo(cx + 24, cy - 36); ctx.stroke();
+        ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.strokeRect(cx + 18, cy - 5, 12, 4);
+        drawSimpleHead('#f1c49a');
+        ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx - 17, cy - 11); ctx.lineTo(cx - 14, cy - 24); ctx.lineTo(cx - 6, cy - 19);
+        ctx.lineTo(cx, cy - 26); ctx.lineTo(cx + 7, cy - 19); ctx.lineTo(cx + 15, cy - 24);
+        ctx.lineTo(cx + 17, cy - 11); ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawEyesSmile();
+      } else if (hero.id === 'usopp') {
+        // 騙人布：長鼻子＋護目鏡＋彈弓
+        roundRect(cx - 16, cy + 28, 13, 18, 3); ctx.fillStyle = '#78350f'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 13, 18, 3); ctx.fillStyle = '#78350f'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 19, cy + 4, 38, 25, 4); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 28, cy + 6, 9, 20, 4); ctx.fillStyle = '#e5a97c'; ctx.fill(); ctx.stroke();
+        // 高舉 Y 型彈弓
+        ctx.strokeStyle = '#713f12'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx + 22, cy + 10); ctx.lineTo(cx + 22, cy - 16);
+        ctx.moveTo(cx + 22, cy - 10); ctx.lineTo(cx + 14, cy - 28);
+        ctx.moveTo(cx + 22, cy - 10); ctx.lineTo(cx + 30, cy - 28); ctx.stroke();
+        drawSimpleHead('#e5a97c');
+        // 頭上大護目鏡
+        ctx.fillStyle = '#1b2230'; ctx.fillRect(cx - 17, cy - 22, 34, 8);
+        ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(cx - 7, cy - 18, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + 7, cy - 18, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawEyesSmile();
+        // 招牌長鼻子
+        roundRect(cx - 2, cy - 5, 16, 6, 3); ctx.fillStyle = '#e5a97c'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+      } else if (hero.id === 'franky') {
+        // 佛朗基：超寬藍飛機頭＋墨鏡＋巨臂
+        roundRect(cx - 18, cy + 28, 14, 18, 3); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 4, cy + 28, 14, 18, 3); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 24, cy + 3, 48, 26, 5); ctx.fillStyle = '#0ea5e9'; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 18, cy + 12, 8, 8); ctx.fillRect(cx + 10, cy + 12, 8, 8);
+        roundRect(cx - 35, cy + 2, 13, 28, 5); ctx.fillStyle = '#38bdf8'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 22, cy - 2, 13, 28, 5); ctx.fillStyle = '#38bdf8'; ctx.fill(); ctx.stroke();
+        drawSimpleHead('#f5cba7');
+        // 藍色飛機頭
+        ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(cx - 18, cy - 14); ctx.lineTo(cx - 22, cy - 28); ctx.lineTo(cx + 22, cy - 26); ctx.lineTo(cx + 16, cy - 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // 酷炫黑墨鏡
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(cx - 13, cy - 9, 11, 7); ctx.fillRect(cx + 2, cy - 9, 11, 7); ctx.fillRect(cx - 3, cy - 7, 6, 3);
+      } else if (hero.id === 'nami') {
+        // 那美：橘色長髮＋天候棒
+        ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.5;
+        roundRect(cx - 20, cy - 16, 40, 32, 10); ctx.fill(); ctx.stroke();
+        roundRect(cx - 16, cy + 28, 13, 18, 3); ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.lineWidth = 2.8; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 13, 18, 3); ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 17, cy + 4, 34, 24, 4); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0ea5e9'; ctx.fillRect(cx - 17, cy + 11, 34, 6);
+        roundRect(cx - 26, cy + 6, 9, 19, 4); ctx.fillStyle = '#f7d3b5'; ctx.fill(); ctx.stroke();
+        // 天候棒
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx + 22, cy + 16); ctx.lineTo(cx + 22, cy - 28); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + 22, cy - 28, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawSimpleHead('#f7d3b5');
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.moveTo(cx - 16, cy - 11); ctx.quadraticCurveTo(cx, cy - 27, cx + 16, cy - 11); ctx.lineTo(cx + 12, cy - 9); ctx.lineTo(cx - 12, cy - 9); ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawEyesSmile();
       } else {
-        roundRect(cx + 18, cy + 2, 10, 14, 4);
-        ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+        // 喬巴：超可愛鹿角＋粉紅 X 大帽子！
+        roundRect(cx - 13, cy + 28, 10, 16, 4); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        roundRect(cx + 3, cy + 28, 10, 16, 4); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 16, cy + 6, 32, 23, 7); ctx.fillStyle = '#d97706'; ctx.fill(); ctx.stroke();
+        roundRect(cx - 25, cy + 8, 9, 16, 4); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 16, cy + 8, 9, 16, 4); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
+        // 鹿角
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx - 12, cy - 14); ctx.lineTo(cx - 24, cy - 28); ctx.moveTo(cx - 18, cy - 21); ctx.lineTo(cx - 24, cy - 17); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 12, cy - 14); ctx.lineTo(cx + 24, cy - 28); ctx.moveTo(cx + 18, cy - 21); ctx.lineTo(cx + 24, cy - 17); ctx.stroke();
+        drawSimpleHead('#d99b52');
+        // 藍色小鼻子
+        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.ellipse(cx, cy - 3, 4.5, 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1b2230'; ctx.beginPath(); ctx.arc(cx - 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 6, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+        // 若帽子沒丟出去才戴在頭上
+        if (bullets.length === 0) {
+          ctx.fillStyle = '#f472b6'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.ellipse(cx, cy - 16, 24, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          roundRect(cx - 14, cy - 30, 28, 16, 6); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(cx - 5, cy - 27); ctx.lineTo(cx + 5, cy - 18); ctx.moveTo(cx + 5, cy - 27); ctx.lineTo(cx - 5, cy - 18); ctx.stroke();
+        }
       }
 
-      // 頭部（溫暖膚色）
-      roundRect(cx - 15, cy - 17, 30, 23, 6);
-      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
-      // 亂翹黑髮
-      ctx.fillStyle = '#1b1e24';
-      ctx.beginPath();
-      ctx.moveTo(cx - 16, cy - 11);
-      ctx.lineTo(cx - 12, cy - 4);
-      ctx.lineTo(cx - 7, cy - 11);
-      ctx.lineTo(cx - 2, cy - 5);
-      ctx.lineTo(cx + 4, cy - 11);
-      ctx.lineTo(cx + 9, cy - 5);
-      ctx.lineTo(cx + 15, cy - 11);
-      ctx.lineTo(cx + 15, cy - 17);
-      ctx.lineTo(cx - 15, cy - 17);
-      ctx.closePath();
-      ctx.fill();
-      // 眼睛與左眼下小疤
-      ctx.fillStyle = '#1b2230';
-      ctx.beginPath(); ctx.arc(cx - 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(cx - 9, cy + 0.5); ctx.lineTo(cx - 4, cy + 0.5); ctx.stroke();
-      // 招牌超大咧嘴笑
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy - 0.5, 6.8, 0.08 * Math.PI, 0.92 * Math.PI);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-
-      // 招牌草帽（黃色帽身＋紅色緞帶）
-      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy - 16, 28, 7.5, 0, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy - 16, 16, Math.PI, 0);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-      // 紅色帽帶
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(cx - 15.5, cy - 21, 31, 5.5);
-      ctx.strokeRect(cx - 15.5, cy - 21, 31, 5.5);
-
-      // 出拳氣爆星芒
       if (now < muzzleUntil) {
         ctx.fillStyle = '#ffe066';
         drawStar(cx + 22, cy - 26, 13);
