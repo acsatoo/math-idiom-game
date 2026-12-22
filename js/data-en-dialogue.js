@@ -280,6 +280,85 @@ window.EN_DIALOGUE = [
     }
   }
 
+  // ==================== lv 1 擴充：更多簡單日常問答（+40 組＝總計 70 組 / 140 種雙向變化） ====================
+  const LV1_DO_LIKE = [
+    ['strawberries', 'Yes, I do.', 'No, I don’t.'],
+    ['ice cream', 'Yes, I do.', 'No, I don’t.'],
+    ['carrots', 'No, I don’t.', 'Yes, I do.'],
+    ['noodles', 'Yes, I do.', 'No, I don’t.'],
+    ['chocolate', 'Yes, I do.', 'No, I don’t.'],
+    ['broccoli', 'No, I don’t.', 'Yes, I do.'],
+    ['dinosaurs', 'Yes, I do.', 'No, I don’t.'],
+    ['rainy days', 'No, I don’t.', 'Yes, I do.'],
+    ['robots', 'Yes, I do.', 'No, I don’t.'],
+    ['spiders', 'No, I don’t.', 'Yes, I do.']
+  ];
+  LV1_DO_LIKE.forEach(([thing, ans]) => {
+    const isYes = ans.startsWith('Yes');
+    push({
+      lv: 1,
+      q: `Do you like ${thing}?`,
+      a: ans,
+      aTraps: isYes
+        ? ['Yes, I like.', 'Yes, I am.', 'Yes, it is.']
+        : ['No, I not like.', 'No, I am not.', 'No, it isn’t.'],
+      qTraps: [`Are you like ${thing}?`, `Is you like ${thing}?`, `Can you like ${thing}?`],
+      tip: `Do you like...? 問句簡答要用 ${ans}，不能說 Yes, I like.！`
+    });
+  });
+
+  const LV1_CAN = [
+    ['ride a bike', true], ['draw a cat', true], ['fly a kite', true], ['count to ten', true],
+    ['clap your hands', true], ['cook a big cake', false], ['drive a bus', false], ['breathe underwater', false],
+    ['touch the ceiling', false], ['hop on one foot', true]
+  ];
+  LV1_CAN.forEach(([act, yes]) => {
+    push({
+      lv: 1,
+      q: `Can you ${act}?`,
+      a: yes ? 'Yes, I can.' : 'No, I can’t.',
+      aTraps: yes
+        ? ['Yes, I do.', 'Yes, I am.', 'Yes, it can.']
+        : ['No, I don’t.', 'No, I am not.', 'No, I not can.'],
+      qTraps: [`Do you can ${act}?`, `Are you ${act}?`, `Is you ${act}?`],
+      tip: `Can you...? 問能力，簡答固定用 ${yes ? 'Yes, I can.' : 'No, I can’t.'}！`
+    });
+  });
+
+  const LV1_ARE_YOU = [
+    ['ready', true], ['tired', false], ['thirsty', true], ['scared', false],
+    ['excited', true], ['cold', false], ['kind', true], ['tall', false],
+    ['fast', true], ['noisy', false]
+  ];
+  LV1_ARE_YOU.forEach(([adj, yes]) => {
+    push({
+      lv: 1,
+      q: `Are you ${adj}?`,
+      a: yes ? 'Yes, I am.' : 'No, I’m not.',
+      aTraps: yes
+        ? ['Yes, I do.', 'Yes, I can.', 'Yes, you are.']
+        : ['No, I don’t.', 'No, I can’t.', 'No, I not.'],
+      qTraps: [`Do you ${adj}?`, `Can you ${adj}?`, `Is you ${adj}?`],
+      tip: `be 動詞 Are you...? 問句，回答要用 ${yes ? 'Yes, I am.' : 'No, I’m not.'}！`
+    });
+  });
+
+  const LV1_COLORS = [
+    ['grass', 'green'], ['snow', 'white'], ['the sun', 'yellow'], ['a strawberry', 'red'],
+    ['an orange', 'orange'], ['a grape', 'purple'], ['coal', 'black'], ['a flamingo', 'pink'],
+    ['a panda', 'black and white'], ['a lemon', 'yellow']
+  ];
+  LV1_COLORS.forEach(([obj, col]) => {
+    push({
+      lv: 1,
+      q: `What color is ${obj}?`,
+      a: `It is ${col}.`,
+      aTraps: ['Yes, it is.', 'No, it isn’t.', 'I am six years old.'],
+      qTraps: [`Is ${obj} ${col}?`, `Where is ${obj}?`, `How old is ${obj}?`],
+      tip: `What color...? 問顏色，不能回答 Yes / No，要說出顏色 ${col}！`
+    });
+  });
+
   // 1. Does + 第三人稱習慣長問句（24 題）
   const PEOPLE_HE = [
     ['your brother', 'he', 'his', 'your sister'],

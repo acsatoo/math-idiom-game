@@ -24,7 +24,7 @@
   function startEnPicture(tier) {
     const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
     const { all, imgDir, badge } = getDeck(t);
-    let deck = shuffle(all);
+    let deck = App.smartShuffle('enPic_' + t, all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
     const picHistory = [];
@@ -188,7 +188,7 @@
     const t = tier || (App.state.level === 'g3' ? 'age10' : 'k');
     const { all, imgDir, badge, harder } = getDeck(t);
     const isG3 = harder;
-    let deck = shuffle(all);
+    let deck = App.smartShuffle('enPic_' + t, all);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
     const picHistory = [];
@@ -417,7 +417,7 @@
     const sentKey = t === 'age7' ? 'k' : t;
     const bank = (window.EN_SENTENCES && window.EN_SENTENCES[sentKey]) || (window.EN_SENTENCES && window.EN_SENTENCES.k) || [];
     const { badge } = getDeck(t);
-    let deck = shuffle(bank);
+    let deck = App.smartShuffle('enSent_' + sentKey, bank);
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
     const picHistory = [];
@@ -584,7 +584,7 @@
     const { badge } = getDeck(t);
     const allChunks = [...new Set(bank.flatMap(x => x.parts))];
 
-    let deck = shuffle(bank);
+    let deck = App.smartShuffle('enSent_' + sentKey, bank);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
     let current = null, nextPartIdx = 0;
     let nextTimer = null;
@@ -813,7 +813,7 @@
     const all = window.EN_DIALOGUE || [];
     const pool = isHard ? all.filter(x => x.lv >= 2) : all.filter(x => x.lv === 1);
     const items = pool.length ? pool : all;
-    let deck = shuffle(items);
+    let deck = App.smartShuffle('enDlg_' + t, items);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     const history = [];
 

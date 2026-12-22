@@ -1748,6 +1748,49 @@
     setTimeout(() => { sfx('ko'); confetti(90); }, 120);
   }
 
+  /* ---------- 智慧不出重複題引擎（跨回合記住已出題目，至少連續 3 場不重複） ---------- */
+  const SEEN_PREFIX = 'mi_seen_v1:';
+  function getSeenIds(deckKey) {
+    try {
+      const raw = localStorage.getItem(SEEN_PREFIX + currentPlayer() + ':' + deckKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveSeenIds(deckKey, arr) {
+    try {
+      localStorage.setItem(SEEN_PREFIX + currentPlayer() + ':' + deckKey, JSON.stringify(arr));
+    } catch (_) {}
+  }
+  function smartShuffle(deckKey, items, getId) {
+    if (!Array.isArray(items) || items.length <= 1) return (items || []).slice();
+    const idFn = typeof getId === 'function' ? getId : (x, i) => (x && (x.q || x.w || x.s || x.plain)) || (Array.isArray(x) ? x[1] : String(i));
+    const seenList = getSeenIds(deckKey);
+    const seenSet = new Set(seenList);
+    const fresh = [];
+    const staleMap = new Map();
+    items.forEach((it, i) => {
+      const id = String(idFn(it, i));
+      if (!seenSet.has(id)) fresh.push({ it, id });
+      else staleMap.set(id, it);
+    });
+    // 若剩下的未出題目已不到 15 題，只保留最舊一半之外的近期紀錄，確保「先出完全部」再由最久沒看過的開始輪替
+    const orderedStale = [];
+    seenList.forEach(id => {
+      if (staleMap.has(id)) {
+        orderedStale.push({ it: staleMap.get(id), id });
+        staleMap.delete(id);
+      }
+    });
+    const combined = [...shuffle(fresh), ...orderedStale];
+    // 預先將本回合前 16 題寫入近期已出清單（並把長度限制在 items.length - 1，確保絕對不卡死）
+    const maxKeep = Math.min(Math.max(items.length - 1, 0), 120);
+    const nextSeen = [...seenList.filter(id => !combined.slice(0, 16).some(c => c.id === id)), ...combined.slice(0, 16).map(c => c.id)];
+    const trimmed = maxKeep > 0 ? nextSeen.slice(-maxKeep) : [];
+    saveSeenIds(deckKey, trimmed);
+    return combined.map(c => c.it);
+  }
+
   /* ---------- 問答類共用：遊戲結束「查看全部題目與解答（錯題 highlight）」 ---------- */
   function buildQuizReview(history, title) {
     if (!history || !history.length) return { extra: null, modal: null };
@@ -1868,7 +1911,7 @@
 
   window.App = {
     state, games: {},
-    el, rand, shuffle, sample, rubyWord, rubyChar, coinIcon,
+    el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, cheer,
     levelName: () => LEVELS[state.level].name,

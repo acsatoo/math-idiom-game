@@ -15,7 +15,7 @@
   function runRound({ name, poolItems, render, retry, speakOnDone = true, delayMs = null }) {
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
-    let deck = shuffle(poolItems);
+    let deck = App.smartShuffle('idiom_' + title, poolItems);
     const battle = App.createBattle();
     const monster = battle.monster();
     const $progress = el('div', { class: 'chip' });
@@ -966,7 +966,7 @@
     const g3Items = window.IDIOMS_G3 || [];
     const items = isK ? kItems : (isG3 ? g3Items.concat(kItems) : kItems.concat(g3Items.slice(0, 50)));
     const initialPool = isG3 && g3Items.length ? g3Items : items;
-    let deck = shuffle(initialPool);
+    let deck = App.smartShuffle('frogRiver', initialPool);
     let idx = 0, correct = 0, nextTimer = null, speakTimer = null, speakGen = 0;
     const wrong = [];
 
@@ -1408,7 +1408,7 @@
     }
 
     const items = rawItems.map(parseItem).filter(Boolean);
-    let deck = shuffle(items);
+    let deck = App.smartShuffle('typoHunt', items);
     let idx = 0, correct = 0, mistakes = 0, nextTimer = null;
     const wrong = [];
 

@@ -462,7 +462,7 @@
     const totalNeeded = battle.bossMaxHp();
     const firstHalfCount = Math.ceil(totalNeeded / 2); // 前半段看名/知識點圖，後半段看圖選名
 
-    let deck = shuffle(counties);
+    let deck = App.smartShuffle('taiwanMap', counties, c => c.id || c.name);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
     let current = null, currentTrivia = null, mode = 'tap', nextTimer = null;
     const wrong = [];
@@ -910,7 +910,7 @@
     const maxLv = level === 'k' ? 1 : (level === 'g12' ? 2 : 3);
     const primary = allItems.filter(it => it.lv === maxLv);
     const pool = primary.length ? primary : allItems;
-    let deck = shuffle(pool);
+    let deck = App.smartShuffle('shinchan', pool);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     const wrong = [];
     const shinHistory = [];
@@ -1101,7 +1101,7 @@
 
     const battle = App.createBattle();
     const monster = battle.monster();
-    const queue = shuffle(bank);
+    const queue = App.smartShuffle('measure', bank);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     const wrong = [];
     const mwHistory = [];
