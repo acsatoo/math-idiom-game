@@ -44,12 +44,19 @@
   const LS_ADMIN_KEY = 'block_island_admin_cfg_v1';
   const PLAYERS = ['Ollie', '珊珊', 'Vic'];
 
+  function defaultCardWeights() {
+    const map = {};
+    ALL_CARDS.forEach(ch => { map[ch] = 10; });
+    return map;
+  }
+
   function defaultAdminConfig() {
     return {
       wheel: { card: 4, coin: 3, cert: 2 },
       feverChance: 15, // 滿血過關觸發全 9 格字卡 BONUS 機率（%）
       prices: { shop: CONFIG.SHOP_PRICE, sell: CONFIG.SELL_PRICE, cert: CONFIG.CERT_PRICE },
       limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT },
+      cardWeights: defaultCardWeights(),
       speech: {
         zhK: 0.80,
         zhOther: 0.90,
@@ -81,12 +88,47 @@
       const v = Number(c.limits[p]);
       c.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : CONFIG.HOURLY_LIMIT;
     });
+    c.cardWeights = Object.assign({}, def.cardWeights, (raw && raw.cardWeights) || {});
+    let totalW = 0;
+    ALL_CARDS.forEach(ch => {
+      const v = Number(c.cardWeights[ch]);
+      c.cardWeights[ch] = Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v * 10) / 10)) : 10;
+      totalW += c.cardWeights[ch];
+    });
+    if (totalW <= 0) c.cardWeights = def.cardWeights;
     c.speech = Object.assign({}, def.speech, (raw && raw.speech) || {});
     Object.keys(def.speech).forEach(k => {
       const v = Number(c.speech[k]);
       c.speech[k] = Number.isFinite(v) ? Math.max(0.4, Math.min(1.5, Math.round(v * 100) / 100)) : def.speech[k];
     });
     return c;
+  }
+
+  function pickWeightedCard(excludeSet) {
+    const cfg = getAdminConfig();
+    const cw = cfg.cardWeights || {};
+    const candidates = ALL_CARDS.filter(ch => (!excludeSet || !excludeSet.has(ch)) && (Number(cw[ch]) || 0) > 0);
+    if (!candidates.length) {
+      // 若排除後沒有權重>0的字卡，改從全部權重>0的字卡抽
+      const fallback = ALL_CARDS.filter(ch => (Number(cw[ch]) || 0) > 0);
+      const src = fallback.length ? fallback : ALL_CARDS;
+      let sum = 0;
+      src.forEach(ch => { sum += (Number(cw[ch]) || 1); });
+      let r = Math.random() * sum;
+      for (const ch of src) {
+        r -= (Number(cw[ch]) || 1);
+        if (r <= 0) return ch;
+      }
+      return src[src.length - 1];
+    }
+    let sum = 0;
+    candidates.forEach(ch => { sum += Number(cw[ch]) || 0; });
+    let r = Math.random() * sum;
+    for (const ch of candidates) {
+      r -= Number(cw[ch]) || 0;
+      if (r <= 0) return ch;
+    }
+    return candidates[candidates.length - 1];
   }
 
   function getAdminConfig() {
@@ -256,13 +298,18 @@
 
   /* ---------- 九宮格轉盤盤面與發放獎勵 ---------- */
   function buildWheelSlots(forceAllCards = false) {
-    const pool = ALL_CARDS.slice();
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
+    const pickCards = (count) => {
+      const out = [];
+      const used = new Set();
+      for (let i = 0; i < count; i++) {
+        const ch = pickWeightedCard(used);
+        out.push(ch);
+        used.add(ch);
+      }
+      return out;
+    };
     if (forceAllCards) {
-      return pool.slice(0, 9).map(ch => ({ type: 'card', ch }));
+      return pickCards(9).map(ch => ({ type: 'card', ch }));
     }
     const cfg = getAdminConfig();
     let nCard = cfg.wheel.card, nCoin = cfg.wheel.coin, nCert = cfg.wheel.cert;
@@ -280,7 +327,7 @@
       while (nCard + nCoin + nCert < 9) nCard++;
     }
     const slots = [];
-    for (let i = 0; i < nCard; i++) slots.push({ type: 'card', ch: pool[i % pool.length] });
+    pickCards(nCard).forEach(ch => slots.push({ type: 'card', ch }));
     for (let i = 0; i < nCoin; i++) slots.push({ type: 'coin', amount: CONFIG.COIN_AMOUNTS[i % CONFIG.COIN_AMOUNTS.length] || 10 });
     for (let i = 0; i < nCert; i++) slots.push({ type: 'cert' });
     for (let i = slots.length - 1; i > 0; i--) {
@@ -318,7 +365,7 @@
     const r = Math.random() * total;
 
     if (r < w.card) {
-      const ch = ALL_CARDS[Math.floor(Math.random() * ALL_CARDS.length)];
+      const ch = pickWeightedCard();
       st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
       const related = prizesForCard(ch);
       pushToSheet(player, st, '開寶箱-字卡', `討伐 ${monsterName || '怪獸'} 獲得字卡「${ch}」`);
@@ -772,6 +819,36 @@
       [$cardIn, $coinIn, $certIn].forEach(inp => inp.addEventListener('input', updatePreview));
       updatePreview();
 
+      const cw = Object.assign({}, defaultCardWeights(), cfg.cardWeights || {});
+      const cardInputs = {};
+      const cardPctLabels = {};
+      const updateCardPcts = () => {
+        let sumW = 0;
+        ALL_CARDS.forEach(ch => { sumW += Math.max(0, Number(cardInputs[ch].value) || 0); });
+        ALL_CARDS.forEach(ch => {
+          const val = Math.max(0, Number(cardInputs[ch].value) || 0);
+          cardPctLabels[ch].textContent = sumW > 0 ? `${((val / sumW) * 100).toFixed(1)}%` : '0.0%';
+        });
+      };
+      const $cardWeightGrid = el('div', { class: 'admin-card-grid', style: 'margin-top:8px' },
+        ALL_CARDS.map(ch => {
+          const inp = el('input', {
+            class: 'admin-num', type: 'number', min: 0, max: 100, step: 1,
+            value: cw[ch] != null ? cw[ch] : 10
+          });
+          const $pct = el('span', { style: 'font-size:0.75rem;font-weight:800;color:#0369a1' }, '');
+          inp.addEventListener('input', updateCardPcts);
+          cardInputs[ch] = inp;
+          cardPctLabels[ch] = $pct;
+          return el('label', { class: 'admin-card-cell', style: 'gap:3px' },
+            el('span', { class: 'admin-char' }, ch),
+            $pct,
+            inp
+          );
+        })
+      );
+      updateCardPcts();
+
       return el('div', { class: 'admin-card' },
         el('h3', { class: 'admin-h3' }, '🎡 九宮格轉盤獎品格數分配（共 9 格）'),
         el('div', { class: 'admin-grid-3' },
@@ -784,6 +861,19 @@
           el('label', { class: 'admin-field' },
             el('span', null, '🌟 滿血過關觸發「全 9 格字卡 BONUS」機率（%，預設 15%）'),
             $feverIn)
+        ),
+        el('h3', { class: 'admin-h3', style: 'margin-top:18px' }, '🃏 各字卡出現權重（0 ＝ 不出現，數值越大越容易抽中）'),
+        el('div', { style: 'font-size:0.86rem;font-weight:700;color:#475569;margin-bottom:4px' },
+          '下方百分比為「抽中字卡時，出現該張字卡的機率」。預設每張皆為 10（均等）。'),
+        $cardWeightGrid,
+        el('div', { style: 'margin-top:8px' },
+          el('button', {
+            class: 'pill-btn',
+            onclick: () => {
+              ALL_CARDS.forEach(ch => { cardInputs[ch].value = 10; });
+              updateCardPcts();
+            }
+          }, '↺ 全部字卡恢復均等權重 (10)')
         ),
         el('h3', { class: 'admin-h3', style: 'margin-top:16px' }, '💰 經濟數值設定'),
         el('div', { class: 'admin-grid-3' },
@@ -807,9 +897,17 @@
               };
               const fv = Number($feverIn.value);
               cfg.feverChance = Number.isFinite(fv) ? Math.max(0, Math.min(100, fv)) : 15;
-              await saveAdminConfig(cfg, `調整機率 字卡${cfg.wheel.card}/金幣${cfg.wheel.coin}/獎狀${cfg.wheel.cert} BONUS=${cfg.feverChance}%`);
+              const nextCw = {};
+              let sumCw = 0;
+              ALL_CARDS.forEach(ch => {
+                const v = Math.max(0, Math.min(100, Number(cardInputs[ch].value) || 0));
+                nextCw[ch] = v;
+                sumCw += v;
+              });
+              cfg.cardWeights = sumCw > 0 ? nextCw : defaultCardWeights();
+              await saveAdminConfig(cfg, `調整機率 字卡${cfg.wheel.card}/金幣${cfg.wheel.coin}/獎狀${cfg.wheel.cert} BONUS=${cfg.feverChance}% 已更新字卡權重`);
               App.sfx('win');
-              notify('✅ 獎品機率與經濟設定已儲存並同步到 Google Sheet！');
+              notify('✅ 轉盤機率、各字卡權重與經濟設定已儲存並同步到 Google Sheet！');
             }
           }, '💾 儲存機率與經濟設定')
         )
