@@ -2876,6 +2876,51 @@ rt, rt.zy-rt {
   .mw-opt-btn { min-height: 74px; font-size: 1.8rem; }
 }
 
+/* ---------- 🪨 深溝打蟲大戰（蜘蛛／蠍子／蜈蚣） ---------- */
+.trench-stage {
+  width: 100%; max-width: 640px; margin: 8px auto 12px;
+  border-radius: 18px; border: 4px solid #1b2230;
+  box-shadow: 0 7px 0 #1b2230;
+  overflow: hidden; background: #1e293b;
+}
+.trench-canvas {
+  display: block; width: 100%; height: auto;
+  touch-action: manipulation;
+}
+.trench-stones {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+  max-width: 640px; margin: 0 auto 10px;
+}
+.stone-btn {
+  min-height: 70px; padding: 8px 4px;
+  border-radius: 26% 36% 30% 34% / 38% 30% 40% 32%;
+  border: 3.5px solid #1b2230;
+  background: radial-gradient(circle at 32% 28%, #e2e8f0 0%, #94a3b8 62%, #64748b 100%);
+  box-shadow: 0 6px 0 #1b2230, inset 0 3px 0 rgba(255,255,255,0.55);
+  color: #0f172a; font-size: 1.6rem; font-weight: 900;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .1s, filter .12s, box-shadow .1s;
+}
+.stone-btn:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.08); }
+.stone-btn:active { transform: translateY(4px) scale(0.96); box-shadow: 0 2px 0 #1b2230; }
+.stone-btn.thrown-good {
+  background: radial-gradient(circle at 32% 28%, #bbf7d0 0%, #22c55e 75%);
+  color: #052e16; animation: pop .22s ease;
+}
+.stone-btn.thrown-bad {
+  background: radial-gradient(circle at 32% 28%, #fecaca 0%, #ef4444 75%);
+  color: #fff; animation: shake .28s ease;
+}
+.trench-tip {
+  text-align: center; font-size: 0.92rem; font-weight: 800; color: #cbd5e1;
+  margin-bottom: 6px;
+}
+@media (max-width: 520px) {
+  .trench-stones { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stone-btn { min-height: 62px; font-size: 1.45rem; }
+}
+
 /* ---------- 🗣️ English: Dialogue Practice（寶可夢風小精靈問答） ---------- */
 .dlg-card {
   background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
