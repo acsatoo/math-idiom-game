@@ -4,30 +4,46 @@
 
   const OP_WORD = { '+': '加', '−': '減', '×': '乘以', '÷': '除以' };
 
+  // 連續同運算符號出題器：每種運算連續出現 4～5 題再切換下一種，不再加減乘除亂跳！
+  const opStreakState = {};
+  function nextStreakOp(level) {
+    const cycle = level === 'k'
+      ? ['+', '−']
+      : (level === 'g12' ? ['+', '−', '×'] : ['+', '−', '×', '÷']);
+    if (!opStreakState[level]) {
+      opStreakState[level] = { idx: rand(0, cycle.length - 1), left: 0 };
+    }
+    const st = opStreakState[level];
+    if (st.left <= 0) {
+      st.idx = (st.idx + 1) % cycle.length;
+      st.left = rand(4, 5);
+    }
+    st.left--;
+    return cycle[st.idx];
+  }
+
   // 產生一題算式 { text, answer, speech }
   function makeProblem(level) {
-    let a, b, op, ans;
+    let a, b, op = nextStreakOp(level), ans;
     if (level === 'k') {
-      if (Math.random() < 0.5) {
-        op = '+'; a = rand(1, 19); b = rand(1, 20 - a); ans = a + b;
+      if (op === '+') {
+        a = rand(1, 15); b = rand(1, 20 - a); ans = a + b;
       } else {
-        op = '−'; a = rand(2, 20); b = rand(1, a); ans = a - b;
+        a = rand(2, 20); b = rand(1, a); ans = a - b;
       }
     } else if (level === 'g12') {
-      const r = Math.random();
-      if (r < 0.4) {
-        op = '+'; a = rand(5, 65); b = rand(3, Math.min(35, 100 - a)); ans = a + b;
-      } else if (r < 0.8) {
-        op = '−'; a = rand(12, 95); b = rand(3, Math.min(45, a - 1)); ans = a - b;
+      if (op === '+') {
+        a = rand(5, 55); b = rand(3, Math.min(30, 99 - a)); ans = a + b;
+      } else if (op === '−') {
+        a = rand(12, 85); b = rand(3, Math.min(35, a - 1)); ans = a - b;
       } else {
-        op = '×'; a = rand(2, 5); b = rand(1, 9); ans = a * b;
+        a = rand(2, 5); b = rand(1, 9); ans = a * b;
       }
     } else {
-      const t = rand(0, 3);
-      if (t === 0) { op = '×'; a = rand(2, 9); b = rand(1, 9); ans = a * b; }
-      else if (t === 1) { op = '+'; a = rand(10, 89); b = rand(10, 99 - a > 10 ? 99 - a : 10); ans = a + b; }
-      else if (t === 2) { op = '−'; a = rand(20, 99); b = rand(10, a - 1); ans = a - b; }
-      else { op = '÷'; b = rand(2, 9); ans = rand(1, 9); a = b * ans; }
+      if (op === '×') { a = rand(2, 9); b = rand(2, 9); ans = a * b; }
+      else if (op === '+') { a = rand(10, 75); b = rand(10, Math.min(45, 99 - a)); ans = a + b; }
+      else if (op === '−') { a = rand(25, 99); b = rand(10, Math.min(50, a - 1)); ans = a - b; }
+      else { b = rand(2, 9); ans = rand(2, 9); a = b * ans; }
     }
     return {
       text: `${a} ${op} ${b}`,
