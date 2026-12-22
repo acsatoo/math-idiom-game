@@ -377,9 +377,61 @@
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
   </svg>`;
 
+  const SHAN_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- 綁在腦後的黑色低馬尾 -->
+    <path d="M28,32 Q15,40 16,60 Q22,64 26,56 Q27,44 34,36 Z" fill="#1c1e22" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- 小耳朵 -->
+    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3"/>
+    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3"/>
+    <!-- 溫暖膚色方塊頭 -->
+    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 黑色空氣齊瀏海＋兩側公主髮絲 -->
+    <path d="M28,26 L28,15 Q30,6 47,6 Q64,6 66,15 L66,26 L62,21 L57,24 L53,18 L48,24 L43,18 L39,24 L34,20 Z" fill="#1c1e22" stroke="#1b2230" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M29,22 Q27,34 31,42" fill="none" stroke="#1c1e22" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M65,22 Q67,34 63,42" fill="none" stroke="#1c1e22" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- 柔和小眉毛 -->
+    <path d="M36,24 Q40,22.5 44,23.5 M50,23.5 Q54,22.5 58,24" stroke="#1c1e22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- 明亮笑眼 -->
+    <circle cx="40.5" cy="29" r="3" fill="#1b2230"/><circle cx="39.5" cy="28" r="1.1" fill="#fff"/>
+    <circle cx="53.5" cy="29" r="3" fill="#1b2230"/><circle cx="52.5" cy="28" r="1.1" fill="#fff"/>
+    <!-- 淡淡腮紅與燦爛露齒笑 -->
+    <ellipse cx="35.5" cy="34" rx="3" ry="1.6" fill="#fb7185" opacity="0.45"/>
+    <ellipse cx="58.5" cy="34" rx="3" ry="1.6" fill="#fb7185" opacity="0.45"/>
+    <path d="M41.5,35 Q47,41 52.5,35 Z" fill="#fff" stroke="#8a4738" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- 奶油白小花荷葉邊長袖上衣 -->
+    <rect x="24" y="42" width="46" height="33" rx="5" fill="#faf7f0" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 可愛荷葉小立領 -->
+    <path d="M35,43 Q38,39 41,43 Q44,39 47,43 Q50,39 53,43 Q56,39 59,43" fill="#faf7f0" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- 碎花點點圖案 -->
+    <circle cx="32" cy="51" r="1.8" fill="#fb7185"/>
+    <circle cx="44" cy="53" r="1.6" fill="#f43f5e"/>
+    <circle cx="58" cy="50" r="1.8" fill="#4ade80"/>
+    <circle cx="37" cy="61" r="1.7" fill="#4ade80"/>
+    <circle cx="50" cy="63" r="1.8" fill="#fb7185"/>
+    <circle cx="62" cy="60" r="1.5" fill="#f43f5e"/>
+    <circle cx="31" cy="68" r="1.6" fill="#f43f5e"/>
+    <circle cx="45" cy="70" r="1.6" fill="#fb7185"/>
+    <circle cx="57" cy="69" r="1.6" fill="#4ade80"/>
+    <!-- 奶油白長袖＋小手 -->
+    <rect x="11" y="44" width="13" height="19" rx="4" fill="#faf7f0" stroke="#1b2230" stroke-width="3.5"/>
+    <circle cx="17.5" cy="52" r="1.5" fill="#fb7185"/>
+    <rect x="11.5" y="61" width="12" height="9" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.2"/>
+    <rect x="70" y="44" width="13" height="19" rx="4" fill="#faf7f0" stroke="#1b2230" stroke-width="3.5"/>
+    <circle cx="76.5" cy="53" r="1.5" fill="#f43f5e"/>
+    <rect x="70.5" y="61" width="12" height="9" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.2"/>
+    <!-- 柔粉裙擺／長褲 -->
+    <rect x="26" y="75" width="20" height="24" rx="4" fill="#f472b6" stroke="#1b2230" stroke-width="3.8"/>
+    <rect x="48" y="75" width="20" height="24" rx="4" fill="#f472b6" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 閃亮冒險光劍 -->
+    <polygon points="88,8 98,16 90,54 80,52" fill="#f9a8d4" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="73" y="50" width="24" height="7" rx="2" fill="#facc15" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  </svg>`;
+
   function currentHeroSvg() {
     if (state.level === 'g3') return VIC_HERO_SVG;
     if (state.level === 'k') return OLLIE_HERO_SVG;
+    if (state.level === 'g12') return SHAN_HERO_SVG;
     return HERO_SVG;
   }
 
