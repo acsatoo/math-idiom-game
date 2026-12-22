@@ -1,6 +1,6 @@
 /* Kindergarten English: Look & Choose (Full English UI + Hand-drawn SVGs) */
 (function () {
-  const { el, shuffle, sample } = App;
+  const { el, rand, shuffle, sample } = App;
   const ROUND = 25;
   const IMG_VER = '20';
 
