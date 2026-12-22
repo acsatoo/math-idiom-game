@@ -2910,6 +2910,7 @@ rt, rt.zy-rt {
   font-size: 1.75rem; font-weight: 900; color: #fde047; letter-spacing: 0.04em;
   text-shadow: 0 0 12px rgba(251, 191, 36, 0.85), 0 2px 0 #090d16;
   white-space: nowrap;
+  transform: translateZ(0); will-change: transform, opacity;
 }
 .race-marquee-text.slide-in {
   animation: raceSlideIn 0.45s cubic-bezier(.22,1.2,.36,1);
@@ -2921,6 +2922,8 @@ rt, rt.zy-rt {
 .race-canvas {
   display: block; width: 100%; height: auto;
   touch-action: none; cursor: pointer;
+  transform: translateZ(0); will-change: transform;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .race-controls {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
@@ -2955,6 +2958,8 @@ rt, rt.zy-rt {
 .trench-canvas {
   display: block; width: 100%; height: auto;
   touch-action: manipulation;
+  transform: translateZ(0); will-change: transform;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .trench-stones {
   display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;

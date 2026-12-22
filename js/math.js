@@ -3673,7 +3673,7 @@
     }
 
     function drawTrench(now) {
-      const flicker = 0.88 + Math.sin(now * 0.015) * 0.09 + Math.cos(now * 0.031) * 0.05;
+      const flicker = 0.92 + Math.sin(now * 0.0065) * 0.06;
 
       // 1. 縱向深溝地面（上方漆黑幽深 → 下方火把照亮土路）
       const floorGrad = ctx.createLinearGradient(0, 0, 0, CH);
@@ -3914,7 +3914,7 @@
 
     function loop(now) {
       if (ended) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
       // 微塵光點緩緩飄動
@@ -4172,8 +4172,8 @@
     function drawScene(now) {
       const isTurbo = turboTimer > 0;
       const isCrash = crashTimer > 0;
-      const shakeX = isCrash ? (Math.random() - 0.5) * 14 : (isTurbo ? (Math.random() - 0.5) * 3.5 : 0);
-      const shakeY = isCrash ? (Math.random() - 0.5) * 10 : 0;
+      const shakeX = isCrash ? Math.sin(now * 0.055) * 8 : (isTurbo ? Math.sin(now * 0.04) * 2.2 : 0);
+      const shakeY = isCrash ? Math.cos(now * 0.047) * 5 : 0;
 
       ctx.save();
       ctx.translate(shakeX, shakeY);
@@ -4394,7 +4394,7 @@
 
     function loop(now) {
       if (ended) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
       const curSpeed = speed * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1));
