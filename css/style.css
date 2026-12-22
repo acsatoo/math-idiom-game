@@ -3403,3 +3403,225 @@ rt, rt.zy-rt {
   color: #38bdf8;
   text-shadow: 0 3px 0 #0c4a6e, 0 0 14px rgba(56, 189, 248, 0.85);
 }
+
+/* ==================== 🗺️ 五大主題島嶼與每日冒險任務 ==================== */
+.daily-quest-card {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 4px solid #1b2230;
+  box-shadow: 0 6px 0 #1b2230;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  color: #1b2230;
+}
+.dq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.dq-title { font-size: 1.12rem; font-weight: 900; }
+.dq-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.dq-list { display: flex; flex-direction: column; gap: 8px; }
+.dq-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.dq-item.done {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #166534;
+}
+.dq-icon { font-size: 1.1rem; flex-shrink: 0; }
+.dq-text { flex: 1; min-width: 0; }
+.dq-prog {
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  flex-shrink: 0;
+}
+.dq-item.done .dq-prog { background: #22c55e; color: #fff; }
+.dq-go {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #1b2230;
+  background: #38bdf8;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.dq-hint {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: #92400e;
+  font-weight: 800;
+  text-align: center;
+}
+.dq-claimed {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: #166534;
+  font-weight: 900;
+  text-align: center;
+}
+.dq-claim-btn {
+  margin-top: 10px;
+  width: 100%;
+  animation: pulseBtn 1.6s ease-in-out infinite;
+}
+
+.world-rescue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 4px solid #1b2230;
+  box-shadow: 0 5px 0 #1b2230;
+  background: #0f172a;
+  color: #f8fafc;
+}
+.wr-title { font-weight: 900; font-size: 1.05rem; }
+.wr-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 2px; }
+.wr-claim-btn { flex-shrink: 0; }
+
+.island-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.island-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 14px 12px 12px;
+  border-radius: 20px;
+  border: 4px solid #1b2230;
+  box-shadow: 0 7px 0 #1b2230;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.island-card:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #1b2230; }
+.island-card:active { transform: translateY(4px); box-shadow: 0 3px 0 #1b2230; }
+.island-card.isl-math  { background: linear-gradient(155deg, #fb923c 0%, #dc2626 100%); }
+.island-card.isl-idiom { background: linear-gradient(155deg, #4ade80 0%, #15803d 100%); }
+.island-card.isl-en    { background: linear-gradient(155deg, #38bdf8 0%, #4338ca 100%); }
+.island-card.isl-brain { background: linear-gradient(155deg, #c084fc 0%, #6d28d9 100%); }
+.island-card.isl-life  { background: linear-gradient(155deg, #f472b6 0%, #be123c 100%); }
+.island-card.rescued { box-shadow: 0 0 0 3px #facc15, 0 7px 0 #1b2230; }
+
+.isl-rescued-tag {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #1b2230;
+  border: 2.5px solid #1b2230;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #1b2230;
+}
+.isl-art { width: 100%; max-width: 140px; }
+.isl-svg { width: 100%; height: auto; display: block; }
+.isl-title { font-size: 1.28rem; font-weight: 900; margin-top: 4px; text-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+.isl-sub { font-size: 0.8rem; opacity: 0.94; margin: 4px 0 10px; line-height: 1.35; }
+.isl-foot { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.isl-pbar, .island-progress-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid #1b2230;
+  overflow: hidden;
+}
+.isl-pfill, .island-progress-fill {
+  height: 100%;
+  background: #fde047;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.isl-ptxt, .island-progress-txt { font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
+
+.island-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 4px solid #1b2230;
+  box-shadow: 0 6px 0 #1b2230;
+  color: #fff;
+}
+.island-banner.isl-math  { background: linear-gradient(155deg, #fb923c 0%, #dc2626 100%); }
+.island-banner.isl-idiom { background: linear-gradient(155deg, #4ade80 0%, #15803d 100%); }
+.island-banner.isl-en    { background: linear-gradient(155deg, #38bdf8 0%, #4338ca 100%); }
+.island-banner.isl-brain { background: linear-gradient(155deg, #c084fc 0%, #6d28d9 100%); }
+.island-banner.isl-life  { background: linear-gradient(155deg, #f472b6 0%, #be123c 100%); }
+.island-banner-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.island-back-btn { padding: 8px 14px; font-size: 0.92rem; }
+.island-banner-name { font-size: 1.35rem; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.28); }
+.island-banner-sub { font-size: 0.85rem; opacity: 0.95; }
+.island-progress-wrap { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+
+.done-today-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #fff;
+  border: 2px solid #1b2230;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+.big-card.is-done-today {
+  box-shadow: 0 0 0 3px #4ade80, 0 6px 0 #1b2230;
+}
+
+.island-rescued-block {
+  max-width: 440px;
+  margin: 12px auto;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 4px solid #1b2230;
+  box-shadow: 0 6px 0 #1b2230;
+  background: #f0f9ff;
+  color: #0f172a;
+  text-align: center;
+}
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}

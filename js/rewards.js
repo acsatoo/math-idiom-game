@@ -1683,6 +1683,242 @@
     App.setScreen([$root], { title: `📖 ${player} 的怪獸圖鑑`, screen: 'level' });
   }
 
+  /* ---------- 🗺️ 五大主題島嶼與每日冒險任務 ---------- */
+  const DAILY_PREFIX = 'mi_daily_v1:';
+  const DAILY_CORRECT_GOAL = 30;
+  const DAILY_CHEST_COINS = 30;
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function makeSeededRand(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function emptyDaily(date) {
+    return {
+      date,
+      wonGamesByIsland: { math: [], idiom: [], en: [], brain: [], life: [] },
+      playedGames: [],
+      perfectGames: [],
+      totalWins: 0,
+      totalCorrectEst: 0,
+      rescue3Claimed: false,
+      questChestClaimed: false
+    };
+  }
+
+  function loadDaily(player) {
+    const date = todayKey();
+    if (window.App && App.state && App.state.testMode) {
+      if (!App.state.testDaily || App.state.testDaily.date !== date) {
+        App.state.testDaily = emptyDaily(date);
+      }
+      return App.state.testDaily;
+    }
+    try {
+      const raw = localStorage.getItem(DAILY_PREFIX + player + ':' + date);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && obj.date === date) {
+          const base = emptyDaily(date);
+          base.wonGamesByIsland = Object.assign(base.wonGamesByIsland, obj.wonGamesByIsland || {});
+          base.playedGames = Array.isArray(obj.playedGames) ? obj.playedGames : [];
+          base.perfectGames = Array.isArray(obj.perfectGames) ? obj.perfectGames : [];
+          base.totalWins = Number(obj.totalWins) || 0;
+          base.totalCorrectEst = Number(obj.totalCorrectEst) || 0;
+          base.rescue3Claimed = !!obj.rescue3Claimed;
+          base.questChestClaimed = !!obj.questChestClaimed;
+          return base;
+        }
+      }
+    } catch (e) {}
+    return emptyDaily(date);
+  }
+
+  function saveDaily(player, data) {
+    if (window.App && App.state && App.state.testMode) {
+      App.state.testDaily = data;
+      return;
+    }
+    try {
+      localStorage.setItem(DAILY_PREFIX + player + ':' + data.date, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function getIslandTarget(islandId, availableByIsland) {
+    const list = (availableByIsland && availableByIsland[islandId]) || [];
+    const cap = list.length > 0 ? list.length : 3;
+    return Math.min(3, cap);
+  }
+
+  function getDailyQuests(player, availableGames) {
+    const date = todayKey();
+    const d = loadDaily(player);
+    const pool = Array.isArray(availableGames) ? availableGames.slice() : [];
+    const rng = makeSeededRand(hashSeed(`${player}:${date}`));
+    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+
+    let q1Game = null;
+    let q2Game = null;
+    if (pool.length > 0) {
+      q1Game = pick(pool);
+      const diffIsland = pool.filter(g => g.island !== q1Game.island && g.key !== q1Game.key);
+      const q2Pool = diffIsland.length > 0 ? diffIsland : pool.filter(g => g.key !== q1Game.key);
+      q2Game = q2Pool.length > 0 ? pick(q2Pool) : q1Game;
+    }
+
+    const q1Done = q1Game ? d.playedGames.includes(q1Game.key) : false;
+    const q2Done = q2Game ? d.perfectGames.includes(q2Game.key) : false;
+    const q3Val = Math.min(DAILY_CORRECT_GOAL, d.totalCorrectEst);
+    const q3Done = d.totalCorrectEst >= DAILY_CORRECT_GOAL;
+
+    const quests = [
+      {
+        id: 'play',
+        icon: '🎮',
+        title: q1Game ? `挑戰 1 次「${q1Game.name}」` : '挑戰 1 場冒險',
+        progress: q1Done ? '1 / 1' : '0 / 1',
+        done: q1Done,
+        island: q1Game ? q1Game.island : null
+      },
+      {
+        id: 'perfect',
+        icon: '✨',
+        title: q2Game ? `在「${q2Game.name}」滿血通關 1 次` : '滿血通關 1 次',
+        progress: q2Done ? '1 / 1' : '0 / 1',
+        done: q2Done,
+        island: q2Game ? q2Game.island : null
+      },
+      {
+        id: 'correct',
+        icon: '⚔️',
+        title: `今天累計答對 ${DAILY_CORRECT_GOAL} 題`,
+        progress: `${q3Val} / ${DAILY_CORRECT_GOAL}`,
+        done: q3Done,
+        island: null
+      }
+    ];
+    return {
+      date,
+      quests,
+      completedCount: quests.filter(q => q.done).length,
+      allDone: quests.every(q => q.done),
+      claimed: d.questChestClaimed,
+      chestCoins: DAILY_CHEST_COINS
+    };
+  }
+
+  function getIslandDailyStatus(player, islandId, availableByIsland) {
+    const d = loadDaily(player);
+    const wonList = d.wonGamesByIsland[islandId] || [];
+    const target = getIslandTarget(islandId, availableByIsland);
+    const uniqueCount = wonList.length;
+    return {
+      islandId,
+      wonKeys: wonList,
+      count: uniqueCount,
+      target,
+      rescued: uniqueCount >= target
+    };
+  }
+
+  function getWorldStatus(player, availableByIsland) {
+    const ids = ['math', 'idiom', 'en', 'brain', 'life'];
+    const d = loadDaily(player);
+    const islands = {};
+    let rescuedCount = 0;
+    ids.forEach(id => {
+      const st = getIslandDailyStatus(player, id, availableByIsland);
+      islands[id] = st;
+      if (st.rescued) rescuedCount++;
+    });
+    return {
+      date: d.date,
+      islands,
+      rescuedCount,
+      totalIslands: ids.length,
+      canClaimRescue3: rescuedCount >= 3 && !d.rescue3Claimed,
+      rescue3Claimed: d.rescue3Claimed,
+      totalWins: d.totalWins,
+      totalCorrectEst: d.totalCorrectEst
+    };
+  }
+
+  function recordDailyProgress(player, { gameKey, islandId, won, perfect, tier = 1, correctEst = 0, availableByIsland }) {
+    if (!gameKey || !islandId) return { alreadyRescued: false, justRescued: false, rescuedCount: 0 };
+    const d = loadDaily(player);
+    const target = getIslandTarget(islandId, availableByIsland);
+    if (!Array.isArray(d.wonGamesByIsland[islandId])) d.wonGamesByIsland[islandId] = [];
+    const beforeCount = d.wonGamesByIsland[islandId].length;
+    const alreadyRescued = beforeCount >= target;
+
+    if (!d.playedGames.includes(gameKey)) d.playedGames.push(gameKey);
+    if (won) {
+      d.totalWins = (Number(d.totalWins) || 0) + 1;
+      if (!d.wonGamesByIsland[islandId].includes(gameKey)) {
+        d.wonGamesByIsland[islandId].push(gameKey);
+      }
+      if (perfect && !d.perfectGames.includes(gameKey)) {
+        d.perfectGames.push(gameKey);
+      }
+    }
+    const tierHp = (window.MONSTER_TIERS && window.MONSTER_TIERS[tier] && window.MONSTER_TIERS[tier].hp) || 8;
+    const gain = correctEst > 0 ? correctEst : (won ? tierHp : 2);
+    d.totalCorrectEst = (Number(d.totalCorrectEst) || 0) + gain;
+    saveDaily(player, d);
+
+    const afterCount = d.wonGamesByIsland[islandId].length;
+    const justRescued = !alreadyRescued && afterCount >= target;
+    const ws = getWorldStatus(player, availableByIsland);
+    return {
+      alreadyRescued,
+      justRescued,
+      islandCount: afterCount,
+      islandTarget: target,
+      rescuedCount: ws.rescuedCount
+    };
+  }
+
+  function claimRescue3Bonus(player, availableByIsland) {
+    const ws = getWorldStatus(player, availableByIsland);
+    if (!ws.canClaimRescue3) return false;
+    const d = loadDaily(player);
+    d.rescue3Claimed = true;
+    saveDaily(player, d);
+    return true;
+  }
+
+  function claimDailyChest(player, availableGames) {
+    const qs = getDailyQuests(player, availableGames);
+    if (!qs.allDone || qs.claimed) return false;
+    const d = loadDaily(player);
+    d.questChestClaimed = true;
+    saveDaily(player, d);
+    if (!(window.App && App.state && App.state.testMode)) {
+      addCoins(player, DAILY_CHEST_COINS, '完成每日 3 個冒險任務寶箱');
+    }
+    return true;
+  }
+
   window.Rewards = {
     CONFIG,
     ALL_CARDS,
@@ -1710,6 +1946,12 @@
     setPartnerId,
     getActivePartner,
     addCoins,
+    getDailyQuests,
+    getIslandDailyStatus,
+    getWorldStatus,
+    recordDailyProgress,
+    claimRescue3Bonus,
+    claimDailyChest,
     showDex,
     getApiUrl,
     setApiUrl,

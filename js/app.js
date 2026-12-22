@@ -1333,13 +1333,181 @@
     }
     state.currentGameKey = key;
     state.currentGameName = name;
+    state.currentIsland = findIslandForKey(key);
     App.games[key].start();
   }
 
-  function showLevel(level) {
+  /* ---------- 🗺️ 五大主題島嶼定義 ---------- */
+  const ISLANDS = [
+    {
+      id: 'math', emoji: '🌋', name: '數學火山', sub: '算式・競速・切水果・打地鼠・天秤',
+      cls: 'isl-math', accent: '#ea580c',
+      keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem']
+    },
+    {
+      id: 'idiom', emoji: '🎋', name: '語文竹林', sub: '成語・青蛙過河・挑錯字・部首賽車',
+      cls: 'isl-idiom', accent: '#16a34a',
+      keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace']
+    },
+    {
+      id: 'en', emoji: '☁️', name: '英文天空城', sub: '單字・拼字・聽力・對話・顏色賽車',
+      cls: 'isl-en', accent: '#0284c7',
+      keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'colorRace']
+    },
+    {
+      id: 'brain', emoji: '🧩', name: '腦力迷宮', sub: '幾何拼圖拖曳・調色盤挑戰',
+      cls: 'isl-brain', accent: '#7c3aed',
+      keys: ['geomDrop', 'colorDrop']
+    },
+    {
+      id: 'life', emoji: '🏡', name: '生活小鎮', sub: '時鐘・台灣地圖・小新・量詞・磁鐵',
+      cls: 'isl-life', accent: '#db2777',
+      keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz']
+    }
+  ];
+
+  function findIslandForKey(key) {
+    if (!key) return null;
+    const isl = ISLANDS.find(x => x.keys.includes(key));
+    return isl ? isl.id : null;
+  }
+
+  function islandSvg(id) {
+    if (id === 'math') {
+      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
+        <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
+        <polygon points="18,62 50,18 70,18 102,62" fill="#7c2d12" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="48,20 60,12 72,20 66,30 58,25 52,32" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="56" cy="9" r="4" fill="#fde047"/><circle cx="65" cy="7" r="3" fill="#ef4444"/>
+        <path d="M55,28 L52,46 L60,52" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="27" y="55" font-size="13" font-weight="900" fill="#fde68a">+</text>
+        <text x="83" y="55" font-size="13" font-weight="900" fill="#fde68a">×</text>
+      </svg>`;
+    }
+    if (id === 'idiom') {
+      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
+        <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
+        <rect x="20" y="52" width="80" height="14" rx="7" fill="#15803d" stroke="#1b2230" stroke-width="3"/>
+        <rect x="36" y="16" width="9" height="40" rx="3" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
+        <rect x="56" y="10" width="9" height="46" rx="3" fill="#22c55e" stroke="#1b2230" stroke-width="3"/>
+        <rect x="76" y="20" width="9" height="36" rx="3" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
+        <ellipse cx="29" cy="24" rx="10" ry="4" transform="rotate(-24 29 24)" fill="#86efac" stroke="#1b2230" stroke-width="2"/>
+        <ellipse cx="92" cy="26" rx="10" ry="4" transform="rotate(24 92 26)" fill="#86efac" stroke="#1b2230" stroke-width="2"/>
+      </svg>`;
+    }
+    if (id === 'en') {
+      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
+        <ellipse cx="60" cy="65" rx="44" ry="7" fill="rgba(0,0,0,0.14)"/>
+        <path d="M22,52 Q16,38 32,36 Q38,22 58,24 Q74,16 84,30 Q104,32 98,48 Q98,58 84,58 L32,58 Q22,58 22,52 Z" fill="#f8fafc" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="46" y="18" width="28" height="22" rx="4" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
+        <polygon points="44,19 60,7 76,19" fill="#f59e0b" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+        <text x="53" y="34" font-size="13" font-weight="900" fill="#fff">A</text>
+      </svg>`;
+    }
+    if (id === 'brain') {
+      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
+        <ellipse cx="60" cy="64" rx="48" ry="8" fill="rgba(0,0,0,0.18)"/>
+        <rect x="28" y="20" width="32" height="32" rx="6" fill="#c084fc" stroke="#1b2230" stroke-width="3"/>
+        <rect x="60" y="28" width="30" height="30" rx="6" fill="#fde047" stroke="#1b2230" stroke-width="3"/>
+        <rect x="42" y="38" width="26" height="24" rx="5" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="44" cy="36" r="5" fill="#f8fafc" stroke="#1b2230" stroke-width="2"/>
+        <circle cx="75" cy="43" r="5" fill="#f43f5e" stroke="#1b2230" stroke-width="2"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
+      <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
+      <rect x="24" y="50" width="72" height="14" rx="7" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
+      <rect x="34" y="30" width="32" height="26" rx="3" fill="#fef3c7" stroke="#1b2230" stroke-width="3"/>
+      <polygon points="28,32 50,14 72,32" fill="#f43f5e" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="46" y="42" width="10" height="14" rx="2" fill="#92400e" stroke="#1b2230" stroke-width="2"/>
+      <rect x="74" y="34" width="16" height="22" rx="3" fill="#93c5fd" stroke="#1b2230" stroke-width="3"/>
+      <polygon points="71,35 82,22 93,35" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  function buildGameEntries(level, isTest) {
+    const entries = {
+      math: [
+        { key: 'timed', cls: 'c-orange', emoji: '⏱️', name: '計時算式挑戰', sub: level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐') },
+        { key: 'cards', cls: 'c-purple', emoji: '🃏', name: '數字配對翻牌', sub: level === 'g3' ? '找出 8 對算式和答案' : '找出 6 對算式和答案' },
+        { key: 'connect', cls: 'c-green', emoji: '🔗', name: '算式連連看', sub: '把算式和正確答案連起來' },
+        { key: 'snake', cls: 'c-blue', emoji: '🐍', name: '算式貪食蛇', sub: '控制方向去吃正確答案！' },
+        { key: 'fruitNinja', cls: 'c-orange', emoji: '🍉', name: '忍者切水果', sub: '滑動刀光砍掉正確答案的水果！' },
+        { key: 'catchMath', cls: 'c-purple', emoji: '🏴‍☠️', name: '算式海賊王', sub: '草帽夥伴出擊！打掉等於目標數字的算式！' },
+        { key: 'whackMath', cls: 'c-green', emoji: '🔨', name: '算式打地鼠', sub: '九宮格冒地鼠！敲出對應算式或答案' },
+        { key: 'trenchBug', cls: 'c-orange', emoji: '🪨', name: '深溝打蟲大戰', sub: '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！' },
+        { key: 'mathRace', cls: 'c-blue', emoji: '🏎️', name: '極速數學賽車', sub: '左中右三車道狂飆，衝過正確答案！' },
+        (isTest || level === 'g3') ? { key: 'scaleMath', cls: 'c-blue', emoji: '⚖️', name: '天秤比大小', sub: '分數小數・公尺公分・公斤公克・公升毫升換算！' } : null,
+        (isTest || level !== 'k') ? { key: 'wordProblem', cls: 'c-pink', emoji: '📝', name: '數學應用題', sub: level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題' } : null
+      ].filter(Boolean),
+      idiom: [
+        (isTest || level === 'g3') ? { key: 'meaning', cls: 'c-green', emoji: '📖', name: '看說明猜成語', sub: '看說明選成語・看成語選說明' } : null,
+        { key: 'blank', cls: 'c-pink', emoji: '✏️', name: '成語填空', sub: level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字' },
+        { key: 'frogRiver', cls: 'c-green', emoji: '🐸', name: '青蛙過河', sub: level === 'k' ? '聽語音唸 2 次，跳上正確的大注音荷葉！' : (level === 'g12' ? '無注音！4 排×4 片荷葉，聽成語連跳過河！' : '進階無注音！聽 1 次成語，閃過同音陷阱荷葉！') },
+        (isTest || level === 'g3') ? { key: 'context', cls: 'c-blue', emoji: '💬', name: '句子填成語', sub: '讀一段句子，選出適合的成語' } : null,
+        (isTest || level === 'g3') ? { key: 'search', cls: 'c-orange', emoji: '🔍', name: '成語方格尋寶', sub: '10×10 漢字迷宮，圈出所有成語' } : null,
+        (isTest || level === 'g3') ? { key: 'typoHunt', cls: 'c-purple', emoji: '🧐', name: '挑錯字達人', sub: '找出句子裡用錯的字（的/得、乾/幹等）' } : null,
+        (isTest || level !== 'k') ? { key: 'radicalRace', cls: 'c-blue', emoji: '🏎️', name: '部首極速賽車', sub: level === 'g12' ? '三車道衝刺！選出國字的正確部首' : '進階易混淆部首極速挑戰！' } : null
+      ].filter(Boolean),
+      brain: [
+        { key: 'geomDrop', cls: 'c-purple', emoji: '🧩', name: '幾何拼圖挑戰', sub: level === 'k' ? '從 8 塊中選 2 塊拼出目標形狀' : (level === 'g12' ? '從 8 塊中選 2～3 塊拼出目標形狀' : '從 8 塊中選 2～4 塊拼出目標形狀') },
+        { key: 'colorDrop', cls: 'c-pink', emoji: '🎨', name: '調色盤挑戰', sub: '從 8 顆彩球中選 2 顆調出目標顏色！' }
+      ],
+      life: [
+        { key: 'clockMaker', cls: 'c-orange', emoji: '🕰️', name: '小小鐘錶匠', sub: level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題') },
+        { key: 'taiwanMap', cls: 'c-green', emoji: '🗺️', name: '台灣縣市點點名', sub: '本島 19 縣市看名點圖 × 看圖選名' },
+        { key: 'shinchanQuiz', cls: 'c-pink', emoji: '🖍️', name: '小新生活問答', sub: level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識') },
+        { key: 'magnetGame', cls: 'c-purple', emoji: '🧲', name: '磁鐵接物大挑戰', sub: '異極相吸接食物・同極相斥彈飛炸彈！' },
+        (isTest || level !== 'g3') ? { key: 'measureQuiz', cls: 'c-blue', emoji: '📏', name: '量詞大考驗', sub: level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰' } : null
+      ].filter(Boolean),
+      en: [
+        level === 'k'
+          ? { key: 'enPicture', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '1000 Illustrated Words' }
+          : (level === 'g12'
+            ? { key: 'enPicture7', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '750 Easy Everyday Words' }
+            : { key: 'enPicture8', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '500 Age-8 Words + Definitions' }),
+        level === 'k'
+          ? { key: 'enSpell', cls: 'c-purple', emoji: '✍️', name: 'Complete the Word', sub: 'Fill in 1–2 missing letters' }
+          : (level === 'g12'
+            ? { key: 'enSpell7', cls: 'c-purple', emoji: '✍️', name: 'Complete the Word', sub: '750 Easy Words · 1 missing letter' }
+            : { key: 'enSpell8', cls: 'c-purple', emoji: '✍️', name: 'Complete the Word', sub: 'Fill in 1–3 missing letters' }),
+        level === 'k'
+          ? { key: 'enSentence', cls: 'c-green', emoji: '💬', name: 'Fill in the Blank', sub: 'Choose the right word for the sentence' }
+          : (level === 'g12'
+            ? { key: 'enSentence7', cls: 'c-green', emoji: '💬', name: 'Fill in the Blank', sub: 'Simple Everyday Sentences' }
+            : { key: 'enSentence8', cls: 'c-green', emoji: '💬', name: 'Fill in the Blank', sub: 'Age-8 Sentence Challenge' }),
+        level === 'k'
+          ? { key: 'enPhonics', cls: 'c-orange', emoji: '🔊', name: 'Phonics Match', sub: 'Listen & tap 2 sound blocks' }
+          : (level === 'g12'
+            ? { key: 'enPhonics7', cls: 'c-orange', emoji: '🔊', name: 'Phonics Match', sub: 'Listen & tap 2 sound blocks' }
+            : { key: 'enPhonics8', cls: 'c-orange', emoji: '🔊', name: 'Phonics Match', sub: 'Listen & tap 2–3 sound blocks' }),
+        level === 'k'
+          ? { key: 'enDialogue', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Q&A with Pocket Monsters!' }
+          : (level === 'g12'
+            ? { key: 'enDialogue7', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Q&A traps: Do/Are/Can!' }
+            : { key: 'enDialogue8', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Grammar traps: Do/Does/Did/Will!' }),
+        (isTest || level === 'k')
+          ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '28 Basic + Tricky Colors Turbo Race!' }
+          : null,
+        (isTest || level === 'g3') ? { key: 'enPicture', cls: 'c-orange', emoji: '🖼️', name: 'Look & Choose (Hard)', sub: '1000 Advanced Words (Age 10)' } : null,
+        (isTest || level === 'g3') ? { key: 'enSpell', cls: 'c-green', emoji: '✍️', name: 'Complete the Word (Hard)', sub: 'Fill in 1–3 missing letters' } : null,
+        (isTest || level === 'g3') ? { key: 'enSentence', cls: 'c-pink', emoji: '💬', name: 'Fill in the Blank (Hard)', sub: 'Age-10 Advanced Sentences' } : null,
+        (isTest || level === 'g3') ? { key: 'enPhonics', cls: 'c-blue', emoji: '🔊', name: 'Phonics Match (Hard)', sub: 'Listen & tap 3–5 sound blocks' } : null,
+        (isTest || level === 'g3') ? { key: 'enDialogue8', cls: 'c-purple', emoji: '🗣️', name: 'Dialogue Practice (Hard)', sub: '205 Advanced Long Dialogues' } : null
+      ].filter(Boolean)
+    };
+    const flat = [];
+    Object.keys(entries).forEach(island => {
+      entries[island].forEach(g => flat.push(Object.assign({ island }, g)));
+    });
+    return { byIsland: entries, flat };
+  }
+
+  function showLevel(level, islandId = null) {
     state.level = level;
     state.currentGameKey = null;
     state.currentGameName = '';
+    state.currentIsland = islandId || null;
     const isTest = state.testMode === true;
     const L = LEVELS[level];
     if (!isTest && window.Rewards && Rewards.getTotalPlayStatus) {
@@ -1349,10 +1517,21 @@
         return;
       }
     }
+
+    const { byIsland, flat } = buildGameEntries(level, isTest);
+    const worldStatus = (window.Rewards && Rewards.getWorldStatus)
+      ? Rewards.getWorldStatus(L.player, byIsland)
+      : null;
+    const dailyQuests = (window.Rewards && Rewards.getDailyQuests)
+      ? Rewards.getDailyQuests(L.player, flat)
+      : null;
+
     const cardUpdaters = [];
-    const card = (key, cls, emoji, name, sub) => {
+    const card = (key, cls, emoji, name, sub, wonToday = false) => {
       const $badge = el('span', { class: 'play-badge' });
-      const btn = el('button', { class: 'big-card ' + cls, onclick: () => launchGame(key, name) },
+      const $done = wonToday ? el('span', { class: 'done-today-pill' }, '✅ 今日通關') : null;
+      const btn = el('button', { class: 'big-card ' + cls + (wonToday ? ' is-done-today' : ''), onclick: () => launchGame(key, name) },
+        $done,
         el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub), $badge);
       const refresh = () => {
         if (isTest) {
@@ -1379,7 +1558,6 @@
     };
 
     const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
-    const cardTotal = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     const $hubSub = el('span', { class: 'sub' });
     function renderHubSub(s) {
       const ct = Object.values(s.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
@@ -1433,117 +1611,133 @@
     const $testBar = isTest ? el('div', { class: 'test-diff-bar' },
       el('div', { class: 'test-diff-title' }, '🧪 54088 測試模式：切換難度（抽獎可轉，不寫入任何紀錄）'),
       el('div', { class: 'test-diff-pills' },
-        el('button', { class: 'pill-btn' + (level === 'k' ? ' on' : ''), onclick: () => showLevel('k') }, '🧒 Ollie（大班）'),
-        el('button', { class: 'pill-btn' + (level === 'g12' ? ' on' : ''), onclick: () => showLevel('g12') }, '👧 珊珊（低年級）'),
-        el('button', { class: 'pill-btn' + (level === 'g3' ? ' on' : ''), onclick: () => showLevel('g3') }, '🧑 Vic（三年級）')
+        el('button', { class: 'pill-btn' + (level === 'k' ? ' on' : ''), onclick: () => showLevel('k', islandId) }, '🧒 Ollie（大班）'),
+        el('button', { class: 'pill-btn' + (level === 'g12' ? ' on' : ''), onclick: () => showLevel('g12', islandId) }, '👧 珊珊（低年級）'),
+        el('button', { class: 'pill-btn' + (level === 'g3' ? ' on' : ''), onclick: () => showLevel('g3', islandId) }, '🧑 Vic（三年級）')
       )
     ) : null;
 
+    // ─── 子頁面：單一主題島嶼內的遊戲清單 ───
+    if (islandId) {
+      const isl = ISLANDS.find(x => x.id === islandId) || ISLANDS[0];
+      const iSt = worldStatus ? worldStatus.islands[isl.id] : { wonKeys: [], count: 0, target: 3, rescued: false };
+      const games = byIsland[isl.id] || [];
+      const pct = iSt.target > 0 ? Math.min(100, Math.round((iSt.count / iSt.target) * 100)) : 0;
+
+      const $islHead = el('div', { class: `island-banner ${isl.cls}` },
+        el('div', { class: 'island-banner-left' },
+          el('button', { class: 'action-btn c-blue island-back-btn', onclick: () => showLevel(level, null) }, '⬅️ 返回世界地圖'),
+          el('div', { class: 'island-banner-titles' },
+            el('div', { class: 'island-banner-name' }, `${isl.emoji} ${isl.name}`),
+            el('div', { class: 'island-banner-sub' },
+              iSt.rescued
+                ? '🏆 今日已成功拯救此島！（本島今日不再提供轉盤，可繼續解任務／刷圖鑑）'
+                : `今日通關 ${iSt.count} / ${iSt.target} 款不同遊戲即可拯救此島！`)
+          )
+        ),
+        el('div', { class: 'island-progress-wrap' },
+          el('div', { class: 'island-progress-bar' },
+            el('div', { class: 'island-progress-fill', style: `width:${pct}%` })
+          ),
+          el('span', { class: 'island-progress-txt' }, iSt.rescued ? '✅ 已拯救' : `${iSt.count} / ${iSt.target}`)
+        )
+      );
+
+      setScreen([
+        $testBar,
+        $islHead,
+        el('div', { class: 'menu-grid' },
+          games.map(g => card(g.key, g.cls, g.emoji, g.name, g.sub, iSt.wonKeys.includes(g.key)))
+        )
+      ], { title: `${isl.emoji} ${isl.name}`, screen: 'level' });
+      return;
+    }
+
+    // ─── 主頁面：🗺️ 方塊冒險世界地圖與每日任務 ───
+    const $questCard = dailyQuests ? el('div', { class: 'daily-quest-card' },
+      el('div', { class: 'dq-head' },
+        el('span', { class: 'dq-title' }, '📜 今日冒險任務'),
+        el('span', { class: 'dq-badge' }, `完成 ${dailyQuests.completedCount} / 3`)
+      ),
+      el('div', { class: 'dq-list' },
+        dailyQuests.quests.map(q => el('div', { class: 'dq-item' + (q.done ? ' done' : '') },
+          el('span', { class: 'dq-icon' }, q.done ? '✅' : q.icon),
+          el('span', { class: 'dq-text' }, q.title),
+          el('span', { class: 'dq-prog' }, q.progress),
+          q.island ? el('button', { class: 'dq-go', onclick: () => showLevel(level, q.island) }, '前往') : null
+        ))
+      ),
+      dailyQuests.claimed
+        ? el('div', { class: 'dq-claimed' }, '✅ 今日每日寶箱已領取！明天再來領新任務～')
+        : (dailyQuests.allDone
+          ? el('button', {
+              class: 'action-btn c-orange dq-claim-btn',
+              onclick: () => {
+                if (Rewards.claimDailyChest(L.player, flat)) {
+                  confetti(120);
+                  openBonusWheel(L.player, `每日寶箱獎勵（已＋${dailyQuests.chestCoins} 金幣）`, () => showLevel(level, null));
+                }
+              }
+            }, `🎁 開啟每日寶箱！（＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！）`)
+          : el('div', { class: 'dq-hint' }, `全部完成可開啟「每日寶箱」：＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！`))
+    ) : null;
+
+    const $worldBar = worldStatus ? el('div', { class: 'world-rescue-bar' },
+      el('div', { class: 'wr-info' },
+        el('div', { class: 'wr-title' }, `🗺️ 今日拯救進度：${worldStatus.rescuedCount} / ${worldStatus.totalIslands} 座島嶼`),
+        el('div', { class: 'wr-sub' },
+          worldStatus.rescue3Claimed
+            ? '✅ 今日已領取「拯救 3 島」免費轉盤！'
+            : (worldStatus.rescuedCount >= 3
+              ? '🎊 已拯救 3 座以上島嶼！快來領取額外免費轉盤！'
+              : `再拯救 ${3 - worldStatus.rescuedCount} 座島嶼，就能額外獲得 1 次免費轉盤！`))
+      ),
+      worldStatus.canClaimRescue3
+        ? el('button', {
+            class: 'action-btn c-green wr-claim-btn',
+            onclick: () => {
+              if (Rewards.claimRescue3Bonus(L.player, byIsland)) {
+                confetti(100);
+                openBonusWheel(L.player, '拯救 3 座島嶼額外轉盤！', () => showLevel(level, null));
+              }
+            }
+          }, '🎰 領取免費轉盤！')
+        : null
+    ) : null;
+
+    const $islandGrid = el('div', { class: 'island-grid' },
+      ISLANDS.map(isl => {
+        const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
+        const pct = iSt.target > 0 ? Math.min(100, Math.round((iSt.count / iSt.target) * 100)) : 0;
+        return el('button', {
+          class: `island-card ${isl.cls}` + (iSt.rescued ? ' rescued' : ''),
+          onclick: () => showLevel(level, isl.id)
+        },
+          iSt.rescued ? el('div', { class: 'isl-rescued-tag' }, '🏆 今日已拯救') : null,
+          el('div', { class: 'isl-art', html: islandSvg(isl.id) }),
+          el('div', { class: 'isl-title' }, `${isl.emoji} ${isl.name}`),
+          el('div', { class: 'isl-sub' }, isl.sub),
+          el('div', { class: 'isl-foot' },
+            el('div', { class: 'isl-pbar' },
+              el('div', { class: 'isl-pfill', style: `width:${pct}%` })
+            ),
+            el('span', { class: 'isl-ptxt' }, iSt.rescued ? '已拯救' : `${iSt.count} / ${iSt.target} 款`)
+          )
+        );
+      })
+    );
+
     setScreen([
       $testBar,
-      isTest ? null : mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
-      isTest ? null : el('div', { class: 'menu-grid', style: 'margin-bottom:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
+      isTest ? null : mascot(`哈囉 ${L.player}！選擇一座主題島嶼去拯救它，每天完成 3 個任務就能開每日寶箱喔！`),
+      isTest ? null : el('div', { class: 'menu-grid', style: 'margin-bottom:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
         $hubBanner,
         $dexBanner
       ),
-      el('div', { class: 'section-title' }, '🔢 數學'),
-      el('div', { class: 'menu-grid' },
-        card('timed', 'c-orange', '⏱️', '計時算式挑戰', level === 'k' ? '90 秒起（依怪獸等級加時）限時討伐' : (level === 'g12' ? '75 秒起（依怪獸等級加時）限時討伐' : '60 秒起（依怪獸等級加時）限時討伐')),
-        card('cards', 'c-purple', '🃏', '數字配對翻牌', level === 'g3' ? '找出 8 對算式和答案' : '找出 6 對算式和答案'),
-        card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
-        card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！'),
-        card('fruitNinja', 'c-orange', '🍉', '忍者切水果', '滑動刀光砍掉正確答案的水果！'),
-        card('catchMath', 'c-purple', '🏴‍☠️', '算式海賊王', '草帽夥伴出擊！打掉等於目標數字的算式！'),
-        card('whackMath', 'c-green', '🔨', '算式打地鼠', '九宮格冒地鼠！敲出對應算式或答案'),
-        card('trenchBug', 'c-orange', '🪨', '深溝打蟲大戰', '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！'),
-        card('mathRace', 'c-blue', '🏎️', '極速數學賽車', '左中右三車道狂飆，衝過正確答案！'),
-        (isTest || level === 'g3')
-          ? card('scaleMath', 'c-blue', '⚖️', '天秤比大小', '分數小數・公尺公分・公斤公克・公升毫升換算！')
-          : null,
-        (isTest || level !== 'k')
-          ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
-          : null
-      ),
-      el('div', { class: 'section-title' }, '📖 語文'),
-      el('div', { class: 'menu-grid' },
-        (isTest || level === 'g3')
-          ? card('meaning', 'c-green', '📖', '看說明猜成語', '看說明選成語・看成語選說明')
-          : null,
-        card('blank', 'c-pink', '✏️', '成語填空', level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字'),
-        card('frogRiver', 'c-green', '🐸', '青蛙過河',
-          level === 'k'
-            ? '聽語音唸 2 次，跳上正確的大注音荷葉！'
-            : (level === 'g12'
-              ? '無注音！4 排×4 片荷葉，聽成語連跳過河！'
-              : '進階無注音！聽 1 次成語，閃過同音陷阱荷葉！')),
-        (isTest || level === 'g3')
-          ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
-          : null,
-        (isTest || level === 'g3')
-          ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
-          : null,
-        (isTest || level === 'g3')
-          ? card('typoHunt', 'c-purple', '🧐', '挑錯字達人', '找出句子裡用錯的字（的/得、乾/幹等）')
-          : null,
-        (isTest || level !== 'k')
-          ? card('radicalRace', 'c-blue', '🏎️', '部首極速賽車', level === 'g12' ? '三車道衝刺！選出國字的正確部首' : '進階易混淆部首極速挑戰！')
-          : null
-      ),
-      el('div', { class: 'section-title' }, '🧠 腦力激盪'),
-      el('div', { class: 'menu-grid' },
-        card('geomDrop', 'c-purple', '🧩', '幾何拼圖挑戰', level === 'k' ? '從 8 塊中選 2 塊拼出目標形狀' : (level === 'g12' ? '從 8 塊中選 2～3 塊拼出目標形狀' : '從 8 塊中選 2～4 塊拼出目標形狀')),
-        card('colorDrop', 'c-pink', '🎨', '調色盤挑戰', '從 8 顆彩球中選 2 顆調出目標顏色！')
-      ),
-      el('div', { class: 'section-title' }, '🏠 生活'),
-      el('div', { class: 'menu-grid' },
-        card('clockMaker', 'c-orange', '🕰️', '小小鐘錶匠', level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題')),
-        card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '本島 19 縣市看名點圖 × 看圖選名'),
-        card('shinchanQuiz', 'c-pink', '🖍️', '小新生活問答', level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識')),
-        card('magnetGame', 'c-purple', '🧲', '磁鐵接物大挑戰', '異極相吸接食物・同極相斥彈飛炸彈！'),
-        (isTest || level !== 'g3')
-          ? card('measureQuiz', 'c-blue', '📏', '量詞大考驗', level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰')
-          : null
-      ),
-      el('div', { class: 'section-title' }, level === 'k' ? '🔤 English' : (level === 'g12' ? '🔤 English (中班基礎)' : '🔤 English (Age 8)')),
-      el('div', { class: 'menu-grid' },
-        level === 'k'
-          ? card('enPicture', 'c-blue', '🖼️', 'Look & Choose', '1000 Illustrated Words')
-          : (level === 'g12'
-            ? card('enPicture7', 'c-blue', '🖼️', 'Look & Choose', '750 Easy Everyday Words')
-            : card('enPicture8', 'c-blue', '🖼️', 'Look & Choose', '500 Age-8 Words + Definitions')),
-        level === 'k'
-          ? card('enSpell', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–2 missing letters')
-          : (level === 'g12'
-            ? card('enSpell7', 'c-purple', '✍️', 'Complete the Word', '750 Easy Words · 1 missing letter')
-            : card('enSpell8', 'c-purple', '✍️', 'Complete the Word', 'Fill in 1–3 missing letters')),
-        level === 'k'
-          ? card('enSentence', 'c-green', '💬', 'Fill in the Blank', 'Choose the right word for the sentence')
-          : (level === 'g12'
-            ? card('enSentence7', 'c-green', '💬', 'Fill in the Blank', 'Simple Everyday Sentences')
-            : card('enSentence8', 'c-green', '💬', 'Fill in the Blank', 'Age-8 Sentence Challenge')),
-        level === 'k'
-          ? card('enPhonics', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
-          : (level === 'g12'
-            ? card('enPhonics7', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
-            : card('enPhonics8', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2–3 sound blocks')),
-        level === 'k'
-          ? card('enDialogue', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A with Pocket Monsters!')
-          : (level === 'g12'
-            ? card('enDialogue7', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A traps: Do/Are/Can!')
-            : card('enDialogue8', 'c-pink', '🗣️', 'Dialogue Practice', 'Grammar traps: Do/Does/Did/Will!')),
-        (isTest || level === 'k')
-          ? card('colorRace', 'c-orange', '🏎️', 'Color Race', '28 Basic + Tricky Colors Turbo Race!')
-          : null
-      ),
-      (isTest || level === 'g3') ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
-      (isTest || level === 'g3') ? el('div', { class: 'menu-grid' },
-        card('enPicture', 'c-orange', '🖼️', 'Look & Choose (Hard)', '1000 Advanced Words (Age 10)'),
-        card('enSpell', 'c-green', '✍️', 'Complete the Word (Hard)', 'Fill in 1–3 missing letters'),
-        card('enSentence', 'c-pink', '💬', 'Fill in the Blank (Hard)', 'Age-10 Advanced Sentences'),
-        card('enPhonics', 'c-blue', '🔊', 'Phonics Match (Hard)', 'Listen & tap 3–5 sound blocks'),
-        card('enDialogue8', 'c-purple', '🗣️', 'Dialogue Practice (Hard)', '205 Advanced Long Dialogues')
-      ) : null
-    ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `${L.emoji} ${L.name}`, screen: 'level' });
+      $questCard,
+      $worldBar,
+      $islandGrid
+    ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `🗺️ ${L.player} 的方塊冒險世界`, screen: 'level' });
   }
 
   /* ---------- 勝利寶箱（大獎機率 1%~5% 依怪獸等級） ---------- */
@@ -1946,8 +2140,36 @@
     // 打完一局（不管輸贏）都計入該遊戲本小時 1 次（測試模式不計入）
     const gKey = state.currentGameKey;
     const gName = state.currentGameName;
+    const gIsland = state.currentIsland || findIslandForKey(gKey);
     if (!state.testMode && window.Rewards && Rewards.recordPlay && gKey) {
       Rewards.recordPlay(currentPlayer(), gKey, gName);
+    }
+    // 記錄每日島嶼拯救進度與每日任務
+    let islandNotice = null;
+    let islandAlreadyRescued = false;
+    if (window.Rewards && Rewards.recordDailyProgress && gKey && gIsland) {
+      const { byIsland } = buildGameEntries(state.level, state.testMode === true);
+      const dp = Rewards.recordDailyProgress(currentPlayer(), {
+        gameKey: gKey,
+        islandId: gIsland,
+        won,
+        perfect,
+        tier,
+        availableByIsland: byIsland
+      });
+      islandAlreadyRescued = dp.alreadyRescued;
+      const islMeta = ISLANDS.find(x => x.id === gIsland);
+      const islName = islMeta ? `${islMeta.emoji} ${islMeta.name}` : gIsland;
+      if (dp.justRescued) {
+        islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:#fef3c7;border-color:#f59e0b;color:#92400e' },
+          `🏆 恭喜成功拯救「${islName}」！（今日已拯救 ${dp.rescuedCount} / 5 座島嶼${dp.rescuedCount === 3 ? '，已解鎖額外免費轉盤！' : ''}）`);
+      } else if (won && dp.alreadyRescued) {
+        islandNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#e0f2fe;border-color:#0284c7;color:#075985' },
+          `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回世界地圖去拯救其他島嶼吧！`);
+      } else if (won) {
+        islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
+          `🗺️ 「${islName}」拯救進度：今日 ${dp.islandCount} / ${dp.islandTarget} 款遊戲`);
+      }
     }
     // 獲勝時若裝備招財系夥伴，結算額外加贈金幣
     let partnerCoinNotice = null;
@@ -1989,11 +2211,21 @@
         el('div', { class: 'score' }, score),
         dexNotice,
         partnerCoinNotice,
-        won ? buildChest(tier, monsterName, perfect) : null,
+        islandNotice,
+        (won && !islandAlreadyRescued) ? buildChest(tier, monsterName, perfect) : (won && islandAlreadyRescued
+          ? el('div', { class: 'wheel-area' },
+              el('div', { class: 'island-rescued-block' },
+                el('div', { style: 'font-size:2.2rem;margin-bottom:6px' }, '🏝️✅'),
+                el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, '此島今日已拯救完成！'),
+                el('div', { style: 'font-size:0.9rem;color:#475569;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
+                el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🗺️ 回到世界地圖')
+              )
+            )
+          : null),
         extra,
         el('div', { class: 'btn-row' },
           el('button', { class: 'action-btn c-orange', onclick: safeRetry }, retryLabel),
-          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level) }, menuLabel)
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, gIsland || null) }, menuLabel)
         )
       ),
       modal
@@ -2013,7 +2245,7 @@
 
   /* ---------- 上方按鈕 ---------- */
   // 遊戲中 → 回遊戲選單；遊戲選單 → 回首頁
-  $home.addEventListener('click', () => (currentScreen === 'game' ? showLevel(state.level) : showHome()));
+  $home.addEventListener('click', () => (currentScreen === 'game' ? showLevel(state.level, state.currentIsland || null) : showHome()));
   $title.addEventListener('click', showHome);
   $zhuyin.addEventListener('click', () => { state.zhuyinG3 = !state.zhuyinG3; applyZhuyin(); });
   $sound.addEventListener('click', () => {
