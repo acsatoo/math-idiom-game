@@ -471,6 +471,95 @@
     };
   }
 
+  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath']);
+
+  function guineaPigWheelSvg(lv) {
+    // lv: 0 悠哉吹口哨 / 1 小步快跑 / 2 拼命爆汗 / 3 暴走生氣
+    const bodyFill = lv === 3 ? '#f97316' : '#f59e0b';
+    const cheekFill = lv === 3 ? '#ef4444' : '#fca5a5';
+    const cheekOp = lv === 3 ? '0.88' : (lv === 2 ? '0.68' : '0.45');
+    const face = lv === 0
+      // 閉眼開心吹口哨
+      ? `<path d="M40,42 Q43,39 46,42" fill="none" stroke="#1b2230" stroke-width="2.2" stroke-linecap="round"/>
+         <circle cx="51" cy="46.5" r="2.2" fill="#7c2d12"/>`
+      : lv === 1
+      // 專注小步跑
+      ? `<circle cx="43.5" cy="41.5" r="2.6" fill="#1b2230"/><circle cx="42.7" cy="40.6" r="0.9" fill="#fff"/>
+         <path d="M47,47 Q50,49 52.5,46.5" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>`
+      : lv === 2
+      // 瞪大眼爆汗喘氣
+      ? `<circle cx="43.5" cy="41" r="3.4" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
+         <circle cx="44.2" cy="41" r="1.5" fill="#1b2230"/>
+         <path d="M45,46.5 Q49,53 53,46.5 Z" fill="#b91c1c" stroke="#1b2230" stroke-width="1.5"/>
+         <path d="M46.5,50 Q49,52 51.5,50" fill="#f9a8d4"/>`
+      // 暴走氣噗噗生氣
+      : `<circle cx="43.5" cy="41.8" r="3.2" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
+         <circle cx="44.5" cy="42" r="1.5" fill="#dc2626"/>
+         <path d="M38,36 L47.5,39.5" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
+         <path d="M45,48.5 L53,46.5 L53,51 L45,51 Z" fill="#fff" stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"/>
+         <line x1="47.5" y1="47.8" x2="47.5" y2="51" stroke="#1b2230" stroke-width="1.2"/>
+         <line x1="50.3" y1="47.2" x2="50.3" y2="51" stroke="#1b2230" stroke-width="1.2"/>`;
+
+    const fx = lv === 0
+      // 飄音符
+      ? `<text class="gp-note n1" x="56" y="25" font-size="13" font-weight="900" fill="#fde047" stroke="#1b2230" stroke-width="0.6">♪</text>
+         <text class="gp-note n2" x="64" y="16" font-size="10" font-weight="900" fill="#67e8f9" stroke="#1b2230" stroke-width="0.5">♫</text>`
+      : lv === 2
+      // 狂噴汗珠＋速度線
+      ? `<path class="gp-sweat s1" d="M26,33 Q22,38 26,41 Q30,38 26,33 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+         <path class="gp-sweat s2" d="M31,26 Q28,30 31,32.5 Q34,30 31,26 Z" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="0.9"/>
+         <line class="gp-speed" x1="8" y1="36" x2="18" y2="36" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+         <line class="gp-speed" x1="6" y1="46" x2="16" y2="46" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>`
+      : lv === 3
+      // 怒氣符號＋白蒸氣＋超速線
+      ? `<g class="gp-anger" transform="translate(51,14)">
+           <path d="M2,7 L6,7 L6,3 M13,7 L9,7 L9,3 M2,10 L6,10 L6,14 M13,10 L9,10 L9,14" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
+         </g>
+         <circle class="gp-steam st1" cx="22" cy="24" r="5" fill="#fff" opacity="0.88"/>
+         <circle class="gp-steam st2" cx="15" cy="18" r="3.6" fill="#fff" opacity="0.72"/>
+         <line class="gp-speed fast" x1="4" y1="34" x2="18" y2="34" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
+         <line class="gp-speed fast" x1="3" y1="45" x2="16" y2="45" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+         <line class="gp-speed fast" x1="6" y1="56" x2="18" y2="56" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>`
+      : '';
+
+    return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <!-- 底座支架 -->
+      <path d="M18,74 L30,68 M62,74 L50,68" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="13" y="72" width="54" height="5" rx="2.5" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- 旋轉滾輪 -->
+      <g class="gp-wheel">
+        <circle cx="40" cy="41" r="28" fill="rgba(15,23,42,0.45)" stroke="#cbd5e1" stroke-width="4.2"/>
+        <circle cx="40" cy="41" r="28" fill="none" stroke="#1b2230" stroke-width="1.8"/>
+        <line x1="40" y1="13" x2="40" y2="69" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="12" y1="41" x2="68" y2="41" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="20" y1="21" x2="60" y2="61" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="60" y1="21" x2="20" y2="61" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="40" cy="41" r="4" fill="#fde047" stroke="#1b2230" stroke-width="1.6"/>
+      </g>
+      <!-- 天竺鼠本體（面向右邊奔跑） -->
+      <g class="gp-pig">
+        <!-- 小短腿 -->
+        <ellipse class="gp-leg l1" cx="30" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
+        <ellipse class="gp-leg l2" cx="46" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
+        <!-- 圓滾滾橘白身體 -->
+        <ellipse cx="37" cy="49" rx="16" ry="11.5" fill="${bodyFill}" stroke="#1b2230" stroke-width="2.4"/>
+        <!-- 肚子白色毛斑 -->
+        <path d="M27,54 Q38,61 49,53 Q44,50 38,51 Q31,50 27,54 Z" fill="#fef3c7"/>
+        <!-- 白臉頰斑紋 -->
+        <ellipse cx="44" cy="47" rx="9" ry="7.2" fill="#fffbeb"/>
+        <!-- 小耳朵 -->
+        <ellipse cx="36" cy="36" rx="4.2" ry="3.2" fill="#d97706" stroke="#1b2230" stroke-width="2"/>
+        <ellipse cx="36" cy="36.2" rx="2.1" ry="1.4" fill="#fbcfe8"/>
+        <!-- 粉紅／暴紅臉頰 -->
+        <ellipse cx="41" cy="46.5" rx="3.4" ry="2.2" fill="${cheekFill}" opacity="${cheekOp}"/>
+        <!-- 鼻子 -->
+        <ellipse cx="52.2" cy="44" rx="2" ry="1.6" fill="#fda4af" stroke="#1b2230" stroke-width="1.3"/>
+        ${face}
+      </g>
+      ${fx}
+    </svg>`;
+  }
+
   /* ---------- 打怪闖關戰場元件 ---------- */
   function createBattle({ heroMaxHp, bossMaxHp, capBossHp, atk, isEn = false, endlessBoss = false } = {}) {
     let m = pickMonster();
@@ -507,7 +596,41 @@
     const $bossImg = el('img', { class: 'monster-img', alt: m.en });
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
-    const $field = el('div', { class: 'battle-field' }, $hero, $boss);
+
+    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（依作答速度切換 4 種狀態）
+    const showPig = !TIMED_GAMES.has(state.currentGameKey);
+    const GP_LABELS = [
+      '♪ 悠哉吹口哨',
+      '💨 小步快跑',
+      '💦 拼命爆汗',
+      '💢 氣噗噗暴走'
+    ];
+    let gpLevel = 0;
+    let lastHitAt = Date.now();
+    let gpSvgWrap = null, gpBadge = null, $gpBox = null, gpTimer = null;
+
+    function setPigLevel(lv) {
+      if (!showPig || !$gpBox) return;
+      gpLevel = lv;
+      $gpBox.className = `gp-wheel-box lv-${lv}`;
+      gpSvgWrap.innerHTML = guineaPigWheelSvg(lv);
+      gpBadge.textContent = GP_LABELS[lv];
+    }
+
+    if (showPig) {
+      gpSvgWrap = el('div', { class: 'gp-svg-wrap', html: guineaPigWheelSvg(0) });
+      gpBadge = el('div', { class: 'gp-badge' }, GP_LABELS[0]);
+      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap, gpBadge);
+      gpTimer = setInterval(() => {
+        if (!$stage.isConnected) { clearInterval(gpTimer); gpTimer = null; return; }
+        if (bossHp === 0 || heroHp === 0) return;
+        const idleSec = (Date.now() - lastHitAt) / 1000;
+        const target = idleSec > 13 ? 0 : (idleSec > 8 ? Math.min(gpLevel, 1) : gpLevel);
+        if (target < gpLevel) setPigLevel(target);
+      }, 1000);
+    }
+
+    const $field = el('div', { class: 'battle-field' }, $hero, $gpBox, $boss);
 
     const stepNodes = [];
     const cap = Math.min(bMax, 15);
@@ -652,6 +775,12 @@
     }
 
     function hitBoss() {
+      if (showPig) {
+        const dt = (Date.now() - lastHitAt) / 1000;
+        lastHitAt = Date.now();
+        const nextLv = dt < 3.0 ? 3 : (dt < 6.0 ? 2 : (dt < 12.0 ? 1 : 0));
+        setPigLevel(nextLv);
+      }
       combo++;
       const isCrit = combo >= 3;
       bossHp = Math.max(0, bossHp - 1);

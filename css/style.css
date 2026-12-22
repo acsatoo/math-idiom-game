@@ -2657,6 +2657,88 @@ rt, rt.zy-rt {
 .tw-opts { margin-top: 12px; }
 .tw-opt { font-size: 1.55rem; min-height: 70px; }
 
+/* ---------- 🐹 無限時遊戲：跑滾輪天竺鼠（4 段速度） ---------- */
+.gp-wheel-box {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-bottom: 2px; pointer-events: none;
+  flex-shrink: 0;
+}
+.gp-svg-wrap { width: 78px; height: 78px; line-height: 0; }
+.gp-svg-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gp-badge {
+  margin-top: -2px; padding: 1px 8px;
+  border-radius: 999px; border: 2px solid #1b2230;
+  background: rgba(255, 255, 255, 0.94); color: #1b2230;
+  font-size: 0.68rem; font-weight: 900; white-space: nowrap;
+  box-shadow: 0 2px 0 #1b2230;
+}
+.gp-wheel { transform-origin: 40px 41px; }
+.gp-wheel-box.lv-0 .gp-wheel { animation: gpSpin 2.6s linear infinite; }
+.gp-wheel-box.lv-1 .gp-wheel { animation: gpSpin 1.15s linear infinite; }
+.gp-wheel-box.lv-2 .gp-wheel { animation: gpSpin 0.52s linear infinite; }
+.gp-wheel-box.lv-3 .gp-wheel { animation: gpSpin 0.22s linear infinite; }
+
+.gp-pig { transform-origin: 37px 52px; }
+.gp-wheel-box.lv-0 .gp-pig { animation: gpBounce 0.75s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-1 .gp-pig { animation: gpBounce 0.34s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-2 .gp-pig { animation: gpBounceFast 0.17s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-3 .gp-pig { animation: gpBounceFast 0.095s ease-in-out infinite alternate; }
+
+.gp-wheel-box.lv-3 .gp-svg-wrap { animation: gpShake 0.12s linear infinite alternate; }
+.gp-wheel-box.lv-3 .gp-badge { background: #fee2e2; color: #b91c1c; border-color: #991b1b; }
+.gp-wheel-box.lv-2 .gp-badge { background: #e0f2fe; color: #0369a1; border-color: #075985; }
+.gp-wheel-box.lv-0 .gp-badge { background: #fef9c3; color: #854d0e; }
+
+.gp-leg.l1 { transform-origin: 30px 59px; }
+.gp-leg.l2 { transform-origin: 46px 59px; }
+.gp-wheel-box.lv-0 .gp-leg.l1 { animation: gpLeg 0.65s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-0 .gp-leg.l2 { animation: gpLeg 0.65s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-1 .gp-leg.l1 { animation: gpLeg 0.28s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-1 .gp-leg.l2 { animation: gpLeg 0.28s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-2 .gp-leg.l1 { animation: gpLeg 0.14s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-2 .gp-leg.l2 { animation: gpLeg 0.14s ease-in-out infinite alternate-reverse; }
+.gp-wheel-box.lv-3 .gp-leg.l1 { animation: gpLeg 0.075s ease-in-out infinite alternate; }
+.gp-wheel-box.lv-3 .gp-leg.l2 { animation: gpLeg 0.075s ease-in-out infinite alternate-reverse; }
+
+.gp-note { animation: gpFloat 1.5s ease-in-out infinite; }
+.gp-note.n2 { animation-delay: -0.75s; }
+.gp-sweat { animation: gpSweat 0.55s ease-in infinite; }
+.gp-sweat.s2 { animation-delay: -0.25s; }
+.gp-anger { transform-origin: 7px 8px; animation: gpPulse 0.22s ease-in-out infinite alternate; }
+.gp-steam { animation: gpSteam 0.5s ease-out infinite; }
+.gp-steam.st2 { animation-delay: -0.25s; }
+.gp-speed { animation: gpSpeed 0.3s linear infinite; }
+.gp-speed.fast { animation-duration: 0.16s; }
+
+@keyframes gpSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes gpBounce { from { transform: translateY(0px); } to { transform: translateY(-2.5px); } }
+@keyframes gpBounceFast { from { transform: translateY(0px) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
+@keyframes gpShake { from { transform: translate(-1.5px, 0); } to { transform: translate(1.5px, -1px); } }
+@keyframes gpLeg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes gpFloat {
+  0% { transform: translate(0, 2px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(8px, -12px); opacity: 0; }
+}
+@keyframes gpSweat {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(-10px, 6px); opacity: 0; }
+}
+@keyframes gpPulse { from { transform: translate(51px, 14px) scale(0.9); } to { transform: translate(51px, 14px) scale(1.22); } }
+@keyframes gpSteam {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-10px, -10px) scale(1.3); opacity: 0; }
+}
+@keyframes gpSpeed {
+  0% { transform: translateX(4px); opacity: 1; }
+  100% { transform: translateX(-8px); opacity: 0; }
+}
+@media (max-width: 520px) {
+  .gp-svg-wrap { width: 64px; height: 64px; }
+  .gp-badge { font-size: 0.6rem; padding: 1px 6px; }
+}
+
 /* ---------- 🏠 生活：量詞大考驗（6 選 1） ---------- */
 .mw-card {
   background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
