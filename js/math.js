@@ -3230,6 +3230,7 @@
           : `${icon} ${askSideZh}比較輕！請放比「${knownLabel}」更小的數值`);
 
       return {
+        cat,
         known: { label: knownLabel, val: knownVal, kind: 'unit' },
         knownSide, rel, tiltDeg, hintTxt,
         rightOpt,
@@ -3299,6 +3300,7 @@
           : `⚖️ 天秤保持平衡！請放「一樣重」的砝碼`);
 
       return {
+        cat: 'fracDec',
         known, knownSide, rel, tiltDeg, hintTxt,
         rightOpt,
         opts: shuffle([rightOpt, ...wrongOpts]),
@@ -3356,7 +3358,16 @@
         el('div', { class: 'scale-pivot' })
       );
 
-      const $stage = el('div', { class: 'scale-card' },
+      const THEME_META = {
+        fracDec: { cls: 'theme-fracDec', tag: '👑 黃金分數小數天秤' },
+        length:  { cls: 'theme-length',  tag: '📏 工匠木尺長度天秤' },
+        weight:  { cls: 'theme-weight',  tag: '⚙️ 重裝鑄鐵重量磅秤' },
+        volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤' }
+      };
+      const tm = THEME_META[r.cat] || THEME_META.fracDec;
+
+      const $stage = el('div', { class: `scale-card ${tm.cls}` },
+        el('div', { class: 'scale-theme-tag' }, tm.tag),
         el('div', { class: 'scale-hint-badge' }, r.hintTxt),
         el('div', { class: 'scale-arena' },
           $beam,
@@ -3385,17 +3396,18 @@
 
             const cmpSym = r.rel === 'heavier' ? '＞' : (r.rel === 'lighter' ? '＜' : '＝');
             const isDone = battle.isHeroDead() || battle.isBossDead();
-            const goNext = () => (isDone ? finish() : show());
+            const goNext = () => {
+              clearTimeout(nextTimer);
+              if (isDone) return finish();
+              show();
+            };
 
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
               el('div', { class: 'typo-result-head' }, `🎉 放對了！${opt.label} ${cmpSym} ${r.known.label}！`),
-              el('div', { class: 'typo-note' }, `💡 ${r.note}`),
-              el('button', {
-                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
-                onclick: goNext
-              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+              el('div', { class: 'typo-note' }, `💡 ${r.note}`)
             ));
+            nextTimer = setTimeout(goNext, 1350);
           } else {
             mistakes++;
             histEntry.wrong = true;

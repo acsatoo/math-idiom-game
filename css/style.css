@@ -1573,6 +1573,101 @@ rt, rt.zy-rt {
   transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; background: var(--yellow); color: #1b2230;
 }
 
+/* ---------- ⚖️ 天秤比大小：4 種單位專屬天秤造型 ---------- */
+.scale-theme-tag {
+  display: inline-block; padding: 3px 12px; margin-bottom: 8px;
+  border-radius: 999px; border: 2px solid #1b2230;
+  font-size: 0.82rem; font-weight: 900; letter-spacing: 0.03em;
+  background: #fff; color: #1b2230;
+}
+.scale-card.theme-fracDec {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #b45309;
+}
+.scale-card.theme-fracDec .scale-theme-tag { background: #fde047; color: #78350f; }
+.scale-card.theme-fracDec .scale-beam {
+  height: 16px;
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  box-shadow: 0 3px 0 #78350f, 0 0 12px rgba(251, 191, 36, 0.45);
+}
+.scale-card.theme-fracDec .scale-pivot {
+  background: radial-gradient(circle at 35% 30%, #fef08a 0%, #eab308 65%, #a16207 100%);
+}
+.scale-card.theme-fracDec .scale-pan {
+  width: 96px; height: 18px; border-radius: 4px 4px 20px 20px;
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  border-color: #78350f;
+}
+.scale-card.theme-fracDec .scale-base {
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+}
+
+.scale-card.theme-length {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #9a3412;
+}
+.scale-card.theme-length .scale-theme-tag { background: #fed7aa; color: #7c2d12; }
+.scale-card.theme-length .scale-beam {
+  height: 20px; border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(124,45,18,0.65) 0 2px, transparent 2px 16px) bottom / 100% 8px no-repeat,
+    linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+  border-color: #7c2d12;
+  box-shadow: 0 4px 0 #451a03;
+}
+.scale-card.theme-length .scale-pan {
+  width: 96px; height: 16px; border-radius: 3px 3px 8px 8px;
+  background: linear-gradient(180deg, #d6a46c 0%, #b47b3d 100%);
+  border-color: #451a03;
+}
+.scale-card.theme-length .scale-base {
+  background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+}
+
+.scale-card.theme-weight {
+  background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+  border-color: #1e293b;
+}
+.scale-card.theme-weight .scale-theme-tag { background: #334155; color: #f8fafc; }
+.scale-card.theme-weight .scale-beam {
+  height: 22px; border-radius: 6px;
+  background:
+    radial-gradient(circle, #e2e8f0 2px, transparent 2.5px) left 14px center / 24px 24px no-repeat,
+    radial-gradient(circle, #e2e8f0 2px, transparent 2.5px) right 14px center / 24px 24px no-repeat,
+    linear-gradient(180deg, #64748b 0%, #334155 60%, #1e293b 100%);
+  border-width: 3.5px; border-color: #0f172a;
+  box-shadow: 0 4px 0 #0f172a;
+}
+.scale-card.theme-weight .scale-pan {
+  width: 100px; height: 20px; border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+  border: 3.5px solid #0f172a;
+}
+.scale-card.theme-weight .scale-base {
+  background: linear-gradient(180deg, #475569 0%, #0f172a 100%);
+}
+
+.scale-card.theme-volume {
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+  border-color: #0e7490;
+}
+.scale-card.theme-volume .scale-theme-tag { background: #67e8f9; color: #164e63; }
+.scale-card.theme-volume .scale-beam {
+  height: 16px; border-radius: 999px;
+  background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 100%);
+  border-color: #155e75;
+  box-shadow: 0 3px 0 #164e63, 0 0 12px rgba(6, 182, 212, 0.45);
+}
+.scale-card.theme-volume .scale-pan {
+  width: 96px; height: 24px; border-radius: 4px 4px 16px 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, #22d3ee 55%, #0891b2 100%);
+  border: 3px solid #155e75;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.85);
+}
+.scale-card.theme-volume .scale-base {
+  background: linear-gradient(180deg, #06b6d4 0%, #155e75 100%);
+}
+
 /* ---------- ⚖️ 天秤比大小（分數 × 小數） ---------- */
 .scale-card {
   background: linear-gradient(180deg, #fffdf7 0%, #f1f5f9 100%);
