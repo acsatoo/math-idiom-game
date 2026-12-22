@@ -1165,6 +1165,7 @@
 
             const isDone = battle.isHeroDead() || battle.isBossDead();
             const goNext = () => {
+              clearTimeout(nextTimer);
               if (isDone) return finish();
               idx++;
               show();
@@ -1173,12 +1174,9 @@
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
               el('div', { class: 'typo-result-head' }, `🎉 答對了！正確答案是「${ans}」`),
-              el('div', { class: 'typo-note' }, `💡 ${fullSentence}（${tip}）`),
-              el('button', {
-                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
-                onclick: goNext
-              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+              el('div', { class: 'typo-note' }, `💡 ${fullSentence}（${tip}）`)
             ));
+            nextTimer = setTimeout(goNext, 1100);
           } else {
             mistakes++;
             btn.classList.add('wrong');
