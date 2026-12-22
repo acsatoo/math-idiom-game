@@ -3093,6 +3093,7 @@
     const battle = App.createBattle();
     const monster = battle.monster();
     let correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    const scaleHistory = [];
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -3297,6 +3298,14 @@
       $body.innerHTML = '';
 
       const r = buildRound();
+      const cmpSym = r.rel === 'heavier' ? '＞' : (r.rel === 'lighter' ? '＜' : '＝');
+      const histEntry = {
+        q: `${r.hintTxt}（已知 ${r.known.label}）`,
+        ans: `${r.rightOpt.label} ${cmpSym} ${r.known.label}`,
+        tip: r.note || '',
+        wrong: false
+      };
+      scaleHistory.push(histEntry);
       const $fb = el('div');
 
       const $leftPanContent = el('div', {
@@ -3373,6 +3382,7 @@
             ));
           } else {
             mistakes++;
+            histEntry.wrong = true;
             btn.classList.add('wrong');
             btn.disabled = true;
             battle.hitHero();
@@ -3400,11 +3410,12 @@
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `天秤大師！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(scaleHistory, '⚖️ 天秤比大小解析');
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
         won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
-        retry: startScaleMath
+        retry: startScaleMath, extra, modal
       });
     }
 

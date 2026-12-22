@@ -913,6 +913,7 @@
     let deck = shuffle(pool);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     const wrong = [];
+    const shinHistory = [];
 
     const battle = App.createBattle();
     const monster = battle.monster();
@@ -935,6 +936,11 @@
 
       const item = deck[idx];
       const rightText = item.opts[item.a];
+      let histEntry = shinHistory.find(h => h.q === item.q);
+      if (!histEntry) {
+        histEntry = { q: item.q, ans: rightText, tip: item.tip || '', wrong: false };
+        shinHistory.push(histEntry);
+      }
       const options = shuffle(item.opts.slice());
 
       const $avatar = el('div', { class: 'shin-avatar', html: shinchanSvg('normal') });
@@ -993,6 +999,7 @@
             btn.classList.add('wrong');
             btn.disabled = true;
             if (!wrong.some(w => w.q === item.q)) wrong.push(item);
+            if (histEntry) histEntry.wrong = true;
             $avatar.innerHTML = shinchanSvg('doubt');
             $avatar.classList.remove('smile-anim');
             void $avatar.offsetWidth;
@@ -1027,30 +1034,7 @@
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `小新生活王！打倒 LV.${monster.tier} ${monster.zh}！` };
-      let modal = null, extra = null;
-      if (wrong.length > 0) {
-        const list = el('div', { class: 'review-list' },
-          wrong.map(it =>
-            el('div', { class: 'review-item' },
-              el('div', { class: 'review-head' },
-                el('span', { class: 'review-word' }, `${it.q} → ${it.opts[it.a]}`)
-              ),
-              el('div', { class: 'review-meaning' }, it.tip || '')
-            )
-          )
-        );
-        modal = el('div', { class: 'modal-backdrop' },
-          el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-            el('h3', { class: 'modal-title' }, `🖍️ 小新生活小知識複習（${wrong.length} 題）`),
-            list,
-            el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
-          )
-        );
-        modal.addEventListener('click', () => { modal.hidden = true; });
-        extra = el('div', { style: 'margin-bottom:16px' },
-          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看錯過的 ${wrong.length} 題小知識`)
-        );
-      }
+      const { extra, modal } = App.buildQuizReview(shinHistory, '🖍️ 小新生活問答解析');
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
@@ -1079,6 +1063,7 @@
     const queue = shuffle(bank);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     const wrong = [];
+    const mwHistory = [];
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -1122,6 +1107,11 @@
       const [pre, post = ''] = sentence.split('＿');
       const fullSentence = sentence.replace('＿', ans);
       const speakQuestion = sentence.replace('＿', '什麼');
+      let mwHistEntry = mwHistory.find(h => h.q === sentence);
+      if (!mwHistEntry) {
+        mwHistEntry = { q: sentence, ans: `【${ans}】（${fullSentence}）`, tip: tip || '', wrong: false };
+        mwHistory.push(mwHistEntry);
+      }
       const options = buildOptions(item);
 
       const $slot = el('span', { class: 'mw-slot' }, '？');
@@ -1180,6 +1170,7 @@
             btn.classList.add('wrong');
             btn.disabled = true;
             if (!wrong.some(w => w[1] === sentence)) wrong.push(item);
+            if (mwHistEntry) mwHistEntry.wrong = true;
             battle.hitHero();
             updateHud();
 
@@ -1206,30 +1197,7 @@
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
         : { emoji: '🏆', title: `量詞小達人！打倒 LV.${monster.tier} ${monster.zh}！` };
-      let modal = null, extra = null;
-      if (wrong.length > 0) {
-        const list = el('div', { class: 'review-list' },
-          wrong.map(it =>
-            el('div', { class: 'review-item' },
-              el('div', { class: 'review-head' },
-                el('span', { class: 'review-word' }, it[1].replace('＿', `【${it[0]}】`))
-              ),
-              el('div', { class: 'review-meaning' }, it[3] || '')
-            )
-          )
-        );
-        modal = el('div', { class: 'modal-backdrop' },
-          el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-            el('h3', { class: 'modal-title' }, `📏 量詞複習（${wrong.length} 題）`),
-            list,
-            el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
-          )
-        );
-        modal.addEventListener('click', () => { modal.hidden = true; });
-        extra = el('div', { style: 'margin-bottom:16px' },
-          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看錯過的 ${wrong.length} 題量詞`)
-        );
-      }
+      const { extra, modal } = App.buildQuizReview(mwHistory, '📏 量詞大考驗解析');
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,

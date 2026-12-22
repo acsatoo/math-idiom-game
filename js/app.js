@@ -1743,6 +1743,40 @@
     setTimeout(() => { sfx('ko'); confetti(90); }, 120);
   }
 
+  /* ---------- 問答類共用：遊戲結束「查看全部題目與解答（錯題 highlight）」 ---------- */
+  function buildQuizReview(history, title) {
+    if (!history || !history.length) return { extra: null, modal: null };
+    const wrongCount = history.filter(h => h.wrong).length;
+    const list = el('div', { class: 'review-list' },
+      history.map((h, i) =>
+        el('div', { class: 'review-item ' + (h.wrong ? 'is-wrong' : 'is-ok') },
+          el('div', { class: 'review-head' },
+            el('span', { class: 'review-badge ' + (h.wrong ? 'bad' : 'ok') }, h.wrong ? '❌ 曾答錯' : '✅ 答對'),
+            el('span', { class: 'review-word' }, `${i + 1}. ${h.q}`)
+          ),
+          el('div', { class: 'review-ans' }, `解答：${h.ans}`),
+          h.tip ? el('div', { class: 'review-meaning' }, `💡 ${h.tip}`) : null
+        )
+      )
+    );
+    const modal = el('div', { class: 'modal-backdrop' },
+      el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+        el('h3', { class: 'modal-title' }, `${title}（共 ${history.length} 題・錯 ${wrongCount} 題）`),
+        list,
+        el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
+      )
+    );
+    modal.hidden = true;
+    modal.addEventListener('click', () => { modal.hidden = true; });
+    const extra = el('div', { style: 'margin-bottom:16px' },
+      el('button', {
+        class: 'pill-btn on',
+        onclick: () => { modal.hidden = false; }
+      }, wrongCount > 0 ? `📋 查看所有題目與解答（錯 ${wrongCount} 題）` : `📋 查看所有題目與解答（共 ${history.length} 題）`)
+    );
+    return { extra, modal };
+  }
+
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
     // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（確保後續 recordPlay 同步時一定帶著最新 _dex）
@@ -1831,7 +1865,7 @@
     state, games: {},
     el, rand, shuffle, sample, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
-    setScreen, onCleanup, showHome, showLevel, showResult, openBonusWheel, cheer,
+    setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
     start: showHome

@@ -1525,8 +1525,9 @@
     function buildWrongModal() {
       const list = el('div', { class: 'review-list' },
         wrong.map(item =>
-          el('div', { class: 'review-item' },
+          el('div', { class: 'review-item is-wrong' },
             el('div', { class: 'review-head' },
+              el('span', { class: 'review-badge bad' }, '❌ 曾答錯'),
               el('span', { class: 'review-word' }, `${item.bad} → ${item.fix}`)
             ),
             el('div', { class: 'review-meaning' }, item.plain),

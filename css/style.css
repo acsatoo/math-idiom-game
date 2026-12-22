@@ -2855,6 +2855,27 @@ rt, rt.zy-rt {
   .mw-opt-btn { min-height: 74px; font-size: 1.8rem; }
 }
 
+/* ---------- 📋 問答題結算：全部題目與解答（錯題 highlight） ---------- */
+.review-item.is-wrong {
+  background: #fff1f2 !important;
+  border: 3px solid #ef4444 !important;
+  box-shadow: 0 3px 0 #b91c1c;
+}
+.review-item.is-ok {
+  background: #f0fdf4 !important;
+  border: 2px solid #86efac !important;
+}
+.review-badge {
+  display: inline-block; padding: 2px 8px; margin-right: 6px;
+  border-radius: 999px; font-size: 0.78rem; font-weight: 900;
+  vertical-align: middle; white-space: nowrap;
+}
+.review-badge.bad { background: #ef4444; color: #fff; }
+.review-badge.ok { background: #22c55e; color: #fff; }
+.review-ans {
+  margin-top: 4px; font-size: 0.96rem; font-weight: 900; color: #0f172a;
+}
+
 /* ---------- 🔤 English: Phonics Match ---------- */
 .phonics-top { padding: 14px; }
 .phonics-head {
