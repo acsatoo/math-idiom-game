@@ -298,6 +298,51 @@
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
   </svg>`;
 
+  const VIC_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- 灰色連帽外套領帽 -->
+    <path d="M24,46 Q20,30 34,26 L60,26 Q74,30 70,46 Z" fill="#94a3b8" stroke="#1b2230" stroke-width="3.5"/>
+    <!-- 小耳朵 -->
+    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3"/>
+    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3"/>
+    <!-- 溫暖膚色方塊頭 -->
+    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f1c49a" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 俐落黑色短髮＋層次齊瀏海 -->
+    <path d="M28,26 L28,15 Q30,7 47,7 Q64,7 66,15 L66,26 L61,21 L57,26 L53,20 L48,25 L43,19 L39,25 L34,20 Z" fill="#181b20" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- 眉毛 -->
+    <path d="M36,24 L44,23.5 M50,23.5 L58,24" stroke="#181b20" stroke-width="2" stroke-linecap="round"/>
+    <!-- 帥氣黑眼睛＋小白點反光 -->
+    <circle cx="40.5" cy="29" r="3.1" fill="#1b2230"/><circle cx="39.5" cy="28" r="1" fill="#fff"/>
+    <circle cx="53.5" cy="29" r="3.1" fill="#1b2230"/><circle cx="52.5" cy="28" r="1" fill="#fff"/>
+    <!-- 自信微抿嘴角 -->
+    <path d="M43,36 Q47,38 52,35.5" fill="none" stroke="#9a5d42" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 內搭深炭褐 T 恤 -->
+    <rect x="25" y="42" width="44" height="33" rx="5" fill="#3f3a36" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 淺灰開襟拉鍊連帽外套 -->
+    <path d="M25,42 L41,42 L40,75 L25,75 Z" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M53,42 L69,42 L69,75 L54,75 Z" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- 外套翻領與拉鍊 -->
+    <polygon points="33,42 42,42 40,51" fill="#cbd5e1" stroke="#1b2230" stroke-width="2"/>
+    <polygon points="61,42 52,42 54,51" fill="#cbd5e1" stroke="#1b2230" stroke-width="2"/>
+    <line x1="40.5" y1="50" x2="40.5" y2="74" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <line x1="53.5" y1="50" x2="53.5" y2="74" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <!-- 外套灰色袖子＋雙手 -->
+    <rect x="12" y="44" width="13" height="19" rx="4" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="12.5" y="61" width="12" height="9" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3.2"/>
+    <rect x="69" y="44" width="13" height="19" rx="4" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="69.5" y="61" width="12" height="9" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3.2"/>
+    <!-- 深灰長褲 -->
+    <rect x="28" y="75" width="16" height="24" rx="3" fill="#334155" stroke="#1b2230" stroke-width="3.8"/>
+    <rect x="50" y="75" width="16" height="24" rx="3" fill="#334155" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 發光鑽石能量劍 -->
+    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  </svg>`;
+
+  function currentHeroSvg() {
+    return state.level === 'g3' ? VIC_HERO_SVG : HERO_SVG;
+  }
+
   const SLASH_SVG = (crit) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <path d="M18 96 Q54 22 108 14 Q68 50 36 106 Z" fill="${crit ? '#fff176' : '#aef7ff'}" stroke="${crit ? '#ff6b00' : '#00b4ff'}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M32 100 Q62 42 104 24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
@@ -366,7 +411,7 @@
     const $vignette = el('div', { class: 'battle-vignette' });
     const $combo = el('div', { class: 'combo-badge' });
 
-    const $hero = el('div', { class: 'fighter hero', html: HERO_SVG });
+    const $hero = el('div', { class: 'fighter hero', html: currentHeroSvg() });
     const $bossImg = el('img', { class: 'monster-img', alt: m.en });
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
@@ -604,7 +649,7 @@
   /* ---------- 吉祥物（方塊騎士） ---------- */
   function mascot(text) {
     return el('div', { class: 'mascot' },
-      el('div', { class: 'owl', html: HERO_SVG }),
+      el('div', { class: 'owl', html: currentHeroSvg() }),
       el('div', { class: 'bubble' }, text));
   }
 
