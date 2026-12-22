@@ -2228,31 +2228,58 @@
     });
   }
 
-  /* ==================== 🔨 算式打地鼠（九宮格・雙模式：算式打答案 / 答案打算式） ==================== */
-  const MOLE_SVG = (bonked = false) => `<svg viewBox="0 0 90 78" xmlns="http://www.w3.org/2000/svg">
-    <!-- 圓潤小耳朵 -->
-    <circle cx="24" cy="22" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
-    <circle cx="24" cy="22" r="5" fill="#f5b79c"/>
-    <circle cx="66" cy="22" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
-    <circle cx="66" cy="22" r="5" fill="#f5b79c"/>
-    <!-- 可愛棕色地鼠頭身體 -->
-    <path d="M16,78 L16,38 Q16,10 45,10 Q74,10 74,38 L74,78 Z" fill="#a46d40" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
-    <!-- 頭頂呆毛 -->
-    <path d="M40,12 Q42,2 45,11 Q49,1 51,12" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
-    <!-- 淡米色圓肚臉 -->
-    <ellipse cx="45" cy="52" rx="18" ry="15" fill="#f5dec4"/>
-    ${bonked
-      ? `<path d="M31,32 L39,40 M39,32 L31,40 M51,32 L59,40 M59,32 L51,40" stroke="#1b2230" stroke-width="3.5" stroke-linecap="round"/>`
-      : `<circle cx="34" cy="36" r="4.5" fill="#1b2230"/><circle cx="32.5" cy="34.5" r="1.5" fill="#fff"/>
-         <circle cx="56" cy="36" r="4.5" fill="#1b2230"/><circle cx="54.5" cy="34.5" r="1.5" fill="#fff"/>`}
-    <!-- 粉紅大鼻子與門牙 -->
-    <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.5"/>
-    <rect x="40" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
-    <rect x="45" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
-    <!-- 紅暈 -->
-    <ellipse cx="26" cy="45" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
-    <ellipse cx="64" cy="45" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
-  </svg>`;
+  /* ==================== 🔨 算式打地鼠（九宮格・隨機冒出・答對才換題・頭暈/嘲笑表情） ==================== */
+  const MOLE_SVG = (mood = 'normal') => {
+    let face = '';
+    let fx = '';
+    if (mood === 'dizzy') {
+      // 敲對：蚊香頭暈眼＋頭頂旋轉金星＋歪嘴吐舌
+      face = `
+        <path d="M30,36 C30,30 39,30 39,36 C39,40 33,40 33,36 C33,34 36,34 36,36" fill="none" stroke="#1b2230" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M51,36 C51,30 60,30 60,36 C60,40 54,40 54,36 C54,34 57,34 57,36" fill="none" stroke="#1b2230" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.4"/>
+        <path d="M36,56 Q45,52 54,57" fill="none" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="50" cy="60" rx="5" ry="4" fill="#fb7185" stroke="#1b2230" stroke-width="2"/>`;
+      fx = `
+        <g class="mole-dizzy-stars">
+          <text x="14" y="16" font-size="18">⭐</text>
+          <text x="38" y="6" font-size="16">💫</text>
+          <text x="64" y="16" font-size="18">⭐</text>
+        </g>`;
+    } else if (mood === 'laugh') {
+      // 敲錯：瞇眼大笑＋吐舌頭嘲笑「略略略」
+      face = `
+        <path d="M27,32 L38,37 L27,41" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M63,32 L52,37 L63,41" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="45" cy="45" rx="6.5" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
+        <path d="M33,53 Q45,67 57,53 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M39,58 Q45,70 51,58 Z" fill="#fb7185" stroke="#1b2230" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="40" y="53" width="5" height="4" rx="1" fill="#fff"/>
+        <rect x="45" y="53" width="5" height="4" rx="1" fill="#fff"/>`;
+    } else {
+      face = `
+        <circle cx="34" cy="36" r="4.5" fill="#1b2230"/><circle cx="32.5" cy="34.5" r="1.5" fill="#fff"/>
+        <circle cx="56" cy="36" r="4.5" fill="#1b2230"/><circle cx="54.5" cy="34.5" r="1.5" fill="#fff"/>
+        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.5"/>
+        <rect x="40" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
+        <rect x="45" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>`;
+    }
+    return `<svg viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
+      <circle cx="24" cy="24" r="5" fill="#f5b79c"/>
+      <circle cx="66" cy="24" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
+      <circle cx="66" cy="24" r="5" fill="#f5b79c"/>
+      <path d="M16,80 L16,40 Q16,12 45,12 Q74,12 74,40 L74,80 Z" fill="#a46d40" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40,14 Q42,4 45,13 Q49,3 51,14" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="45" cy="54" rx="18" ry="15" fill="#f5dec4"/>
+      ${face}
+      <ellipse cx="26" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
+      <ellipse cx="64" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
+      ${fx}
+    </svg>`;
+  };
+
+  const TAUNTS = ['略略略～🤪', '哈哈敲錯啦！', '抓不到我～😜', '再算一次喔！'];
 
   function makeWhackExpr(level) {
     if (level === 'k') {
@@ -2276,7 +2303,6 @@
       const a = [2, 3, 5][rand(0, 2)], b = rand(2, 9);
       return { text: `${a} × ${b}`, ans: a * b };
     }
-    // g3
     const r = Math.random();
     if (r < 0.28) {
       const a = rand(15, 65), b = rand(8, 100 - a);
@@ -2340,14 +2366,15 @@
 
   function startWhackMath() {
     const level = App.state.level;
-    const popMs = level === 'k' ? 3500 : (level === 'g12' ? 2900 : 2500);
-    const moleCount = level === 'k' ? 3 : (level === 'g12' ? 4 : 5);
+    const minStay = level === 'k' ? 2100 : (level === 'g12' ? 1750 : 1500);
+    const maxStay = level === 'k' ? 3000 : (level === 'g12' ? 2500 : 2100);
+    const maxConcurrent = level === 'k' ? 2 : (level === 'g12' ? 3 : 3);
     const battle = App.createBattle();
     const monster = battle.monster();
 
-    let correct = 0, mistakes = 0, ended = false, waveLocked = false;
-    let waveTimer = null, nextTimer = null;
-    let currentWave = null;
+    let correct = 0, mistakes = 0, ended = false, qLocked = false;
+    let spawnTimer = null, nextTimer = null;
+    let currentQ = null; // { isExprMode, ans, rightLabel, modeLabel, prompt }
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -2360,15 +2387,16 @@
     const holes = [];
     const $grid = el('div', { class: 'whack-grid' });
     for (let i = 0; i < 9; i++) {
+      const $bubble = el('div', { class: 'mole-bubble' });
       const $sign = el('div', { class: 'mole-sign' });
-      const $moleImg = el('div', { class: 'mole-img', html: MOLE_SVG(false) });
-      const $mole = el('button', { class: 'mole-actor', 'aria-label': '打地鼠' }, $sign, $moleImg);
+      const $moleImg = el('div', { class: 'mole-img', html: MOLE_SVG('normal') });
+      const $mole = el('button', { class: 'mole-actor', 'aria-label': '打地鼠' }, $bubble, $sign, $moleImg);
       const $hole = el('div', { class: 'whack-hole' },
         el('div', { class: 'hole-rim-back' }),
         el('div', { class: 'hole-mask' }, $mole),
         el('div', { class: 'hole-rim-front' })
       );
-      const hObj = { idx: i, $hole, $mole, $sign, $moleImg, active: false, isRight: false, label: '' };
+      const hObj = { idx: i, $hole, $mole, $bubble, $sign, $moleImg, active: false, busy: false, isRight: false, label: '', hideTimer: null };
       $mole.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         whackHole(hObj);
@@ -2382,136 +2410,166 @@
       $score.textContent = `🔨 打中 ${correct} / ${battle.bossMaxHp()} 隻`;
     }
 
-    function hideAllMoles() {
-      holes.forEach(h => {
-        h.active = false;
-        h.isRight = false;
-        h.$mole.classList.remove('up', 'bonked', 'wrong');
-      });
+    function hideHole(h) {
+      clearTimeout(h.hideTimer);
+      h.hideTimer = null;
+      h.active = false;
+      h.busy = false;
+      h.isRight = false;
+      h.$bubble.classList.remove('show');
+      h.$mole.classList.remove('up', 'bonked', 'laughing');
     }
 
-    function buildWave() {
-      const isExprMode = Math.random() < 0.5; // true: 題目是算式、地鼠拿答案；false: 題目是答案、地鼠拿算式
+    function hideAllMoles() {
+      holes.forEach(hideHole);
+    }
+
+    function makeQuestion() {
+      const isExprMode = Math.random() < 0.5;
       const q = makeWhackExpr(level);
-      const items = [];
       if (isExprMode) {
-        items.push({ label: String(q.ans), isRight: true });
-        const used = new Set([q.ans]);
-        const spread = level === 'k' ? 5 : 9;
-        for (let tries = 0; tries < 50 && items.length < moleCount; tries++) {
-          let wrongAns = q.ans + rand(1, spread) * (Math.random() < 0.5 ? 1 : -1);
-          if (wrongAns < 0) wrongAns = q.ans + rand(1, spread);
-          if (level === 'k' && wrongAns > 20) wrongAns = Math.max(0, q.ans - rand(1, 5));
-          if (!used.has(wrongAns)) {
-            used.add(wrongAns);
-            items.push({ label: String(wrongAns), isRight: false });
-          }
-        }
         return {
-          modeLabel: '🔨 看算式・敲「正確答案」的地鼠！',
-          prompt: `${q.text} ＝ ？`,
-          items: shuffle(items)
+          isExprMode: true,
+          ans: q.ans,
+          rightLabel: String(q.ans),
+          modeLabel: '🔨 看算式・敲「正確答案」的地鼠！（答對才換題）',
+          prompt: `${q.text} ＝ ？`
         };
       }
-      // 答案 → 打算式
-      const rightExpr = makeExprForAnswer(q.ans, level);
-      items.push({ label: rightExpr, isRight: true });
-      const usedAns = new Set([q.ans]);
-      const usedExpr = new Set([rightExpr]);
-      for (let tries = 0; tries < 60 && items.length < moleCount; tries++) {
-        const wq = makeWhackExpr(level);
-        if (!usedAns.has(wq.ans) && !usedExpr.has(wq.text)) {
-          usedAns.add(wq.ans);
-          usedExpr.add(wq.text);
-          items.push({ label: wq.text, isRight: false });
-        }
-      }
       return {
-        modeLabel: '🔨 看數字・敲「算起來等於它」的地鼠！',
-        prompt: String(q.ans),
-        items: shuffle(items)
+        isExprMode: false,
+        ans: q.ans,
+        rightLabel: makeExprForAnswer(q.ans, level),
+        modeLabel: '🔨 看數字・敲「算起來等於它」的地鼠！（答對才換題）',
+        prompt: String(q.ans)
       };
     }
 
-    function spawnWave() {
-      clearTimeout(waveTimer);
+    function makeWrongLabel(q) {
+      if (q.isExprMode) {
+        const spread = level === 'k' ? 5 : 9;
+        for (let tries = 0; tries < 25; tries++) {
+          let w = q.ans + rand(1, spread) * (Math.random() < 0.5 ? 1 : -1);
+          if (w < 0) w = q.ans + rand(1, spread);
+          if (level === 'k' && w > 20) w = Math.max(0, q.ans - rand(1, 5));
+          if (w !== q.ans) return String(w);
+        }
+        return String(q.ans + 1);
+      }
+      for (let tries = 0; tries < 30; tries++) {
+        const wq = makeWhackExpr(level);
+        if (wq.ans !== q.ans) return wq.text;
+      }
+      return `${q.ans} + 1`;
+    }
+
+    function popRandomMole() {
+      if (ended || qLocked || !currentQ) return;
+      const activeCount = holes.filter(h => h.active || h.busy).length;
+      if (activeCount < maxConcurrent) {
+        const free = holes.filter(h => !h.active && !h.busy);
+        if (free.length > 0) {
+          const h = free[rand(0, free.length - 1)];
+          const hasRightUp = holes.some(x => x.active && x.isRight);
+          // 場上若沒有正確地鼠，提高出現機率（約 48%），讓玩家不會等太久
+          const isRight = !hasRightUp && Math.random() < 0.48;
+          h.isRight = isRight;
+          h.label = isRight ? currentQ.rightLabel : makeWrongLabel(currentQ);
+          h.active = true;
+          h.busy = false;
+          h.$bubble.textContent = '';
+          h.$bubble.classList.remove('show');
+          h.$sign.textContent = h.label;
+          h.$moleImg.innerHTML = MOLE_SVG('normal');
+          h.$mole.classList.remove('bonked', 'laughing');
+          // 強制重繪後彈出
+          void h.$mole.offsetWidth;
+          h.$mole.classList.add('up');
+
+          const stayMs = rand(minStay, maxStay);
+          h.hideTimer = setTimeout(() => {
+            if (!h.busy && !ended && !qLocked) hideHole(h);
+          }, stayMs);
+        }
+      }
+      spawnTimer = setTimeout(popRandomMole, rand(420, 820));
+    }
+
+    function startQuestion() {
+      clearTimeout(spawnTimer);
       clearTimeout(nextTimer);
       if (ended) return;
-      waveLocked = false;
+      qLocked = false;
       $fb.innerHTML = '';
       hideAllMoles();
 
-      currentWave = buildWave();
-      $modeTag.textContent = currentWave.modeLabel;
-      $promptVal.textContent = currentWave.prompt;
+      currentQ = makeQuestion();
+      $modeTag.textContent = currentQ.modeLabel;
+      $promptVal.textContent = currentQ.prompt;
 
-      const pickIdxs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, currentWave.items.length);
-      pickIdxs.forEach((holeIdx, i) => {
-        const h = holes[holeIdx];
-        const item = currentWave.items[i];
-        h.active = true;
-        h.isRight = item.isRight;
-        h.label = item.label;
-        h.$sign.textContent = item.label;
-        h.$moleImg.innerHTML = MOLE_SVG(false);
-        h.$mole.classList.remove('bonked', 'wrong');
-        // 微小錯開冒出更有生氣
-        setTimeout(() => {
-          if (h.active && !ended) h.$mole.classList.add('up');
-        }, i * 70);
-      });
-
-      // 時間到還沒打中就換下一批冒出（不扣血，避免壓力太大）
-      waveTimer = setTimeout(() => {
-        if (!ended && !waveLocked) {
-          hideAllMoles();
-          nextTimer = setTimeout(spawnWave, 380);
-        }
-      }, popMs);
+      // 立刻隨機冒出第一隻地鼠，接著錯開隨機冒出！
+      popRandomMole();
     }
 
     function whackHole(h) {
-      if (ended || waveLocked || !h.active) return;
+      if (ended || qLocked || !h.active || h.busy) return;
+      clearTimeout(h.hideTimer);
       if (h.isRight) {
-        waveLocked = true;
-        clearTimeout(waveTimer);
+        qLocked = true;
+        h.active = false;
+        h.busy = true;
+        clearTimeout(spawnTimer);
         correct++;
-        h.$moleImg.innerHTML = MOLE_SVG(true);
+        // 把其他無關地鼠縮回去，聚焦這隻被敲暈的地鼠！
+        holes.forEach(other => { if (other !== h) hideHole(other); });
+        h.$moleImg.innerHTML = MOLE_SVG('dizzy');
+        h.$bubble.textContent = '💫 好暈喔～';
+        h.$bubble.classList.add('show');
         h.$mole.classList.add('bonked');
         battle.hitBoss();
-        App.confetti(24);
+        App.confetti(26);
         updateHud();
         $fb.innerHTML = '';
-        $fb.appendChild(el('div', { class: 'feedback good' }, `🔨 咚！打中正確地鼠「${h.label}」！`));
+        $fb.appendChild(el('div', { class: 'feedback good' }, `🔨 咚！打暈正確地鼠「${h.label}」！換下一題！`));
 
         if (battle.isBossDead()) {
           ended = true;
-          nextTimer = setTimeout(finish, 950);
+          nextTimer = setTimeout(finish, 1200);
         } else {
-          nextTimer = setTimeout(spawnWave, 900);
+          nextTimer = setTimeout(startQuestion, 1250);
         }
       } else {
+        // 敲錯：地鼠不會馬上消失，先對著玩家「略略略」嘲笑一番！
         h.active = false;
+        h.busy = true;
         mistakes++;
-        h.$mole.classList.add('wrong');
+        const taunt = TAUNTS[rand(0, TAUNTS.length - 1)];
+        h.$moleImg.innerHTML = MOLE_SVG('laugh');
+        h.$bubble.textContent = taunt;
+        h.$bubble.classList.add('show');
+        h.$mole.classList.add('laughing');
         battle.hitHero();
         updateHud();
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback bad' },
-          `😅 敲錯隻囉！「${h.label}」不對喔！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
-        setTimeout(() => h.$mole.classList.remove('up', 'wrong'), 450);
+          `😜 地鼠嘲笑你「${taunt}」！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
 
         if (battle.isHeroDead()) {
           ended = true;
-          clearTimeout(waveTimer);
-          nextTimer = setTimeout(finish, 1000);
+          clearTimeout(spawnTimer);
+          nextTimer = setTimeout(finish, 1150);
+        } else {
+          h.hideTimer = setTimeout(() => {
+            if (!ended) hideHole(h);
+          }, 1150);
         }
       }
     }
 
     function finish() {
-      clearTimeout(waveTimer);
+      clearTimeout(spawnTimer);
       clearTimeout(nextTimer);
+      hideAllMoles();
       const lost = battle.isHeroDead();
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
@@ -2533,11 +2591,12 @@
       $fb
     ], { title: `${App.levelTitle()}｜算式打地鼠` });
 
-    spawnWave();
+    startQuestion();
     App.onCleanup(() => {
       ended = true;
-      clearTimeout(waveTimer);
+      clearTimeout(spawnTimer);
       clearTimeout(nextTimer);
+      hideAllMoles();
     });
   }
 

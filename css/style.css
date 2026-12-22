@@ -1625,12 +1625,40 @@ rt, rt.zy-rt {
 }
 .mole-actor.up { transform: translateY(0%); }
 .mole-actor.bonked {
-  transform: translateY(16%) scale(1.06);
+  transform: translateY(10%) scale(1.06);
   filter: drop-shadow(0 0 12px #fde047);
+  animation: dizzyWobble .35s ease-in-out infinite alternate;
 }
-.mole-actor.wrong {
-  animation: shake .32s ease;
+.mole-actor.laughing {
+  transform: translateY(-2%) scale(1.05);
   filter: drop-shadow(0 0 10px #ef4444);
+  animation: moleLaugh .18s ease-in-out infinite alternate;
+}
+.mole-bubble {
+  display: none;
+  margin-bottom: 2px; padding: 2px 7px;
+  border-radius: 999px; border: 2px solid #1b2230;
+  background: #fde047; color: #1b2230;
+  font-size: 0.72rem; font-weight: 900; white-space: nowrap;
+  z-index: 4; position: relative;
+  box-shadow: 0 2px 0 #1b2230;
+}
+.mole-bubble.show { display: inline-block; animation: pop .25s ease; }
+.mole-dizzy-stars {
+  transform-origin: 45px 12px;
+  animation: starBob .45s ease-in-out infinite alternate;
+}
+@keyframes dizzyWobble {
+  from { transform: translateY(10%) rotate(-7deg) scale(1.05); }
+  to { transform: translateY(10%) rotate(7deg) scale(1.05); }
+}
+@keyframes moleLaugh {
+  from { transform: translateY(-2%) scale(1.05) rotate(-3deg); }
+  to { transform: translateY(4%) scale(1.05) rotate(3deg); }
+}
+@keyframes starBob {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-4px); }
 }
 .mole-sign {
   min-width: 68px; max-width: 100%; padding: 4px 8px; margin-bottom: -6px;
