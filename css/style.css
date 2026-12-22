@@ -3845,3 +3845,24 @@ rt, rt.zy-rt {
   0% { transform: scale(0.5); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
+
+@media (max-width: 520px) {
+  .partner-chip {
+    left: 6px;
+    top: 32px;
+    padding: 2px 6px 2px 3px;
+    font-size: 0.7rem;
+  }
+  .partner-chip img {
+    width: 18px;
+    height: 18px;
+  }
+  .battle-items-bar {
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .battle-item-btn {
+    padding: 2px 7px;
+    font-size: 0.72rem;
+  }
+}

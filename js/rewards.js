@@ -245,6 +245,16 @@
       targetState.shopBought._partner = String(srcSb._partner);
       changed = true;
     }
+
+    // 合併扭蛋道具 _items 與保底 _gachaPity（以時間戳記 _itemsUpdatedAt 較新者為準）
+    const sItemTs = Number(srcSb._itemsUpdatedAt) || 0;
+    const tItemTs = Number(targetState.shopBought._itemsUpdatedAt) || 0;
+    if (sItemTs > tItemTs && srcSb._items && typeof srcSb._items === 'object') {
+      targetState.shopBought._items = Object.assign({}, srcSb._items);
+      targetState.shopBought._gachaPity = Number(srcSb._gachaPity) || 0;
+      targetState.shopBought._itemsUpdatedAt = sItemTs;
+      changed = true;
+    }
     return changed;
   }
 
@@ -1678,7 +1688,7 @@
       );
       $root.appendChild($grid);
       $root.appendChild(el('div', { style: 'text-align:center;margin:16px 0' },
-        el('button', { class: 'action-btn c-blue', onclick: () => App.showLevel(App.state.level) }, '⬅️ 返回遊戲選單')
+        el('button', { class: 'action-btn c-blue', onclick: () => App.showLevel(App.state.level, App.state.currentIsland || null) }, '⬅️ 返回遊戲選單')
       ));
     }
 
@@ -1961,6 +1971,7 @@
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     if (!st.shopBought._items || typeof st.shopBought._items !== 'object') st.shopBought._items = {};
     st.shopBought._items[itemId] = (Number(st.shopBought._items[itemId]) || 0) + qty;
+    st.shopBought._itemsUpdatedAt = Date.now();
     const meta = getItemMeta(itemId);
     pushToSheet(player, st, '獲得道具', `${meta ? meta.icon + meta.name : itemId} ×${qty}`);
     return st.shopBought._items[itemId];
@@ -1982,6 +1993,7 @@
     if (cur <= 0) return { ok: false, left: 0 };
     items[itemId] = cur - 1;
     st.shopBought._items = items;
+    st.shopBought._itemsUpdatedAt = Date.now();
     const meta = getItemMeta(itemId);
     pushToSheet(player, st, '使用道具', `${meta ? meta.icon + meta.name : itemId}（剩餘 ${items[itemId]}）`);
     return { ok: true, left: items[itemId] };
@@ -2027,6 +2039,7 @@
       st.shopBought._items[picked.id] = (Number(st.shopBought._items[picked.id]) || 0) + 1;
     }
     st.shopBought._gachaPity = nextPity;
+    st.shopBought._itemsUpdatedAt = Date.now();
     pushToSheet(player, st, '扭蛋抽獎',
       `花費 ${GACHA_PRICE} 金幣 → ${picked.icon} ${picked.name}${hitPity ? '（保底！）' : ''}`);
     return { ok: true, item: picked, isPity: hitPity, pity: nextPity, state: st };

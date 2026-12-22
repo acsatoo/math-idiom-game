@@ -76,7 +76,7 @@
 
       const $opts = el('div', { class: 'options' });
       options.forEach(o => {
-        const btn = el('button', { class: 'opt en-word' }, o.w);
+        const btn = el('button', { class: 'opt en-word', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, o.w);
         btn.addEventListener('click', () => {
           if ($opts.dataset.locked) return;
           $opts.dataset.locked = '1';
@@ -466,7 +466,7 @@
 
       const $opts = el('div', { class: 'options' });
       options.forEach(w => {
-        const btn = el('button', { class: 'opt en-word' }, w);
+        const btn = el('button', { class: 'opt en-word', 'data-lens-wrong': w !== item.w ? '1' : '0' }, w);
         btn.addEventListener('click', () => {
           if ($opts.dataset.locked) return;
           $opts.dataset.locked = '1';
@@ -874,7 +874,7 @@
 
       const $opts = el('div', { class: 'dlg-opts' });
       options.forEach(opt => {
-        const btn = el('button', { class: 'dlg-opt-btn' }, opt);
+        const btn = el('button', { class: 'dlg-opt-btn', 'data-lens-wrong': opt !== rightText ? '1' : '0' }, opt);
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
           if (opt === rightText) {

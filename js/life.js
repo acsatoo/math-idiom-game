@@ -987,7 +987,7 @@
 
       const $opts = el('div', { class: 'shin-opts' });
       options.forEach(optText => {
-        const btn = el('button', { class: isK ? 'shin-opt-btn is-k' : 'shin-opt-btn' }, renderShinText(optText));
+        const btn = el('button', { class: isK ? 'shin-opt-btn is-k' : 'shin-opt-btn', 'data-lens-wrong': optText !== rightText ? '1' : '0' }, renderShinText(optText));
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
           if (optText === rightText) {
@@ -1175,7 +1175,7 @@
 
       options.forEach(mw => {
         const zy = zyMap[mw];
-        const btn = el('button', { class: isK ? 'mw-opt-btn is-k' : 'mw-opt-btn' },
+        const btn = el('button', { class: isK ? 'mw-opt-btn is-k' : 'mw-opt-btn', 'data-lens-wrong': mw !== ans ? '1' : '0' },
           zy ? rubyChar(mw, zy) : mw
         );
         btn.addEventListener('click', () => {

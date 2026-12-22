@@ -92,7 +92,8 @@
 ## 5. 獎勵系統、圖鑑與同步保護
 
 - **100 隻怪獸圖鑑**：各玩家獨立計算（`_dex`、`_dexClaimed`），每解鎖 10 隻獲得 1 次免費轉盤抽獎。
-- **單調合併保護**：`mergeProtectedMeta()` 對 `_dex`、`_dexClaimed`、`_restUntil` 採單調遞增合併，避免舊雲端資料覆蓋新進度；並透過 per-player sequential `pushQueues` 避免併發寫入亂序。
+- **單調合併保護**：`mergeProtectedMeta()` 對 `_dex`、`_dexClaimed`、`_restUntil` 採單調遞增合併；`_partner` 補齊空缺；`_items` 與 `_gachaPity` 依 `_itemsUpdatedAt` 時間戳記取較新版本，避免舊雲端快照覆蓋新進度或誤補回已消耗道具。
+- **扭蛋道具觸發保護**：`hourglass` 在未註冊 `setHourglassFn` 的關卡不會扣除；`lens` 先呼叫專屬 `setOptionHintFn`，否則自動搜尋畫面上的 `[data-lens-wrong="1"]:not(:disabled)` 錯誤選項進行劃掉。
 - **強制休息鎖**：每小時內完成 10 次遊戲，全站該玩家暫停開放 1 小時並顯示休息提醒畫面。
 - **54088 測試模式（`state.testMode`）**：
   - 略過所有冷卻與休息鎖。

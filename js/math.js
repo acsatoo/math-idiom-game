@@ -1100,7 +1100,7 @@
 
       const $opts = el('div', { class: 'options' });
       opts.forEach(v => {
-        const btn = el('button', { class: 'opt' }, `${v} ${current.unit}`);
+        const btn = el('button', { class: 'opt', 'data-lens-wrong': v !== current.answer ? '1' : '0' }, `${v} ${current.unit}`);
         btn.addEventListener('click', () => {
           if (locked) return;
           locked = true;
@@ -2844,6 +2844,10 @@
     const battle = App.createBattle();
     const monster = battle.monster();
     const partnerSlow = !!(battle.partner && battle.partner() && battle.partner().timeBonus > 0);
+    let hourglassBonusUntil = 0;
+    if (battle.setHourglassFn) {
+      battle.setHourglassFn((sec) => { hourglassBonusUntil = Date.now() + sec * 1000; });
+    }
     const minStay = (level === 'k' ? 2100 : (level === 'g12' ? 1750 : 1500)) + (partnerSlow ? 500 : 0);
     const maxStay = (level === 'k' ? 3000 : (level === 'g12' ? 2500 : 2100)) + (partnerSlow ? 700 : 0);
     const maxConcurrent = level === 'k' ? 2 : (level === 'g12' ? 3 : 3);
@@ -2963,7 +2967,7 @@
           void h.$mole.offsetWidth;
           h.$mole.classList.add('up');
 
-          const stayMs = rand(minStay, maxStay);
+          const stayMs = rand(minStay, maxStay) + (Date.now() < hourglassBonusUntil ? 1000 : 0);
           h.hideTimer = setTimeout(() => {
             if (!h.busy && !ended && !qLocked) hideHole(h);
           }, stayMs);

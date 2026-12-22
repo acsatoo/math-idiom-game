@@ -952,6 +952,15 @@
         let eliminated = false;
         if (typeof optionHintFn === 'function') {
           eliminated = !!optionHintFn();
+        } else {
+          const wrongs = [...document.querySelectorAll('#app button[data-lens-wrong="1"]:not(:disabled)')];
+          if (wrongs.length > 0) {
+            const pick = wrongs[Math.floor(Math.random() * wrongs.length)];
+            pick.disabled = true;
+            pick.style.opacity = '0.28';
+            pick.style.textDecoration = 'line-through';
+            eliminated = true;
+          }
         }
         if (!eliminated) {
           showFx('🔍 這題不適用放大鏡喔（未扣除）', 'shield-block');
@@ -966,10 +975,14 @@
       }
       if (id === 'hourglass') {
         if (itemHourglassUsed) return;
+        if (typeof hourglassFn !== 'function') {
+          showFx('⏳ 本關不適用沙漏喔（未扣除）', 'shield-block');
+          return;
+        }
         Rewards.useItem(currentPlayer(), id);
         itemHourglassUsed = true;
         state.battleItemBuffs.hourglass = true;
-        if (typeof hourglassFn === 'function') hourglassFn(8);
+        hourglassFn(8);
         showFx('⏳ 沙漏啟動！+8 秒／放慢！', 'shield-block');
         sfx('good');
         renderItemBar();
@@ -2091,7 +2104,7 @@
     const $backBtn = el('button', {
       class: 'action-btn c-blue',
       style: 'margin-top:16px',
-      onclick: () => (onBack ? onBack() : showLevel(state.level))
+      onclick: () => (onBack ? onBack() : showLevel(state.level, state.currentIsland || null))
     }, '⬅️ 返回怪獸圖鑑');
     setScreen([
       el('div', { class: 'result' },

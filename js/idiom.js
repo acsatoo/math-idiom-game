@@ -161,7 +161,7 @@
 
         const $opts = el('div', { class: 'options' });
         options.forEach(o => {
-          const btn = el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z));
+          const btn = el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
             $opts.dataset.locked = '1';
@@ -238,7 +238,7 @@
 
         const $opts = el('div', { class: 'options' });
         options.forEach(o => {
-          const btn = el('button', { class: 'opt' },
+          const btn = el('button', { class: 'opt', 'data-lens-wrong': o.ch !== chars[b] ? '1' : '0' },
             o.emo ? el('span', { class: 'opt-emoji' }, o.emo) : null,
             rubyChar(o.ch, o.zy));
           btn.addEventListener('click', () => {
@@ -291,8 +291,8 @@
         const $opts = el('div', { class: askIdiom ? 'options' : 'options meaning-grid' });
         options.forEach(o => {
           const btn = askIdiom
-            ? el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z))
-            : el('button', { class: 'opt meaning-opt' }, o.m);
+            ? el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z))
+            : el('button', { class: 'opt meaning-opt', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, o.m);
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
             $opts.dataset.locked = '1';
@@ -341,7 +341,7 @@
 
         const $opts = el('div', { class: 'options' });
         options.forEach(o => {
-          const btn = el('button', { class: 'opt idiom' }, rubyWord(o.w, o.z));
+          const btn = el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
             $opts.dataset.locked = '1';
