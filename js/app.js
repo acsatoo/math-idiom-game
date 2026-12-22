@@ -653,10 +653,10 @@
   const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath']);
 
   function guineaPigWheelSvg(lv) {
-    // lv: 0 悠哉吹口哨 / 1 小步快跑 / 2 拼命爆汗 / 3 暴走生氣
-    const bodyFill = lv === 3 ? '#f97316' : '#f59e0b';
-    const cheekFill = lv === 3 ? '#ef4444' : '#fca5a5';
-    const cheekOp = lv === 3 ? '0.88' : (lv === 2 ? '0.68' : '0.45');
+    // lv: 0 悠哉吹口哨 / 1 小步快跑 / 2 拼命爆汗 / 3 暴走跟著輪子狂轉 / 4 噴飛出去
+    const bodyFill = lv >= 3 ? '#f97316' : '#f59e0b';
+    const cheekFill = lv >= 3 ? '#ef4444' : '#fca5a5';
+    const cheekOp = lv >= 3 ? '0.92' : (lv === 2 ? '0.68' : '0.45');
     const face = lv === 0
       // 閉眼開心吹口哨
       ? `<path d="M40,42 Q43,39 46,42" fill="none" stroke="#1b2230" stroke-width="2.2" stroke-linecap="round"/>
@@ -671,26 +671,36 @@
          <circle cx="44.2" cy="41" r="1.5" fill="#1b2230"/>
          <path d="M45,46.5 Q49,53 53,46.5 Z" fill="#b91c1c" stroke="#1b2230" stroke-width="1.5"/>
          <path d="M46.5,50 Q49,52 51.5,50" fill="#f9a8d4"/>`
-      // 暴走氣噗噗生氣
-      : `<circle cx="43.5" cy="41.8" r="3.2" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
-         <circle cx="44.5" cy="42" r="1.5" fill="#dc2626"/>
-         <path d="M38,36 L47.5,39.5" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
-         <path d="M45,48.5 L53,46.5 L53,51 L45,51 Z" fill="#fff" stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"/>
-         <line x1="47.5" y1="47.8" x2="47.5" y2="51" stroke="#1b2230" stroke-width="1.2"/>
-         <line x1="50.3" y1="47.2" x2="50.3" y2="51" stroke="#1b2230" stroke-width="1.2"/>`;
+      // lv 3 / 4：暴走崩潰大叫／轉暈蚊香眼＋咬牙暴怒
+      : `<circle cx="43.5" cy="41.8" r="3.6" fill="#fff" stroke="#1b2230" stroke-width="1.8"/>
+         <path d="M41.7,40 L45.3,43.6 M45.3,40 L41.7,43.6" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+         <path d="M38,35.5 L47.5,39.2" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
+         <path d="M45,48 L53.5,46 L53.5,52 L45,52 Z" fill="#fff" stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"/>
+         <line x1="47.8" y1="47.3" x2="47.8" y2="52" stroke="#1b2230" stroke-width="1.2"/>
+         <line x1="50.6" y1="46.7" x2="50.6" y2="52" stroke="#1b2230" stroke-width="1.2"/>`;
+
+    const pigInner = `
+      <ellipse class="gp-leg l1" cx="30" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
+      <ellipse class="gp-leg l2" cx="46" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
+      <ellipse cx="37" cy="49" rx="16" ry="11.5" fill="${bodyFill}" stroke="#1b2230" stroke-width="2.4"/>
+      <path d="M27,54 Q38,61 49,53 Q44,50 38,51 Q31,50 27,54 Z" fill="#fef3c7"/>
+      <ellipse cx="44" cy="47" rx="9" ry="7.2" fill="#fffbeb"/>
+      <ellipse cx="36" cy="36" rx="4.2" ry="3.2" fill="#d97706" stroke="#1b2230" stroke-width="2"/>
+      <ellipse cx="36" cy="36.2" rx="2.1" ry="1.4" fill="#fbcfe8"/>
+      <ellipse cx="41" cy="46.5" rx="3.4" ry="2.2" fill="${cheekFill}" opacity="${cheekOp}"/>
+      <ellipse cx="52.2" cy="44" rx="2" ry="1.6" fill="#fda4af" stroke="#1b2230" stroke-width="1.3"/>
+      ${face}
+    `;
 
     const fx = lv === 0
-      // 誇張飄浮音符＋吹口哨小氣圈
       ? `<circle class="gp-note n1" cx="56" cy="44" r="2.2" fill="none" stroke="#bae6fd" stroke-width="1.3"/>
          <text class="gp-note n1" x="55" y="27" font-size="16" font-weight="900" fill="#fde047" stroke="#1b2230" stroke-width="0.7">♪</text>
          <text class="gp-note n2" x="65" y="16" font-size="13" font-weight="900" fill="#67e8f9" stroke="#1b2230" stroke-width="0.6">♫</text>
          <text class="gp-note n3" x="48" y="13" font-size="11" font-weight="900" fill="#f9a8d4" stroke="#1b2230" stroke-width="0.5">♬</text>`
       : lv === 1
-      // 小步快跑粉塵
       ? `<circle class="gp-dust d1" cx="15" cy="68" r="4" fill="#e2e8f0" opacity="0.7"/>
          <circle class="gp-dust d2" cx="8" cy="64" r="2.8" fill="#cbd5e1" opacity="0.6"/>`
       : lv === 2
-      // 狂噴大汗珠＋粉塵＋速度線
       ? `<path class="gp-sweat s1" d="M25,31 Q20,38 25,42 Q30,38 25,31 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.2"/>
          <path class="gp-sweat s2" d="M31,22 Q27,27 31,30.5 Q35,27 31,22 Z" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1"/>
          <path class="gp-sweat s3" d="M18,41 Q14,46 18,49 Q22,46 18,41 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
@@ -699,55 +709,42 @@
          <line class="gp-speed" x1="3" y1="30" x2="17" y2="30" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
          <line class="gp-speed" x1="1" y1="42" x2="15" y2="42" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
          <line class="gp-speed" x1="4" y1="54" x2="17" y2="54" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>`
-      // 超級暴走：巨大怒氣符號＋白蒸氣＋閃電火花＋超速粉塵火焰線
-      : `<g class="gp-anger">
+      : lv === 3
+      ? `<g class="gp-anger">
            <path d="M2,8 L7,8 L7,2 M16,8 L11,8 L11,2 M2,12 L7,12 L7,18 M16,12 L11,12 L11,18" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round"/>
          </g>
          <polygon class="gp-spark" points="14,10 19,20 15,20 20,30 11,19 15,19" fill="#fde047" stroke="#b91c1c" stroke-width="1"/>
          <circle class="gp-steam st1" cx="20" cy="22" r="7" fill="#fff" opacity="0.92"/>
          <circle class="gp-steam st2" cx="11" cy="14" r="5.2" fill="#fee2e2" opacity="0.85"/>
-         <circle class="gp-steam st3" cx="28" cy="14" r="4.5" fill="#fff" opacity="0.8"/>
          <circle class="gp-dust d1" cx="10" cy="67" r="7.5" fill="#fde68a" opacity="0.9"/>
          <circle class="gp-dust d2" cx="1" cy="59" r="5.5" fill="#fca5a5" opacity="0.82"/>
          <line class="gp-speed fast" x1="0" y1="28" x2="18" y2="28" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/>
          <line class="gp-speed fast" x1="-2" y1="41" x2="16" y2="41" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/>
-         <line class="gp-speed fast" x1="1" y1="54" x2="18" y2="54" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
-         <line class="gp-speed fast" x1="4" y1="64" x2="19" y2="64" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round"/>`;
+         <line class="gp-speed fast" x1="1" y1="54" x2="18" y2="54" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>`
+      // lv 4：噴飛瞬間星芒與煙霧
+      : `<text x="58" y="22" font-size="18" class="gp-fly-star">💫</text>
+         <circle class="gp-dust d1" cx="22" cy="50" r="8" fill="#ffffff" opacity="0.9"/>
+         <circle class="gp-dust d2" cx="10" cy="40" r="6" fill="#fde68a" opacity="0.85"/>`;
+
+    const wheelGroup = `
+      <circle cx="40" cy="41" r="28" fill="rgba(15,23,42,0.45)" stroke="#cbd5e1" stroke-width="4.2"/>
+      <circle cx="40" cy="41" r="28" fill="none" stroke="#1b2230" stroke-width="1.8"/>
+      <line x1="40" y1="13" x2="40" y2="69" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="12" y1="41" x2="68" y2="41" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="20" y1="21" x2="60" y2="61" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="60" y1="21" x2="20" y2="61" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="40" cy="41" r="4" fill="#fde047" stroke="#1b2230" stroke-width="1.6"/>
+      ${lv === 3 ? `<g class="gp-pig-stuck">${pigInner}</g>` : ''}
+    `;
 
     return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
       <!-- 底座支架 -->
       <path d="M18,74 L30,68 M62,74 L50,68" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
       <rect x="13" y="72" width="54" height="5" rx="2.5" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
-      <!-- 旋轉滾輪 -->
-      <g class="gp-wheel">
-        <circle cx="40" cy="41" r="28" fill="rgba(15,23,42,0.45)" stroke="#cbd5e1" stroke-width="4.2"/>
-        <circle cx="40" cy="41" r="28" fill="none" stroke="#1b2230" stroke-width="1.8"/>
-        <line x1="40" y1="13" x2="40" y2="69" stroke="#94a3b8" stroke-width="2.2"/>
-        <line x1="12" y1="41" x2="68" y2="41" stroke="#94a3b8" stroke-width="2.2"/>
-        <line x1="20" y1="21" x2="60" y2="61" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="60" y1="21" x2="20" y2="61" stroke="#94a3b8" stroke-width="2"/>
-        <circle cx="40" cy="41" r="4" fill="#fde047" stroke="#1b2230" stroke-width="1.6"/>
-      </g>
-      <!-- 天竺鼠本體（面向右邊奔跑） -->
-      <g class="gp-pig">
-        <!-- 小短腿 -->
-        <ellipse class="gp-leg l1" cx="30" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
-        <ellipse class="gp-leg l2" cx="46" cy="59" rx="5.5" ry="3.5" fill="#fbcfe8" stroke="#1b2230" stroke-width="1.8"/>
-        <!-- 圓滾滾橘白身體 -->
-        <ellipse cx="37" cy="49" rx="16" ry="11.5" fill="${bodyFill}" stroke="#1b2230" stroke-width="2.4"/>
-        <!-- 肚子白色毛斑 -->
-        <path d="M27,54 Q38,61 49,53 Q44,50 38,51 Q31,50 27,54 Z" fill="#fef3c7"/>
-        <!-- 白臉頰斑紋 -->
-        <ellipse cx="44" cy="47" rx="9" ry="7.2" fill="#fffbeb"/>
-        <!-- 小耳朵 -->
-        <ellipse cx="36" cy="36" rx="4.2" ry="3.2" fill="#d97706" stroke="#1b2230" stroke-width="2"/>
-        <ellipse cx="36" cy="36.2" rx="2.1" ry="1.4" fill="#fbcfe8"/>
-        <!-- 粉紅／暴紅臉頰 -->
-        <ellipse cx="41" cy="46.5" rx="3.4" ry="2.2" fill="${cheekFill}" opacity="${cheekOp}"/>
-        <!-- 鼻子 -->
-        <ellipse cx="52.2" cy="44" rx="2" ry="1.6" fill="#fda4af" stroke="#1b2230" stroke-width="1.3"/>
-        ${face}
-      </g>
+      <!-- 旋轉滾輪（lv 3 時天竺鼠卡在輪子裡一起狂轉！） -->
+      <g class="gp-wheel">${wheelGroup}</g>
+      <!-- lv 0-2 正常奔跑 / lv 4 噴飛出去 -->
+      ${lv === 3 ? '' : `<g class="${lv === 4 ? 'gp-pig-launch' : 'gp-pig'}">${pigInner}</g>`}
       ${fx}
     </svg>`;
   }
@@ -789,25 +786,52 @@
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
 
-    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（依作答速度切換 4 種誇張動畫狀態）
+    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（lv3 跟著輪子一起狂轉 3 秒後噴飛，1 秒後重置）
     const showPig = !TIMED_GAMES.has(state.currentGameKey);
     let gpLevel = 0;
     let lastHitAt = Date.now();
     let gpSvgWrap = null, $gpBox = null, gpTimer = null;
+    let gpSpinTimer = null, gpRespawnTimer = null;
+
+    function clearPigActionTimers() {
+      if (gpSpinTimer) { clearTimeout(gpSpinTimer); gpSpinTimer = null; }
+      if (gpRespawnTimer) { clearTimeout(gpRespawnTimer); gpRespawnTimer = null; }
+    }
 
     function setPigLevel(lv) {
       if (!showPig || !$gpBox) return;
+      if (gpLevel === 4 && lv !== 0) return; // 噴飛中鎖定，等 1 秒後自動回到初始狀態
+      const prev = gpLevel;
       gpLevel = lv;
       $gpBox.className = `gp-wheel-box lv-${lv}`;
       gpSvgWrap.innerHTML = guineaPigWheelSvg(lv);
+
+      if (lv === 3 && prev !== 3) {
+        clearPigActionTimers();
+        gpSpinTimer = setTimeout(() => {
+          if (!$stage.isConnected) return;
+          setPigLevel(4);
+          gpRespawnTimer = setTimeout(() => {
+            if (!$stage.isConnected) return;
+            lastHitAt = Date.now();
+            setPigLevel(0);
+          }, 1000);
+        }, 3000);
+      } else if (lv < 3) {
+        clearPigActionTimers();
+      }
     }
 
     if (showPig) {
       gpSvgWrap = el('div', { class: 'gp-svg-wrap', html: guineaPigWheelSvg(0) });
       $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap);
       gpTimer = setInterval(() => {
-        if (!$stage.isConnected) { clearInterval(gpTimer); gpTimer = null; return; }
-        if (bossHp === 0 || heroHp === 0) return;
+        if (!$stage.isConnected) {
+          clearInterval(gpTimer); gpTimer = null;
+          clearPigActionTimers();
+          return;
+        }
+        if (bossHp === 0 || heroHp === 0 || gpLevel === 3 || gpLevel === 4) return;
         const idleSec = (Date.now() - lastHitAt) / 1000;
         const target = idleSec > 13 ? 0 : (idleSec > 8 ? Math.min(gpLevel, 1) : gpLevel);
         if (target < gpLevel) setPigLevel(target);

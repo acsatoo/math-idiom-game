@@ -2671,7 +2671,21 @@ rt, rt.zy-rt {
 .gp-wheel-box.lv-0 .gp-wheel { animation: gpSpin 2.6s linear infinite; }
 .gp-wheel-box.lv-1 .gp-wheel { animation: gpSpin 0.95s linear infinite; }
 .gp-wheel-box.lv-2 .gp-wheel { animation: gpSpin 0.36s linear infinite; }
-.gp-wheel-box.lv-3 .gp-wheel { animation: gpSpin 0.14s linear infinite; }
+.gp-wheel-box.lv-3 .gp-wheel { animation: gpSpin 0.24s linear infinite; }
+.gp-wheel-box.lv-4 .gp-wheel { animation: gpSpin 0.18s linear infinite; }
+
+.gp-pig-stuck { transform-origin: 40px 41px; }
+.gp-pig-launch {
+  transform-origin: 40px 46px;
+  animation: gpLaunch 0.95s cubic-bezier(.15,.85,.35,1) forwards;
+}
+.gp-fly-star { animation: gpSpark 0.25s ease-in-out infinite alternate; }
+@keyframes gpLaunch {
+  0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+  25%  { transform: translate(45px, -65px) rotate(240deg) scale(1.18); opacity: 1; }
+  65%  { transform: translate(145px, -110px) rotate(680deg) scale(0.95); opacity: 0.9; }
+  100% { transform: translate(230px, -140px) rotate(1080deg) scale(0.45); opacity: 0; }
+}
 
 .gp-pig { transform-origin: 37px 52px; }
 .gp-wheel-box.lv-0 .gp-pig { animation: gpLazy 0.9s ease-in-out infinite alternate; }
