@@ -2228,34 +2228,67 @@
     });
   }
 
-  /* ==================== 🔨 算式打地鼠（九宮格・隨機冒出・答對才換題・頭暈/嘲笑表情） ==================== */
+  /* ==================== 🔨 算式打地鼠（九宮格・隨機冒出・答對打扁・答錯嘲笑/噴口水/丟土塊） ==================== */
   const MOLE_SVG = (mood = 'normal') => {
+    if (mood === 'squished') {
+      // 敲對：超誇張被敲扁成一塊大餅＋頭頂大紅包＋旋轉金星＋歪嘴吐舌
+      return `<svg viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
+        <!-- 爆炸光芒 -->
+        <polygon points="55,2 63,20 82,8 73,26 98,28 77,38 96,54 70,50 64,68 52,52 38,68 36,48 12,50 28,36 10,22 35,24 30,6 48,20" fill="#fde047" stroke="#ea580c" stroke-width="2.5" opacity="0.9"/>
+        <!-- 扁成一片的地鼠大餅身體 -->
+        <ellipse cx="55" cy="60" rx="48" ry="16" fill="#a46d40" stroke="#1b2230" stroke-width="4"/>
+        <ellipse cx="55" cy="64" rx="28" ry="8" fill="#f5dec4"/>
+        <!-- 扁平雙耳 -->
+        <ellipse cx="14" cy="52" rx="10" ry="5" fill="#8b5a34" stroke="#1b2230" stroke-width="3"/>
+        <ellipse cx="96" cy="52" rx="10" ry="5" fill="#8b5a34" stroke="#1b2230" stroke-width="3"/>
+        <!-- 頭頂隆起大紅包 -->
+        <ellipse cx="55" cy="39" rx="14" ry="11" fill="#ef4444" stroke="#1b2230" stroke-width="3.2"/>
+        <ellipse cx="51" cy="35" rx="4" ry="2.5" fill="#fca5a5"/>
+        <!-- 叉叉暈眼＋吐舌 -->
+        <path d="M27,51 L37,60 M37,51 L27,60 M73,51 L83,60 M83,51 L73,60" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
+        <ellipse cx="55" cy="58" rx="7" ry="4" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
+        <ellipse cx="64" cy="67" rx="7" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2"/>
+        <!-- 四散金星 -->
+        <text x="6" y="24" font-size="20">💥</text>
+        <text x="80" y="22" font-size="20">⭐</text>
+        <text x="45" y="16" font-size="18">💫</text>
+      </svg>`;
+    }
+
     let face = '';
-    let fx = '';
-    if (mood === 'dizzy') {
-      // 敲對：蚊香頭暈眼＋頭頂旋轉金星＋歪嘴吐舌
+    if (mood === 'laugh') {
       face = `
-        <path d="M30,36 C30,30 39,30 39,36 C39,40 33,40 33,36 C33,34 36,34 36,36" fill="none" stroke="#1b2230" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M51,36 C51,30 60,30 60,36 C60,40 54,40 54,36 C54,34 57,34 57,36" fill="none" stroke="#1b2230" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.4"/>
-        <path d="M36,56 Q45,52 54,57" fill="none" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/>
-        <ellipse cx="50" cy="60" rx="5" ry="4" fill="#fb7185" stroke="#1b2230" stroke-width="2"/>`;
-      fx = `
-        <g class="mole-dizzy-stars">
-          <text x="14" y="16" font-size="18">⭐</text>
-          <text x="38" y="6" font-size="16">💫</text>
-          <text x="64" y="16" font-size="18">⭐</text>
-        </g>`;
-    } else if (mood === 'laugh') {
-      // 敲錯：瞇眼大笑＋吐舌頭嘲笑「略略略」
-      face = `
-        <path d="M27,32 L38,37 L27,41" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M63,32 L52,37 L63,41" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26,31 L38,37 L26,42" fill="none" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M64,31 L52,37 L64,42" fill="none" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
         <ellipse cx="45" cy="45" rx="6.5" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
-        <path d="M33,53 Q45,67 57,53 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M39,58 Q45,70 51,58 Z" fill="#fb7185" stroke="#1b2230" stroke-width="2" stroke-linejoin="round"/>
-        <rect x="40" y="53" width="5" height="4" rx="1" fill="#fff"/>
-        <rect x="45" y="53" width="5" height="4" rx="1" fill="#fff"/>`;
+        <path d="M31,52 Q45,70 59,52 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M37,58 Q45,74 53,58 Z" fill="#fb7185" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="39" y="52" width="6" height="4.5" rx="1" fill="#fff"/>
+        <rect x="45" y="52" width="6" height="4.5" rx="1" fill="#fff"/>`;
+    } else if (mood === 'spit') {
+      // 嘟嘴大噴口水！
+      face = `
+        <path d="M28,33 L39,37" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M62,33 L51,37" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="34" cy="39" r="4" fill="#1b2230"/>
+        <circle cx="56" cy="39" r="4" fill="#1b2230"/>
+        <ellipse cx="45" cy="46" rx="6.5" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
+        <ellipse cx="45" cy="57" rx="9" ry="7.5" fill="#1e3a8a" stroke="#1b2230" stroke-width="2.5"/>
+        <circle cx="45" cy="57" r="4.5" fill="#38bdf8"/>
+        <circle cx="24" cy="54" r="5" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.8"/>
+        <circle cx="67" cy="50" r="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/>`;
+    } else if (mood === 'mud') {
+      // 壞笑準備朝玩家丟大土塊！
+      face = `
+        <path d="M26,28 L39,34" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M64,28 L51,34" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
+        <circle cx="34" cy="38" r="4.8" fill="#1b2230"/><circle cx="33" cy="36.5" r="1.6" fill="#fde047"/>
+        <circle cx="56" cy="38" r="4.8" fill="#1b2230"/><circle cx="55" cy="36.5" r="1.6" fill="#fde047"/>
+        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.3"/>
+        <path d="M32,56 Q45,66 58,53" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- 兩手舉著土塊 -->
+        <circle cx="14" cy="42" r="10" fill="#78350f" stroke="#1b2230" stroke-width="3"/>
+        <circle cx="11" cy="39" r="3" fill="#b45309"/>`;
     } else {
       face = `
         <circle cx="34" cy="36" r="4.5" fill="#1b2230"/><circle cx="32.5" cy="34.5" r="1.5" fill="#fff"/>
@@ -2275,11 +2308,35 @@
       ${face}
       <ellipse cx="26" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
       <ellipse cx="64" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
-      ${fx}
     </svg>`;
   };
 
-  const TAUNTS = ['略略略～🤪', '哈哈敲錯啦！', '抓不到我～😜', '再算一次喔！'];
+  function launchScreenPrank(type, sourceEl) {
+    const rect = sourceEl.getBoundingClientRect();
+    const sx = rect.left + rect.width / 2;
+    const sy = rect.top + rect.height / 2;
+    const count = type === 'spit' ? 5 : 3;
+    for (let i = 0; i < count; i++) {
+      const fx = el('div', {
+        class: type === 'spit' ? 'mole-fx-spit' : 'mole-fx-mud'
+      }, type === 'spit' ? '💦' : '🟤');
+      const ox = (i - (count - 1) / 2) * (type === 'spit' ? 58 : 76) + rand(-22, 22);
+      const oy = (type === 'spit' ? -20 : -40) + rand(-40, 45);
+      fx.style.left = `${sx}px`;
+      fx.style.top = `${sy}px`;
+      fx.style.setProperty('--dx', `${ox}px`);
+      fx.style.setProperty('--dy', `${oy}px`);
+      document.body.appendChild(fx);
+      setTimeout(() => fx.remove(), 950);
+    }
+  }
+
+  const WRONG_REACTIONS = [
+    { mood: 'laugh', bubble: '略略略～🤪',   msg: '地鼠吐舌頭嘲笑你「略略略～🤪」' },
+    { mood: 'laugh', bubble: '哈哈敲錯啦！', msg: '地鼠笑到東倒西歪「哈哈敲錯啦！」' },
+    { mood: 'spit',  bubble: '呸呸呸～💦',   msg: '地鼠居然朝你大噴口水「呸呸呸～💦」' },
+    { mood: 'mud',   bubble: '接招！大土塊！', msg: '地鼠抓起大土塊朝你丟過來了！💥' }
+  ];
 
   function makeWhackExpr(level) {
     if (level === 'k') {
@@ -2523,37 +2580,40 @@
         correct++;
         // 把其他無關地鼠縮回去，聚焦這隻被敲暈的地鼠！
         holes.forEach(other => { if (other !== h) hideHole(other); });
-        h.$moleImg.innerHTML = MOLE_SVG('dizzy');
-        h.$bubble.textContent = '💫 好暈喔～';
+        h.$moleImg.innerHTML = MOLE_SVG('squished');
+        h.$bubble.textContent = '💥 啪滋！扁掉了！';
         h.$bubble.classList.add('show');
         h.$mole.classList.add('bonked');
         battle.hitBoss();
-        App.confetti(26);
+        App.confetti(28);
         updateHud();
         $fb.innerHTML = '';
-        $fb.appendChild(el('div', { class: 'feedback good' }, `🔨 咚！打暈正確地鼠「${h.label}」！換下一題！`));
+        $fb.appendChild(el('div', { class: 'feedback good' }, `🔨 咚！！把正確地鼠「${h.label}」打成大餅啦！換下一題！`));
 
         if (battle.isBossDead()) {
           ended = true;
-          nextTimer = setTimeout(finish, 1200);
+          nextTimer = setTimeout(finish, 1250);
         } else {
-          nextTimer = setTimeout(startQuestion, 1250);
+          nextTimer = setTimeout(startQuestion, 1300);
         }
       } else {
-        // 敲錯：地鼠不會馬上消失，先對著玩家「略略略」嘲笑一番！
+        // 敲錯：隨機「嘲笑 / 噴口水 / 朝玩家丟大土塊」！
         h.active = false;
         h.busy = true;
         mistakes++;
-        const taunt = TAUNTS[rand(0, TAUNTS.length - 1)];
-        h.$moleImg.innerHTML = MOLE_SVG('laugh');
-        h.$bubble.textContent = taunt;
+        const rx = WRONG_REACTIONS[rand(0, WRONG_REACTIONS.length - 1)];
+        h.$moleImg.innerHTML = MOLE_SVG(rx.mood);
+        h.$bubble.textContent = rx.bubble;
         h.$bubble.classList.add('show');
         h.$mole.classList.add('laughing');
+        if (rx.mood === 'spit' || rx.mood === 'mud') {
+          launchScreenPrank(rx.mood, h.$mole);
+        }
         battle.hitHero();
         updateHud();
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback bad' },
-          `😜 地鼠嘲笑你「${taunt}」！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+          `${rx.msg} 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
 
         if (battle.isHeroDead()) {
           ended = true;
