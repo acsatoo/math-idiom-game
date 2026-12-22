@@ -4043,18 +4043,18 @@
     const level = App.state.level;
     const battle = App.createBattle();
     const monster = battle.monster();
-    const CW = 560, CH = 390;
+    const CW = 560, CH = 540;
     const HORIZON_Y = 104;
-    const ROAD_TOP_W = 112;
-    const ROAD_BOT_W = 490;
-    const CAR_Y = CH - 52;
+    const ROAD_TOP_W = 104;
+    const ROAD_BOT_W = 510;
+    const CAR_Y = CH - 54;
 
     let correct = 0, mistakes = 0, ended = false;
     let lane = 1; // 0 左 / 1 中 / 2 右
     let carXNorm = 0; // -1 左 / 0 中 / 1 右（平滑插值）
     let carTilt = 0;
     let roadDist = 0;
-    let speed = level === 'k' ? 0.30 : (level === 'g12' ? 0.35 : 0.41); // 障礙每秒前進比例
+    let speed = level === 'k' ? 0.22 : (level === 'g12' ? 0.26 : 0.31); // 障礙每秒前進比例（拉長 1.5 倍縱向距離＋更充足反應時間）
     let turboTimer = 0;
     let crashTimer = 0;
     let streak = 0;
