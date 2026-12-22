@@ -16,6 +16,14 @@
     return (LEVELS[state.level] && LEVELS[state.level].player) || 'Ollie';
   }
 
+  const APP_VERSION = (() => {
+    try {
+      const s = document.querySelector('script[src*="js/app.js"]');
+      const m = s && s.getAttribute('src').match(/[?&]v=(\d+)/);
+      return m ? `v${m[1]}` : '';
+    } catch (_) { return ''; }
+  })();
+
   const state = {
     level: null,          // 'k' | 'g12' | 'g3'
     testMode: false,      // 54088 測試帳號：全遊戲／全難度／不限次數／抽獎不寫入紀錄
@@ -1215,7 +1223,8 @@
           el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文')),
         el('button', { class: 'big-card c-green', onclick: () => { state.testMode = true; showLevel('g3'); } },
           el('span', { class: 'emoji' }, '🧪'), '54088',
-          el('span', { class: 'sub' }, '測試帳號・全部遊戲／全難度・抽獎不紀錄')),
+          el('span', { class: 'sub' }, '測試帳號・全部遊戲／全難度・抽獎不紀錄'),
+          APP_VERSION ? el('span', { class: 'play-badge', style: 'background:rgba(15,23,42,0.85);color:#fde047;border-color:#fde047' }, `版本 ${APP_VERSION}`) : null),
         el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
           el('span', { class: 'emoji' }, '🛡️'), "I'm administrator",
           el('span', { class: 'sub' }, '家長管理後台・獎品機率・獎勵狀態・次數控制'))
