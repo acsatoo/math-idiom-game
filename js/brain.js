@@ -370,7 +370,9 @@
       round = generateGeomRound(level);
       selected = [];
       $targetBox.innerHTML = renderShapeSvg(round.target.cells, '#ffe066', 106, '#1b2230', FIXED_DIM);
-      $needBadge.textContent = `👇 請從下方 8 塊中點選 ${round.need} 塊`;
+      $needBadge.textContent = round.need > 2
+        ? `👇 最多選 ${round.need} 塊（用 2 塊先拼出來也算對！）`
+        : `👇 請從下方 8 塊中點選 ${round.need} 塊`;
       updateSelBar();
 
       $grid.innerHTML = '';
@@ -394,8 +396,14 @@
             App.sfx('flip');
           }
           updateSelBar();
-          if (selected.length === round.need) {
-            checkSelection();
+          if (selected.length >= 2) {
+            // 若只用 2 塊（少於 need）就已能拼出目標，立刻判定答對！
+            const earlySol = solveUnion(round.target.cells, selected.map(it => it.cells));
+            if (earlySol) {
+              checkSelection(earlySol);
+            } else if (selected.length === round.need) {
+              checkSelection(null);
+            }
           }
         });
 
@@ -403,10 +411,11 @@
       });
     }
 
-    function checkSelection() {
+    function checkSelection(preSolved) {
       locked = true;
-      const pickedCells = selected.map(f => f.cells);
-      const solution = solveUnion(round.target.cells, pickedCells);
+      const solution = preSolved !== undefined
+        ? preSolved
+        : solveUnion(round.target.cells, selected.map(f => f.cells));
 
       if (solution) {
         correct++;
@@ -712,8 +721,8 @@
       }
       updateMixSlots();
 
-      // 湊滿 8 顆不重複色卡（含正解 2 色 + 6 個干擾色）
-      const used = new Set([current.a, current.b]);
+      // 湊滿 8 顆不重複色卡（含正解 2 色 + 6 個干擾色；排除目標色避免混淆）
+      const used = new Set([current.a, current.b, current.res]);
       const dist = [];
       for (const c of shuffle(tierBaseColors)) {
         if (dist.length >= 6) break;
