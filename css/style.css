@@ -2876,6 +2876,21 @@ rt, rt.zy-rt {
   .mw-opt-btn { min-height: 74px; font-size: 1.8rem; }
 }
 
+/* ---------- 🧪 54088 測試模式難度切換列 ---------- */
+.test-diff-bar {
+  padding: 12px 14px; margin-bottom: 14px;
+  border-radius: 16px; border: 3px solid #16a34a;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  box-shadow: 0 5px 0 #14532d;
+  text-align: center;
+}
+.test-diff-title {
+  font-size: 1rem; font-weight: 900; color: #065f46; margin-bottom: 8px;
+}
+.test-diff-pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+}
+
 /* ---------- 🏎️ 極速數學賽車（三車道偽 3D 競速） ---------- */
 .race-stage {
   position: relative; width: 100%; max-width: 580px; margin: 8px auto 12px;

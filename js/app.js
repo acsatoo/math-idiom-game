@@ -17,7 +17,8 @@
   }
 
   const state = {
-    level: null,          // 'k' | 'g3'
+    level: null,          // 'k' | 'g12' | 'g3'
+    testMode: false,      // 54088 測試帳號：全遊戲／全難度／不限次數／抽獎不寫入紀錄
     zhuyinG3: false,      // 三年級是否顯示注音
     sound: true,
     currentGameKey: null,
@@ -1203,15 +1204,18 @@
       $heroStage,
       mascot('嗨！先選你是誰，組隊打怪獸、收服 100 隻圖鑑集字換大獎吧！'),
       el('div', { class: 'menu-grid' },
-        el('button', { class: 'big-card c-pink', onclick: () => showLevel('k') },
+        el('button', { class: 'big-card c-pink', onclick: () => { state.testMode = false; showLevel('k'); } },
           el('span', { class: 'emoji' }, '🧒'), "I'm Ollie",
           el('span', { class: 'sub' }, '20 以內加減・簡單成語・生活英文')),
-        el('button', { class: 'big-card c-orange', onclick: () => showLevel('g12') },
+        el('button', { class: 'big-card c-orange', onclick: () => { state.testMode = false; showLevel('g12'); } },
           el('span', { class: 'emoji' }, '👧'), "I'm 珊珊",
           el('span', { class: 'sub' }, '國小 1～2 年級・100 以內加減＆基礎乘法・成語・英文')),
-        el('button', { class: 'big-card c-blue', onclick: () => showLevel('g3') },
+        el('button', { class: 'big-card c-blue', onclick: () => { state.testMode = false; showLevel('g3'); } },
           el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
           el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文')),
+        el('button', { class: 'big-card c-green', onclick: () => { state.testMode = true; showLevel('g3'); } },
+          el('span', { class: 'emoji' }, '🧪'), '54088',
+          el('span', { class: 'sub' }, '測試帳號・全部遊戲／全難度・抽獎不紀錄')),
         el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
           el('span', { class: 'emoji' }, '🛡️'), "I'm administrator",
           el('span', { class: 'sub' }, '家長管理後台・獎品機率・獎勵狀態・次數控制'))
@@ -1260,18 +1264,20 @@
   }
 
   function launchGame(key, name) {
-    if (window.Rewards && Rewards.getTotalPlayStatus) {
-      const ts = Rewards.getTotalPlayStatus(currentPlayer());
-      if (ts.locked) {
-        showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
-        return;
+    if (!state.testMode) {
+      if (window.Rewards && Rewards.getTotalPlayStatus) {
+        const ts = Rewards.getTotalPlayStatus(currentPlayer());
+        if (ts.locked) {
+          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
+          return;
+        }
       }
-    }
-    if (window.Rewards && Rewards.getPlayStatus) {
-      const st = Rewards.getPlayStatus(currentPlayer(), key);
-      if (st.remaining <= 0) {
-        showCooldownModal(name, st.waitMin);
-        return;
+      if (window.Rewards && Rewards.getPlayStatus) {
+        const st = Rewards.getPlayStatus(currentPlayer(), key);
+        if (st.remaining <= 0) {
+          showCooldownModal(name, st.waitMin);
+          return;
+        }
       }
     }
     state.currentGameKey = key;
@@ -1283,8 +1289,9 @@
     state.level = level;
     state.currentGameKey = null;
     state.currentGameName = '';
+    const isTest = state.testMode === true;
     const L = LEVELS[level];
-    if (window.Rewards && Rewards.getTotalPlayStatus) {
+    if (!isTest && window.Rewards && Rewards.getTotalPlayStatus) {
       const ts = Rewards.getTotalPlayStatus(L.player);
       if (ts.locked) {
         showRestLockScreen(L.player, ts.waitMin, ts.totalUsed, ts.totalLimit);
@@ -1297,6 +1304,12 @@
       const btn = el('button', { class: 'big-card ' + cls, onclick: () => launchGame(key, name) },
         el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub), $badge);
       const refresh = () => {
+        if (isTest) {
+          btn.classList.remove('locked');
+          $badge.className = 'play-badge';
+          $badge.textContent = '🧪 測試不限次';
+          return;
+        }
         if (!window.Rewards || !Rewards.getPlayStatus) return;
         const ps = Rewards.getPlayStatus(L.player, key);
         if (ps.remaining > 0) {
@@ -1353,7 +1366,7 @@
       $dexSub
     );
 
-    if (window.Rewards && Rewards.getApiUrl()) {
+    if (!isTest && window.Rewards && Rewards.getApiUrl()) {
       Promise.all([
         Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
         Rewards.syncFromSheet(L.player)
@@ -1364,9 +1377,19 @@
       });
     }
 
+    const $testBar = isTest ? el('div', { class: 'test-diff-bar' },
+      el('div', { class: 'test-diff-title' }, '🧪 54088 測試模式：切換難度（抽獎可轉，不寫入任何紀錄）'),
+      el('div', { class: 'test-diff-pills' },
+        el('button', { class: 'pill-btn' + (level === 'k' ? ' on' : ''), onclick: () => showLevel('k') }, '🧒 Ollie（大班）'),
+        el('button', { class: 'pill-btn' + (level === 'g12' ? ' on' : ''), onclick: () => showLevel('g12') }, '👧 珊珊（低年級）'),
+        el('button', { class: 'pill-btn' + (level === 'g3' ? ' on' : ''), onclick: () => showLevel('g3') }, '🧑 Vic（三年級）')
+      )
+    ) : null;
+
     setScreen([
-      mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
-      el('div', { class: 'menu-grid', style: 'margin-bottom:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
+      $testBar,
+      isTest ? null : mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
+      isTest ? null : el('div', { class: 'menu-grid', style: 'margin-bottom:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
         $hubBanner,
         $dexBanner
       ),
@@ -1381,16 +1404,16 @@
         card('whackMath', 'c-green', '🔨', '算式打地鼠', '九宮格冒地鼠！敲出對應算式或答案'),
         card('trenchBug', 'c-orange', '🪨', '深溝打蟲大戰', '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！'),
         card('mathRace', 'c-blue', '🏎️', '極速數學賽車', '左中右三車道狂飆，衝過正確答案！'),
-        level === 'g3'
+        (isTest || level === 'g3')
           ? card('scaleMath', 'c-blue', '⚖️', '天秤比大小', '分數小數・公尺公分・公斤公克・公升毫升換算！')
           : null,
-        level !== 'k'
+        (isTest || level !== 'k')
           ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
           : null
       ),
       el('div', { class: 'section-title' }, '📖 語文'),
       el('div', { class: 'menu-grid' },
-        level === 'g3'
+        (isTest || level === 'g3')
           ? card('meaning', 'c-green', '📖', '看說明猜成語', '看說明選成語・看成語選說明')
           : null,
         card('blank', 'c-pink', '✏️', '成語填空', level === 'k' ? '聽一聽，選出缺的字' : '選出缺少的字'),
@@ -1400,13 +1423,13 @@
             : (level === 'g12'
               ? '無注音！4 排×4 片荷葉，聽成語連跳過河！'
               : '進階無注音！聽 1 次成語，閃過同音陷阱荷葉！')),
-        level === 'g3'
+        (isTest || level === 'g3')
           ? card('context', 'c-blue', '💬', '句子填成語', '讀一段句子，選出適合的成語')
           : null,
-        level === 'g3'
+        (isTest || level === 'g3')
           ? card('search', 'c-orange', '🔍', '成語方格尋寶', '10×10 漢字迷宮，圈出所有成語')
           : null,
-        level === 'g3'
+        (isTest || level === 'g3')
           ? card('typoHunt', 'c-purple', '🧐', '挑錯字達人', '找出句子裡用錯的字（的/得、乾/幹等）')
           : null
       ),
@@ -1420,7 +1443,7 @@
         card('clockMaker', 'c-orange', '🕰️', '小小鐘錶匠', level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題')),
         card('taiwanMap', 'c-green', '🗺️', '台灣縣市點點名', '本島 19 縣市看名點圖 × 看圖選名'),
         card('shinchanQuiz', 'c-pink', '🖍️', '小新生活問答', level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識')),
-        level !== 'g3'
+        (isTest || level !== 'g3')
           ? card('measureQuiz', 'c-blue', '📏', '量詞大考驗', level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰')
           : null
       ),
@@ -1452,14 +1475,15 @@
             ? card('enDialogue7', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A traps: Do/Are/Can!')
             : card('enDialogue8', 'c-pink', '🗣️', 'Dialogue Practice', 'Grammar traps: Do/Does/Did/Will!'))
       ),
-      level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
-      level === 'g3' ? el('div', { class: 'menu-grid' },
+      (isTest || level === 'g3') ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
+      (isTest || level === 'g3') ? el('div', { class: 'menu-grid' },
         card('enPicture', 'c-orange', '🖼️', 'Look & Choose (Hard)', '1000 Advanced Words (Age 10)'),
         card('enSpell', 'c-green', '✍️', 'Complete the Word (Hard)', 'Fill in 1–3 missing letters'),
         card('enSentence', 'c-pink', '💬', 'Fill in the Blank (Hard)', 'Age-10 Advanced Sentences'),
-        card('enPhonics', 'c-blue', '🔊', 'Phonics Match (Hard)', 'Listen & tap 3–5 sound blocks')
+        card('enPhonics', 'c-blue', '🔊', 'Phonics Match (Hard)', 'Listen & tap 3–5 sound blocks'),
+        card('enDialogue8', 'c-purple', '🗣️', 'Dialogue Practice (Hard)', '205 Advanced Long Dialogues')
       ) : null
-    ], { title: `${L.emoji} ${L.name}`, screen: 'level' });
+    ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `${L.emoji} ${L.name}`, screen: 'level' });
   }
 
   /* ---------- 勝利寶箱（大獎機率 1%~5% 依怪獸等級） ---------- */
@@ -1616,7 +1640,8 @@
     $spinBtn.addEventListener('click', () => {
       if (spinning) return;
       if (spinsLeft <= 0) {
-        if (window.Rewards) Rewards.showHub(player);
+        if (state.testMode) showLevel(state.level);
+        else if (window.Rewards) Rewards.showHub(player);
         return;
       }
       spinning = true;
@@ -1645,9 +1670,16 @@
           cellNodes[curIdx].classList.remove('active');
           cellNodes[curIdx].classList.add('won');
           const slot = slots[targetIdx];
-          const drop = window.Rewards
-            ? Rewards.grantReward(player, slot, monsterName)
-            : { type: 'cert', totalCerts: 1 };
+          let drop;
+          if (state.testMode) {
+            if (slot.type === 'card') drop = { type: 'card', ch: slot.ch, count: 1 };
+            else if (slot.type === 'coin') drop = { type: 'coin', amount: slot.amount, totalCoins: slot.amount };
+            else drop = { type: 'cert', totalCerts: 1 };
+          } else {
+            drop = window.Rewards
+              ? Rewards.grantReward(player, slot, monsterName)
+              : { type: 'cert', totalCerts: 1 };
+          }
           appendRewardCard(drop, roundNum);
           spinning = false;
           updateLabels();
@@ -1829,10 +1861,10 @@
 
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
-    // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（確保後續 recordPlay 同步時一定帶著最新 _dex）
+    // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（54088 測試模式不記錄任何資料）
     let dexNotice = null;
     let newDexReveal = null;
-    if (won && window.Rewards && Rewards.recordDefeat) {
+    if (!state.testMode && won && window.Rewards && Rewards.recordDefeat) {
       const m = (window.MONSTERS || []).find(x => x.zh === monsterName || x.en === monsterName);
       if (m) {
         const res = Rewards.recordDefeat(currentPlayer(), m.id);
@@ -1848,21 +1880,25 @@
         }
       }
     }
-    // 打完一局（不管輸贏）都計入該遊戲本小時 1 次
+    // 打完一局（不管輸贏）都計入該遊戲本小時 1 次（測試模式不計入）
     const gKey = state.currentGameKey;
     const gName = state.currentGameName;
-    if (window.Rewards && Rewards.recordPlay && gKey) {
+    if (!state.testMode && window.Rewards && Rewards.recordPlay && gKey) {
       Rewards.recordPlay(currentPlayer(), gKey, gName);
     }
+    if (state.testMode) {
+      dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#ecfdf5;border-color:#16a34a;color:#065f46' },
+        '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
+    }
     const safeRetry = () => {
-      if (window.Rewards && Rewards.getTotalPlayStatus) {
+      if (!state.testMode && window.Rewards && Rewards.getTotalPlayStatus) {
         const ts = Rewards.getTotalPlayStatus(currentPlayer());
         if (ts.locked) {
           showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
           return;
         }
       }
-      if (window.Rewards && Rewards.getPlayStatus && gKey) {
+      if (!state.testMode && window.Rewards && Rewards.getPlayStatus && gKey) {
         const ps = Rewards.getPlayStatus(currentPlayer(), gKey);
         if (ps.remaining <= 0) {
           showCooldownModal(gName || gKey, ps.waitMin);
