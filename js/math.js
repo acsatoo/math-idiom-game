@@ -4054,7 +4054,7 @@
     let carXNorm = 0; // -1 左 / 0 中 / 1 右（平滑插值）
     let carTilt = 0;
     let roadDist = 0;
-    let speed = level === 'k' ? 0.22 : (level === 'g12' ? 0.26 : 0.31); // 障礙每秒前進比例（拉長 1.5 倍縱向距離＋更充足反應時間）
+    let speed = level === 'k' ? 0.187 : (level === 'g12' ? 0.221 : 0.264); // 速度再降 15%
     let turboTimer = 0;
     let crashTimer = 0;
     let streak = 0;
@@ -4237,8 +4237,8 @@
       if (wave) {
         const m = roadMetrics(wave.z);
         const laneW = m.w / 3;
-        const gateH = Math.max(18, 16 + m.persp * 48);
-        const fontSz = Math.max(11, Math.round(11 + m.persp * 24));
+        const gateH = Math.max(24, 22 + m.persp * 64);
+        const fontSz = Math.max(14, Math.round(14 + m.persp * 32));
         const laneColors = ['#3b82f6', '#a855f7', '#06b6d4'];
 
         for (let i = 0; i < 3; i++) {
