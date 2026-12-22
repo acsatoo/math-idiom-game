@@ -584,7 +584,7 @@
     const { badge } = getDeck(t);
     const allChunks = [...new Set(bank.flatMap(x => x.parts))];
 
-    let deck = App.smartShuffle('enSent_' + sentKey, bank);
+    let deck = App.smartShuffle('enPhonics_' + t, bank, x => x.w);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
     let current = null, nextPartIdx = 0;
     let nextTimer = null;
