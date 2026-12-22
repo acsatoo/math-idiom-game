@@ -1119,7 +1119,7 @@
   /* ==================== 忍者切水果（算式切答案） ==================== */
   function startFruitNinja() {
     const level = App.state.level;
-    const W = 600, H = 400;
+    const W = 600, H = 510;
     const GRAVITY = level === 'k' ? 320 : (level === 'g12' ? 380 : 440);
     const FRUIT_STYLES = [
       { rind: '#2f9e44', flesh: '#ff595e', juice: '#ff595e', leaf: '#51cf66' }, // 西瓜
@@ -1630,7 +1630,7 @@
 
   function startCatchMath() {
     const level = App.state.level;
-    const W = 600, H = 400;
+    const W = 600, H = 510;
     const GROUND_Y = H - 36;
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af'];
     const BASE_SPD = level === 'k' ? 58 : (level === 'g12' ? 74 : 90);
@@ -1681,7 +1681,7 @@
       if (now - lastShotAt < 180) return;
       lastShotAt = now;
       muzzleUntil = now + 90;
-      bullets.push({ x: player.x + 22, y: player.y - 34, vy: -580 });
+      bullets.push({ x: player.x + 22, y: player.y - 26, vy: -640 });
       App.sfx('flip');
     }
 
@@ -1909,17 +1909,56 @@
         ctx.restore();
       });
 
-      // 發光雷射子彈
+      // 橡膠橡膠——伸長拳頭！
       bullets.forEach(b => {
         ctx.save();
-        ctx.fillStyle = '#6ee7ff';
+        const sx = player.x + 22, sy = player.y + 6;
+        // 從魯夫右肩一路伸長到拳頭的橡膠手臂
+        ctx.lineCap = 'round';
         ctx.strokeStyle = '#1b2230';
-        ctx.lineWidth = 2.5;
-        roundRect(b.x - 5, b.y - 14, 10, 24, 5);
-        ctx.fill();
+        ctx.lineWidth = 15;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(b.x, b.y + 8);
         ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(b.x - 2, b.y - 10, 4, 14);
+
+        ctx.strokeStyle = '#f5cba7';
+        ctx.lineWidth = 9.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(b.x, b.y + 8);
+        ctx.stroke();
+
+        // 衝刺白色風切線
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(b.x - 16, b.y + 18); ctx.lineTo(b.x - 16, b.y + 42);
+        ctx.moveTo(b.x + 16, b.y + 14); ctx.lineTo(b.x + 16, b.y + 38);
+        ctx.stroke();
+
+        // 超大緊握拳頭（朝上出拳！）
+        roundRect(b.x - 15, b.y - 16, 30, 26, 9);
+        ctx.fillStyle = '#f5cba7';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
+        // 指節線條
+        ctx.beginPath();
+        ctx.moveTo(b.x - 7, b.y - 14); ctx.lineTo(b.x - 7, b.y - 2);
+        ctx.moveTo(b.x, b.y - 15); ctx.lineTo(b.x, b.y - 1);
+        ctx.moveTo(b.x + 7, b.y - 14); ctx.lineTo(b.x + 7, b.y - 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#b9774d';
+        ctx.stroke();
+        // 拇指
+        roundRect(b.x - 18, b.y - 2, 14, 9, 4);
+        ctx.fillStyle = '#f5cba7';
+        ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#1b2230';
+        ctx.stroke();
         ctx.restore();
       });
 
@@ -1985,53 +2024,121 @@
         ctx.restore();
       });
 
-      // 畫 ROBLOX 持槍神射手人偶
+      // 畫草帽小子魯夫！
       const cx = player.x, cy = player.y;
-      // 淡淡的垂直雷射瞄準虛線，對準糖果超直覺！
+      // 淡淡的垂直瞄準虛線，出拳超直覺！
       ctx.save();
       ctx.setLineDash([7, 7]);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(cx + 22.5, cy - 36);
-      ctx.lineTo(cx + 22.5, 0);
+      ctx.moveTo(cx + 22, cy - 28);
+      ctx.lineTo(cx + 22, 0);
       ctx.stroke();
       ctx.restore();
-      // 藍色身體
-      roundRect(cx - 19, cy + 6, 38, 24, 4);
-      ctx.fillStyle = '#0074bd'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
-      // 黃色方塊頭＋帥氣頭帶
-      roundRect(cx - 16, cy - 18, 32, 24, 5);
-      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#e03c31';
-      ctx.fillRect(cx - 16, cy - 14, 32, 6);
-      // 眼睛與微笑
-      ctx.fillStyle = '#1b2230';
-      ctx.beginPath(); ctx.arc(cx - 6, cy - 5, 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + 6, cy - 5, 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy - 1, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 2; ctx.stroke();
+
+      // 藍色牛仔短褲與雙腳涼鞋
+      roundRect(cx - 17, cy + 28, 14, 12, 3);
+      ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+      roundRect(cx + 3, cy + 28, 14, 12, 3);
+      ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.stroke();
+      // 小腿與草鞋
+      ctx.fillStyle = '#f5cba7';
+      ctx.fillRect(cx - 14, cy + 39, 9, 6);
+      ctx.fillRect(cx + 5, cy + 39, 9, 6);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(cx - 15, cy + 44, 11, 3.5);
+      ctx.fillRect(cx + 4, cy + 44, 11, 3.5);
+
+      // 黃色腰帶
+      roundRect(cx - 19, cy + 24, 38, 7, 3);
+      ctx.fillStyle = '#facc15'; ctx.fill(); ctx.stroke();
+
+      // 胸口膚色＋X 型傷疤
+      roundRect(cx - 18, cy + 4, 36, 22, 4);
+      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, cy + 11); ctx.lineTo(cx + 5, cy + 20);
+      ctx.moveTo(cx + 5, cy + 11); ctx.lineTo(cx - 5, cy + 20);
+      ctx.stroke();
+
+      // 經典紅色開襟背心＋黃色鈕扣
+      ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
+      roundRect(cx - 20, cy + 4, 12, 22, 3);
+      ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+      roundRect(cx + 8, cy + 4, 12, 22, 3);
+      ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(cx - 11, cy + 12, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx - 11, cy + 20, 2.2, 0, Math.PI * 2); ctx.fill();
+
       // 左手
-      roundRect(cx - 29, cy + 7, 10, 22, 4);
-      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
-      // 右手高舉 ROBLOX 能量雷射槍（朝上瞄準！）
-      roundRect(cx + 18, cy - 2, 10, 22, 4);
-      ctx.fillStyle = '#f5cd30'; ctx.fill(); ctx.stroke();
-      // 槍身
-      roundRect(cx + 16, cy - 32, 13, 30, 4);
-      ctx.fillStyle = '#334155'; ctx.fill(); ctx.stroke();
-      roundRect(cx + 18, cy - 28, 9, 10, 2);
-      ctx.fillStyle = '#6ee7ff'; ctx.fill();
-      // 槍口火光
+      roundRect(cx - 29, cy + 6, 9, 20, 4);
+      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.lineWidth = 2.8; ctx.stroke();
+
+      // 右手預備出拳（若正有拳頭飛出就不重複畫短手）
+      if (bullets.length === 0) {
+        roundRect(cx + 18, cy - 8, 10, 24, 4);
+        ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+        roundRect(cx + 15, cy - 19, 16, 14, 5);
+        ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+      } else {
+        roundRect(cx + 18, cy + 2, 10, 14, 4);
+        ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.stroke();
+      }
+
+      // 頭部（溫暖膚色）
+      roundRect(cx - 15, cy - 17, 30, 23, 6);
+      ctx.fillStyle = '#f5cba7'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+      // 亂翹黑髮
+      ctx.fillStyle = '#1b1e24';
+      ctx.beginPath();
+      ctx.moveTo(cx - 16, cy - 11);
+      ctx.lineTo(cx - 12, cy - 4);
+      ctx.lineTo(cx - 7, cy - 11);
+      ctx.lineTo(cx - 2, cy - 5);
+      ctx.lineTo(cx + 4, cy - 11);
+      ctx.lineTo(cx + 9, cy - 5);
+      ctx.lineTo(cx + 15, cy - 11);
+      ctx.lineTo(cx + 15, cy - 17);
+      ctx.lineTo(cx - 15, cy - 17);
+      ctx.closePath();
+      ctx.fill();
+      // 眼睛與左眼下小疤
+      ctx.fillStyle = '#1b2230';
+      ctx.beginPath(); ctx.arc(cx - 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 6, cy - 4, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx - 9, cy + 0.5); ctx.lineTo(cx - 4, cy + 0.5); ctx.stroke();
+      // 招牌超大咧嘴笑
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 0.5, 6.8, 0.08 * Math.PI, 0.92 * Math.PI);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // 招牌草帽（黃色帽身＋紅色緞帶）
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 16, 28, 7.5, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy - 16, 16, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // 紅色帽帶
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(cx - 15.5, cy - 21, 31, 5.5);
+      ctx.strokeRect(cx - 15.5, cy - 21, 31, 5.5);
+
+      // 出拳氣爆星芒
       if (now < muzzleUntil) {
         ctx.fillStyle = '#ffe066';
-        drawStar(cx + 22.5, cy - 38, 12);
+        drawStar(cx + 22, cy - 26, 13);
         ctx.fill();
       }
-      // 綠色雙腳
-      roundRect(cx - 16, cy + 30, 13, 14, 3);
-      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
-      roundRect(cx + 3, cy + 30, 13, 14, 3);
-      ctx.fillStyle = '#00b06f'; ctx.fill(); ctx.stroke();
 
       // 浮動回饋文字
       pops.forEach(p => {
