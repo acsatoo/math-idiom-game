@@ -680,26 +680,39 @@
          <line x1="50.3" y1="47.2" x2="50.3" y2="51" stroke="#1b2230" stroke-width="1.2"/>`;
 
     const fx = lv === 0
-      // 飄音符
-      ? `<text class="gp-note n1" x="56" y="25" font-size="13" font-weight="900" fill="#fde047" stroke="#1b2230" stroke-width="0.6">♪</text>
-         <text class="gp-note n2" x="64" y="16" font-size="10" font-weight="900" fill="#67e8f9" stroke="#1b2230" stroke-width="0.5">♫</text>`
+      // 誇張飄浮音符＋吹口哨小氣圈
+      ? `<circle class="gp-note n1" cx="56" cy="44" r="2.2" fill="none" stroke="#bae6fd" stroke-width="1.3"/>
+         <text class="gp-note n1" x="55" y="27" font-size="16" font-weight="900" fill="#fde047" stroke="#1b2230" stroke-width="0.7">♪</text>
+         <text class="gp-note n2" x="65" y="16" font-size="13" font-weight="900" fill="#67e8f9" stroke="#1b2230" stroke-width="0.6">♫</text>
+         <text class="gp-note n3" x="48" y="13" font-size="11" font-weight="900" fill="#f9a8d4" stroke="#1b2230" stroke-width="0.5">♬</text>`
+      : lv === 1
+      // 小步快跑粉塵
+      ? `<circle class="gp-dust d1" cx="15" cy="68" r="4" fill="#e2e8f0" opacity="0.7"/>
+         <circle class="gp-dust d2" cx="8" cy="64" r="2.8" fill="#cbd5e1" opacity="0.6"/>`
       : lv === 2
-      // 狂噴汗珠＋速度線
-      ? `<path class="gp-sweat s1" d="M26,33 Q22,38 26,41 Q30,38 26,33 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
-         <path class="gp-sweat s2" d="M31,26 Q28,30 31,32.5 Q34,30 31,26 Z" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="0.9"/>
-         <line class="gp-speed" x1="8" y1="36" x2="18" y2="36" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
-         <line class="gp-speed" x1="6" y1="46" x2="16" y2="46" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>`
-      : lv === 3
-      // 怒氣符號＋白蒸氣＋超速線
-      ? `<g class="gp-anger" transform="translate(51,14)">
-           <path d="M2,7 L6,7 L6,3 M13,7 L9,7 L9,3 M2,10 L6,10 L6,14 M13,10 L9,10 L9,14" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
+      // 狂噴大汗珠＋粉塵＋速度線
+      ? `<path class="gp-sweat s1" d="M25,31 Q20,38 25,42 Q30,38 25,31 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.2"/>
+         <path class="gp-sweat s2" d="M31,22 Q27,27 31,30.5 Q35,27 31,22 Z" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1"/>
+         <path class="gp-sweat s3" d="M18,41 Q14,46 18,49 Q22,46 18,41 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+         <circle class="gp-dust d1" cx="13" cy="67" r="6" fill="#f1f5f9" opacity="0.82"/>
+         <circle class="gp-dust d2" cx="5" cy="61" r="4.5" fill="#e2e8f0" opacity="0.72"/>
+         <line class="gp-speed" x1="3" y1="30" x2="17" y2="30" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+         <line class="gp-speed" x1="1" y1="42" x2="15" y2="42" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+         <line class="gp-speed" x1="4" y1="54" x2="17" y2="54" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>`
+      // 超級暴走：巨大怒氣符號＋白蒸氣＋閃電火花＋超速粉塵火焰線
+      : `<g class="gp-anger">
+           <path d="M2,8 L7,8 L7,2 M16,8 L11,8 L11,2 M2,12 L7,12 L7,18 M16,12 L11,12 L11,18" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round"/>
          </g>
-         <circle class="gp-steam st1" cx="22" cy="24" r="5" fill="#fff" opacity="0.88"/>
-         <circle class="gp-steam st2" cx="15" cy="18" r="3.6" fill="#fff" opacity="0.72"/>
-         <line class="gp-speed fast" x1="4" y1="34" x2="18" y2="34" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
-         <line class="gp-speed fast" x1="3" y1="45" x2="16" y2="45" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-         <line class="gp-speed fast" x1="6" y1="56" x2="18" y2="56" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>`
-      : '';
+         <polygon class="gp-spark" points="14,10 19,20 15,20 20,30 11,19 15,19" fill="#fde047" stroke="#b91c1c" stroke-width="1"/>
+         <circle class="gp-steam st1" cx="20" cy="22" r="7" fill="#fff" opacity="0.92"/>
+         <circle class="gp-steam st2" cx="11" cy="14" r="5.2" fill="#fee2e2" opacity="0.85"/>
+         <circle class="gp-steam st3" cx="28" cy="14" r="4.5" fill="#fff" opacity="0.8"/>
+         <circle class="gp-dust d1" cx="10" cy="67" r="7.5" fill="#fde68a" opacity="0.9"/>
+         <circle class="gp-dust d2" cx="1" cy="59" r="5.5" fill="#fca5a5" opacity="0.82"/>
+         <line class="gp-speed fast" x1="0" y1="28" x2="18" y2="28" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/>
+         <line class="gp-speed fast" x1="-2" y1="41" x2="16" y2="41" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/>
+         <line class="gp-speed fast" x1="1" y1="54" x2="18" y2="54" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+         <line class="gp-speed fast" x1="4" y1="64" x2="19" y2="64" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round"/>`;
 
     return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
       <!-- 底座支架 -->
@@ -776,30 +789,22 @@
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
 
-    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（依作答速度切換 4 種狀態）
+    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（依作答速度切換 4 種誇張動畫狀態）
     const showPig = !TIMED_GAMES.has(state.currentGameKey);
-    const GP_LABELS = [
-      '♪ 悠哉吹口哨',
-      '💨 小步快跑',
-      '💦 拼命爆汗',
-      '💢 氣噗噗暴走'
-    ];
     let gpLevel = 0;
     let lastHitAt = Date.now();
-    let gpSvgWrap = null, gpBadge = null, $gpBox = null, gpTimer = null;
+    let gpSvgWrap = null, $gpBox = null, gpTimer = null;
 
     function setPigLevel(lv) {
       if (!showPig || !$gpBox) return;
       gpLevel = lv;
       $gpBox.className = `gp-wheel-box lv-${lv}`;
       gpSvgWrap.innerHTML = guineaPigWheelSvg(lv);
-      gpBadge.textContent = GP_LABELS[lv];
     }
 
     if (showPig) {
       gpSvgWrap = el('div', { class: 'gp-svg-wrap', html: guineaPigWheelSvg(0) });
-      gpBadge = el('div', { class: 'gp-badge' }, GP_LABELS[0]);
-      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap, gpBadge);
+      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap);
       gpTimer = setInterval(() => {
         if (!$stage.isConnected) { clearInterval(gpTimer); gpTimer = null; return; }
         if (bossHp === 0 || heroHp === 0) return;
