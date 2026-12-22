@@ -2425,7 +2425,8 @@
     }
 
     function makeQuestion() {
-      const isExprMode = Math.random() < 0.5;
+      // Ollie（大班）固定「看算式打答案」，降低難度
+      const isExprMode = level === 'k' ? true : (Math.random() < 0.5);
       const q = makeWhackExpr(level);
       if (isExprMode) {
         return {
