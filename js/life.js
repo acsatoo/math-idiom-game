@@ -1,6 +1,6 @@
-/* 🏠 生活：小小鐘錶匠、台灣縣市點點名 */
+/* 🏠 生活：小小鐘錶匠、台灣縣市點點名、小新生活問答、量詞大考驗 */
 (function () {
-  const { el, rand, shuffle, sample, rubyWord } = App;
+  const { el, rand, shuffle, sample, rubyWord, rubyChar } = App;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, attrs, ...children) {
     const n = document.createElementNS(SVG_NS, tag);
@@ -1067,7 +1067,190 @@
     show();
   }
 
+  /* ==================== 4. 量詞大考驗（Ollie / 珊珊，6 選 1） ==================== */
+  function startMeasureQuiz() {
+    const level = App.state.level;
+    const isK = level === 'k';
+    const data = window.MEASURE_DATA || { k: [], g12: [], poolK: [], poolG12: [], zyK: {}, zyHard: {} };
+    const bank = isK ? data.k : data.g12;
+    const pool = isK ? data.poolK : data.poolG12;
+    const zyMap = isK ? data.zyK : data.zyHard;
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const queue = shuffle(bank);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    const wrong = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `量詞大考驗（${isK ? '大班注音' : '低年級進階'}）｜剩餘怪獸血量：${battle.bossHp()} / ${battle.bossMaxHp()}`;
+      $score.textContent = `答對 ${correct}｜失誤 ${mistakes}`;
+    }
+
+    function renderTextWithZy(str) {
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) {
+        const zy = zyMap[ch];
+        frag.appendChild(zy ? rubyChar(ch, zy) : document.createTextNode(ch));
+      }
+      return frag;
+    }
+
+    function buildOptions(item) {
+      const [ans, , avoid = []] = item;
+      const blocked = new Set([ans, ...avoid]);
+      const candidates = shuffle(pool.filter(mw => !blocked.has(mw)));
+      const distractors = [];
+      for (const mw of candidates) {
+        if (distractors.length >= 5) break;
+        if (!distractors.includes(mw)) distractors.push(mw);
+      }
+      return shuffle([ans, ...distractors]);
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+
+      const item = queue[idx % queue.length];
+      const [ans, sentence, , tip] = item;
+      const [pre, post = ''] = sentence.split('＿');
+      const fullSentence = sentence.replace('＿', ans);
+      const speakQuestion = sentence.replace('＿', '什麼');
+      const options = buildOptions(item);
+
+      const $slot = el('span', { class: 'mw-slot' }, '？');
+      const $sent = el('div', { class: isK ? 'mw-sentence is-k' : 'mw-sentence' },
+        renderTextWithZy(pre),
+        $slot,
+        renderTextWithZy(post)
+      );
+
+      const $card = el('div', { class: 'mw-card' },
+        el('div', { class: 'mw-badge' }, isK ? '📏 請選出正確的量詞（6 選 1）' : '📏 判斷正確的數量用詞（6 選 1）'),
+        el('div', { class: 'mw-q-row' },
+          $sent,
+          App.speakBtn(() => speakQuestion)
+        )
+      );
+
+      const $fb = el('div');
+      const $opts = el('div', { class: 'mw-opts' });
+
+      options.forEach(mw => {
+        const zy = zyMap[mw];
+        const btn = el('button', { class: isK ? 'mw-opt-btn is-k' : 'mw-opt-btn' },
+          zy ? rubyChar(mw, zy) : mw
+        );
+        btn.addEventListener('click', () => {
+          if (locked || ended || btn.disabled) return;
+          if (mw === ans) {
+            locked = true;
+            correct++;
+            btn.classList.add('right');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            $slot.className = 'mw-slot filled';
+            $slot.innerHTML = '';
+            $slot.appendChild(zyMap[ans] ? rubyChar(ans, zyMap[ans]) : document.createTextNode(ans));
+            battle.hitBoss();
+            App.confetti(24);
+            updateHud();
+            if (App.speak) App.speak(fullSentence);
+
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            const goNext = () => {
+              if (isDone) return finish();
+              idx++;
+              show();
+            };
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+              el('div', { class: 'typo-result-head' }, `🎉 答對了！正確答案是「${ans}」`),
+              el('div', { class: 'typo-note' }, `💡 ${fullSentence}（${tip}）`),
+              el('button', {
+                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
+                onclick: goNext
+              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+            ));
+          } else {
+            mistakes++;
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            if (!wrong.some(w => w[1] === sentence)) wrong.push(item);
+            battle.hitHero();
+            updateHud();
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😅 「${mw}」不太適合喔，再想想看！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      $body.append($card, $opts, $fb);
+      if (isK && App.speak) App.speak(speakQuestion);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `量詞小達人！打倒 LV.${monster.tier} ${monster.zh}！` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        const list = el('div', { class: 'review-list' },
+          wrong.map(it =>
+            el('div', { class: 'review-item' },
+              el('div', { class: 'review-head' },
+                el('span', { class: 'review-word' }, it[1].replace('＿', `【${it[0]}】`))
+              ),
+              el('div', { class: 'review-meaning' }, it[3] || '')
+            )
+          )
+        );
+        modal = el('div', { class: 'modal-backdrop' },
+          el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+            el('h3', { class: 'modal-title' }, `📏 量詞複習（${wrong.length} 題）`),
+            list,
+            el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
+          )
+        );
+        modal.addEventListener('click', () => { modal.hidden = true; });
+        extra = el('div', { style: 'margin-bottom:16px' },
+          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看錯過的 ${wrong.length} 題量詞`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startMeasureQuiz, extra, modal
+      });
+    }
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜量詞大考驗` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
   App.games.clockMaker = { start: startClockMaker };
   App.games.taiwanMap = { start: startTaiwanMap };
   App.games.shinchanQuiz = { start: startShinchanQuiz };
+  App.games.measureQuiz = { start: startMeasureQuiz };
 })();
