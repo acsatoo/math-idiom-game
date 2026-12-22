@@ -2923,7 +2923,7 @@ rt, rt.zy-rt {
   touch-action: none; cursor: pointer;
 }
 .race-controls {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
   max-width: 520px; margin: 0 auto 10px;
 }
 .race-btn {

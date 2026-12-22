@@ -4079,9 +4079,8 @@
     }
 
     const $controls = el('div', { class: 'race-controls' },
-      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(0) }, '⬅️ 左車道'),
-      el('button', { type: 'button', class: 'race-btn mid', onclick: () => setLane(1) }, '⬆️ 中車道'),
-      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(2) }, '➡️ 右車道')
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane - 1) }, '⬅️ 往左'),
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane + 1) }, '➡️ 往右')
     );
     const $tip = el('div', { class: 'trench-tip' }, '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
 
