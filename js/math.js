@@ -3103,7 +3103,128 @@
       $score.textContent = `⚖️ 答對 ${correct} / ${battle.bossMaxHp()} 題`;
     }
 
+    function buildUnitRound(cat) {
+      // cat: 'length' | 'weight' | 'volume'
+      const knownSide = Math.random() < 0.5 ? 'left' : 'right';
+      const rel = Math.random() < 0.5 ? 'equal' : (Math.random() < 0.5 ? 'heavier' : 'lighter');
+      const askSideZh = knownSide === 'left' ? '右邊' : '左邊';
+
+      let knownLabel = '', knownVal = 0, bigUnit = '', smallUnit = '', factor = 100, rule = '', icon = '⚖️';
+      const toSmall = Math.random() < 0.7; // 多數題目由大單位換小單位（較符合三年級課綱），30% 反向挑戰
+
+      if (cat === 'length') {
+        icon = '📏'; bigUnit = '公尺'; smallUnit = '公分'; factor = 100;
+        rule = '1 公尺 ＝ 100 公分';
+        const mVals = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1.5, 2.5, 3.5, 0.5, 1.2, 2.4, 3.8];
+        const m = mVals[rand(0, mVals.length - 1)];
+        const cm = Math.round(m * 100);
+        if (toSmall) {
+          knownLabel = `${m} 公尺`;
+          knownVal = cm;
+        } else {
+          knownLabel = `${cm} 公分`;
+          knownVal = cm;
+        }
+      } else if (cat === 'weight') {
+        icon = '⚖️'; bigUnit = '公斤'; smallUnit = '公克'; factor = 1000;
+        rule = '1 公斤 ＝ 1000 公克';
+        const kgVals = [1, 2, 3, 4, 5, 6, 1.5, 2.5, 3.5, 0.5, 1.2, 2.3, 0.8, 4.5];
+        const kg = kgVals[rand(0, kgVals.length - 1)];
+        const g = Math.round(kg * 1000);
+        if (toSmall) {
+          knownLabel = `${kg} 公斤`;
+          knownVal = g;
+        } else {
+          knownLabel = `${g} 公克`;
+          knownVal = g;
+        }
+      } else {
+        icon = '🥛'; bigUnit = '公升'; smallUnit = '毫升'; factor = 1000;
+        rule = '1 公升 ＝ 1000 毫升';
+        const lVals = [1, 2, 3, 4, 5, 1.5, 2.5, 3.5, 0.5, 1.2, 2.4, 0.6, 0.75, 1.25];
+        const lv = lVals[rand(0, lVals.length - 1)];
+        const ml = Math.round(lv * 1000);
+        if (toSmall) {
+          knownLabel = `${lv} 公升`;
+          knownVal = ml;
+        } else {
+          knownLabel = `${ml} 毫升`;
+          knownVal = ml;
+        }
+      }
+
+      const fmtOpt = (valInSmall) => {
+        if (toSmall) return { label: `${valInSmall} ${smallUnit}`, val: valInSmall, kind: 'unit' };
+        const bigVal = Math.round((valInSmall / factor) * 1000) / 1000;
+        return { label: `${bigVal} ${bigUnit}`, val: valInSmall, kind: 'unit' };
+      };
+
+      const stepList = cat === 'length'
+        ? [-300, -200, -100, -50, 50, 100, 200, 300, 400]
+        : [-2000, -1500, -1000, -500, -200, 200, 500, 1000, 1500, 2000];
+      const matches = (v) => {
+        if (v <= 0) return false;
+        if (rel === 'equal') return v === knownVal;
+        if (rel === 'heavier') return v > knownVal;
+        return v < knownVal;
+      };
+
+      // 正確選項（若比大／比小，從合理差值挑一個；若相等，直接用 exact value）
+      let rightVal = knownVal;
+      if (rel !== 'equal') {
+        const cands = stepList.map(d => knownVal + d).filter(matches);
+        rightVal = cands.length ? cands[rand(0, cands.length - 1)] : (rel === 'heavier' ? knownVal + factor : Math.max(factor / 2, knownVal - factor / 2));
+      }
+      const rightOpt = fmtOpt(rightVal);
+
+      // 干擾選項（保證皆「不符合」目前天秤關係，包含常見位數陷阱如 ×10 / ÷10！）
+      const trapVals = [];
+      if (rel === 'equal') {
+        trapVals.push(knownVal * 10, Math.round(knownVal / 10), knownVal + factor, knownVal - factor, knownVal + factor / 2, knownVal - factor / 2);
+      } else {
+        trapVals.push(knownVal);
+        stepList.forEach(d => trapVals.push(knownVal + d));
+      }
+      const used = new Set([rightVal]);
+      const wrongOpts = [];
+      for (const tv of shuffle(trapVals)) {
+        if (wrongOpts.length >= 3) break;
+        if (tv > 0 && !matches(tv) && !used.has(tv)) {
+          used.add(tv);
+          wrongOpts.push(fmtOpt(tv));
+        }
+      }
+      // 保底湊滿 3 個干擾項
+      let extraStep = factor;
+      while (wrongOpts.length < 3) {
+        const fb = rel === 'heavier' ? Math.max(10, knownVal - extraStep) : knownVal + extraStep;
+        if (!used.has(fb) && !matches(fb)) { used.add(fb); wrongOpts.push(fmtOpt(fb)); }
+        extraStep += factor / 2;
+      }
+
+      let tiltDeg = 0;
+      if (rel === 'heavier') tiltDeg = knownSide === 'left' ? 13 : -13;
+      else if (rel === 'lighter') tiltDeg = knownSide === 'left' ? -13 : 13;
+
+      const hintTxt = rel === 'equal'
+        ? `${icon} 要維持平衡！${askSideZh}要放和「${knownLabel}」一樣的${cat === 'length' ? '長度' : (cat === 'weight' ? '重量' : '容量')}！`
+        : (rel === 'heavier'
+          ? `${icon} ${askSideZh}比較重！請放比「${knownLabel}」更大的數值`
+          : `${icon} ${askSideZh}比較輕！請放比「${knownLabel}」更小的數值`);
+
+      return {
+        known: { label: knownLabel, val: knownVal, kind: 'unit' },
+        knownSide, rel, tiltDeg, hintTxt,
+        rightOpt,
+        opts: shuffle([rightOpt, ...wrongOpts]),
+        note: `${rule}！${knownLabel} ＝ ${fmtOpt(knownVal).label}`
+      };
+    }
+
     function buildRound() {
+      const cat = ['fracDec', 'length', 'weight', 'volume'][rand(0, 3)];
+      if (cat !== 'fracDec') return buildUnitRound(cat);
+
       // 隨機決定已知砝碼在左邊還是右邊，以及天秤關係（< 較輕、> 較重、= 一樣重）
       const knownSide = Math.random() < 0.5 ? 'left' : 'right';
       const rel = ['heavier', 'lighter', 'equal'][rand(0, 2)]; // 未知側相對於已知側的關係
@@ -3163,7 +3284,8 @@
       return {
         known, knownSide, rel, tiltDeg, hintTxt,
         rightOpt,
-        opts: shuffle([rightOpt, ...wrongOpts])
+        opts: shuffle([rightOpt, ...wrongOpts]),
+        note: `換算：${known.label} ＝ ${known.val}，${rightOpt.label} ＝ ${rightOpt.val}`
       };
     }
 
@@ -3243,8 +3365,7 @@
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
               el('div', { class: 'typo-result-head' }, `🎉 放對了！${opt.label} ${cmpSym} ${r.known.label}！`),
-              el('div', { class: 'typo-note' },
-                `💡 換算：${r.known.label} ＝ ${r.known.val}，${opt.label} ＝ ${opt.val}`),
+              el('div', { class: 'typo-note' }, `💡 ${r.note}`),
               el('button', {
                 class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
                 onclick: goNext
@@ -3257,8 +3378,10 @@
             battle.hitHero();
             updateHud();
             $fb.innerHTML = '';
-            $fb.appendChild(el('div', { class: 'feedback bad' },
-              `😅 這個不對喔！${opt.label} ＝ ${opt.val}，已知砝碼 ${r.known.label} ＝ ${r.known.val}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+            const wrongMsg = r.known.kind === 'unit'
+              ? `😅 這個不對喔！${opt.label} 不符合題意（${r.note}），被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`
+              : `😅 這個不對喔！${opt.label} ＝ ${opt.val}，已知砝碼 ${r.known.label} ＝ ${r.known.val}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`;
+            $fb.appendChild(el('div', { class: 'feedback bad' }, wrongMsg));
             if (battle.isHeroDead()) {
               locked = true;
               nextTimer = setTimeout(finish, 1100);
