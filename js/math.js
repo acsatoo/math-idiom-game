@@ -2228,11 +2228,325 @@
     });
   }
 
+  /* ==================== 🔨 算式打地鼠（九宮格・雙模式：算式打答案 / 答案打算式） ==================== */
+  const MOLE_SVG = (bonked = false) => `<svg viewBox="0 0 90 78" xmlns="http://www.w3.org/2000/svg">
+    <!-- 圓潤小耳朵 -->
+    <circle cx="24" cy="22" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
+    <circle cx="24" cy="22" r="5" fill="#f5b79c"/>
+    <circle cx="66" cy="22" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
+    <circle cx="66" cy="22" r="5" fill="#f5b79c"/>
+    <!-- 可愛棕色地鼠頭身體 -->
+    <path d="M16,78 L16,38 Q16,10 45,10 Q74,10 74,38 L74,78 Z" fill="#a46d40" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
+    <!-- 頭頂呆毛 -->
+    <path d="M40,12 Q42,2 45,11 Q49,1 51,12" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
+    <!-- 淡米色圓肚臉 -->
+    <ellipse cx="45" cy="52" rx="18" ry="15" fill="#f5dec4"/>
+    ${bonked
+      ? `<path d="M31,32 L39,40 M39,32 L31,40 M51,32 L59,40 M59,32 L51,40" stroke="#1b2230" stroke-width="3.5" stroke-linecap="round"/>`
+      : `<circle cx="34" cy="36" r="4.5" fill="#1b2230"/><circle cx="32.5" cy="34.5" r="1.5" fill="#fff"/>
+         <circle cx="56" cy="36" r="4.5" fill="#1b2230"/><circle cx="54.5" cy="34.5" r="1.5" fill="#fff"/>`}
+    <!-- 粉紅大鼻子與門牙 -->
+    <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.5"/>
+    <rect x="40" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
+    <rect x="45" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
+    <!-- 紅暈 -->
+    <ellipse cx="26" cy="45" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
+    <ellipse cx="64" cy="45" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
+  </svg>`;
+
+  function makeWhackExpr(level) {
+    if (level === 'k') {
+      if (Math.random() < 0.55) {
+        const a = rand(1, 10), b = rand(1, Math.min(10, 20 - a));
+        return { text: `${a} + ${b}`, ans: a + b };
+      }
+      const a = rand(3, 20), b = rand(1, a - 1);
+      return { text: `${a} − ${b}`, ans: a - b };
+    }
+    if (level === 'g12') {
+      const r = Math.random();
+      if (r < 0.35) {
+        const a = rand(5, 30), b = rand(2, Math.min(20, 50 - a));
+        return { text: `${a} + ${b}`, ans: a + b };
+      }
+      if (r < 0.7) {
+        const a = rand(12, 50), b = rand(3, a - 2);
+        return { text: `${a} − ${b}`, ans: a - b };
+      }
+      const a = [2, 3, 5][rand(0, 2)], b = rand(2, 9);
+      return { text: `${a} × ${b}`, ans: a * b };
+    }
+    // g3
+    const r = Math.random();
+    if (r < 0.28) {
+      const a = rand(15, 65), b = rand(8, 100 - a);
+      return { text: `${a} + ${b}`, ans: a + b };
+    }
+    if (r < 0.56) {
+      const a = rand(30, 99), b = rand(9, a - 5);
+      return { text: `${a} − ${b}`, ans: a - b };
+    }
+    if (r < 0.82) {
+      const a = rand(3, 9), b = rand(3, 9);
+      return { text: `${a} × ${b}`, ans: a * b };
+    }
+    const b = rand(2, 9), q = rand(2, 9);
+    return { text: `${b * q} ÷ ${b}`, ans: q };
+  }
+
+  function makeExprForAnswer(target, level) {
+    for (let tries = 0; tries < 40; tries++) {
+      if (level === 'k') {
+        if (Math.random() < 0.6 && target >= 2) {
+          const a = rand(1, target - 1);
+          return `${a} + ${target - a}`;
+        }
+        const b = rand(1, Math.max(1, 20 - target));
+        if (target + b <= 20) return `${target + b} − ${b}`;
+      } else if (level === 'g12') {
+        const r = Math.random();
+        if (r < 0.35 && target >= 6 && target % 2 === 0 && target / 2 <= 9) return `2 × ${target / 2}`;
+        if (r < 0.5 && target >= 9 && target % 3 === 0 && target / 3 <= 9) return `3 × ${target / 3}`;
+        if (r < 0.75 && target >= 4) {
+          const a = rand(1, target - 1);
+          return `${a} + ${target - a}`;
+        }
+        const b = rand(2, 15);
+        return `${target + b} − ${b}`;
+      } else {
+        const r = Math.random();
+        if (r < 0.4) {
+          const divs = [];
+          for (let d = 2; d <= 9; d++) if (target % d === 0 && target / d >= 2 && target / d <= 9) divs.push(d);
+          if (divs.length) {
+            const d = divs[rand(0, divs.length - 1)];
+            return `${d} × ${target / d}`;
+          }
+        }
+        if (r < 0.65 && target >= 2 && target <= 12) {
+          const b = rand(2, 9);
+          return `${target * b} ÷ ${b}`;
+        }
+        if (r < 0.85 && target >= 10) {
+          const a = rand(3, target - 3);
+          return `${a} + ${target - a}`;
+        }
+        const b = rand(4, 25);
+        return `${target + b} − ${b}`;
+      }
+    }
+    return target >= 2 ? `1 + ${target - 1}` : `${target + 1} − 1`;
+  }
+
+  function startWhackMath() {
+    const level = App.state.level;
+    const popMs = level === 'k' ? 3500 : (level === 'g12' ? 2900 : 2500);
+    const moleCount = level === 'k' ? 3 : (level === 'g12' ? 4 : 5);
+    const battle = App.createBattle();
+    const monster = battle.monster();
+
+    let correct = 0, mistakes = 0, ended = false, waveLocked = false;
+    let waveTimer = null, nextTimer = null;
+    let currentWave = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $modeTag = el('span', { class: 'whack-mode-tag' });
+    const $promptVal = el('div', { class: 'whack-prompt-val' });
+    const $promptBar = el('div', { class: 'whack-prompt-bar' }, $modeTag, $promptVal);
+    const $fb = el('div');
+
+    // 9 個地鼠洞
+    const holes = [];
+    const $grid = el('div', { class: 'whack-grid' });
+    for (let i = 0; i < 9; i++) {
+      const $sign = el('div', { class: 'mole-sign' });
+      const $moleImg = el('div', { class: 'mole-img', html: MOLE_SVG(false) });
+      const $mole = el('button', { class: 'mole-actor', 'aria-label': '打地鼠' }, $sign, $moleImg);
+      const $hole = el('div', { class: 'whack-hole' },
+        el('div', { class: 'hole-rim-back' }),
+        el('div', { class: 'hole-mask' }, $mole),
+        el('div', { class: 'hole-rim-front' })
+      );
+      const hObj = { idx: i, $hole, $mole, $sign, $moleImg, active: false, isRight: false, label: '' };
+      $mole.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        whackHole(hObj);
+      });
+      holes.push(hObj);
+      $grid.appendChild($hole);
+    }
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🔨 打中 ${correct} / ${battle.bossMaxHp()} 隻`;
+    }
+
+    function hideAllMoles() {
+      holes.forEach(h => {
+        h.active = false;
+        h.isRight = false;
+        h.$mole.classList.remove('up', 'bonked', 'wrong');
+      });
+    }
+
+    function buildWave() {
+      const isExprMode = Math.random() < 0.5; // true: 題目是算式、地鼠拿答案；false: 題目是答案、地鼠拿算式
+      const q = makeWhackExpr(level);
+      const items = [];
+      if (isExprMode) {
+        items.push({ label: String(q.ans), isRight: true });
+        const used = new Set([q.ans]);
+        const spread = level === 'k' ? 5 : 9;
+        for (let tries = 0; tries < 50 && items.length < moleCount; tries++) {
+          let wrongAns = q.ans + rand(1, spread) * (Math.random() < 0.5 ? 1 : -1);
+          if (wrongAns < 0) wrongAns = q.ans + rand(1, spread);
+          if (level === 'k' && wrongAns > 20) wrongAns = Math.max(0, q.ans - rand(1, 5));
+          if (!used.has(wrongAns)) {
+            used.add(wrongAns);
+            items.push({ label: String(wrongAns), isRight: false });
+          }
+        }
+        return {
+          modeLabel: '🔨 看算式・敲「正確答案」的地鼠！',
+          prompt: `${q.text} ＝ ？`,
+          items: shuffle(items)
+        };
+      }
+      // 答案 → 打算式
+      const rightExpr = makeExprForAnswer(q.ans, level);
+      items.push({ label: rightExpr, isRight: true });
+      const usedAns = new Set([q.ans]);
+      const usedExpr = new Set([rightExpr]);
+      for (let tries = 0; tries < 60 && items.length < moleCount; tries++) {
+        const wq = makeWhackExpr(level);
+        if (!usedAns.has(wq.ans) && !usedExpr.has(wq.text)) {
+          usedAns.add(wq.ans);
+          usedExpr.add(wq.text);
+          items.push({ label: wq.text, isRight: false });
+        }
+      }
+      return {
+        modeLabel: '🔨 看數字・敲「算起來等於它」的地鼠！',
+        prompt: String(q.ans),
+        items: shuffle(items)
+      };
+    }
+
+    function spawnWave() {
+      clearTimeout(waveTimer);
+      clearTimeout(nextTimer);
+      if (ended) return;
+      waveLocked = false;
+      $fb.innerHTML = '';
+      hideAllMoles();
+
+      currentWave = buildWave();
+      $modeTag.textContent = currentWave.modeLabel;
+      $promptVal.textContent = currentWave.prompt;
+
+      const pickIdxs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, currentWave.items.length);
+      pickIdxs.forEach((holeIdx, i) => {
+        const h = holes[holeIdx];
+        const item = currentWave.items[i];
+        h.active = true;
+        h.isRight = item.isRight;
+        h.label = item.label;
+        h.$sign.textContent = item.label;
+        h.$moleImg.innerHTML = MOLE_SVG(false);
+        h.$mole.classList.remove('bonked', 'wrong');
+        // 微小錯開冒出更有生氣
+        setTimeout(() => {
+          if (h.active && !ended) h.$mole.classList.add('up');
+        }, i * 70);
+      });
+
+      // 時間到還沒打中就換下一批冒出（不扣血，避免壓力太大）
+      waveTimer = setTimeout(() => {
+        if (!ended && !waveLocked) {
+          hideAllMoles();
+          nextTimer = setTimeout(spawnWave, 380);
+        }
+      }, popMs);
+    }
+
+    function whackHole(h) {
+      if (ended || waveLocked || !h.active) return;
+      if (h.isRight) {
+        waveLocked = true;
+        clearTimeout(waveTimer);
+        correct++;
+        h.$moleImg.innerHTML = MOLE_SVG(true);
+        h.$mole.classList.add('bonked');
+        battle.hitBoss();
+        App.confetti(24);
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' }, `🔨 咚！打中正確地鼠「${h.label}」！`));
+
+        if (battle.isBossDead()) {
+          ended = true;
+          nextTimer = setTimeout(finish, 950);
+        } else {
+          nextTimer = setTimeout(spawnWave, 900);
+        }
+      } else {
+        h.active = false;
+        mistakes++;
+        h.$mole.classList.add('wrong');
+        battle.hitHero();
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          `😅 敲錯隻囉！「${h.label}」不對喔！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+        setTimeout(() => h.$mole.classList.remove('up', 'wrong'), 450);
+
+        if (battle.isHeroDead()) {
+          ended = true;
+          clearTimeout(waveTimer);
+          nextTimer = setTimeout(finish, 1000);
+        }
+      }
+    }
+
+    function finish() {
+      clearTimeout(waveTimer);
+      clearTimeout(nextTimer);
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `打地鼠王者！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `打中 ${correct} / ${battle.bossMaxHp()} 隻（敲錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startWhackMath
+      });
+    }
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $promptBar,
+      $grid,
+      $fb
+    ], { title: `${App.levelTitle()}｜算式打地鼠` });
+
+    spawnWave();
+    App.onCleanup(() => {
+      ended = true;
+      clearTimeout(waveTimer);
+      clearTimeout(nextTimer);
+    });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
   App.games.snake = { start: startSnake };
   App.games.wordProblem = { start: startWordProblem };
+  App.games.whackMath = { start: startWhackMath };
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
 })();

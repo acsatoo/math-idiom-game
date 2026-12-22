@@ -988,6 +988,7 @@
         card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！'),
         card('fruitNinja', 'c-orange', '🍉', '忍者切水果', '滑動刀光砍掉正確答案的水果！'),
         card('catchMath', 'c-purple', '🔫', '算式射擊大作戰', '開槍射擊等於目標數字的糖果算式！'),
+        card('whackMath', 'c-green', '🔨', '算式打地鼠', '九宮格冒地鼠！敲出對應算式或答案'),
         level !== 'k'
           ? card('wordProblem', 'c-pink', '📝', '數學應用題', level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題')
           : null

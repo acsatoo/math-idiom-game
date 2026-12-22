@@ -1572,6 +1572,83 @@ rt, rt.zy-rt {
   transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; background: var(--yellow); color: #1b2230;
 }
 
+/* ---------- 🔨 算式打地鼠（九宮格草地） ---------- */
+.whack-prompt-bar {
+  background: #fffdf5; border-radius: var(--radius);
+  border: var(--border); box-shadow: var(--shadow);
+  padding: 12px 16px; margin-bottom: 12px; text-align: center;
+}
+.whack-mode-tag {
+  display: inline-block; padding: 3px 12px; margin-bottom: 6px;
+  border-radius: 999px; border: 2.5px solid #1b2230;
+  background: #fde047; font-size: 0.9rem; font-weight: 900; color: #1b2230;
+}
+.whack-prompt-val {
+  font-size: 2.15rem; font-weight: 900; color: #1b2230; line-height: 1.15;
+}
+.whack-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  max-width: 520px; margin: 0 auto 12px; padding: 14px;
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  background:
+    radial-gradient(rgba(255,255,255,0.16) 14%, transparent 18%) 0 0 / 24px 24px,
+    linear-gradient(180deg, #4ade80 0%, #22c55e 60%, #16a34a 100%);
+  user-select: none; -webkit-user-select: none;
+}
+.whack-hole {
+  position: relative; aspect-ratio: 1 / 0.98;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.hole-rim-back {
+  position: absolute; left: 8%; right: 8%; bottom: 6%; height: 28%;
+  border-radius: 50%; background: #3b2314; border: 3px solid #1b2230;
+  z-index: 1;
+}
+.hole-mask {
+  position: relative; z-index: 2; width: 100%; height: 92%;
+  overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+  border-bottom-left-radius: 40% 18%; border-bottom-right-radius: 40% 18%;
+  padding-bottom: 10%;
+}
+.hole-rim-front {
+  position: absolute; left: 4%; right: 4%; bottom: 0; height: 14%;
+  border-radius: 50% / 80%; background: #854d0e; border: 3px solid #1b2230;
+  z-index: 3; pointer-events: none;
+}
+.mole-actor {
+  border: none; background: transparent; padding: 0;
+  display: flex; flex-direction: column; align-items: center;
+  width: 88%; cursor: pointer; touch-action: manipulation;
+  transform: translateY(115%);
+  transition: transform .22s cubic-bezier(.22,1.35,.36,1), filter .12s;
+}
+.mole-actor.up { transform: translateY(0%); }
+.mole-actor.bonked {
+  transform: translateY(16%) scale(1.06);
+  filter: drop-shadow(0 0 12px #fde047);
+}
+.mole-actor.wrong {
+  animation: shake .32s ease;
+  filter: drop-shadow(0 0 10px #ef4444);
+}
+.mole-sign {
+  min-width: 68px; max-width: 100%; padding: 4px 8px; margin-bottom: -6px;
+  border-radius: 10px; border: 3px solid #1b2230;
+  background: #ffffff; color: #1b2230;
+  box-shadow: 0 3px 0 #1b2230;
+  font-size: 1.05rem; font-weight: 900; line-height: 1.1;
+  white-space: nowrap; z-index: 2; position: relative;
+}
+.mole-img { width: 78px; max-width: 90%; height: auto; pointer-events: none; }
+.mole-img svg { width: 100%; height: auto; display: block; }
+@media (max-width: 520px) {
+  .whack-grid { gap: 8px; padding: 10px; }
+  .mole-sign { font-size: 0.9rem; padding: 3px 6px; min-width: 56px; }
+  .mole-img { width: 62px; }
+  .whack-prompt-val { font-size: 1.75rem; }
+}
+
 /* ---------- 9 宮格拖曳幾何拼圖 ---------- */
 .geom-drag-bar {
   background: #fff; border-radius: var(--radius);
