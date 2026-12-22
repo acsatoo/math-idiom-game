@@ -839,7 +839,7 @@
 
     setScreen([
       mascot(level === 'k' ? `哈囉 ${L.player}！今天想玩什麼呢？打贏怪獸就可以轉九宮格喔！` : `哈囉 ${L.player}！選一個遊戲挑戰怪獸、收集字卡換大獎吧！`),
-      el('div', { class: 'menu-grid', style: 'margin-bottom:8px' },
+      el('div', { class: 'menu-grid', style: 'margin-bottom:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
         $hubBanner,
         $dexBanner
       ),

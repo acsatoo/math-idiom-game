@@ -1269,6 +1269,7 @@
   }
 
   function showDex(player) {
+    const { el } = App;
     const allMonsters = window.MONSTERS || [];
     const tiers = window.MONSTER_TIERS || {};
     let filterTier = 0; // 0 = 全部
