@@ -328,6 +328,9 @@
     const $statusChip = el('span', { class: 'geom-need-badge' });
     const $board = el('div', { class: 'geom-board-cell' });
     const $nineGrid = el('div', { class: 'geom-nine-grid' });
+    $nineGrid.addEventListener('touchmove', (e) => {
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
     const $fb = el('div');
 
     const $resetBtn = el('button', {
@@ -509,13 +512,21 @@
       return true;
     }
 
+    function onTouchMoveBlock(e) {
+      if (dragState && e.cancelable) e.preventDefault();
+    }
+
     function cleanupDrag() {
+      if (dragState && dragState.captureEl && dragState.pointerId != null) {
+        try { dragState.captureEl.releasePointerCapture(dragState.pointerId); } catch (_) {}
+      }
       if (previewEl && previewEl.parentNode) previewEl.parentNode.removeChild(previewEl);
       previewEl = null;
       dragState = null;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('touchmove', onTouchMoveBlock);
     }
 
     function onPointerMove(e) {
@@ -584,9 +595,13 @@
     function startDrag(e, pieceIdx, cells, color, fromBoardIdx) {
       if (locked || ended) return;
       if (fromBoardIdx === null && placed.some(p => p.pieceIdx === pieceIdx)) return;
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       cleanupDrag();
-      dragState = { pieceIdx, cells, color, fromBoardIdx, startX: e.clientX, startY: e.clientY, lastSnap: null };
+      const captureEl = e.currentTarget && typeof e.currentTarget.setPointerCapture === 'function' ? e.currentTarget : null;
+      if (captureEl && e.pointerId != null) {
+        try { captureEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      dragState = { pieceIdx, cells, color, fromBoardIdx, startX: e.clientX, startY: e.clientY, lastSnap: null, captureEl, pointerId: e.pointerId };
       previewEl = el('div', {
         class: 'geom-drag-ghost',
         html: renderShapeSvg(cells, color, 88, '#1b2230', FIXED_DIM)
@@ -598,6 +613,7 @@
       window.addEventListener('pointermove', onPointerMove, { passive: false });
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('pointercancel', onPointerUp);
+      window.addEventListener('touchmove', onTouchMoveBlock, { passive: false });
     }
 
     function spawnRound() {
