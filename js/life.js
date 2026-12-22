@@ -825,6 +825,249 @@
     show();
   }
 
+  /* ==================== 3. 小新生活問答（招牌笑容 vs 懷疑表情） ==================== */
+  function shinchanSvg(mood = 'normal') {
+    let brows = '';
+    let eyes = '';
+    let mouth = '';
+    let fx = '';
+
+    if (mood === 'smile') {
+      // 招牌開心大笑！
+      brows = `
+        <path d="M28,28 Q38,20 48,27" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M58,27 Q68,20 78,28" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
+      eyes = `
+        <path d="M31,42 Q39,34 47,42" fill="none" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
+        <path d="M59,42 Q67,34 75,42" fill="none" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>`;
+      mouth = `
+        <ellipse cx="53" cy="61" rx="14" ry="11" fill="#7f1d1d" stroke="#1b1e24" stroke-width="3"/>
+        <path d="M43,63 Q53,74 63,63 Q53,60 43,63 Z" fill="#fb7185"/>
+        <ellipse cx="29" cy="54" rx="7" ry="4.5" fill="#f87171" opacity="0.55"/>
+        <ellipse cx="77" cy="54" rx="7" ry="4.5" fill="#f87171" opacity="0.55"/>`;
+      fx = `<text x="6" y="24" font-size="20">✨</text><text x="86" y="22" font-size="20">⭐</text>`;
+    } else if (mood === 'doubt') {
+      // 超經典「懷疑」表情：粗眉挑高、半閉死魚斜眼、歪波浪嘴＋冷汗
+      brows = `
+        <path d="M26,24 Q38,16 49,29" fill="none" stroke="#1b1e24" stroke-width="8" stroke-linecap="round"/>
+        <path d="M58,31 Q68,30 78,28" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
+      eyes = `
+        <path d="M30,40 L48,40" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
+        <path d="M31,40 Q39,50 47,40 Z" fill="#fff" stroke="#1b1e24" stroke-width="2.5"/>
+        <circle cx="43" cy="43" r="3" fill="#1b1e24"/>
+        <path d="M58,40 L76,40" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
+        <path d="M59,40 Q67,50 75,40 Z" fill="#fff" stroke="#1b1e24" stroke-width="2.5"/>
+        <circle cx="71" cy="43" r="3" fill="#1b1e24"/>`;
+      mouth = `
+        <path d="M40,62 Q47,58 53,62 Q59,66 65,60" fill="none" stroke="#1b1e24" stroke-width="3.6" stroke-linecap="round"/>`;
+      fx = `<path d="M84,26 Q90,38 84,42 Q78,38 84,26 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>`;
+    } else {
+      // 可愛好奇表情
+      brows = `
+        <path d="M28,28 L47,26" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M59,26 L78,28" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
+      eyes = `
+        <circle cx="39" cy="42" r="7.5" fill="#fff" stroke="#1b1e24" stroke-width="2.8"/>
+        <circle cx="40" cy="42" r="4.2" fill="#1b1e24"/><circle cx="38.5" cy="40.5" r="1.5" fill="#fff"/>
+        <circle cx="67" cy="42" r="7.5" fill="#fff" stroke="#1b1e24" stroke-width="2.8"/>
+        <circle cx="66" cy="42" r="4.2" fill="#1b1e24"/><circle cx="64.5" cy="40.5" r="1.5" fill="#fff"/>`;
+      mouth = `
+        <ellipse cx="53" cy="61" rx="8" ry="6" fill="#7f1d1d" stroke="#1b1e24" stroke-width="2.6"/>
+        <ellipse cx="30" cy="54" rx="5.5" ry="3.2" fill="#f87171" opacity="0.4"/>
+        <ellipse cx="76" cy="54" rx="5.5" ry="3.2" fill="#f87171" opacity="0.4"/>`;
+    }
+
+    return `<svg viewBox="0 0 108 118" xmlns="http://www.w3.org/2000/svg">
+      <!-- 黃色短褲 -->
+      <rect x="28" y="96" width="52" height="18" rx="6" fill="#facc15" stroke="#1b1e24" stroke-width="3.5"/>
+      <line x1="54" y1="98" x2="54" y2="114" stroke="#1b1e24" stroke-width="2.5"/>
+      <!-- 紅色 T 恤 -->
+      <rect x="24" y="72" width="60" height="28" rx="8" fill="#ef4444" stroke="#1b1e24" stroke-width="3.5"/>
+      <!-- 雙手 -->
+      <rect x="10" y="75" width="16" height="14" rx="6" fill="#ef4444" stroke="#1b1e24" stroke-width="3"/>
+      <circle cx="10" cy="82" r="6" fill="#fbd0b0" stroke="#1b1e24" stroke-width="2.8"/>
+      <rect x="82" y="75" width="16" height="14" rx="6" fill="#ef4444" stroke="#1b1e24" stroke-width="3"/>
+      <circle cx="98" cy="82" r="6" fill="#fbd0b0" stroke="#1b1e24" stroke-width="2.8"/>
+      <!-- 小耳朵 -->
+      <ellipse cx="18" cy="48" rx="7" ry="10" fill="#fbd0b0" stroke="#1b1e24" stroke-width="3"/>
+      <!-- 招牌馬鈴薯圓臉 -->
+      <path d="M22,42 Q20,12 54,10 Q86,12 88,38 Q92,58 76,72 Q54,82 28,70 Q14,62 22,42 Z" fill="#fbd0b0" stroke="#1b1e24" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 黑色小平頭 -->
+      <path d="M24,25 Q30,8 54,8 Q78,8 84,24 Q74,16 54,16 Q36,16 24,25 Z" fill="#1b1e24"/>
+      ${brows}
+      ${eyes}
+      ${mouth}
+      ${fx}
+    </svg>`;
+  }
+
+  const SHIN_GOOD = ['哇～你超聰明的啦！', '動感超人給你按讚！', '喔喔喔～答對了耶！', '嘿嘿～不愧是天才！'];
+  const SHIN_BAD  = ['欸～你確定嗎？', '真的假的啦…再想一下！', '動腦筋想一想嘛～', '唔…我有點懷疑喔！'];
+
+  function startShinchanQuiz() {
+    const level = App.state.level;
+    const allItems = window.SHINCHAN_QUIZ || [];
+    const maxLv = level === 'k' ? 1 : (level === 'g12' ? 2 : 3);
+    const primary = allItems.filter(it => it.lv === maxLv);
+    const pool = primary.length ? primary : allItems;
+    let deck = shuffle(pool);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    const wrong = [];
+
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🖍️ 答對 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(pool));
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+
+      const item = deck[idx];
+      const rightText = item.opts[item.a];
+      const options = shuffle(item.opts.slice());
+
+      const $avatar = el('div', { class: 'shin-avatar', html: shinchanSvg('normal') });
+      const $say = el('div', { class: 'shin-say' }, '動動腦，選一個正確答案吧！');
+      const $qText = el('div', { class: 'shin-q-text' }, item.q);
+      const $fb = el('div');
+
+      const $stage = el('div', { class: 'shin-card' },
+        el('div', { class: 'shin-top' },
+          $avatar,
+          el('div', { class: 'shin-bubble-wrap' },
+            $say,
+            el('div', { class: 'shin-q-row' },
+              $qText,
+              App.speakBtn(() => item.q)
+            )
+          )
+        )
+      );
+
+      const $opts = el('div', { class: 'shin-opts' });
+      options.forEach(optText => {
+        const btn = el('button', { class: 'shin-opt-btn' }, optText);
+        btn.addEventListener('click', () => {
+          if (locked || ended || btn.disabled) return;
+          if (optText === rightText) {
+            locked = true;
+            correct++;
+            btn.classList.add('right');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            $avatar.innerHTML = shinchanSvg('smile');
+            $avatar.classList.remove('doubt-anim');
+            $avatar.classList.add('smile-anim');
+            const cheerTxt = SHIN_GOOD[rand(0, SHIN_GOOD.length - 1)];
+            $say.textContent = cheerTxt;
+            $say.className = 'shin-say good';
+            battle.hitBoss();
+            App.confetti(28);
+            updateHud();
+
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            const goNext = () => {
+              if (isDone) return finish();
+              idx++;
+              show();
+            };
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+              el('div', { class: 'typo-result-head' }, `😄 ${cheerTxt} 答案是「${rightText}」`),
+              item.tip ? el('div', { class: 'typo-note' }, `💡 ${item.tip}`) : null,
+              el('button', {
+                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
+                onclick: goNext
+              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+            ));
+          } else {
+            mistakes++;
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            if (!wrong.some(w => w.q === item.q)) wrong.push(item);
+            $avatar.innerHTML = shinchanSvg('doubt');
+            $avatar.classList.remove('smile-anim');
+            void $avatar.offsetWidth;
+            $avatar.classList.add('doubt-anim');
+            const doubtTxt = SHIN_BAD[rand(0, SHIN_BAD.length - 1)];
+            $say.textContent = doubtTxt;
+            $say.className = 'shin-say bad';
+            battle.hitHero();
+            updateHud();
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😒 ${doubtTxt} 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      $body.append($stage, $opts, $fb);
+      // 大班自動朗讀題目，幫助閱讀
+      if (level === 'k' && App.speak) App.speak(item.q);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `小新生活王！打倒 LV.${monster.tier} ${monster.zh}！` };
+      let modal = null, extra = null;
+      if (wrong.length > 0) {
+        const list = el('div', { class: 'review-list' },
+          wrong.map(it =>
+            el('div', { class: 'review-item' },
+              el('div', { class: 'review-head' },
+                el('span', { class: 'review-word' }, `${it.q} → ${it.opts[it.a]}`)
+              ),
+              el('div', { class: 'review-meaning' }, it.tip || '')
+            )
+          )
+        );
+        modal = el('div', { class: 'modal-backdrop' },
+          el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
+            el('h3', { class: 'modal-title' }, `🖍️ 小新生活小知識複習（${wrong.length} 題）`),
+            list,
+            el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
+          )
+        );
+        modal.addEventListener('click', () => { modal.hidden = true; });
+        extra = el('div', { style: 'margin-bottom:16px' },
+          el('button', { class: 'pill-btn on', onclick: () => { modal.hidden = false; } }, `📖 查看錯過的 ${wrong.length} 題小知識`)
+        );
+      }
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startShinchanQuiz, extra, modal
+      });
+    }
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜小新生活問答` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
   App.games.clockMaker = { start: startClockMaker };
   App.games.taiwanMap = { start: startTaiwanMap };
+  App.games.shinchanQuiz = { start: startShinchanQuiz };
 })();

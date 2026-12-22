@@ -2300,6 +2300,71 @@ rt, rt.zy-rt {
   flex: 1; min-width: 170px;
 }
 
+/* ---------- 🖍️ 小新生活問答 ---------- */
+.shin-card {
+  background: linear-gradient(180deg, #fffdf5 0%, #fef9c3 100%);
+  border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow);
+  padding: 16px; margin-bottom: 12px;
+}
+.shin-top {
+  display: flex; align-items: center; gap: 14px;
+}
+.shin-avatar {
+  width: 112px; height: 122px; flex-shrink: 0;
+  filter: drop-shadow(0 5px 0 rgba(27,34,48,0.22));
+}
+.shin-avatar svg { width: 100%; height: 100%; display: block; }
+.shin-avatar.smile-anim { animation: shinSmile .45s ease infinite alternate; }
+.shin-avatar.doubt-anim { animation: shake .38s ease; }
+@keyframes shinSmile {
+  from { transform: translateY(0) rotate(-3deg) scale(1); }
+  to { transform: translateY(-6px) rotate(3deg) scale(1.05); }
+}
+.shin-bubble-wrap { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.shin-say {
+  display: inline-block; align-self: flex-start;
+  padding: 4px 12px; border-radius: 999px;
+  border: 2.5px solid #1b2230; background: #fff;
+  font-size: 0.92rem; font-weight: 900; color: #475569;
+}
+.shin-say.good { background: #dcfce7; color: #166534; border-color: #16a34a; }
+.shin-say.bad { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+.shin-q-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.shin-q-text {
+  flex: 1; font-size: 1.45rem; font-weight: 900; color: #1b2230; line-height: 1.4;
+}
+.shin-opts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 10px;
+}
+.shin-opt-btn {
+  padding: 16px 12px; border-radius: 16px;
+  border: 3.5px solid #1b2230; background: #ffffff; color: #1b2230;
+  box-shadow: 0 5px 0 #1b2230;
+  font-size: 1.25rem; font-weight: 900;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform .12s, background .15s, box-shadow .12s;
+}
+.shin-opt-btn:hover:not(:disabled) {
+  background: #fef9c3; transform: translateY(-2px); box-shadow: 0 7px 0 #1b2230;
+}
+.shin-opt-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #1b2230; }
+.shin-opt-btn.right {
+  background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff;
+  border-color: #14532d; animation: pop .35s ease;
+}
+.shin-opt-btn.wrong {
+  background: #fee2e2; color: #991b1b; border-color: #dc2626;
+  opacity: 0.72; animation: shake .35s ease;
+}
+@media (max-width: 520px) {
+  .shin-top { flex-direction: column; text-align: center; }
+  .shin-say { align-self: center; }
+  .shin-opts { grid-template-columns: 1fr; }
+  .shin-q-text { font-size: 1.25rem; }
+}
+
 /* ---------- 🏠 生活：小小鐘錶匠 & 台灣縣市 ---------- */
 .clock-card { padding: 18px 14px; }
 .clock-prompt {
