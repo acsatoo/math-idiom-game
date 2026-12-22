@@ -3425,26 +3425,29 @@
     show();
   }
 
-  /* ==================== 🪨 深溝打蟲大戰（蜘蛛 / 蠍子 / 蜈蚣） ==================== */
+  /* ==================== 🪨 深溝打蟲大戰（縱向深邃隧道・蟲子由上往下・1.5×大蟲） ==================== */
   function startTrenchBug() {
     const level = App.state.level;
     const battle = App.createBattle();
     const monster = battle.monster();
-    const CW = 600, CH = 350;
-    const HERO_X = 68;
-    const CAVE_X = 562;
-    const TRENCH_TOP = 88;
-    const TRENCH_BOT = 264;
-    const LANES = [132, 176, 222];
+    const CW = 440, CH = 520;
+    const HERO_X = CW / 2;
+    const HERO_Y = 486;
+    const WALL_L = 62;
+    const WALL_R = CW - 62;
+    const CAVE_Y = 42;
+    const BARRICADE_Y = 442;
+    const LANES = [132, 220, 308];
 
     let correct = 0, mistakes = 0, ended = false;
-    let bugs = []; // { id, kind, eq, ans, x, y, lane, speed, rageTimer, raged, phase, dead }
-    let rocks = []; // { sx, sy, tx, ty, t, dur, bugId, val, right }
-    let sparks = []; // { x, y, vx, vy, r, color, alpha }
-    let pops = []; // { x, y, text, color, alpha }
+    let bugs = [];
+    let rocks = [];
+    let sparks = [];
+    let pops = [];
     let spawnTimer = 0.2;
     let nextBugId = 1;
     let heroThrowUntil = 0;
+    let heroAimAngle = 0;
     let hurtFlash = 0;
     let lastTime = performance.now();
     let rafId = null;
@@ -3455,24 +3458,40 @@
     const $score = el('div', { class: 'chip' });
     const $canvas = el('canvas', { class: 'trench-canvas', width: CW, height: CH });
     const ctx = $canvas.getContext('2d');
-    const $stage = el('div', { class: 'trench-stage' }, $canvas);
+    const $stage = el('div', { class: 'trench-stage vertical' }, $canvas);
     const $stones = el('div', { class: 'trench-stones' });
-    const $tip = el('div', { class: 'trench-tip' }, '🪨 選擇印有「正確答案」的石頭丟向洞口爬來的害蟲！丟錯石頭害蟲會暴怒加速喔！');
+    const $tip = el('div', { class: 'trench-tip' }, '🪨 選擇印有「正確答案」的石頭丟向最靠近你的害蟲！丟錯害蟲會暴怒加速喔！');
 
-    // 預先產生岩壁凹凸點與地面石礫，讓深溝質感穩定不閃爍
-    const topWallPts = [];
-    const botWallPts = [];
-    for (let x = 0; x <= CW; x += 30) {
-      topWallPts.push({ x, y: TRENCH_TOP + (Math.sin(x * 0.05) * 9 + ((x * 7) % 11) - 5) });
-      botWallPts.push({ x, y: TRENCH_BOT + (Math.cos(x * 0.045) * 9 + ((x * 13) % 11) - 5) });
+    // 預先產生左右岩壁凹凸點、地面石礫與火把位置
+    const leftWallPts = [];
+    const rightWallPts = [];
+    for (let y = 0; y <= CH; y += 26) {
+      leftWallPts.push({ x: WALL_L + Math.sin(y * 0.045) * 10 + ((y * 7) % 11) - 5, y });
+      rightWallPts.push({ x: WALL_R + Math.cos(y * 0.04) * 10 + ((y * 13) % 11) - 5, y });
     }
+    const torches = [
+      { x: WALL_L + 4, y: 148 },
+      { x: WALL_R - 4, y: 148 },
+      { x: WALL_L + 4, y: 315 },
+      { x: WALL_R - 4, y: 315 }
+    ];
     const pebbles = [];
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 42; i++) {
       pebbles.push({
-        x: 90 + ((i * 53) % 465),
-        y: TRENCH_TOP + 18 + ((i * 37) % (TRENCH_BOT - TRENCH_TOP - 36)),
+        x: WALL_L + 22 + ((i * 59) % (WALL_R - WALL_L - 44)),
+        y: CAVE_Y + 34 + ((i * 47) % (BARRICADE_Y - CAVE_Y - 56)),
         r: 2 + (i % 4),
-        c: i % 2 === 0 ? '#5c4b3a' : '#4a3d31'
+        c: i % 3 === 0 ? '#5c4b3a' : (i % 3 === 1 ? '#3f3328' : '#4a3d31')
+      });
+    }
+    const motes = [];
+    for (let i = 0; i < 16; i++) {
+      motes.push({
+        x: WALL_L + 20 + Math.random() * (WALL_R - WALL_L - 40),
+        y: CAVE_Y + Math.random() * (BARRICADE_Y - CAVE_Y),
+        r: 1.2 + Math.random() * 1.8,
+        spd: 8 + Math.random() * 14,
+        phase: Math.random() * Math.PI * 2
       });
     }
 
@@ -3481,9 +3500,7 @@
       $score.textContent = `🪨 消滅 ${correct} / ${battle.bossMaxHp()} 隻（失誤 ${mistakes}）`;
     }
 
-    function maxBugsAllowed() {
-      return 4;
-    }
+    function maxBugsAllowed() { return 4; }
 
     function baseBugSpeed() {
       if (level === 'k') return 18 + monster.tier * 2.2;
@@ -3491,16 +3508,16 @@
       return 26 + monster.tier * 3.4;
     }
 
+    // 最靠近玩家（y 最大）的活害蟲優先鎖定
     function getFrontBug() {
       const alive = bugs.filter(b => !b.dead && !b.incoming);
       if (!alive.length) return null;
-      return alive.reduce((best, b) => (b.x < best.x ? b : best), alive[0]);
+      return alive.reduce((best, b) => (b.y > best.y ? b : best), alive[0]);
     }
 
     function makeStoneOptions(targetBug) {
       if (!targetBug) return [];
       const set = new Set([targetBug.ans]);
-      // 若場上還有其他害蟲，最多先放進 1 隻的答案提高策略性
       const spread = targetBug.ans > 25 ? 10 : 5;
       let guard = 0;
       while (set.size < 6 && guard++ < 220) {
@@ -3540,7 +3557,6 @@
       const p = makeProblem(level);
       const kinds = ['spider', 'scorpion', 'centipede'];
       const kind = kinds[rand(0, 2)];
-      // 挑選目前最不擁擠的通道
       const laneCounts = [0, 0, 0];
       bugs.forEach(b => { if (!b.dead) laneCounts[b.lane]++; });
       const minCount = Math.min(...laneCounts);
@@ -3551,14 +3567,15 @@
         kind,
         eq: p.text.replace(/\s+/g, ''),
         ans: p.answer,
-        x: CAVE_X - 10,
-        y: LANES[lane],
+        x: LANES[lane],
+        y: CAVE_Y + 24,
         lane,
         speed: baseBugSpeed() * (0.9 + Math.random() * 0.2),
         raged: false,
         rageTimer: 0,
         phase: Math.random() * Math.PI * 2,
-        dead: false
+        dead: false,
+        incoming: false
       });
       renderStones(false);
     }
@@ -3566,12 +3583,12 @@
     function spawnSparks(x, y, color, count) {
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spd = 65 + Math.random() * 145;
+        const spd = 70 + Math.random() * 165;
         sparks.push({
           x, y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
-          r: 2.5 + Math.random() * 4.5,
+          r: 2.8 + Math.random() * 4.8,
           color,
           alpha: 1
         });
@@ -3580,29 +3597,27 @@
 
     function throwStone(val, btn) {
       if (ended) return;
-      // 必須先打最靠近防線的那一隻害蟲！
       const target = getFrontBug();
       if (!target) return;
       const isRight = target.ans === val;
 
       heroThrowUntil = performance.now() + 320;
+      heroAimAngle = Math.atan2(target.x - HERO_X, HERO_Y - target.y) * 0.35;
       rocks.push({
-        sx: HERO_X + 26,
-        sy: CH / 2 - 4,
+        sx: HERO_X,
+        sy: HERO_Y - 22,
         tx: target.x,
         ty: target.y,
         t: 0,
-        dur: 0.34,
+        dur: 0.32,
         bugId: target.id,
         val,
         right: isRight
       });
       if (isRight) {
-        // 標記石頭飛行中：害蟲繼續顯示在畫面上，等石頭砸到才炸開消失！
         target.incoming = true;
         btn.classList.add('thrown-good');
         setTimeout(() => btn.classList.remove('thrown-good'), 260);
-        // 立刻切換石頭按鈕到下一隻最靠近的害蟲
         renderStones(true);
       } else {
         btn.classList.add('thrown-bad');
@@ -3612,15 +3627,15 @@
 
     function onRockHit(rk) {
       const bug = bugs.find(b => b.id === rk.bugId);
+      const hitX = bug ? bug.x : rk.tx;
+      const hitY = bug ? bug.y : rk.ty;
       if (rk.right) {
         correct++;
         App.sfx('good');
         App.confetti(18);
-        const hitX = bug ? bug.x : rk.tx;
-        const hitY = bug ? bug.y : rk.ty;
-        spawnSparks(hitX, hitY, '#fde047', 18);
+        spawnSparks(hitX, hitY, '#fde047', 20);
         spawnSparks(hitX, hitY, '#fb923c', 12);
-        pops.push({ x: hitX, y: hitY - 24, text: '💥 消滅！', color: '#fde047', alpha: 1 });
+        pops.push({ x: hitX, y: hitY - 20, text: '💥 消滅！', color: '#fde047', alpha: 1 });
         battle.hitBoss();
         updateHud();
         bugs = bugs.filter(b => b.id !== rk.bugId);
@@ -3630,119 +3645,149 @@
       } else {
         mistakes++;
         App.sfx('bad');
-        const hitX = bug ? bug.x : rk.tx;
-        const hitY = bug ? bug.y : rk.ty;
-        spawnSparks(hitX, hitY, '#ef4444', 10);
+        spawnSparks(hitX, hitY, '#ef4444', 12);
         if (bug && !bug.dead) {
           bug.speed = Math.min(baseBugSpeed() * 3.2, bug.speed * 1.65);
           bug.raged = true;
           bug.rageTimer = 1.4;
-          pops.push({ x: bug.x, y: bug.y - 28, text: '💢 暴怒加速！', color: '#f87171', alpha: 1 });
+          pops.push({ x: bug.x, y: bug.y - 26, text: '💢 暴怒加速！', color: '#f87171', alpha: 1 });
         }
         updateHud();
       }
     }
 
-    function drawTrench() {
-      // 深溝泥土地面
-      const floorGrad = ctx.createLinearGradient(0, TRENCH_TOP, 0, TRENCH_BOT);
-      floorGrad.addColorStop(0, '#2c2219');
-      floorGrad.addColorStop(0.5, '#463729');
-      floorGrad.addColorStop(1, '#261d15');
+    function drawTrench(now) {
+      const flicker = 0.88 + Math.sin(now * 0.015) * 0.09 + Math.cos(now * 0.031) * 0.05;
+
+      // 1. 縱向深溝地面（上方漆黑幽深 → 下方火把照亮土路）
+      const floorGrad = ctx.createLinearGradient(0, 0, 0, CH);
+      floorGrad.addColorStop(0, '#09090d');
+      floorGrad.addColorStop(0.18, '#1f1814');
+      floorGrad.addColorStop(0.55, '#3b2e24');
+      floorGrad.addColorStop(1, '#2a2018');
       ctx.fillStyle = floorGrad;
       ctx.fillRect(0, 0, CW, CH);
 
-      // 上方與下方岩壁（窄深溝層次感）
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(CW, 0);
-      topWallPts.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
-      ctx.beginPath();
-      topWallPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-      ctx.stroke();
-
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath();
-      ctx.moveTo(0, CH); ctx.lineTo(CW, CH);
-      botWallPts.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
-      ctx.beginPath();
-      botWallPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-      ctx.stroke();
-
-      // 地面小石礫
+      // 2. 地面三條隱約石道車轍＋石礫
+      ctx.strokeStyle = 'rgba(255, 224, 150, 0.06)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 14]);
+      LANES.forEach(lx => {
+        ctx.beginPath(); ctx.moveTo(lx, CAVE_Y + 26); ctx.lineTo(lx, BARRICADE_Y - 4); ctx.stroke();
+      });
+      ctx.setLineDash([]);
       pebbles.forEach(p => {
         ctx.fillStyle = p.c;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       });
 
-      // 通道虛線提示
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([8, 10]);
-      LANES.forEach(ly => {
-        ctx.beginPath(); ctx.moveTo(110, ly); ctx.lineTo(CAVE_X, ly); ctx.stroke();
+      // 3. 火把暖光暈（大幅提升隧道氛圍！）
+      torches.forEach(t => {
+        const g = ctx.createRadialGradient(t.x, t.y, 4, t.x, t.y, 118 * flicker);
+        g.addColorStop(0, 'rgba(251, 146, 60, 0.42)');
+        g.addColorStop(0.45, 'rgba(217, 119, 6, 0.14)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(t.x, t.y, 118 * flicker, 0, Math.PI * 2); ctx.fill();
       });
-      ctx.setLineDash([]);
 
-      // 右側漆黑洞口
-      ctx.fillStyle = '#09090b';
+      // 4. 上方深淵洞口（石拱門＋幽暗紅光）
+      ctx.fillStyle = '#050508';
       ctx.beginPath();
-      ctx.ellipse(CAVE_X + 12, CH / 2, 34, 82, 0, 0, Math.PI * 2);
+      ctx.ellipse(CW / 2, CAVE_Y - 6, 138, 62, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 5;
+      const caveGlow = ctx.createRadialGradient(CW / 2, CAVE_Y - 2, 12, CW / 2, CAVE_Y + 12, 118);
+      caveGlow.addColorStop(0, 'rgba(220, 38, 38, 0.34)');
+      caveGlow.addColorStop(0.55, 'rgba(127, 29, 29, 0.14)');
+      caveGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = caveGlow;
+      ctx.beginPath();
+      ctx.ellipse(CW / 2, CAVE_Y + 4, 125, 58, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(CW / 2, CAVE_Y + 12, 138, Math.PI, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(239,68,68,0.22)';
-      ctx.beginPath();
-      ctx.ellipse(CAVE_X + 4, CH / 2, 16, 48, 0, 0, Math.PI * 2);
-      ctx.fill();
 
-      // 左側防線木欄
+      // 5. 左右高聳岩壁（分層岩石立體陰影）
+      const leftWallGrad = ctx.createLinearGradient(0, 0, WALL_L + 16, 0);
+      leftWallGrad.addColorStop(0, '#0f172a');
+      leftWallGrad.addColorStop(0.75, '#1e293b');
+      leftWallGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = leftWallGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, CH);
+      leftWallPts.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      leftWallPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      const rightWallGrad = ctx.createLinearGradient(CW, 0, WALL_R - 16, 0);
+      rightWallGrad.addColorStop(0, '#0f172a');
+      rightWallGrad.addColorStop(0.75, '#1e293b');
+      rightWallGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = rightWallGrad;
+      ctx.beginPath();
+      ctx.moveTo(CW, 0); ctx.lineTo(CW, CH);
+      rightWallPts.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      rightWallPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      // 岩壁壁掛火把本體與跳動火焰
+      torches.forEach((t, idx) => {
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(t.x - 4, t.y - 2, 8, 16);
+        const fH = 12 + Math.sin(now * 0.02 + idx) * 3;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.ellipse(t.x, t.y - 6, 6.5, fH * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.ellipse(t.x, t.y - 5, 3.5, fH * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 飄浮微塵光點
+      motes.forEach(m => {
+        ctx.fillStyle = 'rgba(253, 230, 138, 0.32)';
+        ctx.beginPath();
+        ctx.arc(m.x + Math.sin(m.phase) * 8, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 6. 下方水平防線木欄
       ctx.fillStyle = '#78350f';
       ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.5;
-      for (let y = TRENCH_TOP + 10; y < TRENCH_BOT - 12; y += 28) {
-        ctx.fillRect(102, y, 8, 22);
-        ctx.strokeRect(102, y, 8, 22);
+      for (let x = WALL_L + 10; x < WALL_R - 18; x += 34) {
+        ctx.fillRect(x, BARRICADE_Y, 26, 10);
+        ctx.strokeRect(x, BARRICADE_Y, 26, 10);
       }
 
-      // 守衛人物（方塊冒險勇者）
+      // 7. 守衛人物（站在底部朝上警戒丟石頭！）
       const throwing = performance.now() < heroThrowUntil;
-      const hx = HERO_X, hy = CH / 2;
       ctx.save();
-      ctx.translate(hx, hy);
-      // 影子
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.beginPath(); ctx.ellipse(0, 32, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
-      // 身體（依玩家區分衣服顏色）
+      ctx.translate(HERO_X, HERO_Y);
+      ctx.rotate(throwing ? heroAimAngle : 0);
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.beginPath(); ctx.ellipse(0, 18, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
       const shirtColor = level === 'k' ? '#c94433' : (level === 'g12' ? '#fef3c7' : '#aeb5be');
       ctx.fillStyle = shirtColor; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 3;
-      ctx.fillRect(-15, -6, 30, 26); ctx.strokeRect(-15, -6, 30, 26);
-      // 頭
-      ctx.fillStyle = '#f6d0b1';
-      ctx.fillRect(-14, -34, 28, 28); ctx.strokeRect(-14, -34, 28, 28);
-      // 頭髮
+      ctx.fillRect(-19, -4, 38, 22); ctx.strokeRect(-19, -4, 38, 22);
       ctx.fillStyle = '#1c1e22';
-      ctx.fillRect(-15, -36, 30, 10);
-      // 眼睛
-      ctx.fillStyle = '#1b2230';
-      ctx.beginPath(); ctx.arc(4, -20, 2.8, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(10, -20, 2.8, 0, Math.PI * 2); ctx.fill();
-      // 投石手臂
-      ctx.save();
-      ctx.translate(10, 0);
-      ctx.rotate(throwing ? -0.6 : 0.25);
+      ctx.beginPath(); ctx.roundRect(-15, -20, 30, 24, 8); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#f6d0b1';
-      ctx.fillRect(0, -4, 18, 8); ctx.strokeRect(0, -4, 18, 8);
+      ctx.fillRect(18, throwing ? -22 : -10, 9, 18);
+      ctx.strokeRect(18, throwing ? -22 : -10, 9, 18);
       if (!throwing) {
-        ctx.fillStyle = '#94a3b8';
-        ctx.beginPath(); ctx.arc(20, 0, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.arc(22, -16, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-      ctx.restore();
       ctx.restore();
     }
 
@@ -3751,33 +3796,25 @@
       ctx.save();
       ctx.translate(b.x, b.y);
 
-      // 最前方目標害蟲高亮光環＋箭頭標記（一眼就知道要先打哪隻！）
+      // 1.5 倍大害蟲鎖定光環
       if (isFront) {
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.92)';
-        ctx.lineWidth = 3.2;
-        ctx.setLineDash([6, 4]);
-        ctx.beginPath(); ctx.ellipse(0, 0, 35, 25, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.94)';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.ellipse(0, 0, 44, 48, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
-        // 算式牌正上方金色小箭頭
-        const arrowBob = Math.sin(performance.now() * 0.01) * 3;
-        ctx.fillStyle = '#fde047';
-        ctx.strokeStyle = '#1b2230';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, -45 + arrowBob);
-        ctx.lineTo(-7, -55 + arrowBob);
-        ctx.lineTo(7, -55 + arrowBob);
-        ctx.closePath();
-        ctx.fill(); ctx.stroke();
       }
 
-      // 影子
-      ctx.fillStyle = 'rgba(0,0,0,0.32)';
-      ctx.beginPath(); ctx.ellipse(0, 16, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
+      // 影子（1.5x）
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(0, 12, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
 
+      // 害蟲本體旋轉朝下，並放大 1.5 倍！
+      ctx.save();
+      ctx.scale(1.5, 1.5);
+      ctx.rotate(-Math.PI / 2);
       const bodyTint = b.rageTimer > 0 ? '#ef4444' : null;
       if (b.kind === 'spider') {
-        // 8 隻會動的腳
         ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 3; ctx.lineCap = 'round';
         for (let i = -1; i <= 1; i += 0.66) {
           const swing = Math.sin(b.phase + i * 3) * 5;
@@ -3786,34 +3823,29 @@
           ctx.moveTo(i * 10, 4); ctx.lineTo(i * 18, 17 - swing);
           ctx.stroke();
         }
-        ctx.fillStyle = bodyTint || '#3b0764';
+        ctx.fillStyle = bodyTint || '#4c1d95';
         ctx.beginPath(); ctx.ellipse(4, 0, 16, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.arc(-10, 0, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // 紅眼
         ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.arc(-14, -3, 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(-14, 3, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-14, -3, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-14, 3, 2.6, 0, Math.PI * 2); ctx.fill();
       } else if (b.kind === 'scorpion') {
-        // 捲起毒尾
         ctx.strokeStyle = bodyTint || '#b45309'; ctx.lineWidth = 6; ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(14, 0);
         ctx.quadraticCurveTo(30, -16 + wiggle * 3, 18, -24 + wiggle * 2);
         ctx.stroke();
-        // 雙鉗子
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(-12, -6); ctx.lineTo(-26, -13 + wiggle * 2);
         ctx.moveTo(-12, 6); ctx.lineTo(-26, 13 - wiggle * 2);
         ctx.stroke();
-        // 身體節段
         ctx.fillStyle = bodyTint || '#d97706'; ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.ellipse(0, 0, 17, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#1b2230';
         ctx.beginPath(); ctx.arc(-12, -3, 2.1, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(-12, 3, 2.1, 0, Math.PI * 2); ctx.fill();
       } else {
-        // 蜈蚣多節波浪身體
         for (let s = 3; s >= 0; s--) {
           const sx = s * 10 - 12;
           const sy = Math.sin(b.phase + s * 0.9) * 4;
@@ -3826,27 +3858,40 @@
           ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.ellipse(sx, sy, 8, 7.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
-        // 觸角與眼睛
         ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(-19, -3); ctx.lineTo(-28, -9); ctx.moveTo(-19, 3); ctx.lineTo(-28, 9); ctx.stroke();
         ctx.fillStyle = '#fde047';
         ctx.beginPath(); ctx.arc(-16, -2.5, 2.1, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(-16, 2.5, 2.1, 0, Math.PI * 2); ctx.fill();
       }
+      ctx.restore();
 
-      // 綁在背上的數學算式牌
-      const eqW = Math.max(54, b.eq.length * 10.5 + 16);
-      const eqY = -29;
+      // 保持正向水平的數學算式牌（超大超清楚）
+      const eqW = Math.max(66, b.eq.length * 12 + 18);
+      const eqY = -4;
       ctx.fillStyle = b.raged ? '#fee2e2' : '#fffdf0';
       ctx.strokeStyle = b.raged ? '#dc2626' : '#1b2230';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(-eqW / 2, eqY - 12, eqW, 24, 7);
+      ctx.roundRect(-eqW / 2, eqY - 14, eqW, 28, 8);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = b.raged ? '#991b1b' : '#0f172a';
-      ctx.font = '900 15px "Noto Sans TC", sans-serif';
+      ctx.font = '900 17px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(b.eq, 0, eqY + 0.5);
+
+      // 最前方目標金色小箭頭
+      if (isFront) {
+        const arrowBob = Math.sin(performance.now() * 0.01) * 4;
+        ctx.fillStyle = '#fde047';
+        ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -28 + arrowBob);
+        ctx.lineTo(-9, -42 + arrowBob);
+        ctx.lineTo(9, -42 + arrowBob);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
 
       ctx.restore();
     }
@@ -3856,26 +3901,36 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // 生成害蟲（錯開時機與間距，保證洞口附近夠空曠才放下一隻，畫面最多 4 隻）
+      // 微塵光點緩緩飄動
+      motes.forEach(m => {
+        m.y += m.spd * dt;
+        m.phase += dt * 1.4;
+        if (m.y > BARRICADE_Y) {
+          m.y = CAVE_Y + 10;
+          m.x = WALL_L + 20 + Math.random() * (WALL_R - WALL_L - 40);
+        }
+      });
+
+      // 生成害蟲（由洞口往下，錯開間距，畫面最多 4 隻）
       const aliveBugs = bugs.filter(b => !b.dead);
-      const caveClear = aliveBugs.every(b => b.x < CAVE_X - 115);
+      const caveClear = aliveBugs.every(b => b.y > CAVE_Y + 125);
       spawnTimer -= dt;
       if (spawnTimer <= 0 && aliveBugs.length < maxBugsAllowed() && caveClear) {
         spawnBug();
         spawnTimer = Math.max(2.6, 4.1 - monster.tier * 0.25);
       }
 
-      // 移動害蟲（石頭飛向它時仍然保持顯示，直到真正砸到才消失）
+      // 移動害蟲（由上往下逼近防線木欄）
       for (const b of bugs) {
         if (b.dead) continue;
         b.phase += dt * 11;
-        if (!b.incoming) b.x -= b.speed * dt;
+        if (!b.incoming) b.y += b.speed * dt;
         if (b.rageTimer > 0) b.rageTimer = Math.max(0, b.rageTimer - dt);
-        if (!b.incoming && b.x <= 114) {
+        if (!b.incoming && b.y >= BARRICADE_Y - 12) {
           b.dead = true;
           hurtFlash = 0.35;
-          spawnSparks(104, b.y, '#ef4444', 14);
-          pops.push({ x: 118, y: b.y - 22, text: `💔 -${battle.bossAtk()}`, color: '#f87171', alpha: 1 });
+          spawnSparks(b.x, BARRICADE_Y, '#ef4444', 16);
+          pops.push({ x: b.x, y: BARRICADE_Y - 26, text: `💔 -${battle.bossAtk()}`, color: '#f87171', alpha: 1 });
           battle.hitHero();
           updateHud();
           bugs = bugs.filter(x => x.id !== b.id);
@@ -3884,7 +3939,7 @@
         }
       }
 
-      // 石頭飛行
+      // 石頭飛行（向上拋射並追蹤目標）
       for (let i = rocks.length - 1; i >= 0; i--) {
         const rk = rocks[i];
         rk.t += dt;
@@ -3894,29 +3949,28 @@
         }
       }
 
-      // 火花與飄字
       sparks.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.alpha -= dt * 2.2; });
       sparks = sparks.filter(s => s.alpha > 0);
-      pops.forEach(p => { p.y -= 38 * dt; p.alpha -= dt * 1.4; });
+      pops.forEach(p => { p.y -= 36 * dt; p.alpha -= dt * 1.4; });
       pops = pops.filter(p => p.alpha > 0);
       if (hurtFlash > 0) hurtFlash = Math.max(0, hurtFlash - dt);
 
-      // 繪製
-      drawTrench();
+      drawTrench(now);
       const front = getFrontBug();
       bugs.forEach(b => { if (!b.dead) drawBug(b, front && b.id === front.id); });
 
-      // 繪製飛行中的石頭（即時追蹤目標位置，確保一定精準砸中）
       rocks.forEach(rk => {
         const tgt = bugs.find(b => b.id === rk.bugId);
         if (tgt) { rk.tx = tgt.x; rk.ty = tgt.y; }
         const u = Math.min(1, rk.t / rk.dur);
         const rx = rk.sx + (rk.tx - rk.sx) * u;
-        const ry = rk.sy + (rk.ty - rk.sy) * u - Math.sin(u * Math.PI) * 44;
+        const ry = rk.sy + (rk.ty - rk.sy) * u;
+        const scale = 1 + Math.sin(u * Math.PI) * 0.45; // 拋物線高高飛起立體感
         ctx.save();
         ctx.translate(rx, ry);
+        ctx.scale(scale, scale);
         ctx.rotate(u * Math.PI * 4);
-        ctx.fillStyle = rk.right ? '#cbd5e1' : '#94a3b8';
+        ctx.fillStyle = rk.right ? '#e2e8f0' : '#94a3b8';
         ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#0f172a';
