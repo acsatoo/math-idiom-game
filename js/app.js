@@ -1443,7 +1443,12 @@
           ? card('enPhonics', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
           : (level === 'g12'
             ? card('enPhonics7', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2 sound blocks')
-            : card('enPhonics8', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2–3 sound blocks'))
+            : card('enPhonics8', 'c-orange', '🔊', 'Phonics Match', 'Listen & tap 2–3 sound blocks')),
+        level === 'k'
+          ? card('enDialogue', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A with Pocket Monsters!')
+          : (level === 'g12'
+            ? card('enDialogue7', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A traps: Do/Are/Can!')
+            : card('enDialogue8', 'c-pink', '🗣️', 'Dialogue Practice', 'Grammar traps: Do/Does/Did/Will!'))
       ),
       level === 'g3' ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
       level === 'g3' ? el('div', { class: 'menu-grid' },

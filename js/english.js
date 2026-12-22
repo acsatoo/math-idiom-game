@@ -794,16 +794,169 @@
     App.onCleanup(() => clearTimeout(nextTimer));
   }
 
+  /* ==================== Dialogue Practice（問答對話練習・寶可夢風小精靈發問） ==================== */
+  const POKE_SPEAKERS = [
+    { name: 'Sparky', bg: '#fef08a', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M26,40 L18,12 L38,30 Z" fill="#facc15" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><path d="M18,12 L24,25 L29,21 Z" fill="#1b2230"/><path d="M74,40 L82,12 L62,30 Z" fill="#facc15" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><path d="M82,12 L76,25 L71,21 Z" fill="#1b2230"/><path d="M75,70 L90,56 L80,52 L92,36" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="60" rx="28" ry="26" fill="#fde047" stroke="#1b2230" stroke-width="3.8"/><circle cx="38" cy="54" r="4.8" fill="#1b2230"/><circle cx="36.5" cy="52.5" r="1.7" fill="#fff"/><circle cx="62" cy="54" r="4.8" fill="#1b2230"/><circle cx="60.5" cy="52.5" r="1.7" fill="#fff"/><circle cx="30" cy="65" r="6.5" fill="#ef4444" opacity="0.88"/><circle cx="70" cy="65" r="6.5" fill="#ef4444" opacity="0.88"/><path d="M44,64 Q50,70 56,64" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/></svg>` },
+    { name: 'Blaze', bg: '#ffedd5', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M76,68 Q94,58 88,42" fill="none" stroke="#fb923c" stroke-width="8" stroke-linecap="round"/><path d="M88,46 Q94,30 84,22 Q86,34 80,38 Q78,30 76,38 Q76,48 88,46 Z" fill="#facc15" stroke="#dc2626" stroke-width="2.5"/><ellipse cx="50" cy="64" rx="26" ry="25" fill="#fb923c" stroke="#1b2230" stroke-width="3.8"/><ellipse cx="50" cy="70" rx="16" ry="14" fill="#fef08a"/><circle cx="40" cy="50" r="4.5" fill="#1b2230"/><circle cx="38.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="60" cy="50" r="4.5" fill="#1b2230"/><circle cx="58.5" cy="48.5" r="1.6" fill="#fff"/><path d="M44,60 Q50,65 56,60" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="86" rx="8" ry="5" fill="#ea580c" stroke="#1b2230" stroke-width="3"/><ellipse cx="68" cy="86" rx="8" ry="5" fill="#ea580c" stroke="#1b2230" stroke-width="3"/></svg>` },
+    { name: 'Splash', bg: '#dbeafe', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="62" rx="28" ry="24" fill="#7c2d12" stroke="#1b2230" stroke-width="3.5"/><circle cx="50" cy="56" r="24" fill="#60a5fa" stroke="#1b2230" stroke-width="3.8"/><ellipse cx="50" cy="74" rx="18" ry="11" fill="#fef08a" stroke="#1b2230" stroke-width="2.5"/><circle cx="40" cy="50" r="4.8" fill="#1b2230"/><circle cx="38.5" cy="48.2" r="1.8" fill="#fff"/><circle cx="60" cy="50" r="4.8" fill="#1b2230"/><circle cx="58.5" cy="48.2" r="1.8" fill="#fff"/><path d="M42,61 Q50,67 58,61" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="59" r="3.5" fill="#f9a8d4" opacity="0.65"/><circle cx="70" cy="59" r="3.5" fill="#f9a8d4" opacity="0.65"/></svg>` },
+    { name: 'Sprout', bg: '#dcfce7', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M30,42 Q50,8 70,42 Z" fill="#16a34a" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><path d="M50,18 L50,40" stroke="#14532d" stroke-width="2.5"/><ellipse cx="50" cy="62" rx="29" ry="22" fill="#4ade80" stroke="#1b2230" stroke-width="3.8"/><circle cx="32" cy="56" r="4" fill="#15803d" opacity="0.55"/><circle cx="68" cy="64" r="4.5" fill="#15803d" opacity="0.55"/><circle cx="40" cy="56" r="4.8" fill="#dc2626" stroke="#1b2230" stroke-width="2"/><circle cx="38.8" cy="54.8" r="1.5" fill="#fff"/><circle cx="60" cy="56" r="4.8" fill="#dc2626" stroke="#1b2230" stroke-width="2"/><circle cx="58.8" cy="54.8" r="1.5" fill="#fff"/><path d="M40,68 Q50,74 60,68" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/></svg>` },
+    { name: 'Puff', bg: '#fce7f3', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M26,42 L20,16 L40,34 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><path d="M74,42 L80,16 L60,34 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="58" r="29" fill="#fbcfe8" stroke="#1b2230" stroke-width="3.8"/><path d="M44,34 Q54,28 54,39 Q50,44 45,40" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/><circle cx="37" cy="56" r="7.5" fill="#fff" stroke="#1b2230" stroke-width="2.5"/><circle cx="37" cy="56" r="4.5" fill="#0d9488"/><circle cx="35.5" cy="54" r="1.8" fill="#fff"/><circle cx="63" cy="56" r="7.5" fill="#fff" stroke="#1b2230" stroke-width="2.5"/><circle cx="63" cy="56" r="4.5" fill="#0d9488"/><circle cx="61.5" cy="54" r="1.8" fill="#fff"/><path d="M46,68 Q50,73 54,68" fill="none" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+    { name: 'Fluffy', bg: '#fef3c7', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M28,44 L16,12 L42,32 Z" fill="#b45309" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><path d="M72,44 L84,12 L58,32 Z" fill="#b45309" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="70" rx="22" ry="14" fill="#fef3c7" stroke="#1b2230" stroke-width="3.2"/><ellipse cx="50" cy="52" rx="24" ry="20" fill="#d97706" stroke="#1b2230" stroke-width="3.8"/><circle cx="40" cy="50" r="4.5" fill="#1b2230"/><circle cx="38.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="60" cy="50" r="4.5" fill="#1b2230"/><circle cx="58.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="50" cy="57" r="2.6" fill="#1b2230"/><path d="M44,61 Q50,65 56,61" fill="none" stroke="#1b2230" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+    { name: 'Shadow', bg: '#ede9fe', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M26,40 L18,16 L40,30 L50,18 L60,30 L82,16 L74,40 Q82,62 68,78 L58,72 L50,82 L42,72 L32,78 Q18,62 26,40 Z" fill="#7c3aed" stroke="#1b2230" stroke-width="3.8" stroke-linejoin="round"/><path d="M32,48 L45,53 L34,58 Z" fill="#ef4444" stroke="#1b2230" stroke-width="1.8"/><path d="M68,48 L55,53 L66,58 Z" fill="#ef4444" stroke="#1b2230" stroke-width="1.8"/><path d="M32,64 Q50,76 68,64 Q60,67 50,67 Q40,67 32,64 Z" fill="#fff" stroke="#1b2230" stroke-width="2.2"/><line x1="42" y1="66" x2="42" y2="71" stroke="#1b2230" stroke-width="1.6"/><line x1="50" y1="67" x2="50" y2="72" stroke="#1b2230" stroke-width="1.6"/><line x1="58" y1="66" x2="58" y2="71" stroke="#1b2230" stroke-width="1.6"/></svg>` },
+    { name: 'Snooze', bg: '#cffafe', svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M26,38 L22,20 L38,32 Z" fill="#0f766e" stroke="#1b2230" stroke-width="3.2"/><path d="M74,38 L78,20 L62,32 Z" fill="#0f766e" stroke="#1b2230" stroke-width="3.2"/><ellipse cx="50" cy="60" rx="34" ry="29" fill="#0d9488" stroke="#1b2230" stroke-width="3.8"/><ellipse cx="50" cy="68" rx="24" ry="18" fill="#fef3c7" stroke="#1b2230" stroke-width="2.5"/><ellipse cx="50" cy="46" rx="18" ry="12" fill="#fef3c7"/><path d="M38,44 Q42,41 46,44" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/><path d="M54,44 Q58,41 62,44" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/><path d="M44,52 Q50,55 56,52" fill="none" stroke="#1b2230" stroke-width="2.8" stroke-linecap="round"/></svg>` }
+  ];
+
+  function startEnDialogue(tier) {
+    const t = tier || (App.state.level === 'g3' ? 'age8' : (App.state.level === 'g12' ? 'age7' : 'k'));
+    const isHard = t === 'age8';
+    const badge = t === 'age8' ? 'Age 8' : (t === 'age7' ? 'Age 7' : 'Kids');
+    const all = window.EN_DIALOGUE || [];
+    const pool = isHard ? all.filter(x => x.lv >= 2) : all.filter(x => x.lv === 1);
+    const items = pool.length ? pool : all;
+    let deck = shuffle(items);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    const history = [];
+
+    const battle = App.createBattle({ isEn: true });
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `💬 Hits: ${correct} / ${battle.bossMaxHp()}`;
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      if (idx >= deck.length) deck = deck.concat(shuffle(items));
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+
+      const item = deck[idx];
+      const speaker = POKE_SPEAKERS[rand(0, POKE_SPEAKERS.length - 1)];
+      // 隨機決定題型：Q→A（看問句選回答）或 A→Q（看回答選問句）
+      const isQA = Math.random() < 0.5;
+      const promptText = isQA ? item.q : item.a;
+      const rightText = isQA ? item.a : item.q;
+      const trapList = isQA ? item.aTraps : item.qTraps;
+      const options = shuffle([rightText, ...trapList]);
+      const modeBadge = isQA ? '❓ Pick the right answer!' : '💬 Pick the right question!';
+
+      const histEntry = {
+        q: `${isQA ? 'Q' : 'A'}: ${promptText}`,
+        ans: `${isQA ? 'A' : 'Q'}: ${rightText}`,
+        tip: item.tip || '',
+        wrong: false
+      };
+      history.push(histEntry);
+
+      const $fb = el('div');
+      const $card = el('div', { class: 'dlg-card' },
+        el('div', { class: 'dlg-mode-badge' }, modeBadge),
+        el('div', { class: 'dlg-top' },
+          el('div', { class: 'dlg-avatar', style: `background:${speaker.bg}`, html: speaker.svg }),
+          el('div', { class: 'dlg-bubble' },
+            el('div', { class: 'dlg-speaker-name' }, `${speaker.name} says:`),
+            el('div', { class: 'dlg-q-row' },
+              el('div', { class: 'dlg-prompt' }, promptText),
+              window.speechSynthesis ? el('button', {
+                class: 'speak-btn', 'aria-label': 'Listen',
+                onclick: (e) => { e.stopPropagation(); App.speakEn(promptText); }
+              }, '🔊') : null
+            )
+          )
+        )
+      );
+
+      const $opts = el('div', { class: 'dlg-opts' });
+      options.forEach(opt => {
+        const btn = el('button', { class: 'dlg-opt-btn' }, opt);
+        btn.addEventListener('click', () => {
+          if (locked || ended || btn.disabled) return;
+          if (opt === rightText) {
+            locked = true;
+            correct++;
+            btn.classList.add('right');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            battle.hitBoss();
+            App.confetti(24);
+            updateHud();
+
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+              el('div', { class: 'typo-result-head' }, `🎉 Great! "${rightText}"`),
+              item.tip ? el('div', { class: 'typo-note' }, `💡 ${item.tip}`) : null
+            ));
+            nextTimer = setTimeout(() => {
+              clearTimeout(nextTimer);
+              if (isDone) return finish();
+              idx++; show();
+            }, 1300);
+          } else {
+            mistakes++;
+            histEntry.wrong = true;
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            battle.hitHero();
+            updateHud();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😅 Watch the grammar trap! ${item.tip || ''}`));
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1200);
+            }
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      $body.append($card, $opts, $fb);
+      if (window.speechSynthesis && t !== 'age8') App.speakEn(promptText);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `Defeated by LV.${monster.tier} ${monster.en}!` }
+        : { emoji: '🏆', title: `Dialogue Master! LV.${monster.tier} ${monster.en} Defeated!` };
+      const { extra, modal } = App.buildQuizReview(history, '💬 Dialogue Review');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `Hits: ${correct} / ${battle.bossMaxHp()} · Missed: ${mistakes} · Hero HP: ${battle.heroHp()} ❤️`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: () => startEnDialogue(t),
+        retryLabel: '🔁 Play Again',
+        menuLabel: '🎮 Other Games',
+        extra, modal
+      });
+    }
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${badge}｜Dialogue Practice` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };
   App.games.enSentence = { start: () => startEnSentence() };
   App.games.enPhonics = { start: () => startPhonicsMatch() };
+  App.games.enDialogue = { start: () => startEnDialogue() };
   App.games.enPicture7 = { start: () => startEnPicture('age7') };
   App.games.enSpell7 = { start: () => startEnSpell('age7') };
   App.games.enSentence7 = { start: () => startEnSentence('age7') };
   App.games.enPhonics7 = { start: () => startPhonicsMatch('age7') };
+  App.games.enDialogue7 = { start: () => startEnDialogue('age7') };
   App.games.enPicture8 = { start: () => startEnPicture('age8') };
   App.games.enSpell8 = { start: () => startEnSpell('age8') };
   App.games.enSentence8 = { start: () => startEnSentence('age8') };
   App.games.enPhonics8 = { start: () => startPhonicsMatch('age8') };
+  App.games.enDialogue8 = { start: () => startEnDialogue('age8') };
 })();
