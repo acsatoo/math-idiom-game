@@ -1162,7 +1162,6 @@
             battle.hitBoss();
             App.confetti(24);
             updateHud();
-            if (App.speak) App.speak(fullSentence);
 
             const isDone = battle.isHeroDead() || battle.isBossDead();
             const goNext = () => {
