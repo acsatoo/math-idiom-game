@@ -15,7 +15,7 @@
   function runRound({ name, poolItems, render, retry, speakOnDone = true, delayMs = null }) {
     let idx = 0, correct = 0, timeoutId = null;
     const wrong = [];
-    let deck = App.smartShuffle('idiom_' + title, poolItems);
+    let deck = App.smartShuffle('idiom_' + name, poolItems);
     const battle = App.createBattle();
     const monster = battle.monster();
     const $progress = el('div', { class: 'chip' });
