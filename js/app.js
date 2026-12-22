@@ -1213,21 +1213,16 @@
       mascot('嗨！先選你是誰，組隊打怪獸、收服 100 隻圖鑑集字換大獎吧！'),
       el('div', { class: 'menu-grid' },
         el('button', { class: 'big-card c-pink', onclick: () => { state.testMode = false; showLevel('k'); } },
-          el('span', { class: 'emoji' }, '🧒'), "I'm Ollie",
-          el('span', { class: 'sub' }, '20 以內加減・簡單成語・生活英文')),
+          el('span', { class: 'emoji' }, '🧒'), "I'm Ollie"),
         el('button', { class: 'big-card c-orange', onclick: () => { state.testMode = false; showLevel('g12'); } },
-          el('span', { class: 'emoji' }, '👧'), "I'm 珊珊",
-          el('span', { class: 'sub' }, '國小 1～2 年級・100 以內加減＆基礎乘法・成語・英文')),
+          el('span', { class: 'emoji' }, '👧'), "I'm 珊珊"),
         el('button', { class: 'big-card c-blue', onclick: () => { state.testMode = false; showLevel('g3'); } },
-          el('span', { class: 'emoji' }, '🧑'), "I'm Vic",
-          el('span', { class: 'sub' }, '九九乘法・加減乘除・應用題・300 成語・進階英文')),
+          el('span', { class: 'emoji' }, '🧑'), "I'm Vic"),
         el('button', { class: 'big-card c-green', onclick: () => { state.testMode = true; showLevel('g3'); } },
-          el('span', { class: 'emoji' }, '🧪'), '54088',
-          el('span', { class: 'sub' }, '測試帳號・全部遊戲／全難度・抽獎不紀錄'),
+          el('span', { class: 'emoji', html: `<svg viewBox="0 0 80 80" width="54" height="54" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;filter:drop-shadow(0 3px 0 rgba(15,23,42,0.35))"><rect x="18" y="48" width="44" height="28" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><polygon points="34,48 40,62 46,48" fill="#ffffff"/><polygon points="40,51 37,62 40,68 43,62" fill="#ef4444"/><rect x="14" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="58" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="20" y="13" width="40" height="36" rx="14" fill="#f1c49a" stroke="#0f172a" stroke-width="3"/><path d="M18,26 Q18,8 41,7 Q62,7 62,25 Q54,14 40,16 Q28,15 18,26 Z" fill="#18181b" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/><path d="M22,27 L38,27 L36,36 Q29,39 23,35 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><path d="M42,27 L58,27 L57,35 Q51,39 44,36 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><line x1="37" y1="29" x2="43" y2="29" stroke="#0f172a" stroke-width="3"/><line x1="25" y1="29" x2="31" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="29" x2="52" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><path d="M33,42 Q40,46 49,40.5" fill="none" stroke="#9a5d42" stroke-width="2.6" stroke-linecap="round"/><polygon points="62,10 64,15 69,17 64,19 62,24 60,19 55,17 60,15" fill="#fde047" stroke="#0f172a" stroke-width="1"/></svg>` }), '54088',
           APP_VERSION ? el('span', { class: 'play-badge', style: 'background:rgba(15,23,42,0.85);color:#fde047;border-color:#fde047' }, `版本 ${APP_VERSION}`) : null),
         el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
-          el('span', { class: 'emoji' }, '🛡️'), "I'm administrator",
-          el('span', { class: 'sub' }, '家長管理後台・獎品機率・獎勵狀態・次數控制'))
+          el('span', { class: 'emoji' }, '🛡️'), "I'm administrator")
       )
     ], { showHome: false, screen: 'home' });
   }
