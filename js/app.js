@@ -339,8 +339,48 @@
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
   </svg>`;
 
+  const OLLIE_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- 小耳朵 -->
+    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
+    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
+    <!-- 白皙溫暖膚色方塊頭 -->
+    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 柔軟深棕黑短髮＋圓潤輕柔瀏海 -->
+    <path d="M27,25 L27,15 Q30,6 47,6 Q64,6 67,15 L67,25 L62,21 L58,24 L53,19 L48,24 L43,20 L38,24 L33,20 Z" fill="#2a221d" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- 柔和小眉毛 -->
+    <path d="M36,24 Q40,22.5 44,23.5 M50,23.5 Q54,22.5 58,24" stroke="#2a221d" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+    <!-- 圓滾滾亮晶晶大眼睛 -->
+    <circle cx="40.5" cy="29.5" r="3.4" fill="#1b2230"/><circle cx="39.3" cy="28.3" r="1.2" fill="#fff"/>
+    <circle cx="53.5" cy="29.5" r="3.4" fill="#1b2230"/><circle cx="52.3" cy="28.3" r="1.2" fill="#fff"/>
+    <!-- 淡淡腮紅與可愛微笑 -->
+    <ellipse cx="35.5" cy="34.5" rx="3" ry="1.6" fill="#f87171" opacity="0.4"/>
+    <ellipse cx="58.5" cy="34.5" rx="3" ry="1.6" fill="#f87171" opacity="0.4"/>
+    <path d="M43,36.5 Q47,39 51.5,36" fill="none" stroke="#a05a42" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- 磚紅色圓領長袖上衣 -->
+    <rect x="24" y="42" width="46" height="33" rx="5" fill="#c94433" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 圓領領口細節 -->
+    <path d="M38,42 Q47,48 56,42" fill="none" stroke="#992b1e" stroke-width="3" stroke-linecap="round"/>
+    <!-- 左胸可愛小口袋 -->
+    <path d="M51,51 L63,51 L63,62 Q57,66 51,62 Z" fill="#b43929" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="51" y1="54" x2="63" y2="54" stroke="#1b2230" stroke-width="1.6" opacity="0.6"/>
+    <!-- 磚紅色長袖＋小手 -->
+    <rect x="11" y="44" width="13" height="19" rx="4" fill="#c94433" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="11.5" y="61" width="12" height="9" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.2"/>
+    <rect x="70" y="44" width="13" height="19" rx="4" fill="#c94433" stroke="#1b2230" stroke-width="3.5"/>
+    <rect x="70.5" y="61" width="12" height="9" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.2"/>
+    <!-- 深藍牛仔長褲 -->
+    <rect x="28" y="75" width="16" height="24" rx="3" fill="#2b4570" stroke="#1b2230" stroke-width="3.8"/>
+    <rect x="50" y="75" width="16" height="24" rx="3" fill="#2b4570" stroke="#1b2230" stroke-width="3.8"/>
+    <!-- 發光冒險寶劍 -->
+    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  </svg>`;
+
   function currentHeroSvg() {
-    return state.level === 'g3' ? VIC_HERO_SVG : HERO_SVG;
+    if (state.level === 'g3') return VIC_HERO_SVG;
+    if (state.level === 'k') return OLLIE_HERO_SVG;
+    return HERO_SVG;
   }
 
   const SLASH_SVG = (crit) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
