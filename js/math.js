@@ -3042,12 +3042,262 @@
     });
   }
 
+  /* ==================== ⚖️ 天秤比大小（Vic 專屬：分數與小數大小比較） ==================== */
+  const SCALE_WEIGHTS = [
+    { label: '1/10', num: 1, den: 10, val: 0.1,  kind: 'frac', alt: '0.1' },
+    { label: '1/5',  num: 1, den: 5,  val: 0.2,  kind: 'frac', alt: '0.2' },
+    { label: '1/4',  num: 1, den: 4,  val: 0.25, kind: 'frac', alt: '0.25' },
+    { label: '3/10', num: 3, den: 10, val: 0.3,  kind: 'frac', alt: '0.3' },
+    { label: '2/5',  num: 2, den: 5,  val: 0.4,  kind: 'frac', alt: '0.4' },
+    { label: '1/2',  num: 1, den: 2,  val: 0.5,  kind: 'frac', alt: '0.5' },
+    { label: '3/5',  num: 3, den: 5,  val: 0.6,  kind: 'frac', alt: '0.6' },
+    { label: '7/10', num: 7, den: 10, val: 0.7,  kind: 'frac', alt: '0.7' },
+    { label: '3/4',  num: 3, den: 4,  val: 0.75, kind: 'frac', alt: '0.75' },
+    { label: '4/5',  num: 4, den: 5,  val: 0.8,  kind: 'frac', alt: '0.8' },
+    { label: '9/10', num: 9, den: 10, val: 0.9,  kind: 'frac', alt: '0.9' },
+    { label: '5/4',  num: 5, den: 4,  val: 1.25, kind: 'frac', alt: '1.25' },
+    { label: '3/2',  num: 3, den: 2,  val: 1.5,  kind: 'frac', alt: '1.5' },
+    { label: '1/8',  num: 1, den: 8,  val: 0.125, kind: 'frac', alt: '0.125' },
+    { label: '3/8',  num: 3, den: 8,  val: 0.375, kind: 'frac', alt: '0.375' },
+    { label: '5/8',  num: 5, den: 8,  val: 0.625, kind: 'frac', alt: '0.625' },
+    { label: '0.1',  val: 0.1,  kind: 'dec', alt: '1/10' },
+    { label: '0.2',  val: 0.2,  kind: 'dec', alt: '1/5' },
+    { label: '0.25', val: 0.25, kind: 'dec', alt: '1/4' },
+    { label: '0.3',  val: 0.3,  kind: 'dec', alt: '3/10' },
+    { label: '0.35', val: 0.35, kind: 'dec', alt: '7/20' },
+    { label: '0.4',  val: 0.4,  kind: 'dec', alt: '2/5' },
+    { label: '0.45', val: 0.45, kind: 'dec', alt: '9/20' },
+    { label: '0.5',  val: 0.5,  kind: 'dec', alt: '1/2' },
+    { label: '0.55', val: 0.55, kind: 'dec', alt: '11/20' },
+    { label: '0.6',  val: 0.6,  kind: 'dec', alt: '3/5' },
+    { label: '0.65', val: 0.65, kind: 'dec', alt: '13/20' },
+    { label: '0.7',  val: 0.7,  kind: 'dec', alt: '7/10' },
+    { label: '0.75', val: 0.75, kind: 'dec', alt: '3/4' },
+    { label: '0.8',  val: 0.8,  kind: 'dec', alt: '4/5' },
+    { label: '0.85', val: 0.85, kind: 'dec', alt: '17/20' },
+    { label: '0.9',  val: 0.9,  kind: 'dec', alt: '9/10' },
+    { label: '1.2',  val: 1.2,  kind: 'dec', alt: '6/5' },
+    { label: '1.25', val: 1.25, kind: 'dec', alt: '5/4' },
+    { label: '1.5',  val: 1.5,  kind: 'dec', alt: '3/2' },
+    { label: '0.15', val: 0.15, kind: 'dec', alt: '3/20' }
+  ];
+
+  function fmtWeightHtml(w) {
+    if (w.kind === 'frac') {
+      return `<span class="frac-stack"><span class="frac-num">${w.num}</span><span class="frac-bar"></span><span class="frac-den">${w.den}</span></span>`;
+    }
+    return `<span class="dec-text">${w.label}</span>`;
+  }
+
+  function startScaleMath() {
+    const battle = App.createBattle();
+    const monster = battle.monster();
+    let correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `⚖️ 答對 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function buildRound() {
+      // 隨機決定已知砝碼在左邊還是右邊，以及天秤關係（< 較輕、> 較重、= 一樣重）
+      const knownSide = Math.random() < 0.5 ? 'left' : 'right';
+      const rel = ['heavier', 'lighter', 'equal'][rand(0, 2)]; // 未知側相對於已知側的關係
+      const knownPool = SCALE_WEIGHTS.filter(w =>
+        rel === 'equal' ? w.alt && SCALE_WEIGHTS.some(x => x.kind !== w.kind && Math.abs(x.val - w.val) < 1e-6)
+                        : (w.val >= 0.2 && w.val <= 1.25)
+      );
+      const known = knownPool[rand(0, knownPool.length - 1)];
+      // 優先跨格式比較（已知分數 → 選項小數；已知小數 → 選項分數），訓練換算！
+      const targetKind = known.kind === 'frac' ? 'dec' : 'frac';
+      const crossPool = SCALE_WEIGHTS.filter(w => w.kind === targetKind);
+
+      const matchesRel = (cand) => {
+        if (rel === 'heavier') return cand.val > known.val + 1e-6;
+        if (rel === 'lighter') return cand.val < known.val - 1e-6;
+        return Math.abs(cand.val - known.val) < 1e-6;
+      };
+
+      const rightCandidates = crossPool.filter(matchesRel);
+      const rightOpt = rightCandidates.length
+        ? rightCandidates[rand(0, rightCandidates.length - 1)]
+        : SCALE_WEIGHTS.filter(w => w.label !== known.label && matchesRel(w))[0];
+
+      // 產生 3 個明確「不符合關係」的干擾選項（確保唯一正解！）
+      const wrongPool = shuffle(crossPool.filter(w => !matchesRel(w)));
+      const wrongOpts = [];
+      const usedVals = new Set([rightOpt.val]);
+      for (const cand of wrongPool) {
+        if (wrongOpts.length >= 3) break;
+        if (!usedVals.has(cand.val)) {
+          usedVals.add(cand.val);
+          wrongOpts.push(cand);
+        }
+      }
+      if (wrongOpts.length < 3) {
+        for (const cand of shuffle(SCALE_WEIGHTS.filter(w => !matchesRel(w)))) {
+          if (wrongOpts.length >= 3) break;
+          if (!usedVals.has(cand.val)) {
+            usedVals.add(cand.val);
+            wrongOpts.push(cand);
+          }
+        }
+      }
+
+      // 計算天秤傾斜角度：左重 → -13deg（左低右高）；右重 → +13deg；一樣重 → 0deg
+      let tiltDeg = 0;
+      if (rel === 'heavier') tiltDeg = knownSide === 'left' ? 13 : -13;
+      else if (rel === 'lighter') tiltDeg = knownSide === 'left' ? -13 : 13;
+
+      const askSideZh = knownSide === 'left' ? '右邊' : '左邊';
+      const hintTxt = rel === 'heavier'
+        ? `⚖️ ${askSideZh}比較重！請放「比它重」的砝碼`
+        : (rel === 'lighter'
+          ? `⚖️ ${askSideZh}比較輕！請放「比它輕」的砝碼`
+          : `⚖️ 天秤保持平衡！請放「一樣重」的砝碼`);
+
+      return {
+        known, knownSide, rel, tiltDeg, hintTxt,
+        rightOpt,
+        opts: shuffle([rightOpt, ...wrongOpts])
+      };
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+
+      const r = buildRound();
+      const $fb = el('div');
+
+      const $leftPanContent = el('div', {
+        class: r.knownSide === 'left' ? 'scale-weight known' : 'scale-weight mystery',
+        html: r.knownSide === 'left' ? fmtWeightHtml(r.known) : '？'
+      });
+      const $rightPanContent = el('div', {
+        class: r.knownSide === 'right' ? 'scale-weight known' : 'scale-weight mystery',
+        html: r.knownSide === 'right' ? fmtWeightHtml(r.known) : '？'
+      });
+
+      const $unknownWeight = r.knownSide === 'left' ? $rightPanContent : $leftPanContent;
+
+      const $beam = el('div', {
+        class: 'scale-beam',
+        style: `transform:rotate(${r.tiltDeg}deg)`
+      },
+        el('div', { class: 'scale-arm left' },
+          el('div', { class: 'scale-hang', style: `transform:rotate(${-r.tiltDeg}deg)` },
+            el('div', { class: 'scale-rope' }),
+            $leftPanContent,
+            el('div', { class: 'scale-pan' })
+          )
+        ),
+        el('div', { class: 'scale-arm right' },
+          el('div', { class: 'scale-hang', style: `transform:rotate(${-r.tiltDeg}deg)` },
+            el('div', { class: 'scale-rope' }),
+            $rightPanContent,
+            el('div', { class: 'scale-pan' })
+          )
+        ),
+        el('div', { class: 'scale-pivot' })
+      );
+
+      const $stage = el('div', { class: 'scale-card' },
+        el('div', { class: 'scale-hint-badge' }, r.hintTxt),
+        el('div', { class: 'scale-arena' },
+          $beam,
+          el('div', { class: 'scale-base' })
+        )
+      );
+
+      const $opts = el('div', { class: 'scale-opts' });
+      r.opts.forEach(opt => {
+        const btn = el('button', {
+          class: 'scale-opt-btn',
+          html: fmtWeightHtml(opt)
+        });
+        btn.addEventListener('click', () => {
+          if (locked || ended || btn.disabled) return;
+          if (opt === r.rightOpt) {
+            locked = true;
+            correct++;
+            btn.classList.add('right');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            $unknownWeight.className = 'scale-weight placed-win';
+            $unknownWeight.innerHTML = fmtWeightHtml(opt);
+            battle.hitBoss();
+            App.confetti(26);
+            updateHud();
+
+            const cmpSym = r.rel === 'heavier' ? '＞' : (r.rel === 'lighter' ? '＜' : '＝');
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            const goNext = () => (isDone ? finish() : show());
+
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
+              el('div', { class: 'typo-result-head' }, `🎉 放對了！${opt.label} ${cmpSym} ${r.known.label}！`),
+              el('div', { class: 'typo-note' },
+                `💡 換算：${r.known.label} ＝ ${r.known.val}，${opt.label} ＝ ${opt.val}`),
+              el('button', {
+                class: isDone ? 'geom-next-btn finish-mode typo-next-btn' : 'geom-next-btn typo-next-btn',
+                onclick: goNext
+              }, isDone ? '🏆 看結算' : '下一題 ➡️')
+            ));
+          } else {
+            mistakes++;
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            battle.hitHero();
+            updateHud();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😅 這個不對喔！${opt.label} ＝ ${opt.val}，已知砝碼 ${r.known.label} ＝ ${r.known.val}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      $body.append($stage, $opts, $fb);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `天秤大師！打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `答對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startScaleMath
+      });
+    }
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜天秤比大小` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
   App.games.snake = { start: startSnake };
   App.games.wordProblem = { start: startWordProblem };
   App.games.whackMath = { start: startWhackMath };
+  App.games.scaleMath = { start: startScaleMath };
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
 })();
