@@ -943,9 +943,33 @@
       }
       const options = shuffle(item.opts.slice());
 
+    const isK = level === 'k';
+    const shinZyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, {
+      '虹':'ㄏㄨㄥˊ','顏':'ㄧㄢˊ','樣':'ㄧㄤˋ','東':'ㄉㄨㄥ','烏':'ㄨ','龜':'ㄍㄨㄟ','鯊':'ㄕㄚ','怎':'ㄗㄣˇ',
+      '麼':'ㄇㄜ˙','辦':'ㄅㄢˋ','等':'ㄉㄥˇ','衝':'ㄔㄨㄥ','躺':'ㄊㄤˇ','覺':'ㄐㄧㄠˋ','圈':'ㄑㄩㄢ','什':'ㄕㄣˊ',
+      '步':'ㄅㄨˋ','鏡':'ㄐㄧㄥˋ','泳':'ㄩㄥˇ','汪':'ㄨㄤ','羊':'ㄧㄤˊ','慣':'ㄍㄨㄢˋ','先':'ㄒㄧㄢ','半':'ㄅㄢˋ',
+      '猴':'ㄏㄡˊ','應':'ㄧㄥ','該':'ㄍㄞ','身':'ㄕㄣ','體':'ㄊㄧˇ','部':'ㄅㄨˋ','位':'ㄨㄟˋ','聞':'ㄨㄣˊ',
+      '味':'ㄨㄟˋ','膝':'ㄒㄧ','舌':'ㄕㄜˊ','肘':'ㄓㄡˇ','趾':'ㄓˇ','交':'ㄐㄧㄠ','垃':'ㄌㄜˋ','圾':'ㄙㄜˋ',
+      '丟':'ㄉㄧㄡ','底':'ㄉㄧˇ','成':'ㄔㄥˊ','棉':'ㄇㄧㄢˊ','蔬':'ㄕㄨ','季':'ㄐㄧˋ','尾':'ㄨㄟˇ','期':'ㄑㄧˊ',
+      '嚏':'ㄊㄧˋ','帕':'ㄆㄚˋ','聲':'ㄕㄥ','尖':'ㄐㄧㄢ','繼':'ㄐㄧˋ','續':'ㄒㄩˋ','形':'ㄒㄧㄥˊ','狀':'ㄓㄨㄤˋ',
+      '掰':'ㄅㄞ','特':'ㄊㄜˋ','企':'ㄑㄧˋ','鵝':'ㄜˊ','無':'ㄨˊ','飲':'ㄧㄣˇ','料':'ㄌㄧㄠˋ','寶':'ㄅㄠˇ',
+      '處':'ㄔㄨˇ','理':'ㄌㄧˇ','資':'ㄗ','源':'ㄩㄢˊ','回':'ㄏㄨㄟˊ','隨':'ㄙㄨㄟˊ','藏':'ㄘㄤˊ','使':'ㄕˇ',
+      '注':'ㄓㄨˋ','意':'ㄧˋ','亂':'ㄌㄨㄢˋ','尺':'ㄔˇ','月':'ㄩㄝˋ','箏':'ㄓㄥ','如':'ㄖㄨˊ','弄':'ㄋㄨㄥˋ',
+      '躲':'ㄉㄨㄛˇ','竹':'ㄓㄨˊ','鷹':'ㄧㄥ'
+    });
+    function renderShinText(str) {
+      if (!isK) return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) {
+        const zy = shinZyMap[ch];
+        frag.appendChild(zy ? rubyChar(ch, zy) : document.createTextNode(ch));
+      }
+      return frag;
+    }
+
       const $avatar = el('div', { class: 'shin-avatar', html: shinchanSvg('normal') });
       const $say = el('div', { class: 'shin-say' }, '動動腦，選一個正確答案吧！');
-      const $qText = el('div', { class: 'shin-q-text' }, item.q);
+      const $qText = el('div', { class: isK ? 'shin-q-text is-k' : 'shin-q-text' }, renderShinText(item.q));
       const $fb = el('div');
 
       const $stage = el('div', { class: 'shin-card' },
@@ -963,14 +987,14 @@
 
       const $opts = el('div', { class: 'shin-opts' });
       options.forEach(optText => {
-        const btn = el('button', { class: 'shin-opt-btn' }, optText);
+        const btn = el('button', { class: isK ? 'shin-opt-btn is-k' : 'shin-opt-btn' }, renderShinText(optText));
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
           if (optText === rightText) {
             locked = true;
             correct++;
             btn.classList.add('right');
-            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            $opts.querySelectorAll('.shin-opt-btn').forEach(b => (b.disabled = true));
             $avatar.innerHTML = shinchanSvg('smile');
             $avatar.classList.remove('doubt-anim');
             $avatar.classList.add('smile-anim');
@@ -1020,7 +1044,24 @@
             }
           }
         });
-        $opts.appendChild(btn);
+        if (isK && window.speechSynthesis) {
+          const $row = el('div', { class: 'shin-opt-row' },
+            btn,
+            el('button', {
+              type: 'button',
+              class: 'shin-opt-speak',
+              'aria-label': `朗讀 ${optText}`,
+              onclick: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (App.speak) App.speak(optText);
+              }
+            }, '🔊')
+          );
+          $opts.appendChild($row);
+        } else {
+          $opts.appendChild(btn);
+        }
       });
 
       $body.append($stage, $opts, $fb);

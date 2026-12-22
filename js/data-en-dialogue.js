@@ -268,3 +268,395 @@ window.EN_DIALOGUE = [
     qTraps: ['She always forgets to water the plants, doesn’t she?', 'She doesn’t forget to water the plants, isn’t she?', 'She forgot to water the plants, didn’t she?'],
     tip: '關鍵陷阱！事實是「她從不忘記（不會忘記）」，英文要用 No, she never does.！' }
 ];
+
+/* ==================== 擴充 Vic 進階長對話（+170 組＝總計 205 組 / 410 種雙向變化） ==================== */
+(function () {
+  const list = window.EN_DIALOGUE;
+  const seenQ = new Set(list.map(x => x.q));
+  function push(obj) {
+    if (!seenQ.has(obj.q) && new Set([obj.a, ...obj.aTraps]).size === 4 && new Set([obj.q, ...obj.qTraps]).size === 4) {
+      seenQ.add(obj.q);
+      list.push(obj);
+    }
+  }
+
+  // 1. Does + 第三人稱習慣長問句（24 題）
+  const PEOPLE_HE = [
+    ['your brother', 'he', 'his', 'your sister'],
+    ['your uncle', 'he', 'his', 'your aunt'],
+    ['David', 'he', 'his', 'Emily'],
+    ['Mr. Chen', 'he', 'his', 'Mrs. Chen']
+  ];
+  const PEOPLE_SHE = [
+    ['your sister', 'she', 'her', 'your brother'],
+    ['your aunt', 'she', 'her', 'your uncle'],
+    ['Sophia', 'she', 'her', 'Lucas'],
+    ['Ms. Lin', 'she', 'her', 'Mr. Lin']
+  ];
+  const HABITS = [
+    ['practice the violin', 'practices', 'before going to bed', 'He/She loves music.'],
+    ['walk to the library', 'walks', 'every Wednesday afternoon', 'Reading is a favorite hobby.'],
+    ['jog around the park', 'jogs', 'at six in the morning', 'Exercising keeps the body strong.'],
+    ['bake chocolate cookies', 'bakes', 'on rainy weekends', 'They smell delicious!'],
+    ['water the balcony flowers', 'waters', 'before leaving for school', 'The flowers look very healthy.'],
+    ['pack lunch at home', 'packs', 'every weekday morning', 'Homemade lunch is healthy and tasty.']
+  ];
+  [...PEOPLE_HE, ...PEOPLE_SHE].forEach(([subj, pro, poss, opp], pi) => {
+    const [base, sForm, timeStr, extra] = HABITS[pi % HABITS.length];
+    const [b2, s2, t2] = HABITS[(pi + 2) % HABITS.length];
+    const [b3, s3, t3] = HABITS[(pi + 4) % HABITS.length];
+    [[base, sForm, timeStr], [b2, s2, t2], [b3, s3, t3]].forEach(([vb, vs, tm], hi) => {
+      const isYes = hi % 2 === 0;
+      const capPro = pro[0].toUpperCase() + pro.slice(1);
+      push({
+        lv: 2,
+        q: `Does ${subj} ${vb} ${tm}?`,
+        a: isYes
+          ? `Yes, ${pro} does. ${capPro} always enjoys doing it.`
+          : `No, ${pro} doesn’t. ${capPro} usually takes a break then.`,
+        aTraps: isYes
+          ? [`Yes, ${pro} ${vs}. ${capPro} always enjoys doing it.`, `Yes, ${pro} do. ${capPro} always enjoys doing it.`, `Yes, ${pro} is. ${capPro} always enjoys doing it.`]
+          : [`No, ${pro} don’t. ${capPro} usually takes a break then.`, `No, ${pro} isn’t. ${capPro} usually takes a break then.`, `No, ${pro} didn’t. ${capPro} usually takes a break then.`],
+        qTraps: [
+          `Do ${subj} ${vb} ${tm}?`,
+          `Is ${subj} ${vb} ${tm}?`,
+          `Does ${opp} ${vb} ${tm}?`
+        ],
+        tip: `第三人稱單數 ${subj} 用 Does 問，簡答要用 ${isYes ? `Yes, ${pro} does.` : `No, ${pro} doesn’t.`}！`
+      });
+    });
+  });
+
+  // 2. Did + 過去式長對話（20 題）
+  const PAST_EVENTS = [
+    ['visit the night market', 'visited', 'last Friday evening'],
+    ['clean the science lab', 'cleaned', 'after yesterday’s class'],
+    ['build a robot model', 'built', 'during the winter break'],
+    ['bring enough sandwiches', 'brought', 'for the picnic yesterday'],
+    ['finish the history project', 'finished', 'before the deadline'],
+    ['climb the mountain trail', 'climbed', 'last Sunday morning'],
+    ['attend the school concert', 'attended', 'two nights ago'],
+    ['write the thank-you cards', 'wrote', 'before leaving school'],
+    ['check the weather report', 'checked', 'before going camping'],
+    ['buy fresh strawberries', 'bought', 'at the morning market']
+  ];
+  const PAST_SUBJ = [
+    ['you and your brother', 'we', 'We', 'I'],
+    ['Mia and Leo', 'they', 'They', 'we']
+  ];
+  PAST_EVENTS.forEach(([base, past, tm], ei) => {
+    PAST_SUBJ.forEach(([subj, pro, cap, trapPro]) => {
+      const yes = (ei + (pro === 'we' ? 0 : 1)) % 2 === 0;
+      push({
+        lv: 2,
+        q: `Did ${subj} ${base} ${tm}?`,
+        a: yes
+          ? `Yes, ${pro} did. Everything went very smoothly!`
+          : `No, ${pro} didn’t. ${cap} ran out of time.`,
+        aTraps: yes
+          ? [`Yes, ${pro} ${past}. Everything went very smoothly!`, `Yes, ${pro} do. Everything went very smoothly!`, `Yes, ${trapPro} did. Everything went very smoothly!`]
+          : [`No, ${pro} don’t. ${cap} ran out of time.`, `No, ${pro} weren’t. ${cap} ran out of time.`, `No, ${trapPro} didn’t. ${cap} ran out of time.`],
+        qTraps: [
+          `Do ${subj} ${base} ${tm}?`,
+          `Did ${subj} ${past} ${tm}?`,
+          `Were ${subj} ${base} ${tm}?`
+        ],
+        tip: `過去式 Did ${subj}... 問句，後面接原形動詞，簡答要用 ${yes ? `Yes, ${pro} did.` : `No, ${pro} didn’t.`}！`
+      });
+    });
+  });
+
+  // 3. Have you ever / Has ... ever 現在完成式經驗問答（20 題）
+  const EXP = [
+    ['ridden a high-speed train by yourself', 'ride', 'It was super exciting!'],
+    ['baked a birthday cake from scratch', 'bake', 'It tasted really delicious!'],
+    ['slept in a tent under the stars', 'sleep', 'We heard crickets all night!'],
+    ['seen a bright rainbow after a typhoon', 'see', 'The sky looked magical!'],
+    ['swum in the ocean at Kenting', 'swim', 'The water was crystal clear!'],
+    ['missed the school bus in the morning', 'miss', 'Mom had to drive me quickly!'],
+    ['forgotten your homework at home', 'forget', 'The teacher gave me a gentle reminder.'],
+    ['learned to play a song on the ukulele', 'learn', 'It took me about two weeks!'],
+    ['flown a giant kite on the beach', 'fly', 'The wind was really strong!'],
+    ['visited an astronomy museum at night', 'visit', 'We watched the planets through a telescope!']
+  ];
+  EXP.forEach(([pp, base, detail], i) => {
+    const yes = i % 2 === 0;
+    push({
+      lv: 2,
+      q: `Have you ever ${pp}?`,
+      a: yes ? `Yes, I have. ${detail}` : `No, I haven’t. I really hope to try it someday!`,
+      aTraps: yes
+        ? [`Yes, I did. ${detail}`, `Yes, I do. ${detail}`, `Yes, I am. ${detail}`]
+        : [`No, I didn’t. I really hope to try it someday!`, `No, I don’t. I really hope to try it someday!`, `No, I’m not. I really hope to try it someday!`],
+      qTraps: [
+        `Did you ever ${pp}?`,
+        `Do you ever ${pp}?`,
+        `Have you ever ${base}?`
+      ],
+      tip: `Have you ever + 過去分詞 問「曾經做過嗎」，簡答固定用 ${yes ? 'Yes, I have.' : 'No, I haven’t.'}！`
+    });
+    const who = i % 2 === 0 ? ['your best friend', 'she', 'She', 'he'] : ['your cousin', 'he', 'He', 'she'];
+    push({
+      lv: 2,
+      q: `Has ${who[0]} ever ${pp}?`,
+      a: !yes ? `Yes, ${who[1]} has. ${detail}` : `No, ${who[1]} hasn’t. Maybe we can do it together!`,
+      aTraps: !yes
+        ? [`Yes, ${who[1]} did. ${detail}`, `Yes, ${who[1]} does. ${detail}`, `Yes, ${who[3]} has. ${detail}`]
+        : [`No, ${who[1]} doesn’t. Maybe we can do it together!`, `No, ${who[1]} didn’t. Maybe we can do it together!`, `No, ${who[3]} hasn’t. Maybe we can do it together!`],
+      qTraps: [
+        `Have ${who[0]} ever ${pp}?`,
+        `Did ${who[0]} ever ${pp}?`,
+        `Has ${who[0]} ever ${base}?`
+      ],
+      tip: `單數主詞 ${who[0]} 配 Has，簡答要用 ${!yes ? `Yes, ${who[1]} has.` : `No, ${who[1]} hasn’t.`}！`
+    });
+  });
+
+  // 4. How long did it take...?（16 題）
+  const TAKE_LIST = [
+    ['to finish that thick storybook', 'about four days'],
+    ['to walk from the station to the museum', 'almost twenty minutes'],
+    ['to bake those soft banana muffins', 'around forty minutes'],
+    ['to solve the hardest math puzzle', 'nearly half an hour'],
+    ['to clean your messy bedroom yesterday', 'about an hour and a half'],
+    ['to assemble the giant castle blocks', 'two whole afternoons'],
+    ['to fly from Taipei to Tokyo', 'about three hours'],
+    ['to paint the classroom banner', 'almost fifty minutes'],
+    ['to learn how to ride a two-wheel bike', 'about three weeks'],
+    ['to drive up to Sun Moon Lake', 'nearly three and a half hours'],
+    ['to practice the school play song', 'over forty minutes'],
+    ['to wait for the bus in the rain', 'about fifteen minutes'],
+    ['to wash all the dishes after dinner', 'twenty minutes'],
+    ['to pack your backpack for the trip', 'about half an hour'],
+    ['to hike to the top of the hill', 'roughly an hour'],
+    ['to decorate the Christmas tree', 'almost two hours']
+  ];
+  TAKE_LIST.forEach(([act, dur]) => {
+    push({
+      lv: 2,
+      q: `How long did it take you ${act}?`,
+      a: `It took me ${dur} to get it done.`,
+      aTraps: [
+        `It takes me ${dur} yesterday.`,
+        `Yes, it did. I finished it at seven.`,
+        `I started doing it at three o’clock.`
+      ],
+      qTraps: [
+        `What time did you start ${act}?`,
+        `How often do you try ${act}?`,
+        `Did it take you a long time ${act}?`
+      ],
+      tip: 'How long did it take? 問「花了多久」，要用過去式 It took me + 時間！'
+    });
+  });
+
+  // 5. How often...? 頻率問答（16 題）
+  const FREQ_LIST = [
+    ['you', 'visit the public library', 'I go there twice a week after school.', 'I went there for two hours.'],
+    ['your dad', 'go jogging by the river', 'He goes three times a week in the morning.', 'He jogged for forty minutes.'],
+    ['your class', 'have English speaking club', 'We have it every Tuesday and Thursday.', 'We started it at two o’clock.'],
+    ['you', 'change your toothbrush', 'I replace it once every three months.', 'I brushed for three minutes.'],
+    ['your mom', 'water the potted plants', 'She waters them every other day.', 'She watered them at six.'],
+    ['you', 'practice multiplication tables', 'I review them for ten minutes every day.', 'Yes, I do every day.'],
+    ['your sister', 'take piano lessons', 'She takes lessons once a week on Saturdays.', 'She practiced for an hour.'],
+    ['the school', 'hold a fire safety drill', 'It holds one twice every semester.', 'It lasted fifteen minutes.'],
+    ['you', 'clean out your school desk', 'I organize it every Friday afternoon.', 'I cleaned it for ten minutes.'],
+    ['your family', 'go hiking on the weekend', 'We go about twice a month.', 'We hiked for three hours.'],
+    ['your brother', 'play badminton with friends', 'He plays four times a week after class.', 'He played until five o’clock.'],
+    ['you', 'eat fresh fruit after dinner', 'I eat some almost every single night.', 'Yes, I ate an apple.'],
+    ['your teacher', 'give a spelling quiz', 'She gives one every Monday morning.', 'It takes about ten minutes.'],
+    ['your dog', 'get a warm bath', 'It gets a bath once every two weeks.', 'It took thirty minutes.'],
+    ['you', 'read English storybooks aloud', 'I read aloud three evenings a week.', 'I read for twenty minutes yesterday.'],
+    ['your grandpa', 'play chess with his neighbors', 'He plays almost every afternoon.', 'He played until sunset yesterday.']
+  ];
+  FREQ_LIST.forEach(([subj, act, ans, trapDur]) => {
+    const isDo = (subj === 'you' || subj === 'your family');
+    const aux = isDo ? 'do' : 'does';
+    const wrongAux = isDo ? 'does' : 'do';
+    push({
+      lv: 2,
+      q: `How often ${aux} ${subj} ${act}?`,
+      a: ans,
+      aTraps: [
+        trapDur,
+        `Yes, I ${isDo ? 'do' : 'does'}. That’s a great habit.`,
+        `At the park near our neighborhood.`
+      ],
+      qTraps: [
+        `How long ${aux} ${subj} ${act}?`,
+        `How often ${wrongAux} ${subj} ${act}?`,
+        `Where ${aux} ${subj} ${act}?`
+      ],
+      tip: 'How often 問「頻率（多久一次）」，回答要包含次數如 twice a week / every day！'
+    });
+  });
+
+  // 6. Would you mind...? 禮貌反問陷阱（14 題）
+  const MIND_LIST = [
+    ['opening the classroom window for fresh air', 'open it right away'],
+    ['speaking a little louder during the report', 'speak more clearly'],
+    ['holding the elevator door for one second', 'hold it for you'],
+    ['moving your chair slightly to the left', 'slide over a bit'],
+    ['checking my spelling on this paragraph', 'take a quick look'],
+    ['sharing your colored markers with me', 'pass them over now'],
+    ['helping me erase the whiteboard after class', 'help you clean it'],
+    ['waiting five minutes while I tie my shoes', 'wait right here'],
+    ['turning off the hallway light when you leave', 'turn it off'],
+    ['lending me your ruler for this math chart', 'hand it to you'],
+    ['repeating the last sentence of the story', 'read it again'],
+    ['keeping your voice down in the library', 'whisper quietly'],
+    ['taking a group photo for our class team', 'snap one now'],
+    ['putting the returned books back on the cart', 'place them there']
+  ];
+  MIND_LIST.forEach(([req, okAct]) => {
+    push({
+      lv: 2,
+      q: `Would you mind ${req}?`,
+      a: `Not at all! I’ll ${okAct}.`,
+      aTraps: [
+        `Yes, I do mind! I’ll ${okAct}.`,
+        `Yes, I mind to ${okAct}.`,
+        `No, I don’t want to ${okAct}.`
+      ],
+      qTraps: [
+        `Do you mind to ${req}?`,
+        `Would you like ${req}?`,
+        `Are you mind ${req}?`
+      ],
+      tip: '超級陷阱！Would you mind...?（你介意嗎）想答應幫忙要說 Not at all! / Of course not!（一點也不介意）！'
+    });
+  });
+
+  // 7. 附加問句極性陷阱（18 題）
+  const TAGS = [
+    ['You haven’t turned in your report yet, have you?', 'No, I haven’t. I’ll finish it tonight.', 'Yes, I haven’t. I’ll finish it tonight.', 'No, I didn’t. I’ll finish it tonight.', 'No, I don’t. I’ll finish it tonight.', 'You haven’t turned in your report yet, do you?', 'You didn’t turn in your report yet, have you?', 'You haven’t turned in your report yet, are you?'],
+    ['Tom didn’t break the glass vase, did he?', 'No, he didn’t. It was the wind.', 'Yes, he didn’t. It was the wind.', 'No, he wasn’t. It was the wind.', 'No, he doesn’t. It was the wind.', 'Tom didn’t break the glass vase, does he?', 'Tom wasn’t break the glass vase, was he?', 'Tom didn’t break the glass vase, didn’t he?'],
+    ['Emily can’t swim in deep water yet, can she?', 'No, she can’t. She’s still practicing.', 'Yes, she can’t. She’s still practicing.', 'No, she doesn’t. She’s still practicing.', 'No, she isn’t. She’s still practicing.', 'Emily can’t swim in deep water yet, does she?', 'Emily can’t swim in deep water yet, can’t she?', 'Emily isn’t swim in deep water yet, is she?'],
+    ['Your neighbors aren’t moving away next month, are they?', 'No, they aren’t. They decided to stay.', 'Yes, they aren’t. They decided to stay.', 'No, they don’t. They decided to stay.', 'No, they haven’t. They decided to stay.', 'Your neighbors aren’t moving away, do they?', 'Your neighbors don’t moving away, are they?', 'Your neighbors aren’t moving away, aren’t they?'],
+    ['The movie won’t start until seven thirty, will it?', 'No, it won’t. We still have plenty of time.', 'Yes, it won’t. We still have plenty of time.', 'No, it doesn’t. We still have plenty of time.', 'No, it isn’t. We still have plenty of time.', 'The movie won’t start until seven thirty, does it?', 'The movie doesn’t start until seven thirty, will it?', 'The movie won’t start until seven thirty, won’t it?'],
+    ['Ben doesn’t eat spicy noodles, does he?', 'No, he doesn’t. He prefers mild soup.', 'Yes, he doesn’t. He prefers mild soup.', 'No, he isn’t. He prefers mild soup.', 'No, he don’t. He prefers mild soup.', 'Ben doesn’t eat spicy noodles, doesn’t he?', 'Ben isn’t eat spicy noodles, is he?', 'Ben don’t eat spicy noodles, do he?'],
+    ['Your dad loves fixing old clocks, doesn’t he?', 'Yes, he does. He has a whole toolbox.', 'Yes, he is. He has a whole toolbox.', 'Yes, he do. He has a whole toolbox.', 'No, he does. He has a whole toolbox.', 'Your dad loves fixing old clocks, does he?', 'Your dad loves fixing old clocks, isn’t he?', 'Your dad love fixing old clocks, don’t he?'],
+    ['We should recycle all these glass bottles, shouldn’t we?', 'Yes, we should. Let’s rinse them first.', 'Yes, we do. Let’s rinse them first.', 'Yes, we will. Let’s rinse them first.', 'No, we should. Let’s rinse them first.', 'We should recycle these bottles, don’t we?', 'We should recycle these bottles, should we?', 'We should recycle these bottles, aren’t we?'],
+    ['The puppies were playing in the garden, weren’t they?', 'Yes, they were. They looked so cheerful.', 'Yes, they did. They looked so cheerful.', 'Yes, they are. They looked so cheerful.', 'Yes, they was. They looked so cheerful.', 'The puppies were playing in the garden, didn’t they?', 'The puppies were playing in the garden, wasn’t they?', 'The puppies were playing in the garden, were they?'],
+    ['Sarah has already finished her painting, hasn’t she?', 'Yes, she has. It looks absolutely amazing!', 'Yes, she does. It looks absolutely amazing!', 'Yes, she did. It looks absolutely amazing!', 'Yes, she is. It looks absolutely amazing!', 'Sarah has already finished her painting, doesn’t she?', 'Sarah has already finished her painting, didn’t she?', 'Sarah have already finished her painting, hasn’t she?'],
+    ['That tall bridge looks scary at night, doesn’t it?', 'Yes, it does. It lights up brightly though.', 'Yes, it is. It lights up brightly though.', 'Yes, it look. It lights up brightly though.', 'Yes, it did. It lights up brightly though.', 'That tall bridge looks scary at night, isn’t it?', 'That tall bridge looks scary at night, does it?', 'That tall bridge look scary at night, don’t it?'],
+    ['You’ll remember to lock the front door, won’t you?', 'Yes, I will. Don’t worry about it!', 'Yes, I do. Don’t worry about it!', 'Yes, I am. Don’t worry about it!', 'Yes, I would. Don’t worry about it!', 'You’ll remember to lock the door, don’t you?', 'You’ll remember to lock the door, will you?', 'You’ll remember to lock the door, aren’t you?'],
+    ['Kevin never skips breakfast before school, does he?', 'No, he never does. He eats toast and eggs.', 'Yes, he never does. He eats toast and eggs.', 'No, he isn’t. He eats toast and eggs.', 'No, he doesn’t never. He eats toast and eggs.', 'Kevin never skips breakfast, doesn’t he?', 'Kevin never skips breakfast, is he?', 'Kevin always skips breakfast, does he?'],
+    ['There isn’t enough sugar for the cake, is there?', 'No, there isn’t. I’ll grab a bag downstairs.', 'Yes, there isn’t. I’ll grab a bag downstairs.', 'No, it isn’t. I’ll grab a bag downstairs.', 'No, there aren’t. I’ll grab a bag downstairs.', 'There isn’t enough sugar, isn’t there?', 'There aren’t enough sugar, are there?', 'There isn’t enough sugar, is it?'],
+    ['Those red shoes were too tight for you, weren’t they?', 'Yes, they were. I need one size bigger.', 'Yes, it was. I need one size bigger.', 'Yes, they did. I need one size bigger.', 'Yes, they are. I need one size bigger.', 'Those red shoes were too tight, wasn’t it?', 'Those red shoes were too tight, didn’t they?', 'Those red shoes were too tight, were they?'],
+    ['I’m right about the meeting time, aren’t I?', 'Yes, you are. It starts at half past three.', 'Yes, you do. It starts at half past three.', 'Yes, I am. It starts at half past three.', 'Yes, you were. It starts at half past three.', 'I’m right about the meeting time, am I?', 'I’m right about the meeting time, don’t I?', 'I’m right about the meeting time, isn’t I?'],
+    ['Nobody forgot to bring a water bottle, did they?', 'No, everyone remembered to bring one!', 'Yes, nobody forgot to bring one!', 'No, everyone didn’t bring one!', 'Yes, everyone didn’t forget one!', 'Nobody forgot a water bottle, didn’t they?', 'Nobody forgot a water bottle, does they?', 'Nobody forgot a water bottle, were they?'],
+    ['You’ve been to Taroko Gorge before, haven’t you?', 'Yes, I have. The marble cliffs were breathtaking.', 'Yes, I did. The marble cliffs were breathtaking.', 'Yes, I do. The marble cliffs were breathtaking.', 'Yes, I was. The marble cliffs were breathtaking.', 'You’ve been to Taroko Gorge before, didn’t you?', 'You’ve been to Taroko Gorge before, have you?', 'You’ve been to Taroko Gorge before, aren’t you?']
+  ];
+  TAGS.forEach(([q, a, t1, t2, t3, q1, q2, q3]) => {
+    push({
+      lv: 2, q, a, aTraps: [t1, t2, t3], qTraps: [q1, q2, q3],
+      tip: '注意附加問句的助動詞／be 動詞與事實一致性（No 配否定，Yes 配肯定）！'
+    });
+  });
+
+  // 8. Which / Prefer 二選一比較題（16 題）
+  const CHOICES = [
+    ['season', 'spring', 'autumn', 'because the weather is cool and the leaves turn orange'],
+    ['transport', 'taking the MRT', 'riding a bike', 'because it is faster during rush hour'],
+    ['lunch', 'beef noodle soup', 'fried rice', 'because it keeps me warm on chilly days'],
+    ['activity', 'painting watercolors', 'playing chess', 'because I enjoy quiet creative games'],
+    ['snack', 'strawberry yogurt', 'cheese crackers', 'because it tastes fresh and healthy'],
+    ['pet', 'a playful puppy', 'a quiet goldfish', 'because I love taking walks outside'],
+    ['book', 'fantasy adventures', 'space encyclopedias', 'because I love learning real facts about stars'],
+    ['weather', 'sunny breezes', 'gentle rain', 'because I can go outside to play soccer'],
+    ['drink', 'warm soy milk', 'fresh orange juice', 'because it gives me lots of vitamins'],
+    ['seat', 'the window seat', 'the aisle seat', 'because I like watching the clouds outside'],
+    ['game', 'hide-and-seek', 'dodgeball', 'because everyone runs and laughs together'],
+    ['trip', 'a mountain cabin', 'a sunny beach', 'because I enjoy building sandcastles'],
+    ['instrument', 'the acoustic guitar', 'the bright flute', 'because I can sing along while playing'],
+    ['dessert', 'mango shaved ice', 'chocolate pudding', 'because it feels so refreshing in summer'],
+    ['club', 'the robotics club', 'the drama club', 'because I want to build smart machines'],
+    ['time', 'early morning', 'quiet evening', 'because my mind feels fresh and focused']
+  ];
+  CHOICES.forEach(([cat, a1, a2, reason], i) => {
+    const pick = i % 2 === 0 ? a1 : a2;
+    push({
+      lv: 2,
+      q: `Which ${cat} do you prefer, ${a1} or ${a2}?`,
+      a: `I prefer ${pick} ${reason}.`,
+      aTraps: [
+        `Yes, I do. I really like ${a1}.`,
+        `No, I don’t prefer ${a2}.`,
+        `Yes, I prefer both of them.`
+      ],
+      qTraps: [
+        `Do you like ${pick}?`,
+        `What color is ${pick}?`,
+        `When did you choose ${pick}?`
+      ],
+      tip: 'Which... A or B? 是二選一問句，不能回答 Yes / No，要直接說出選擇與理由！'
+    });
+  });
+
+  // 9. What would you do if...? 假設語氣（14 題）
+  const IF_LIST = [
+    ['you saw a classmate drop their lunch tray', 'help them pick everything up right away'],
+    ['you got separated from your parents in a mall', 'stay calm and ask a staff member for help'],
+    ['you could fly anywhere for one whole day', 'visit the snowy mountains and see the clouds'],
+    ['you found a stray puppy shivering in the rain', 'bring it to a dry spot and call an adult'],
+    ['you forgot your umbrella during a heavy downpour', 'wait under the roof until it slows down'],
+    ['you accidentally broke your friend’s favorite toy', 'apologize honestly and offer to help fix it'],
+    ['you had a magical machine that stopped time', 'use it to take a peaceful afternoon nap'],
+    ['you saw someone littering in the public park', 'politely remind them to use the trash bin'],
+    ['you could talk to any animal for ten minutes', 'ask our neighbor’s cat what it dreams about'],
+    ['you woke up late on the day of a big trip', 'pack the essentials quickly and hurry out'],
+    ['you won a free ticket to any museum worldwide', 'choose the giant space and science museum'],
+    ['you noticed a younger kid crying near the gate', 'ask kindly if they need help finding their teacher'],
+    ['your favorite song started playing in a grocery store', 'smile and hum along quietly while shopping'],
+    ['you had to cook dinner for your entire family', 'make warm vegetable pasta and fruit salad']
+  ];
+  IF_LIST.forEach(([cond, act]) => {
+    push({
+      lv: 2,
+      q: `What would you do if ${cond}?`,
+      a: `I would ${act}.`,
+      aTraps: [
+        `Yes, I would do that yesterday.`,
+        `I did that at school last Monday.`,
+        `I am doing it right now.`
+      ],
+      qTraps: [
+        `What did you do when ${cond}?`,
+        `Did you ${act} yesterday?`,
+        `Where would you go if ${cond}?`
+      ],
+      tip: '假設語氣 What would you do if...? 回答要用 I would + 原形動詞！'
+    });
+  });
+
+  // 10. Is there / Are there 存在句單複數陷阱（12 題）
+  const THERE = [
+    ['Is', 'any orange juice', 'in the refrigerator', 'No, there isn’t.', 'We drank the last glass this morning.', 'No, it isn’t.', 'No, there aren’t.', 'No, there doesn’t.', 'Are'],
+    ['Are', 'any clean towels', 'in the bathroom cabinet', 'Yes, there are.', 'Mom folded them an hour ago.', 'Yes, they are.', 'Yes, there is.', 'Yes, we do.', 'Is'],
+    ['Is', 'enough rice', 'in the rice cooker for dinner', 'Yes, there is.', 'There are three big bowls left.', 'Yes, it is.', 'Yes, there are.', 'Yes, there does.', 'Are'],
+    ['Are', 'any extra pencils', 'inside your green pencil case', 'No, there aren’t.', 'I lent my spare ones to Leo.', 'No, they aren’t.', 'No, there isn’t.', 'No, I don’t.', 'Is'],
+    ['Is', 'a convenience store', 'near the park entrance', 'Yes, there is.', 'It’s right across the crosswalk.', 'Yes, it is.', 'Yes, there are.', 'Yes, there do.', 'Are'],
+    ['Are', 'many tourists', 'visiting the night market tonight', 'Yes, there are.', 'The street is packed with people!', 'Yes, they are.', 'Yes, there is.', 'Yes, there do.', 'Is'],
+    ['Is', 'any homework', 'for our English class tomorrow', 'No, there isn’t.', 'The teacher let us rest after the quiz.', 'No, it isn’t.', 'No, there aren’t.', 'No, I don’t.', 'Are'],
+    ['Are', 'two seats', 'available by the library window', 'No, there aren’t.', 'Only one chair is empty right now.', 'No, they aren’t.', 'No, there isn’t.', 'No, there don’t.', 'Is'],
+    ['Is', 'some butter', 'on the kitchen counter for the toast', 'No, there isn’t.', 'I already put it back in the fridge.', 'No, it isn’t.', 'No, there aren’t.', 'No, there doesn’t.', 'Are'],
+    ['Are', 'enough life jackets', 'on the ferry for everyone', 'Yes, there are.', 'They store them under every bench.', 'Yes, they are.', 'Yes, there is.', 'Yes, there do.', 'Is'],
+    ['Is', 'a shortcut', 'from our classroom to the gym', 'Yes, there is.', 'Take the side stairs behind the stage.', 'Yes, it is.', 'Yes, there are.', 'Yes, there do.', 'Are'],
+    ['Are', 'any ripe mangoes', 'left in the fruit basket', 'No, there aren’t.', 'We used them all to make shaved ice.', 'No, they aren’t.', 'No, there isn’t.', 'No, we don’t.', 'Is']
+  ];
+  THERE.forEach(([be, item, place, ans, detail, t1, t2, t3, wrongBe]) => {
+    push({
+      lv: 2,
+      q: `${be} there ${item} ${place}?`,
+      a: `${ans} ${detail}`,
+      aTraps: [`${t1} ${detail}`, `${t2} ${detail}`, `${t3} ${detail}`],
+      qTraps: [
+        `${wrongBe} there ${item} ${place}?`,
+        `${be === 'Is' ? 'Does' : 'Do'} there ${item} ${place}?`,
+        `${be} ${be === 'Is' ? 'it' : 'they'} ${item} ${place}?`
+      ],
+      tip: `${be} there...? 存在句問答必須用 ${ans}（不可誤用 it / they 或單複數顛倒）！`
+    });
+  });
+})();
