@@ -1681,7 +1681,8 @@
       if (now - lastShotAt < 180) return;
       lastShotAt = now;
       muzzleUntil = now + 90;
-      bullets.push({ x: player.x + 22, y: player.y - 26, vy: -640 });
+      const side = Math.random() < 0.5 ? -1 : 1;
+      bullets.push({ x: player.x + 22, y: player.y - 26, vy: -1050, curveDir: side, curveAmp: 46 + rand(0, 24) });
       App.sfx('flip');
     }
 
@@ -1753,11 +1754,12 @@
       }
       // 掉落速度明顯分層：慢速飄落 / 中速 / 快速俯衝
       const speedMult = [0.62, 0.95, 1.48][rand(0, 2)] * (0.9 + Math.random() * 0.2);
+      const kind = ['tnt', 'knife', 'rock'][rand(0, 2)];
       drops.push({
-        x: bx, y: -30, w: bw, h: bh,
+        x: bx, y: -34, w: bw, h: bh,
         vy: BASE_SPD * speedMult,
         phase: Math.random() * Math.PI * 2,
-        text, val,
+        text, val, kind,
         color: BLOCK_COLORS[rand(0, BLOCK_COLORS.length - 1)]
       });
     }
@@ -1855,90 +1857,163 @@
       ctx.fillStyle = '#15803d';
       ctx.fillRect(0, GROUND_Y, W, 5);
 
-      // 天降糖果算式
+      // 天降危險算式（TNT 炸藥 / 飛刀 / 大石頭）
       const tSec = now / 1000;
       drops.forEach(d => {
         ctx.save();
         ctx.translate(d.x, d.y);
-        ctx.rotate(Math.sin(tSec * 2.6 + (d.phase || 0)) * 0.06);
+        const wobble = Math.sin(tSec * (d.kind === 'knife' ? 4.2 : 2.6) + (d.phase || 0)) * (d.kind === 'knife' ? 0.1 : 0.06);
+        ctx.rotate(wobble);
 
         const hw = d.w / 2, hh = d.h / 2;
 
-        ctx.beginPath();
-        ctx.moveTo(-hw + 2, 0); ctx.lineTo(-hw - 17, -14); ctx.lineTo(-hw - 13, 0); ctx.lineTo(-hw - 17, 14);
-        ctx.closePath();
-        ctx.fillStyle = d.color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+        if (d.kind === 'tnt') {
+          // 頂端引信與閃爍火花
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(0, -hh); ctx.quadraticCurveTo(6, -hh - 10, 12, -hh - 8); ctx.stroke();
+          const spk = 4 + Math.sin(tSec * 22 + d.phase) * 2.2;
+          ctx.fillStyle = '#fde047';
+          drawStar(13, -hh - 8, spk + 4); ctx.fill();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(13, -hh - 8, spk * 0.55, 0, Math.PI * 2); ctx.fill();
 
-        ctx.beginPath();
-        ctx.moveTo(hw - 2, 0); ctx.lineTo(hw + 17, -14); ctx.lineTo(hw + 13, 0); ctx.lineTo(hw + 17, 14);
-        ctx.closePath();
-        ctx.fillStyle = d.color; ctx.fill(); ctx.stroke();
-
-        roundRect(-hw, -hh, d.w, d.h, hh);
-        ctx.fillStyle = d.color; ctx.fill();
-
-        ctx.save();
-        roundRect(-hw, -hh, d.w, d.h, hh);
-        ctx.clip();
-        ctx.fillStyle = 'rgba(255,255,255,0.34)';
-        for (let sx = -hw - 20; sx < hw + 20; sx += 22) {
+          // TNT 紅白炸藥箱
+          roundRect(-hw, -hh, d.w, d.h, 7);
+          ctx.fillStyle = '#dc2626'; ctx.fill();
+          ctx.lineWidth = 3.5; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          // 兩端深紅木條
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(-hw + 2, -hh + 2, 10, d.h - 4);
+          ctx.fillRect(hw - 12, -hh + 2, 10, d.h - 4);
+          // 白色中帶顯示 TNT 與算式
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-hw + 10, -hh + 6, d.w - 20, d.h - 12);
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '900 10px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TNT', 0, -hh + 13);
+        } else if (d.kind === 'knife') {
+          // 閃亮飛刀／苦無造型（刀尖朝下）
+          // 刀柄（上方）
+          roundRect(-9, -hh - 16, 18, 18, 4);
+          ctx.fillStyle = '#334155'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(0, -hh - 18, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // 護手橫條
+          roundRect(-hw + 6, -hh - 2, d.w - 12, 9, 4);
+          ctx.fillStyle = '#facc15'; ctx.fill(); ctx.stroke();
+          // 寬大鋼鐵刀身（容納算式）
           ctx.beginPath();
-          ctx.moveTo(sx, -hh); ctx.lineTo(sx + 10, -hh); ctx.lineTo(sx - 4, hh); ctx.lineTo(sx - 14, hh);
-          ctx.closePath(); ctx.fill();
+          ctx.moveTo(-hw + 4, -hh + 5);
+          ctx.lineTo(hw - 4, -hh + 5);
+          ctx.lineTo(hw - 10, hh - 4);
+          ctx.lineTo(0, hh + 14);
+          ctx.lineTo(-hw + 10, hh - 4);
+          ctx.closePath();
+          const blade = ctx.createLinearGradient(-hw, 0, hw, 0);
+          blade.addColorStop(0, '#94a3b8');
+          blade.addColorStop(0.5, '#f1f5f9');
+          blade.addColorStop(1, '#64748b');
+          ctx.fillStyle = blade; ctx.fill();
+          ctx.lineWidth = 3.2; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          // 刀尖反光線
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, hh - 2); ctx.lineTo(0, hh + 10); ctx.stroke();
+        } else {
+          // 大石頭／巨岩造型
+          ctx.beginPath();
+          ctx.moveTo(-hw + 8, -hh + 2);
+          ctx.lineTo(-10, -hh - 6);
+          ctx.lineTo(hw - 14, -hh - 2);
+          ctx.lineTo(hw + 4, -4);
+          ctx.lineTo(hw - 6, hh + 4);
+          ctx.lineTo(12, hh + 6);
+          ctx.lineTo(-hw + 4, hh + 2);
+          ctx.lineTo(-hw - 5, 2);
+          ctx.closePath();
+          ctx.fillStyle = '#64748b'; ctx.fill();
+          ctx.lineWidth = 3.5; ctx.strokeStyle = '#1b2230'; ctx.stroke();
+          // 岩石亮面與裂紋細節
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath();
+          ctx.moveTo(-hw + 10, -hh + 4);
+          ctx.lineTo(-8, -hh - 2);
+          ctx.lineTo(hw - 20, -hh + 2);
+          ctx.lineTo(hw - 24, 0);
+          ctx.lineTo(-hw + 8, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-hw + 14, hh - 4); ctx.lineTo(-4, hh - 10); ctx.lineTo(8, hh - 3); ctx.stroke();
         }
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
-        ctx.fillRect(-hw + 10, -hh + 4, d.w - 20, 6);
-        ctx.restore();
 
-        roundRect(-hw, -hh, d.w, d.h, hh);
-        ctx.lineWidth = 3.5; ctx.strokeStyle = '#1b2230'; ctx.stroke();
-
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(-hw + 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
-        ctx.beginPath(); ctx.arc(hw - 1, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        roundRect(-hw + 10, -hh + 7, d.w - 20, d.h - 14, 12);
-        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+        // 高對比算式白底標籤（清楚好讀！）
+        const ty = d.kind === 'tnt' ? 4 : 0;
+        roundRect(-hw + 12, -13 + ty, d.w - 24, 26, 8);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#1b2230'; ctx.stroke();
 
         ctx.fillStyle = '#1b2230';
-        ctx.font = '900 21px "Noto Sans TC", sans-serif';
+        ctx.font = '900 20px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(d.text, 0, 1);
+        ctx.fillText(d.text, 0, ty + 1);
 
         ctx.restore();
       });
 
-      // 橡膠橡膠——伸長拳頭！
+      // 橡膠橡膠——帶弧度的極速伸長拳頭！
       bullets.forEach(b => {
         ctx.save();
         const sx = player.x + 22, sy = player.y + 6;
-        // 從魯夫右肩一路伸長到拳頭的橡膠手臂
+        const ex = b.x, ey = b.y + 8;
+        const dist = Math.hypot(ex - sx, ey - sy);
+        // 動態弧度：飛行越長弧線越明顯，快到頂端時帶一點甩鞭感
+        const cDir = b.curveDir || 1;
+        const amp = (b.curveAmp || 52) * Math.min(1, dist / 140) * (0.7 + 0.3 * Math.sin(now / 45));
+        const ctrlX = (sx + ex) / 2 + cDir * amp;
+        const ctrlY = (sy + ey) / 2;
+
+        // 橡膠手臂外框
         ctx.lineCap = 'round';
         ctx.strokeStyle = '#1b2230';
         ctx.lineWidth = 15;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
-        ctx.lineTo(b.x, b.y + 8);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
         ctx.stroke();
 
+        // 橡膠手臂膚色主體
         ctx.strokeStyle = '#f5cba7';
         ctx.lineWidth = 9.5;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
-        ctx.lineTo(b.x, b.y + 8);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
+        ctx.stroke();
+
+        // 手臂高光線
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.quadraticCurveTo(ctrlX - cDir * 2, ctrlY, ex, ey);
         ctx.stroke();
 
         // 衝刺白色風切線
-        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(b.x - 16, b.y + 18); ctx.lineTo(b.x - 16, b.y + 42);
-        ctx.moveTo(b.x + 16, b.y + 14); ctx.lineTo(b.x + 16, b.y + 38);
+        ctx.moveTo(b.x - 18, b.y + 16); ctx.lineTo(b.x - 22, b.y + 44);
+        ctx.moveTo(b.x + 18, b.y + 12); ctx.lineTo(b.x + 22, b.y + 40);
         ctx.stroke();
 
+        // 依切線方向微微旋轉拳頭，出拳更有動感！
+        const ang = Math.atan2(ey - ctrlY, ex - ctrlX) + Math.PI / 2;
+        ctx.translate(b.x, b.y);
+        ctx.rotate(ang * 0.45);
+
         // 超大緊握拳頭（朝上出拳！）
-        roundRect(b.x - 15, b.y - 16, 30, 26, 9);
+        roundRect(-16, -17, 32, 27, 9);
         ctx.fillStyle = '#f5cba7';
         ctx.fill();
         ctx.lineWidth = 3;
@@ -1946,14 +2021,14 @@
         ctx.stroke();
         // 指節線條
         ctx.beginPath();
-        ctx.moveTo(b.x - 7, b.y - 14); ctx.lineTo(b.x - 7, b.y - 2);
-        ctx.moveTo(b.x, b.y - 15); ctx.lineTo(b.x, b.y - 1);
-        ctx.moveTo(b.x + 7, b.y - 14); ctx.lineTo(b.x + 7, b.y - 2);
+        ctx.moveTo(-7, -15); ctx.lineTo(-7, -2);
+        ctx.moveTo(0, -16); ctx.lineTo(0, -1);
+        ctx.moveTo(7, -15); ctx.lineTo(7, -2);
         ctx.lineWidth = 2;
         ctx.strokeStyle = '#b9774d';
         ctx.stroke();
         // 拇指
-        roundRect(b.x - 18, b.y - 2, 14, 9, 4);
+        roundRect(-19, -2, 14, 9, 4);
         ctx.fillStyle = '#f5cba7';
         ctx.fill();
         ctx.lineWidth = 2.4;
