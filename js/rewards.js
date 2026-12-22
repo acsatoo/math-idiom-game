@@ -281,10 +281,13 @@
     return loadLocal(player);
   }
 
-  function pushToSheet(player, state, logAction, logDetail) {
-    // 寫入前先與目前本機最新圖鑑/休息紀錄合併，防止並發請求互相覆蓋
-    const curLocal = loadLocal(player);
-    mergeProtectedMeta(state, curLocal);
+  function pushToSheet(player, state, logAction, logDetail, options) {
+    const forceDex = options && options.forceOverwriteDex;
+    if (!forceDex) {
+      // 寫入前先與目前本機最新圖鑑/休息紀錄合併，防止並發請求互相覆蓋
+      const curLocal = loadLocal(player);
+      mergeProtectedMeta(state, curLocal);
+    }
     saveLocal(player, state);
     const url = getApiUrl();
     if (!url) return Promise.resolve(false);
@@ -303,7 +306,14 @@
             // 只更新 updatedAt，保留最新 localStorage 中的 _dex / _dexClaimed / _restUntil
             const latest = loadLocal(player);
             latest.updatedAt = d.updatedAt || new Date().toISOString();
-            mergeProtectedMeta(latest, state);
+            if (forceDex) {
+              if (!latest.shopBought) latest.shopBought = {};
+              const ssb = state.shopBought || {};
+              latest.shopBought._dex = ssb._dex || {};
+              latest.shopBought._dexClaimed = Number(ssb._dexClaimed) || 0;
+            } else {
+              mergeProtectedMeta(latest, state);
+            }
             saveLocal(player, latest);
             syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
             return true;
@@ -1256,6 +1266,107 @@
       );
     }
 
+    let dexTierFilter = 0;
+
+    function renderDexTab() {
+      const p = activePlayer;
+      const st = states[p];
+      if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+      if (!st.shopBought._dex || typeof st.shopBought._dex !== 'object') st.shopBought._dex = {};
+      const dex = st.shopBought._dex;
+      const allMonsters = window.MONSTERS || [];
+      const tiers = window.MONSTER_TIERS || {};
+      const unlockedCount = Object.keys(dex).filter(id => (Number(dex[id]) || 0) > 0).length;
+
+      const $tabs = el('div', { class: 'admin-subtabs' },
+        PLAYERS.map(name => el('button', {
+          class: 'pill-btn ' + (activePlayer === name ? 'on' : ''),
+          onclick: () => { activePlayer = name; render(); }
+        }, `👤 ${name}`))
+      );
+
+      const $claimedIn = el('input', {
+        class: 'admin-num', type: 'number', min: 0, max: 10,
+        value: Number(st.shopBought._dexClaimed) || 0
+      });
+
+      const $filters = el('div', { class: 'dex-filters', style: 'margin-top:10px' },
+        [{ t: 0, label: '全部 (100)' }, { t: 1, label: '⭐' }, { t: 2, label: '⭐⭐' },
+         { t: 3, label: '⭐⭐⭐' }, { t: 4, label: '⭐⭐⭐⭐' }, { t: 5, label: '⭐⭐⭐⭐⭐' }]
+          .map(f => el('button', {
+            class: 'pill-btn ' + (dexTierFilter === f.t ? 'on' : ''),
+            onclick: () => { dexTierFilter = f.t; render(); }
+          }, f.label))
+      );
+
+      const shown = dexTierFilter === 0 ? allMonsters : allMonsters.filter(m => m.tier === dexTierFilter);
+      const $grid = el('div', { class: 'admin-dex-grid' },
+        shown.map(m => {
+          const kills = Number(dex[m.id]) || 0;
+          const isUnlocked = kills > 0;
+          const t = tiers[m.tier] || { color: '#00b06f' };
+          const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
+          const btn = el('button', {
+            class: 'admin-dex-item' + (isUnlocked ? ' on' : ''),
+            style: isUnlocked ? `border-color:${t.color}` : '',
+            onclick: () => {
+              if ((Number(dex[m.id]) || 0) > 0) delete dex[m.id];
+              else dex[m.id] = 1;
+              render();
+            }
+          },
+            el('span', { class: 'adx-no' }, numStr),
+            el('span', { class: 'adx-name' }, m.zh),
+            el('span', { class: 'adx-st' }, isUnlocked ? '✅' : '🔒')
+          );
+          return btn;
+        })
+      );
+
+      return el('div', { class: 'admin-card' },
+        $tabs,
+        el('div', { class: 'admin-dex-head' },
+          el('div', { style: 'font-weight:900;font-size:1.02rem' },
+            `📖 ${p} 目前已解鎖：${unlockedCount} / ${allMonsters.length} 隻`),
+          el('label', { class: 'admin-field', style: 'flex-direction:row;align-items:center;gap:6px' },
+            el('span', { style: 'white-space:nowrap' }, '已領免費轉盤次數'),
+            $claimedIn)
+        ),
+        el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin:10px 0' },
+          el('button', {
+            class: 'pill-btn',
+            onclick: () => {
+              allMonsters.forEach(m => { if (!(Number(dex[m.id]) > 0)) dex[m.id] = 1; });
+              render();
+            }
+          }, '✅ 全部解鎖 (100)'),
+          el('button', {
+            class: 'pill-btn',
+            onclick: () => {
+              st.shopBought._dex = {};
+              st.shopBought._dexClaimed = 0;
+              render();
+            }
+          }, '🗑️ 全部清空 (0)'),
+          el('button', {
+            class: 'action-btn c-green',
+            style: 'padding:8px 16px;font-size:0.95rem;min-height:auto',
+            onclick: async () => {
+              st.shopBought._dexClaimed = Math.max(0, Math.floor(Number($claimedIn.value) || 0));
+              const cnt = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
+              await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/100 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true });
+              App.sfx('win');
+              notify(`✅ 已儲存 ${p} 的怪獸圖鑑（${cnt} / 100 隻）並同步至 Google Sheet！`);
+            }
+          }, `💾 儲存 ${p} 的圖鑑設定`)
+        ),
+        $filters,
+        el('div', { style: 'font-size:0.84rem;font-weight:700;color:#475569;margin-bottom:6px' },
+          '點擊任一怪獸即可切換「已解鎖 ✅／未解鎖 🔒」，最後記得按「儲存」同步雲端。'),
+        $grid
+      );
+    }
+
     function render() {
       $root.innerHTML = '';
       $root.appendChild(el('div', { class: 'admin-topbar' },
@@ -1263,6 +1374,7 @@
           el('button', { class: 'pill-btn ' + (activeTab === 'odds' ? 'on' : ''), onclick: () => { activeTab = 'odds'; render(); } }, '🎡 獎品機率'),
           el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 遊玩次數'),
           el('button', { class: 'pill-btn ' + (activeTab === 'speech' ? 'on' : ''), onclick: () => { activeTab = 'speech'; render(); } }, '🔊 語速設定'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'dex' ? 'on' : ''), onclick: () => { activeTab = 'dex'; render(); } }, '📖 圖鑑管理'),
           el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理')
         ),
         el('button', { class: 'pill-btn', onclick: refreshAllFromCloud }, '🔄 同步雲端')
@@ -1275,6 +1387,7 @@
       if (activeTab === 'odds') $root.appendChild(renderOddsTab());
       else if (activeTab === 'limits') $root.appendChild(renderLimitsTab());
       else if (activeTab === 'speech') $root.appendChild(renderSpeechTab());
+      else if (activeTab === 'dex') $root.appendChild(renderDexTab());
       else $root.appendChild(renderPlayersTab());
     }
 
