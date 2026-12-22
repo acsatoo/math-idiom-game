@@ -651,7 +651,7 @@
     };
   }
 
-  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace']);
+  const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'radicalRace', 'colorRace']);
 
   function guineaPigWheelSvg(lv) {
     // 5 個速度等級：0 悠哉吹口哨 / 1 輕鬆散步 / 2 小步快跑 / 3 拼命爆汗 / 4 卡輪狂轉 / 5 噴飛出去
@@ -1431,6 +1431,9 @@
           : null,
         (isTest || level === 'g3')
           ? card('typoHunt', 'c-purple', '🧐', '挑錯字達人', '找出句子裡用錯的字（的/得、乾/幹等）')
+          : null,
+        (isTest || level !== 'k')
+          ? card('radicalRace', 'c-blue', '🏎️', '部首極速賽車', level === 'g12' ? '三車道衝刺！選出國字的正確部首' : '進階易混淆部首極速挑戰！')
           : null
       ),
       el('div', { class: 'section-title' }, '🧠 腦力激盪'),
@@ -1473,7 +1476,10 @@
           ? card('enDialogue', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A with Pocket Monsters!')
           : (level === 'g12'
             ? card('enDialogue7', 'c-pink', '🗣️', 'Dialogue Practice', 'Q&A traps: Do/Are/Can!')
-            : card('enDialogue8', 'c-pink', '🗣️', 'Dialogue Practice', 'Grammar traps: Do/Does/Did/Will!'))
+            : card('enDialogue8', 'c-pink', '🗣️', 'Dialogue Practice', 'Grammar traps: Do/Does/Did/Will!')),
+        (isTest || level === 'k')
+          ? card('colorRace', 'c-orange', '🏎️', 'Color Race', '28 Basic + Tricky Colors Turbo Race!')
+          : null
       ),
       (isTest || level === 'g3') ? el('div', { class: 'section-title' }, '🔥 English Challenge (Age 10)') : null,
       (isTest || level === 'g3') ? el('div', { class: 'menu-grid' },

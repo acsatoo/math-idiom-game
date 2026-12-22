@@ -4055,10 +4055,11 @@
   }
 
   /* ==================== 🏎️ 極速數學賽車（三車道偽 3D 競速） ==================== */
-  function startMathRace() {
+  function startMathRace(opts) {
     const level = App.state.level;
-    const battle = App.createBattle();
+    const battle = App.createBattle({ isEn: !!(opts && opts.isEn) });
     const monster = battle.monster();
+    const raceHistory = [];
     const CW = 560, CH = 540;
     const HORIZON_Y = 104;
     const ROAD_TOP_W = 104;
@@ -4098,7 +4099,7 @@
       el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane - 1) }, '⬅️ 往左'),
       el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane + 1) }, '➡️ 往右')
     );
-    const $tip = el('div', { class: 'trench-tip' }, '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
+    const $tip = el('div', { class: 'trench-tip' }, (opts && opts.tip) || '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
 
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
@@ -4122,18 +4123,31 @@
     }
 
     function spawnWave() {
-      const p = makeProblem(level);
-      const opts = makeThreeOptions(p.answer);
-      const rightLane = opts.indexOf(p.answer);
+      let data;
+      if (opts && typeof opts.nextWave === 'function') {
+        data = opts.nextWave();
+      } else {
+        const p = makeProblem(level);
+        const vals = makeThreeOptions(p.answer);
+        data = {
+          marquee: `🏁 ${p.text} ＝ ？`,
+          ansLabel: String(p.answer),
+          opts: vals.map(v => ({ text: String(v) })),
+          rightLane: vals.indexOf(p.answer)
+        };
+      }
       wave = {
-        eq: `${p.text} ＝ ？`,
-        ans: p.answer,
-        opts,
-        rightLane,
-        z: 0 // 0 地平線 → 1 抵達車頭
+        marquee: data.marquee,
+        ans: data.ansLabel,
+        opts: data.opts,
+        rightLane: data.rightLane,
+        histItem: data.histItem || null,
+        z: 0
       };
-      // 跑馬燈重新進場動畫
-      $marqueeText.textContent = `🏁 ${wave.eq}`;
+      if (data.histItem) raceHistory.push(data.histItem);
+      if (data.speakEn && App.speakEn) App.speakEn(data.speakEn);
+      else if (data.speak && App.speak) App.speak(data.speak);
+      $marqueeText.textContent = wave.marquee;
       $marqueeText.classList.remove('slide-in');
       void $marqueeText.offsetWidth;
       $marqueeText.classList.add('slide-in');
@@ -4258,27 +4272,38 @@
         const laneColors = ['#3b82f6', '#a855f7', '#06b6d4'];
 
         for (let i = 0; i < 3; i++) {
+          const opt = wave.opts[i];
           const gx = m.left + i * laneW + laneW * 0.06;
           const gw = laneW * 0.88;
           const gy = m.y - gateH;
           const isPlayerLane = i === lane;
 
-          ctx.fillStyle = isPlayerLane ? '#fde047' : laneColors[i];
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = Math.max(1.8, m.persp * 3.5);
-          ctx.beginPath();
-          ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12));
-          ctx.fill(); ctx.stroke();
+          if (opt && opt.colorHex) {
+            // 純色色塊閘門（無光澤避免混淆，玩家所在車道加粗亮黃外框）
+            ctx.fillStyle = opt.colorHex;
+            ctx.strokeStyle = isPlayerLane ? '#fde047' : '#0f172a';
+            ctx.lineWidth = Math.max(2.6, m.persp * (isPlayerLane ? 7 : 3.5));
+            ctx.beginPath();
+            ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12));
+            ctx.fill(); ctx.stroke();
+          } else {
+            ctx.fillStyle = isPlayerLane ? '#fde047' : laneColors[i];
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = Math.max(1.8, m.persp * 3.5);
+            ctx.beginPath();
+            ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12));
+            ctx.fill(); ctx.stroke();
 
-          // 底部警戒條紋
-          ctx.fillStyle = 'rgba(15,23,42,0.28)';
-          ctx.fillRect(gx + 2, gy + gateH - Math.max(3, gateH * 0.16), gw - 4, Math.max(3, gateH * 0.16));
+            // 底部警戒條紋
+            ctx.fillStyle = 'rgba(15,23,42,0.28)';
+            ctx.fillRect(gx + 2, gy + gateH - Math.max(3, gateH * 0.16), gw - 4, Math.max(3, gateH * 0.16));
 
-          // 答案大數字
-          ctx.fillStyle = isPlayerLane ? '#0f172a' : '#ffffff';
-          ctx.font = `900 ${fontSz}px "Noto Sans TC", sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(String(wave.opts[i]), gx + gw / 2, gy + gateH * 0.46);
+            // 大文字／部首／數字
+            ctx.fillStyle = isPlayerLane ? '#0f172a' : '#ffffff';
+            ctx.font = `900 ${fontSz}px "Noto Sans TC", sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(String(opt && opt.text != null ? opt.text : opt), gx + gw / 2, gy + gateH * 0.46);
+          }
         }
       }
 
@@ -4404,9 +4429,10 @@
             mistakes++;
             streak = 0;
             crashTimer = 0.45;
+            if (wave.histItem) wave.histItem.wrong = true;
             App.sfx('bad');
             spawnSparks(hx, CAR_Y - 12, '#ef4444', 18);
-            pops.push({ x: hx, y: CAR_Y - 40, text: `💥 正解是 ${wave.ans}！`, color: '#f87171', alpha: 1 });
+            pops.push({ x: hx, y: CAR_Y - 40, text: `💥 正解：${wave.ans}`, color: '#f87171', alpha: 1 });
             battle.hitHero();
           }
           updateHud();
@@ -4458,11 +4484,14 @@
       const c = lost
         ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 撞爆了！` }
         : { emoji: '🏆', title: `極速車神！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const rev = (opts && opts.reviewTitle && raceHistory.length > 0)
+        ? App.buildQuizReview(raceHistory, opts.reviewTitle)
+        : { extra: null, modal: null };
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `通過 ${correct} / ${battle.bossMaxHp()} 關（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
         won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
-        retry: startMathRace
+        retry: () => startMathRace(opts), extra: rev.extra, modal: rev.modal
       });
     }
 
@@ -4474,7 +4503,7 @@
       $stage,
       $controls,
       $tip
-    ], { title: `${App.levelTitle()}｜極速數學賽車` });
+    ], { title: (opts && opts.title) || `${App.levelTitle()}｜極速數學賽車` });
     App.onCleanup(() => {
       ended = true;
       cancelAnimationFrame(rafId);
@@ -4482,6 +4511,73 @@
     });
     lastTime = performance.now();
     rafId = requestAnimationFrame(loop);
+  }
+
+  /* ==================== 🏎️ 部首極速賽車（珊珊 & Vic 語文版） ==================== */
+  function startRadicalRace() {
+    const level = App.state.level;
+    const data = window.RADICAL_DATA || { pool: [], g12: [], g3: [] };
+    const bank = level === 'g3' ? data.g3 : data.g12;
+    let deck = App.smartShuffle('radicalRace_' + level, bank, x => x[0]);
+    let idx = 0;
+
+    startMathRace({
+      title: `${App.levelTitle()}｜部首極速賽車`,
+      reviewTitle: '🏎️ 部首極速賽車解析',
+      tip: '🏎️ 看上方跑馬燈的國字，用左右鍵衝進「正確部首」車道！',
+      nextWave() {
+        if (idx >= deck.length) { deck = App.smartShuffle('radicalRace_' + level, bank, x => x[0]); idx = 0; }
+        const [ch, ans, traps = [], note = ''] = deck[idx++];
+        const pool = traps.length >= 2 ? shuffle(traps).slice(0, 2) : [];
+        const fallback = shuffle(data.pool.filter(r => r !== ans && !pool.includes(r)));
+        while (pool.length < 2 && fallback.length) pool.push(fallback.pop());
+        const opts = shuffle([ans, ...pool]);
+        return {
+          marquee: `📖 請問「 ${ch} 」的部首是？`,
+          ansLabel: ans,
+          opts: opts.map(t => ({ text: t })),
+          rightLane: opts.indexOf(ans),
+          histItem: { q: `「${ch}」的部首`, ans, tip: note, wrong: false }
+        };
+      }
+    });
+  }
+
+  /* ==================== 🏎️ Color Race（Ollie 顏色極速賽車：28 色基本＋進階） ==================== */
+  function startColorRace() {
+    const colors = window.RACE_COLORS || [];
+    let deck = App.smartShuffle('colorRace', colors, c => c.name);
+    let idx = 0;
+
+    startMathRace({
+      title: `${App.levelTitle()}｜Color Race`,
+      reviewTitle: '🎨 Color Race 顏色複習',
+      tip: '🏎️ Read & listen to the color name, then steer into the matching color lane!',
+      isEn: true,
+      nextWave() {
+        if (idx >= deck.length) { deck = App.smartShuffle('colorRace', colors, c => c.name); idx = 0; }
+        const target = deck[idx++];
+        // 避開同色系 group，確保三個純色車道肉眼一眼就分得出來！
+        const usedGroups = new Set([target.group]);
+        const wrong = [];
+        for (const c of shuffle(colors)) {
+          if (wrong.length >= 2) break;
+          if (c.name !== target.name && !usedGroups.has(c.group)) {
+            usedGroups.add(c.group);
+            wrong.push(c);
+          }
+        }
+        const opts = shuffle([target, ...wrong]);
+        return {
+          marquee: `🎨 ${target.name}`,
+          ansLabel: target.zh,
+          opts: opts.map(c => ({ colorHex: c.hex, text: c.name })),
+          rightLane: opts.indexOf(target),
+          speakEn: target.name.toLowerCase(),
+          histItem: { q: `${target.name}`, ans: `${target.zh}（${target.name}）`, tip: '', wrong: false }
+        };
+      }
+    });
   }
 
   App.games.timed = { start: startTimed };
@@ -4492,7 +4588,9 @@
   App.games.whackMath = { start: startWhackMath };
   App.games.scaleMath = { start: startScaleMath };
   App.games.trenchBug = { start: startTrenchBug };
-  App.games.mathRace = { start: startMathRace };
+  App.games.mathRace = { start: () => startMathRace() };
+  App.games.radicalRace = { start: startRadicalRace };
+  App.games.colorRace = { start: startColorRace };
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
 })();
