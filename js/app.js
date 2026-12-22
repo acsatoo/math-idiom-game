@@ -1400,7 +1400,7 @@
         card('connect', 'c-green', '🔗', '算式連連看', '把算式和正確答案連起來'),
         card('snake', 'c-blue', '🐍', '算式貪食蛇', '控制方向去吃正確答案！'),
         card('fruitNinja', 'c-orange', '🍉', '忍者切水果', '滑動刀光砍掉正確答案的水果！'),
-        card('catchMath', 'c-purple', '🔫', '算式射擊大作戰', '開槍射擊等於目標數字的糖果算式！'),
+        card('catchMath', 'c-purple', '🏴‍☠️', '算式海賊王', '草帽夥伴出擊！打掉等於目標數字的算式！'),
         card('whackMath', 'c-green', '🔨', '算式打地鼠', '九宮格冒地鼠！敲出對應算式或答案'),
         card('trenchBug', 'c-orange', '🪨', '深溝打蟲大戰', '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！'),
         card('mathRace', 'c-blue', '🏎️', '極速數學賽車', '左中右三車道狂飆，衝過正確答案！'),

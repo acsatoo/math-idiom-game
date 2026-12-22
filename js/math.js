@@ -2613,7 +2613,7 @@
       $stage,
       $controls,
       el('div', { class: 'ninja-tip' }, '🎯 拖曳畫面移動瞄準，在畫面上「連點兩下」或按下方「🔫 開火！」即可射擊！')
-    ], { title: `${App.levelTitle()}｜算式射擊大作戰` });
+    ], { title: `${App.levelTitle()}｜算式海賊王` });
 
     App.onCleanup(() => {
       cancelAnimationFrame(rafId);
