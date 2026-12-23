@@ -1315,7 +1315,7 @@
             $feverIn)
         ),
         el('h3', { class: 'admin-h3', style: 'margin-top:18px' }, '🃏 各字卡出現權重（0 ＝ 不出現，數值越大越容易抽中）'),
-        el('div', { style: 'font-size:0.86rem;font-weight:700;color:#475569;margin-bottom:4px' },
+        el('div', { style: 'font-size:0.86rem;font-weight:700;color:#b9c6e8;margin-bottom:4px' },
           '下方百分比為「抽中字卡時，出現該張字卡的機率」。預設每張皆為 10（均等）。'),
         $cardWeightGrid,
         el('div', { style: 'margin-top:8px' },
@@ -1575,7 +1575,7 @@
 
       return el('div', { class: 'admin-card' },
         el('h3', { class: 'admin-h3' }, '🔊 各單元語音速度設定（0.40× 最慢 ～ 1.50× 最快）'),
-        el('div', { style: 'font-size:0.88rem;font-weight:700;color:#475569;margin-bottom:10px' },
+        el('div', { style: 'font-size:0.88rem;font-weight:700;color:#b9c6e8;margin-bottom:10px' },
           '拉動滑桿後可先按「試聽」確認速度，最後記得點下方「儲存語速設定」同步至雲端。'),
         el('div', { style: 'display:flex;flex-direction:column;gap:8px' }, ...rows),
         el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
@@ -1700,7 +1700,7 @@
           }, `💾 儲存 ${p} 的圖鑑設定`)
         ),
         $filters,
-        el('div', { style: 'font-size:0.84rem;font-weight:700;color:#475569;margin-bottom:6px' },
+        el('div', { style: 'font-size:0.84rem;font-weight:700;color:#b9c6e8;margin-bottom:6px' },
           '點擊任一怪獸即可切換「已解鎖 ✅／未解鎖 🔒」，最後記得按「儲存」同步雲端。'),
         $grid
       );

@@ -1,4 +1,4 @@
-/* 3D 角色套裝系統（v202，v203 套裝圖 rembg 去背透明化）
+/* 3D 角色套裝系統（v202，v203 去背透明化，v211 武器主題化）
    - 每位玩家 6 套整套造型（同一人換造型，AI 生成 3D 圖，base64 內嵌於 js/suits-data.js（push-files 只支援 UTF-8、二進位推不上去））。
    - 商店只賣套裝，不再賣單品；舊單品（v197-v201）已買者由 Rewards 一次性全額退幣遷移，
      LEGACY_PRICES 保留舊價格表供退幣計算（與後端 google-apps-script.gs 同步）。

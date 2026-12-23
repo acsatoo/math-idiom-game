@@ -6010,3 +6010,62 @@ button:focus-visible{outline:3px solid var(--ad-blue);outline-offset:2px}
 .logic-square.is-white{background:#eef2ff!important}
 .dex-card.unlocked,.bag-item.owned.r-legend,.admin-dex-item.on{
   background:linear-gradient(180deg,rgba(90,70,20,.55),rgba(40,32,14,.7))!important;color:#fff3d6!important}
+
+/* ---- v209 緊急修正：深色字殘留全站高對比（容器已深色化、子文字跟上） ---- */
+:root{--muted:#aebfe6}
+html,body{color:#f4f7ff}
+/* 英文情境對話（截圖 Shadow says 黑字） */
+.dlg-prompt{color:#f4f7ff!important}
+.dlg-speaker-name{color:#8fd3f7!important}
+/* 題目/對話/說明類深色字 */
+.hp-label,.snake-q-expr,.frog-listen-title,.shin-q-text,.clock-prompt,.tw-prompt,
+.mw-sentence,.review-ans,.reading-sentence,.rp-title,.rp-text,.ps-role,.rp-role,
+.geom-title,.color-target-name,.color-tile-label,.tw-ref-title,.dex-sum-title,
+.dex-modal-title,.dex-card-name,.rest-lock-title,.shop-money,.scale-weight,
+.whack-prompt-val,.hub-banner-title,.voucher-name,.prize-name,.char-cnt,
+.gacha-reveal-name,.cap-hint,.admin-h3,.admin-player-name,.amc-ch,
+.logic-teach-ch-title,.logic-teach-bar-val,.logic-teach-group-num,
+.colmath-cell.is-bracket,.phonics-tile,.reward-card.jackpot .reward-prize,
+.wheel-cell .wc-main,.test-diff-title,.rhythm-drum-label{color:#f4f7ff!important}
+.rp-title-en,.rp-name{color:#8fd3f7!important}
+/* 次要說明（原灰/棕深色）改淺藍灰，仍與主文字分層 */
+.shop-meta,.color-target-cap,.mix-op,.typo-hint,.typo-review-note,.tw-ref-legend,
+.dex-next-hint,.dex-partner-desc,.dex-skill-desc,.rest-lock-desc,.dq-hint,
+.gacha-rates,.gacha-reveal-desc,.bag-short,.shop-tray-title,.shop-tray-empty,
+.shop-tray-sum,.admin-sub,.admin-field,.geom-sel-bar,.ninja-tip,.ws-tip,
+.wheel-cell .wc-sub,.tangram-tray-label,.rhythm-drum-hint,.sudoku-rule,
+.colmath-cell.is-place,.phonics-plus,.rp-prompt,.logic-teach-sub,
+.shop-wallet-label{color:#b9c6e8!important}
+/* 原白底按鈕/卡片未被 v208 涵蓋者：深色玻璃＋白字 */
+.mw-opt-btn,.shin-opt-btn,.rp-opt,.scale-opt-btn,.bag-item,.daily-quest-card,
+.dex-partner-bar,.dex-modal-desc,.tw-ref-tip,.rest-tip-item,.logic-teach-text,
+.island-rescued-block,.gacha-pity,.mole-sign{
+  background:linear-gradient(180deg,rgba(30,42,98,.94),rgba(15,22,54,.96))!important;
+  color:#f4f7ff!important;border:1px solid var(--ad-line)!important}
+.dq-prog{background:rgba(255,255,255,.14)!important;color:#dbe7ff!important}
+/* 答錯狀態：深紅玻璃＋淺紅字（原淺粉底深紅字在深色覆寫下看不清） */
+.dlg-opt-btn.wrong,.shin-opt-btn.wrong,.rp-opt.wrong,.scale-opt-btn.wrong,
+.typo-char.wrong-tap,.shin-say.bad{
+  background:linear-gradient(180deg,rgba(150,52,64,.95),rgba(96,30,44,.96))!important;
+  color:#ffecec!important;border-color:#f2a0a0!important}
+/* 數獨給定數字：與可填格區分且高對比 */
+.sudoku-cell.is-given{background:rgba(159,216,245,.22)!important;color:#fff!important}
+
+/* ---- v210 緊急修正：首頁人物名字被裁掉 ----
+   原因：3D 套裝圖高 = 寬×0.68×2 = 1.36W，但輪播高度只給 1.02W+124px，
+   名牌落在 overflow:hidden 之外被裁。加高輪播並讓名字常駐顯示。 */
+.player-carousel-wrap{height:calc(min(62vw,300px)*1.36 + 84px)}
+.player-slide-label{opacity:.72;visibility:visible;transform:none}
+.player-slide.is-center .player-slide-label{opacity:1}
+.player-slide-name{color:#fff!important}
+
+/* v211 關卡選單 3D 圖示 */
+.game-icon-3d { object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+
+/* ---------- v211 54088／administrator 3D 圖 ---------- */
+.player-slide-art .home-extra-gear { width: 94%; aspect-ratio: 1 / 1; margin-top: 18%; }
+.player-slide.is-center .home-extra-gear img { animation: gearSpin3d 14s linear infinite; }
+@keyframes gearSpin3d { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .player-slide.is-center .home-extra-gear img { animation: none; }
+}

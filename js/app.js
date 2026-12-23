@@ -2014,6 +2014,13 @@
     </svg>`;
   }
 
+
+  // 54088／administrator 3D 圖（v211：rembg 去背透明圖，取代 SVG）
+  function homeExtraImg(key, cls) {
+    const b64 = (window.HOME_EXTRA_IMAGE_DATA || {})[key] || '';
+    return `<span class="suit-figure home-extra-figure ${cls || ''}" aria-hidden="true"><img class="suit-img" src="data:image/webp;base64,${b64}" alt="" draggable="false"></span>`;
+  }
+
   let playerCarouselIndex = 0; // 記住選中的人物（回首頁不跳回第一位）
   function buildPlayerCarousel(entries) {
     const N = entries.length;
@@ -2211,10 +2218,10 @@
         aria: "Vic", art: homeAvatarSvg('Vic', 'Card'),
         onEnter: () => { state.testMode = false; showLevel('g3'); } },
       { id: 'test54088', cls: 'c-green', name: '54088', speakName: '五四零八八', accent: '#d9b380',
-        aria: '54088 測試模式', art: dadHomeSvg('Card'),
+        aria: '54088 測試模式', art: homeExtraImg('dad54088','home-extra-dad'),
         onEnter: () => { state.testMode = true; showLevel('g3'); } },
       { id: 'admin', cls: 'c-purple', name: "administrator", speakName: 'administrator', speakLang: 'en', accent: '#e8c476',
-        aria: "administrator 管理員登入", art: gearHomeSvg('Card'),
+        aria: "administrator 管理員登入", art: homeExtraImg('gearAdmin','home-extra-gear'),
         onEnter: promptAdminLogin }
     ]);
 
@@ -3710,6 +3717,9 @@
   // 依 key 取圖（英文變體 key 退回基礎 key；無專屬圖用島主題佔位圖）
   function gameArt(key, islandId, game) {
     const baseKey = String(key || '').replace(/\d+$/, '');
+    const iconData = (typeof window !== 'undefined' && window.GAME_ICON_DATA) || {};
+    const b64 = iconData[key] || iconData[baseKey];
+    if (b64) return `<img class="game-slide-art game-icon-3d" src="data:image/webp;base64,${b64}" alt="" aria-hidden="true" draggable="false">`;
     const fn = GAME_ART[key] || GAME_ART[baseKey];
     return fn ? fn() : placeholderGameArt(islandId, game || { key });
   }
@@ -4181,9 +4191,9 @@
         $results.appendChild(el('div', { class: 'reward-card jackpot' },
           el('div', { class: 'reward-badge' }, `🃏 ${prefix}獲得大獎字卡！`),
           el('div', { class: 'chest-reveal-tile' }, drop.ch),
-          el('div', { style: 'font-size:1.1rem;font-weight:900;color:#1b2230;margin:4px 0' },
+          el('div', { style: 'font-size:1.1rem;font-weight:900;color:#f4f7ff;margin:4px 0' },
             `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
-          el('div', { style: 'font-size:0.9rem;font-weight:800;color:#6e3b00' },
+          el('div', { style: 'font-size:0.9rem;font-weight:800;color:#f6d488' },
             `可用於融合：${prizeList}`)
         ));
       } else if (drop.type === 'coin') {
@@ -4335,7 +4345,7 @@
           }, '🔊') : null
         ),
         el('div', { class: 'dex-unlock-prog' },
-          el('div', { style: 'font-size:0.86rem;font-weight:900;color:#1b2230;margin-bottom:4px' },
+          el('div', { style: 'font-size:0.86rem;font-weight:900;color:#f4f7ff;margin-bottom:4px' },
             res.milestoneReached
               ? `🎁 已達 ${ds.unlockedCount} 隻！可至圖鑑領取免費轉盤！`
               : `📖 圖鑑進度：${ds.unlockedCount} / ${ds.total} 隻（再 ${ds.toNext} 隻送免費抽獎！）`),
@@ -4506,7 +4516,7 @@
       ? el('div', { class: 'island-rescued-block' },
           el('div', { style: 'font-size:2.2rem;margin-bottom:6px' }, '🏝️✅'),
           el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, '此島今日已拯救完成！'),
-          el('div', { style: 'font-size:0.9rem;color:#475569;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
+          el('div', { style: 'font-size:0.9rem;color:#b9c6e8;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
           ticketCount > 0 ? el('button', {
             class: 'action-btn c-orange',
             style: 'margin-bottom:8px;width:100%',
