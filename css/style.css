@@ -5541,3 +5541,213 @@ rt, rt.zy-rt {
 }
 .game-carousel-wrap, .island-carousel-wrap, .game-slide, .island-slide,
 .menu-slide-stage, .game-slide-label, .island-slide-label { background: none; }
+
+/* ---------- 👗 造型商店第 1 步：分層人偶動作（js/outfit.js） ----------
+   沿用 act-* 機制：只在輪播中間選中人物播放。特效跟武器種類走：
+   槍＝act-ollie-muzzle/shell＋後座（act-ollie-body/act-recoil）、
+   劍/棒/魔法棒＝act-weapon-swing 揮砍（珊珊魔法棒沿用 act-shan-wand）、
+   弓＝act-weapon-bow 拉弓、魔法粒子＝act-shan-particle、裙襬＝act-shan-skirt。 */
+.player-slide.is-center .act-recoil { animation: ollieRecoil .62s ease-in-out infinite; }
+.player-slide.is-center .act-body-bob { animation: playerBob 1.6s ease-in-out infinite alternate; }
+.player-slide.is-center .act-weapon-swing {
+  transform-origin: 152px 84px;
+  animation: weaponSwing 1.15s ease-in-out infinite alternate;
+}
+@keyframes weaponSwing {
+  from { transform: rotate(-16deg); }
+  55% { transform: rotate(14deg); }
+  to { transform: rotate(4deg); }
+}
+.player-slide.is-center .act-weapon-bow {
+  transform-origin: 146px 130px;
+  animation: weaponBow 1.4s ease-in-out infinite alternate;
+}
+@keyframes weaponBow {
+  from { transform: translateX(0) rotate(0deg); }
+  to { transform: translateX(-3px) rotate(-2.5deg); }
+}
+/* 分層人偶魔法棒握點改為 (152,84)（舊 shanHomeSvg 為 144,134，僅 fallback 用） */
+.player-slide.is-center .act-shan-wand { transform-origin: 152px 84px; }
+/* 戰鬥舞台英雄改 200x240 人偶：容器改直式，維持原本視覺高度 */
+.fighter.hero { width: 82px; height: 98px; }
+@media (max-width: 520px) {
+  .fighter.hero { width: 60px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-slide.is-center .act-recoil,
+  .player-slide.is-center .act-body-bob,
+  .player-slide.is-center .act-weapon-swing,
+  .player-slide.is-center .act-weapon-bow { animation: none !important; }
+}
+
+/* ---------- 📜 v196 今日冒險任務：頂部 BAR 獨立按鈕／頁面（手遊風、無底色） ---------- */
+#btn-quest { background: #0f766e; }
+#btn-quest.quest-ready { animation: pulseBtn 1.2s ease-in-out infinite; }
+.quest-backdrop {
+  z-index: 60;
+  background: radial-gradient(ellipse at 50% 38%, rgba(125,184,232,.16), rgba(8,14,34,.72) 62%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.quest-modal-box {
+  background: none; border: none; box-shadow: none; border-radius: 0;
+  width: min(680px, 100%); max-height: 90vh; overflow-y: auto;
+  padding: 8px 4px; color: #fff;
+}
+.quest-page-card {
+  margin: 0; padding: 10px 6px;
+  background: none; border: none; box-shadow: none; border-radius: 0;
+  color: #fff; text-align: left;
+}
+.quest-page-card .dq-head { gap: 10px; }
+.quest-page-card .dq-title {
+  font-size: 1.45rem; color: #fff;
+  text-shadow: 0 2px 10px rgba(10,18,40,.75), 0 0 22px rgba(140,180,240,.35);
+}
+.quest-page-card .dq-badge {
+  margin-left: auto; background: none; color: #a8dcc0;
+  border: 1.5px solid rgba(168,220,192,.55);
+  text-shadow: 0 1px 5px rgba(10,18,40,.7);
+}
+.quest-close-btn {
+  width: 42px; height: 42px; flex: none; border-radius: 999px;
+  background: none; border: 2px solid rgba(255,255,255,.45); color: #eaf2fd;
+  font-size: 1.05rem; font-weight: 900; line-height: 1;
+  text-shadow: 0 1px 4px rgba(10,18,40,.65);
+}
+.quest-close-btn:active { transform: translateY(2px); }
+.quest-page-card .dq-list { gap: 0; }
+.quest-page-card .dq-item {
+  background: none; border: none; border-bottom: 1px solid rgba(255,255,255,.16);
+  border-radius: 0; padding: 15px 4px; color: #f4f8ff;
+  font-size: 1rem; text-shadow: 0 1px 5px rgba(10,18,40,.7);
+}
+.quest-page-card .dq-item:last-child { border-bottom: none; }
+.quest-page-card .dq-item.done { background: none; color: #a8dcc0; }
+.quest-page-card .dq-prog {
+  background: none; color: #c9d9f2; border: 1.5px solid rgba(201,217,242,.4);
+}
+.quest-page-card .dq-item.done .dq-prog {
+  background: none; color: #a8dcc0; border-color: rgba(168,220,192,.55);
+}
+.quest-page-card .dq-go {
+  background: none; color: #eaf2fd; border: 2px solid rgba(255,255,255,.5);
+  padding: 7px 16px; font-size: .88rem;
+  text-shadow: 0 1px 4px rgba(10,18,40,.65);
+}
+.quest-page-card .dq-go:active { transform: translateY(2px); }
+.quest-page-card .dq-hint { color: #fde9b8; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
+.quest-page-card .dq-claimed { color: #a8dcc0; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
+@media (max-width: 640px) {
+  .quest-word { display: none; }
+  #btn-quest { padding: 0 8px; }
+  .quest-page-card .dq-title { font-size: 1.25rem; }
+  .quest-page-card .dq-item { font-size: .94rem; padding: 13px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btn-quest.quest-ready { animation: none; }
+}
+
+/* ---------- 🛍️ v197 造型商店：頂部 BAR 按鈕／商店 modal（手遊風、無底色） ---------- */
+#btn-shop {
+  background: none; color: #fbcfe8;
+  border: 2.5px solid rgba(249,168,212,.65); box-shadow: none;
+  text-shadow: 0 1px 5px rgba(10,18,40,.7);
+}
+#btn-shop:active { transform: translateY(2px); box-shadow: none; }
+.outfit-shop-backdrop {
+  z-index: 60;
+  background: radial-gradient(ellipse at 50% 34%, rgba(249,168,212,.18), rgba(8,14,34,.76) 64%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.outfit-shop-modal-box {
+  background: none; border: none; box-shadow: none; border-radius: 0;
+  width: min(920px, 100%); max-height: 92vh; overflow-y: auto;
+  padding: 8px 4px; color: #fff;
+}
+.outfit-shop-card { text-align: left; }
+.outfit-shop-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.outfit-shop-title {
+  font-size: 1.5rem; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 10px rgba(10,18,40,.75), 0 0 22px rgba(249,168,212,.35);
+}
+.outfit-shop-sub { margin-top: 4px; color: #fde7f3; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
+.outfit-shop-coins {
+  margin-left: auto; flex: none; padding: 7px 12px; border-radius: 999px;
+  border: 1.5px solid rgba(253,224,71,.55); color: #fde68a; font-weight: 900;
+  text-shadow: 0 1px 5px rgba(10,18,40,.7);
+}
+.outfit-shop-body { display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: start; }
+.outfit-shop-preview { text-align: center; }
+.outfit-shop-avatar {
+  height: 300px; display: flex; align-items: flex-end; justify-content: center;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.35));
+}
+.outfit-shop-avatar svg { height: 100%; max-width: 100%; }
+.outfit-shop-selected { min-height: 48px; display: flex; flex-direction: column; gap: 2px; color: #f4f8ff; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
+.outfit-shop-selected span { color: #c9d9f2; font-size: .9rem; }
+.outfit-shop-action { width: 100%; margin-top: 8px; }
+.outfit-shop-default {
+  margin-top: 9px; background: none; color: #eaf2fd; font-weight: 800;
+  border-bottom: 2px solid rgba(255,255,255,.45); padding: 2px 4px;
+}
+.outfit-shop-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.outfit-shop-tab {
+  padding: 8px 13px; border-radius: 999px; background: none; color: #dbe7fa;
+  border: 2px solid rgba(219,231,250,.35); font-weight: 900;
+}
+.outfit-shop-tab.on { color: #fff; border-color: rgba(249,168,212,.9); box-shadow: 0 0 16px rgba(249,168,212,.28); }
+.outfit-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+.outfit-shop-item {
+  min-height: 168px; padding: 8px 6px 10px; background: none; color: #fff;
+  border: 2px solid rgba(219,231,250,.22); border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.outfit-shop-item.rarity-rare { border-color: rgba(125,184,232,.55); }
+.outfit-shop-item.rarity-legend { border-color: rgba(253,224,71,.75); box-shadow: 0 0 16px rgba(253,224,71,.16); }
+.outfit-shop-item.selected { border-color: #f9a8d4; box-shadow: 0 0 18px rgba(249,168,212,.35); }
+.outfit-shop-item.wearing { background: rgba(168,220,192,.08); }
+.outfit-shop-item-art { width: 112px; height: 104px; display: flex; align-items: center; justify-content: center; }
+.outfit-shop-item-art svg { width: 100%; height: 100%; }
+.outfit-shop-item-name { font-weight: 900; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
+.outfit-shop-item-meta { color: #c9d9f2; font-size: .86rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .outfit-shop-body { grid-template-columns: 1fr; gap: 8px; }
+  .outfit-shop-avatar { height: 220px; }
+  .outfit-shop-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
+  .outfit-shop-title { font-size: 1.25rem; }
+}
+@media (max-width: 640px) {
+  .shop-word { display: none; }
+  #btn-shop { padding: 0 8px; }
+}
+
+/* 商店朗讀鈕／稀有度標籤／金幣不足（Ollie 友善：按鈕大、好點） */
+.outfit-shop-grid .opt-speak-wrap { display: flex; }
+.outfit-shop-grid .opt-speak-wrap > .has-opt-speak { padding-right: 6px; }
+.outfit-shop-grid .opt-speak-btn {
+  width: 46px; height: 46px; right: 4px; top: 4px; border-radius: 999px;
+  background: none; border: 2px solid rgba(253,224,71,.6); box-shadow: none; font-size: 1.15rem;
+}
+.outfit-shop-selected-name {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  justify-content: center; min-height: 46px; padding-right: 52px; font-size: 1.15rem;
+}
+.outfit-shop-selected-name .opt-speak-btn {
+  width: 44px; height: 44px; right: 0; top: 50%; transform: translateY(-50%);
+  border-radius: 999px; background: none; border: 2px solid rgba(253,224,71,.6);
+  box-shadow: none; font-size: 1.1rem;
+}
+.outfit-shop-rarity {
+  align-self: flex-start; padding: 2px 10px; border-radius: 999px;
+  font-size: .8rem; font-weight: 900; color: #dbe7fa;
+  border: 1.5px solid rgba(219,231,250,.4); text-shadow: 0 1px 4px rgba(10,18,40,.7);
+}
+.outfit-shop-rarity.rarity-rare { color: #bae6fd; border-color: rgba(125,184,232,.7); }
+.outfit-shop-rarity.rarity-legend { color: #fde68a; border-color: rgba(253,224,71,.8); }
+.outfit-shop-short { color: #fca5a5 !important; font-weight: 900; }
+.outfit-shop-action.cant-afford { filter: saturate(.45) brightness(.85); }
+.outfit-shop-tab { min-height: 52px; padding: 10px 16px; font-size: 1.02rem; }
+.outfit-shop-action { min-height: 56px; font-size: 1.08rem; }
+.outfit-shop-default { min-height: 44px; }

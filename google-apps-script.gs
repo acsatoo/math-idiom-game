@@ -15,6 +15,10 @@
  * 安全模型：SYNC_TOKEN 會出現在公開前端，只能擋隨機掃描／誤觸，不能擋看過原始碼的人；
  * 真正的後台保護是 ADMIN_PASSWORD 只存在 Script Properties，驗證成功後發 30 分鐘簽章 session，
  * 後台設定與管理員調整資產的寫入都必須帶有效 session。正常存檔另有欄位清洗、增幅截斷與單調合併。
+ *
+ * 【造型商店】_outfit（owned/equipped）的清洗與購買扣款驗證在本檔，網站上線前必須先依上方
+ * 「重新部署且保持網址不變」步驟貼上新版並部署新版本；未重部署時舊後端會丟棄 _outfit，
+ * 前端本機造型仍保留（mergeProtectedMeta 合併），但雲端不存造型、換裝置不同步。
  */
 
 const SHEET_PLAYERS = 'Players';
@@ -28,7 +32,9 @@ const MAX_BODY_CHARS = 200000;
 // 因此離線累積的合法進度能分批追上雲端，不會因一次增幅太大而永遠同步失敗。
 const LIMITS = {
   coinsUp: 300,        // 轉盤／寶箱單次最多 30，300 已涵蓋多次獎勵與獎狀兌換
-  coinsDown: 500,      // 買卡預設 100、扭蛋 30；500 涵蓋調高售價後的正常消費
+  coinsDown: 500,      // 買卡預設 100、扭蛋 30；500 涵蓋調高售價後的正常消費。
+                       // 造型購買另加「本次新造型總價」的扣款額度（見 mergeState_），
+                       // 傳說造型 3000 才能與 owned 在同一次寫入原子扣款，不必分批補送。
   certsUp: 10,
   certsDown: 20,
   cardEachDelta: 10,
@@ -36,7 +42,39 @@ const LIMITS = {
   voucherNew: 10,
   voucherRemoved: 10,
   dexEachUp: 20,
-  itemEachDelta: 20
+  itemEachDelta: 20,
+  outfitNew: 3         // 造型 owned 單次最多新增 3 件，超過截斷並回 clamped，前端自動補送分批追上
+};
+
+// 造型商店白名單＋價格（與 js/outfit.js CATALOG 一致：男生/女生 × 6 類 × 7 件＝84 件）。
+// 後端用它清洗 _outfit（珊珊只能 g-、Ollie/Vic 只能 b-），也用價格做購買扣款驗證；
+// 改目錄價格/新增商品時，這裡必須同步更新並重新部署，否則新商品會被後端丟棄。
+const OUTFIT_CATS = ['top', 'pants', 'shoes', 'hair', 'eyes', 'weapon'];
+const OUTFIT_PRICES = {
+  // boy-top
+  'b-top-flame-tee': 150, 'b-top-ocean-hoodie': 220, 'b-top-soccer-jersey': 180, 'b-top-dino-jacket': 300, 'b-top-ninja-suit': 650, 'b-top-knight-armor': 900, 'b-top-dragon-robe': 2600,
+  // boy-pants
+  'b-pants-denim': 120, 'b-pants-check-shorts': 140, 'b-pants-sport': 160, 'b-pants-cargo': 200, 'b-pants-ninja': 550, 'b-pants-knight': 850, 'b-pants-dragon-gold': 2200,
+  // boy-shoes
+  'b-shoes-canvas': 100, 'b-shoes-runner': 180, 'b-shoes-skate': 220, 'b-shoes-hiking': 280, 'b-shoes-ninja-tabi': 600, 'b-shoes-jet': 800, 'b-shoes-gold-boots': 2400,
+  // boy-hair
+  'b-hair-spiky': 150, 'b-hair-cap': 180, 'b-hair-curly': 200, 'b-hair-mohawk': 280, 'b-hair-silver': 700, 'b-hair-flame': 900, 'b-hair-super-gold': 2800,
+  // boy-eyes
+  'b-eyes-round': 120, 'b-eyes-shades': 200, 'b-eyes-goggles': 260, 'b-eyes-star': 300, 'b-eyes-pirate': 550, 'b-eyes-tech-visor': 750, 'b-eyes-dragon-gold': 2500,
+  // boy-weapon
+  'b-weapon-wood-sword': 150, 'b-weapon-bat': 180, 'b-weapon-water-gun': 200, 'b-weapon-bow': 300, 'b-weapon-laser-gun': 850, 'b-weapon-flame-sword': 950, 'b-weapon-holy-sword': 3000,
+  // girl-top
+  'g-top-floral-blouse': 150, 'g-top-pink-dress': 200, 'g-top-sailor': 280, 'g-top-ballet-tutu': 300, 'g-top-ice-gown': 900, 'g-top-mermaid-gown': 1000, 'g-top-star-queen': 3000,
+  // girl-pants
+  'g-pants-denim-shorts': 120, 'g-pants-pink-pants': 160, 'g-pants-plaid-skirt': 220, 'g-pants-rainbow-skirt': 280, 'g-pants-ice-skirt': 700, 'g-pants-mermaid-tail': 950, 'g-pants-star-tutu': 2300,
+  // girl-shoes
+  'g-shoes-canvas': 100, 'g-shoes-sandals': 140, 'g-shoes-mary-jane': 180, 'g-shoes-ballet': 220, 'g-shoes-ice-boots': 750, 'g-shoes-crystal': 900, 'g-shoes-star': 2400,
+  // girl-hair
+  'g-hair-bow-band': 150, 'g-hair-bun': 180, 'g-hair-twin-tails': 200, 'g-hair-long-curls': 280, 'g-hair-ice-braid': 800, 'g-hair-rainbow': 950, 'g-hair-star-queen': 2700,
+  // girl-eyes
+  'g-eyes-round': 120, 'g-eyes-heart': 180, 'g-eyes-flower': 240, 'g-eyes-butterfly': 300, 'g-eyes-star-shades': 600, 'g-eyes-gem': 700, 'g-eyes-queen-diamond': 2600,
+  // girl-weapon
+  'g-weapon-bubble-gun': 180, 'g-weapon-heart-wand': 200, 'g-weapon-flower-staff': 280, 'g-weapon-bow': 300, 'g-weapon-rainbow-wand': 850, 'g-weapon-ice-wand': 900, 'g-weapon-queen-staff': 3000
 };
 
 function prop_(name) {
@@ -221,7 +259,37 @@ function cleanPlayLog_(raw) {
   return out;
 }
 
-function cleanShopBought_(raw, isConfig) {
+// 清洗造型 _outfit：owned 必須在 84 件白名單內、符合玩家性別庫（珊珊 g-、Ollie/Vic b-）、
+// 去重、上限 200；equipped 每類必須是 owned 內的白名單 id 且分類相符（id 中段判斷），
+// 否則回預設 null（不能沒買就裝備）；updatedAt 不超過未來 5 分鐘。
+// raw 不是物件或玩家不存造型（__CONFIG__/未知）回 null，合併時視為「沒有造型資料」保留雲端既有造型。
+function cleanOutfit_(raw, player) {
+  if (!isPlainObject_(raw)) return null;
+  const prefix = player === '珊珊' ? 'g-' : (player === 'Ollie' || player === 'Vic') ? 'b-' : null;
+  if (!prefix) return null;
+  const owned = [];
+  const seen = {};
+  (Array.isArray(raw.owned) ? raw.owned : []).forEach(id => {
+    if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(OUTFIT_PRICES, id) &&
+        id.indexOf(prefix) === 0 && !seen[id] && owned.length < 200) {
+      seen[id] = true;
+      owned.push(id);
+    }
+  });
+  const equipped = {};
+  const eq = isPlainObject_(raw.equipped) ? raw.equipped : {};
+  OUTFIT_CATS.forEach(cat => {
+    const id = eq[cat];
+    equipped[cat] = (typeof id === 'string' && seen[id] && id.split('-')[1] === cat) ? id : null;
+  });
+  return {
+    owned: owned,
+    equipped: equipped,
+    updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
+  };
+}
+
+function cleanShopBought_(raw, isConfig, player) {
   const out = {};
   if (!isPlainObject_(raw)) return out;
   Object.keys(raw).slice(0, 80).forEach(k => {
@@ -238,6 +306,8 @@ function cleanShopBought_(raw, isConfig) {
   if (raw._gachaPity !== undefined) out._gachaPity = clampInt_(raw._gachaPity, 0, 5);
   if (raw._itemsUpdatedAt !== undefined) out._itemsUpdatedAt = clampInt_(raw._itemsUpdatedAt, 0, Date.now() + 5 * 60 * 1000);
   if (raw._playLog !== undefined) out._playLog = cleanPlayLog_(raw._playLog);
+  const outfit = cleanOutfit_(raw._outfit, player);
+  if (outfit) out._outfit = outfit;
   if (isConfig && isPlainObject_(raw._adminCfg)) out._adminCfg = cleanAdminConfig_(raw._adminCfg);
   return out;
 }
@@ -280,14 +350,14 @@ function cleanAdminConfig_(raw) {
   };
 }
 
-function cleanState_(raw, isConfig) {
+function cleanState_(raw, isConfig, player) {
   const s = isPlainObject_(raw) ? raw : {};
   return {
     coins: clampInt_(s.coins, 0, 999999),
     certs: clampInt_(s.certs, 0, 9999),
     cards: cleanCards_(s.cards),
     vouchers: cleanVouchers_(s.vouchers),
-    shopBought: cleanShopBought_(s.shopBought, isConfig),
+    shopBought: cleanShopBought_(s.shopBought, isConfig, player),
     updatedAt: cleanText_(s.updatedAt, 40)
   };
 }
@@ -303,7 +373,75 @@ function mergeState_(incoming, existing, opts) {
     return { state: incoming, clamped: clamped };
   }
   const out = JSON.parse(JSON.stringify(incoming));
-  out.coins = clampDelta_(incoming.coins, existing.coins, LIMITS.coinsDown, LIMITS.coinsUp, 'coins', clamped);
+  const inSb = incoming.shopBought || {};
+  const exSb = existing.shopBought || {};
+
+  /* 造型 _outfit 合併（先算，因為金幣扣款額度與它綁定）：
+     - owned 取聯集（已買永不遺失），但單次新增上限 outfitNew 件，超過截斷＋clamped，
+       前端收到 clamped 會自動補送，本機快照分批追上，不會被截斷擋死。
+     - 購買力 gate：本次接受的新造型總價不得超過「雲端現有金幣＋coinsUp」，
+       超過的件延後（clamped）；偽造請求不能在沒存夠錢時白拿傳說造型，
+       合法離線先賺後買的小額落差（≤300）仍可通過。
+     - equipped 依 updatedAt 較新者為準（同時間且 >0 取 incoming；incoming 無造型或
+       updatedAt=0 的舊裝置不覆蓋雲端裝備）；被截斷延後的新件若被裝備，退回雲端原裝備。 */
+  const exOutfit = cleanOutfit_(exSb._outfit, opts.player);
+  const inOutfit = cleanOutfit_(inSb._outfit, opts.player);
+  let outfitMerged = exOutfit; // incoming 沒有造型資料（舊版前端）：保留雲端造型，不洗掉
+  let outfitRequired = 0;       // 本次接受的新造型總價
+  if (inOutfit) {
+    const ownedOut = exOutfit ? exOutfit.owned.slice() : [];
+    const ownedSet = {};
+    ownedOut.forEach(id => { ownedSet[id] = true; });
+    let newCount = 0;
+    inOutfit.owned.forEach(id => {
+      if (ownedSet[id]) return;
+      const price = OUTFIT_PRICES[id];
+      if (newCount >= LIMITS.outfitNew || outfitRequired + price > existing.coins + LIMITS.coinsUp) {
+        if (clamped.indexOf('outfit.owned') < 0) clamped.push('outfit.owned');
+        return;
+      }
+      ownedSet[id] = true;
+      ownedOut.push(id);
+      newCount++;
+      outfitRequired += price;
+    });
+    const exTs = exOutfit ? exOutfit.updatedAt : 0;
+    const useIncomingEq = inOutfit.updatedAt > exTs ||
+      (inOutfit.updatedAt === exTs && inOutfit.updatedAt > 0);
+    const eqSrc = useIncomingEq ? inOutfit.equipped : (exOutfit ? exOutfit.equipped : {});
+    const eqFallback = exOutfit ? exOutfit.equipped : {};
+    const equipped = {};
+    OUTFIT_CATS.forEach(cat => {
+      let id = eqSrc[cat] || null;
+      if (id && !ownedSet[id]) id = eqFallback[cat] || null;
+      if (id && !ownedSet[id]) id = null;
+      equipped[cat] = id;
+    });
+    outfitMerged = {
+      owned: ownedOut,
+      equipped: equipped,
+      updatedAt: Math.max(exTs, inOutfit.updatedAt)
+    };
+  }
+
+  /* 金幣：一般增減幅 clamp；本次有新造型時，扣款額度放寬為 coinsDown＋新造型總價，
+     讓傳說 3000 的扣款與 owned 在同一次寫入完成（原子），避免「owned 先到、金幣分批扣」
+     期間關閉/重開 App 後 syncFromSheet 把未扣完的金幣拉回來變成折扣價。
+     放寬只綁定本次實際授予的造型總價：偽造請求想藉此一次扣光金幣，必須同時取得等值造型
+     且通過購買力 gate，扣自己金幣本身不是獲利作弊。
+     另加強制扣款上限 chargeCap：授予新造型後雲端金幣不得高於
+     「原金幣－總價＋coinsUp」（coinsUp 容許離線先賺後買的未同步收入），
+     偽造「加造型不扣錢」的快照會被直接扣到該上限；合法快照若因離線收入 >300 被壓低，
+     clamped 含 coins，前端補送會分批把金幣追回本機值。 */
+  out.coins = clampDelta_(incoming.coins, existing.coins,
+    LIMITS.coinsDown + outfitRequired, LIMITS.coinsUp, 'coins', clamped);
+  if (outfitRequired > 0) {
+    const chargeCap = existing.coins - outfitRequired + LIMITS.coinsUp;
+    if (out.coins > chargeCap) {
+      out.coins = Math.max(0, chargeCap);
+      if (clamped.indexOf('coins') < 0) clamped.push('coins');
+    }
+  }
   out.certs = clampDelta_(incoming.certs, existing.certs, LIMITS.certsDown, LIMITS.certsUp, 'certs', clamped);
 
   // 字卡：每張與總量雙重截斷
@@ -354,9 +492,8 @@ function mergeState_(incoming, existing, opts) {
   out.vouchers = kept.slice(0, 100);
 
   // 保護性 meta：單調合併，舊快照／偽造請求不能把進度倒退
-  const inSb = incoming.shopBought || {};
-  const exSb = existing.shopBought || {};
   const sb = out.shopBought || {};
+  if (outfitMerged) sb._outfit = outfitMerged; else delete sb._outfit;
   const dex = {};
   const dexKeys = {};
   Object.keys(exSb._dex || {}).forEach(k => { dexKeys[k] = true; });
@@ -469,11 +606,12 @@ function doPost(e) {
     const { pSheet, lSheet } = ensureSheets_();
     const existing = readPlayer_(pSheet, player);
     const isConfig = player === '__CONFIG__';
-    const incoming = cleanState_(body.state, isConfig);
+    const incoming = cleanState_(body.state, isConfig, player);
     const merged = mergeState_(incoming, existing.state, {
       isConfig: isConfig,
       admin: admin,
-      initial: existing.rowIndex < 0
+      initial: existing.rowIndex < 0,
+      player: player
     });
     const state = merged.state;
     const now = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss');

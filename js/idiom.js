@@ -1907,7 +1907,7 @@
     const history = [];
 
     // 注音：Ollie 全注音、珊珊近全注音（zyK＋難字表＋本遊戲補字），
-    // Vic 預設隱藏（body.no-zhuyin），可用右上角注音開關打開。
+    // Vic 不顯示注音（body.no-zhuyin；v195 起無注音開關）。
     const zyMap = Object.assign({},
       (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {},
       (window.MEASURE_DATA && window.MEASURE_DATA.zyHard) || {},

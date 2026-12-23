@@ -3,8 +3,9 @@
   const $app = document.getElementById('app');
   const $home = document.getElementById('btn-home');
   const $title = document.getElementById('top-title');
-  const $zhuyin = document.getElementById('btn-zhuyin');
   const $sound = document.getElementById('btn-sound');
+  const $questBtn = document.getElementById('btn-quest');
+  const $shopBtn = document.getElementById('btn-shop');
   const $dexBtn = document.getElementById('btn-dex');
   const $hubBtn = document.getElementById('btn-hub');
   const $version = document.getElementById('top-version');
@@ -31,7 +32,6 @@
   const state = {
     level: null,          // 'k' | 'g12' | 'g3'
     testMode: false,      // 54088 測試帳號：全遊戲／全難度／不限次數／抽獎不寫入紀錄
-    zhuyinG3: false,      // 三年級是否顯示注音
     sound: true,
     currentGameKey: null,
     currentGameName: ''
@@ -695,7 +695,32 @@
     <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
   </svg>`;
 
+  /* ---------- 👗 造型商店：分層人偶（js/outfit.js） ----------
+     首頁輪播／橫幅三人組／戰鬥舞台共用同一套換裝渲染。
+     outfit 資料由 Rewards.getOutfit(player) 提供（造型商店第 2 步實作）；
+     尚未實作或載入失敗時防禦性退回預設造型／舊圖，不擋遊戲。 */
+  let outfitUidSeq = 0;
+  function outfitSvg(player, uid, opts) {
+    if (!window.Outfit || !Outfit.renderAvatar) return null;
+    let outfit = null;
+    try {
+      if (window.Rewards && Rewards.getOutfit) outfit = Rewards.getOutfit(player);
+    } catch (e) { outfit = null; }
+    try {
+      return Outfit.renderAvatar(player, outfit, String(uid || 'A') + (++outfitUidSeq), opts);
+    } catch (e) { return null; }
+  }
+  function homeAvatarSvg(player, uid) {
+    return outfitSvg(player, uid) ||
+      (player === '珊珊' ? shanHomeSvg(uid) : player === 'Vic' ? vicHomeSvg(uid) : ollieHomeSvg(uid));
+  }
+
   function currentHeroSvg() {
+    // 舞台全換分層人偶（靜態，攻擊/受傷動畫由 .fighter 容器負責）；
+    // 54088 testMode 用目前 level 對應玩家的造型，沒選 level 時用 Ollie 預設。
+    const player = (LEVELS[state.level] && LEVELS[state.level].player) || 'Ollie';
+    const svg = outfitSvg(player, 'Stage', { animated: false });
+    if (svg) return svg;
     if (state.level === 'g3') return VIC_HERO_SVG;
     if (state.level === 'k') return OLLIE_HERO_SVG;
     if (state.level === 'g12') return SHAN_HERO_SVG;
@@ -1369,14 +1394,52 @@
 
   /* ---------- 畫面 ---------- */
   let currentScreen = 'home';
-  // 頂部 BAR 圖鑑／獎勵入口：選好玩家後（level 畫面，含島嶼子頁）顯示，測試模式不顯示
+  let questContext = null; // showLevel 記下目前玩家可玩遊戲，供頂部任務按鈕／任務頁即時重算
+  function getDailyQuestContext() {
+    if (!LEVELS[state.level] || !window.Rewards || !Rewards.getDailyQuests) return null;
+    const isTest = state.testMode === true;
+    if (!questContext || questContext.level !== state.level || questContext.isTest !== isTest) {
+      questContext = {
+        level: state.level,
+        isTest,
+        player: currentPlayer(),
+        flat: buildGameEntries(state.level, isTest).flat
+      };
+    }
+    return Object.assign({}, questContext, {
+      dailyQuests: Rewards.getDailyQuests(questContext.player, questContext.flat)
+    });
+  }
+  // 頂部 BAR 任務／商店／圖鑑／獎勵入口：選好玩家後（level 畫面，含島嶼子頁）顯示；
+  // 圖鑑／獎勵測試模式不顯示，任務與商店保留（54088 可免費試穿／模擬購買，不寫紀錄）
   function updateTopNav() {
     const show = currentScreen === 'level' && !state.testMode && !!LEVELS[state.level];
+    const showQuest = currentScreen === 'level' && !!LEVELS[state.level];
+    if ($questBtn) $questBtn.hidden = !showQuest;
+    if ($shopBtn) $shopBtn.hidden = !showQuest;
     if ($dexBtn) $dexBtn.hidden = !show;
     if ($hubBtn) $hubBtn.hidden = !show;
-    if (!show || !window.Rewards) return;
+    if (!window.Rewards) return;
     const player = currentPlayer();
     try {
+      if ($questBtn && showQuest) {
+        const ctx = getDailyQuestContext();
+        if (ctx) {
+          const dq = ctx.dailyQuests;
+          $questBtn.innerHTML = `📜 <span class="quest-word">任務 </span>${dq.completedCount}/3`;
+          $questBtn.title = dq.claimed
+            ? '今日冒險任務：每日寶箱已領取'
+            : (dq.allDone ? '今日冒險任務：全部完成，點我開每日寶箱！' : `今日冒險任務：已完成 ${dq.completedCount} / 3`);
+          $questBtn.classList.toggle('quest-ready', dq.allDone && !dq.claimed);
+        }
+      }
+      if ($shopBtn && showQuest) {
+        const coins = Rewards.loadLocal ? Rewards.loadLocal(player).coins : 0;
+        $shopBtn.title = state.testMode
+          ? '造型商店：54088 測試模式免費試穿，不寫入紀錄'
+          : `造型商店：衣服／褲子／鞋子／髮型／眼鏡／武器（目前 ${coins} 金幣）`;
+      }
+      if (!show) return;
       const ds = Rewards.getDexStatus ? Rewards.getDexStatus(player) : null;
       if ($dexBtn && ds) {
         $dexBtn.textContent = ds.pendingSpins > 0 ? `📖 圖鑑 🎁×${ds.pendingSpins}` : `📖 圖鑑 ${ds.unlockedCount}/${ds.total}`;
@@ -1390,6 +1453,244 @@
       }
     } catch (e) { /* 頂部標籤更新失敗不影響畫面 */ }
   }
+  // 📜 今日冒險任務獨立頁面（v196：由選島頁下方區塊改為頂部 BAR 按鈕開啟）
+  function openDailyQuests() {
+    const ctx = getDailyQuestContext();
+    if (!ctx || !ctx.dailyQuests) return;
+    document.querySelectorAll('.quest-backdrop').forEach(n => n.remove());
+    const { level, player, flat, dailyQuests } = ctx;
+    let backdrop;
+    const close = () => {
+      document.removeEventListener('keydown', onKeydown);
+      if (backdrop) backdrop.remove();
+    };
+    const onKeydown = (e) => { if (e.key === 'Escape') close(); };
+    const $closeBtn = el('button', {
+      class: 'quest-close-btn', type: 'button', 'aria-label': '關閉今日冒險任務', onclick: close
+    }, '✕');
+    const $card = el('div', { class: 'daily-quest-card quest-page-card' },
+      el('div', { class: 'dq-head' },
+        el('span', { class: 'dq-title' }, '📜 今日冒險任務'),
+        el('span', { class: 'dq-badge' }, `完成 ${dailyQuests.completedCount} / 3`),
+        $closeBtn
+      ),
+      el('div', { class: 'dq-list' },
+        dailyQuests.quests.map(q => el('div', { class: 'dq-item' + (q.done ? ' done' : '') },
+          el('span', { class: 'dq-icon' }, q.done ? '✅' : q.icon),
+          el('span', { class: 'dq-text' }, q.title),
+          el('span', { class: 'dq-prog' }, q.progress),
+          q.island ? el('button', {
+            class: 'dq-go', type: 'button',
+            onclick: () => { close(); showLevel(level, q.island); }
+          }, '前往') : null
+        ))
+      ),
+      dailyQuests.claimed
+        ? el('div', { class: 'dq-claimed' }, '✅ 今日每日寶箱已領取！明天再來領新任務～')
+        : (dailyQuests.allDone
+          ? el('button', {
+              class: 'action-btn c-orange dq-claim-btn', type: 'button',
+              onclick: () => {
+                if (Rewards.claimDailyChest(player, flat)) {
+                  close();
+                  confetti(120);
+                  openBonusWheel(player, `每日寶箱獎勵（已＋${dailyQuests.chestCoins} 金幣）`, () => showLevel(level, null));
+                }
+              }
+            }, `🎁 開啟每日寶箱！（＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！）`)
+          : el('div', { class: 'dq-hint' }, `全部完成可開啟「每日寶箱」：＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！`))
+    );
+    backdrop = el('div', {
+      class: 'modal-backdrop quest-backdrop', role: 'dialog', 'aria-modal': 'true', 'aria-label': '今日冒險任務'
+    },
+      el('div', { class: 'modal-box quest-modal-box', onclick: (e) => e.stopPropagation() }, $card)
+    );
+    backdrop.addEventListener('click', close);
+    document.addEventListener('keydown', onKeydown);
+    document.body.appendChild(backdrop);
+    $closeBtn.focus();
+  }
+  // 🛍️ 造型商店（v197：頂部 BAR 獨立按鈕開啟；串接 Outfit 目錄與 Rewards 購買／裝備 API）
+  function openOutfitShop() {
+    if (!LEVELS[state.level]) return;
+    if (window.Rewards && Rewards.showOutfitShop) { Rewards.showOutfitShop(currentPlayer()); return; }
+    if (!window.Outfit || !window.Rewards || !Rewards.getOutfit) return;
+    document.querySelectorAll('.outfit-shop-backdrop').forEach(n => n.remove());
+    const player = currentPlayer();
+    const testOpt = { test: state.testMode === true }; // 54088 明確走記憶體造型，不寫記錄
+    const cats = Outfit.CATEGORIES || [];
+    const catalog = Outfit.catalogFor ? Outfit.catalogFor(player) : [];
+    let activeCat = cats[0] ? cats[0].id : 'top';
+    let outfit = Rewards.getOutfit(player, testOpt);
+    let dirty = false; // 購買/裝備/卸下成功後，關閉商店要重繪選島頁讓人物造型即時生效
+    // Ollie/珊珊注音（Vic 由 body.no-zhuyin 隱藏 rt）：zyK＋商店專用補字
+    const zyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, {
+      '鏡':'ㄐㄧㄥˋ','武':'ㄨˇ','烈':'ㄌㄧㄝˋ','焰':'ㄧㄢˋ','連':'ㄌㄧㄢˊ','忍':'ㄖㄣˇ','者':'ㄓㄜˇ','士':'ㄕˋ',
+      '鎧':'ㄎㄞˇ','甲':'ㄐㄧㄚˇ','戰':'ㄓㄢˋ','袍':'ㄆㄠˊ','仔':'ㄗㄞˇ','格':'ㄍㄜˊ','紋':'ㄨㄣˊ','迷':'ㄇㄧˊ',
+      '虹':'ㄏㄨㄥˊ','探':'ㄊㄢˋ','險':'ㄒㄧㄢˇ','登':'ㄉㄥ','靴':'ㄒㄩㄝ','射':'ㄕㄜˋ','刺':'ㄘˋ','蝟':'ㄨㄟˋ',
+      '捲':'ㄐㄩㄢˇ','龐':'ㄆㄤˊ','莫':'ㄇㄛˋ','霍':'ㄏㄨㄛˋ','級':'ㄐㄧˊ','框':'ㄎㄨㄤ','酷':'ㄎㄨˋ','炫':'ㄒㄩㄢˋ',
+      '目':'ㄇㄨˋ','罩':'ㄓㄠˋ','未':'ㄨㄟˋ','科':'ㄎㄜ','技':'ㄐㄧˋ','劍':'ㄐㄧㄢˋ','壘':'ㄌㄟˇ','槍':'ㄑㄧㄤ',
+      '獵':'ㄌㄧㄝˋ','弓':'ㄍㄨㄥ','箭':'ㄐㄧㄢˋ','雷':'ㄌㄟˊ','屠':'ㄊㄨˊ','聖':'ㄕㄥˋ','碎':'ㄙㄨㄟˋ','芭':'ㄅㄚ',
+      '蕾':'ㄌㄟˇ','雪':'ㄒㄩㄝˇ','主':'ㄓㄨˇ','女':'ㄋㄩˇ','尾':'ㄨㄟˇ','光':'ㄍㄨㄤ','蓬':'ㄆㄥˊ','晶':'ㄐㄧㄥ',
+      '箍':'ㄍㄨ','丸':'ㄨㄢˊ','編':'ㄅㄧㄢ','墨':'ㄇㄛˋ','寶':'ㄅㄠˇ','鑽':'ㄗㄨㄢˋ','魔':'ㄇㄛˊ','法':'ㄈㄚˇ',
+      '權':'ㄑㄩㄢˊ','精':'ㄐㄧㄥ','靈':'ㄌㄧㄥˊ','普':'ㄆㄨˇ','傳':'ㄔㄨㄢˊ','造':'ㄗㄠˋ','櫃':'ㄍㄨㄟˋ','已':'ㄧˇ','幣':'ㄅㄧˋ'
+    });
+    const zyText = (t) => rubyWord(String(t), [...String(t)].map(ch => zyMap[ch]));
+    let tryEquipped = Object.assign({}, outfit.equipped);
+    let selectedId = tryEquipped[activeCat] || null;
+    let message = state.testMode ? '🧪 測試模式：免費試穿／購買，不寫入紀錄' : '點商品先試穿，喜歡再買或裝備！';
+    let backdrop;
+    const rarityName = { common: '普通', rare: '稀有', legend: '傳說' };
+    const close = () => {
+      document.removeEventListener('keydown', onKeydown);
+      if (backdrop) backdrop.remove();
+      if (synth) synth.cancel();
+      // 造型有變就重繪目前選島/島內頁，首頁人物與之後進遊戲的舞台立刻是新造型
+      if (dirty && currentScreen === 'level' && LEVELS[state.level]) {
+        showLevel(state.level, state.currentIsland || null);
+      } else updateTopNav();
+    };
+    const onKeydown = (e) => { if (e.key === 'Escape') close(); };
+    const coinsNow = () => Rewards.loadLocal ? Rewards.loadLocal(player).coins : 0;
+    const selectedItem = () => catalog.find(it => it.id === selectedId) || null;
+    function refreshAfter(result, okMsg) {
+      if (result && result.outfit) {
+        outfit = result.outfit;
+        tryEquipped = Object.assign({}, outfit.equipped);
+      }
+      message = result && result.ok ? okMsg : ((result && result.reason) || '操作失敗，請再試一次');
+      if (result && result.ok) { dirty = true; confetti(45); sfx('ko'); }
+      else sfx('bad');
+      render();
+      updateTopNav();
+    }
+    function render() {
+      const item = selectedItem();
+      const owned = new Set(outfit.owned || []);
+      const equippedId = outfit.equipped && outfit.equipped[activeCat];
+      const isOwned = item && owned.has(item.id);
+      const isEquipped = item && equippedId === item.id;
+      const $closeBtn = el('button', {
+        class: 'quest-close-btn outfit-shop-close', type: 'button',
+        'aria-label': '關閉造型商店', onclick: close
+      }, '✕');
+      const shortCoins = item && !isOwned && !state.testMode ? item.price - coinsNow() : 0;
+      const actionBtn = !item
+        ? (equippedId
+          ? el('button', {
+              class: 'action-btn c-blue outfit-shop-action', type: 'button',
+              onclick: () => refreshAfter(Rewards.equipOutfitItem(player, activeCat, null, testOpt), '已卸下，回到預設造型')
+            }, '卸下，回到預設造型')
+          : el('button', { class: 'action-btn c-blue outfit-shop-action', type: 'button', disabled: true }, '選一件造型試穿'))
+        : isEquipped
+          ? el('button', {
+              class: 'action-btn c-blue outfit-shop-action', type: 'button',
+              onclick: () => refreshAfter(Rewards.equipOutfitItem(player, activeCat, null, testOpt), '已卸下，回到預設造型')
+            }, '卸下，回到預設')
+          : isOwned
+            ? el('button', {
+                class: 'action-btn c-green outfit-shop-action', type: 'button',
+                onclick: () => refreshAfter(Rewards.equipOutfitItem(player, activeCat, item.id, testOpt), `已裝備「${item.name}」`)
+              }, `裝備「${item.name}」`)
+            : el('button', {
+                class: 'action-btn c-orange outfit-shop-action' + (shortCoins > 0 ? ' cant-afford' : ''), type: 'button',
+                onclick: () => refreshAfter(Rewards.buyOutfitItem(player, item.id, testOpt), `買到「${item.name}」，已自動裝備！`)
+              }, state.testMode ? `免費買「${item.name}」` : `🪙 ${item.price} 買「${item.name}」`);
+      const $card = el('div', { class: 'outfit-shop-card' },
+        el('div', { class: 'outfit-shop-head' },
+          el('div', null,
+            el('div', { class: 'outfit-shop-title' }, `🛍️ ${player} 的造型商店`),
+            el('div', { class: 'outfit-shop-sub' }, message)
+          ),
+          el('div', { class: 'outfit-shop-coins' }, state.testMode ? '🧪 免費測試' : `🪙 ${coinsNow()}`),
+          $closeBtn
+        ),
+        el('div', { class: 'outfit-shop-body' },
+          el('div', { class: 'outfit-shop-preview' },
+            el('div', {
+              class: 'outfit-shop-avatar',
+              html: Outfit.renderAvatar(player, { owned: outfit.owned, equipped: tryEquipped },
+                'Shop' + (++outfitUidSeq), { animated: false })
+            }),
+            item ? el('div', { class: 'outfit-shop-selected' },
+              el('strong', { class: 'outfit-shop-selected-name' }, zyText(item.name),
+                optSpeakBtn(() => `${item.name}。${item.desc || ''}`)),
+              el('span', null, `${rarityName[item.rarity] || item.rarity}・${item.desc || ''}`),
+              shortCoins > 0
+                ? el('span', { class: 'outfit-shop-short' }, `🪙 金幣還不夠，還差 ${shortCoins} 金幣（目前 ${coinsNow()}）`)
+                : null
+            ) : el('div', { class: 'outfit-shop-selected' }, '目前是預設造型'),
+            actionBtn,
+            equippedId ? el('button', {
+              class: 'outfit-shop-default', type: 'button',
+              onclick: () => {
+                selectedId = null;
+                tryEquipped = Object.assign({}, tryEquipped, { [activeCat]: null });
+                message = '試穿預設造型中，尚未儲存';
+                render();
+              }
+            }, '試穿預設造型') : null
+          ),
+          el('div', { class: 'outfit-shop-main' },
+            el('div', { class: 'outfit-shop-tabs' }, cats.map(cat => el('button', {
+              class: 'outfit-shop-tab' + (cat.id === activeCat ? ' on' : ''), type: 'button',
+              'aria-label': cat.name,
+              onclick: () => {
+                activeCat = cat.id;
+                selectedId = tryEquipped[activeCat] || null;
+                if (state.level === 'k') speak(cat.name); // Ollie 看不懂分類名，切換就唸
+                render();
+              }
+            }, `${cat.emoji} `, zyText(cat.name)))),
+            el('div', { class: 'outfit-shop-grid' },
+              catalog.filter(it => it.cat === activeCat).map(it => {
+                const has = owned.has(it.id);
+                const wearing = equippedId === it.id;
+                const $itemBtn = el('button', {
+                  class: 'outfit-shop-item rarity-' + it.rarity +
+                    (selectedId === it.id ? ' selected' : '') + (wearing ? ' wearing' : ''),
+                  type: 'button', 'aria-label': it.name,
+                  onclick: () => {
+                    selectedId = it.id;
+                    tryEquipped = Object.assign({}, tryEquipped, { [activeCat]: it.id });
+                    message = has ? `試穿「${it.name}」中` : `試穿「${it.name}」中，購買後自動裝備`;
+                    if (state.level === 'k') speak(it.name); // Ollie 點商品就唸名字
+                    render();
+                  }
+                },
+                  el('span', { class: 'outfit-shop-rarity rarity-' + it.rarity }, rarityName[it.rarity] || it.rarity),
+                  el('span', {
+                    class: 'outfit-shop-item-art',
+                    html: Outfit.renderItemPreview(it, player, 'ShopItem' + (++outfitUidSeq))
+                  }),
+                  el('span', { class: 'outfit-shop-item-name' }, zyText(it.name)),
+                  el('span', { class: 'outfit-shop-item-meta' },
+                    wearing ? '✅ 穿著中' : has ? '衣櫃已有' : (state.testMode ? '🧪 免費' : `🪙 ${it.price}`))
+                );
+                return withOptSpeak($itemBtn, () => `${it.name}。${it.desc || ''}`);
+              })
+            )
+          )
+        )
+      );
+      if (!backdrop) {
+        backdrop = el('div', {
+          class: 'modal-backdrop outfit-shop-backdrop', role: 'dialog', 'aria-modal': 'true',
+          'aria-label': '造型商店'
+        });
+        backdrop.addEventListener('click', close);
+        document.addEventListener('keydown', onKeydown);
+        document.body.appendChild(backdrop);
+      }
+      backdrop.innerHTML = '';
+      backdrop.appendChild(el('div', {
+        class: 'modal-box outfit-shop-modal-box', onclick: (e) => e.stopPropagation()
+      }, $card));
+    }
+    render();
+    const closeBtn = backdrop.querySelector('.outfit-shop-close');
+    if (closeBtn) closeBtn.focus();
+  }
   function setScreen(nodes, { title, showHome = true, screen = 'game' } = {}) {
     currentScreen = screen;
     if (cleanupFn) { cleanupFn(); cleanupFn = null; }
@@ -1398,7 +1699,6 @@
     [].concat(nodes).forEach(n => n && $app.appendChild(n));
     $title.textContent = title || '🧱 方塊冒險島';
     $home.hidden = !showHome;
-    $zhuyin.hidden = state.level !== 'g3';
     updateTopNav();
     applyZhuyin();
     window.scrollTo(0, 0);
@@ -1406,10 +1706,9 @@
   function onCleanup(fn) { cleanupFn = fn; }
 
   function applyZhuyin() {
-    const show = state.level === 'k' || state.level === 'g12' || state.zhuyinG3;
+    // Ollie／珊珊顯示注音；Vic 不顯示（v195 起移除注音開關）
+    const show = state.level === 'k' || state.level === 'g12';
     document.body.classList.toggle('no-zhuyin', !show);
-    $zhuyin.textContent = 'ㄅ 注音：' + (state.zhuyinG3 ? '開' : '關');
-    $zhuyin.classList.toggle('on', state.zhuyinG3);
   }
 
   function promptAdminLogin() {
@@ -1906,9 +2205,9 @@
       ...embers,
       el('div', { class: 'home-battle-side home-battle-heroes' },
         el('div', { class: 'home-squad' },
-          el('div', { class: 'home-hero-ico h1', html: ollieHomeSvg('Banner') }),
-          el('div', { class: 'home-hero-ico h2', html: shanHomeSvg('Banner') }),
-          el('div', { class: 'home-hero-ico h3', html: vicHomeSvg('Banner') })
+          el('div', { class: 'home-hero-ico h1', html: homeAvatarSvg('Ollie', 'Banner') }),
+          el('div', { class: 'home-hero-ico h2', html: homeAvatarSvg('珊珊', 'Banner') }),
+          el('div', { class: 'home-hero-ico h3', html: homeAvatarSvg('Vic', 'Banner') })
         ),
         el('div', { class: 'home-fx home-fx-tracer', html: '<i></i><i></i><i></i>' }),
         el('div', { class: 'home-fx home-fx-stars', html: '<i>✦</i><i>★</i><i>✦</i>' }),
@@ -1933,13 +2232,13 @@
 
     const $playerCarousel = buildPlayerCarousel([
       { id: 'ollie', cls: 'c-pink', name: "Ollie", speakName: 'Ollie', speakLang: 'en', accent: '#f27bb0',
-        aria: "Ollie", art: ollieHomeSvg('Card'),
+        aria: "Ollie", art: homeAvatarSvg('Ollie', 'Card'),
         onEnter: () => { state.testMode = false; showLevel('k'); } },
       { id: 'shan', cls: 'c-orange', name: "珊珊", speakName: '珊珊', accent: '#f5a8c4',
-        aria: "珊珊", art: shanHomeSvg('Card'),
+        aria: "珊珊", art: homeAvatarSvg('珊珊', 'Card'),
         onEnter: () => { state.testMode = false; showLevel('g12'); } },
       { id: 'vic', cls: 'c-blue', name: "Vic", speakName: 'Vic', speakLang: 'en', accent: '#7db8e8',
-        aria: "Vic", art: vicHomeSvg('Card'),
+        aria: "Vic", art: homeAvatarSvg('Vic', 'Card'),
         onEnter: () => { state.testMode = false; showLevel('g3'); } },
       { id: 'test54088', cls: 'c-green', name: '54088', speakName: '五四零八八', accent: '#d9b380',
         aria: '54088 測試模式', art: dadHomeSvg('Card'),
@@ -3700,10 +3999,11 @@
     const dailyQuests = (window.Rewards && Rewards.getDailyQuests)
       ? Rewards.getDailyQuests(L.player, flat)
       : null;
+    questContext = { level, isTest, player: L.player, flat };
 
     const cardUpdaters = []; // 遊戲選單徽章刷新（buildGameCarousel 註冊，雲端同步後呼叫）
 
-    // 圖鑑／獎勵入口已移到頂部 BAR（#btn-dex／#btn-hub），首頁不再放大小卡
+    // 任務／商店／圖鑑／獎勵入口已移到頂部 BAR（#btn-quest／#btn-shop／#btn-dex／#btn-hub），選島頁不再放任務卡
     if (!isTest && window.Rewards && Rewards.getApiUrl()) {
       Promise.all([
         Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
@@ -3757,35 +4057,7 @@
       return;
     }
 
-    // ─── 主頁面：🎠 五島輪播選島與每日任務 ───
-    const $questCard = dailyQuests ? el('div', { class: 'daily-quest-card' },
-      el('div', { class: 'dq-head' },
-        el('span', { class: 'dq-title' }, '📜 今日冒險任務'),
-        el('span', { class: 'dq-badge' }, `完成 ${dailyQuests.completedCount} / 3`)
-      ),
-      el('div', { class: 'dq-list' },
-        dailyQuests.quests.map(q => el('div', { class: 'dq-item' + (q.done ? ' done' : '') },
-          el('span', { class: 'dq-icon' }, q.done ? '✅' : q.icon),
-          el('span', { class: 'dq-text' }, q.title),
-          el('span', { class: 'dq-prog' }, q.progress),
-          q.island ? el('button', { class: 'dq-go', onclick: () => showLevel(level, q.island) }, '前往') : null
-        ))
-      ),
-      dailyQuests.claimed
-        ? el('div', { class: 'dq-claimed' }, '✅ 今日每日寶箱已領取！明天再來領新任務～')
-        : (dailyQuests.allDone
-          ? el('button', {
-              class: 'action-btn c-orange dq-claim-btn',
-              onclick: () => {
-                if (Rewards.claimDailyChest(L.player, flat)) {
-                  confetti(120);
-                  openBonusWheel(L.player, `每日寶箱獎勵（已＋${dailyQuests.chestCoins} 金幣）`, () => showLevel(level, null));
-                }
-              }
-            }, `🎁 開啟每日寶箱！（＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！）`)
-          : el('div', { class: 'dq-hint' }, `全部完成可開啟「每日寶箱」：＋${dailyQuests.chestCoins} 金幣＋免費轉盤 1 次！`))
-    ) : null;
-
+    // ─── 主頁面：🎠 五島輪播選島（今日冒險任務 v196 改頂部 BAR 獨立按鈕／頁面） ───
     const $worldBar = worldStatus ? el('div', { class: 'world-rescue-bar' },
       el('div', { class: 'wr-info' },
         el('div', { class: 'wr-title' }, `🗺️ 今日拯救進度：${worldStatus.rescuedCount} / ${worldStatus.totalIslands} 座島嶼`),
@@ -3811,13 +4083,12 @@
 
     const $worldMap = buildIslandCarousel(level, byIsland, worldStatus);
 
-    // 首頁順序：五島輪播最上面（第一眼看到選島）→ 今日拯救橫幅 → 每日任務 → 吉祥物招呼
+    // 首頁順序：五島輪播最上面（第一眼看到選島）→ 今日拯救橫幅 → 吉祥物招呼
     setScreen([
       $testBar,
       $worldMap,
       $worldBar,
-      $questCard,
-      isTest ? null : mascot(`哈囉 ${L.player}！選擇一座主題島嶼去拯救它，每天完成 3 個任務就能開每日寶箱喔！圖鑑和獎勵在最上面的 BAR 喔！`)
+      isTest ? null : mascot(`哈囉 ${L.player}！選擇一座主題島嶼去拯救它，每天完成 3 個任務就能開每日寶箱喔！任務、商店、圖鑑和獎勵都在最上面的 BAR 喔！`)
     ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `🗺️ ${L.player} 的方塊冒險世界`, screen: 'level' });
   }
 
@@ -4345,11 +4616,12 @@
 
   /* ---------- 上方按鈕 ---------- */
   // 遊戲中 → 回遊戲選單；遊戲選單 → 回首頁
+  if ($questBtn) $questBtn.addEventListener('click', openDailyQuests);
+  if ($shopBtn) $shopBtn.addEventListener('click', openOutfitShop);
   if ($dexBtn) $dexBtn.addEventListener('click', () => window.Rewards && Rewards.showDex && Rewards.showDex(currentPlayer()));
   if ($hubBtn) $hubBtn.addEventListener('click', () => window.Rewards && Rewards.showHub && Rewards.showHub(currentPlayer()));
   $home.addEventListener('click', () => (currentScreen === 'game' ? showLevel(state.level, state.currentIsland || null) : showHome()));
   $title.addEventListener('click', showHome);
-  $zhuyin.addEventListener('click', () => { state.zhuyinG3 = !state.zhuyinG3; applyZhuyin(); });
   $sound.addEventListener('click', () => {
     state.sound = !state.sound;
     $sound.textContent = state.sound ? '🔔' : '🔕';
@@ -4359,7 +4631,7 @@
     state, games: {},
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
-    setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, cheer,
+    setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
     start: showHome
