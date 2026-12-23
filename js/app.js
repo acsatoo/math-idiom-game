@@ -2512,13 +2512,14 @@
      依 key 取圖：GAME_ART[key] 有專屬圖就用它；英文變體 key（enPicture7/8 等）
      自動退回基礎 key（enPicture）找圖；都沒有才用該島主題色佔位圖（emoji＋主題紋樣，
      僅作未來新增遊戲的保底，目前 39 款皆有專屬圖、不會走到佔位）。
-     風格：現代手遊風、柔和協調配色、圓潤造型、柔和描邊（#33415c）、主題底盤＋星芒。 */
+     風格：現代手遊風、柔和協調配色、圓潤造型、柔和描邊（#33415c）、無底色（v193 起拿掉底盤，圖案直接呈現在聚光燈下）＋星芒。 */
   const ART_INK = '#33415c';
   const artSpark = (x, y, r, c, delay) =>
     `<path class="ga-anim ga-twinkle" style="animation-delay:${delay}s" d="M${x},${y - r} L${x + r * 0.3},${y - r * 0.3} L${x + r},${y} L${x + r * 0.3},${y + r * 0.3} L${x},${y + r} L${x - r * 0.3},${y + r * 0.3} L${x - r},${y} L${x - r * 0.3},${y - r * 0.3} Z" fill="${c}"/>`;
   const artBadge = (x, y, text, fill, rot, w) =>
     `<g transform="rotate(${rot || 0} ${x} ${y})"><rect x="${x - (w || 58) / 2}" y="${y - 17}" width="${w || 58}" height="34" rx="17" fill="${fill}" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/><text x="${x}" y="${y + 7}" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">${text}</text></g>`;
-  // 共用底盤：柔和漸層圓盤＋虛線環＋地面影＋星芒，inner 為該遊戲主圖（viewBox 0 0 240 240）
+  // 無底色外框（v193）：拿掉柔和漸層圓盤＋虛線環＋地面影，圖案直接呈現在聚光燈下，
+  // 比照人物無背景填色；只保留星芒裝飾。c1/c2 為舊底盤色票參數，保留簽名相容 39 款呼叫、不再使用。
   // 每次呼叫加唯一流水號後綴：同一張圖在同一選單出現兩次（Vic 英文基礎版＋Hard 版同圖）
   // 或跨島重繪時，漸層／clipPath 等 id 都不重複（inner 內的 ga-* id 與 url(#ga-*) 一併改寫）
   let artUidSeq = 0;
@@ -2528,13 +2529,6 @@
       .replace(/id="ga-([^"]+)"/g, `id="ga-${uid}-$1"`)
       .replace(/url\(#ga-([^)]+)\)/g, `url(#ga-${uid}-$1)`);
     return `<svg class="game-slide-art" viewBox="0 0 240 240" aria-hidden="true">
-      <defs><radialGradient id="ga-${uid}-bg" cx="0.5" cy="0.38" r="0.75">
-        <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
-      </radialGradient></defs>
-      <circle cx="120" cy="116" r="97" fill="url(#ga-${uid}-bg)" opacity=".92"/>
-      <circle cx="120" cy="116" r="97" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
-      <circle cx="120" cy="116" r="85" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
-      <ellipse cx="120" cy="202" rx="62" ry="11" fill="rgba(51,65,92,.18)"/>
       ${artSpark(38, 52, 9, '#fff3c4', '-0.3')}${artSpark(204, 66, 7, '#ffffff', '-1.1')}${artSpark(196, 168, 6, '#ffe3ec', '-0.7')}
       ${safeInner}
     </svg>`;
@@ -3408,7 +3402,7 @@
         <text x="176" y="228" font-size="14" font-weight="900" fill="#a86e28" text-anchor="middle">cm</text></g>`),
   };
 
-  // 保底佔位圖：主題色底盤＋主題紋樣＋遊戲 emoji（v192 起 39 款皆有專屬圖，僅供未來新增遊戲未補圖時保底）
+  // 保底佔位圖：主題紋樣＋遊戲 emoji、無底色（v192 起 39 款皆有專屬圖，僅供未來新增遊戲未補圖時保底）
   const ISLAND_ART_THEME = {
     math:  { c1: '#fde3c2', c2: '#e8835a' },
     idiom: { c1: '#dcf2e2', c2: '#5aa873' },
@@ -3442,8 +3436,6 @@
     const safeKey = String(game.key || 'game').replace(/[^a-zA-Z0-9]/g, '');
     return artBase(`ph-${safeKey}`, theme.c1, theme.c2, `
       ${islandMotif(islandId)}
-      <circle cx="120" cy="118" r="58" fill="rgba(255,255,255,.55)"/>
-      <circle cx="120" cy="118" r="58" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
       <text x="120" y="152" font-size="84" text-anchor="middle">${game.emoji || '🎮'}</text>`);
   }
   // 依 key 取圖（英文變體 key 退回基礎 key；無專屬圖用島主題佔位圖）
