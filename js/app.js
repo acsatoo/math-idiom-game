@@ -3826,9 +3826,7 @@
           ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
           : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
         return `
-        <div class="menu-slide-stage" aria-hidden="true">
-          <div class="carousel-spotlight"></div>
-          <div class="carousel-spot-floor"></div>
+        <div class="menu-slide-stage no-spotlight" aria-hidden="true">
           <img class="island-slide-art island-3d-img" alt="" draggable="false" src="data:image/webp;base64,${(window.ISLAND_IMAGE_DATA||{})[isl.id]||''}">${flag}
         </div>
         <div class="island-slide-label" aria-hidden="true">
