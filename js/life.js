@@ -1,4 +1,4 @@
-/* 🏠 生活：小小鐘錶匠、台灣縣市點點名、小新生活問答、量詞大考驗 */
+/* 🏠 生活：小小鐘錶匠、台灣縣市點點名、小新生活問答、量詞大考驗、磁鐵接物、小小老闆找錢、身體小醫生 */
 (function () {
   const { el, rand, shuffle, sample, rubyWord, rubyChar } = App;
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1635,6 +1635,9 @@
   // 珊珊：認面額湊錢／找零；含「沒有百元鈔、只能用零錢找」題
   // Vic：10000 以內多件合計、打折、買二送一、湊整數付款、沒百鈔找零、最少張數獎勵
   // 錢包面額無限量（不顯示庫存）；只有沒百鈔題停用 100 元鈔。
+  // 答案不洩漏：找零題題目／標籤／朗讀只給總價（珊珊）與客人付的錢，不寫找多少；
+  // Vic 連總價都不給，只給單價×數量、優惠條件與付款金額，總價與找零都自己算，
+  // 結算解析才列完整計算過程。收錢題總價是數錢目標，可以給。
   const SHOP_DENOMS = {
     k: [10, 1],
     g12: [50, 10, 5, 1],
@@ -1746,17 +1749,26 @@
             total, paid, target, denoms,
             displayDenoms: [100, 50, 10, 5, 1], disabledDenoms: [100],
             promo: '店裡沒有百元鈔',
-            prompt: `你是小老闆。客人買${item.name}共 ${total} 元，付了兩張 100 元（共 ${paid} 元）。店裡沒有百元鈔了，只能用零錢找！你要找他 ${target} 元，從收銀機拿錢放進找零盤。`,
+            prompt: `你是小老闆。客人買${item.name}共 ${total} 元，付了兩張 100 元（共 ${paid} 元）。店裡沒有百元鈔了，只能用零錢找！想一想你要找他多少錢，從收銀機拿錢放進找零盤。`,
             explain: `${paid} − ${total} ＝ 找 ${target} 元；沒有百元鈔，用零錢湊：${shopComboText(target, denoms)}`
           };
         } else {
           const qty = seed % 3 === 0 ? 2 : 1;
           let total = ri(6, qty === 2 ? 45 : 95);
           if (qty === 2) total = total * 2;
-          const unit = Math.round(total / qty);
+          let unit = Math.round(total / qty);
           total = unit * qty;
           const mode = seed % 2 === 0 ? 'change' : 'pay';
           const paid = mode === 'change' ? (total < 50 ? 50 : 100) : null;
+          if (mode === 'change') {
+            // 題目裡其他數字（總價／單價／數量）若剛好等於找零金額，看起來像洩漏答案，
+            // 就把總價往上挪一點（找零跟著變），避開撞號。
+            let guard = 0;
+            while ([total, unit, qty, paid].includes(paid - total) && total + qty < paid && guard++ < 10) {
+              total += qty;
+              unit = total / qty;
+            }
+          }
           const target = mode === 'change' ? paid - total : total;
           const denoms = SHOP_DENOMS.g12.slice();
           q = {
@@ -1764,7 +1776,7 @@
             items: [{ ...item, price: unit, qty }],
             total, paid, target, denoms,
             prompt: mode === 'change'
-              ? `你是小老闆。客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付了 ${paid} 元。你要找他 ${target} 元，從收銀機拿錢放進找零盤，用最少張數找喔！`
+              ? `你是小老闆。客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付了 ${paid} 元。你要找他多少錢呢？自己算一算，從收銀機拿錢放進找零盤，用最少張數找喔！`
               : `你是小老闆。客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付錢了！數一數，把收到的錢放進收銀台，要剛好 ${total} 元，用最少張數喔！`,
             explain: mode === 'change'
               ? `${paid} − ${total} ＝ 找 ${target} 元；最少張數：${shopComboText(target, denoms)}`
@@ -1776,24 +1788,51 @@
         const kind = seed % 6;
         let items = [], total = 0, promoText = '', paid = null, variant = 'normal';
         if (kind === 4) {
-          // 湊整數付款：總價尾數不整，客人多給零錢湊整，找零變整百。
-          // 例：買 205 元，客人給 505 元（500 鈔＋5 元硬幣），找 300 元。
-          const tail = pick([5, 15, 25, 35, 45, 55, 65, 75, 85, 95]);
-          const change = pick([100, 200, 300, 400, 500]);
-          const paidRound = ri(1, 19) * 500; // 客人給的大鈔是整數，另加零錢湊整
-          paid = paidRound + tail;
-          total = paid - change;
-          if (total <= 0) { paid += 500; total += 500; }
-          const it = total < 600 ? pick(SHOP_ITEMS_G3.filter(x => ['大玩偶', '生日蛋糕', '羽球拍'].includes(x.name)))
-            : total < 1600 ? pick(SHOP_ITEMS_G3.filter(x => ['書包', '兒童手錶', '耳機', '百科全書'].includes(x.name)))
-            : total < 3200 ? pick(SHOP_ITEMS_G3.filter(x => ['樂高積木', '滑板車', '運動鞋', '遊戲片'].includes(x.name)))
-            : pick(SHOP_ITEMS_G3.filter(x => ['腳踏車', '樂高積木'].includes(x.name)));
-          items = [{ emoji: it.emoji, name: it.name, price: total, qty: 1 }];
+          // 湊整數付款：兩件商品合計尾數不整（…5 元），客人多給零錢湊整，找零變整百。
+          // 例：兩件共 205 元，客人給 505 元（500 鈔＋5 元硬幣），找 300 元。
+          // Vic 不給總價：只給兩件單價（單件價格＝總價會洩漏，所以一定要兩件），總價自己加。
           variant = 'smartPay';
-          q = {
-            promo: '客人聰明付款',
-            explain: `客人多給 ${tail} 元零錢湊整：付 ${shopFmt(paid)} 元，${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(paid - total)} 元，找零變成整數，不用找一堆零錢`
-          };
+          for (let attempt = 0; attempt < 50 && !items.length; attempt++) {
+            const it1 = pick(SHOP_ITEMS_G3);
+            let it2 = pick(SHOP_ITEMS_G3);
+            let guard = 0;
+            while (it2.name === it1.name && guard++ < 10) it2 = pick(SHOP_ITEMS_G3);
+            const price1 = pick(it1.prices);
+            const price2 = pick(it2.prices) + (rng() < 0.5 ? 5 : -5); // 讓合計尾數是 5
+            const sum = price1 + price2;
+            const tail = sum % 100; // 5、15、…、95，客人多給的零錢
+            const paidTry = Math.ceil((sum + 1) / 500) * 500 + tail;
+            const change = paidTry - sum; // 整百（100～500）
+            // 題目會顯示的數字（單價、數量、付款金額與付款組合面額／張數）
+            // 不能剛好等於總價或找零，避免看起來像洩漏答案；撞到就換一組。
+            const paidNums = [];
+            const pg = shopGreedy(paidTry, SHOP_DENOMS.g3);
+            SHOP_DENOMS.g3.forEach(d => { if (pg.counts[d]) paidNums.push(d, pg.counts[d]); });
+            const shown = [price1, price2, 1, paidTry, ...paidNums];
+            if (shown.includes(sum) || shown.includes(change)) continue;
+            items = [
+              { emoji: it1.emoji, name: it1.name, price: price1, qty: 1 },
+              { emoji: it2.emoji, name: it2.name, price: price2, qty: 1 }
+            ];
+            total = sum;
+            paid = paidTry;
+            q = {
+              promo: '客人聰明付款',
+              explain: `${shopFmt(price1)} ＋ ${shopFmt(price2)} ＝ 總價 ${shopFmt(total)} 元；客人多給 ${tail} 元零錢湊整：付 ${shopFmt(paid)} 元，${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(change)} 元，找零變成整數，不用找一堆零錢`
+            };
+          }
+          if (!items.length) { // 理論上不會走到，保險用固定一組
+            items = [
+              { emoji: '🧸', name: '大玩偶', price: 455, qty: 1 },
+              { emoji: '🍰', name: '生日蛋糕', price: 480, qty: 1 }
+            ];
+            total = 935;
+            paid = 1035;
+            q = {
+              promo: '客人聰明付款',
+              explain: `455 ＋ 480 ＝ 總價 935 元；客人多給 35 元零錢湊整：付 1,035 元，1,035 − 935 ＝ 找 100 元，找零變成整數，不用找一堆零錢`
+            };
+          }
         } else if (kind === 2) {
           const it = pick(SHOP_ITEMS_G3);
           const price = pick(it.prices.filter(p => p % 10 === 0)) || it.prices[0];
@@ -1802,14 +1841,14 @@
           total = Math.round(price * qty * rate / 10);
           items = [{ emoji: it.emoji, name: it.name, price, qty }];
           promoText = `今天打 ${rate} 折！`;
-          q = { promo: `打${rate}折`, explain: `${shopFmt(price)} × ${qty} × ${rate}/10 ＝ ${shopFmt(total)} 元` };
+          q = { promo: `打${rate}折`, explain: `${shopFmt(price)} × ${qty} × ${rate}/10 ＝ 總價 ${shopFmt(total)} 元` };
         } else if (kind === 3) {
           const it = pick(SHOP_ITEMS_G3.filter(x => x.prices[0] <= 2000));
           const price = pick(it.prices);
           total = price * 2;
           items = [{ emoji: it.emoji, name: it.name, price, qty: 3 }];
           promoText = '買二送一！';
-          q = { promo: '買二送一', explain: `買二送一，只付 2 個的錢：${shopFmt(price)} × 2 ＝ ${shopFmt(total)} 元` };
+          q = { promo: '買二送一', explain: `買二送一，只付 2 個的錢：${shopFmt(price)} × 2 ＝ 總價 ${shopFmt(total)} 元` };
         } else {
           const count = ri(2, 3);
           const used = new Set();
@@ -1827,7 +1866,7 @@
             items.forEach(x => { x.qty = 1; });
             total = items.reduce((s, x) => s + x.price, 0);
           }
-          q = { promo: '', explain: items.map(x => `${shopFmt(x.price)}×${x.qty}`).join('＋') + ` ＝ ${shopFmt(total)} 元` };
+          q = { promo: '', explain: items.map(x => `${shopFmt(x.price)}×${x.qty}`).join('＋') + ` ＝ 總價 ${shopFmt(total)} 元` };
         }
         if (kind === 5) variant = 'no100';
         if (paid == null) {
@@ -1840,19 +1879,28 @@
             if (paid > 10000) paid = 10000;
           }
         }
+        if (variant !== 'smartPay') {
+          // 題目顯示的單價／數量／折數若剛好等於找零金額，看起來像洩漏答案，
+          // 就讓客人多付 500 元（找零跟著變，總價不變）避開撞號。
+          const shownNums = [];
+          items.forEach(x => shownNums.push(x.price, x.qty));
+          if (q.promo) (q.promo.match(/\d+/g) || []).forEach(n => shownNums.push(Number(n)));
+          let guard = 0;
+          while (shownNums.includes(paid - total) && paid + 500 <= 10000 && guard++ < 10) paid += 500;
+        }
         const target = paid - total;
         const denoms = variant === 'no100'
           ? SHOP_DENOMS.g3.filter(d => d !== 100)
           : SHOP_DENOMS.g3.slice();
-        const itemText = items.map(x => `${x.name}×${x.qty}`).join('、');
+        const itemText = items.map(x => `${x.name} ${shopFmt(x.price)} 元×${x.qty}`).join('、');
         let prompt;
         if (variant === 'smartPay') {
-          prompt = `你是小老闆。客人買${itemText}共 ${shopFmt(total)} 元，聰明付款：給了 ${shopPaidText(paid)}（共 ${shopFmt(paid)} 元）。你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤。想想看，他為什麼要多給零錢？`;
+          prompt = `你是小老闆。客人買${itemText}，聰明付款：給了 ${shopPaidText(paid)}（共 ${shopFmt(paid)} 元）。自己先算總價，再算你要找他多少錢，從收銀機拿錢放進找零盤。想想看，他為什麼要多給零錢？`;
         } else if (variant === 'no100') {
-          prompt = `你是小老闆。客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元。店裡沒有百元鈔了，只能用其他面額找！你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤。`;
+          prompt = `你是小老闆。客人買${itemText}，${promoText}付了 ${shopFmt(paid)} 元。店裡沒有百元鈔了，只能用其他面額找！自己先算總價，再算你要找他多少錢，從收銀機拿錢放進找零盤。`;
           q.promo = q.promo ? `${q.promo}・沒有百元鈔` : '店裡沒有百元鈔';
         } else {
-          prompt = `你是小老闆。客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元。你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤，用最少張數找零有獎勵！`;
+          prompt = `你是小老闆。客人買${itemText}，${promoText}付了 ${shopFmt(paid)} 元。自己先算總價，再算你要找他多少錢，從收銀機拿錢放進找零盤，用最少張數找零有獎勵！`;
         }
         q = Object.assign(q, {
           id: `shop_g3_${seed}`, mode: 'change', variant, items, total, paid, target,
@@ -1938,10 +1986,12 @@
           el('span', { class: 'shop-item-price' }, `${shopFmt(x.price)} 元`)
         ))
       );
+      // 資訊標籤不洩漏答案：找零題不寫要找多少；Vic 連總價標籤都不給（自己算），
+      // 珊珊維持給總價，Ollie／收錢題總價是數錢目標照給。
       const $info = el('div', { class: 'shop-info' },
-        el('span', null, `🧾 總共 ${shopFmt(q.total)} 元`),
+        level !== 'g3' ? el('span', null, `🧾 總共 ${shopFmt(q.total)} 元`) : null,
         q.paid ? el('span', null, `💵 客人付 ${shopFmt(q.paid)} 元${q.paidBreakdown ? `（${q.paidBreakdown}）` : ''}`) : null,
-        isChange ? el('span', null, `🪙 要找 ${shopFmt(q.target)} 元`) : null,
+        isChange ? el('span', null, level === 'g3' ? '🪙 自己算總價和找零！' : '🪙 自己算要找多少！') : null,
         q.promo ? el('span', { class: 'shop-promo' }, `🏷️ ${q.promo}`) : null
       );
       const $tray = el('div', { class: 'shop-tray' });
@@ -2145,10 +2195,383 @@
   }
 
 
+  /* ==================== 7. 身體小醫生（認身體／食物紅綠燈／身體系統） ==================== */
+  // 你是小醫生，照顧身體：Ollie 認身體部位＋衛生情境（3 選 1、全注音朗讀）；
+  // 珊珊把食物放進營養紅綠燈（點選分類）；Vic 身體系統常識情境題（4 選 1）。
+  // 題目只描述功能／情境，不把答案寫進題目；解析才說明。內容為一般健康常識，不做醫療診斷。
+  // Ollie 格式：[題目, 正解emoji, 正解, 干擾1emoji, 干擾1, 干擾2emoji, 干擾2, 解析]
+  const BODY_K_RAW = [
+    ['用來看東西、看顏色的是哪一個？', '👁️', '眼睛', '👂', '耳朵', '👃', '鼻子', '眼睛幫我們看見顏色和形狀，看書時燈光要夠亮。'],
+    ['用來聽聲音、聽音樂的是哪一個？', '👂', '耳朵', '👁️', '眼睛', '👄', '嘴巴', '耳朵幫我們聽聲音，太大的聲音要離遠一點。'],
+    ['用來聞香味的是哪一個？', '👃', '鼻子', '👂', '耳朵', '🦶', '腳', '鼻子可以聞到香味，也幫我們呼吸。'],
+    ['用來說話和吃東西的是哪一個？', '👄', '嘴巴', '👃', '鼻子', '✋', '手', '嘴巴可以說話、唱歌和吃東西。'],
+    ['用來咬食物的是哪一個？', '🦷', '牙齒', '👂', '耳朵', '💅', '指甲', '牙齒幫我們咬碎食物，每天要刷牙保護它。'],
+    ['用來嚐甜甜、鹹鹹味道的是哪一個？', '👅', '舌頭', '🦷', '牙齒', '👂', '耳朵', '舌頭可以嚐味道，還幫我們說話。'],
+    ['用來拿東西、畫圖的是哪一個？', '✋', '手', '🦶', '腳', '👃', '鼻子', '手可以拿東西、畫圖和寫字，吃東西前要洗手。'],
+    ['用來走路和跑步的是哪一個？', '🦶', '腳', '✋', '手', '👃', '鼻子', '腳帶我們走路跑步，運動時要穿合腳的鞋子。'],
+    ['支撐身體、讓我們站好的是哪一個？', '🦵', '腿', '👁️', '眼睛', '👂', '耳朵', '腿很強壯，支撐身體讓我們站好、走路和跳躍。'],
+    ['抬起來揮手打招呼的是哪一個？', '💪', '手臂', '🦶', '腳', '👃', '鼻子', '手臂可以抬起來揮手、抱東西和運動。'],
+    ['長在頭上、保護頭皮的是哪一個？', '💇', '頭髮', '🦷', '牙齒', '💅', '指甲', '頭髮長在頭上，洗澡時要把頭髮洗乾淨。'],
+    ['有眼睛、鼻子和嘴巴的地方是哪一個？', '🙂', '臉', '✋', '手', '🦶', '腳', '臉上有眼睛、鼻子和嘴巴，每天要洗臉。'],
+    ['撲通撲通跳、把血液送到全身的是哪一個？', '❤️', '心臟', '🦴', '骨頭', '🦷', '牙齒', '心臟像小幫浦，撲通撲通跳，把血液送到全身。'],
+    ['用來想事情、記東西的是哪一個？', '🧠', '腦', '❤️', '心臟', '🦶', '腳', '腦幫我們想事情和記東西，睡飽覺腦才有精神。'],
+    ['支撐身體、讓我們站直的是哪一個？', '🦴', '骨頭', '💇', '頭髮', '👅', '舌頭', '骨頭支撐身體，喝牛奶和運動可以讓骨頭強壯。'],
+    ['長在手指頭前面的是哪一個？', '💅', '指甲', '👂', '耳朵', '👃', '鼻子', '指甲長在手指頭前面，太長要請大人幫忙剪。'],
+    ['長在手前面、一根一根的是哪一個？', '✋', '手指', '🦶', '腳趾', '👂', '耳朵', '手指長在手前面，幫我們拿小東西和畫圖。'],
+    ['長在腳前面、小小的是哪一個？', '🦶', '腳趾', '✋', '手指', '👂', '耳朵', '腳趾長在腳前面，幫我們站穩和走路。'],
+    ['呼吸時空氣進到身體裡，是哪一個在工作？', '🫁', '肺', '🦷', '牙齒', '💇', '頭髮', '肺幫我們呼吸，把新鮮空氣送進身體裡。'],
+    ['嘴巴外面紅紅軟軟的是哪一個？', '👄', '嘴唇', '🦷', '牙齒', '👅', '舌頭', '嘴唇在嘴巴外面，乾乾的時候可以喝水。'],
+    ['在眼睛上面、像小橋的是哪一個？', '🤨', '眉毛', '👃', '鼻子', '👂', '耳朵', '眉毛在眼睛上面，可以擋住汗水流進眼睛。'],
+    ['紅紅的、在身體裡流動的是哪一個？', '🩸', '血液', '🦴', '骨頭', '💇', '頭髮', '血液在身體裡流動，把營養送到每個地方。'],
+    ['你是小醫生。吃東西前，要先做什麼？', '🧼', '洗手', '🪣', '玩泥巴', '👟', '摸鞋子', '吃東西前用肥皂洗手，手上的細菌才不會跑進肚子。'],
+    ['上完廁所，要記得做什麼？', '🧼', '洗手', '🍪', '直接吃餅乾', '🙂', '摸臉', '上完廁所要用肥皂洗手，才不會把細菌帶到食物上。'],
+    ['早上起床後，要先做什麼保護牙齒？', '🪥', '刷牙', '🍬', '吃糖果', '😴', '不洗臉', '早上起床刷牙，把嘴巴裡的細菌刷掉。'],
+    ['睡覺前，要做什麼才不會蛀牙？', '🪥', '刷牙', '🥤', '喝可樂', '🍪', '吃餅乾', '睡覺前刷牙，牙齒才不會被細菌咬出小洞。'],
+    ['咳嗽的時候，要怎麼做？', '😷', '摀住嘴巴', '🗣️', '對著別人咳', '🍽️', '對著食物咳', '咳嗽時摀住嘴巴，細菌才不會飛到別人身上。'],
+    ['打噴嚏的時候，要用什麼擋住？', '🤧', '衛生紙', '✋', '用手亂揮', '🍽️', '對著食物', '打噴嚏用衛生紙擋住，用完丟進垃圾桶再洗手。'],
+    ['流鼻涕的時候，要怎麼做？', '🤧', '用衛生紙擦', '👕', '用袖子擦', '🙂', '用手抹臉', '流鼻涕用衛生紙輕輕擦，擦完要洗手。'],
+    ['指甲太長了，要怎麼做？', '✂️', '剪指甲', '🦷', '咬指甲', '🙈', '不管它', '指甲太長容易藏細菌，請大人幫忙剪短。'],
+    ['頭髮髒髒的，要怎麼做？', '🚿', '洗頭髮', '🧢', '戴帽子藏起來', '✋', '抓一抓', '頭髮髒了要洗乾淨，頭皮才舒服。'],
+    ['流很多汗以後，要怎麼做？', '👕', '擦汗換衣服', '😴', '穿濕衣服睡覺', '🙈', '不理它', '流汗後擦乾、換乾衣服，身體才不會著涼不舒服。'],
+    ['太陽很大、覺得很熱，要怎麼做？', '💧', '喝水休息', '🏃', '一直跑不休息', '🧥', '穿厚外套', '天氣熱要喝水、在陰涼的地方休息。'],
+    ['口渴的時候，喝什麼最好？', '💧', '白開水', '🥤', '很多汽水', '🚫', '不喝水', '口渴喝白開水最好，汽水有很多糖，只能偶爾喝一點。'],
+    ['早上肚子餓，吃什麼最有精神？', '🥚', '營養早餐', '🍬', '只吃糖果', '🚫', '不吃早餐', '吃營養早餐，身體才有力氣玩和學習。'],
+    ['眼睛看平板很久累了，要怎麼做？', '👀', '看遠的地方休息', '📱', '一直看平板', '✋', '用力揉眼睛', '眼睛累了要休息，看一看遠遠的地方。'],
+    ['看書的時候，燈光要怎麼樣？', '💡', '燈光要夠亮', '🌑', '在暗暗的地方看', '📖', '把書貼很近', '看書燈光要夠亮，書不要貼眼睛太近。'],
+    ['耳朵癢癢的，要怎麼做？', '🧑', '找大人幫忙', '🥢', '用東西亂挖', '✏️', '用筆挖', '耳朵裡面很脆弱，不要自己亂挖，找大人幫忙。'],
+    ['牙齒痛痛的，要怎麼做？', '🦷', '告訴大人看牙醫', '🍬', '一直吃糖', '✋', '自己拔牙', '牙齒痛要告訴大人，請牙醫檢查，不要自己拔。'],
+    ['跌倒擦傷了，要怎麼做？', '🩹', '告訴大人清洗傷口', '✋', '用髒手摸', '🙈', '不管它', '擦傷要告訴大人，把傷口洗乾淨再貼上OK繃。'],
+    ['運動前，要先做什麼？', '🏃', '熱身動一動', '💨', '直接衝刺', '😴', '躺著不動', '運動前先熱身，身體準備好才不容易受傷。'],
+    ['運動完滿身汗，要怎麼做？', '💧', '喝水休息', '🍪', '不洗手吃東西', '👕', '穿濕衣服', '運動後喝水休息、擦汗換衣服，也要洗手。'],
+    ['晚上想睡覺了，要怎麼做？', '😴', '早點睡覺', '📱', '玩平板到半夜', '☕', '喝咖啡', '早點睡覺，身體和腦才能好好休息長大。'],
+    ['洗澡的時候，要用什麼洗身體？', '🧼', '用肥皂洗身體', '🛁', '只玩水不洗', '🧺', '用髒毛巾', '洗澡用肥皂把身體洗乾淨，再用乾淨毛巾擦乾。'],
+    ['吃水果前，要先做什麼？', '🍎', '把水果洗乾淨', '🍏', '直接咬沒洗的', '🪣', '在地上滾一滾', '水果先洗乾淨再吃，才不會吃進灰塵和細菌。'],
+    ['用完的衛生紙，要丟到哪裡？', '🗑️', '丟進垃圾桶', '🌱', '丟在地上', '👖', '藏在口袋', '垃圾丟進垃圾桶，環境乾淨大家才健康。']
+  ];
+  // 珊珊格式：[食物, emoji, 燈號 green/yellow/red, 解析]
+  // 綠燈＝蔬菜水果白開水，多吃；黃燈＝主食、肉蛋奶、堅果，營養但適量；紅燈＝高糖高油高鹽，少吃。
+  const BODY_G12_RAW = [
+    ['青江菜', '🥬', 'green', '青江菜是蔬菜，有很多纖維，綠燈可以多吃。'],
+    ['花椰菜', '🥦', 'green', '花椰菜是蔬菜，營養豐富，綠燈可以多吃。'],
+    ['紅蘿蔔', '🥕', 'green', '紅蘿蔔是蔬菜，對眼睛很好，綠燈可以多吃。'],
+    ['小黃瓜', '🥒', 'green', '小黃瓜清爽又有水分，綠燈可以多吃。'],
+    ['番茄', '🍅', 'green', '番茄是蔬菜，酸酸甜甜，綠燈可以多吃。'],
+    ['茄子', '🍆', 'green', '茄子是蔬菜，煮軟軟的很好吃，綠燈可以多吃。'],
+    ['甜椒', '🫑', 'green', '甜椒是蔬菜，顏色漂亮，綠燈可以多吃。'],
+    ['洋蔥', '🧅', 'green', '洋蔥是蔬菜，煮熟甜甜的，綠燈可以多吃。'],
+    ['香菇', '🍄', 'green', '香菇是蔬菜類，有纖維，綠燈可以多吃。'],
+    ['蘋果', '🍎', 'green', '蘋果是水果，有纖維和維生素，綠燈可以多吃。'],
+    ['香蕉', '🍌', 'green', '香蕉是水果，能補充能量，綠燈可以多吃。'],
+    ['水梨', '🍐', 'green', '水梨是水果，水分很多，綠燈可以多吃。'],
+    ['葡萄', '🍇', 'green', '葡萄是水果，一顆一顆洗乾淨吃，綠燈可以多吃。'],
+    ['柳丁', '🍊', 'green', '柳丁是水果，有維生素C，綠燈可以多吃。'],
+    ['西瓜', '🍉', 'green', '西瓜是水果，水分很多，綠燈可以多吃。'],
+    ['白開水', '💧', 'green', '白開水沒有糖，是最健康的飲料，綠燈可以多喝。'],
+    ['白飯', '🍚', 'yellow', '白飯是主食，給身體能量，黃燈吃適量就好。'],
+    ['糙米飯', '🍚', 'yellow', '糙米飯是主食，有纖維，黃燈吃適量就好。'],
+    ['麵條', '🍜', 'yellow', '麵條是主食，給身體能量，黃燈吃適量就好。'],
+    ['吐司', '🍞', 'yellow', '吐司是主食，黃燈吃適量，配蛋和蔬菜更好。'],
+    ['地瓜', '🍠', 'yellow', '地瓜是主食，有纖維，黃燈吃適量就好。'],
+    ['馬鈴薯', '🥔', 'yellow', '馬鈴薯是主食，蒸煮比油炸健康，黃燈吃適量。'],
+    ['雞蛋', '🥚', 'yellow', '雞蛋有蛋白質，營養很好，黃燈吃適量就好。'],
+    ['雞胸肉', '🍗', 'yellow', '雞胸肉有蛋白質，黃燈吃適量，少油煎煮更好。'],
+    ['魚肉', '🐟', 'yellow', '魚肉有蛋白質，黃燈吃適量，清蒸很健康。'],
+    ['牛奶', '🥛', 'yellow', '牛奶有鈣質幫助骨頭，黃燈喝適量就好。'],
+    ['起司', '🧀', 'yellow', '起司有鈣質但也比較鹹，黃燈吃適量就好。'],
+    ['堅果', '🥜', 'yellow', '堅果營養豐富但熱量高，黃燈吃一小把適量就好。'],
+    ['牛肉', '🥩', 'yellow', '牛肉有蛋白質和鐵，黃燈吃適量就好。'],
+    ['蝦子', '🦐', 'yellow', '蝦子有蛋白質，黃燈吃適量，煮熟再吃。'],
+    ['燕麥', '🥣', 'yellow', '燕麥是主食，有纖維，黃燈吃適量就好。'],
+    ['可樂', '🥤', 'red', '可樂有很多糖，紅燈要少喝，口渴喝白開水。'],
+    ['珍珠奶茶', '🧋', 'red', '珍珠奶茶糖很多，紅燈要少喝。'],
+    ['薯條', '🍟', 'red', '薯條是油炸食物，油和鹽很多，紅燈要少吃。'],
+    ['炸雞', '🍗', 'red', '炸雞油很多，紅燈要少吃，偶爾吃一點就好。'],
+    ['餅乾', '🍪', 'red', '餅乾糖和油不少，紅燈要少吃。'],
+    ['糖果', '🍬', 'red', '糖果幾乎都是糖，吃多容易蛀牙，紅燈要少吃。'],
+    ['巧克力', '🍫', 'red', '巧克力糖和油不少，紅燈要少吃。'],
+    ['蛋糕', '🍰', 'red', '蛋糕有很多糖和奶油，紅燈要少吃。'],
+    ['冰淇淋', '🍦', 'red', '冰淇淋糖很多，紅燈要少吃。'],
+    ['甜甜圈', '🍩', 'red', '甜甜圈是油炸又加糖，紅燈要少吃。'],
+    ['泡麵', '🍜', 'red', '泡麵鹽和油很多，紅燈要少吃。'],
+    ['香腸', '🌭', 'red', '香腸鹽和油很多，紅燈要少吃。'],
+    ['培根', '🥓', 'red', '培根油和鹽很多，紅燈要少吃。'],
+    ['含糖果汁', '🧃', 'red', '含糖果汁加了很多糖，紅燈要少喝，吃水果更好。'],
+    ['布丁', '🍮', 'red', '布丁有很多糖，紅燈要少吃。']
+  ];
+  // Vic 格式：[題目, 正解, 干擾1, 干擾2, 干擾3, 解析]
+  const BODY_G3_RAW = [
+    ['跑步時心跳變快，主要原因是？', '身體需要更多氧氣和營養，心臟加速把血液送出去', '心臟在提醒我們該睡覺了', '血液變少了', '骨頭在幫忙跳動', '運動時肌肉需要更多氧氣，心臟跳快一點，把血液送得更快。'],
+    ['心臟在身體裡的主要工作是？', '像幫浦一樣把血液送到全身', '消化食物', '製造骨頭', '過濾空氣', '心臟不停收縮，把血液送到全身，再把血液收回來。'],
+    ['血液流經肺部時，會發生什麼事？', '把二氧化碳交出去，帶走新鮮氧氣', '變成骨頭', '把食物切碎', '製造汗水', '血液在肺裡交換氣體：放下二氧化碳，帶走氧氣送給全身。'],
+    ['我們呼出的氣裡，哪一種氣體變多了？', '二氧化碳', '氧氣', '氮氣', '氫氣', '身體用掉氧氣產生二氧化碳，再經由肺呼出去。'],
+    ['呼吸時，空氣依序經過哪裡？', '鼻子→氣管→肺', '嘴巴→胃→肺', '耳朵→氣管→心臟', '鼻子→食道→胃', '空氣從鼻子或嘴巴進入，經過氣管到達肺，在肺裡交換氧氣。'],
+    ['用鼻子呼吸有什麼好處？', '鼻毛和鼻腔能擋灰塵、溫暖空氣', '可以吃東西更快', '讓骨頭變硬', '讓頭髮長更快', '鼻子能過濾灰塵、加濕和溫暖空氣，比一直用嘴巴呼吸好。'],
+    ['打嗝或嗆到時，食物和空氣的通道為什麼要分開？', '避免食物跑進氣管造成嗆咳', '讓聲音變大', '讓牙齒更整齊', '讓血液流更快', '吞嚥時會暫時蓋住氣管入口，食物才會進食道而不是氣管，所以吃東西不要邊笑邊吞。'],
+    ['骨頭在身體裡有什麼功用？', '支撐身體、保護內臟', '消化食物', '製造聲音', '過濾血液', '骨骼支撐身體、保護腦和心臟等重要器官，還和肌肉一起讓我們活動。'],
+    ['頭骨最重要的功用是？', '保護裡面的腦', '幫助消化', '製造血液的聲音', '讓頭髮變色', '頭骨像安全帽一樣包住腦，保護它不受撞擊。'],
+    ['肋骨主要保護哪兩個器官？', '心臟和肺', '胃和腸', '眼睛和耳朵', '肝和腎', '一根根肋骨圍成胸腔，保護心臟和肺。'],
+    ['我們能彎曲手肘，是因為骨頭之間有？', '關節', '牙齒', '血管', '神經末梢', '骨頭相接的地方叫關節，讓手肘、膝蓋可以彎曲活動。'],
+    ['肌肉和骨頭如何合作讓手臂彎起來？', '肌肉收縮，拉動骨頭', '骨頭自己變短', '血液把手臂推起來', '皮膚把手臂拉起來', '肌肉收縮時拉動骨頭，關節就彎曲，動作就完成了。'],
+    ['想讓骨頭強壯，哪一組習慣最好？', '喝牛奶、曬太陽、常運動', '只吃糖果、多喝汽水', '整天坐著不動', '不吃蔬菜', '鈣質、維生素D（曬太陽幫助身體製造）和運動，都能幫助骨頭強壯。'],
+    ['食物進到嘴巴後，第一步消化是？', '牙齒咬碎、口水幫忙分解', '胃酸立刻把食物變成血液', '骨頭把食物磨碎', '肺把食物吹小', '消化從嘴巴開始：牙齒咀嚼，口水也開始分解食物。'],
+    ['食物離開嘴巴後，依序經過哪裡？', '食道→胃→小腸→大腸', '氣管→肺→胃', '食道→肺→小腸', '胃→食道→大腸', '食物經食道到胃攪拌分解，再到小腸吸收營養，最後大腸吸收水分。'],
+    ['小腸最重要的工作是？', '吸收食物裡的營養', '製造骨頭', '把空氣送進血液', '讓心臟跳動', '小腸內壁有很多絨毛，把營養吸收進血液送到全身。'],
+    ['大腸主要負責什麼？', '吸收水分，形成糞便', '吸收氧氣', '製造牙齒', '分解聲音', '大腸吸收剩餘食物的水分，剩下的形成糞便排出體外。'],
+    ['細嚼慢嚥對消化有什麼幫助？', '食物變小塊，胃比較好處理', '讓牙齒變少', '讓血液變甜', '讓骨頭變軟', '慢慢咬碎食物，胃和腸的工作會比較輕鬆，也比較不容易嗆到。'],
+    ['吃太快又吃太飽，肚子不舒服時應該？', '休息一下，下次慢慢吃、吃八分飽', '立刻跑步消化', '再吃一碗', '喝很多汽水', '吃太快太飽會讓胃負擔大，休息並調整吃法；如果一直不舒服要告訴大人。'],
+    ['牙齒表面的琺瑯質有什麼功用？', '保護牙齒，是身體最硬的組織', '製造口水', '讓牙齒變甜', '幫助呼吸', '琺瑯質包在牙齒外面保護它，但怕酸和細菌，所以要刷牙少吃糖。'],
+    ['蛀牙是怎麼形成的？', '細菌利用糖產生酸，慢慢侵蝕牙齒', '牙齒自己融化', '喝水太多', '刷牙太認真', '嘴裡的細菌吃糖產生酸，酸會侵蝕牙齒形成蛀洞，所以吃甜食後要漱口刷牙。'],
+    ['正確刷牙方式是哪一個？', '刷毛斜貼牙齦，輕輕小幅度刷，每次約兩分鐘', '用力橫刷越快越好', '只刷前面看得到的地方', '不用牙膏乾刷就好', '刷牙要刷到每一面和牙齦邊緣，力氣太大反而傷牙齦。'],
+    ['牙線或牙間刷的功用是？', '清掉牙齒縫裡牙刷刷不到的食物渣', '讓牙齒變白發光', '代替刷牙', '讓嘴巴變香就好', '牙縫容易卡食物渣，用牙線清乾淨可以減少蛀牙。'],
+    ['乳牙換成恆齒，大約從幾歲開始？', '六歲左右', '一歲', '十五歲', '三十歲', '大約六歲開始換牙，恆齒要用一輩子，要好好保護。'],
+    ['腦和脊髓合起來叫做？', '中樞神經系統', '消化系統', '呼吸系統', '骨骼系統', '腦和脊髓是中樞神經，負責接收訊息和指揮身體。'],
+    ['手碰到很燙的東西會立刻縮回來，是因為？', '反射動作保護身體', '骨頭自己決定', '血液變熱', '肌肉在睡覺', '反射讓身體先躲開危險，不用等大腦慢慢想，保護我們不受傷。'],
+    ['眼睛的瞳孔在暗的地方會？', '變大，讓更多光進來', '變小', '消失', '變成方形', '瞳孔會依光線調整大小：暗處變大、亮處變小。'],
+    ['耳朵裡哪個構造幫助我們保持平衡？', '內耳的半規管', '耳垂', '耳垢', '耳骨的聲音', '內耳除了聽聲音，還有半規管幫助身體保持平衡。'],
+    ['皮膚有什麼重要功用？', '保護身體、感覺冷熱痛、調節體溫', '消化食物', '製造骨頭', '吸收氧氣', '皮膚是身體的防護衣，也能感覺觸碰和冷熱，流汗還能散熱。'],
+    ['流汗最主要的功用是？', '蒸發帶走熱量，幫身體降溫', '排出所有毒素', '讓皮膚變色', '製造血液', '汗水蒸發會帶走熱量，運動或天熱時幫助身體降溫，所以要補充水分。'],
+    ['發燒時，正確的態度是？', '告訴大人、休息喝水，必要時就醫', '自己亂吃藥', '泡冰水澡', '繼續劇烈運動', '發燒是身體在對抗病菌的反應之一，要告訴大人評估，不要自己亂吃藥。'],
+    ['感冒時咳嗽打噴嚏，怎麼做最能保護別人？', '戴口罩、摀口鼻、勤洗手', '對著別人咳', '共用杯子', '不洗手摸食物', '口罩和洗手能減少病菌傳播，生病時多休息。'],
+    ['洗手為什麼要用肥皂搓二十秒？', '肥皂能包住並帶走細菌病毒', '讓手變香就好', '讓指甲變長', '讓皮膚變白', '肥皂加上搓洗和沖水，能把手上的病菌沖掉，只用水沖效果差很多。'],
+    ['傷口流血時，第一步應該？', '用乾淨紗布或布壓住止血並告訴大人', '用髒手摸傷口', '繼續玩不管它', '塗口水', '先壓住止血、保持乾淨並告訴大人，嚴重時要就醫處理。'],
+    ['扭傷腳踝腫起來，當下應該？', '停止活動、休息冰敷並告訴大人', '繼續跑跳', '用力按摩腫起來的地方', '泡熱水', '扭傷先休息、冰敷、抬高，告訴大人；若很痛或不能走要就醫。'],
+    ['小學生每天大約需要睡多久？', '九到十一小時', '四小時', '六小時', '十四小時以上', '學齡兒童需要約九到十一小時睡眠，睡飽學習和生長都更好。'],
+    ['睡覺時身體在做什麼？', '修復身體、整理記憶、分泌生長激素', '完全停止運作', '消化骨頭', '製造牙齒', '睡眠幫助身體修復、腦整理白天學到的東西，也和生長有關。'],
+    ['每天運動對身體的好處不包括哪一個？', '讓骨頭變脆', '讓心臟更強壯', '幫助睡眠', '讓肌肉有力氣', '規律運動讓心肺、肌肉和骨頭都更健康，也幫助睡眠和心情。'],
+    ['運動時口渴、頭暈，應該？', '停下來到陰涼處休息喝水，告訴大人', '硬撐繼續跑', '喝很多汽水', '不喝水', '運動要適時補水，頭暈不舒服要停下來休息並告訴大人。'],
+    ['一天喝水的好習慣是？', '分次喝白開水，不要等很渴才喝', '只喝含糖飲料', '一天只喝一口', '睡前一次喝很多', '身體需要水分，分次喝白開水最好，含糖飲料不能代替水。'],
+    ['早餐對上午的學習有什麼幫助？', '補充能量，讓腦和身體有精神', '讓人想睡覺', '沒有任何幫助', '讓牙齒變整齊', '睡了一晚身體需要能量，吃營養早餐，上午比較有精神專心。'],
+    ['看螢幕一段時間後，保護眼睛的方法是？', '看遠處休息、保持距離和亮度適中', '把螢幕貼近眼睛', '在全暗房間看', '用力揉眼睛', '適時休息看遠處、保持距離，能減少眼睛疲勞。']
+  ];
+  const BODY_LIGHTS = [
+    { key: 'green', emoji: '🟢', name: '綠燈', sub: '多吃' },
+    { key: 'yellow', emoji: '🟡', name: '黃燈', sub: '適量' },
+    { key: 'red', emoji: '🔴', name: '紅燈', sub: '少吃' }
+  ];
+  function buildBodyBank(level) {
+    if (level === 'k') return BODY_K_RAW.map((r, i) => ({
+      id: `body_k_${i + 1}`, prompt: r[0],
+      opts: [{ emoji: r[1], text: r[2] }, { emoji: r[3], text: r[4] }, { emoji: r[5], text: r[6] }],
+      ans: r[2], tip: r[7]
+    }));
+    if (level === 'g12') return BODY_G12_RAW.map((r, i) => ({
+      id: `body_g12_${i + 1}`, food: r[0], emoji: r[1], light: r[2], tip: r[3],
+      prompt: `你是小醫生。「${r[0]}」應該放進哪一個營養紅綠燈？`
+    }));
+    return BODY_G3_RAW.map((r, i) => ({
+      id: `body_g3_${i + 1}`, prompt: r[0], opts: [r[1], r[2], r[3], r[4]], ans: r[1], tip: r[5]
+    }));
+  }
+  // Ollie 全注音：量詞題庫注音字典＋本遊戲缺字
+  const BODY_ZY_EXTRA = {
+    '身':'ㄕㄣ','體':'ㄊㄧˇ','醫':'ㄧ','生':'ㄕㄥ','照':'ㄓㄠˋ','顧':'ㄍㄨˋ','眼':'ㄧㄢˇ','睛':'ㄐㄧㄥ',
+    '耳':'ㄦˇ','朵':'ㄉㄨㄛˇ','鼻':'ㄅㄧˊ','子':'ㄗˇ','嘴':'ㄗㄨㄟˇ','巴':'ㄅㄚ˙','牙':'ㄧㄚˊ','齒':'ㄔˇ',
+    '舌':'ㄕㄜˊ','頭':'ㄊㄡˊ','手':'ㄕㄡˇ','腳':'ㄐㄧㄠˇ','腿':'ㄊㄨㄟˇ','臂':'ㄅㄧˋ','髮':'ㄈㄚˇ','臉':'ㄌㄧㄢˇ',
+    '心':'ㄒㄧㄣ','臟':'ㄗㄤˋ','腦':'ㄋㄠˇ','骨':'ㄍㄨˇ','指':'ㄓˇ','甲':'ㄐㄧㄚˇ','趾':'ㄓˇ','肺':'ㄈㄟˋ',
+    '唇':'ㄔㄨㄣˊ','眉':'ㄇㄟˊ','毛':'ㄇㄠˊ','血':'ㄒㄧㄝˇ','液':'ㄧˋ','刷':'ㄕㄨㄚ','洗':'ㄒㄧˇ','咳':'ㄎㄜˊ',
+    '嗽':'ㄙㄡˋ','噴':'ㄆㄣ','嚏':'ㄊㄧˋ','涕':'ㄊㄧˋ','剪':'ㄐㄧㄢˇ','汗':'ㄏㄢˋ','曬':'ㄕㄞˋ',
+    '渴':'ㄎㄜˇ','餓':'ㄜˋ','累':'ㄌㄟˋ','燈':'ㄉㄥ','癢':'ㄧㄤˇ','痛':'ㄊㄨㄥˋ','跌':'ㄉㄧㄝ','擦':'ㄘㄚ',
+    '傷':'ㄕㄤ','熱':'ㄖㄜˋ','睡':'ㄕㄨㄟˋ','澡':'ㄗㄠˇ','果':'ㄍㄨㄛˇ','垃':'ㄌㄜˋ','圾':'ㄙㄜˋ','桶':'ㄊㄨㄥˇ',
+    '東':'ㄉㄨㄥ','顏':'ㄧㄢˊ','見':'ㄐㄧㄢˋ','形':'ㄒㄧㄥˊ','狀':'ㄓㄨㄤˋ','光':'ㄍㄨㄤ','夠':'ㄍㄡˋ','聲':'ㄕㄥ',
+    '離':'ㄌㄧˊ','聞':'ㄨㄣˊ','味':'ㄨㄟˋ','碎':'ㄙㄨㄟˋ','嚐':'ㄔㄤˊ','鹹':'ㄒㄧㄢˊ','道':'ㄉㄠˋ','步':'ㄅㄨˋ',
+    '撐':'ㄔㄥ','躍':'ㄩㄝˋ','抬':'ㄊㄞˊ','揮':'ㄏㄨㄟ','撲':'ㄆㄨ','像':'ㄒㄧㄤˋ','浦':'ㄆㄨˇ','飽':'ㄅㄠˇ',
+    '覺':'ㄐㄧㄠˋ','精':'ㄐㄧㄥ','穩':'ㄨㄣˇ','擋':'ㄉㄤˇ','先':'ㄒㄧㄢ','什':'ㄕㄣˊ','麼':'ㄇㄜ˙','菌':'ㄐㄩㄣˋ',
+    '肚':'ㄉㄨˋ','泥':'ㄋㄧˊ','摸':'ㄇㄛ','廁':'ㄘㄜˋ','所':'ㄙㄨㄛˇ','蛀':'ㄓㄨˋ','洞':'ㄉㄨㄥˋ','怎':'ㄗㄣˇ',
+    '摀':'ㄨˇ','丟':'ㄉㄧㄡ','亂':'ㄌㄨㄢˋ','輕':'ㄑㄧㄥ','袖':'ㄒㄧㄡˋ','易':'ㄧˋ','藏':'ㄘㄤˊ','髒':'ㄗㄤ',
+    '換':'ㄏㄨㄢˋ','濕':'ㄕ','理':'ㄌㄧˇ','陰':'ㄧㄣ','休':'ㄒㄧㄡ','息':'ㄒㄧˊ','汽':'ㄑㄧˋ','偶':'ㄡˇ',
+    '爾':'ㄦˇ','平':'ㄆㄧㄥˊ','久':'ㄐㄧㄡˇ','揉':'ㄖㄡˊ','樣':'ㄧㄤˋ','近':'ㄐㄧㄣˋ','暗':'ㄢˋ','弱':'ㄖㄨㄛˋ',
+    '自':'ㄗˋ','己':'ㄐㄧˇ','挖':'ㄨㄚ','告':'ㄍㄠˋ','訴':'ㄙㄨˋ','檢':'ㄐㄧㄢˇ','查':'ㄔㄚˊ','拔':'ㄅㄚˊ',
+    '繃':'ㄅㄥ','清':'ㄑㄧㄥ','受':'ㄕㄡˋ','衝':'ㄔㄨㄥ','刺':'ㄘˋ','躺':'ㄊㄤˇ','半':'ㄅㄢˋ','咖':'ㄎㄚ',
+    '啡':'ㄈㄟ','塵':'ㄔㄣˊ','環':'ㄏㄨㄢˊ','境':'ㄐㄧㄥˋ','健':'ㄐㄧㄢˋ','確':'ㄑㄩㄝˋ','部':'ㄅㄨˋ','位':'ㄨㄟˋ',
+    '慣':'ㄍㄨㄢˋ','答':'ㄉㄚˊ'
+  };
+  function bodyZyMap() {
+    return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, BODY_ZY_EXTRA);
+  }
+
+  function startBodyDoctor() {
+    const level = App.state.level;
+    const isK = level === 'k';
+    const battle = App.createBattle({ capBossHp: 8 });
+    const monster = battle.monster();
+    const bank = buildBodyBank(level);
+    const queue = App.smartShuffle('bodyDoctor_' + level, bank, x => x.id);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    const history = [];
+    const zyMap = bodyZyMap();
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🦷 照顧好 ${correct} / ${battle.bossMaxHp()} 次`;
+    }
+    function zyText(str) {
+      if (!isK) return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
+      return frag;
+    }
+    function roleText() {
+      if (isK) return '你是小醫生，照顧身體！聽一聽，選出正確的身體部位或好習慣。';
+      if (level === 'g12') return '你是小醫生，照顧身體！把食物放進營養紅綠燈：🟢綠燈多吃（蔬菜水果白開水）・🟡黃燈適量（主食、肉蛋奶、堅果）・🔴紅燈少吃（高糖高油高鹽）。';
+      return '你是小醫生，照顧身體！用身體系統常識回答情境題，選出最正確的做法或說明。';
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+      const q = queue[idx % queue.length];
+      const ansText = level === 'g12'
+        ? `${BODY_LIGHTS.find(l => l.key === q.light).emoji} ${BODY_LIGHTS.find(l => l.key === q.light).name}（${BODY_LIGHTS.find(l => l.key === q.light).sub}）`
+        : q.ans;
+      let hist = history.find(h => h.id === q.id);
+      if (!hist) {
+        hist = { id: q.id, q: q.prompt, ans: ansText, tip: q.tip, wrong: false };
+        history.push(hist);
+      }
+      const $fb = el('div');
+      const $opts = el('div', { class: 'options body-opts' + (level === 'g3' ? ' cols-2' : ' cols-3') });
+
+      function onCorrect(btn) {
+        locked = true;
+        correct++;
+        btn.classList.add('correct');
+        $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+        battle.hitBoss();
+        App.confetti(26);
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
+          el('div', null, isK ? zyText('🎉 答對了！小醫生好棒！') : '🎉 答對了！小醫生好棒！'),
+          el('span', { class: 'meaning' }, isK ? zyText(`💡 ${q.tip}`) : `💡 ${q.tip}`)
+        ));
+        const isDone = battle.isHeroDead() || battle.isBossDead();
+        nextTimer = setTimeout(() => {
+          if (isDone) return finish();
+          idx++;
+          show();
+        }, isK ? 2200 : 2400);
+      }
+      function onWrong(btn) {
+        mistakes++;
+        hist.wrong = true;
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        battle.hitHero();
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          isK ? zyText(`😅 再想一想喔！被 ${monster.zh} 咬一口`) : `😅 再想一想喔！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+        if (battle.isHeroDead()) {
+          locked = true;
+          nextTimer = setTimeout(finish, 1200);
+        }
+      }
+
+      if (level === 'g12') {
+        BODY_LIGHTS.forEach(light => {
+          const btn = el('button', {
+            class: `opt body-light body-light-${light.key}`,
+            'data-lens-wrong': light.key !== q.light ? '1' : '0',
+            'data-light': light.key
+          },
+            el('span', { class: 'opt-emoji' }, light.emoji),
+            el('span', { class: 'body-opt-text' }, `${light.name}・${light.sub}`)
+          );
+          btn.addEventListener('click', () => {
+            if (locked || ended || btn.disabled) return;
+            if (light.key === q.light) onCorrect(btn); else onWrong(btn);
+          });
+          $opts.appendChild(btn);
+        });
+      } else if (isK) {
+        shuffle(q.opts).forEach(opt => {
+          const btn = el('button', {
+            class: 'opt body-opt is-k',
+            'data-lens-wrong': opt.text !== q.ans ? '1' : '0',
+            'data-ans': opt.text
+          },
+            el('span', { class: 'opt-emoji' }, opt.emoji),
+            el('span', { class: 'body-opt-text' }, zyText(opt.text))
+          );
+          btn.addEventListener('click', () => {
+            if (locked || ended || btn.disabled) return;
+            if (opt.text === q.ans) onCorrect(btn); else onWrong(btn);
+          });
+          if (window.speechSynthesis) {
+            $opts.appendChild(el('div', { class: 'body-opt-row' }, btn,
+              el('button', {
+                type: 'button', class: 'shin-opt-speak', 'aria-label': `朗讀 ${opt.text}`,
+                onclick: (e) => { e.preventDefault(); e.stopPropagation(); if (App.speak) App.speak(opt.text); }
+              }, '🔊')));
+          } else {
+            $opts.appendChild(btn);
+          }
+        });
+      } else {
+        shuffle(q.opts).forEach(optText => {
+          const btn = el('button', {
+            class: 'opt body-opt meaning-opt',
+            'data-lens-wrong': optText !== q.ans ? '1' : '0',
+            'data-ans': optText
+          }, optText);
+          btn.addEventListener('click', () => {
+            if (locked || ended || btn.disabled) return;
+            if (optText === q.ans) onCorrect(btn); else onWrong(btn);
+          });
+          $opts.appendChild(btn);
+        });
+      }
+
+      const $card = el('div', { class: 'question-card body-card' },
+        el('div', { class: 'body-role' }, isK ? zyText(roleText()) : roleText()),
+        level === 'g12' ? el('div', { class: 'body-food' },
+          el('span', { class: 'body-food-emoji' }, q.emoji),
+          el('span', { class: 'body-food-name' }, q.food)
+        ) : null,
+        el('div', { class: 'prompt body-prompt' + (isK ? ' is-k' : '') }, isK ? zyText(`🦷 ${q.prompt}`) : `🦷 ${q.prompt}`)
+      );
+      if (App.speakBtn) {
+        const $speak = App.speakBtn(() => q.prompt);
+        if ($speak) $card.appendChild($speak);
+      }
+      $body.append($card, $opts, $fb);
+      if (isK && App.speak) App.speak(q.prompt);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `身體小醫生！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(history, '🦷 身體小醫生解析');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `照顧好 ${correct} / ${battle.bossMaxHp()} 次（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startBodyDoctor, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜身體小醫生` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
   App.games.clockMaker = { start: startClockMaker };
   App.games.taiwanMap = { start: startTaiwanMap };
   App.games.shinchanQuiz = { start: startShinchanQuiz };
   App.games.measureQuiz = { start: startMeasureQuiz };
   App.games.magnetGame = { start: startMagnetGame };
   App.games.shopChange = { start: startShopChange, buildBank: buildShopBank, greedy: shopGreedy };
+  App.games.bodyDoctor = { start: startBodyDoctor, buildBank: buildBodyBank, zyMap: bodyZyMap };
 })();

@@ -1482,27 +1482,27 @@
     {
       id: 'math', emoji: '🌋', name: '數學火山',
       cls: 'isl-math', accent: '#ea580c',
-      keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem', 'fractionPizza']
+      keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem', 'fractionPizza', 'columnMath']
     },
     {
       id: 'idiom', emoji: '🎋', name: '語文竹林',
       cls: 'isl-idiom', accent: '#16a34a',
-      keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace']
+      keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace', 'readingDetective']
     },
     {
       id: 'en', emoji: '☁️', name: '英文天空城',
       cls: 'isl-en', accent: '#0284c7',
-      keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'colorRace']
+      keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace']
     },
     {
       id: 'brain', emoji: '🧩', name: '腦力迷宮',
       cls: 'isl-brain', accent: '#7c3aed',
-      keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku']
+      keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku', 'tangram', 'rhythmMaster']
     },
     {
       id: 'life', emoji: '🏡', name: '生活小鎮',
       cls: 'isl-life', accent: '#db2777',
-      keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz', 'shopChange']
+      keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz', 'shopChange', 'bodyDoctor']
     }
   ];
 
@@ -1579,7 +1579,8 @@
         { key: 'mathRace', cls: 'c-blue', emoji: '🏎️', name: '極速數學賽車', sub: '左中右三車道狂飆，衝過正確答案！' },
         (isTest || level === 'g3') ? { key: 'scaleMath', cls: 'c-blue', emoji: '⚖️', name: '天秤比大小', sub: '分數小數・公尺公分・公斤公克・公升毫升換算！' } : null,
         (isTest || level !== 'k') ? { key: 'wordProblem', cls: 'c-pink', emoji: '📝', name: '數學應用題', sub: level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題' } : null,
-        (isTest || level !== 'k') ? { key: 'fractionPizza', cls: 'c-orange', emoji: '🍕', name: '分數披薩店', sub: level === 'g3' ? '切披薩學分數・等值分數・分數加減！' : '切一半、四個人分披薩，認識 1/2 和 1/4！' } : null
+        (isTest || level !== 'k') ? { key: 'fractionPizza', cls: 'c-orange', emoji: '🍕', name: '分數披薩店', sub: level === 'g3' ? '切披薩學分數・等值分數・分數加減！' : '切一半、四個人分披薩，認識 1/2 和 1/4！' } : null,
+        (isTest || level !== 'k') ? { key: 'columnMath', cls: 'c-purple', emoji: '🧮', name: '直式計算擂台', sub: level === 'g3' ? '三位數加減・兩位數乘除直式，一格一格算！' : '兩位數加減直式，進位退位一格一格算！' } : null
       ].filter(Boolean),
       idiom: [
         (isTest || level === 'g3') ? { key: 'meaning', cls: 'c-green', emoji: '📖', name: '看說明猜成語', sub: '看說明選成語・看成語選說明' } : null,
@@ -1588,13 +1589,16 @@
         (isTest || level === 'g3') ? { key: 'context', cls: 'c-blue', emoji: '💬', name: '句子填成語', sub: '讀一段句子，選出適合的成語' } : null,
         (isTest || level === 'g3') ? { key: 'search', cls: 'c-orange', emoji: '🔍', name: '成語方格尋寶', sub: '10×10 漢字迷宮，圈出所有成語' } : null,
         (isTest || level === 'g3') ? { key: 'typoHunt', cls: 'c-purple', emoji: '🧐', name: '挑錯字達人', sub: '找出句子裡用錯的字（的/得、乾/幹等）' } : null,
-        (isTest || level !== 'k') ? { key: 'radicalRace', cls: 'c-blue', emoji: '🏎️', name: '部首極速賽車', sub: level === 'g12' ? '三車道衝刺！選出國字的正確部首' : '進階易混淆部首極速挑戰！' } : null
+        (isTest || level !== 'k') ? { key: 'radicalRace', cls: 'c-blue', emoji: '🏎️', name: '部首極速賽車', sub: level === 'g12' ? '三車道衝刺！選出國字的正確部首' : '進階易混淆部首極速挑戰！' } : null,
+        { key: 'readingDetective', cls: 'c-green', emoji: '📖', name: '閱讀理解小偵探', sub: level === 'k' ? '聽故事選圖片，在故事裡找線索！' : (level === 'g12' ? '讀短段落找線索，答案藏在句子裡！' : '推論題＋主旨題，用線索破案！') }
       ].filter(Boolean),
       brain: [
         { key: 'geomDrop', cls: 'c-purple', emoji: '🧩', name: '幾何拼圖挑戰', sub: level === 'k' ? '從 8 塊中選 2 塊拼出目標形狀' : (level === 'g12' ? '從 8 塊中選 2～3 塊拼出目標形狀' : '從 8 塊中選 2～4 塊拼出目標形狀') },
         { key: 'colorDrop', cls: 'c-pink', emoji: '🎨', name: '調色盤挑戰', sub: '從 8 顆彩球中選 2 顆調出目標顏色！' },
         { key: 'logicPuzzle', cls: 'c-blue', emoji: '🧠', name: '圖形邏輯推演', sub: level === 'k' ? '看規律選下一個・找不一樣（3 選 1）' : (level === 'g12' ? '序列規律・九宮格推演（4 選 1）' : '數列・棋盤格・九宮格進階推演（4 選 1）') },
-        { key: 'sudoku', cls: 'c-orange', emoji: '🔢', name: '數獨', sub: level === 'k' ? '圖案數獨 4×4～5×5，每排每行不重複！' : (level === 'g12' ? '數獨 5×5～6×6，動腦填滿整盤！' : '數獨 7×7～8×8，挑戰完整一盤！') }
+        { key: 'sudoku', cls: 'c-orange', emoji: '🔢', name: '數獨', sub: level === 'k' ? '圖案數獨 4×4～5×5，每排每行不重複！' : (level === 'g12' ? '數獨 5×5～6×6，動腦填滿整盤！' : '數獨 7×7～8×8，挑戰完整一盤！') },
+        { key: 'tangram', cls: 'c-green', emoji: '🧩', name: '七巧板', sub: level === 'k' ? '3～4 片大板拼房子、小船，點一點就吸附！' : (level === 'g12' ? '5 片拼動物和物件，轉一轉方向！' : '完整 7 片拼複雜圖形，挑戰七巧板大師！') },
+        { key: 'rhythmMaster', cls: 'c-pink', emoji: '🎵', name: '節奏大師', sub: level === 'k' ? '聽怪獸打鼓，跟著拍大鼓！2～3 拍慢慢來' : (level === 'g12' ? '聽節奏跟著拍！4 拍含休止符，沒打不要拍' : '8 拍切分音＋附點節奏，聽準拍點跟著拍！') }
       ],
       life: [
         { key: 'clockMaker', cls: 'c-orange', emoji: '🕰️', name: '小小鐘錶匠', sub: level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題') },
@@ -1602,6 +1606,7 @@
         { key: 'shinchanQuiz', cls: 'c-pink', emoji: '🖍️', name: '小新生活問答', sub: level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識') },
         { key: 'magnetGame', cls: 'c-purple', emoji: '🧲', name: '磁鐵接物大挑戰', sub: '異極相吸接食物・同極相斥彈飛炸彈！' },
         { key: 'shopChange', cls: 'c-orange', emoji: '💰', name: '小小老闆找錢', sub: level === 'k' ? '當小老闆收錢數硬幣！100 元以內慢慢數' : (level === 'g12' ? '當小老闆收錢找零・沒百鈔用零錢找' : '大鈔找零・湊整數付款・最少張數獎勵') },
+        { key: 'bodyDoctor', cls: 'c-green', emoji: '🦷', name: '身體小醫生', sub: level === 'k' ? '當小醫生認身體部位・刷牙洗手好習慣！' : (level === 'g12' ? '當小醫生把食物放進營養紅綠燈！' : '身體系統情境題・心臟骨骼消化大挑戰！') },
         (isTest || level !== 'g3') ? { key: 'measureQuiz', cls: 'c-blue', emoji: '📏', name: '量詞大考驗', sub: level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰' } : null
       ].filter(Boolean),
       en: [
@@ -1630,6 +1635,8 @@
           : (level === 'g12'
             ? { key: 'enDialogue7', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Q&A traps: Do/Are/Can!' }
             : { key: 'enDialogue8', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Grammar traps: Do/Does/Did/Will!' }),
+        { key: 'phonicsSpell', cls: 'c-blue', emoji: '🔤', name: '自然發音拼讀', sub: level === 'k' ? '聽單字找第一個聲音的字母！' : (level === 'g12' ? '聽聲音依序點字母，拼出 CVC 短字！' : '雙字母音 sh/ch/ee/ea，依序拼出單字！') },
+        { key: 'enRoleplay', cls: 'c-pink', emoji: '🗣️', name: '英文情境對話', sub: level === 'k' ? '在情境裡跟別人說話，聽一聽選你要說的話！' : (level === 'g12' ? '餐廳點餐・買東西・問路，選句把對話講完！' : '完整情境對話 4～6 輪，選正確回應講到底！') },
         (isTest || level === 'k')
           ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '28 Basic + Tricky Colors Turbo Race!' }
           : null,

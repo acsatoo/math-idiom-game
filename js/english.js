@@ -1,6 +1,6 @@
 /* Kindergarten English: Look & Choose (Full English UI + Hand-drawn SVGs) */
 (function () {
-  const { el, rand, shuffle, sample } = App;
+  const { el, rand, shuffle, sample, rubyChar } = App;
   const ROUND = 25;
   const IMG_VER = '20';
 
@@ -944,6 +944,861 @@
     show();
   }
 
+  /* ==================== 🔤 自然發音拼讀（聽聲音把單字拼出來） ====================
+     Ollie：看圖片＋聽單字，選正確首字母（3 選 1，中文說明全注音）。
+     珊珊：CVC 短字，聽音依序點字母拼出（字母鍵盤含干擾字母），拼完揭曉圖片與中文意思。
+     Vic：較長字＋雙字母音（sh/ch/ee/ea 等 digraph 當一塊），依序點字母／字母組合拼字。
+     題目不先顯示完整單字；拼錯扣血可重試，拼對攻擊怪獸。 */
+  const PS_K_RAW = [
+    ['apple', '🍎', '蘋果'], ['ant', '🐜', '螞蟻'], ['insect', '🐞', '昆蟲'],
+    ['bear', '🐻', '熊'], ['bird', '🐦', '鳥'], ['box', '📦', '盒子'],
+    ['cat', '🐱', '貓'], ['cake', '🍰', '蛋糕'], ['dog', '🐶', '狗'],
+    ['duck', '🦆', '鴨子'], ['egg', '🥚', '蛋'], ['elephant', '🐘', '大象'],
+    ['fish', '🐟', '魚'], ['frog', '🐸', '青蛙'], ['goat', '🐐', '山羊'],
+    ['grape', '🍇', '葡萄'], ['hat', '🎩', '帽子'], ['hen', '🐔', '母雞'],
+    ['jam', '🫙', '果醬'], ['juice', '🧃', '果汁'], ['kite', '🪁', '風箏'],
+    ['koala', '🐨', '無尾熊'], ['lion', '🦁', '獅子'], ['lemon', '🍋', '檸檬'],
+    ['monkey', '🐵', '猴子'], ['moon', '🌙', '月亮'], ['nose', '👃', '鼻子'],
+    ['nut', '🥜', '堅果'], ['octopus', '🐙', '章魚'], ['orange', '🍊', '柳丁'],
+    ['pig', '🐷', '豬'], ['penguin', '🐧', '企鵝'], ['queen', '👑', '女王'],
+    ['rabbit', '🐰', '兔子'], ['rain', '🌧️', '雨'], ['sun', '☀️', '太陽'],
+    ['snake', '🐍', '蛇'], ['tiger', '🐯', '老虎'], ['turtle', '🐢', '烏龜'],
+    ['umbrella', '☂️', '雨傘'], ['van', '🚐', '廂型車'], ['violin', '🎻', '小提琴'],
+    ['whale', '🐳', '鯨魚'], ['wolf', '🐺', '狼'], ['zebra', '🦓', '斑馬']
+  ];
+  const PS_G12_RAW = [
+    ['cat', '🐱', '貓'], ['dog', '🐶', '狗'], ['pig', '🐷', '豬'], ['hen', '🐔', '母雞'],
+    ['sun', '☀️', '太陽'], ['bed', '🛏️', '床'], ['bus', '🚌', '公車'], ['cup', '🥤', '杯子'],
+    ['map', '🗺️', '地圖'], ['pen', '🖊️', '筆'], ['ten', '🔟', '十'], ['red', '🔴', '紅色'],
+    ['hot', '🔥', '熱的'], ['fox', '🦊', '狐狸'], ['box', '📦', '盒子'], ['jam', '🫙', '果醬'],
+    ['leg', '🦵', '腿'], ['net', '🥅', '網子'], ['van', '🚐', '廂型車'], ['web', '🕸️', '蜘蛛網'],
+    ['kid', '🧒', '小孩'], ['mud', '🟤', '泥巴'], ['run', '🏃', '跑'], ['sit', '🪑', '坐'],
+    ['bag', '🎒', '包包'], ['bat', '🦇', '蝙蝠'], ['cap', '🧢', '帽子'], ['dig', '⛏️', '挖'],
+    ['fan', '🪭', '扇子'], ['gum', '🍬', '口香糖'], ['hat', '🎩', '帽子'], ['jet', '✈️', '噴射機'],
+    ['lip', '👄', '嘴唇'], ['log', '🪵', '木頭'], ['man', '👨', '男人'], ['mop', '🧹', '拖把'],
+    ['nut', '🥜', '堅果'], ['pan', '🍳', '平底鍋'], ['pet', '🐾', '寵物'], ['pot', '🍲', '鍋子'],
+    ['rat', '🐀', '老鼠'], ['sad', '😢', '難過的'], ['six', '6️⃣', '六'], ['tub', '🛁', '浴缸'],
+    ['wet', '💧', '濕的'], ['yes', '✅', '是的'], ['egg', '🥚', '蛋'], ['ant', '🐜', '螞蟻']
+  ];
+  const PS_G3_RAW = [
+    ['ship', '🚢', '船', ['sh', 'i', 'p']], ['shop', '🏪', '商店', ['sh', 'o', 'p']],
+    ['fish', '🐟', '魚', ['f', 'i', 'sh']], ['wish', '🌟', '願望', ['w', 'i', 'sh']],
+    ['shell', '🐚', '貝殼', ['sh', 'e', 'll']], ['sheep', '🐑', '綿羊', ['sh', 'ee', 'p']],
+    ['chip', '🍟', '薯片', ['ch', 'i', 'p']], ['chop', '🪓', '砍', ['ch', 'o', 'p']],
+    ['rich', '💰', '有錢的', ['r', 'i', 'ch']], ['lunch', '🍱', '午餐', ['l', 'u', 'n', 'ch']],
+    ['bench', '🪑', '長椅', ['b', 'e', 'n', 'ch']], ['chick', '🐤', '小雞', ['ch', 'i', 'ck']],
+    ['chicken', '🐔', '雞', ['ch', 'i', 'ck', 'e', 'n']], ['kitchen', '🍳', '廚房', ['k', 'i', 't', 'ch', 'e', 'n']],
+    ['think', '🤔', '想', ['th', 'i', 'n', 'k']], ['bath', '🛁', '洗澡', ['b', 'a', 'th']],
+    ['math', '🔢', '數學', ['m', 'a', 'th']], ['tooth', '🦷', '牙齒', ['t', 'oo', 'th']],
+    ['thank', '🙏', '謝謝', ['th', 'a', 'n', 'k']], ['wheel', '🛞', '輪子', ['wh', 'ee', 'l']],
+    ['queen', '👑', '女王', ['qu', 'ee', 'n']], ['tree', '🌳', '樹', ['t', 'r', 'ee']],
+    ['bee', '🐝', '蜜蜂', ['b', 'ee']], ['feet', '🦶', '腳', ['f', 'ee', 't']],
+    ['green', '🟢', '綠色', ['g', 'r', 'ee', 'n']], ['sleep', '😴', '睡覺', ['s', 'l', 'ee', 'p']],
+    ['eat', '🍽️', '吃', ['ea', 't']], ['sea', '🌊', '大海', ['s', 'ea']],
+    ['leaf', '🍃', '葉子', ['l', 'ea', 'f']], ['read', '📖', '閱讀', ['r', 'ea', 'd']],
+    ['beach', '🏖️', '海灘', ['b', 'ea', 'ch']], ['team', '👥', '隊伍', ['t', 'ea', 'm']],
+    ['moon', '🌙', '月亮', ['m', 'oo', 'n']], ['book', '📖', '書', ['b', 'oo', 'k']],
+    ['cook', '👨‍🍳', '廚師', ['c', 'oo', 'k']], ['zoo', '🦁', '動物園', ['z', 'oo']],
+    ['foot', '🦶', '腳掌', ['f', 'oo', 't']], ['rain', '🌧️', '雨', ['r', 'ai', 'n']],
+    ['train', '🚂', '火車', ['t', 'r', 'ai', 'n']], ['day', '☀️', '白天', ['d', 'ay']],
+    ['play', '🎮', '玩', ['p', 'l', 'ay']], ['boat', '⛵', '船', ['b', 'oa', 't']],
+    ['goat', '🐐', '山羊', ['g', 'oa', 't']], ['soap', '🧼', '肥皂', ['s', 'oa', 'p']],
+    ['house', '🏠', '房子', ['h', 'ou', 'se']], ['mouse', '🐭', '老鼠', ['m', 'ou', 'se']],
+    ['cow', '🐄', '牛', ['c', 'ow']], ['snow', '❄️', '雪', ['s', 'n', 'ow']],
+    ['car', '🚗', '汽車', ['c', 'ar']], ['star', '⭐', '星星', ['s', 't', 'ar']],
+    ['park', '🌳', '公園', ['p', 'ar', 'k']], ['corn', '🌽', '玉米', ['c', 'or', 'n']],
+    ['horse', '🐴', '馬', ['h', 'or', 'se']], ['tiger', '🐯', '老虎', ['t', 'i', 'g', 'er']],
+    ['sister', '👧', '姊妹', ['s', 'i', 's', 't', 'er']], ['duck', '🦆', '鴨子', ['d', 'u', 'ck']],
+    ['clock', '🕰️', '時鐘', ['c', 'l', 'o', 'ck']], ['king', '🤴', '國王', ['k', 'i', 'ng']],
+    ['sing', '🎤', '唱歌', ['s', 'i', 'ng']], ['pink', '🩷', '粉紅色', ['p', 'i', 'nk']]
+  ];
+  function buildPhonicsSpellBank(level) {
+    const raw = level === 'k' ? PS_K_RAW : (level === 'g12' ? PS_G12_RAW : PS_G3_RAW);
+    return raw.map((r, i) => ({
+      id: `phonicsSpell_${level}_${i + 1}`, w: r[0], emoji: r[1], zh: r[2],
+      parts: r[3] ? r[3].slice() : [...r[0]]
+    }));
+  }
+  // Ollie 全注音：量詞題庫注音字典＋本遊戲缺字（說明與中文意思）
+  const PS_ZY_EXTRA = {
+    '拼':'ㄆㄧㄣ','字':'ㄗˋ','師':'ㄕ','聽':'ㄊㄧㄥ','找':'ㄓㄠˇ','第':'ㄉㄧˋ','聲':'ㄕㄥ','音':'ㄧㄣ',
+    '母':'ㄇㄨˇ','單':'ㄉㄢ','哪':'ㄋㄚˇ','個':'ㄍㄜ˙','答':'ㄉㄚˊ','對':'ㄉㄨㄟˋ','意':'ㄧˋ','思':'ㄙ',
+    '是':'ㄕˋ','再':'ㄗㄞˋ','想':'ㄒㄧㄤˇ','被':'ㄅㄟˋ','咬':'ㄧㄠˇ','口':'ㄎㄡˇ','蘋':'ㄆㄧㄥˊ','果':'ㄍㄨㄛˇ',
+    '螞':'ㄇㄚˇ','蟻':'ㄧˇ','昆':'ㄎㄨㄣ','蟲':'ㄔㄨㄥˊ','熊':'ㄒㄩㄥˊ','鳥':'ㄋㄧㄠˇ','盒':'ㄏㄜˊ','子':'ㄗˇ',
+    '貓':'ㄇㄠ','蛋':'ㄉㄢˋ','糕':'ㄍㄠ','狗':'ㄍㄡˇ','鴨':'ㄧㄚ','象':'ㄒㄧㄤˋ','魚':'ㄩˊ','青':'ㄑㄧㄥ',
+    '蛙':'ㄨㄚ','山':'ㄕㄢ','羊':'ㄧㄤˊ','葡':'ㄆㄨˊ','萄':'ㄊㄠˊ','帽':'ㄇㄠˋ','雞':'ㄐㄧ','醬':'ㄐㄧㄤˋ',
+    '汁':'ㄓ','風':'ㄈㄥ','箏':'ㄓㄥ','無':'ㄨˊ','尾':'ㄨㄟˇ','獅':'ㄕ','檸':'ㄋㄧㄥˊ','檬':'ㄇㄥˊ',
+    '猴':'ㄏㄡˊ','月':'ㄩㄝˋ','亮':'ㄌㄧㄤˋ','鼻':'ㄅㄧˊ','堅':'ㄐㄧㄢ','章':'ㄓㄤ','柳':'ㄌㄧㄡˇ',
+    '丁':'ㄉㄧㄥ','豬':'ㄓㄨ','企':'ㄑㄧˋ','鵝':'ㄜˊ','女':'ㄋㄩˇ','王':'ㄨㄤˊ','兔':'ㄊㄨˋ','雨':'ㄩˇ',
+    '太':'ㄊㄞˋ','陽':'ㄧㄤˊ','蛇':'ㄕㄜˊ','老':'ㄌㄠˇ','虎':'ㄏㄨˇ','烏':'ㄨ','龜':'ㄍㄨㄟ','傘':'ㄙㄢˇ',
+    '廂':'ㄒㄧㄤ','型':'ㄒㄧㄥˊ','車':'ㄔㄜ','小':'ㄒㄧㄠˇ','提':'ㄊㄧˊ','琴':'ㄑㄧㄣˊ','鯨':'ㄐㄧㄥ',
+    '狼':'ㄌㄤˊ','斑':'ㄅㄢ','馬':'ㄇㄚˇ','你':'ㄋㄧˇ','一':'ㄧ','出':'ㄔㄨ','來':'ㄌㄞˊ','正':'ㄓㄥˋ',
+    '確':'ㄑㄩㄝˋ','的':'ㄉㄜ˙','這':'ㄓㄜˋ','開':'ㄎㄞ','始':'ㄕˇ','吧':'ㄅㄚ˙'
+  };
+  function psZyMap() {
+    return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, PS_ZY_EXTRA);
+  }
+  // Ollie 首字母選項：正解＋2 個干擾（避開同音 c/k、wh/qu 等第二個字母，避免兩解）
+  function psFirstLetterOptions(item) {
+    const ans = item.w[0];
+    const banned = new Set([ans, 'x']);
+    if (ans === 'c') banned.add('k');
+    if (ans === 'k') banned.add('c');
+    if (/^(wh|qu|ch|sh|th)/.test(item.w)) banned.add(item.w[1]);
+    const pool = shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c => !banned.has(c)));
+    return shuffle([ans, pool[0], pool[1]]);
+  }
+  // 珊珊／Vic 拼字鍵盤：需要的字母（重複字母給重複鍵）＋干擾鍵，總數珊珊 8、Vic 9（或 parts+3）
+  function psMakeTiles(item, level) {
+    const parts = item.parts;
+    const total = level === 'g12' ? 8 : Math.max(9, parts.length + 3);
+    const need = Math.max(0, total - parts.length);
+    const used = new Set(parts);
+    let distractors = [];
+    if (level === 'g12') {
+      const vowels = shuffle([...'aeiou'].filter(c => !used.has(c)));
+      const cons = shuffle([...'bcdfghjklmnpqrstvwyz'].filter(c => !used.has(c)));
+      if (vowels.length && need > 0) distractors.push(vowels[0]);
+      distractors = distractors.concat(cons).slice(0, need);
+    } else {
+      const digraphs = shuffle(['sh', 'ch', 'th', 'wh', 'ee', 'ea', 'oo', 'ai', 'ay', 'oa', 'ou', 'ow', 'ar', 'or', 'er', 'ck', 'ng']
+        .filter(d => !used.has(d)));
+      const letters = shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c => !used.has(c)));
+      distractors = digraphs.slice(0, Math.min(2, need)).concat(letters).slice(0, need);
+    }
+    return shuffle([...parts, ...distractors]);
+  }
+
+  function startPhonicsSpell() {
+    const level = App.state.level;
+    const isK = level === 'k';
+    const bank = buildPhonicsSpellBank(level);
+    const queue = App.smartShuffle('phonicsSpell_' + level, bank, x => x.id);
+    const battle = App.createBattle({ capBossHp: 8 });
+    const monster = battle.monster();
+    const zyMap = psZyMap();
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
+    let current = null, cursor = 0, tileBtns = [];
+    const history = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🔤 拼好 ${correct} / ${battle.bossMaxHp()} 個`;
+    }
+    function zyText(str) {
+      if (!isK) return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
+      return frag;
+    }
+    function roleText() {
+      if (isK) return '你是小小拼字師！聽一聽，找出第一個聲音的字母。';
+      if (level === 'g12') return '你是小小拼字師！聽聲音，依序點字母，把單字拼出來。';
+      return '你是小小拼字師！聽聲音，依序點字母和雙字母組合，把單字拼出來。';
+    }
+    function speakWord() {
+      App.speakEn(current.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6);
+    }
+    function remainingParts() {
+      return isK ? [current.w[0]] : current.parts.slice(cursor);
+    }
+    // 放大鏡道具：劃掉 1 個純干擾鍵（不劃之後還需要的字母）；沒有干擾鍵時閃爍下一塊
+    if (battle.setOptionHintFn) {
+      battle.setOptionHintFn(() => {
+        if (ended || locked || !current) return false;
+        const remain = remainingParts();
+        const cands = tileBtns.filter(b => !b.disabled && !remain.includes(b.dataset.text));
+        if (cands.length) {
+          const pick = cands[rand(0, cands.length - 1)];
+          pick.disabled = true;
+          pick.style.opacity = '0.28';
+          pick.style.textDecoration = 'line-through';
+          return true;
+        }
+        const btn = tileBtns.find(b => !b.disabled && b.dataset.text === remain[0]);
+        if (btn) {
+          btn.classList.add('is-hint');
+          setTimeout(() => btn.classList.remove('is-hint'), 2600);
+          return true;
+        }
+        return false;
+      });
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      cursor = 0;
+      tileBtns = [];
+      updateHud();
+      $body.innerHTML = '';
+      current = queue[idx % queue.length];
+      let hist = history.find(h => h.id === current.id);
+      if (!hist) {
+        hist = {
+          id: current.id,
+          q: isK ? `聽音選首字母：${current.emoji}（${current.zh}）` : `聽音拼字：${current.emoji}（${current.zh}）`,
+          ans: isK ? `${current.w}，第一個字母是 ${current.w[0].toUpperCase()}`
+                   : `${current.parts.join(' + ')} = ${current.w}`,
+          tip: `「${current.w}」的意思是${current.zh}。`,
+          wrong: false
+        };
+        history.push(hist);
+      }
+      const $fb = el('div');
+      const $pic = el('div', { class: 'ps-pic' }, isK ? current.emoji : '🎧');
+      const $slots = el('div', { class: 'phonics-slots ps-slots' });
+      function renderSlots() {
+        $slots.innerHTML = '';
+        if (isK) return;
+        current.parts.forEach((part, i) => {
+          $slots.appendChild(el('div', {
+            class: 'phonics-slot' + (i < cursor ? ' done' : (i === cursor ? ' active' : ''))
+          }, i < cursor ? part : '___'));
+          if (i < current.parts.length - 1) $slots.appendChild(el('span', { class: 'phonics-plus' }, '＋'));
+        });
+      }
+      renderSlots();
+
+      const $card = el('div', { class: 'question-card ps-card' },
+        el('div', { class: 'ps-role' }, zyText(roleText())),
+        $pic,
+        el('div', { class: 'prompt ps-prompt' },
+          zyText(isK ? '這個單字的第一個聲音，是哪一個字母？'
+                     : (level === 'g12' ? '聽一聽，依序點字母拼出來！' : '聽一聽，依序點字母／雙字母組合拼出來！'))),
+        $slots,
+        el('button', {
+          class: 'pill-btn on ps-listen', 'aria-label': '聽單字',
+          onclick: () => speakWord()
+        }, zyText('🔊 聽單字'))
+      );
+
+      function goNext() {
+        clearTimeout(nextTimer);
+        if (battle.isHeroDead() || battle.isBossDead()) return finish();
+        idx++;
+        show();
+      }
+      function onComplete() {
+        locked = true;
+        correct++;
+        battle.hitBoss();
+        App.confetti(26);
+        updateHud();
+        $pic.textContent = current.emoji;
+        $pic.classList.add('revealed');
+        renderSlots();
+        App.speakEn(current.w);
+        const wordNode = isK
+          ? el('span', { class: 'ps-word' },
+              el('span', { class: 'ps-first' }, current.w[0]), current.w.slice(1))
+          : el('span', { class: 'ps-word' }, current.parts.join(' + ') + ' = ' + current.w);
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
+          el('div', null, zyText('🎉 答對了！'), ' ', wordNode),
+          el('span', { class: 'meaning' },
+            zyText(isK ? `第一個聲音是 ${current.w[0].toUpperCase()}，意思是${current.zh}。`
+                       : `意思是${current.zh}。`)),
+          el('div', { style: 'margin-top:10px' },
+            el('button', { class: 'pill-btn on ps-next', onclick: goNext },
+              (battle.isHeroDead() || battle.isBossDead()) ? '看結果 ▶' : '下一題 ▶'))
+        ));
+        nextTimer = setTimeout(goNext, isK ? 2400 : 2600);
+      }
+      function onWrong(btn, laterPart) {
+        mistakes++;
+        hist.wrong = true;
+        btn.classList.remove('wrong-pop');
+        void btn.offsetWidth;
+        btn.classList.add('wrong-pop');
+        // 純干擾鍵劃掉避免重複誤點；之後還需要的字母保留可再點
+        if (!laterPart) {
+          btn.disabled = true;
+          btn.style.opacity = '0.35';
+          btn.style.textDecoration = 'line-through';
+        }
+        battle.hitHero();
+        updateHud();
+        speakWord();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          zyText(laterPart ? '😅 這個聲音等一下才用到喔！再聽一次，想想下一個聲音。'
+                           : (isK ? `😅 再聽一次，想想第一個聲音！被 ${monster.zh} 咬一口`
+                                  : `😅 再聽一次，想想下一個聲音！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`))));
+        if (battle.isHeroDead()) {
+          locked = true;
+          nextTimer = setTimeout(finish, 1200);
+        }
+      }
+
+      let $keys;
+      if (isK) {
+        $keys = el('div', { class: 'options cols-3 ps-opts' });
+        psFirstLetterOptions(current).forEach(letter => {
+          const btn = el('button', {
+            class: 'opt en-letter ps-letter',
+            'data-lens-wrong': letter !== current.w[0] ? '1' : '0',
+            'data-text': letter
+          }, letter.toUpperCase());
+          btn.addEventListener('click', () => {
+            if (locked || ended || btn.disabled) return;
+            if (letter === current.w[0]) {
+              btn.classList.add('correct');
+              [...$keys.children].forEach(b => (b.disabled = true));
+              onComplete();
+            } else {
+              onWrong(btn, false);
+            }
+          });
+          tileBtns.push(btn);
+          $keys.appendChild(btn);
+        });
+      } else {
+        const tiles = psMakeTiles(current, level);
+        $keys = el('div', { class: 'phonics-grid ps-grid' + (tiles.length > 8 ? ' cols3' : '') });
+        const TILE_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af', '#bae6fd', '#fde68a', '#bbf7d0'];
+        tiles.forEach((text, i) => {
+          const btn = el('button', {
+            class: 'phonics-tile ps-tile',
+            style: `background:${TILE_COLORS[i % TILE_COLORS.length]}`,
+            'data-lens-wrong': current.parts.includes(text) ? '0' : '1',
+            'data-text': text
+          }, text);
+          btn.addEventListener('click', () => {
+            if (locked || ended || btn.disabled) return;
+            if (text === current.parts[cursor]) {
+              btn.disabled = true;
+              btn.classList.add('used');
+              App.sfx('good');
+              cursor++;
+              renderSlots();
+              if (cursor >= current.parts.length) {
+                [...$keys.children].forEach(b => (b.disabled = true));
+                onComplete();
+              }
+            } else {
+              onWrong(btn, remainingParts().includes(text));
+            }
+          });
+          tileBtns.push(btn);
+          $keys.appendChild(btn);
+        });
+      }
+
+      $body.append($card, $keys, $fb);
+      speakWord();
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const { extra, modal } = App.buildQuizReview(history, '🔤 自然發音拼讀解析');
+      App.showResult({
+        emoji: lost ? '💀' : '🏆',
+        title: lost ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
+                    : `拼字大師！打倒 LV.${monster.tier} ${monster.zh}！`,
+        score: `拼好 ${correct} / ${battle.bossMaxHp()} 個（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startPhonicsSpell, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜🔤 自然發音拼讀` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    show();
+  }
+
+  /* ==================== 🗣️ 英文情境對話（enRoleplay，角色扮演選句） ====================
+     與既有 enDialogue（單句 Q&A 文法陷阱）區分：玩家身在一個生活情境裡，
+     對方一句一句跟你說話，你選「你要說的那句話」，把整段對話講完。
+     Ollie：極簡打招呼／請求，聽音選句配圖（選項有圖＋🔊 先聽再選），中文全注音。
+     珊珊：一輪情境 2～3 句簡單回應（3 選 1）。Vic：完整對話 4～6 輪（4 選 1）＋解析。
+     每個情境都有「你的任務」，讓正解唯一（不會出現兩句都說得通）；
+     題目與答錯提示都不先講出答案，答對才揭曉解析。答錯扣血、該選項劃掉，可重選到對為止，
+     對話流程因此永遠連貫。怪獸血量＝本局對話總輪數，講完整段情境才通關。 */
+  // Ollie：[情境圖, 情境說明(注音), 對方名字, 對方圖, 對方說, 你要說, 答案圖, [[干擾句, 圖]...], 中文意思]
+  const RP_K_RAW = [
+    ['👋', '朋友跟你揮手。', 'Mia', '👧', 'Hello!', 'Hello!', '😊', [['Bye!', '🚶'], ['Thank you!', '🙏']], '你好'],
+    ['🎁', '朋友送你禮物。', 'Tom', '👦', 'This is for you.', 'Thank you!', '🙏', [['Hello!', '👋'], ['Good night!', '🌙']], '謝謝你'],
+    ['🏫', '早上到學校。', 'Teacher', '👩‍🏫', 'Good morning!', 'Good morning!', '☀️', [['Good night!', '🌙'], ['Bye!', '🚶']], '早安'],
+    ['🛏️', '要睡覺了。', 'Mom', '👩', 'Good night!', 'Good night!', '🌙', [['Good morning!', '☀️'], ['Hello!', '👋']], '晚安'],
+    ['🚪', '要回家了。', 'Mia', '👧', 'Bye!', 'Bye!', '👋', [['Hello!', '😊'], ['Thank you!', '🙏']], '再見'],
+    ['🧸', '你幫了朋友。', 'Tom', '👦', 'Thank you!', "You're welcome!", '😊', [['Bye!', '🚶'], ['Good night!', '🌙']], '不客氣'],
+    ['😢', '你不小心撞到朋友。', 'Mia', '👧', 'Ouch!', 'Sorry!', '😢', [['Thank you!', '🙏'], ['Hello!', '👋']], '對不起'],
+    ['🍎', '你想吃蘋果。', 'Mom', '👩', 'Do you want an apple?', 'Yes, please.', '🍎', [['No, thank you.', '🙅'], ['Bye!', '🚶']], '好的，請給我'],
+    ['🥛', '你不想喝牛奶。', 'Mom', '👩', 'Do you want milk?', 'No, thank you.', '🙅', [['Yes, please.', '🥛'], ['Hello!', '👋']], '不用了，謝謝'],
+    ['💧', '你很渴，想喝水。', 'Mom', '👩', 'What do you want?', 'Water, please.', '💧', [['Bye!', '🚶'], ['Good night!', '🌙']], '請給我水'],
+    ['🍪', '你想吃餅乾。', 'Dad', '👨', 'What do you want?', 'A cookie, please.', '🍪', [['Thank you!', '🙏'], ['Hello!', '👋']], '請給我餅乾'],
+    ['🧸', '你想玩玩具熊。', 'Teacher', '👩‍🏫', 'What do you want?', 'A teddy bear, please.', '🧸', [['Good morning!', '☀️'], ['Sorry!', '😢']], '請給我玩具熊'],
+    ['😊', '朋友問你好不好。', 'Mia', '👧', 'How are you?', "I'm fine.", '😊', [['Bye!', '🚶'], ['Thank you!', '🙏']], '我很好'],
+    ['🎂', '今天是朋友的生日。', 'Tom', '👦', 'Hello!', 'Happy birthday!', '🎂', [['Good night!', '🌙'], ['Sorry!', '😢']], '生日快樂'],
+    ['🤧', '朋友打噴嚏了。', 'Mia', '👧', 'Achoo!', 'Bless you!', '🤧', [['Thank you!', '🙏'], ['Bye!', '🚶']], '祝你健康'],
+    ['🚶', '老師說要排隊。', 'Teacher', '👩‍🏫', 'Line up, please.', 'OK!', '👍', [['No!', '🙅'], ['Bye!', '👋']], '好的'],
+    ['📖', '你想看書。', 'Mom', '👩', 'What do you want?', 'A book, please.', '📖', [['Good night!', '🌙'], ['Hello!', '👋']], '請給我書'],
+    ['🍌', '你想吃香蕉。', 'Dad', '👨', 'Do you want a banana?', 'Yes, please.', '🍌', [['No, thank you.', '🙅'], ['Sorry!', '😢']], '好的，請給我'],
+    ['🥦', '你不想吃花椰菜。', 'Mom', '👩', 'Do you want broccoli?', 'No, thank you.', '🙅', [['Yes, please.', '🥦'], ['Happy birthday!', '🎂']], '不用了，謝謝'],
+    ['🆘', '你需要幫忙。', 'Teacher', '👩‍🏫', 'Can I help you?', 'Help me, please.', '🆘', [['Bye!', '🚶'], ['Good morning!', '☀️']], '請幫幫我'],
+    ['🚻', '你想去廁所。', 'Teacher', '👩‍🏫', 'Yes?', 'Toilet, please.', '🚻', [['Thank you!', '🙏'], ['Hello!', '👋']], '我想去廁所'],
+    ['✋', '你想舉手回答。', 'Teacher', '👩‍🏫', 'Who knows?', 'Me, please!', '✋', [['Bye!', '🚶'], ['Sorry!', '😢']], '選我，選我'],
+    ['🎨', '你畫完圖給媽媽看。', 'Mom', '👩', 'Wow, beautiful!', 'Thank you!', '🙏', [['Good night!', '🌙'], ['Sorry!', '😢']], '謝謝你'],
+    ['🛝', '朋友邀你玩溜滑梯，你想玩。', 'Tom', '👦', "Let's play!", "OK! Let's go!", '🛝', [['Good night!', '🌙'], ['No, thank you.', '🙅']], '好，我們走吧'],
+    ['🍦', '你想吃冰淇淋。', 'Dad', '👨', 'What do you want?', 'Ice cream, please.', '🍦', [['Bye!', '🚶'], ['Sorry!', '😢']], '請給我冰淇淋'],
+    ['🐶', '你看到小狗，想摸牠。', 'Sam', '👦', 'Hello! This is my dog.', 'Can I touch it?', '🐶', [['Good night!', '🌙'], ['Thank you!', '🙏']], '我可以摸牠嗎']
+  ];
+  // 珊珊／Vic：[情境圖, 情境名, 英文名, 你的任務, 對方名字, 對方圖, 輪次]
+  // 輪次：[對方說, 你要說, [干擾句...], 解析]
+  const RP_G12_RAW = [
+    ['🍔', '餐廳點餐', 'At a Restaurant', '你想吃漢堡，還想喝果汁。', 'Waiter', '🧑‍🍳', [
+      ['Hello! What do you want?', 'I want a hamburger, please.', ['I want a book, please.', 'Good night!'], '「I want ..., please.」是禮貌地說「我想要…」，點餐很好用。'],
+      ['What do you want to drink?', 'Juice, please.', ['A hamburger, please.', "I'm fine, thank you."], 'drink 是「喝」，問喝的就回答果汁 Juice。'],
+      ['Here you are.', 'Thank you!', ['Sorry!', 'Good night!'], 'Here you are. 是「給你」，拿到東西要說 Thank you!']
+    ]],
+    ['🧸', '買玩具', 'At a Toy Shop', '你想買一隻紅色的玩具熊。', 'Clerk', '🧑', [
+      ['Can I help you?', 'I want a teddy bear, please.', ['I want a hamburger, please.', "I'm fine, thank you."], 'Can I help you? 是店員問「需要幫忙嗎？」，說出你想要的東西。'],
+      ['What color do you want?', 'Red, please.', ['Juice, please.', 'Good morning!'], 'color 是「顏色」，你要的是紅色 Red。'],
+      ['Here you are.', 'Thank you very much!', ["I'm sorry.", 'Good night!'], 'Thank you very much! 是「非常謝謝你」，比 Thank you 更有禮貌。']
+    ]],
+    ['🗺️', '問路去公園', 'Asking the Way', '你想去公園，不知道怎麼走。', 'Woman', '👩', [
+      ['Hello! Can I help you?', 'Where is the park?', ['What time is it?', 'I like parks.'], '問地點用 Where is ...?「…在哪裡？」'],
+      ['Go straight and turn left.', 'Thank you!', ["You're welcome.", "I'm hungry."], '別人幫你指路，要說 Thank you!；You’re welcome 是回答別人的謝謝。']
+    ]],
+    ['🩺', '看醫生', 'At the Doctor', '你肚子痛，來看醫生。', 'Doctor', '👨‍⚕️', [
+      ["What's wrong?", 'My stomach hurts.', ['I want juice.', "I'm happy."], 'What’s wrong? 是「怎麼了？」；stomach 是肚子，hurts 是「痛」。'],
+      ['Open your mouth, please.', 'OK.', ['No, thank you.', 'Good night!'], '醫生請你張開嘴巴檢查，回答 OK.「好」。'],
+      ['Take this medicine.', 'Thank you, Doctor.', ['Happy birthday!', 'Where is the park?'], 'medicine 是「藥」，拿了藥要謝謝醫生。']
+    ]],
+    ['🏫', '跟老師借鉛筆', 'At School', '你沒有鉛筆，想跟老師借。', 'Teacher', '👩‍🏫', [
+      ["What's wrong?", "I don't have a pencil.", ['I like pencils.', "It's sunny."], 'I don’t have ... 是「我沒有…」，說出你缺的東西。'],
+      ['Here is a pencil.', 'Thank you, Teacher.', ['Sorry, Teacher.', 'Good night, Teacher.'], '老師借你鉛筆，要說 Thank you, Teacher.']
+    ]],
+    ['👋', '認識新朋友', 'A New Friend', '你想認識 Mia，還想跟她一起玩。', 'Mia', '👧', [
+      ["Hello! I'm Mia.", 'Hello! Nice to meet you.', ['Good night!', 'Thank you very much!'], 'Nice to meet you. 是「很高興認識你」，第一次見面這樣說。'],
+      ['How are you?', "I'm fine, thank you.", ['I want juice.', "I'm seven."], 'How are you? 問你好不好，回答 I’m fine, thank you.'],
+      ["Let's play together!", "OK! Let's go!", ['Good morning!', "I'm sorry."], 'Let’s play together! 是「一起玩吧！」，想玩就說 OK! Let’s go!']
+    ]],
+    ['🍦', '買冰淇淋', 'Ice Cream Shop', '你想吃草莓口味的冰淇淋。', 'Clerk', '🧑', [
+      ['What flavor do you want?', 'Strawberry, please.', ['A book, please.', 'Good night!'], 'flavor 是「口味」，草莓是 strawberry。'],
+      ['Here you are. Enjoy!', 'Thank you!', ["I'm sorry.", 'Where is it?'], 'Enjoy! 是「好好享用」，拿到冰淇淋說 Thank you!']
+    ]],
+    ['📚', '圖書館找書', 'At the Library', '你想找一本關於動物的書。', 'Librarian', '👩', [
+      ['Can I help you?', 'I want a book about animals.', ['I want a hamburger.', "I'm fine, thank you."], 'about 是「關於」，a book about animals 就是「一本關於動物的書」。'],
+      ["It's over there.", 'Thank you!', ["You're welcome.", 'Good night!'], 'over there 是「在那邊」，別人告訴你位置，要說謝謝。']
+    ]],
+    ['🚌', '搭公車去動物園', 'On the Bus', '你想去動物園，問司機這班車有沒有到。', 'Driver', '🧑‍✈️', [
+      ['Hello!', 'Does this bus go to the zoo?', ['I want a zoo.', 'How old are you?'], 'Does this bus go to ...? 是問「這班車有到…嗎？」'],
+      ['Yes, it does.', 'Thank you!', ["I'm sorry.", 'Good night!'], '司機說有到，回答 Thank you!']
+    ]],
+    ['🎂', '生日派對', 'Birthday Party', '今天是 Tom 的生日，你送他一台玩具車。', 'Tom', '👦', [
+      ['Hello! Welcome!', 'Happy birthday, Tom!', ['Good night, Tom!', "I'm sorry, Tom."], '生日快樂是 Happy birthday!'],
+      ['Thank you! Is this for me?', "Yes, it's for you.", ['No, it\'s juice.', 'I want juice.'], 'Is this for me? 是「這是給我的嗎？」，回答 Yes, it’s for you.'],
+      ['Wow, a toy car! I love it!', "I'm happy you like it.", ['My stomach hurts.', 'Where is the park?'], 'I’m happy you like it. 是「你喜歡我很開心」。']
+    ]],
+    ['🌧️', '問天氣', 'How Is the Weather?', '你想知道今天的天氣，下雨就要帶傘。', 'Ben', '👦', [
+      ['Hello!', "How's the weather today?", ['I want weather.', 'Happy birthday!'], 'How’s the weather today? 是問「今天天氣如何？」'],
+      ["It's rainy.", 'I need an umbrella.', ['I need ice cream.', "I'm fine, thank you."], 'rainy 是「下雨的」，下雨天需要 umbrella「雨傘」。']
+    ]],
+    ['🐶', '摸小狗', 'A Cute Dog', '你想摸小狗，先問主人可不可以。', 'Sam', '👦', [
+      ['Hello! This is my dog.', 'Can I touch your dog?', ['I want your dog.', 'Where is your dog?'], 'Can I touch ...? 是禮貌地問「我可以摸…嗎？」'],
+      ['Yes, you can.', 'Thank you!', ["I'm sorry.", 'Good night!'], '主人答應了，要說 Thank you!']
+    ]],
+    ['🍞', '買麵包', 'At the Bakery', '你想買兩個小圓麵包。', 'Clerk', '🧑', [
+      ['Can I help you?', 'Two buns, please.', ['One bun, please.', 'Juice, please.'], 'bun 是小圓麵包，你要兩個，所以是 Two buns。'],
+      ['Here you are.', 'Thank you!', ["You're welcome.", 'Happy birthday!'], '拿到麵包說 Thank you!；You’re welcome 是別人謝你時才說。']
+    ]],
+    ['🤧', '身體不舒服', 'Not Feeling Well', '你頭痛，想坐下來休息。', 'Teacher', '👩‍🏫', [
+      ['Are you OK?', 'No, my head hurts.', ["Yes, I'm happy.", 'I want a pencil.'], 'head 是頭，My head hurts. 是「我頭痛」。'],
+      ['Sit down and rest.', 'OK. Thank you, Teacher.', ["Let's play!", 'Good morning, Teacher.'], 'rest 是「休息」，老師讓你休息，要謝謝老師。']
+    ]],
+    ['🛝', '公園玩耍', 'At the Park', '你想玩溜滑梯，邀朋友一起。', 'Lily', '👧', [
+      ['What do you want to play?', "Let's play on the slide!", ['I want juice.', "I'm sleepy."], 'slide 是溜滑梯，Let’s play on the slide! 是「我們去玩溜滑梯吧！」'],
+      ["OK! Let's go!", 'Yay!', ["I'm sorry.", 'Good night!'], '朋友答應了，開心地說 Yay!「耶！」']
+    ]],
+    ['🏠', '放學回家', 'Coming Home', '你放學回家，跟媽媽打招呼，你肚子餓了。', 'Mom', '👩', [
+      ["Hello! You're home!", "Hi, Mom! I'm home.", ['Good night, Mom!', 'Bye, Mom!'], 'I’m home. 是「我回來了」。'],
+      ['How was school?', 'It was fun!', ['I want a hamburger.', "It's rainy."], 'How was school? 問學校怎麼樣，回答 It was fun!「很好玩！」'],
+      ['Are you hungry?', 'Yes, I am.', ["No, I'm happy.", 'Yes, I can.'], 'Are you ...? 開頭的問句，肯定回答用 Yes, I am.']
+    ]],
+    ['👟', '買鞋子', 'Shoe Shop', '你想買一雙藍色的鞋子。', 'Clerk', '🧑', [
+      ['Can I help you?', 'I want shoes, please.', ['I want juice, please.', "I'm fine, thank you."], 'shoes 是鞋子，說出你想買的東西。'],
+      ['What color do you want?', 'Blue, please.', ['Strawberry, please.', 'Good night!'], '問顏色 color，你要的是藍色 Blue。'],
+      ['Try these on.', 'OK. Thank you!', ["I'm sorry.", 'Where is the park?'], 'Try these on. 是「試穿看看」，回答 OK. Thank you!']
+    ]],
+    ['📞', '打電話給奶奶', 'Calling Grandma', '你打電話給奶奶，想跟她說你想她。', 'Grandma', '👵', [
+      ['Hello?', "Hi, Grandma! It's me.", ['Bye, Grandma!', 'I want juice.'], '打電話先打招呼：Hi, Grandma! It’s me.「奶奶，是我」。'],
+      ['How are you?', "I'm fine. I miss you!", ['My head hurts.', "It's sunny."], 'I miss you! 是「我想你」。']
+    ]]
+  ];
+  const RP_G3_RAW = [
+    ['🍽️', '餐廳點餐', 'At a Restaurant', '你和家人共四個人，想坐靠窗的位子，點義大利麵和沙拉，不要辣。', 'Waiter', '🧑‍🍳', [
+      ['Good evening! Do you have a reservation?', "No, we don't. A table for four, please.", ["Yes, I am hungry.", 'I want a window, please.', 'Good morning, table please.'], 'reservation 是「訂位」；沒有訂位就說 A table for four, please.「四個人的桌子」。'],
+      ['Would you like a table by the window?', 'Yes, please. That would be great.', ["No, I don't like windows.", 'I am by the window.', "Thank you, I'm full."], 'by the window 是「靠窗」，That would be great. 是「那太好了」。'],
+      ['Are you ready to order?', "Yes. I'd like spaghetti and a salad, please.", ['I ordered yesterday.', 'The salad is ready.', "No, I'm a waiter."], 'I’d like ... 是 I want 的禮貌版，點餐時最常用。'],
+      ['Would you like it spicy?', 'No, thank you. Not spicy, please.', ['Yes, very spicy, please.', 'I am spicy.', 'Spaghetti is a drink.'], 'spicy 是「辣的」；不要辣就說 Not spicy, please.'],
+      ['Anything to drink?', 'Water for everyone, please.', ['I drink yesterday.', 'Four spaghetti drinks, please.', 'No, we are water.'], 'everyone 是「每個人」，Water for everyone 就是「大家都喝水」。'],
+      ['Here is your food. Enjoy your meal!', 'Thank you very much!', ["I'm sorry I'm late.", 'Where is the station?', 'Happy birthday!'], 'Enjoy your meal! 是「用餐愉快」，回答 Thank you very much!']
+    ]],
+    ['🧥', '買外套', 'Shopping for a Jacket', '你想買一件藍色外套，尺寸是中號，想試穿並問價錢。', 'Clerk', '🧑', [
+      ['Can I help you find something?', "Yes, I'm looking for a blue jacket.", ['I lost a jacket yesterday.', 'Blue is my favorite drink.', "No, I'm a jacket."], 'I’m looking for ... 是「我在找…」，買東西時很好用。'],
+      ['What size do you wear?', 'Medium, please.', ['Blue, please.', 'I wear it yesterday.', "It's ten dollars."], 'size 是「尺寸」，中號是 medium；這題問尺寸不是顏色。'],
+      ['Here you are. Would you like to try it on?', 'Yes, please. Where is the fitting room?', ['I try it on the table.', 'No, I eat it.', 'The fitting room is blue.'], 'try on 是「試穿」，fitting room 是「試衣間」。'],
+      ['How does it fit?', 'It fits well. How much is it?', ['It fits yesterday.', 'I am medium dollars.', 'How much are you?'], 'It fits well. 是「很合身」；問價錢用 How much is it?'],
+      ["It's thirty dollars.", "Great, I'll take it.", ['I take it yesterday.', 'Thirty is my size.', "No, it's a jacket."], 'I’ll take it. 是「我要買這個」。']
+    ]],
+    ['🧭', '問路去博物館', 'Directions to the Museum', '你想去博物館，請路人指路，並確認要走多久。', 'Man', '👨', [
+      ['You look lost. Can I help you?', 'Yes, please. How can I get to the museum?', ['I get museum yesterday.', 'The museum is lost.', "No, I'm a museum."], 'How can I get to ...? 是問「我要怎麼去…？」'],
+      ['Go straight for two blocks, then turn right.', 'Turn right after two blocks. Got it.', ['Turn left now.', 'I go straight yesterday.', 'Two blocks are right.'], 'block 是「街區」，把路線複述一次確認：走兩個街區後右轉。Got it. 是「懂了」。'],
+      ["You'll see it on your left.", 'On my left. Thank you!', ['I see it yesterday.', 'Left is my museum.', "No, thank you, I'm full."], 'on your left 是「在你的左邊」。'],
+      ['It takes about ten minutes on foot.', "That's not far. Thanks for your help!", ['Ten minutes is far yesterday.', 'I walk on foot by bus.', 'Help is ten dollars.'], 'on foot 是「走路」，Thanks for your help! 是「謝謝你的幫忙」。']
+    ]],
+    ['🩺', '看醫生', 'At the Doctor', '你咳嗽又發燒，已經兩天了，喉嚨也痛。', 'Doctor', '👨‍⚕️', [
+      ['What seems to be the problem?', 'I have a cough and a fever.', ['I cough a fever book.', 'The problem is fine.', 'I want medicine for lunch.'], 'I have a cough and a fever. 是「我咳嗽又發燒」。'],
+      ['How long have you felt sick?', 'For two days.', ['I am two days old.', 'I feel sick at my school bag.', 'Since two dollars.'], 'How long ...? 問「多久了」，回答 For two days.「兩天了」。'],
+      ['Does your throat hurt?', 'Yes, it hurts when I swallow.', ['No, my throat is happy.', 'Yes, I swallow a doctor.', 'My throat hurts juice.'], 'throat 是喉嚨，swallow 是「吞嚥」：吞東西時會痛。'],
+      ['Take this medicine three times a day.', 'Three times a day. OK, thank you.', ['I take it three yesterday.', 'The medicine takes me.', 'A day is three dollars.'], 'three times a day 是「一天三次」，把吃藥方式複述一次。'],
+      ['Drink lots of water and rest.', 'I will. Thank you, Doctor.', ['I rest water yesterday.', 'Lots of rest is a fever.', 'Good night, medicine.'], 'I will. 是答應醫生的叮嚀：「我會的」。']
+    ]],
+    ['🏫', '學校專題', 'School Project', '專題明天要交，但你的電腦昨天壞了，想請老師多給一天。', 'Teacher', '👩‍🏫', [
+      ['Is your project ready?', 'Not yet. May I have one more day?', ['The project is ready yesterday tomorrow.', "I am a project.", 'Yes, I have a day.'], 'May I have one more day? 是禮貌地問「可以再給我一天嗎？」'],
+      ['Why do you need more time?', 'Because my computer broke yesterday.', ['Because I am a computer.', 'I need time for lunch tomorrow yesterday.', 'More time is broken.'], 'Because ... 是「因為…」；broke 是 break 的過去式「壞了」。'],
+      ['OK. Please bring it tomorrow.', "Thank you! I'll finish it tonight.", ['I bring it yesterday.', 'Tonight is tomorrow lunch.', "No, the project is a teacher."], 'I’ll finish it tonight. 是「我今晚會完成」。'],
+      ['Do you need any help?', 'No, thank you. I can do it myself.', ['Help needs me.', 'I help yesterday myself book.', 'Yes, I am help.'], 'myself 是「我自己」：我可以自己完成。']
+    ]],
+    ['👋', '歡迎新同學', 'A New Classmate', 'Emma 是新同學，你帶她認識學校，午餐想跟她一起坐。', 'Emma', '👧', [
+      ["Hi, I'm Emma. I'm new here.", "Welcome, Emma! I'm glad to meet you.", ['Good night, new here.', 'I am new yesterday.', "Thank you, I'm a school."], 'I’m glad to meet you. 是「很高興認識你」。'],
+      ['Where is the library?', "It's next to the music room. I can show you.", ['The library is yesterday.', 'The music room reads books.', 'Next to is Emma.'], 'next to 是「在…旁邊」；I can show you. 是「我帶你去」。'],
+      ['Thank you. When does lunch start?', "At twelve o'clock. We eat in the cafeteria.", ['Lunch starts yesterday.', 'Twelve is a cafeteria book.', 'I eat lunch at Emma.'], 'cafeteria 是「學校餐廳」；When does ... start? 問開始時間。'],
+      ['Can I sit with you at lunch?', 'Of course! See you at twelve.', ['Sit is lunch yesterday.', 'No, twelve sits with me.', "Of course, I'm a chair."], 'Of course! 是「當然可以！」']
+    ]],
+    ['✈️', '在機場', 'At the Airport', '你搭飛機去東京，想找 5 號登機門和登機時間。', 'Staff', '🧑‍✈️', [
+      ['May I see your ticket?', 'Here you are. Where is Gate 5?', ['The ticket sees me.', 'Gate 5 is my ticket yesterday.', 'I fly a ticket.'], 'Here you are. 是「給你」；gate 是「登機門」。'],
+      ['Gate 5 is over there. Where are you flying to?', "I'm flying to Tokyo.", ['Tokyo flies to me.', 'I fly yesterday gate.', 'The gate is Tokyo.'], 'I’m flying to ... 是「我要飛去…」。'],
+      ['Boarding starts at ten thirty.', 'Ten thirty. Thank you!', ['Boarding is ten dollars.', 'I start yesterday.', 'Thirty gates fly.'], 'boarding 是「登機」，複述時間確認：十點半開始登機。'],
+      ['Have a nice trip!', 'Thank you! Goodbye!', ['The trip has me.', 'Nice is a gate.', "I'm sorry, I'm Tokyo."], 'Have a nice trip! 是「旅途愉快」，回答謝謝。']
+    ]],
+    ['🏨', '住飯店', 'At a Hotel', '你想住兩晚，要一間安靜的房間，並確認早餐時間。', 'Clerk', '🧑', [
+      ['Welcome! How can I help you?', "I'd like a room for two nights, please.", ['The room likes me.', 'Two nights are a room.', 'I help a hotel yesterday.'], 'a room for two nights 是「住兩晚的房間」。'],
+      ['Would you like a quiet room?', 'Yes, please. A quiet room would be great.', ['Quiet is my breakfast.', 'No, I sleep in noise yesterday.', 'The room is two nights.'], 'quiet 是「安靜的」，That would be great. 是「那太好了」。'],
+      ['Breakfast is from seven to nine.', 'From seven to nine. Thank you.', ['Breakfast sleeps at seven.', 'Nine is my room.', 'I eat seven rooms.'], 'from seven to nine 是「從七點到九點」。'],
+      ['Here is your key card.', 'Thank you very much.', ['The key card is breakfast.', 'I am a key.', "Sorry, I'm late for the room."], 'key card 是「房卡」，拿到要說謝謝。']
+    ]],
+    ['🛒', '超市找東西', 'At the Supermarket', '你在超市找牛奶和雞蛋，問店員放在哪裡。', 'Clerk', '🧑', [
+      ['Can I help you?', 'Yes, where can I find milk?', ['Milk finds me yesterday.', 'I am milk.', 'Find is a supermarket.'], 'Where can I find ...? 是問「…放在哪裡？」'],
+      ['Milk is in the back, next to the juice.', 'In the back. And where are the eggs?', ['Eggs are juice yesterday.', 'The back is my milk.', 'Juice finds eggs.'], 'in the back 是「在後面」；接著問雞蛋在哪裡。'],
+      ['Eggs are near the bread.', 'Near the bread. Thank you!', ['Bread eats eggs.', 'Near is yesterday.', "Thank you, I'm bread."], 'near 是「靠近」：雞蛋在麵包附近。'],
+      ['Anything else?', "No, that's all. Thank you!", ['Else is milk.', "That's all yesterday eggs.", 'I else find juice.'], 'Anything else? 是「還需要別的嗎？」；That’s all. 是「就這些」。']
+    ]],
+    ['📚', '圖書館借書', 'Borrowing a Book', '你想借一本關於恐龍的書，問可以借多久。', 'Librarian', '👩', [
+      ['Can I help you?', "I'm looking for a book about dinosaurs.", ['Dinosaurs look for me.', 'The book is a dinosaur yesterday.', 'I help a library.'], 'I’m looking for a book about ... 是「我在找一本關於…的書」。'],
+      ["You'll find it on the second floor.", 'The second floor. Thank you.', ['The floor reads a book.', 'Second is my dinosaur.', 'I find it yesterday.'], 'second floor 是「二樓」。'],
+      ['Would you like to borrow it?', 'Yes, please. How long can I keep it?', ['Borrow keeps me.', 'Long is a book.', 'I keep it yesterday floor.'], 'borrow 是「借」；How long can I keep it? 問「可以借多久？」'],
+      ['You can keep it for two weeks.', "Two weeks. I'll bring it back on time.", ['Weeks bring me.', 'I back it yesterday.', 'Time is two books.'], 'on time 是「準時」：我會準時還書。']
+    ]],
+    ['🚌', '搭公車去動物園', 'Taking the Bus', '你想搭 12 號公車去動物園，確認在哪一站下車。', 'Woman', '👩', [
+      ['Are you waiting for the bus?', 'Yes. Does Bus 12 go to the zoo?', ['The zoo waits for the bus.', 'Bus 12 is yesterday.', 'I wait a zoo.'], 'Does Bus 12 go to ...? 是問「12 號公車有到…嗎？」'],
+      ['Yes, it does.', 'Great! Where should I get off?', ['Get off is the zoo.', 'I off yesterday bus.', 'Should is twelve.'], 'get off 是「下車」；Where should I get off? 問「我該在哪裡下車？」'],
+      ['Get off at the zoo station.', 'The zoo station. Thank you!', ['The station gets off me.', 'The zoo is twelve yesterday.', "Thank you, I'm a bus."], '複述站名確認：在動物園站下車。'],
+      ['The bus is coming now.', 'Thanks again. Goodbye!', ['Coming is yesterday.', 'The bus comes me.', 'Goodbye, zoo station lunch.'], 'Thanks again. 是「再次謝謝你」。']
+    ]],
+    ['🎁', '買生日禮物', 'Buying a Gift', '媽媽生日，你想買玫瑰花送她，還要一張卡片。', 'Clerk', '🧑', [
+      ['Can I help you?', "I'm looking for flowers for my mom.", ['Flowers look for my mom yesterday.', 'My mom is a flower shop.', 'I help flowers.'], 'flowers for my mom 是「給媽媽的花」。'],
+      ['What flowers does she like?', 'She likes roses.', ['She like roses yesterday.', 'Roses like she.', 'Like is my mom.'], '主詞 she 後面的動詞要加 s：She likes roses.'],
+      ['These roses are fresh.', 'They look beautiful. How much are they?', ['Beautiful is yesterday.', 'How much is she?', 'Roses look me.'], 'fresh 是「新鮮的」；問複數價錢用 How much are they?'],
+      ['Fifteen dollars. Would you like a card?', "Yes, please. It's her birthday.", ['The card is fifteen mom.', 'Birthday likes roses yesterday.', 'I card her.'], '說明原因：今天是她生日，所以要卡片。'],
+      ['Here you are.', 'Thank you very much!', ['Here is yesterday.', 'You are flowers.', "Sorry, I'm a card."], '拿到花和卡片，說 Thank you very much!']
+    ]],
+    ['💊', '在藥局', 'At the Pharmacy', '你感冒了，想買感冒藥，並確認怎麼吃。', 'Pharmacist', '🧑‍⚕️', [
+      ['How can I help you?', 'I need some cold medicine, please.', ['The cold needs me.', 'Medicine is yesterday.', 'I help a cold.'], 'cold medicine 是「感冒藥」；I need ... 是「我需要…」。'],
+      ['Do you have a fever?', 'Yes, a little. And I cough a lot.', ['The fever has me yesterday.', 'Cough is medicine.', 'A little is a pharmacy.'], 'a lot 是「很常／很多」：我一直咳嗽。'],
+      ['Take one pill after meals.', 'One pill after meals. Got it.', ['The pill takes meals.', 'After is one yesterday.', 'I meal a pill.'], 'pill 是「藥丸」，after meals 是「飯後」；複述吃法確認。'],
+      ['Get well soon!', 'Thank you! Goodbye!', ['Soon is a pill.', 'Well gets me.', 'Goodbye, medicine lunch.'], 'Get well soon! 是「早日康復」。']
+    ]],
+    ['⚽', '邀朋友踢球', 'Soccer Invitation', '你想邀 Ben 週六下午三點在公園踢球。', 'Ben', '👦', [
+      ['Hi! What are you doing this Saturday?', "I'm playing soccer. Would you like to join me?", ['Saturday does me.', 'Soccer joins yesterday.', 'I do a Saturday.'], 'Would you like to join me? 是邀請：「你要一起來嗎？」'],
+      ['Sure! What time?', 'At three in the afternoon.', ['Time is soccer.', 'Three afternoons play me.', 'At yesterday o\'clock.'], 'in the afternoon 是「下午」：下午三點。'],
+      ['Where shall we meet?', 'At the park gate.', ['Meet is a park.', 'The gate meets yesterday.', 'Shall is soccer.'], 'Where shall we meet? 問集合地點，回答在公園門口。'],
+      ['OK! See you there.', 'See you on Saturday!', ['There sees me.', 'Saturday is a gate.', 'I see yesterday park.'], 'See you on Saturday! 是「週六見！」']
+    ]],
+    ['🐱', '遺失的貓', 'The Lost Cat', '你的貓不見了，牠是橘色的，戴著紅色項圈，請鄰居幫忙留意。', 'Neighbor', '👩', [
+      ["What's wrong? You look worried.", 'I lost my cat. Have you seen her?', ['The cat lost me yesterday.', 'Worried is a cat.', 'I see her tomorrow lost.'], 'I lost my cat. 是「我的貓不見了」；Have you seen her? 問「你有看到牠嗎？」'],
+      ['What does she look like?', "She's orange and wears a red collar.", ['Orange looks she.', 'The collar wears a cat yesterday.', 'She is look like red.'], 'What does she look like? 問外表；collar 是「項圈」。'],
+      ["I'll keep an eye out for her.", 'Thank you so much!', ['The eye keeps me.', 'Out is a cat.', "Thank you, I'm orange."], 'keep an eye out 是「幫忙留意」；Thank you so much! 是「非常謝謝你」。'],
+      ["Don't worry. She'll come home soon.", 'I hope so. Thanks again.', ['Home comes me yesterday.', 'Soon is worried.', 'Hope is a collar.'], 'I hope so. 是「希望如此」。']
+    ]],
+    ['🍳', '跟媽媽學做菜', 'Cooking with Mom', '你跟媽媽學做煎蛋，先洗手，再打兩顆蛋攪拌。', 'Mom', '👩', [
+      ['Would you like to help me cook?', 'Yes! What are we making?', ['Cook helps me yesterday.', 'Making is a kitchen.', 'I would like a cook.'], 'What are we making? 是問「我們要做什麼？」'],
+      ["We're making fried eggs. First, wash your hands.", "OK, I'll wash them now.", ['Hands wash eggs yesterday.', 'First is fried.', 'I wash a kitchen.'], 'fried eggs 是「煎蛋」；先洗手是做菜的好習慣。'],
+      ['Now crack two eggs into the bowl.', 'Two eggs. Like this?', ['The bowl cracks me.', 'Eggs are yesterday.', 'Like is two bowls.'], 'crack 是「打（蛋）」；Like this? 是問「像這樣嗎？」'],
+      ['Perfect! Now stir them slowly.', 'Slowly. Am I doing it right?', ['Stir is perfect yesterday.', 'Right does me.', 'Slowly is an egg.'], 'stir 是「攪拌」，slowly 是「慢慢地」；Am I doing it right? 問「我做對了嗎？」'],
+      ['Great job! The eggs smell wonderful.', 'Thank you! I love cooking with you.', ['Smell cooks me.', 'Wonderful is yesterday.', 'I love a bowl.'], 'I love cooking with you. 是「我喜歡跟你一起做菜」。']
+    ]],
+    ['🚲', '修腳踏車', 'Bike Shop', '你的腳踏車輪胎沒氣了，想修好，問要多久和多少錢。', 'Clerk', '🧑', [
+      ["What's wrong with your bike?", 'The tire is flat. Can you fix it?', ['The bike fixes me.', 'Flat is yesterday.', 'Wrong is a tire shop.'], 'tire 是輪胎，flat 是「沒氣的」；Can you fix it? 問「你可以修嗎？」'],
+      ['Sure. It will take about an hour.', 'An hour is fine. How much will it cost?', ['The hour takes me.', 'Cost is a bike.', 'I fix an hour yesterday.'], 'It will take about an hour. 是「大約要一小時」；接著問價錢。'],
+      ['Ten dollars.', "OK. I'll come back in an hour.", ['Back comes me.', 'Ten is a tire.', 'I hour a bike.'], 'in an hour 是「一小時後」：我一小時後回來拿。'],
+      ['See you later!', 'Thank you! See you later!', ['Later sees me.', "Thank you, I'm flat.", 'See is ten dollars.'], 'See you later! 是「待會見」。']
+    ]],
+    ['🧺', '野餐計畫', 'Picnic Plan', '你和 Sara 約週日野餐，你帶起司三明治，下雨就改在你家吃。', 'Sara', '👧', [
+      ['Shall we have a picnic this Sunday?', 'That sounds fun! What should I bring?', ['Sunday picnics me.', 'Bring is fun yesterday.', 'Shall is a sandwich.'], 'That sounds fun! 是「聽起來很好玩！」；What should I bring? 問要帶什麼。'],
+      ['Can you bring sandwiches?', "Sure. I'll make cheese sandwiches.", ['Sandwiches bring me.', 'Cheese makes yesterday.', 'I sure a picnic.'], 'I’ll make ... 是「我會做…」：我做起司三明治。'],
+      ['What if it rains?', 'Then we can eat inside my house.', ['Rain eats the house.', 'Inside is Sunday.', 'If is a sandwich.'], 'What if it rains? 是「如果下雨怎麼辦？」；inside 是「在室內」。'],
+      ['Great plan! See you Sunday.', 'See you then!', ['The plan sees me.', 'Sunday is inside.', 'Then is yesterday.'], 'See you then! 是「到時候見！」']
+    ]]
+  ];
+  function buildRoleplayBank(level) {
+    if (level === 'k') {
+      return RP_K_RAW.map((r, i) => ({
+        id: `enRoleplay_k_${i + 1}`, emoji: r[0], titleZh: r[1], titleEn: '',
+        goalZh: r[1], otherName: r[2], otherEmoji: r[3],
+        turns: [{
+          other: r[4], answer: r[5], answerEmoji: r[6],
+          wrongs: r[7].map(w => ({ text: w[0], emoji: w[1] })), tip: r[8]
+        }]
+      }));
+    }
+    const raw = level === 'g12' ? RP_G12_RAW : RP_G3_RAW;
+    return raw.map((r, i) => ({
+      id: `enRoleplay_${level}_${i + 1}`, emoji: r[0], titleZh: r[1], titleEn: r[2],
+      goalZh: r[3], otherName: r[4], otherEmoji: r[5],
+      turns: r[6].map(t => ({
+        other: t[0], answer: t[1], answerEmoji: '',
+        wrongs: t[2].map(w => ({ text: w, emoji: '' })), tip: t[3]
+      }))
+    }));
+  }
+  // Ollie 全注音：量詞題庫注音字典＋自然發音拼讀缺字＋本遊戲缺字
+  const RP_ZY_EXTRA = {
+    '題':'ㄊㄧˊ','境':'ㄐㄧㄥˋ','成':'ㄔㄥˊ','揮':'ㄏㄨㄟ','覺':'ㄐㄩㄝˋ','回':'ㄏㄨㄟˊ','見':'ㄐㄧㄢˋ',
+    '撞':'ㄓㄨㄤˋ','渴':'ㄎㄜˇ','問':'ㄨㄣˋ','嚏':'ㄊㄧˋ','祝':'ㄓㄨˋ','健':'ㄐㄧㄢˋ','排':'ㄆㄞˊ',
+    '椰':'ㄧㄝ','廁':'ㄘㄜˋ','所':'ㄙㄨㄛˇ','邀':'ㄧㄠ','溜':'ㄌㄧㄡ','淇':'ㄑㄧˊ','淋':'ㄌㄧㄣˊ',
+    '摸':'ㄇㄛ','牠':'ㄊㄚ'
+  };
+  function rpZyMap() {
+    return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, PS_ZY_EXTRA, RP_ZY_EXTRA);
+  }
+  const RP_K_TEXTS = [
+    '你在跟別人說話，聽一聽，選你要說的話。',
+    '選你要說的話！',
+    '答對了！的意思是',
+    '再聽一次，想一想喔！',
+    '下一題', '看結果', '情境完成！'
+  ];
+
+  function startEnRoleplay() {
+    const level = App.state.level;
+    const isK = level === 'k';
+    const bank = buildRoleplayBank(level);
+    const queue = App.smartShuffle('enRoleplay_' + level, bank, x => x.id);
+    // 選情境湊滿本局輪數（Ollie 8 題／珊珊約 9 句／Vic 約 10 句），怪獸血量＝總輪數
+    const target = isK ? 8 : (level === 'g12' ? 9 : 10);
+    const selected = [];
+    let totalTurns = 0;
+    for (let i = 0; totalTurns < target && i < queue.length; i++) {
+      selected.push(queue[i]);
+      totalTurns += queue[i].turns.length;
+    }
+    const battle = App.createBattle({ bossMaxHp: totalTurns });
+    const monster = battle.monster();
+    const zyMap = rpZyMap();
+    let sIdx = 0, tIdx = 0, correct = 0, mistakes = 0;
+    let ended = false, locked = false, nextTimer = null;
+    let options = [], disabledOpts = new Set(), log = [], hist = null, $fbEl = null;
+    const history = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🗣️ 對話 ${correct} / ${totalTurns} 句`;
+    }
+    function zyText(str) {
+      if (!isK) return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
+      return frag;
+    }
+    function roleText() {
+      if (isK) return '你在跟別人說話，聽一聽，選你要說的話。';
+      if (level === 'g12') return '你是故事裡的主角！對方跟你說話，選你要說的那句話，把對話講完。';
+      return '你是情境裡的主角，跟對方一來一往把完整對話講完，選你要說的那句話。';
+    }
+    function scenario() { return selected[sIdx]; }
+    function turn() { return scenario().turns[tIdx]; }
+    function isLastTurn() { return tIdx >= scenario().turns.length - 1; }
+    function isFinalTurn() { return isLastTurn() && (battle.isBossDead() || sIdx >= selected.length - 1); }
+
+    function bubble(who, name, emoji, text, isNow) {
+      return el('div', { class: 'rp-row ' + who + (isNow ? ' is-now' : '') },
+        who === 'other' ? el('div', { class: 'rp-avatar' }, emoji) : null,
+        el('div', { class: 'rp-bubble' },
+          el('div', { class: 'rp-name' }, name),
+          el('div', { class: 'rp-line' },
+            el('span', { class: 'rp-text' }, text),
+            el('button', {
+              class: 'rp-speak', 'aria-label': '聽這句',
+              onclick: (e) => { e.preventDefault(); e.stopPropagation(); App.speakEn(text); }
+            }, '🔊')
+          )
+        ),
+        who === 'you' ? el('div', { class: 'rp-avatar you' }, '🧱') : null
+      );
+    }
+
+    function render(answered) {
+      const sc = scenario(), tn = turn();
+      updateHud();
+      $body.innerHTML = '';
+      const $log = el('div', { class: 'rp-log' });
+      log.forEach(m => $log.appendChild(bubble(m.who, m.name, m.emoji, m.text, false)));
+      if (!answered) $log.appendChild(bubble('other', sc.otherName, sc.otherEmoji, tn.other, true));
+
+      const head = isK
+        ? el('div', { class: 'rp-head' },
+            el('div', { class: 'rp-scene-emoji' }, sc.emoji),
+            el('div', { class: 'rp-goal' }, zyText(sc.goalZh)),
+            el('div', { class: 'rp-prompt' }, zyText('選你要說的話！')))
+        : el('div', { class: 'rp-head' },
+            el('div', { class: 'rp-title' },
+              `${sc.emoji} ${sc.titleZh}`,
+              el('span', { class: 'rp-title-en' }, ` ${sc.titleEn}`),
+              el('span', { class: 'rp-progress' },
+                `情境 ${sIdx + 1}/${selected.length}・第 ${tIdx + 1}/${sc.turns.length} 句`)),
+            el('div', { class: 'rp-goal' }, `🎯 你的任務：${sc.goalZh}`));
+
+      const $card = el('div', { class: 'question-card rp-card' },
+        el('div', { class: 'rp-role' }, zyText(roleText())),
+        head, $log);
+
+      const $opts = el('div', { class: 'rp-opts' + (isK ? ' is-k' : '') });
+      options.forEach(opt => {
+        const isAnswer = opt.text === tn.answer;
+        const btn = el('button', {
+          class: 'rp-opt' + (answered && isAnswer ? ' right' : '') + (disabledOpts.has(opt.text) ? ' wrong' : ''),
+          'data-lens-wrong': isAnswer ? '0' : '1',
+          'data-text': opt.text
+        },
+          opt.emoji ? el('span', { class: 'rp-opt-emoji' }, opt.emoji) : null,
+          el('span', { class: 'rp-opt-text' }, opt.text));
+        if (answered || disabledOpts.has(opt.text)) btn.disabled = true;
+        btn.addEventListener('click', () => onPick(opt, btn));
+        $opts.appendChild(el('div', { class: 'rp-opt-row' },
+          el('button', {
+            class: 'rp-speak rp-opt-speak', 'aria-label': '聽這句',
+            onclick: (e) => { e.preventDefault(); e.stopPropagation(); App.speakEn(opt.text); }
+          }, '🔊'),
+          btn));
+      });
+
+      $fbEl = el('div');
+      $body.append($card, $opts, $fbEl);
+    }
+
+    function showTurn() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead()) return finish();
+      locked = false;
+      disabledOpts = new Set();
+      const sc = scenario(), tn = turn();
+      options = shuffle([{ text: tn.answer, emoji: tn.answerEmoji }, ...tn.wrongs]);
+      hist = {
+        q: isK ? `【${sc.goalZh}】${sc.otherName}: ${tn.other}`
+               : `【${sc.titleZh}】${sc.otherName}: ${tn.other}`,
+        ans: `You: ${tn.answer}`,
+        tip: isK ? `「${tn.answer}」的意思是「${tn.tip}」。` : tn.tip,
+        wrong: false
+      };
+      history.push(hist);
+      render(false);
+      App.speakEn(tn.other);
+    }
+
+    function goNext() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead()) return finish();
+      if (!isLastTurn()) { tIdx++; return showTurn(); }
+      // 情境講完才結算（夥伴／道具爆氣提早打倒怪獸，也先把這段對話講完）
+      if (battle.isBossDead() || sIdx >= selected.length - 1) return finish();
+      sIdx++; tIdx = 0; log = [];
+      showTurn();
+    }
+
+    function onPick(opt, btn) {
+      if (locked || ended || btn.disabled) return;
+      const sc = scenario(), tn = turn();
+      if (opt.text === tn.answer) {
+        locked = true;
+        correct++;
+        battle.hitBoss();
+        App.confetti(24);
+        log.push({ who: 'other', name: sc.otherName, emoji: sc.otherEmoji, text: tn.other });
+        log.push({ who: 'you', name: 'You', emoji: '', text: tn.answer });
+        render(true);
+        App.speakEn(tn.answer);
+        const label = isFinalTurn() ? '看結果 ▶'
+          : (isK ? '下一題 ▶' : (isLastTurn() ? '下一個情境 ▶' : '繼續對話 ▶'));
+        $fbEl.appendChild(el('div', { class: 'feedback good' },
+          isK
+            ? el('div', null, zyText('🎉 答對了！'), `「${tn.answer}」`, zyText(`的意思是「${tn.tip}」。`))
+            : el('div', null,
+                el('div', null, `🎉 說得好！「${tn.answer}」`),
+                el('span', { class: 'meaning' }, `💡 ${tn.tip}`),
+                isLastTurn() && !isFinalTurn()
+                  ? el('span', { class: 'meaning' }, '🏁 情境完成！準備下一個情境。') : null),
+          el('div', { style: 'margin-top:10px' },
+            el('button', { class: 'pill-btn on rp-next', onclick: goNext },
+              isK ? zyText(label) : label))
+        ));
+        nextTimer = setTimeout(goNext, isK ? 2400 : (level === 'g12' ? 2600 : 3200));
+      } else {
+        mistakes++;
+        hist.wrong = true;
+        disabledOpts.add(opt.text);
+        btn.disabled = true;
+        btn.classList.add('wrong');
+        battle.hitHero();
+        updateHud();
+        $fbEl.innerHTML = '';
+        $fbEl.appendChild(el('div', { class: 'feedback bad' },
+          isK
+            ? zyText('😅 再聽一次，想一想喔！')
+            : `😅 這句在這個情境不太對喔！想想你的任務：${sc.goalZh}（被 ${monster.zh} 咬一口 -${battle.bossAtk()} ❤️）`));
+        if (battle.isHeroDead()) {
+          locked = true;
+          nextTimer = setTimeout(finish, 1200);
+        }
+      }
+    }
+
+    function finish() {
+      ended = true;
+      clearTimeout(nextTimer);
+      const lost = battle.isHeroDead();
+      const { extra, modal } = App.buildQuizReview(history, '🗣️ 英文情境對話解析');
+      App.showResult({
+        emoji: lost ? '💀' : '🏆',
+        title: lost ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
+                    : `情境對話大師！打倒 LV.${monster.tier} ${monster.zh}！`,
+        score: `說對 ${correct} / ${totalTurns} 句（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startEnRoleplay, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+      { title: `${App.levelTitle()}｜🗣️ 英文情境對話` });
+    App.onCleanup(() => clearTimeout(nextTimer));
+    showTurn();
+  }
+
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };
   App.games.enSentence = { start: () => startEnSentence() };
@@ -959,4 +1814,6 @@
   App.games.enSentence8 = { start: () => startEnSentence('age8') };
   App.games.enPhonics8 = { start: () => startPhonicsMatch('age8') };
   App.games.enDialogue8 = { start: () => startEnDialogue('age8') };
+  App.games.phonicsSpell = { start: startPhonicsSpell, buildBank: buildPhonicsSpellBank, zyMap: psZyMap, firstLetterOptions: psFirstLetterOptions, makeTiles: psMakeTiles };
+  App.games.enRoleplay = { start: startEnRoleplay, buildBank: buildRoleplayBank, zyMap: rpZyMap, kTexts: RP_K_TEXTS };
 })();

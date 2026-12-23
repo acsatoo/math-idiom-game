@@ -5046,6 +5046,630 @@
     App.onCleanup(() => { clearTimeout(nextTimer); clearTimeout(hintTimer); });
   }
 
+
+  /* ---------- 🧮 直式計算擂台（珊珊：兩位數加減；Vic：三位數加減／兩位數×一位數／兩位數÷一位數；Ollie 不開放） ---------- */
+  function columnRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const COLUMN_PLACES = ['個位', '十位', '百位', '千位'];
+  function columnDigit(n, place) { return Math.floor(n / Math.pow(10, place)) % 10; }
+  function columnFromDigits(digits) {
+    return digits.reduce((sum, d, i) => sum + d * Math.pow(10, i), 0);
+  }
+
+  // 依指定每一位的進位／退位與否，逐位生成加減法（保證進退位比例充足、答案位數不縮水）
+  function genColumnAddSub(rng, kind, width, flags, chain) {
+    const ri = (min, max) => min + Math.floor(rng() * (max - min + 1));
+    const aDigits = [], bDigits = [];
+    let carryIn = 0, borrowIn = 0;
+    for (let i = 0; i < width; i++) {
+      const want = i < width - 1 ? !!flags[i] : false;
+      let da = 0, db = 0, guard = 0;
+      while (guard++ < 500) {
+        da = (chain && i === 1) ? 0 : ri(i === width - 1 ? 1 : 0, 9);
+        db = (chain && i === 1) ? ri(1, 8) : ri(i === width - 1 ? 1 : 0, 9);
+        if (kind === 'add') {
+          const total = da + db + carryIn;
+          if ((total >= 10) !== want) continue;
+          if (i === width - 1 && total < 1) continue;
+        } else {
+          const eff = da - borrowIn;
+          const borrowOut = eff < db;
+          const digit = eff + (borrowOut ? 10 : 0) - db;
+          if (borrowOut !== want) continue;
+          if (i === width - 1 && digit < 1) continue;
+        }
+        break;
+      }
+      aDigits.push(da);
+      bDigits.push(db);
+      if (kind === 'add') carryIn = (da + db + carryIn >= 10) ? 1 : 0;
+      else borrowIn = (da - borrowIn < db) ? 1 : 0;
+    }
+    return { a: columnFromDigits(aDigits), b: columnFromDigits(bDigits) };
+  }
+
+  function makeColumnQuestion(lv, kind, a, b, seed) {
+    const steps = [];
+    let answer = 0, remainder = null, quotient = null, width = 2;
+    let prompt = '', ansText = '', explain = '';
+    const carryPlaces = [], borrowPlaces = [];
+
+    if (kind === 'add' || kind === 'sub') {
+      const isAdd = kind === 'add';
+      answer = isAdd ? a + b : a - b;
+      width = String(a).length;
+      let carryIn = 0, borrowIn = 0;
+      for (let i = 0; i < width; i++) {
+        const da = columnDigit(a, i), db = columnDigit(b, i);
+        const place = COLUMN_PLACES[i];
+        if (isAdd) {
+          const total = da + db + carryIn;
+          const digit = total % 10;
+          const carryOut = total >= 10 ? 1 : 0;
+          if (carryOut) carryPlaces.push(i);
+          steps.push({
+            key: 'place' + i, place: i, digit,
+            label: i === 0
+              ? `先算個位：${da} ＋ ${db}（滿 10 記得進位）`
+              : `算${place}：${da} ＋ ${db}${carryIn ? `，再加進位的 ${carryIn}` : ''}`,
+            hint: carryOut
+              ? `🔍 ${da} ＋ ${db}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，滿 10 要進位：${place}寫 ${digit}，1 進到${COLUMN_PLACES[i + 1]}。`
+              : `🔍 ${da} ＋ ${db}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，把這個數字寫在${place}。`,
+            wrong: carryOut
+              ? `再想想${place}：${da} ＋ ${db}${carryIn ? ` ＋ 進位的 ${carryIn}` : ''} 滿 10 了，要進位喔！`
+              : `再算一次${place}：${da} ＋ ${db}${carryIn ? ` ＋ 進位的 ${carryIn}` : ''} 是多少？`,
+            success: carryOut
+              ? `${place} ${da} ＋ ${db}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，寫 ${digit}，進 1 到${COLUMN_PLACES[i + 1]}！`
+              : `${place} ${da} ＋ ${db}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，寫 ${digit}！`,
+            markAfter: carryOut ? { place: i + 1, text: '1', kind: 'carry' } : null
+          });
+          carryIn = carryOut;
+        } else {
+          const eff = da - borrowIn;
+          const borrowOut = eff < db ? 1 : 0;
+          const digit = eff + (borrowOut ? 10 : 0) - db;
+          if (borrowOut) borrowPlaces.push(i);
+          const effText = borrowIn
+            ? (da === 0 ? `${da} 被借走 1 後不夠，要再向${COLUMN_PLACES[i + 1]}借 1 變 9` : `${da} 被借走 1，剩 ${eff}`)
+            : `${da}`;
+          steps.push({
+            key: 'place' + i, place: i, digit,
+            label: i === 0
+              ? `先算個位：${da} − ${db}（不夠減要向十位借 1）`
+              : `算${place}：${effText}，再減 ${db}`,
+            hint: borrowOut
+              ? `🔍 ${place}不夠減，向${COLUMN_PLACES[i + 1]}借 1 變 ${eff + 10}，${eff + 10} − ${db} ＝ ${digit}。`
+              : `🔍 ${eff} − ${db} ＝ ${digit}，把這個數字寫在${place}。`,
+            wrong: borrowOut
+              ? `再想想${place}：${eff} 不夠減 ${db}，要向${COLUMN_PLACES[i + 1]}借 1 變 ${eff + 10} 喔！`
+              : `再算一次${place}：${eff} − ${db} 是多少？`,
+            success: borrowOut
+              ? `${place}不夠減，向${COLUMN_PLACES[i + 1]}借 1：${eff + 10} − ${db} ＝ ${digit}，寫 ${digit}！`
+              : `${place} ${eff} − ${db} ＝ ${digit}，寫 ${digit}！`,
+            markAfter: borrowOut ? { place: i + 1, text: '−1', kind: 'borrow' } : null,
+            borrowIntoPlace: borrowOut ? i : null,
+            borrowFromPlace: borrowOut ? i + 1 : null
+          });
+          borrowIn = borrowOut;
+        }
+      }
+      prompt = isAdd
+        ? `怪獸丟出算式 ${a} ＋ ${b}！你是擂台小算手，從個位開始一格一格直式算完打倒牠！`
+        : `怪獸丟出算式 ${a} − ${b}！你是擂台小算手，從個位開始一格一格直式算完打倒牠！`;
+      ansText = `${a} ${isAdd ? '＋' : '−'} ${b} ＝ ${answer}`;
+      explain = steps.map(s => s.success).join(' ');
+    } else if (kind === 'mul') {
+      answer = a * b;
+      width = String(answer).length;
+      let carryIn = 0;
+      for (let i = 0; i < width; i++) {
+        const place = COLUMN_PLACES[i];
+        if (i >= 2) {
+          // 百位就是十位進上來的數字，直接寫下來
+          steps.push({
+            key: 'place' + i, place: i, digit: carryIn,
+            label: `最後算${place}：把十位進上來的數字寫下來`,
+            hint: `🔍 十位算完進了 ${carryIn} 到百位，把它寫下來就完成囉！`,
+            wrong: `再想想：十位進到百位的是幾？把它寫在百位。`,
+            success: `百位寫進位的 ${carryIn}，算完囉！`,
+            markAfter: null
+          });
+          carryIn = 0;
+          continue;
+        }
+        const da = columnDigit(a, i);
+        const total = da * b + carryIn;
+        const digit = total % 10;
+        const carryOut = Math.floor(total / 10);
+        if (carryOut) carryPlaces.push(i);
+        steps.push({
+          key: 'place' + i, place: i, digit,
+          label: i === 0
+            ? `先算個位：${da} × ${b}（滿 10 記得進位）`
+            : `算${place}：${da} × ${b}${carryIn ? `，再加進位的 ${carryIn}` : ''}`,
+          hint: carryOut
+            ? `🔍 ${da} × ${b}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，${place}寫 ${digit}，${carryOut} 進到${COLUMN_PLACES[i + 1]}。`
+            : `🔍 ${da} × ${b}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，把這個數字寫在${place}。`,
+          wrong: carryOut
+            ? `再想想${place}：${da} × ${b}${carryIn ? ` ＋ 進位的 ${carryIn}` : ''} 滿 10 了，要進位喔！`
+            : `再算一次${place}：${da} × ${b}${carryIn ? ` ＋ 進位的 ${carryIn}` : ''} 是多少？`,
+          success: carryOut
+            ? `${place} ${da} × ${b}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，寫 ${digit}，進 ${carryOut} 到${COLUMN_PLACES[i + 1]}！`
+            : `${place} ${da} × ${b}${carryIn ? ` ＋ ${carryIn}` : ''} ＝ ${total}，寫 ${digit}！`,
+          markAfter: carryOut ? { place: i + 1, text: String(carryOut), kind: 'carry' } : null
+        });
+        carryIn = carryOut;
+      }
+      prompt = `怪獸丟出算式 ${a} × ${b}！你是擂台小算手，從個位開始乘，一格一格直式算完打倒牠！`;
+      ansText = `${a} × ${b} ＝ ${answer}`;
+      explain = steps.map(s => s.success).join(' ');
+    } else {
+      // 除法：兩位數 ÷ 一位數，商與餘數分開填，過程列（乘、減、放下）逐步顯示
+      quotient = Math.floor(a / b);
+      remainder = a % b;
+      answer = quotient;
+      width = 2;
+      const aTens = columnDigit(a, 1), aOnes = columnDigit(a, 0);
+      const qTens = quotient >= 10 ? Math.floor(quotient / 10) : null;
+      const qOnes = quotient % 10;
+      let partial = a;
+      if (qTens !== null) {
+        const prod1 = qTens * b;
+        const r1 = aTens - prod1;
+        partial = r1 * 10 + aOnes;
+        steps.push({
+          key: 'qTens', place: 1, digit: qTens,
+          label: `先看十位：${aTens} ÷ ${b}，商寫在十位的上面`,
+          hint: `🔍 想想 ${b} 的乘法：${b} × ${qTens} ＝ ${prod1}，最接近 ${aTens} 又不超過它，商的十位是 ${qTens}。`,
+          wrong: `再想想：${b} 乘幾最接近 ${aTens}，又不會超過 ${aTens}？`,
+          success: `商的十位是 ${qTens}：${b} × ${qTens} ＝ ${prod1}，${aTens} − ${prod1} ＝ ${r1}，再把個位 ${aOnes} 放下來變 ${partial}。`,
+          work: { prod1, r1, partial }
+        });
+      }
+      const prod2 = qOnes * b;
+      steps.push({
+        key: 'qOnes', place: 0, digit: qOnes,
+        label: qTens !== null
+          ? `再算 ${partial} ÷ ${b}，商寫在個位的上面`
+          : `十位 ${aTens} 不夠分給 ${b}，直接看 ${a} ÷ ${b}，商寫在個位的上面`,
+        hint: `🔍 想想 ${b} 的乘法：${b} × ${qOnes} ＝ ${prod2}，最接近 ${partial} 又不超過它，商的個位是 ${qOnes}。`,
+        wrong: `再想想：${b} 乘幾最接近 ${partial}，又不會超過 ${partial}？`,
+        success: `商的個位是 ${qOnes}：${b} × ${qOnes} ＝ ${prod2}，${partial} − ${prod2} ＝ ${remainder}。`,
+        work: { prod2, partial }
+      });
+      steps.push({
+        key: 'remainder', place: -1, digit: remainder,
+        label: `最後填餘數（餘數要比除數 ${b} 小）`,
+        hint: remainder === 0
+          ? `🔍 ${partial} − ${prod2} ＝ 0，剛好分完，餘數是 0。`
+          : `🔍 ${partial} − ${prod2} ＝ ${remainder}，剩下的就是餘數，而且要比除數 ${b} 小。`,
+        wrong: `再想想：${partial} 減掉 ${b} × ${qOnes} 之後，剩下多少？餘數要比 ${b} 小喔！`,
+        success: remainder === 0 ? '剛好分完，餘數是 0！' : `餘數是 ${remainder}，比除數 ${b} 小，正確！`
+      });
+      prompt = `把 ${a} 顆糖平分給 ${b} 位朋友，每人幾顆、剩幾顆？你是擂台小算手，用直式一格一格算完！`;
+      ansText = `${a} ÷ ${b} ＝ ${quotient} … ${remainder}（商 ${quotient}，餘數 ${remainder}）`;
+      explain = steps.map(s => s.success).join(' ')
+        + ` 檢查：${b} × ${quotient} ＋ ${remainder} ＝ ${a}，餘數 ${remainder} 比除數 ${b} 小。`;
+    }
+
+    return {
+      id: `column_${lv}_${seed}`, level: lv, seed, kind, a, b,
+      op: kind === 'add' ? '＋' : (kind === 'sub' ? '−' : (kind === 'mul' ? '×' : '÷')),
+      answer, quotient, remainder, width, steps,
+      carryPlaces, borrowPlaces,
+      hasCarry: carryPlaces.length > 0,
+      hasBorrow: borrowPlaces.length > 0,
+      prompt, ansText, explain
+    };
+  }
+
+  function buildColumnBank(level) {
+    const lv = level === 'k' ? 'g12' : level; // Ollie 不開放；54088 切到 k 時以珊珊版體驗
+    // 珊珊：兩位數加減，進位／退位各占 3/5；Vic：三位數加減（進退位 3/4，含連續借位）、乘法、除法各 1/4
+    const patterns = lv === 'g12'
+      ? [
+        { kind: 'add', flags: [true] }, { kind: 'sub', flags: [true] },
+        { kind: 'add', flags: [true] }, { kind: 'sub', flags: [false] },
+        { kind: 'add', flags: [false] }, { kind: 'sub', flags: [true] },
+        { kind: 'add', flags: [true] }, { kind: 'sub', flags: [true] },
+        { kind: 'add', flags: [false] }, { kind: 'sub', flags: [false] }
+      ]
+      : [
+        { kind: 'add', flags: [true, false] }, { kind: 'sub', flags: [true, false] },
+        { kind: 'mul', carry: true }, { kind: 'div', div: 'two-nonzero' },
+        { kind: 'add', flags: [false, true] }, { kind: 'sub', flags: [false, true] },
+        { kind: 'mul', carry: true }, { kind: 'div', div: 'two-zero' },
+        { kind: 'add', flags: [true, true] }, { kind: 'sub', flags: [true, true] },
+        { kind: 'mul', carry: false }, { kind: 'div', div: 'two-nonzero' },
+        { kind: 'add', flags: [false, false] }, { kind: 'sub', flags: [false, false] },
+        { kind: 'mul', carry: true }, { kind: 'div', div: 'one-nonzero' }
+      ];
+    const N = lv === 'g12' ? 150 : 160;
+    const bank = [];
+    const seenExpr = new Set();
+    for (let seed = 1; seed <= N; seed++) {
+      const rng = columnRng(seed * 2654435761 + lv.charCodeAt(0) * 131 + lv.length * 17);
+      const ri = (min, max) => min + Math.floor(rng() * (max - min + 1));
+      const pat = patterns[(seed - 1) % patterns.length];
+      let cand = null, guard = 0;
+      while (guard++ < 200) {
+        if (pat.kind === 'add' || pat.kind === 'sub') {
+          const chain = pat.kind === 'sub' && pat.flags[0] && pat.flags[1]
+            && Math.floor((seed - 1) / patterns.length) % 2 === 1;
+          cand = genColumnAddSub(rng, pat.kind, lv === 'g12' ? 2 : 3, pat.flags, chain);
+        } else if (pat.kind === 'mul') {
+          const a = ri(1, 9) * 10 + ri(1, 9);
+          const b = ri(2, 9);
+          if ((columnDigit(a, 0) * b >= 10) !== pat.carry) continue;
+          cand = { a, b };
+        } else {
+          const b = ri(2, 9);
+          const qMax = Math.floor(99 / b);
+          const q = pat.div === 'one-nonzero' ? ri(3, 9) : ri(11, Math.max(11, qMax));
+          const r = pat.div === 'two-zero' ? 0 : ri(1, b - 1);
+          const a = b * q + r;
+          if (a < 12 || a > 99) continue;
+          if (pat.div !== 'one-nonzero' && q < 10) continue;
+          cand = { a, b };
+        }
+        const exprKey = `${pat.kind}:${cand.a}:${cand.b}`;
+        if (seenExpr.has(exprKey)) continue;
+        seenExpr.add(exprKey);
+        break;
+      }
+      bank.push(makeColumnQuestion(lv, pat.kind, cand.a, cand.b, seed));
+    }
+    return bank;
+  }
+
+  function startColumnMath() {
+    const level = App.state.level === 'k' ? 'g12' : App.state.level;
+    const battle = App.createBattle({ capBossHp: 8 });
+    const monster = battle.monster();
+    const bank = buildColumnBank(level);
+    const queue = App.smartShuffle('columnMath_' + level, bank, x => x.id);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let nextTimer = null, hintTimer = null, shakeTimer = null;
+    let activeChoose = null;
+    const history = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🧮 算完 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+      const q = queue[idx % queue.length];
+      let hist = history.find(h => h.id === q.id);
+      if (!hist) {
+        hist = { id: q.id, q: q.prompt, ans: q.ansText, tip: q.explain, wrong: false };
+        history.push(hist);
+      }
+      let stepIdx = 0;
+
+      const $stepLabel = el('div', { class: 'colmath-step-label' });
+      const $fb = el('div');
+      const stepCells = [];   // 依步驟順序的填格
+      const markCells = {};   // place -> 進位／退位標記格
+      const aCells = {};      // place -> 被加數／被減數數字格
+      const workRows = [];    // 除法過程列（依步驟順序顯示）
+
+      function stepCell(step, extraCls) {
+        const cell = el('div', {
+          class: 'colmath-cell is-step' + (extraCls ? ' ' + extraCls : ''),
+          'data-step': step.key,
+          'aria-label': `${step.label}，待填`
+        }, el('span', { class: 'colmath-step-digit' }, '?'));
+        stepCells.push(cell);
+        return cell;
+      }
+      function digitCell(text, cls) {
+        return el('div', { class: 'colmath-cell' + (cls ? ' ' + cls : '') }, text == null ? '' : String(text));
+      }
+
+      let $board;
+      if (q.kind === 'div') {
+        $board = el('div', { class: 'colmath-board is-div', 'data-a': String(q.a), 'data-b': String(q.b), 'data-op': q.op });
+        const aTens = columnDigit(q.a, 1), aOnes = columnDigit(q.a, 0);
+        const qTensStep = q.steps.find(s => s.key === 'qTens');
+        const qOnesStep = q.steps.find(s => s.key === 'qOnes');
+        const remStep = q.steps.find(s => s.key === 'remainder');
+        // 商列
+        $board.append(
+          digitCell(null, 'is-blank'), digitCell(null, 'is-blank'),
+          qTensStep ? stepCell(qTensStep) : digitCell(null, 'is-blank'),
+          stepCell(qOnesStep)
+        );
+        // 除數與被除數列（被除數上方有橫線）
+        $board.append(
+          digitCell(q.b, 'is-divisor'),
+          digitCell(')', 'is-bracket'),
+          digitCell(aTens, 'is-dividend'),
+          digitCell(aOnes, 'is-dividend')
+        );
+        if (qTensStep) {
+          const w = qTensStep.work;
+          const prodRow = [
+            digitCell(null, 'is-blank'), digitCell(null, 'is-blank'),
+            digitCell(w.prod1, 'is-work is-line-under'), digitCell(null, 'is-blank')
+          ];
+          const partialRow = [
+            digitCell(null, 'is-blank'), digitCell(null, 'is-blank'),
+            digitCell(w.r1 > 0 ? w.r1 : null, 'is-work'),
+            el('div', { class: 'colmath-cell is-work' },
+              el('span', { class: 'colmath-bring' }, '↓'), String(aOnes))
+          ];
+          prodRow.concat(partialRow).forEach(c => { c.classList.add('is-hidden-work'); $board.appendChild(c); });
+          workRows.push(prodRow.concat(partialRow));
+        }
+        const prod2 = qOnesStep.work.prod2;
+        const prod2Row = [
+          digitCell(null, 'is-blank'), digitCell(null, 'is-blank'),
+          digitCell(prod2 >= 10 ? Math.floor(prod2 / 10) : null, 'is-work is-line-under'),
+          digitCell(prod2 % 10, 'is-work is-line-under')
+        ];
+        prod2Row.forEach(c => { c.classList.add('is-hidden-work'); $board.appendChild(c); });
+        workRows.push(prod2Row);
+        // 餘數列
+        $board.append(
+          digitCell(null, 'is-blank'), digitCell(null, 'is-blank'), digitCell(null, 'is-blank'),
+          stepCell(remStep, 'is-remainder')
+        );
+        const remTag = el('span', { class: 'colmath-rem-tag' }, '餘');
+        stepCells[stepCells.length - 1].appendChild(remTag);
+      } else {
+        $board = el('div', {
+          class: 'colmath-board',
+          'data-a': String(q.a), 'data-b': String(q.b), 'data-op': q.op,
+          style: `grid-template-columns: calc(var(--colmath-cell) * .62) repeat(${q.width}, var(--colmath-cell))`
+        });
+        const placesDesc = [];
+        for (let i = q.width - 1; i >= 0; i--) placesDesc.push(i);
+        // 進位／退位標記列
+        $board.appendChild(digitCell(null, 'is-blank is-mark'));
+        placesDesc.forEach(i => {
+          const cell = digitCell(null, 'is-mark');
+          markCells[i] = cell;
+          $board.appendChild(cell);
+        });
+        // 第一個數（借位時顯示小 1 與刪除線）
+        $board.appendChild(digitCell(null, 'is-blank'));
+        placesDesc.forEach(i => {
+          const has = i < String(q.a).length;
+          const cell = el('div', { class: 'colmath-cell' },
+            el('span', { class: 'colmath-borrow-one' }, '1'),
+            el('span', { class: 'colmath-digit' }, has ? String(columnDigit(q.a, i)) : ''));
+          aCells[i] = cell;
+          $board.appendChild(cell);
+        });
+        // 運算符號與第二個數（靠右對齊）
+        $board.appendChild(digitCell(q.op, 'is-op'));
+        placesDesc.forEach(i => {
+          const has = i < String(q.b).length;
+          $board.appendChild(digitCell(has ? columnDigit(q.b, i) : null));
+        });
+        // 橫線
+        $board.appendChild(el('div', { class: 'colmath-line', style: `grid-column: 1 / span ${q.width + 1}` }));
+        // 答案填格列（由個位開始逐步填）
+        $board.appendChild(digitCell(null, 'is-blank'));
+        placesDesc.forEach(i => {
+          const step = q.steps.find(s => s.place === i);
+          $board.appendChild(stepCell(step));
+        });
+        // 位值標籤列
+        $board.appendChild(digitCell(null, 'is-blank is-place'));
+        placesDesc.forEach(i => $board.appendChild(digitCell(COLUMN_PLACES[i], 'is-place')));
+        // stepCells 目前是高位到低位，改回步驟順序（個位先）
+        stepCells.sort((x, y) => {
+          const sx = q.steps.findIndex(s => s.key === x.getAttribute('data-step'));
+          const sy = q.steps.findIndex(s => s.key === y.getAttribute('data-step'));
+          return sx - sy;
+        });
+      }
+
+      // 數字鍵盤：7 8 9 / 4 5 6 / 1 2 3 / 0
+      const $keypad = el('div', { class: 'colmath-keypad' });
+      const keyBtns = {};
+      [7, 8, 9, 4, 5, 6, 1, 2, 3, 0].forEach(d => {
+        const btn = el('button', {
+          class: 'colmath-key' + (d === 0 ? ' is-zero' : ''),
+          'data-digit': String(d),
+          'aria-label': `數字 ${d}`
+        }, String(d));
+        btn.addEventListener('click', () => chooseDigit(d));
+        keyBtns[d] = btn;
+        $keypad.appendChild(btn);
+      });
+
+      function renderStepLabel() {
+        const step = q.steps[stepIdx];
+        $stepLabel.textContent = step
+          ? `👉 第 ${stepIdx + 1} 步／共 ${q.steps.length} 步：${step.label}`
+          : '🎉 全部算完囉！';
+        stepCells.forEach((cell, i) => cell.classList.toggle('is-current', i === stepIdx && !locked));
+      }
+
+      function revealEffects(step) {
+        if (step.markAfter && markCells[step.markAfter.place]) {
+          const cell = markCells[step.markAfter.place];
+          cell.textContent = step.markAfter.text;
+          cell.classList.add('is-shown', 'is-' + step.markAfter.kind);
+          cell.setAttribute('aria-label', step.markAfter.kind === 'carry'
+            ? `進位 ${step.markAfter.text} 到${COLUMN_PLACES[step.markAfter.place]}`
+            : `${COLUMN_PLACES[step.markAfter.place]}被借走 1`);
+        }
+        if (step.borrowIntoPlace != null && aCells[step.borrowIntoPlace]) {
+          aCells[step.borrowIntoPlace].classList.add('is-borrowed-into');
+        }
+        if (step.borrowFromPlace != null && aCells[step.borrowFromPlace]) {
+          aCells[step.borrowFromPlace].classList.add('is-borrowed-from');
+        }
+        const work = workRows[stepIdx];
+        if (work) work.forEach(c => c.classList.remove('is-hidden-work'));
+      }
+
+      function wrongFeedback(step) {
+        mistakes++;
+        hist.wrong = true;
+        const res = battle.hitHero();
+        updateHud();
+        const cell = stepCells[stepIdx];
+        cell.classList.remove('is-wrong');
+        void cell.offsetWidth;
+        cell.classList.add('is-wrong');
+        clearTimeout(shakeTimer);
+        shakeTimer = setTimeout(() => cell.classList.remove('is-wrong'), 600);
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          res && res.blocked
+            ? `🛡️ 夥伴擋下傷害！${step.wrong} 再填一次這一格！`
+            : `🙅 ${step.wrong} 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)，再填一次這一格！`));
+        if (battle.isHeroDead()) {
+          locked = true;
+          renderStepLabel();
+          nextTimer = setTimeout(finish, 1400);
+        }
+      }
+
+      function succeed() {
+        locked = true;
+        correct++;
+        battle.hitBoss();
+        App.confetti(26);
+        updateHud();
+        renderStepLabel();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
+          el('div', null, `🎉 算完了！${q.ansText}，一拳打中怪獸！`),
+          el('span', { class: 'meaning' }, `💡 ${q.explain}`)
+        ));
+        const isDone = battle.isHeroDead() || battle.isBossDead();
+        nextTimer = setTimeout(() => {
+          if (isDone) return finish();
+          idx++;
+          show();
+        }, 2600);
+      }
+
+      function chooseDigit(d) {
+        if (locked || ended) return;
+        const step = q.steps[stepIdx];
+        if (!step) return;
+        if (d !== step.digit) {
+          App.sfx('bad');
+          wrongFeedback(step);
+          return;
+        }
+        App.sfx('flip');
+        const cell = stepCells[stepIdx];
+        cell.querySelector('.colmath-step-digit').textContent = String(d);
+        cell.classList.add('is-filled');
+        cell.setAttribute('aria-label', `${step.label}，已填 ${d}`);
+        revealEffects(step);
+        if (battle.boostPig) battle.boostPig();
+        stepIdx++;
+        if (stepIdx >= q.steps.length) {
+          succeed();
+          return;
+        }
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' }, `✅ ${step.success} 繼續下一步！`));
+        renderStepLabel();
+      }
+      activeChoose = chooseDigit;
+
+      // 放大鏡道具：提示目前這一步（正確數字鍵閃爍＋文字提示）
+      if (battle.setOptionHintFn) {
+        battle.setOptionHintFn(() => {
+          if (ended || locked) return false;
+          const step = q.steps[stepIdx];
+          if (!step) return false;
+          const btn = keyBtns[step.digit];
+          const cell = stepCells[stepIdx];
+          btn.classList.add('is-hint');
+          cell.classList.add('is-hint');
+          $fb.innerHTML = '';
+          $fb.appendChild(el('div', { class: 'feedback good' }, step.hint));
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(() => {
+            btn.classList.remove('is-hint');
+            cell.classList.remove('is-hint');
+          }, 2800);
+          return true;
+        });
+      }
+
+      const $card = el('div', { class: 'question-card colmath-card' },
+        el('div', { class: 'prompt colmath-prompt' }, '🧮 ' + q.prompt),
+        $stepLabel,
+        el('div', { class: 'colmath-main' },
+          el('div', { class: 'colmath-board-wrap' }, $board),
+          $keypad
+        )
+      );
+      if (App.speakBtn) {
+        const $speak = App.speakBtn(() => q.prompt);
+        if ($speak) $card.appendChild($speak);
+      }
+      renderStepLabel();
+      $body.append($card, $fb);
+    }
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      activeChoose = null;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `直式計算擂台冠軍！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(history, '🧮 直式計算擂台解析');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `算完 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startColumnMath, extra, modal
+      });
+    }
+
+    function onKeyDown(e) {
+      if (ended || !activeChoose) return;
+      if (/^[0-9]$/.test(e.key)) activeChoose(Number(e.key));
+    }
+    document.addEventListener('keydown', onKeyDown);
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $body
+    ], { title: `${App.levelTitle()}｜直式計算擂台` });
+
+    show();
+    App.onCleanup(() => {
+      clearTimeout(nextTimer);
+      clearTimeout(hintTimer);
+      clearTimeout(shakeTimer);
+      document.removeEventListener('keydown', onKeyDown);
+    });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
@@ -5060,4 +5684,5 @@
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
   App.games.fractionPizza = { start: startFractionPizza, buildBank: buildPizzaBank };
+  App.games.columnMath = { start: startColumnMath, buildBank: buildColumnBank };
 })();

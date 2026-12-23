@@ -1,10 +1,10 @@
 # 🧱 方塊冒險島｜數學 × 語文 × English × 腦力激盪 × 生活
 
-純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。35 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
+純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。42 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=165
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=174
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=165`
+- **目前版本**：`?v=174`
 
 ## 👥 玩家與角色入口
 
@@ -41,38 +41,45 @@
 | 10 | [⚖️ 天秤比大小](docs/games/scaleMath.md) | `scaleMath` | Vic / `54088` |
 | 11 | [📝 數學應用題](docs/games/wordProblem.md) | `wordProblem` | 珊珊 / Vic / `54088` |
 | 12 | [🍕 分數披薩店](docs/games/fractionPizza.md) | `fractionPizza` | 珊珊 / Vic / `54088` |
+| 13 | [🧮 直式計算擂台](docs/games/columnMath.md) | `columnMath` | 珊珊 / Vic / `54088` |
 ### 📖 語文竹林
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 13 | [📖 看說明猜成語](docs/games/meaning.md) | `meaning` | Vic / `54088` |
-| 14 | [✏️ 成語填空](docs/games/blank.md) | `blank` | 全體 |
-| 15 | [🐸 青蛙過河](docs/games/frogRiver.md) | `frogRiver` | 全體 |
-| 16 | [💬 句子填成語](docs/games/context.md) | `context` | Vic / `54088` |
-| 17 | [🔍 成語方格尋寶](docs/games/search.md) | `search` | Vic / `54088` |
-| 18 | [🧐 挑錯字達人](docs/games/typoHunt.md) | `typoHunt` | Vic / `54088` |
-| 19 | [🏎️ 部首極速賽車](docs/games/radicalRace.md) | `radicalRace` | 珊珊 / Vic / `54088` |
+| 14 | [📖 看說明猜成語](docs/games/meaning.md) | `meaning` | Vic / `54088` |
+| 15 | [✏️ 成語填空](docs/games/blank.md) | `blank` | 全體 |
+| 16 | [🐸 青蛙過河](docs/games/frogRiver.md) | `frogRiver` | 全體 |
+| 17 | [💬 句子填成語](docs/games/context.md) | `context` | Vic / `54088` |
+| 18 | [🔍 成語方格尋寶](docs/games/search.md) | `search` | Vic / `54088` |
+| 19 | [🧐 挑錯字達人](docs/games/typoHunt.md) | `typoHunt` | Vic / `54088` |
+| 20 | [🏎️ 部首極速賽車](docs/games/radicalRace.md) | `radicalRace` | 珊珊 / Vic / `54088` |
+| 21 | [📖 閱讀理解小偵探](docs/games/readingDetective.md) | `readingDetective` | 全體 |
 ### 🧠 腦力迷宮
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 20 | [🧩 幾何拼圖挑戰](docs/games/geomDrop.md) | `geomDrop` | 全體 |
-| 21 | [🎨 調色盤挑戰](docs/games/colorDrop.md) | `colorDrop` | 全體 |
-| 22 | [🧠 圖形邏輯推演](docs/games/logicPuzzle.md) | `logicPuzzle` | 全體 |
-| 23 | [🔢 數獨](docs/games/sudoku.md) | `sudoku` | 全體 |
+| 22 | [🧩 幾何拼圖挑戰](docs/games/geomDrop.md) | `geomDrop` | 全體 |
+| 23 | [🎨 調色盤挑戰](docs/games/colorDrop.md) | `colorDrop` | 全體 |
+| 24 | [🧠 圖形邏輯推演](docs/games/logicPuzzle.md) | `logicPuzzle` | 全體 |
+| 25 | [🔢 數獨](docs/games/sudoku.md) | `sudoku` | 全體 |
+| 26 | [🧩 七巧板](docs/games/tangram.md) | `tangram` | 全體 |
+| 27 | [🎵 節奏大師](docs/games/rhythmMaster.md) | `rhythmMaster` | 全體 |
 ### 🏠 生活小鎮
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 24 | [🕰️ 小小鐘錶匠](docs/games/clockMaker.md) | `clockMaker` | 全體 |
-| 25 | [🗺️ 台灣縣市點點名](docs/games/taiwanMap.md) | `taiwanMap` | 全體 |
-| 26 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
-| 27 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
-| 28 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
-| 29 | [💰 小小老闆找錢](docs/games/shopChange.md) | `shopChange` | 全體 |
+| 28 | [🕰️ 小小鐘錶匠](docs/games/clockMaker.md) | `clockMaker` | 全體 |
+| 29 | [🗺️ 台灣縣市點點名](docs/games/taiwanMap.md) | `taiwanMap` | 全體 |
+| 30 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
+| 31 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
+| 32 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
+| 33 | [💰 小小老闆找錢](docs/games/shopChange.md) | `shopChange` | 全體 |
+| 34 | [🦷 身體小醫生](docs/games/bodyDoctor.md) | `bodyDoctor` | 全體 |
 ### 🔤 英文天空城
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 30 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
-| 31 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
-| 32 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
-| 33 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
-| 34 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
-| 35 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
+| 35 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
+| 36 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
+| 37 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
+| 38 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
+| 39 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
+| 40 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
+| 41 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
+| 42 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |

@@ -1,4 +1,4 @@
-/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰、圖形邏輯推演、數獨 */
+/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰、圖形邏輯推演、數獨、七巧板、節奏大師 */
 (function () {
   const { el, rand, shuffle, rubyWord } = App;
 
@@ -1283,6 +1283,83 @@
     return items;
   }
 
+  /* 圖形呈現：時鐘／月相 emoji 太小且顏色相近，改自繪 SVG 高對比大圖；
+     題目資料仍用原 emoji 字串，邏輯與答案不變。 */
+  const LOGIC_CLOCK_HOURS = { '🕛': 12, '🕐': 1, '🕑': 2, '🕒': 3, '🕓': 4, '🕔': 5, '🕕': 6, '🕖': 7, '🕗': 8, '🕘': 9, '🕙': 10, '🕚': 11 };
+  const LOGIC_MOONS = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
+  let logicGlyphUid = 0;
+
+  function logicClockSvg(hour) {
+    const ang = (hour % 12) * Math.PI / 6;
+    const hx = (50 + 25 * Math.sin(ang)).toFixed(1);
+    const hy = (50 - 25 * Math.cos(ang)).toFixed(1);
+    let ticks = '';
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6, big = i % 3 === 0;
+      const r1 = big ? 35 : 39;
+      ticks += `<line x1="${(50 + r1 * Math.sin(a)).toFixed(1)}" y1="${(50 - r1 * Math.cos(a)).toFixed(1)}" x2="${(50 + 43 * Math.sin(a)).toFixed(1)}" y2="${(50 - 43 * Math.cos(a)).toFixed(1)}" stroke="#111827" stroke-width="${big ? 3.5 : 2}" stroke-linecap="round"/>`;
+    }
+    return `<svg class="logic-clock" viewBox="0 0 100 100" role="img" aria-label="${hour} 點">`
+      + `<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#111827" stroke-width="5"/>`
+      + ticks
+      + `<text x="50" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">12</text>`
+      + `<text x="79" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">3</text>`
+      + `<text x="50" y="89" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">6</text>`
+      + `<text x="21" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">9</text>`
+      + `<line x1="50" y1="50" x2="50" y2="15" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>`
+      + `<line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#111827" stroke-width="8" stroke-linecap="round"/>`
+      + `<circle cx="50" cy="50" r="5.5" fill="#111827" stroke="#ffffff" stroke-width="2"/>`
+      + `</svg>`;
+  }
+
+  function logicMoonSvg(phase) {
+    const uid = ++logicGlyphUid;
+    const dark = '#1f2937', lit = '#facc15';
+    // 以暗色圓／半圓遮罩做出八種月相，黃亮面與深色暗面對比拉滿
+    const overlays = [
+      `<circle cx="50" cy="50" r="44" fill="${dark}"/>`,
+      `<circle cx="31" cy="50" r="44" fill="${dark}"/>`,
+      `<rect x="4" y="4" width="46" height="92" fill="${dark}"/>`,
+      `<circle cx="15" cy="50" r="44" fill="${dark}"/>`,
+      '',
+      `<circle cx="85" cy="50" r="44" fill="${dark}"/>`,
+      `<rect x="50" y="4" width="46" height="92" fill="${dark}"/>`,
+      `<circle cx="69" cy="50" r="44" fill="${dark}"/>`
+    ];
+    return `<svg class="logic-moon" viewBox="0 0 100 100" role="img" aria-label="月亮">`
+      + `<defs><clipPath id="logicMoon${uid}"><circle cx="50" cy="50" r="44"/></clipPath></defs>`
+      + `<circle cx="50" cy="50" r="44" fill="${lit}"/>`
+      + `<g clip-path="url(#logicMoon${uid})">${overlays[phase]}</g>`
+      + `<circle cx="50" cy="50" r="44" fill="none" stroke="#111827" stroke-width="5"/>`
+      + `</svg>`;
+  }
+
+  // 把一格內容轉成好讀的節點：時鐘／月相／黑白方塊自繪，其餘 emoji 加陰影描邊感
+  function logicGlyphNode(text) {
+    if (Object.prototype.hasOwnProperty.call(LOGIC_CLOCK_HOURS, text)) {
+      return el('span', { class: 'logic-glyph is-clock', html: logicClockSvg(LOGIC_CLOCK_HOURS[text]) });
+    }
+    const moonIdx = LOGIC_MOONS.indexOf(text);
+    if (moonIdx >= 0) {
+      return el('span', { class: 'logic-glyph is-moon', html: logicMoonSvg(moonIdx) });
+    }
+    if (text === '⬜' || text === '⬛') {
+      return el('span', { class: 'logic-glyph logic-square ' + (text === '⬜' ? 'is-white' : 'is-black') });
+    }
+    return el('span', { class: 'logic-glyph' }, text);
+  }
+
+  // 結算解析用文字標籤（emoji 時鐘／月相在小字下更難讀，換成文字）
+  function logicTextLabel(text) {
+    if (Object.prototype.hasOwnProperty.call(LOGIC_CLOCK_HOURS, text)) return `${LOGIC_CLOCK_HOURS[text]}點`;
+    const moonNames = ['新月', '眉月', '上弦月', '盈凸月', '滿月', '虧凸月', '下弦月', '殘月'];
+    const moonIdx = LOGIC_MOONS.indexOf(text);
+    if (moonIdx >= 0) return moonNames[moonIdx];
+    if (text === '⬜') return '白方塊';
+    if (text === '⬛') return '黑方塊';
+    return text;
+  }
+
   function startLogicPuzzle() {
     const level = App.state.level;
     const battle = App.createBattle({ capBossHp: 10 });
@@ -1304,7 +1381,10 @@
 
     function cellNode(text, cls) {
       const long = [...text].length > 2;
-      return el('div', { class: 'logic-cell' + (long ? ' is-long' : '') + (cls ? ' ' + cls : '') }, text);
+      const big = Object.prototype.hasOwnProperty.call(LOGIC_CLOCK_HOURS, text) || LOGIC_MOONS.includes(text);
+      return el('div', {
+        class: 'logic-cell' + (long ? ' is-long' : '') + (big ? ' has-big-glyph' : '') + (cls ? ' ' + cls : '')
+      }, logicGlyphNode(text));
     }
 
     function show() {
@@ -1319,8 +1399,8 @@
       if (!hist) {
         hist = {
           id: item.id,
-          q: item.matrix ? item.matrix.join(' ') + ' ？' : item.cells.join(' → ') + (item.odd ? '' : ' → ？'),
-          ans: item.answer, tip: item.why, wrong: false
+          q: item.matrix ? item.matrix.map(logicTextLabel).join(' ') + ' ？' : item.cells.map(logicTextLabel).join(' → ') + (item.odd ? '' : ' → ？'),
+          ans: logicTextLabel(item.answer), tip: item.why, wrong: false
         };
         history.push(hist);
       }
@@ -1355,7 +1435,7 @@
         const btn = el('button', {
           class: 'opt logic-opt' + ([...opt].length > 2 ? ' is-long' : ''),
           'data-lens-wrong': opt !== item.answer ? '1' : '0'
-        }, opt);
+        }, logicGlyphNode(opt));
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
           if (opt === item.answer) {
@@ -1364,7 +1444,12 @@
             btn.classList.add('correct');
             $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
             const qm = $stage.querySelector('.is-qm');
-            if (qm) { qm.textContent = item.answer; qm.classList.remove('is-qm'); qm.classList.add('is-filled'); }
+            if (qm) {
+              qm.innerHTML = '';
+              qm.appendChild(logicGlyphNode(item.answer));
+              if (Object.prototype.hasOwnProperty.call(LOGIC_CLOCK_HOURS, item.answer) || LOGIC_MOONS.includes(item.answer)) qm.classList.add('has-big-glyph');
+              qm.classList.remove('is-qm'); qm.classList.add('is-filled');
+            }
             battle.hitBoss();
             App.confetti(26);
             updateHud();
@@ -1754,8 +1839,1048 @@
     App.onCleanup(() => { clearTimeout(finishTimer); clearTimeout(hintTimer); });
   }
 
+
+  /* ==================== 5. 七巧板 ==================== */
+  // 用七巧板拼出目標圖案：點選（或拖曳）板片 → 點目標槽位吸附放下，旋轉鈕每次轉 45°。
+  // Ollie 3～4 片大塊、珊珊 5 片、Vic 完整 7 片（大三角形×2＋中三角形＋小三角形×2＋正方形＋平行四邊形）。
+  // 槽位以 [板片型, 中心x, 中心y, 角度] 定義（單位：小三角形直角邊＝1，角度為 45 的倍數）；
+  // 每級 12 個圖形，經 smartShuffle 防重複；validateTangramFigure 驗證片數／套組上限／槽位不重疊，保證可完成。
+  const TANGRAM_SQ2 = Math.SQRT2;
+  function tangramTriPoints(leg) {
+    const pts = [[0, 0], [leg, 0], [0, leg]];
+    const cx = leg / 3, cy = leg / 3;
+    return pts.map(([x, y]) => [x - cx, y - cy]);
+  }
+  const TANGRAM_PIECES = {
+    L: { name: '大三角形', colorName: '紅色', color: '#ff6b6b', sym: 360, points: tangramTriPoints(2) },
+    M: { name: '中三角形', colorName: '藍色', color: '#4dabf7', sym: 360, points: tangramTriPoints(TANGRAM_SQ2) },
+    S: { name: '小三角形', colorName: '綠色', color: '#51cf66', sym: 360, points: tangramTriPoints(1) },
+    Q: { name: '正方形', colorName: '黃色', color: '#ffd43b', sym: 90, points: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] },
+    P: {
+      name: '平行四邊形', colorName: '紫色', color: '#b197fc', sym: 180,
+      points: [[0, 0], [TANGRAM_SQ2, 0], [TANGRAM_SQ2 * 1.5, TANGRAM_SQ2 / 2], [TANGRAM_SQ2 / 2, TANGRAM_SQ2 / 2]]
+        .map(([x, y]) => [x - TANGRAM_SQ2 * 0.75, y - TANGRAM_SQ2 / 4])
+    }
+  };
+  const TANGRAM_SET_MAX = { L: 2, M: 1, S: 2, Q: 1, P: 1 };
+  const TANGRAM_FIGURES = {
+    k: [
+      { id: 'k-house', name: '房子', emoji: '🏠', slots: [['L', 0.333, 0.667, 90], ['L', -0.333, 1.333, 270], ['M', 0, -0.333, 45]] },
+      { id: 'k-boat', name: '小船', emoji: '⛵', slots: [['L', -0.2, -0.35, 0], ['S', -1.35, 0.35, 180], ['P', 0, 1.35, 0]] },
+      { id: 'k-fish', name: '小魚', emoji: '🐟', slots: [['M', 0.3, 0, 135], ['S', -0.27, 0, 315], ['S', 0.25, -1.3, 45]] },
+      { id: 'k-tree', name: '大樹', emoji: '🌳', slots: [['L', 0, -0.55, 45], ['Q', 0, 0.6, 0], ['S', 1.3, 0.85, 45]] },
+      { id: 'k-rocket', name: '火箭', emoji: '🚀', slots: [['L', 0, -0.65, 45], ['Q', 0, 0.85, 45], ['S', -1.15, 0.35, 225], ['S', 1.15, 0.35, 225]] },
+      { id: 'k-cat', name: '貓咪', emoji: '🐱', slots: [['Q', 0, 0, 45], ['S', -0.72, -1.05, 45], ['S', 0.72, -1.05, 45], ['M', 0, 1.15, 225]] },
+      { id: 'k-butterfly', name: '蝴蝶', emoji: '🦋', slots: [['L', -1, -0.35, 315], ['L', 1, -0.35, 135], ['Q', 0, 0.35, 0]] },
+      { id: 'k-mushroom', name: '蘑菇', emoji: '🍄', slots: [['L', 0, -0.65, 45], ['Q', 0, 0.65, 45], ['S', -1.3, 0.95, 45]] },
+      { id: 'k-umbrella', name: '雨傘', emoji: '☂️', slots: [['L', 0, -0.6, 45], ['P', 0.2, 0.95, 90], ['S', -1.15, 0.45, 225]] },
+      { id: 'k-car', name: '汽車', emoji: '🚗', slots: [['P', 0, 0.55, 0], ['M', -0.25, -0.2, 45], ['S', -0.75, 1.25, 225], ['S', 0.75, 1.25, 225]] },
+      { id: 'k-bird', name: '小鳥', emoji: '🐦', slots: [['M', 0.2, 0.3, 135], ['S', 0.75, -0.85, 45], ['S', -0.6, 0.3, 315], ['Q', 0.25, 1.65, 45]] },
+      { id: 'k-flower', name: '花朵', emoji: '🌸', slots: [['Q', 0, 0, 45], ['S', 0, -1.05, 45], ['S', -1.05, 0.25, 315], ['M', 1.15, 0.25, 135]] },
+    ],
+    g12: [
+      { id: 'g12-cat5', name: '貓咪', emoji: '🐱', slots: [['Q', 0, -0.35, 45], ['S', -0.72, -1.4, 45], ['S', 0.72, -1.4, 45], ['M', 0, 0.8, 225], ['P', 1.25, 0.95, 90]] },
+      { id: 'g12-dog5', name: '小狗', emoji: '🐶', slots: [['Q', -0.95, -0.55, 0], ['S', -1.2, -1.45, 45], ['L', 0.9, 0.35, 90], ['M', 2, -0.65, 135], ['P', 0.5, 1.95, 0]] },
+      { id: 'g12-rabbit5', name: '兔子', emoji: '🐰', slots: [['P', -0.55, -1.35, 90], ['M', 0.75, -1.25, 45], ['Q', 0, 0.35, 45], ['S', -0.75, 1.35, 225], ['S', 0.75, 1.35, 225]] },
+      { id: 'g12-ship5', name: '帆船', emoji: '⛵', slots: [['P', 0, 1.25, 0], ['L', -0.2, -0.35, 0], ['S', -1.35, 0.35, 180], ['S', 0.65, -1.55, 45], ['Q', 0.85, 0.4, 0]] },
+      { id: 'g12-house5', name: '房子', emoji: '🏠', slots: [['L', 0.333, 0.667, 90], ['L', -0.333, 1.333, 270], ['M', 0, -0.333, 45], ['S', 1.6, -1.3, 45], ['Q', -1.8, 1.55, 45]] },
+      { id: 'g12-fish5', name: '熱帶魚', emoji: '🐠', slots: [['L', 0.35, 0, 135], ['M', -0.46, 0, 315], ['S', 0.35, -1.75, 45], ['S', 0.35, 1.75, 225], ['Q', 1.6, -1.1, 45]] },
+      { id: 'g12-turtle5', name: '烏龜', emoji: '🐢', slots: [['L', 0, -0.35, 45], ['Q', 1.95, 0.15, 45], ['S', -0.8, 0.45, 225], ['S', 0.65, 0.45, 225], ['M', -1.75, -0.15, 315]] },
+      { id: 'g12-rocket5', name: '火箭', emoji: '🚀', slots: [['M', 0, -1.35, 45], ['L', 0.333, -0.333, 90], ['L', -0.333, 0.333, 270], ['S', -1.25, 1.35, 225], ['S', 1.25, 1.35, 225]] },
+      { id: 'g12-castle5', name: '城堡', emoji: '🏰', slots: [['L', -1.45, -0.15, 45], ['L', 1.45, -0.15, 45], ['Q', 0, 0.85, 0], ['S', 0, -0.75, 45], ['P', 0, 1.75, 0]] },
+      { id: 'g12-plane5', name: '飛機', emoji: '✈️', slots: [['P', 0, 0.25, 0], ['L', -0.25, -0.65, 45], ['S', -1.8, 0.25, 315], ['Q', 1.55, 0.25, 45], ['M', 0.15, 0.95, 225]] },
+      { id: 'g12-penguin5', name: '企鵝', emoji: '🐧', slots: [['L', 0, -0.55, 45], ['Q', 0, 0.65, 45], ['S', -1.15, 0.75, 315], ['S', 1.15, 0.75, 135], ['M', 0, 1.85, 225]] },
+      { id: 'g12-tree5', name: '松樹', emoji: '🌲', slots: [['M', 0, -1.65, 45], ['L', 0, -0.25, 45], ['Q', 0, 0.85, 0], ['S', -1.3, 1.05, 45], ['S', 1.3, 1.05, 45]] },
+    ],
+    g3: [
+      { id: 'g3-castle7', name: '城堡', emoji: '🏰', slots: [['L', -1.45, -0.15, 45], ['L', 1.45, -0.15, 45], ['M', 0, -1.05, 45], ['Q', 0, 0.85, 0], ['P', 0, 1.75, 0], ['S', -1.85, 1.35, 45], ['S', 1.85, 1.35, 45]] },
+      { id: 'g3-ship7', name: '帆船', emoji: '⛵', slots: [['P', 0, 1, 0], ['L', 0, 1.85, 225], ['L', -0.4, -0.55, 0], ['M', 1.25, 0.05, 90], ['S', 0.35, -1.85, 45], ['S', -1.85, 2.15, 45], ['Q', 2.05, -1.45, 45]] },
+      { id: 'g3-cat7', name: '貓咪', emoji: '🐱', slots: [['Q', -0.75, -0.65, 45], ['S', -1.47, -1.7, 45], ['S', -0.03, -1.7, 45], ['L', 1.2333, 0.5667, 90], ['L', 0.5667, 1.2333, 270], ['M', 2.35, 0.35, 135], ['P', 0.9, 2.35, 0]] },
+      { id: 'g3-dog7', name: '小狗', emoji: '🐶', slots: [['Q', -1.15, -0.55, 0], ['S', -1.4, -1.45, 45], ['S', -2.05, -0.35, 315], ['L', 0.7833, 0.3167, 90], ['L', 0.1167, 0.9833, 270], ['M', 1.95, -0.55, 135], ['P', 0.45, 2.05, 0]] },
+      { id: 'g3-rabbit7', name: '兔子', emoji: '🐰', slots: [['P', -0.55, -1.55, 90], ['M', 0.7, -1.35, 45], ['Q', 0, -0.15, 45], ['L', 0.4833, 1.4167, 90], ['L', -0.1833, 2.0833, 270], ['S', -0.55, 3.05, 225], ['S', 0.85, 3.05, 225]] },
+      { id: 'g3-rocket7', name: '火箭', emoji: '🚀', slots: [['M', 0, -1.35, 45], ['L', 0.333, -0.333, 90], ['L', -0.333, 0.333, 270], ['S', -1.25, 1.35, 225], ['S', 1.25, 1.35, 225], ['Q', 0, 1.85, 45], ['P', 0, 2.95, 0]] },
+      { id: 'g3-house7', name: '房子和樹', emoji: '🏡', slots: [['L', -0.667, 0.667, 90], ['L', -1.333, 1.333, 270], ['M', -1, -0.333, 45], ['Q', 1.85, 1.35, 0], ['P', 1.85, -0.25, 90], ['S', 0.75, -0.55, 45], ['S', 2.95, -0.55, 45]] },
+      { id: 'g3-fish7', name: '大魚', emoji: '🐟', slots: [['L', 0.8833, -0.3333, 90], ['L', 0.2167, 0.3333, 270], ['M', 2.05, 0, 135], ['S', -0.85, 0, 315], ['S', 0.55, -1.35, 45], ['Q', 2.35, -1.45, 45], ['P', 0.55, 1.45, 0]] },
+      { id: 'g3-bird7', name: '小鳥', emoji: '🐦', slots: [['L', -0.2, 0.2, 45], ['M', 0.95, -0.85, 45], ['S', 2.2, -0.95, 135], ['S', -1.75, 0.35, 315], ['L', -0.2, 1.25, 225], ['Q', 1.55, 1.35, 45], ['P', 0.35, 2.65, 0]] },
+      { id: 'g3-car7', name: '汽車', emoji: '🚗', slots: [['L', -0.5167, 0.3167, 90], ['L', -1.1833, 0.9833, 270], ['M', -0.85, -0.75, 45], ['Q', 0.85, 0.85, 0], ['P', 2.42, 1.15, 0], ['S', -1.05, 2.2, 45], ['S', 0.85, 2.2, 45]] },
+      { id: 'g3-person7', name: '小人', emoji: '🧍', slots: [['Q', 0, -1.55, 45], ['L', 0.3333, -0.0833, 90], ['L', -0.3333, 0.5833, 270], ['M', -1.45, -0.25, 315], ['P', 1.35, -0.15, 90], ['S', -0.75, 1.65, 225], ['S', 0.75, 1.65, 225]] },
+      { id: 'g3-butterfly7', name: '蝴蝶', emoji: '🦋', slots: [['L', -1, -0.35, 315], ['L', 1, -0.35, 135], ['S', 0, -1.95, 45], ['Q', 0, 0.15, 0], ['P', 0, 1.75, 90], ['M', -1.35, 1.65, 225], ['S', 1.15, 1.65, 225]] },
+    ],
+  };
+
+  // 槽位／板片多邊形（中心 x,y、角度 rot；flip 為平行四邊形鏡射，圖形庫目前未使用）
+  function tangramPolygon(type, x, y, rot, flip) {
+    const a = (rot || 0) * Math.PI / 180;
+    const c = Math.cos(a), s = Math.sin(a);
+    return TANGRAM_PIECES[type].points.map(([px, py]) => {
+      const fx = flip ? -px : px;
+      return [x + fx * c - py * s, y + fx * s + py * c];
+    });
+  }
+  function tangramPolyArea(poly) {
+    let sum = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i];
+      const [x2, y2] = poly[(i + 1) % poly.length];
+      sum += x1 * y2 - x2 * y1;
+    }
+    return Math.abs(sum) / 2;
+  }
+  // 兩凸多邊形重疊面積（Sutherland–Hodgman 裁剪），供圖形定義驗證
+  function tangramOverlapArea(subject, clipper) {
+    const signed = p => p.reduce((acc, pt, i) => {
+      const q = p[(i + 1) % p.length];
+      return acc + pt[0] * q[1] - q[0] * pt[1];
+    }, 0) / 2;
+    const clip = signed(clipper) < 0 ? clipper.slice().reverse() : clipper;
+    let out = subject.slice();
+    for (let i = 0; i < clip.length && out.length; i++) {
+      const a = clip[i], b = clip[(i + 1) % clip.length];
+      const side = p => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+      const input = out; out = [];
+      for (let j = 0; j < input.length; j++) {
+        const cur = input[j], prev = input[(j + input.length - 1) % input.length];
+        const dc = side(cur), dp = side(prev);
+        const inter = () => {
+          const t = dp / (dp - dc);
+          return [prev[0] + t * (cur[0] - prev[0]), prev[1] + t * (cur[1] - prev[1])];
+        };
+        if (dc >= -1e-9) { if (dp < -1e-9) out.push(inter()); out.push(cur); }
+        else if (dp >= -1e-9) out.push(inter());
+      }
+    }
+    return out.length > 2 ? tangramPolyArea(out) : 0;
+  }
+  // 驗證一個圖形可完成：片數符合難度、每種板不超過一副七巧板、槽位角度合法且互不重疊
+  function validateTangramFigure(fig, level) {
+    const errors = [];
+    if (!fig || !Array.isArray(fig.slots) || !fig.slots.length) return ['no slots'];
+    const n = fig.slots.length;
+    if (level === 'k' && (n < 3 || n > 4)) errors.push(`k pieces ${n}`);
+    if (level === 'g12' && n !== 5) errors.push(`g12 pieces ${n}`);
+    if (level === 'g3' && n !== 7) errors.push(`g3 pieces ${n}`);
+    const counts = {};
+    const polys = [];
+    fig.slots.forEach((slot, i) => {
+      const [type, x, y, rot, flip] = slot;
+      if (!TANGRAM_PIECES[type]) { errors.push(`slot ${i} bad type ${type}`); return; }
+      counts[type] = (counts[type] || 0) + 1;
+      if (![x, y, rot].every(Number.isFinite)) errors.push(`slot ${i} bad numbers`);
+      if (((rot % 45) + 45) % 45 !== 0) errors.push(`slot ${i} rot ${rot}`);
+      polys.push(tangramPolygon(type, x, y, rot, flip));
+    });
+    Object.keys(counts).forEach(type => {
+      if (counts[type] > TANGRAM_SET_MAX[type]) errors.push(`too many ${type}`);
+    });
+    if (level === 'g3') {
+      Object.keys(TANGRAM_SET_MAX).forEach(type => {
+        if (counts[type] !== TANGRAM_SET_MAX[type]) errors.push(`g3 set ${type}=${counts[type] || 0}`);
+      });
+    }
+    for (let i = 0; i < polys.length; i++) {
+      for (let j = i + 1; j < polys.length; j++) {
+        const ov = tangramOverlapArea(polys[i], polys[j]);
+        if (ov > 0.02) errors.push(`slots ${i}/${j} overlap ${ov.toFixed(3)}`);
+      }
+    }
+    return errors;
+  }
+  function tangramAngleMatches(type, pieceRot, slotRot) {
+    const sym = TANGRAM_PIECES[type].sym;
+    const diff = ((pieceRot - slotRot) % sym + sym) % sym;
+    return diff === 0;
+  }
+
+  function startTangram() {
+    const level = App.state.level;
+    const figures = TANGRAM_FIGURES[level] || TANGRAM_FIGURES.g12;
+    const fig = App.smartShuffle('tangram_' + level, figures, f => f.id)[0];
+    const total = fig.slots.length;
+    const battle = App.createBattle({ bossMaxHp: total });
+    const monster = battle.monster();
+    const snapTol = level === 'k' ? 1.05 : (level === 'g12' ? 0.9 : 0.8);
+
+    // 板片：與槽位同型同數，順序洗牌；起始角度與目標錯開（Ollie 錯開較少、偶爾已對好）
+    const pieces = shuffle(fig.slots.map((slot, i) => {
+      const type = slot[0];
+      const sym = TANGRAM_PIECES[type].sym;
+      const offsets = (level === 'k' ? [0, 90, 180, 270] : [45, 90, 135, 180, 225, 270, 315])
+        .filter(o => o % sym !== 0 || o === 0);
+      const offset = offsets[Math.floor(Math.random() * offsets.length)];
+      return { id: i, type, rot: ((slot[3] + offset) % 360 + 360) % 360, flip: slot[4] || 0, placed: false };
+    }));
+    const slotFilled = fig.slots.map(() => false);
+    let placed = 0, mistakes = 0, ended = false;
+    let selectedId = pieces.length ? pieces[0].id : null;
+    let finishTimer = null, hintTimer = null, dragState = null;
+
+    const promptText = `用七巧板拼出「${fig.emoji} ${fig.name}」！點一塊板，再點圖案裡的位置放下去，方向不對就按轉一轉。`;
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $fb = el('div');
+    const $tray = el('div', { class: 'tangram-tray' });
+    const $rotateBtn = el('button', { class: 'action-btn c-purple tangram-rotate', type: 'button' }, '↻ 轉一轉');
+    const pieceBtns = {};
+    const slotEls = [];
+
+    // 目標板 SVG：依圖形範圍自動縮放，槽位為灰色虛線框，吸附判定以槽位中心距離為準（寬容）
+    const allPts = fig.slots.flatMap(slot => tangramPolygon(slot[0], slot[1], slot[2], slot[3], slot[4]));
+    const minX = Math.min(...allPts.map(p => p[0])) - 0.35;
+    const maxX = Math.max(...allPts.map(p => p[0])) + 0.35;
+    const minY = Math.min(...allPts.map(p => p[1])) - 0.35;
+    const maxY = Math.max(...allPts.map(p => p[1])) + 0.35;
+    const viewBox = `${minX} ${minY} ${maxX - minX} ${maxY - minY}`;
+    const slotSvg = fig.slots.map((slot, i) => {
+      const pts = tangramPolygon(slot[0], slot[1], slot[2], slot[3], slot[4])
+        .map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ');
+      return `<polygon class="tangram-slot" data-slot-index="${i}" points="${pts}"></polygon>`;
+    }).join('');
+    const $board = el('div', {
+      class: 'tangram-board',
+      html: `<svg class="tangram-svg" viewBox="${viewBox}" role="img" aria-label="七巧板目標圖案 ${fig.name}">${slotSvg}</svg>`
+    });
+    const $svg = $board.querySelector('svg');
+    $svg.querySelectorAll('.tangram-slot').forEach(node => {
+      slotEls[Number(node.getAttribute('data-slot-index'))] = node;
+    });
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🧩 拼好 ${placed} / ${total} 片`;
+    }
+    function feedback(kind, text) {
+      $fb.innerHTML = '';
+      $fb.appendChild(el('div', { class: `feedback ${kind}` }, text));
+    }
+    function selectedPiece() {
+      return pieces.find(p => p.id === selectedId && !p.placed) || null;
+    }
+    function pieceSvg(piece) {
+      const pts = tangramPolygon(piece.type, 0, 0, piece.rot, piece.flip)
+        .map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ');
+      return `<svg viewBox="-1.65 -1.65 3.3 3.3" aria-hidden="true"><polygon points="${pts}" fill="${TANGRAM_PIECES[piece.type].color}" stroke="#1b2230" stroke-width="0.09" stroke-linejoin="round"></polygon></svg>`;
+    }
+    function renderTray() {
+      $tray.innerHTML = '';
+      pieces.forEach(piece => {
+        const meta = TANGRAM_PIECES[piece.type];
+        const btn = el('button', {
+          type: 'button',
+          class: 'tangram-piece' + (piece.id === selectedId && !piece.placed ? ' is-selected' : '') + (piece.placed ? ' is-placed' : ''),
+          'data-piece-id': piece.id,
+          'aria-label': `${meta.colorName}${meta.name}`,
+          html: pieceSvg(piece)
+        });
+        btn.disabled = piece.placed;
+        btn.addEventListener('click', () => {
+          if (dragState && dragState.moved) return;
+          selectPiece(piece.id, true);
+        });
+        btn.addEventListener('pointerdown', e => startDrag(e, piece));
+        pieceBtns[piece.id] = btn;
+        $tray.appendChild(btn);
+      });
+    }
+    function selectPiece(id, announce) {
+      if (ended) return;
+      const piece = pieces.find(p => p.id === id && !p.placed);
+      if (!piece) return;
+      selectedId = id;
+      renderTray();
+      if (announce) {
+        const meta = TANGRAM_PIECES[piece.type];
+        feedback('', `選了${meta.colorName}${meta.name}！點圖案裡的位置放下去，或按「↻ 轉一轉」換方向。`);
+        App.sfx('flip');
+      }
+    }
+    function finish() {
+      if (ended) return;
+      ended = true;
+      const lost = battle.isHeroDead();
+      App.showResult({
+        emoji: lost ? '💀' : '🏆',
+        title: lost
+          ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
+          : `七巧板大師！拼出${fig.emoji} ${fig.name}，打倒 LV.${monster.tier} ${monster.zh}！`,
+        score: `${fig.emoji} ${fig.name}拼好 ${placed} / ${total} 片（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startTangram
+      });
+    }
+    function attemptPlace(slotIndex) {
+      if (ended || slotIndex == null || slotFilled[slotIndex]) return;
+      const piece = selectedPiece();
+      if (!piece) {
+        feedback('bad', '先點下面一塊七巧板，再點圖案裡的位置喔！');
+        return;
+      }
+      const slot = fig.slots[slotIndex];
+      const meta = TANGRAM_PIECES[piece.type];
+      if (piece.type !== slot[0]) {
+        mistakes++;
+        const node = slotEls[slotIndex];
+        node.classList.remove('is-wrong');
+        void node.getBoundingClientRect;
+        node.classList.add('is-wrong');
+        battle.hitHero();
+        updateHud();
+        feedback('bad', `😅 這塊${meta.name}的形狀和虛線框不一樣，換一塊試試！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`);
+        if (battle.isHeroDead()) finishTimer = setTimeout(finish, 1100);
+        return;
+      }
+      if (!tangramAngleMatches(piece.type, piece.rot, slot[3]) || (piece.flip || 0) !== (slot[4] || 0)) {
+        const node = slotEls[slotIndex];
+        node.classList.add('is-angle');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => node.classList.remove('is-angle'), 1600);
+        feedback('bad', `👍 形狀對了！按「↻ 轉一轉」，讓${meta.name}的方向和虛線框一樣再放。`);
+        App.sfx('flip');
+        return;
+      }
+      // 放對：吸附鎖定、攻擊怪獸、自動選下一塊
+      slotFilled[slotIndex] = true;
+      piece.placed = true;
+      placed++;
+      const node = slotEls[slotIndex];
+      node.classList.remove('is-wrong', 'is-angle', 'is-hint');
+      node.classList.add('is-filled');
+      node.setAttribute('fill', meta.color);
+      battle.hitBoss();
+      App.confetti(16);
+      updateHud();
+      const next = pieces.find(p => !p.placed);
+      selectedId = next ? next.id : null;
+      renderTray();
+      if (placed >= total) {
+        feedback('good', `🎉 拼好了！${fig.emoji} ${fig.name}完成，太厲害了！`);
+        finishTimer = setTimeout(finish, 1000);
+      } else {
+        feedback('good', `🎉 放對了！還剩 ${total - placed} 片，繼續拼出${fig.emoji} ${fig.name}！`);
+      }
+    }
+    // 點板面：換算座標找最近的未填槽位（距離寬容）；座標不可用時退回事件目標的槽位
+    function boardPointFromEvent(e) {
+      const rect = $svg.getBoundingClientRect();
+      if (!rect.width || !rect.height || e.clientX == null) return null;
+      const scale = Math.min(rect.width / (maxX - minX), rect.height / (maxY - minY));
+      const drawnW = (maxX - minX) * scale, drawnH = (maxY - minY) * scale;
+      const offX = rect.left + (rect.width - drawnW) / 2;
+      const offY = rect.top + (rect.height - drawnH) / 2;
+      return [minX + (e.clientX - offX) / scale, minY + (e.clientY - offY) / scale];
+    }
+    function nearestSlot(point) {
+      if (!point) return null;
+      let best = null, bestDist = Infinity;
+      fig.slots.forEach((slot, i) => {
+        if (slotFilled[i]) return;
+        const d = Math.hypot(point[0] - slot[1], point[1] - slot[2]);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return bestDist <= snapTol ? best : null;
+    }
+    $svg.addEventListener('click', e => {
+      const point = boardPointFromEvent(e);
+      let idx = nearestSlot(point);
+      if (idx == null && e.target && e.target.getAttribute) {
+        const raw = e.target.getAttribute('data-slot-index');
+        if (raw != null) idx = Number(raw);
+      }
+      if (idx != null) attemptPlace(idx);
+      else if (!ended) feedback('bad', '點虛線框裡面的位置，板片就會吸附過去喔！');
+    });
+
+    // 拖曳：按住板片拖到圖案上放開，靠近槽位中心即吸附判定；輕點則只是選取
+    function startDrag(e, piece) {
+      if (ended || piece.placed || e.pointerType === 'mouse' && e.button !== 0) return;
+      selectPiece(piece.id, false);
+      const ghost = el('div', { class: 'tangram-ghost', html: pieceSvg(piece) });
+      dragState = { piece, ghost, startX: e.clientX, startY: e.clientY, moved: false };
+      const move = ev => {
+        if (!dragState) return;
+        if (Math.hypot(ev.clientX - dragState.startX, ev.clientY - dragState.startY) > 8) {
+          if (!dragState.moved) document.body.appendChild(ghost);
+          dragState.moved = true;
+        }
+        if (dragState.moved) {
+          ghost.style.left = `${ev.clientX}px`;
+          ghost.style.top = `${ev.clientY}px`;
+        }
+      };
+      const up = ev => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        const wasMoved = dragState && dragState.moved;
+        if (ghost.parentNode) ghost.remove();
+        if (wasMoved) {
+          const idx = nearestSlot(boardPointFromEvent(ev));
+          if (idx != null) attemptPlace(idx);
+          else feedback('', '把板片拖到虛線框附近放開，就會吸附過去喔！');
+          setTimeout(() => { dragState = null; }, 0);
+        } else {
+          dragState = null;
+        }
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    }
+
+    $rotateBtn.addEventListener('click', () => {
+      if (ended) return;
+      const piece = selectedPiece() || pieces.find(p => !p.placed);
+      if (!piece) return;
+      selectedId = piece.id;
+      piece.rot = (piece.rot + 45) % 360;
+      renderTray();
+      App.sfx('flip');
+      const meta = TANGRAM_PIECES[piece.type];
+      feedback('', `${meta.colorName}${meta.name}轉好了！看看方向和虛線框一樣了嗎？`);
+    });
+
+    // 放大鏡道具：提示一片該放哪（選好對應板片並閃爍目標槽位，不直接放下）
+    if (battle.setOptionHintFn) {
+      battle.setOptionHintFn(() => {
+        if (ended) return false;
+        const slotIndex = fig.slots.findIndex((slot, i) => !slotFilled[i]);
+        if (slotIndex < 0) return false;
+        const slot = fig.slots[slotIndex];
+        const piece = pieces.find(p => !p.placed && p.type === slot[0] &&
+          tangramAngleMatches(p.type, p.rot, slot[3])) || pieces.find(p => !p.placed && p.type === slot[0]);
+        if (!piece) return false;
+        selectedId = piece.id;
+        renderTray();
+        const node = slotEls[slotIndex];
+        node.classList.add('is-hint');
+        if (pieceBtns[piece.id]) pieceBtns[piece.id].classList.add('is-hint');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => {
+          node.classList.remove('is-hint');
+          if (pieceBtns[piece.id]) pieceBtns[piece.id].classList.remove('is-hint');
+        }, 2600);
+        const meta = TANGRAM_PIECES[piece.type];
+        feedback('good', `🔍 提示：${meta.colorName}${meta.name}要放在閃光的虛線框，方向轉到一樣再點下去！`);
+        return true;
+      });
+    }
+
+    const $card = el('div', { class: `question-card tangram-card level-${level}` },
+      el('div', { class: 'prompt tangram-prompt' }, `🧩 ${promptText}`),
+      $board,
+      el('div', { class: 'tangram-tray-label' }, '👇 點一塊七巧板（也可以拖過去）'),
+      $tray,
+      el('div', { class: 'tangram-actions' }, $rotateBtn)
+    );
+    if (level === 'k' && App.speakBtn) {
+      const $speak = App.speakBtn(() => promptText);
+      if ($speak) $card.appendChild($speak);
+    }
+
+    renderTray();
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $card,
+      $fb
+    ], { title: `${App.levelTitle()}｜七巧板` });
+    feedback('', `拼出${fig.emoji} ${fig.name}，打倒 ${monster.zh}！`);
+    if (level === 'k' && App.speak) App.speak(promptText);
+    App.onCleanup(() => {
+      clearTimeout(finishTimer);
+      clearTimeout(hintTimer);
+      if (dragState && dragState.ghost.parentNode) dragState.ghost.remove();
+      dragState = null;
+    });
+  }
+
+
+  /* ==================== 6. 節奏大師 ==================== */
+  // 聽怪獸打鼓，跟著拍：先按「聽怪獸打鼓」播放示範（WebAudio 合成鼓聲，無外部音檔；
+  // 開始鈕同時是 iOS 解鎖 AudioContext 的使用者手勢），聽完按「換我拍」，
+  // 兩下預備拍後點大鼓跟拍。拍對整首攻擊怪獸；拍錯／漏拍扣血，可重聽示範再試。
+  // Ollie 2～3 拍慢速＋節拍點圖示＋注音朗讀；珊珊 4 拍含休止符；Vic 8 拍含切分／附點。
+  // 放大鏡道具：放慢重播示範＋顯示完整節拍點（含休止位置），該首跟拍也用慢速。
+  const RHYTHM_CONFIG = {
+    k:   { rounds: 5, beatMs: 820, windowMs: 360 },
+    g12: { rounds: 6, beatMs: 640, windowMs: 270 },
+    g3:  { rounds: 5, beatMs: 560, windowMs: 230 }
+  };
+
+  // 節奏型態庫（程式生成、每級至少 20 種，smartShuffle 防重複）：
+  // beats 為拍點位置（單位：拍，第一拍固定在 0），accent 為重音拍序號。
+  function buildRhythmPatterns() {
+    const lib = { k: [], g12: [], g3: [] };
+    // Ollie：2～3 拍、間隔 1～3 拍共 12 種拍點 × 2 種重音位置（第一拍／最後一拍）＝ 24 種
+    const kTimings = [];
+    [1, 2, 3].forEach(g => kTimings.push([0, g]));
+    [1, 2, 3].forEach(g1 => [1, 2, 3].forEach(g2 => kTimings.push([0, g1, g1 + g2])));
+    kTimings.forEach(beats => {
+      [0, beats.length - 1].forEach(accent => {
+        lib.k.push({ id: `k-${beats.join('-')}-a${accent}`, beats, accent });
+      });
+    });
+    // 珊珊：4 拍、間隔 1～3 拍、至少一個間隔 >1（休止符）、總長 ≤7 拍，共 22 種
+    [1, 2, 3].forEach(g1 => [1, 2, 3].forEach(g2 => [1, 2, 3].forEach(g3 => {
+      const gaps = [g1, g2, g3];
+      if (!gaps.some(g => g > 1)) return;
+      if (g1 + g2 + g3 > 7) return;
+      const beats = [0, g1, g1 + g2, g1 + g2 + g3];
+      lib.g12.push({ id: `g12-${beats.join('-')}`, beats, accent: 0 });
+    })));
+    // Vic：8 拍、間隔 0.5～2 拍（半拍網格），至少 2 個切分拍點（落在半拍）
+    // 且至少一個附點間隔（1.5 拍），總長 6.5～9 拍、結尾落在整拍；種子亂數生成 32 種不重複
+    const rng = sudokuRng(20261223);
+    const gapPool = [0.5, 1, 1, 1, 1.5, 1.5, 2];
+    const seenKeys = new Set();
+    let guard = 0;
+    while (lib.g3.length < 32 && guard++ < 20000) {
+      const gaps = Array.from({ length: 7 }, () => gapPool[Math.floor(rng() * gapPool.length)]);
+      const beats = [0];
+      gaps.forEach(g => beats.push(beats[beats.length - 1] + g));
+      const span = beats[beats.length - 1];
+      if (span < 6.5 || span > 9 || span % 1 !== 0) continue;
+      if (beats.filter(b => b % 1 === 0.5).length < 2) continue;
+      if (!gaps.includes(1.5)) continue;
+      let runHalf = 0, tooDense = false;
+      gaps.forEach(g => { runHalf = g === 0.5 ? runHalf + 1 : 0; if (runHalf > 2) tooDense = true; });
+      if (tooDense) continue;
+      const key = beats.join('-');
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      lib.g3.push({ id: `g3-${key.replace(/\./g, '_')}`, beats, accent: 0 });
+    }
+    return lib;
+  }
+  const RHYTHM_PATTERNS = buildRhythmPatterns();
+
+  // 驗證一個節奏型態符合難度規格（拍數／休止／切分／附點），回傳錯誤清單（空＝合格）
+  function validateRhythmPattern(pat, level) {
+    const errors = [];
+    if (!pat || !Array.isArray(pat.beats) || !pat.beats.length) return ['no beats'];
+    const beats = pat.beats;
+    const gaps = beats.slice(1).map((b, i) => b - beats[i]);
+    if (beats[0] !== 0) errors.push('first beat not 0');
+    if (gaps.some(g => g <= 0)) errors.push('beats not increasing');
+    if (!(pat.accent >= 0 && pat.accent < beats.length)) errors.push('bad accent');
+    if (level === 'k') {
+      if (beats.length < 2 || beats.length > 3) errors.push(`k hits ${beats.length}`);
+      if (beats.some(b => b % 1 !== 0)) errors.push('k offbeat');
+      if (gaps.some(g => g < 1 || g > 3)) errors.push('k gap');
+    } else if (level === 'g12') {
+      if (beats.length !== 4) errors.push(`g12 hits ${beats.length}`);
+      if (beats.some(b => b % 1 !== 0)) errors.push('g12 offbeat');
+      if (!gaps.some(g => g > 1)) errors.push('g12 no rest');
+      if (beats[beats.length - 1] > 7) errors.push('g12 too long');
+    } else if (level === 'g3') {
+      if (beats.length !== 8) errors.push(`g3 hits ${beats.length}`);
+      if (beats.some(b => (b * 2) % 1 !== 0)) errors.push('g3 off grid');
+      if (beats.filter(b => b % 1 === 0.5).length < 2) errors.push('g3 syncopation');
+      if (!gaps.includes(1.5)) errors.push('g3 no dotted gap');
+      if (gaps.some(g => g < 0.5 || g > 2)) errors.push('g3 gap');
+    }
+    return errors;
+  }
+
+  // 判定一次敲擊：找時間窗內最近的未命中拍點（純函式，可測）
+  function rhythmJudgeTap(beatsMs, tapMs, windowMs, used) {
+    let best = -1, bestErr = Infinity;
+    beatsMs.forEach((t, i) => {
+      if (used && used[i]) return;
+      const err = tapMs - t;
+      if (Math.abs(err) <= windowMs && Math.abs(err) < Math.abs(bestErr)) { best = i; bestErr = err; }
+    });
+    return best < 0 ? null : { index: best, errorMs: bestErr };
+  }
+  // 判定整首：逐次敲擊配對拍點，回傳命中／漏拍／多拍（純函式，可測）
+  function rhythmEvaluate(beatsMs, tapsMs, windowMs) {
+    const used = beatsMs.map(() => false);
+    const errors = beatsMs.map(() => null);
+    const extra = [];
+    (tapsMs || []).forEach(tap => {
+      const hit = rhythmJudgeTap(beatsMs, tap, windowMs, used);
+      if (hit) { used[hit.index] = true; errors[hit.index] = hit.errorMs; }
+      else extra.push(tap);
+    });
+    const missed = beatsMs.map((_, i) => i).filter(i => !used[i]);
+    return { hits: beatsMs.length - missed.length, missed, extra, errors };
+  }
+
+  // 鼓聲合成（WebAudio，無外部檔）：低音鼓膜振盪＋噪音敲擊；ctx 跨局共用，
+  // 必須在使用者手勢（開始／換我拍按鈕）裡建立或 resume，iOS 才會出聲。
+  let rhythmCtx = null, rhythmNoiseBuf = null;
+  function ensureRhythmAudio() {
+    if (App.state.sound === false) return Promise.resolve(null);
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return Promise.resolve(null);
+      rhythmCtx = rhythmCtx || new AC();
+      if (rhythmCtx.state === 'suspended' && rhythmCtx.resume) {
+        const p = rhythmCtx.resume();
+        if (p && p.then) return p.then(() => rhythmCtx).catch(() => rhythmCtx);
+      }
+      return Promise.resolve(rhythmCtx);
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+  }
+
+  function startRhythmMaster() {
+    const level = App.state.level;
+    const cfg = RHYTHM_CONFIG[level] || RHYTHM_CONFIG.g12;
+    const queue = App.smartShuffle('rhythmMaster_' + level, RHYTHM_PATTERNS[level] || RHYTHM_PATTERNS.g12, p => p.id)
+      .slice(0, cfg.rounds);
+    const battle = App.createBattle({ bossMaxHp: cfg.rounds });
+    const monster = battle.monster();
+
+    let roundIdx = 0, correct = 0, mistakes = 0, ended = false;
+    let phase = 'ready'; // ready → demo → awaitEcho → countin → echo → (下一首 ready / failed)
+    let pattern = queue[0];
+    let hintMode = false;        // 放大鏡：顯示完整節拍點
+    let currentBeatMs = cfg.beatMs; // 本首示範速度（放慢重播時跟拍也用慢速）
+    let expectedMs = [], usedBeats = [], hitErrors = [], extraTaps = 0, lastTapAt = 0;
+    let hist = null;
+    const history = [];
+    let seq = 0;                 // 失效舊的非同步排程（換階段／離開畫面）
+    let timers = [];
+    let sources = [];
+
+    const promptText = level === 'k'
+      ? '聽怪獸打鼓，跟著拍！你是小鼓手，聽完拍一樣！'
+      : (level === 'g12'
+        ? '怪獸先打鼓，你是小鼓手！聽完後跟著拍一模一樣，有休止符、怪獸沒打鼓的地方不要拍喔！'
+        : '怪獸先打鼓，你是小鼓手！聽完後跟著拍一模一樣，這首有切分音和附點節奏，仔細聽拍點落在哪裡！');
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $fb = el('div');
+    const $phase = el('div', { class: 'rhythm-phase' });
+    const $dots = el('div', { class: 'rhythm-dots' });
+    const $listenBtn = el('button', { class: 'action-btn c-purple rhythm-action', type: 'button' }, '▶️ 聽怪獸打鼓');
+    const $echoBtn = el('button', { class: 'action-btn c-green rhythm-action', type: 'button' }, '🥁 換我拍！');
+    const $drumBtn = el('button', {
+      class: 'rhythm-drum', type: 'button', 'aria-label': '大鼓，拍這裡跟著節奏打',
+      html: '<span class="rhythm-drum-emoji">🥁</span><span class="rhythm-drum-label">拍！</span>'
+    });
+    let hitDotEls = [];
+
+    function nowMs() {
+      return (window.performance && performance.now) ? performance.now() : Date.now();
+    }
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+    function cancelSounds() {
+      sources.slice().forEach(src => { try { src.stop(); } catch (e) { /* 已結束 */ } });
+      sources = [];
+    }
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🎵 拍對 ${correct} / ${cfg.rounds} 首`;
+    }
+    function feedback(kind, text) {
+      $fb.innerHTML = '';
+      $fb.appendChild(el('div', { class: `feedback ${kind}` }, text));
+    }
+    function patternText(pat) {
+      const step = level === 'g3' ? 0.5 : 1;
+      const last = pat.beats[pat.beats.length - 1];
+      let s = '';
+      for (let pos = 0; pos <= last + 1e-9; pos += step) {
+        if (pat.beats.some(b => Math.abs(b - pos) < 1e-9)) s += '●';
+        else s += (pos % 1 === 0 ? '○' : '·');
+      }
+      return s;
+    }
+
+    // 節拍點圖示：Ollie 與放大鏡提示時顯示完整拍點位置（含休止○），
+    // 珊珊／Vic 平常只顯示拍數圓點（靠耳朵聽間隔），示範時依序閃爍、跟拍時逐顆點亮。
+    function renderDots() {
+      $dots.innerHTML = '';
+      hitDotEls = [];
+      const timing = level === 'k' || hintMode;
+      $dots.className = 'rhythm-dots' + (timing ? ' is-timing' : ' is-count');
+      const makeDot = (idx) => {
+        const dot = el('span', {
+          class: 'rhythm-dot' + (idx === pattern.accent ? ' is-accent' : ''),
+          'aria-hidden': 'true'
+        }, idx === pattern.accent ? '★' : '');
+        hitDotEls[idx] = dot;
+        return dot;
+      };
+      if (timing) {
+        const step = level === 'g3' ? 0.5 : 1;
+        const last = pattern.beats[pattern.beats.length - 1];
+        for (let pos = 0; pos <= last + 1e-9; pos += step) {
+          const idx = pattern.beats.findIndex(b => Math.abs(b - pos) < 1e-9);
+          const slot = el('span', { class: 'rhythm-slot' });
+          if (idx >= 0) slot.appendChild(makeDot(idx));
+          else slot.appendChild(el('span', { class: 'rhythm-rest', 'aria-hidden': 'true' }, pos % 1 === 0 ? '○' : '·'));
+          $dots.appendChild(slot);
+        }
+      } else {
+        pattern.beats.forEach((_, idx) => $dots.appendChild(makeDot(idx)));
+      }
+    }
+    function flashDot(idx) {
+      const dot = hitDotEls[idx];
+      if (!dot) return;
+      dot.classList.remove('is-flash');
+      void dot.offsetWidth;
+      dot.classList.add('is-flash');
+      later(() => dot.classList.remove('is-flash'), 260);
+    }
+    function pulseDrum() {
+      $drumBtn.classList.remove('is-beat');
+      void $drumBtn.offsetWidth;
+      $drumBtn.classList.add('is-beat');
+      later(() => $drumBtn.classList.remove('is-beat'), 200);
+    }
+
+    function playDrum(delayMs, accent, mine) {
+      if (!rhythmCtx || App.state.sound === false) return;
+      try {
+        const ctx = rhythmCtx;
+        const t0 = ctx.currentTime + Math.max(0, delayMs) / 1000;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(accent ? 220 : (mine ? 175 : 195), t0);
+        osc.frequency.exponentialRampToValueAtTime(58, t0 + 0.16);
+        gain.gain.setValueAtTime(accent ? 0.55 : 0.42, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.32);
+        sources.push(osc);
+        osc.onended = () => { sources = sources.filter(s => s !== osc); };
+        // 鼓皮敲擊噪音
+        if (!rhythmNoiseBuf) {
+          rhythmNoiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
+          const data = rhythmNoiseBuf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = rhythmNoiseBuf;
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(accent ? 0.22 : 0.16, t0);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+        noise.connect(nGain).connect(ctx.destination);
+        noise.start(t0);
+        sources.push(noise);
+        noise.onended = () => { sources = sources.filter(s => s !== noise); };
+      } catch (e) { /* 音效失敗不影響遊玩，節拍點圖示仍會閃爍 */ }
+    }
+    function playTick(delayMs) {
+      if (!rhythmCtx || App.state.sound === false) return;
+      try {
+        const ctx = rhythmCtx;
+        const t0 = ctx.currentTime + Math.max(0, delayMs) / 1000;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(880, t0);
+        gain.gain.setValueAtTime(0.07, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.08);
+        sources.push(osc);
+        osc.onended = () => { sources = sources.filter(s => s !== osc); };
+      } catch (e) { /* 同上 */ }
+    }
+
+    function setPhase(next) {
+      phase = next;
+      $listenBtn.hidden = !(next === 'ready' || next === 'awaitEcho' || next === 'failed');
+      $listenBtn.textContent = next === 'ready'
+        ? (roundIdx === 0 && correct === 0 && mistakes === 0 ? '▶️ 開始：聽怪獸打鼓' : '▶️ 聽怪獸打鼓')
+        : '🔁 再聽一次';
+      $echoBtn.hidden = next !== 'awaitEcho';
+      $drumBtn.disabled = next !== 'echo';
+      $drumBtn.classList.toggle('is-live', next === 'echo');
+      if (next === 'ready') $phase.textContent = `🎧 第 ${roundIdx + 1} 首：先聽 ${monster.zh} 打鼓！`;
+      else if (next === 'demo') $phase.textContent = `👂 仔細聽，${monster.zh} 在打鼓…`;
+      else if (next === 'awaitEcho') $phase.textContent = '🥁 聽清楚了嗎？準備好就按「換我拍」！';
+      else if (next === 'countin') $phase.textContent = '⏳ 準備…跟著預備拍，下一拍就開始！';
+      else if (next === 'failed') $phase.textContent = '💪 沒關係，再聽一次慢慢跟上！';
+    }
+
+    function showRound() {
+      pattern = queue[roundIdx];
+      hintMode = false;
+      currentBeatMs = cfg.beatMs;
+      hist = {
+        q: `第 ${roundIdx + 1} 首 ${patternText(pattern)}（●拍鼓 ○休止${level === 'g3' ? ' ·半拍' : ''}）`,
+        ans: `拍點在第 ${pattern.beats.map(b => b + 1).join('、')} 拍`,
+        tip: level === 'k' ? '看著節拍點，怪獸打一下、你就拍一下。'
+          : (level === 'g12' ? '休止符的地方怪獸沒打鼓，不要跟著拍喔。' : '切分音落在半拍上，附點後面要等久一點。'),
+        wrong: false
+      };
+      history.push(hist);
+      renderDots();
+      updateHud();
+      setPhase('ready');
+      feedback('', roundIdx === 0
+        ? `你是小鼓手！先聽 ${monster.zh} 打一首，再拍出一模一樣的節奏攻擊牠！`
+        : `第 ${roundIdx + 1} 首來了，先聽 ${monster.zh} 打鼓！`);
+    }
+
+    // 播放示範：兩下預備拍 → 依拍點打鼓（節拍點同步閃爍）→ 等孩子按「換我拍」
+    function playDemo(slow) {
+      if (ended) return;
+      const mySeq = ++seq;
+      clearTimers();
+      cancelSounds();
+      currentBeatMs = Math.round(cfg.beatMs * (slow ? 1.4 : 1));
+      renderDots();
+      setPhase('demo');
+      feedback('', slow ? '🐢 放慢重播：看著節拍點，慢慢聽清楚每一拍！' : `👂 ${monster.zh} 開始打鼓了，仔細聽！`);
+      ensureRhythmAudio().then(() => {
+        if (ended || mySeq !== seq) return;
+        const beat = currentBeatMs;
+        [0, 1].forEach(i => {
+          playTick(i * beat);
+          later(() => { $phase.textContent = `⏳ 預備拍 ${i + 1}…`; }, i * beat);
+        });
+        const startAt = 2 * beat;
+        pattern.beats.forEach((b, idx) => {
+          playDrum(startAt + b * beat, idx === pattern.accent, false);
+          later(() => { flashDot(idx); pulseDrum(); }, startAt + b * beat);
+        });
+        const lastBeat = pattern.beats[pattern.beats.length - 1];
+        later(() => {
+          if (ended || mySeq !== seq) return;
+          setPhase('awaitEcho');
+          feedback('good', '🎧 聽完了！可以再聽一次，或按「🥁 換我拍」跟著拍！');
+        }, startAt + (lastBeat + 1) * beat);
+      });
+    }
+
+    // 跟拍：兩下預備拍後第一拍落下，判定每拍時間誤差（寬容時間窗）
+    function startEcho() {
+      if (ended || phase !== 'awaitEcho') return;
+      const mySeq = ++seq;
+      clearTimers();
+      cancelSounds();
+      renderDots();
+      setPhase('countin');
+      feedback('', '⏳ 跟著預備拍，準備拍大鼓！');
+      ensureRhythmAudio().then(() => {
+        if (ended || mySeq !== seq) return;
+        const beat = currentBeatMs;
+        [0, 1].forEach(i => {
+          playTick(i * beat);
+          later(() => { $phase.textContent = `⏳ 預備拍 ${i + 1}…下一拍換你！`; }, i * beat);
+        });
+        const startDelay = 2 * beat;
+        const startPerf = nowMs() + startDelay;
+        expectedMs = pattern.beats.map(b => startPerf + b * beat);
+        usedBeats = pattern.beats.map(() => false);
+        hitErrors = pattern.beats.map(() => null);
+        extraTaps = 0;
+        lastTapAt = 0;
+        // 提早一個時間窗開放大鼓，拍得稍早也算數
+        later(() => {
+          if (ended || mySeq !== seq) return;
+          setPhase('echo');
+          $phase.textContent = `🥁 換你拍！共 ${pattern.beats.length} 拍`;
+        }, Math.max(0, startDelay - cfg.windowMs));
+        // 漏拍即時標紅（扣血等整首結束一起算）
+        pattern.beats.forEach((b, idx) => {
+          later(() => {
+            if (ended || mySeq !== seq || phase !== 'echo') return;
+            if (!usedBeats[idx] && hitDotEls[idx]) hitDotEls[idx].classList.add('is-missed');
+          }, startDelay + b * beat + cfg.windowMs);
+        });
+        const lastBeat = pattern.beats[pattern.beats.length - 1];
+        later(() => {
+          if (ended || mySeq !== seq) return;
+          judgeRound();
+        }, startDelay + lastBeat * beat + cfg.windowMs + 280);
+      });
+    }
+
+    function tapDrum() {
+      if (ended || phase !== 'echo') return;
+      const t = nowMs();
+      if (t - lastTapAt < 110) return; // 防連點誤觸
+      lastTapAt = t;
+      playDrum(0, false, true);
+      pulseDrum();
+      const hit = rhythmJudgeTap(expectedMs, t, cfg.windowMs, usedBeats);
+      if (hit) {
+        usedBeats[hit.index] = true;
+        hitErrors[hit.index] = hit.errorMs;
+        const dot = hitDotEls[hit.index];
+        if (dot) { dot.classList.remove('is-missed'); dot.classList.add('is-hit'); }
+        if (battle.boostPig) battle.boostPig();
+        const done = usedBeats.filter(Boolean).length;
+        $phase.textContent = `🥁 拍對 ${done} / ${pattern.beats.length} 拍，繼續！`;
+        return;
+      }
+      extraTaps++;
+      $drumBtn.classList.remove('is-wrong');
+      void $drumBtn.offsetWidth;
+      $drumBtn.classList.add('is-wrong');
+      later(() => $drumBtn.classList.remove('is-wrong'), 320);
+      feedback('bad', t < expectedMs[0] - cfg.windowMs
+        ? '😅 太早了！等預備拍結束、第一拍落下再拍喔。'
+        : (level === 'k'
+          ? '😅 這一下怪獸沒有打喔，看著節拍點跟著拍！'
+          : '😅 這一下怪獸沒有打喔，休止符的時候不要拍！'));
+    }
+
+    function judgeRound() {
+      if (ended) return;
+      const missed = usedBeats.map((u, i) => u ? -1 : i).filter(i => i >= 0);
+      // Ollie 多拍一下不算失敗（先建立跟拍信心）；珊珊／Vic 多拍＝沒聽出休止／切分，算失誤
+      const extraFails = level !== 'k' && extraTaps > 0;
+      if (!missed.length && !extraFails) {
+        correct++;
+        battle.hitBoss();
+        App.confetti(24);
+        updateHud();
+        const avg = Math.round(hitErrors.reduce((s, e) => s + Math.abs(e || 0), 0) / hitErrors.length);
+        feedback('good', `🎉 拍得一模一樣！攻擊 ${monster.zh}！（平均誤差 ${avg} 毫秒${extraTaps ? '，下次少拍一下會更準' : ''}）`);
+        setPhase('between');
+        if (battle.isBossDead() || roundIdx >= cfg.rounds - 1) {
+          later(finish, 1300);
+        } else {
+          roundIdx++;
+          $phase.textContent = '🎉 太棒了！下一首準備中…';
+          later(() => { if (!ended) showRound(); }, 1300);
+        }
+        return;
+      }
+      mistakes++;
+      if (hist) hist.wrong = true;
+      battle.hitHero();
+      updateHud();
+      const reasons = [];
+      if (missed.length) reasons.push(`漏了 ${missed.length} 拍`);
+      if (extraFails) reasons.push(`多拍了 ${extraTaps} 下`);
+      feedback('bad', `😅 ${reasons.join('、')}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️) 再聽一次示範，慢慢跟上！`);
+      if (battle.isHeroDead()) {
+        setPhase('between');
+        later(finish, 1300);
+      } else {
+        setPhase('failed');
+      }
+    }
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      seq++;
+      clearTimers();
+      cancelSounds();
+      const lost = battle.isHeroDead();
+      const { extra, modal } = App.buildQuizReview(history, '🎵 節奏大師解析');
+      App.showResult({
+        emoji: lost ? '💀' : '🏆',
+        title: lost
+          ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
+          : `節奏大師！拍倒 LV.${monster.tier} ${monster.zh}！`,
+        score: `拍對 ${correct} / ${cfg.rounds} 首（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startRhythmMaster, extra, modal
+      });
+    }
+
+    $listenBtn.addEventListener('click', () => {
+      if (phase === 'ready' || phase === 'awaitEcho' || phase === 'failed') playDemo(false);
+    });
+    $echoBtn.addEventListener('click', startEcho);
+    // pointerdown 判定最準（觸控／滑鼠）；click 只給鍵盤操作用，避免重複計算
+    let lastPointerTapAt = 0;
+    $drumBtn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      lastPointerTapAt = nowMs();
+      tapDrum();
+    });
+    $drumBtn.addEventListener('click', () => {
+      if (nowMs() - lastPointerTapAt < 600) return;
+      tapDrum();
+    });
+    const onKeyDown = e => {
+      if (e.code === 'Space' && !e.repeat && phase === 'echo') {
+        e.preventDefault();
+        tapDrum();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    // 放大鏡道具：顯示完整節拍點＋放慢重播（跟拍中不適用，不扣除）
+    if (battle.setOptionHintFn) {
+      battle.setOptionHintFn(() => {
+        if (ended) return false;
+        if (phase !== 'ready' && phase !== 'awaitEcho' && phase !== 'failed' && phase !== 'demo') return false;
+        hintMode = true;
+        renderDots();
+        feedback('good', '🔍 提示：節拍點都顯示出來了（○ 是休止、不要拍），放慢重播給你聽！');
+        playDemo(true);
+        return true;
+      });
+    }
+
+    const $prompt = el('div', { class: 'prompt rhythm-prompt' });
+    if (level === 'k') {
+      $prompt.append('🎵 ',
+        rubyWord('聽怪獸打鼓', ['ㄊㄧㄥ', 'ㄍㄨㄞˋ', 'ㄙㄡˋ', 'ㄉㄚˇ', 'ㄍㄨˇ']),
+        '，',
+        rubyWord('跟著拍', ['ㄍㄣ', 'ㄓㄜ˙', 'ㄆㄞ']),
+        '！',
+        el('span', { class: 'rhythm-prompt-sub' },
+          rubyWord('你是小鼓手', ['ㄋㄧˇ', 'ㄕˋ', 'ㄒㄧㄠˇ', 'ㄍㄨˇ', 'ㄕㄡˇ']),
+          '，',
+          rubyWord('聽完拍一樣', ['ㄊㄧㄥ', 'ㄨㄢˊ', 'ㄆㄞ', 'ㄧˊ', 'ㄧㄤˋ']),
+          '！')
+      );
+    } else {
+      $prompt.textContent = `🎵 ${promptText}`;
+    }
+
+    const $card = el('div', { class: `question-card rhythm-card level-${level}` },
+      $prompt,
+      $phase,
+      $dots,
+      el('div', { class: 'rhythm-actions' }, $listenBtn, $echoBtn),
+      $drumBtn,
+      el('div', { class: 'rhythm-drum-hint' }, '👆 怪獸打一下，你就拍一下大鼓')
+    );
+    if (level === 'k' && App.speakBtn) {
+      const $speak = App.speakBtn(() => promptText);
+      if ($speak) $card.appendChild($speak);
+    }
+
+    showRound();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $card,
+      $fb
+    ], { title: `${App.levelTitle()}｜節奏大師` });
+    if (level === 'k' && App.speak) App.speak(promptText);
+    App.onCleanup(() => {
+      ended = true;
+      seq++;
+      clearTimers();
+      cancelSounds();
+      window.removeEventListener('keydown', onKeyDown);
+    });
+  }
+
   App.games.geomDrop = { start: startGeomDrop };
   App.games.colorDrop = { start: startColorDrop };
   App.games.logicPuzzle = { start: startLogicPuzzle, buildBank: buildLogicBank };
   App.games.sudoku = { start: startSudoku, generate: generateSudoku, countSolutions: sudokuCountSolutions, config: SUDOKU_CONFIG };
+  App.games.tangram = { start: startTangram, figures: TANGRAM_FIGURES, pieces: TANGRAM_PIECES, validate: validateTangramFigure, polygon: tangramPolygon };
+  App.games.rhythmMaster = { start: startRhythmMaster, patterns: RHYTHM_PATTERNS, config: RHYTHM_CONFIG, validate: validateRhythmPattern, judgeTap: rhythmJudgeTap, evaluate: rhythmEvaluate };
 })();
