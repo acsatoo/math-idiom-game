@@ -1,10 +1,10 @@
 # 🧱 方塊冒險島｜數學 × 語文 × English × 腦力激盪 × 生活
 
-純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。39 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
+純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。39 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），選島與各島遊戲選單皆為現代手遊風輪播（中間最大、左右露出、滑動／點兩邊／箭頭／圓點切換、點中間進入），39 款遊戲皆有專屬 SVG 大圖（柔和底盤＋主題圖案）；打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=191
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=192
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=191`
+- **目前版本**：`?v=192`
 
 ## 👥 玩家與角色入口
 

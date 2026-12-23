@@ -2023,31 +2023,31 @@
     {
       id: 'math', emoji: '🌋', name: '數學火山',
       desc: '算式挑戰、應用題、分數披薩與直式計算，邊玩邊練心算。適合喜歡數字、想挑戰速度的人！',
-      cls: 'isl-math', accent: '#ea580c',
+      cls: 'isl-math', accent: '#e8835a',
       keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem', 'fractionPizza', 'columnMath']
     },
     {
       id: 'idiom', emoji: '🎋', name: '語文竹林',
       desc: '成語填空、注音青蛙、部首賽車與閱讀小偵探。適合喜歡聽故事、認字闖關的人！',
-      cls: 'isl-idiom', accent: '#16a34a',
+      cls: 'isl-idiom', accent: '#5aa873',
       keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace', 'readingDetective']
     },
     {
       id: 'en', emoji: '☁️', name: '英文天空城',
       desc: '看圖選字、拼字、自然發音與情境對話，開口說英文。適合想練聽力、勇敢開口的人！',
-      cls: 'isl-en', accent: '#0284c7',
+      cls: 'isl-en', accent: '#5a9ec9',
       keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace']
     },
     {
       id: 'brain', emoji: '🧩', name: '腦力迷宮',
       desc: '幾何拼圖、調色盤、圖形規律與數獨，慢慢想、找規律。適合喜歡動腦解謎、不怕挑戰的人！',
-      cls: 'isl-brain', accent: '#7c3aed',
+      cls: 'isl-brain', accent: '#8b7fc7',
       keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku'] // 七巧板 tangram（v176）、節奏大師 rhythmMaster（v177）已下架收起，程式保留在 brain.js
     },
     {
       id: 'life', emoji: '🏡', name: '生活小鎮',
       desc: '小小鐘錶匠、台灣地圖、身體小醫生與生活常識。適合好奇生活大小事的人！',
-      cls: 'isl-life', accent: '#db2777',
+      cls: 'isl-life', accent: '#d17a9b',
       keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz', 'bodyDoctor'] // 小小老闆找錢 shopChange（v190）已下架收起，程式保留在 life.js
     }
   ];
@@ -2058,20 +2058,22 @@
     return isl ? isl.id : null;
   }
 
-  /* ---------- 🧱 ROBLOX 方塊風島嶼插圖（純 SVG 自繪，無外部圖片） ---------- */
-  // 方塊小人：黃方頭＋方身體＋方手腳（場景裡的小居民）
+  /* ---------- 🏝️ 現代手遊風島嶼插圖（純 SVG 自繪，無外部圖片；v192 配色柔和化） ---------- */
+  // 島上小居民：圓臉＋圓角身體（比照首頁人物圓臉風格，v192 取代方塊小人）
   function blockPerson(x, y, s, shirt, pants, hair) {
-    return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round">
-      <rect x="1" y="15" width="6" height="15" fill="#fcd34d"/>
-      <rect x="25" y="15" width="6" height="15" fill="#fcd34d"/>
-      <rect x="7" y="30" width="8" height="13" fill="${pants}"/>
-      <rect x="17" y="30" width="8" height="13" fill="${pants}"/>
-      <rect x="7" y="15" width="18" height="16" fill="${shirt}"/>
-      <rect x="8" y="0" width="16" height="15" fill="#fcd34d"/>
-      <rect x="8" y="0" width="16" height="5" fill="${hair}"/>
-      <circle cx="13" cy="9" r="1.4" fill="#1b2230" stroke="none"/>
-      <circle cx="19" cy="9" r="1.4" fill="#1b2230" stroke="none"/>
-      <path d="M13,12 Q16,14.5 19,12" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+    return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#33415c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="9" y="31" width="6.5" height="12" rx="3" fill="${pants}"/>
+      <rect x="16.5" y="31" width="6.5" height="12" rx="3" fill="${pants}"/>
+      <path d="M8,20 Q2,26 3,33" fill="none" stroke="${shirt}" stroke-width="5.5"/>
+      <path d="M24,20 Q30,26 29,33" fill="none" stroke="${shirt}" stroke-width="5.5"/>
+      <rect x="7" y="17" width="18" height="16" rx="6" fill="${shirt}"/>
+      <circle cx="16" cy="9" r="8.6" fill="#f6cfa8"/>
+      <path d="M7.6,8.6 Q8,0.6 16,0.6 Q24,0.6 24.4,8.6 Q20,4.4 16,5.2 Q11.6,4.2 7.6,8.6Z" fill="${hair}" stroke="none"/>
+      <circle cx="13" cy="10" r="1.25" fill="#33415c" stroke="none"/>
+      <circle cx="19" cy="10" r="1.25" fill="#33415c" stroke="none"/>
+      <circle cx="10.6" cy="12.6" r="1.7" fill="#f2a6a0" stroke="none" opacity=".75"/>
+      <circle cx="21.4" cy="12.6" r="1.7" fill="#f2a6a0" stroke="none" opacity=".75"/>
+      <path d="M13.4,13 Q16,15.2 18.6,13" fill="none" stroke-width="1.6"/>
     </g>`;
   }
 
@@ -2376,51 +2378,41 @@
       ${mapWanderer(cx + 30, cy + 2, { shirt: '#f59e0b', pants: '#7c2d12', hair: '#111827' })}`;
   }
 
-  // 輪播選島：中間最大最清楚、左右露出上一座/下一座（縮小半透明），滑動/拖曳/點兩邊/箭頭循環切換
-  let carouselIndex = 0;        // 記住選中的島（回首頁不跳回第一座）
-  let carouselSpokenOnce = false; // Ollie 首次進首頁唸一次島名（自動播放被擋也不報錯）
-
-  function buildIslandCarousel(level, byIsland, worldStatus) {
-    const N = ISLANDS.length;
-    let cur = ((carouselIndex % N) + N) % N;
-    const wrapOffset = d => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2); // -2..2
+  /* ---------- 🎠 共用輪播框架（v192：選島與各島遊戲選單共用，比照人物輪播） ----------
+     中間最大最清楚、左右露出上一項/下一項（縮小半透明），滑動/拖曳/點兩邊/箭頭/圓點循環切換，
+     點中間進入，鍵盤 Enter/空白進入、←/→ 切換。opts:
+       items: [{ name, aria, cls?, data?{k:v}, ...自訂欄位 }]
+       render(item, i) -> slide innerHTML（舞台聚光燈＋圖案＋名牌膠囊＋說明）
+       onCenter(item, i) 點中間；onChange(i, item) 切換後（唸名等）
+       wrapClass / slideClass / ariaLabel / initialIndex / spacing(%) / sideScale
+       prevLabel / nextLabel / showCounter（顯示 n / N）
+     回傳 { $wrap, go, getIndex, slides } */
+  function buildCarousel(opts) {
+    const items = opts.items;
+    const N = items.length;
+    const spacing = opts.spacing || 78;
+    const sideScale = opts.sideScale || 0.45;
+    let cur = N ? (((opts.initialIndex || 0) % N) + N) % N : 0;
+    const wrapOffset = d => (N <= 1 ? 0 : ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2));
 
     const $wrap = el('div', {
-      class: 'island-carousel-wrap', role: 'group',
-      'aria-label': '五大主題島嶼，左右滑動或點兩邊的島切換，點中間的島進入遊戲'
+      class: `menu-carousel-wrap ${opts.wrapClass || ''}`, role: 'group',
+      'aria-label': opts.ariaLabel || '左右滑動或點兩邊切換，點中間進入'
     });
     const $live = el('div', { class: 'carousel-live', 'aria-live': 'polite' });
+    let suppressClickUntil = 0;
 
-    const slides = ISLANDS.map((isl, i) => {
-      const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
-      const games = (byIsland[isl.id] || []).length;
-      const stars = [0, 1, 2].map(k =>
-        `<span class="carousel-star${k < iSt.count ? ' on' : ''}">★</span>`).join('');
-      const flag = iSt.rescued ? `<g class="map-flag" aria-hidden="true">
-          <rect x="78" y="-104" width="6" height="76" fill="#92400e" stroke="#1b2230" stroke-width="2.5"/>
-          <polygon points="84,-104 122,-90 84,-76" fill="#facc15" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-          <text x="92" y="-84" font-size="17">🏆</text>
-        </g>` : '';
-      const sub = iSt.rescued
-        ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
-        : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
+    const slides = items.map((item, i) => {
       const $slide = el('div', {
-        class: `island-slide ${isl.cls}${iSt.rescued ? ' rescued' : ''}`,
-        'data-island': isl.id, 'data-index': i, tabindex: '-1', role: 'button',
-        'aria-label': `${isl.name}，${isl.desc}共 ${games} 種遊戲，${iSt.rescued ? '今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`}`
+        class: `menu-carousel-slide ${opts.slideClass || ''} ${item.cls || ''}`.trim(),
+        'data-index': i, tabindex: '-1', role: 'button', 'aria-label': item.aria || item.name
       });
-      $slide.innerHTML = `
-        <svg class="island-slide-art" viewBox="-132 -218 264 264" aria-hidden="true">${islandArt(isl.id, 0, 0)}${flag}</svg>
-        <div class="island-slide-label" aria-hidden="true">
-          <div class="island-slide-stars">${stars}</div>
-          <div class="island-slide-name" style="border-color:${isl.accent}">${isl.emoji} ${isl.name}</div>
-          <div class="island-slide-sub">${sub}</div>
-          <div class="island-slide-enter">👆 點我進入！</div>
-        </div>`;
+      if (item.data) Object.entries(item.data).forEach(([k, v]) => $slide.setAttribute(`data-${k}`, v));
+      $slide.innerHTML = opts.render(item, i);
       $slide.addEventListener('click', () => {
         if (Date.now() < suppressClickUntil) return;
         const off = wrapOffset(i - cur);
-        if (off === 0) showLevel(level, isl.id);
+        if (off === 0) { if (opts.onCenter) opts.onCenter(item, i); }
         else if (off === -1 || off === 1) go(cur + off);
       });
       $slide.addEventListener('keydown', e => {
@@ -2431,27 +2423,28 @@
       return $slide;
     });
 
-    const dots = ISLANDS.map((isl, i) => el('button', {
-      type: 'button', class: 'carousel-dot', 'aria-label': `選${isl.name}`,
+    const dots = items.map((item, i) => el('button', {
+      type: 'button', class: 'carousel-dot', 'aria-label': `選${item.name}`,
       onclick: () => go(i)
     }));
     const $prev = el('button', {
       type: 'button', class: 'carousel-arrow carousel-arrow-prev',
-      'aria-label': '上一座島', onclick: () => go(cur - 1)
+      'aria-label': opts.prevLabel || '上一個', onclick: () => go(cur - 1)
     }, '◀');
     const $next = el('button', {
       type: 'button', class: 'carousel-arrow carousel-arrow-next',
-      'aria-label': '下一座島', onclick: () => go(cur + 1)
+      'aria-label': opts.nextLabel || '下一個', onclick: () => go(cur + 1)
     }, '▶');
+    const $counter = opts.showCounter ? el('div', { class: 'carousel-counter', 'aria-hidden': 'true' }) : null;
 
     function render() {
       slides.forEach(($slide, i) => {
         const off = wrapOffset(i - cur);
         const abs = Math.abs(off);
-        const scale = abs === 0 ? 1 : (abs === 1 ? 0.43 : 0.32);
+        const scale = abs === 0 ? 1 : (abs === 1 ? sideScale : sideScale * 0.78);
         $slide.style.transform =
-          `translateX(calc(-50% + ${off * 80}% + var(--drag, 0px))) scale(${scale})`;
-        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.38' : '0');
+          `translateX(calc(-50% + ${off * spacing}% + var(--drag, 0px))) scale(${scale})`;
+        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.42' : '0');
         $slide.style.zIndex = String(10 - abs);
         $slide.style.pointerEvents = abs > 1 ? 'none' : 'auto';
         $slide.classList.toggle('is-center', off === 0);
@@ -2460,22 +2453,23 @@
         else $slide.removeAttribute('aria-hidden');
       });
       dots.forEach(($d, i) => $d.classList.toggle('on', i === cur));
-      $live.textContent = ISLANDS[cur].name;
+      if ($counter) $counter.textContent = `${cur + 1} / ${N}`;
+      if (items[cur]) $live.textContent = items[cur].name;
     }
 
     function go(idx) {
+      if (!N) return;
       const next = ((idx % N) + N) % N;
       if (next === cur) { render(); return; }
+      const hadFocus = $wrap.contains(document.activeElement);
       cur = next;
-      carouselIndex = cur;
       render();
-      // Ollie 看不懂島名，換島就唸出來讓他選
-      if (level === 'k') { try { speak(ISLANDS[cur].name); } catch (_) { /* 唸不出來不報錯 */ } }
+      if (hadFocus) { try { slides[cur].focus({ preventScroll: true }); } catch (_) { /* 忽略 */ } }
+      if (opts.onChange) opts.onChange(cur, items[cur]);
     }
 
     // 滑動 / 拖曳：水平攔截、垂直放行（CSS touch-action: pan-y）
     let dragId = null, dragX = 0, dragY = 0, dragDX = 0, dragging = false;
-    let suppressClickUntil = 0;
     $wrap.addEventListener('pointerdown', e => {
       if (e.target.closest('.carousel-arrow, .carousel-dot')) return;
       dragId = e.pointerId; dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragging = false;
@@ -2499,7 +2493,7 @@
       $wrap.classList.remove('dragging');
       $wrap.style.setProperty('--drag', '0px');
       if (wasDragging) {
-        suppressClickUntil = Date.now() + 350; // 滑完不要誤觸點島
+        suppressClickUntil = Date.now() + 350; // 滑完不要誤觸點中間
         if (dx <= -48) go(cur + 1);
         else if (dx >= 48) go(cur - 1);
         else render();
@@ -2509,15 +2503,1099 @@
     $wrap.addEventListener('pointercancel', endDrag);
 
     $wrap.append(...slides, $prev, $next,
-      el('div', { class: 'carousel-dots' }, dots), $live);
+      el('div', { class: 'carousel-dots' }, dots), $counter, $live);
     render();
+    return { $wrap, go, getIndex: () => cur, slides };
+  }
 
+  /* ---------- 🎨 遊戲選單專屬圖案（v192：39 款全專屬圖＝數學 13＋語文 8＋英文 8＋腦力 4＋生活 6） ----------
+     依 key 取圖：GAME_ART[key] 有專屬圖就用它；英文變體 key（enPicture7/8 等）
+     自動退回基礎 key（enPicture）找圖；都沒有才用該島主題色佔位圖（emoji＋主題紋樣，
+     僅作未來新增遊戲的保底，目前 39 款皆有專屬圖、不會走到佔位）。
+     風格：現代手遊風、柔和協調配色、圓潤造型、柔和描邊（#33415c）、主題底盤＋星芒。 */
+  const ART_INK = '#33415c';
+  const artSpark = (x, y, r, c, delay) =>
+    `<path class="ga-anim ga-twinkle" style="animation-delay:${delay}s" d="M${x},${y - r} L${x + r * 0.3},${y - r * 0.3} L${x + r},${y} L${x + r * 0.3},${y + r * 0.3} L${x},${y + r} L${x - r * 0.3},${y + r * 0.3} L${x - r},${y} L${x - r * 0.3},${y - r * 0.3} Z" fill="${c}"/>`;
+  const artBadge = (x, y, text, fill, rot, w) =>
+    `<g transform="rotate(${rot || 0} ${x} ${y})"><rect x="${x - (w || 58) / 2}" y="${y - 17}" width="${w || 58}" height="34" rx="17" fill="${fill}" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/><text x="${x}" y="${y + 7}" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">${text}</text></g>`;
+  // 共用底盤：柔和漸層圓盤＋虛線環＋地面影＋星芒，inner 為該遊戲主圖（viewBox 0 0 240 240）
+  // 每次呼叫加唯一流水號後綴：同一張圖在同一選單出現兩次（Vic 英文基礎版＋Hard 版同圖）
+  // 或跨島重繪時，漸層／clipPath 等 id 都不重複（inner 內的 ga-* id 與 url(#ga-*) 一併改寫）
+  let artUidSeq = 0;
+  function artBase(key, c1, c2, inner) {
+    const uid = `${key}-${++artUidSeq}`;
+    const safeInner = String(inner)
+      .replace(/id="ga-([^"]+)"/g, `id="ga-${uid}-$1"`)
+      .replace(/url\(#ga-([^)]+)\)/g, `url(#ga-${uid}-$1)`);
+    return `<svg class="game-slide-art" viewBox="0 0 240 240" aria-hidden="true">
+      <defs><radialGradient id="ga-${uid}-bg" cx="0.5" cy="0.38" r="0.75">
+        <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+      </radialGradient></defs>
+      <circle cx="120" cy="116" r="97" fill="url(#ga-${uid}-bg)" opacity=".92"/>
+      <circle cx="120" cy="116" r="97" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+      <circle cx="120" cy="116" r="85" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <ellipse cx="120" cy="202" rx="62" ry="11" fill="rgba(51,65,92,.18)"/>
+      ${artSpark(38, 52, 9, '#fff3c4', '-0.3')}${artSpark(204, 66, 7, '#ffffff', '-1.1')}${artSpark(196, 168, 6, '#ffe3ec', '-0.7')}
+      ${safeInner}
+    </svg>`;
+  }
+  const artStroke = `stroke="${ART_INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+
+  const GAME_ART = {
+    // ⏱️ 計時算式挑戰：大碼錶＋速度線＋運算徽章
+    timed: () => artBase('timed', '#fde3c2', '#f2a65a', `
+      <path d="M22,96 h34 M16,120 h40 M24,144 h30" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      <path d="M196,88 h26 M202,112 h24" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <rect x="104" y="26" width="32" height="16" rx="7" fill="#c97b9a" ${artStroke}/>
+      <rect x="114" y="40" width="12" height="14" fill="#8b7fc7" ${artStroke}/>
+      <circle cx="120" cy="126" r="72" fill="#fdf6e9" ${artStroke}/>
+      <circle cx="120" cy="126" r="60" fill="none" stroke="#f2c9a0" stroke-width="3"/>
+      ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => {
+        const r1 = a % 90 === 0 ? 48 : 53, rad = a * Math.PI / 180;
+        return `<line x1="${120 + r1 * Math.sin(rad)}" y1="${126 - r1 * Math.cos(rad)}" x2="${120 + 58 * Math.sin(rad)}" y2="${126 - 58 * Math.cos(rad)}" stroke="${a === 0 ? '#ef8f7b' : '#a8b6cc'}" stroke-width="${a % 90 === 0 ? 5 : 3.4}" stroke-linecap="round"/>`;
+      }).join('')}
+      <path d="M120,126 L120,84" stroke="${ART_INK}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M120,126 L152,142" stroke="#ef8f7b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="120" cy="126" r="8" fill="#f2a65a" ${artStroke}/>
+      <path d="M84,86 Q96,72 112,68" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      ${artBadge(52, 178, '3+4', '#7db8e8', -8, 62)}${artBadge(190, 182, '−', '#7fc8a9', 8, 40)}`),
+    // 🃏 數字配對翻牌：兩張翻開的卡（算式 ↔ 答案）＋翻牌弧線
+    cards: () => artBase('cards', '#e3def7', '#a99bd8', `
+      <g transform="rotate(-11 88 128)"><rect x="42" y="62" width="92" height="132" rx="15" fill="#8b7fc7" ${artStroke}/>
+        <rect x="54" y="74" width="68" height="108" rx="10" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <text x="88" y="140" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">?</text>
+        <circle cx="66" cy="94" r="4" fill="#ffe3ec"/><circle cx="110" cy="162" r="4" fill="#fff3c4"/></g>
+      <g transform="rotate(9 156 122)"><rect x="110" y="54" width="92" height="132" rx="15" fill="#fdf6e9" ${artStroke}/>
+        <rect x="110" y="54" width="92" height="30" rx="15" fill="#f0a6c0"/>
+        <text x="156" y="126" font-size="31" font-weight="900" fill="${ART_INK}" text-anchor="middle">3+4</text>
+        <path d="M130,142 h52" stroke="#f2c9a0" stroke-width="4" stroke-linecap="round"/>
+        <text x="156" y="176" font-size="36" font-weight="900" fill="#e8835a" text-anchor="middle">= 7</text></g>
+      <path class="ga-anim ga-dash" d="M66,44 Q120,14 176,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+      <polygon points="176,30 190,46 170,50" fill="#f6d492" ${artStroke}/>
+      ${artBadge(120, 208, '配對！', '#7fc8a9', 0, 74)}`),
+    // 🔗 算式連連看：左算式右答案，發光連線
+    connect: () => artBase('connect', '#d7f0e2', '#7fc8a9', `
+      <path d="M86,74 C130,74 128,66 158,66" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="11" stroke-linecap="round"/>
+      <path class="ga-anim ga-dash" d="M86,74 C130,74 128,66 158,66" fill="none" stroke="#f6d492" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <path d="M86,168 C126,168 130,176 158,176" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="26" y="50" width="66" height="48" rx="15" fill="#fdf6e9" ${artStroke}/>
+      <text x="59" y="83" font-size="26" font-weight="900" fill="${ART_INK}" text-anchor="middle">6+3</text>
+      <rect x="26" y="98" width="66" height="48" rx="15" fill="#eaf4fb" ${artStroke} opacity=".92"/>
+      <text x="59" y="131" font-size="26" font-weight="900" fill="#7a8aa5" text-anchor="middle">4+2</text>
+      <rect x="26" y="146" width="66" height="48" rx="15" fill="#fdf6e9" ${artStroke}/>
+      <text x="59" y="179" font-size="26" font-weight="900" fill="${ART_INK}" text-anchor="middle">5+5</text>
+      <circle cx="184" cy="66" r="27" fill="#f2a65a" ${artStroke}/>
+      <text x="184" y="77" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">9</text>
+      <circle cx="184" cy="122" r="27" fill="#a99bd8" ${artStroke} opacity=".92"/>
+      <text x="184" y="133" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">6</text>
+      <circle cx="184" cy="176" r="27" fill="#7db8e8" ${artStroke}/>
+      <text x="184" y="187" font-size="27" font-weight="900" fill="#fff" text-anchor="middle">10</text>
+      <circle cx="92" cy="74" r="6" fill="#fff" ${artStroke}/><circle cx="157" cy="66" r="6" fill="#fff" ${artStroke}/>
+      <circle cx="92" cy="170" r="6" fill="#fff" ${artStroke}/><circle cx="157" cy="176" r="6" fill="#fff" ${artStroke}/>`),
+    // 🐍 算式貪食蛇：圓潤蛇身＋蘋果答案
+    snake: () => artBase('snake', '#d9f2e4', '#6fb7a5', `
+      <path d="M40,186 Q40,140 84,140 Q128,140 128,104 Q128,68 168,66" fill="none" stroke="#4f9d7d" stroke-width="34" stroke-linecap="round"/>
+      <path d="M40,186 Q40,140 84,140 Q128,140 128,104 Q128,68 168,66" fill="none" stroke="#7fc8a9" stroke-width="24" stroke-linecap="round"/>
+      <path d="M52,162 q6,10 16,12 M96,128 q10,2 18,-4 M116,92 q10,-2 16,-10" fill="none" stroke="#fdf6e9" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <circle cx="178" cy="64" r="27" fill="#8fd0b2" ${artStroke}/>
+      <ellipse cx="186" cy="74" rx="13" ry="9" fill="#eafaf1"/>
+      <circle cx="170" cy="56" r="4.6" fill="${ART_INK}"/><circle cx="188" cy="56" r="4.6" fill="${ART_INK}"/>
+      <circle cx="171.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="189.6" cy="54.4" r="1.6" fill="#fff"/>
+      <circle cx="161" cy="66" r="5" fill="#f2a6a0" opacity=".8"/><circle cx="197" cy="66" r="5" fill="#f2a6a0" opacity=".8"/>
+      <path d="M204,70 q14,2 18,-6 M222,64 l7,-7 M222,64 l9,1" fill="none" stroke="#ef8f7b" stroke-width="4" stroke-linecap="round"/>
+      <g><path d="M66,74 q-16,-20 2,-34 q8,-6 14,2 q6,-8 14,-2 q18,14 2,34 q-8,10 -16,6 q-8,4 -16,-6Z" fill="#ef8f7b" ${artStroke}/>
+        <path d="M82,42 q2,-12 12,-16" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M94,26 q16,-8 22,4 q-14,8 -22,-4Z" fill="#7fc8a9" ${artStroke}/>
+        <text x="82" y="72" font-size="27" font-weight="900" fill="#fff" text-anchor="middle">8</text></g>
+      ${artBadge(176, 150, '5+3', '#f2a65a', 6, 62)}
+      <circle cx="66" cy="196" r="7" fill="#f6d492" ${artStroke}/><circle cx="196" cy="196" r="6" fill="#f0a6c0" ${artStroke}/>`),
+    // 🍉 忍者切水果：西瓜劈兩半＋刀光
+    fruitNinja: () => artBase('fruitNinja', '#ffe0d6', '#f0a08a', `
+      <path class="ga-anim ga-slash" d="M28,178 Q120,66 214,40" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".9"/>
+      <path d="M28,178 Q120,66 214,40" fill="none" stroke="#bfe3f5" stroke-width="4" stroke-linecap="round"/>
+      <g transform="rotate(-16 84 128)">
+        <path d="M28,128 A56,56 0 0 1 140,128 Z" fill="#5aa873" ${artStroke}/>
+        <path d="M38,128 A46,46 0 0 1 130,128 Z" fill="#fdf6e9"/>
+        <path d="M46,128 A38,38 0 0 1 122,128 Z" fill="#f28b82"/>
+        <ellipse cx="66" cy="104" rx="4" ry="6" fill="${ART_INK}"/><ellipse cx="86" cy="94" rx="4" ry="6" fill="${ART_INK}"/><ellipse cx="104" cy="106" rx="4" ry="6" fill="${ART_INK}"/>
+      </g>
+      <g transform="rotate(18 162 142)">
+        <path d="M112,142 A50,50 0 0 0 212,142 Z" fill="#5aa873" ${artStroke}/>
+        <path d="M121,142 A41,41 0 0 0 203,142 Z" fill="#fdf6e9"/>
+        <path d="M129,142 A33,33 0 0 0 195,142 Z" fill="#f6a09a"/>
+        <ellipse cx="146" cy="160" rx="3.6" ry="5.4" fill="${ART_INK}"/><ellipse cx="166" cy="166" rx="3.6" ry="5.4" fill="${ART_INK}"/><ellipse cx="184" cy="158" rx="3.6" ry="5.4" fill="${ART_INK}"/>
+      </g>
+      <circle cx="58" cy="66" r="21" fill="#f7b26a" ${artStroke}/>
+      <path d="M58,45 v42 M40,56 q18,12 36,0 M40,78 q18,-12 36,0" fill="none" stroke="#fdf6e9" stroke-width="3.4"/>
+      <path d="M58,45 q4,-12 16,-13 q-2,12 -16,13Z" fill="#7fc8a9" ${artStroke}/>
+      <circle cx="120" cy="86" r="6" fill="#f28b82"/><circle cx="140" cy="104" r="4.6" fill="#f6a09a"/><circle cx="104" cy="66" r="4.6" fill="#f28b82"/>
+      ${artBadge(64, 198, '5+5', '#7db8e8', -6, 62)}${artBadge(182, 196, '10', '#7fc8a9', 6, 52)}`),
+    // 🏴‍☠️ 算式海賊王：海盜船＋砲彈算式
+    catchMath: () => artBase('catchMath', '#d6ecfa', '#7db8e8', `
+      <circle cx="196" cy="48" r="17" fill="#f9e2ae"/><circle cx="196" cy="48" r="17" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/>
+      <rect x="114" y="34" width="7" height="104" rx="3" fill="#8a6a4a" ${artStroke}/>
+      <path d="M121,44 Q164,58 158,96 Q140,86 121,92Z" fill="#fdf6e9" ${artStroke}/>
+      <path d="M114,52 Q82,64 86,94 Q100,86 114,90Z" fill="#fdeeda" ${artStroke}/>
+      <circle cx="140" cy="70" r="10" fill="#fff" ${artStroke}/>
+      <circle cx="136" cy="69" r="2.6" fill="${ART_INK}"/><circle cx="144" cy="69" r="2.6" fill="${ART_INK}"/>
+      <path d="M134,78 h12 M137,78 v4 M143,78 v4" stroke="${ART_INK}" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="ga-anim ga-sway" d="M121,34 Q142,26 156,34 Q142,42 121,42Z" fill="#ef8f7b" ${artStroke}/>
+      <path d="M44,138 h152 l-18,44 q-58,14 -116,0Z" fill="#b07a4f" ${artStroke}/>
+      <path d="M44,138 h152 l-5,14 H50Z" fill="#c98f5f"/>
+      <path d="M62,166 h116 M74,180 h92" stroke="rgba(90,58,32,.45)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="86" cy="158" r="8" fill="#f9e2ae" ${artStroke}/><circle cx="120" cy="158" r="8" fill="#f9e2ae" ${artStroke}/><circle cx="154" cy="158" r="8" fill="#f9e2ae" ${artStroke}/>
+      <rect x="168" y="112" width="34" height="15" rx="7" fill="#5a6b85" ${artStroke} transform="rotate(-18 185 120)"/>
+      <circle cx="212" cy="94" r="17" fill="#44536b" ${artStroke}/>
+      <text x="212" y="101" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">8</text>
+      <path d="M192,108 q8,4 12,10 M186,118 q10,2 16,8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <path d="M18,202 q16,-13 32,0 q16,13 32,0 q16,-13 32,0 q16,13 32,0 q16,-13 32,0 q16,13 32,0" fill="none" stroke="#eaf6fd" stroke-width="7" stroke-linecap="round"/>
+      ${artBadge(58, 74, '4+4', '#f2a65a', -8, 62)}`),
+    // 🔨 算式打地鼠：三個洞＋舉牌地鼠＋槌子
+    whackMath: () => artBase('whackMath', '#fdeeda', '#a8cf9a', `
+      <ellipse cx="120" cy="196" rx="96" ry="26" fill="#8fbf7f"/>
+      <path d="M44,186 q4,-12 10,0 M186,190 q4,-12 10,0 M96,204 q4,-10 9,0" fill="none" stroke="#5aa873" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="52" cy="168" rx="30" ry="12" fill="#8a6a4a" ${artStroke}/>
+      <ellipse cx="188" cy="168" rx="30" ry="12" fill="#8a6a4a" ${artStroke}/>
+      <g><circle cx="52" cy="146" r="19" fill="#c9a27e" ${artStroke}/>
+        <circle cx="38" cy="132" r="7" fill="#c9a27e" ${artStroke}/><circle cx="66" cy="132" r="7" fill="#c9a27e" ${artStroke}/>
+        <circle cx="38" cy="132" r="3" fill="#f0c6c0"/><circle cx="66" cy="132" r="3" fill="#f0c6c0"/>
+        <circle cx="46" cy="144" r="2.8" fill="${ART_INK}"/><circle cx="58" cy="144" r="2.8" fill="${ART_INK}"/>
+        <ellipse cx="52" cy="152" rx="6" ry="4.6" fill="#f6cfa8"/><rect x="49" y="155" width="6" height="7" rx="2" fill="#fff" ${artStroke}/></g>
+      <g><circle cx="188" cy="150" r="17" fill="#c9a27e" ${artStroke}/>
+        <circle cx="176" cy="137" r="6.4" fill="#c9a27e" ${artStroke}/><circle cx="200" cy="137" r="6.4" fill="#c9a27e" ${artStroke}/>
+        <path d="M180,148 q3,-3 6,0 M192,148 q3,-3 6,0" fill="none" stroke="${ART_INK}" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="188" cy="156" rx="5.4" ry="4.2" fill="#f6cfa8"/><rect x="185.4" y="159" width="5.4" height="6.4" rx="2" fill="#fff" ${artStroke}/></g>
+      <ellipse cx="120" cy="188" rx="38" ry="14" fill="#77573c" ${artStroke}/>
+      <path d="M92,188 v-34 q0,-16 14,-20 h28 q14,4 14,20 v34Z" fill="#c9a27e" ${artStroke}/>
+      <ellipse cx="120" cy="168" rx="17" ry="20" fill="#f6e3c8"/>
+      <circle cx="98" cy="122" r="10" fill="#c9a27e" ${artStroke}/><circle cx="142" cy="122" r="10" fill="#c9a27e" ${artStroke}/>
+      <circle cx="98" cy="122" r="4.6" fill="#f0c6c0"/><circle cx="142" cy="122" r="4.6" fill="#f0c6c0"/>
+      <circle cx="120" cy="132" r="24" fill="#d8b48f" ${artStroke}/>
+      <circle cx="111" cy="128" r="3.4" fill="${ART_INK}"/><circle cx="129" cy="128" r="3.4" fill="${ART_INK}"/>
+      <circle cx="103" cy="137" r="5" fill="#f2a6a0" opacity=".8"/><circle cx="137" cy="137" r="5" fill="#f2a6a0" opacity=".8"/>
+      <ellipse cx="120" cy="138" rx="7.4" ry="5.6" fill="#f6cfa8"/><rect x="116" y="142" width="8" height="9" rx="2.4" fill="#fff" ${artStroke}/>
+      <rect x="86" y="52" width="68" height="42" rx="12" fill="#fdf6e9" ${artStroke} transform="rotate(-5 120 73)"/>
+      <text x="120" y="82" font-size="27" font-weight="900" fill="${ART_INK}" text-anchor="middle" transform="rotate(-5 120 73)">2+5</text>
+      <path d="M104,94 v14 M136,94 v14" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/>
+      <g class="ga-anim ga-sway"><rect x="158" y="30" width="16" height="52" rx="8" fill="#b07a4f" ${artStroke} transform="rotate(38 166 56)"/>
+        <rect x="138" y="14" width="58" height="34" rx="14" fill="#ef8f7b" ${artStroke} transform="rotate(38 167 31)"/>
+        <path d="M150,20 l34,26" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/></g>
+      ${artSpark(172, 92, 11, '#f6d492', '-0.2')}`),
+    // 🪨 深溝打蟲大戰：隧道＋火把＋蜘蛛＋丟出的答案石頭
+    trenchBug: () => artBase('trenchBug', '#d8d2ea', '#8b84b8', `
+      <path d="M40,208 V118 Q40,44 120,44 Q200,44 200,118 V208 L168,208 V122 Q168,76 120,76 Q72,76 72,122 V208Z" fill="#7a739e" ${artStroke}/>
+      <path d="M58,96 h22 M160,96 h22 M52,150 h18 M170,150 h18 M96,56 h20 M130,56 h16" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M72,208 V122 Q72,76 120,76 Q168,76 168,122 V208Z" fill="#4c4a6e"/>
+      <circle cx="120" cy="150" r="42" fill="#f9e2ae" opacity=".22"/>
+      <g><rect x="82" y="128" width="8" height="30" rx="3" fill="#8a6a4a" ${artStroke}/>
+        <path class="ga-anim ga-flicker" d="M86,100 q13,16 0,30 q-13,-14 0,-30Z" fill="#f7b26a" ${artStroke}/>
+        <path d="M86,112 q7,9 0,17 q-7,-8 0,-17Z" fill="#fde9b8"/></g>
+      <path d="M140,76 v34" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <g><path d="M122,112 q-18,-12 -26,2 M122,124 q-20,-2 -28,12 M158,112 q18,-12 26,2 M158,124 q20,-2 28,12 M126,134 q-14,12 -24,10 M154,134 q14,12 24,10" fill="none" stroke="${ART_INK}" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="140" cy="122" rx="21" ry="18" fill="#5d5a80" ${artStroke}/>
+        <circle cx="140" cy="106" r="13" fill="#6e6a94" ${artStroke}/>
+        <circle cx="135" cy="104" r="3" fill="#fff"/><circle cx="145" cy="104" r="3" fill="#fff"/>
+        <circle cx="135" cy="105" r="1.5" fill="${ART_INK}"/><circle cx="145" cy="105" r="1.5" fill="${ART_INK}"/>
+        <path d="M134,114 q6,5 12,0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="140" cy="124" r="6" fill="#f0a6c0" opacity=".85"/></g>
+      <path d="M36,196 Q70,168 102,158" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity=".85"/>
+      <polygon points="102,138 128,146 122,172 96,168 90,150" fill="#a8b6cc" ${artStroke}/>
+      <polygon points="102,138 112,152 96,168 90,150" fill="rgba(255,255,255,.4)"/>
+      <text x="109" y="163" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">9</text>
+      <polygon points="52,208 64,182 78,208" fill="#a99bd8" ${artStroke}/>
+      <polygon points="170,208 184,178 198,208" fill="#7db8e8" ${artStroke}/>
+      ${artBadge(120, 34, '6+3', '#f2a65a', 0, 62)}`),
+    // 🏎️ 極速數學賽車：帥氣賽車＋終點旗＋速度線
+    mathRace: () => artBase('mathRace', '#d6ecfa', '#8fb8dd', `
+      <path d="M14,74 h44 M8,100 h52 M18,126 h36" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <g><rect x="188" y="30" width="6" height="58" fill="#8a6a4a" ${artStroke}/>
+        ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${194 + c * 11}" y="${30 + r * 11}" width="11" height="11" fill="${(r + c) % 2 ? ART_INK : '#fff'}"/>`).join('')).join('')}
+        <rect x="194" y="30" width="44" height="33" fill="none" ${artStroke}/></g>
+      <rect x="20" y="182" width="200" height="26" rx="10" fill="#5a6b85"/>
+      <path d="M30,195 h26 M72,195 h26 M114,195 h26 M156,195 h26 M198,195 h16" stroke="#fdf6e9" stroke-width="6" stroke-linecap="round"/>
+      <path d="M34,168 Q40,140 78,134 L104,104 Q112,94 128,94 L156,94 Q172,94 184,112 L196,130 Q216,136 214,154 Q213,168 196,168 L182,168 A24,24 0 0 0 134,168 L104,168 A24,24 0 0 0 56,168 L44,168 Q32,168 34,168Z" fill="#ef8f7b" ${artStroke}/>
+      <path d="M104,106 L88,132 L122,132 L122,106Z M132,106 L132,132 L172,132 L156,106Z" fill="#bfe3f5" ${artStroke}/>
+      <path d="M40,150 Q110,138 208,148" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="30,132 58,124 62,138 36,144" fill="#44536b" ${artStroke}/>
+      <rect x="44" y="140" width="8" height="16" fill="#44536b" ${artStroke}/>
+      <circle cx="80" cy="168" r="23" fill="#33415c" ${artStroke}/>
+      <circle cx="80" cy="168" r="11" fill="#dbe7fa" ${artStroke}/>
+      <path d="M80,159 v18 M71,168 h18" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="158" cy="168" r="23" fill="#33415c" ${artStroke}/>
+      <circle cx="158" cy="168" r="11" fill="#dbe7fa" ${artStroke}/>
+      <path d="M158,159 v18 M149,168 h18" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="120" cy="150" r="14" fill="#fdf6e9" ${artStroke}/>
+      <text x="120" y="158" font-size="19" font-weight="900" fill="#e8835a" text-anchor="middle">7</text>
+      <ellipse cx="206" cy="150" rx="8" ry="6" fill="#f9e2ae" ${artStroke}/>
+      ${artBadge(70, 52, '3+4', '#7fc8a9', -6, 62)}`),
+    // ⚖️ 天秤比大小：傾斜天秤＋砝碼
+    scaleMath: () => artBase('scaleMath', '#e6e0f5', '#a99bd8', `
+      <circle cx="120" cy="52" r="13" fill="#f6d492" ${artStroke}/>
+      <path d="M120,65 v104" stroke="${ART_INK}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M88,196 h64 l8,14 H80Z" fill="#8b7fc7" ${artStroke}/>
+      <rect x="98" y="176" width="44" height="16" rx="7" fill="#a99bd8" ${artStroke}/>
+      <g transform="rotate(-7 120 72)">
+        <path d="M36,72 h168" stroke="${ART_INK}" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="36" cy="72" r="8" fill="#f2a65a" ${artStroke}/><circle cx="204" cy="72" r="8" fill="#7db8e8" ${artStroke}/>
+      </g>
+      <path d="M36,66 L18,118 M36,66 L54,118 M36,66 v52" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M8,118 Q36,142 64,118 L58,132 Q36,148 14,132Z" fill="#f2a65a" ${artStroke}/>
+      <g><path d="M22,118 v-16 q0,-8 9,-8 h10 q9,0 9,8 v16Z" fill="#5a6b85" ${artStroke}/>
+        <path d="M28,94 q8,-10 16,0" fill="none" stroke="#5a6b85" stroke-width="6" stroke-linecap="round"/>
+        <text x="36" y="114" font-size="15" font-weight="900" fill="#fff" text-anchor="middle">1kg</text></g>
+      <path d="M204,84 L186,134 M204,84 L222,134 M204,84 v50" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M176,134 Q204,158 232,134 L226,148 Q204,164 182,148Z" fill="#7db8e8" ${artStroke}/>
+      <g><path d="M188,134 v-13 q0,-7 8,-7 h8 q8,0 8,7 v13Z" fill="#7a8aa5" ${artStroke}/>
+        <path d="M193,114 q7,-8 14,0" fill="none" stroke="#7a8aa5" stroke-width="5.4" stroke-linecap="round"/>
+        <text x="200" y="131" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">500g</text></g>
+      ${artBadge(120, 112, '誰重？', '#ef8f7b', 0, 78)}
+      <path d="M64,52 q10,-12 24,-8 M152,44 q14,-4 24,8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`),
+    // 📝 數學應用題：故事書＋思考泡泡＋鉛筆
+    wordProblem: () => artBase('wordProblem', '#fdeeda', '#f0c08a', `
+      <path d="M120,84 Q92,66 52,74 V178 Q92,170 120,188 Q148,170 188,178 V74 Q148,66 120,84Z" fill="#fdf6e9" ${artStroke}/>
+      <path d="M120,84 V188" stroke="#e8d5b5" stroke-width="4"/>
+      <path d="M66,96 q22,-5 40,4 M66,116 q22,-5 40,4 M66,136 q22,-5 40,4 M134,100 q18,-9 40,-4 M134,120 q18,-9 40,-4" fill="none" stroke="#c9d4e6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52,74 Q92,66 120,84 Q148,66 188,74 L188,62 Q148,54 120,72 Q92,54 52,62Z" fill="#ef8f7b" ${artStroke}/>
+      <g><ellipse cx="86" cy="158" rx="17" ry="15" fill="#f28b82" ${artStroke}/>
+        <path d="M86,144 q2,-10 10,-13" fill="none" stroke="#8a6a4a" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M96,131 q13,-6 18,4 q-11,6 -18,-4Z" fill="#7fc8a9" ${artStroke}/>
+        <ellipse cx="79" cy="152" rx="4" ry="6" fill="rgba(255,255,255,.65)"/></g>
+      <g><circle cx="152" cy="156" r="19" fill="#fff" ${artStroke}/>
+        <circle cx="152" cy="156" r="13" fill="#bfe3f5"/>
+        <path d="M166,170 L188,192" stroke="#8a6a4a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M145,150 q4,-6 11,-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="ga-anim ga-float"><rect x="66" y="14" width="108" height="44" rx="20" fill="#fff" ${artStroke}/>
+        <polygon points="104,56 118,56 106,72" fill="#fff" ${artStroke}/>
+        <text x="120" y="44" font-size="24" font-weight="900" fill="${ART_INK}" text-anchor="middle">5 + 3 = ?</text></g>
+      <g transform="rotate(32 196 150)"><rect x="188" y="104" width="15" height="62" rx="4" fill="#f6d492" ${artStroke}/>
+        <polygon points="188,166 203,166 195.5,186" fill="#f6cfa8" ${artStroke}/>
+        <polygon points="192.5,178 198.5,178 195.5,186" fill="${ART_INK}"/>
+        <rect x="188" y="104" width="15" height="12" fill="#f0a6c0" ${artStroke}/></g>`),
+    // 🍕 分數披薩店：整片披薩＋拉起的一片起司
+    fractionPizza: () => artBase('fractionPizza', '#ffe3d3', '#f2a65a', `
+      <circle cx="104" cy="132" r="74" fill="#f2c078" ${artStroke}/>
+      <circle cx="104" cy="132" r="62" fill="#f9d976"/>
+      <path d="M104,70 v124 M42,132 h124 M60,88 l88,88 M148,88 l-88,88" stroke="#e8a34f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="76" cy="104" r="11" fill="#ef8f7b" ${artStroke}/><circle cx="128" cy="96" r="11" fill="#ef8f7b" ${artStroke}/>
+      <circle cx="82" cy="158" r="11" fill="#ef8f7b" ${artStroke}/><circle cx="132" cy="152" r="11" fill="#ef8f7b" ${artStroke}/>
+      <circle cx="104" cy="132" r="9" fill="#f28b82" ${artStroke}/>
+      <path d="M64,128 q8,-8 16,0 M116,122 q8,-8 16,0 M92,172 q8,-8 16,0" fill="none" stroke="#7fc8a9" stroke-width="6" stroke-linecap="round"/>
+      <g class="ga-anim ga-float"><polygon points="150,52 214,30 196,96" fill="#f9d976" ${artStroke}/>
+        <path d="M214,30 Q224,62 196,96" fill="none" stroke="#f2c078" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="182" cy="58" r="10" fill="#ef8f7b" ${artStroke}/>
+        <path d="M162,72 q-6,26 4,40 M178,80 q-2,22 8,34" fill="none" stroke="#f9d976" stroke-width="6" stroke-linecap="round"/></g>
+      ${artBadge(66, 44, '1/4', '#c97b9a', -8, 58)}
+      <g transform="rotate(-24 196 176)"><circle cx="196" cy="160" r="17" fill="#dbe7fa" ${artStroke}/>
+        <circle cx="196" cy="160" r="5" fill="#8fa5c4"/><rect x="191" y="174" width="10" height="30" rx="5" fill="#8a6a4a" ${artStroke}/></g>`),
+    // 🧮 直式計算擂台：直式算式板＋進位＋擂台繩
+    columnMath: () => artBase('columnMath', '#e3def7', '#8b7fc7', `
+      <rect x="58" y="26" width="124" height="162" rx="16" fill="#fdf6e9" ${artStroke}/>
+      <rect x="58" y="26" width="124" height="26" rx="13" fill="#a99bd8"/>
+      <circle cx="76" cy="39" r="5" fill="#fff"/><circle cx="164" cy="39" r="5" fill="#fff"/>
+      <text x="120" y="46" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">直式擂台</text>
+      <circle cx="96" cy="70" r="11" fill="#fde3ec" stroke="#f0a6c0" stroke-width="2.5"/>
+      <text x="96" y="76" font-size="15" font-weight="900" fill="#c97b9a" text-anchor="middle">1</text>
+      <text x="128" y="100" font-size="42" font-weight="900" fill="${ART_INK}" text-anchor="middle" letter-spacing="6">47</text>
+      <text x="76" y="140" font-size="36" font-weight="900" fill="#ef8f7b" text-anchor="middle">+</text>
+      <text x="128" y="140" font-size="42" font-weight="900" fill="${ART_INK}" text-anchor="middle" letter-spacing="6">38</text>
+      <path d="M74,152 h96" stroke="${ART_INK}" stroke-width="5" stroke-linecap="round"/>
+      <text x="128" y="186" font-size="40" font-weight="900" fill="#5aa873" text-anchor="middle" letter-spacing="6">85</text>
+      <path d="M14,196 h212 M14,214 h212" stroke="#ef8f7b" stroke-width="7" stroke-linecap="round"/>
+      <path d="M14,205 h212" stroke="#7db8e8" stroke-width="7" stroke-linecap="round"/>
+      <rect x="8" y="186" width="12" height="40" rx="5" fill="#5a6b85" ${artStroke}/>
+      <rect x="220" y="186" width="12" height="40" rx="5" fill="#5a6b85" ${artStroke}/>
+      <g><path d="M196,58 q22,-4 24,16 q2,18 -14,22 l-4,14 h-18 l-2,-16 q-14,-6 -10,-20 q4,-14 24,-16Z" fill="#f28b82" ${artStroke}/>
+        <path d="M182,66 q14,-6 28,2" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="180" y="108" width="24" height="13" rx="5" fill="#fdf6e9" ${artStroke}/></g>
+      ${artBadge(40, 70, '進位', '#7fc8a9', -8, 62)}`),
+    // 📖 看說明猜成語：展開卷軸＋說明文字行＋問號印章＋竹葉
+    meaning: () => artBase('meaning', '#dcf2e2', '#7fc8a9', `
+      <path d="M30,210 V70 M210,210 V58" stroke="#5aa873" stroke-width="12" stroke-linecap="round"/>
+      <path d="M24,112 h12 M24,154 h12 M204,104 h12 M204,148 h12" stroke="#dcf2e2" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30,72 q-24,-18 -36,-6 q18,17 36,6Z M210,60 q24,-18 36,-6 q-18,17 -36,6Z" fill="#8fd0b2" ${artStroke}/>
+      <rect x="56" y="40" width="128" height="152" rx="12" fill="#fdf6e9" ${artStroke}/>
+      <rect x="44" y="30" width="152" height="20" rx="10" fill="#b07a4f" ${artStroke}/>
+      <rect x="44" y="182" width="152" height="20" rx="10" fill="#b07a4f" ${artStroke}/>
+      <circle cx="44" cy="40" r="10" fill="#8a6a4a" ${artStroke}/><circle cx="196" cy="40" r="10" fill="#8a6a4a" ${artStroke}/>
+      <circle cx="44" cy="192" r="10" fill="#8a6a4a" ${artStroke}/><circle cx="196" cy="192" r="10" fill="#8a6a4a" ${artStroke}/>
+      <text x="120" y="80" font-size="21" font-weight="900" fill="#5aa873" text-anchor="middle">說 明</text>
+      <path d="M74,98 h92 M74,118 h92 M74,138 h58" stroke="#c9d4e6" stroke-width="6" stroke-linecap="round"/>
+      <path d="M74,98 h34 M74,118 h26" stroke="#8fd0b2" stroke-width="6" stroke-linecap="round"/>
+      <g class="ga-anim ga-float"><circle cx="152" cy="150" r="27" fill="#ef8f7b" ${artStroke}/>
+        <text x="152" y="164" font-size="38" font-weight="900" fill="#fff" text-anchor="middle">？</text></g>
+      <rect x="70" y="148" width="30" height="30" rx="6" fill="#d96a5a" ${artStroke} transform="rotate(-6 85 163)"/>
+      <text x="85" y="171" font-size="20" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-6 85 163)">語</text>
+      ${artBadge(120, 218, '猜成語', '#5aa873', 0, 82)}`),
+    // ✏️ 成語填空：四字方格缺一字＋浮起的正確字＋鉛筆
+    blank: () => artBase('blank', '#fde3ec', '#e8a0b8', `
+      <path class="ga-anim ga-dash" d="M174,84 v34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <polygon points="174,128 164,112 184,112" fill="#f6d492" ${artStroke}/>
+      <g class="ga-anim ga-float"><rect x="146" y="28" width="56" height="56" rx="13" fill="#7fc8a9" ${artStroke}/>
+        <rect x="154" y="36" width="40" height="40" rx="8" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/>
+        <text x="174" y="70" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">睛</text></g>
+      ${['畫', '龍', '點'].map((ch, i) => `
+        <rect x="${24 + i * 50}" y="132" width="44" height="56" rx="12" fill="#fdf6e9" ${artStroke}/>
+        <text x="${46 + i * 50}" y="171" font-size="32" font-weight="900" fill="${ART_INK}" text-anchor="middle">${ch}</text>`).join('')}
+      <rect x="174" y="132" width="44" height="56" rx="12" fill="rgba(255,255,255,.55)" stroke="#d96a8a" stroke-width="3.4" stroke-dasharray="7 6"/>
+      <text x="196" y="171" font-size="30" font-weight="900" fill="#d96a8a" text-anchor="middle">？</text>
+      <g transform="rotate(28 62 66)"><rect x="54" y="24" width="16" height="62" rx="4" fill="#f6d492" ${artStroke}/>
+        <polygon points="54,86 70,86 62,106" fill="#f6cfa8" ${artStroke}/>
+        <polygon points="58.6,97 65.4,97 62,106" fill="${ART_INK}"/>
+        <rect x="54" y="24" width="16" height="13" fill="#f0a6c0" ${artStroke}/></g>
+      <rect x="72" y="42" width="64" height="30" rx="15" fill="#fff" ${artStroke}/>
+      <text x="104" y="63" font-size="16" font-weight="900" fill="#c97b9a" text-anchor="middle">ㄐㄧㄥ</text>
+      ${artBadge(66, 214, '填空', '#c97b9a', -5, 66)}`),
+    // 🐸 青蛙過河：青蛙跳荷葉＋河面波紋＋香蒲
+    frogRiver: () => artBase('frogRiver', '#d7f0e2', '#6fb7a5', `
+      <path d="M18,196 q16,-13 32,0 q16,13 32,0 q16,-13 32,0 q16,13 32,0 q16,-13 32,0 q16,13 32,0" fill="none" stroke="#eafaf1" stroke-width="7" stroke-linecap="round"/>
+      <path d="M30,168 q14,-11 28,0 q14,11 28,0 M154,168 q14,-11 28,0 q14,11 28,0" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="6" stroke-linecap="round"/>
+      <g><path d="M34,196 V118" stroke="#5aa873" stroke-width="6" stroke-linecap="round"/>
+        <rect x="27" y="76" width="14" height="46" rx="7" fill="#b07a4f" ${artStroke}/>
+        <path d="M34,196 q-18,-26 -26,-58 M34,196 q16,-22 30,-30" fill="none" stroke="#7fc8a9" stroke-width="7" stroke-linecap="round"/></g>
+      <g><path d="M208,196 V128" stroke="#5aa873" stroke-width="6" stroke-linecap="round"/>
+        <rect x="201" y="90" width="14" height="42" rx="7" fill="#b07a4f" ${artStroke}/>
+        <path d="M208,196 q16,-24 24,-52" fill="none" stroke="#7fc8a9" stroke-width="7" stroke-linecap="round"/></g>
+      <path d="M50,178 a36,19 0 1 0 72,0 l-36,-5Z" fill="#8fd0b2" ${artStroke}/>
+      <text x="86" y="188" font-size="19" font-weight="900" fill="#2f6b4f" text-anchor="middle">成</text>
+      <path d="M138,186 a38,20 0 1 0 76,0 l-38,-5Z" fill="#7fc8a9" ${artStroke}/>
+      <text x="176" y="196" font-size="19" font-weight="900" fill="#2f6b4f" text-anchor="middle">語</text>
+      <path class="ga-anim ga-dash" d="M64,150 Q120,58 176,158" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+      <g class="ga-anim ga-float">
+        <ellipse cx="86" cy="140" rx="17" ry="9" fill="#5aa873" ${artStroke} transform="rotate(24 86 140)"/>
+        <ellipse cx="154" cy="140" rx="17" ry="9" fill="#5aa873" ${artStroke} transform="rotate(-24 154 140)"/>
+        <ellipse cx="120" cy="122" rx="42" ry="36" fill="#8fd0b2" ${artStroke}/>
+        <ellipse cx="120" cy="136" rx="25" ry="20" fill="#eafaf1"/>
+        <circle cx="98" cy="88" r="14" fill="#8fd0b2" ${artStroke}/><circle cx="142" cy="88" r="14" fill="#8fd0b2" ${artStroke}/>
+        <circle cx="98" cy="88" r="8.6" fill="#fff"/><circle cx="142" cy="88" r="8.6" fill="#fff"/>
+        <circle cx="99" cy="90" r="4.4" fill="${ART_INK}"/><circle cx="143" cy="90" r="4.4" fill="${ART_INK}"/>
+        <circle cx="100.6" cy="88.4" r="1.6" fill="#fff"/><circle cx="144.6" cy="88.4" r="1.6" fill="#fff"/>
+        <path d="M104,120 q16,13 32,0" fill="none" stroke="${ART_INK}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="92" cy="118" r="6.4" fill="#f2a6a0" opacity=".85"/><circle cx="148" cy="118" r="6.4" fill="#f2a6a0" opacity=".85"/>
+        <ellipse cx="94" cy="152" rx="12" ry="7" fill="#7fc8a9" ${artStroke}/><ellipse cx="146" cy="152" rx="12" ry="7" fill="#7fc8a9" ${artStroke}/></g>
+      ${artBadge(120, 44, 'ㄊㄧㄠˋ', '#f2a65a', 0, 84)}`),
+    // 💬 句子填成語：句子卡＋成語膠囊填入空格＋引號泡泡
+    context: () => artBase('context', '#d6ecfa', '#7db8e8', `
+      <rect x="34" y="52" width="172" height="138" rx="18" fill="#fdf6e9" ${artStroke}/>
+      <rect x="34" y="52" width="172" height="30" rx="15" fill="#7db8e8"/>
+      <circle cx="56" cy="67" r="6" fill="#fff"/><circle cx="78" cy="67" r="6" fill="#fde3ec"/><circle cx="100" cy="67" r="6" fill="#fff3c4"/>
+      <text x="178" y="75" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">句子</text>
+      <path d="M54,104 h62 M132,104 h54 M54,152 h132" stroke="#c9d4e6" stroke-width="7" stroke-linecap="round"/>
+      <path d="M54,104 h30" stroke="#a8cbe8" stroke-width="7" stroke-linecap="round"/>
+      <rect x="52" y="116" width="136" height="24" rx="12" fill="rgba(127,200,169,.18)" stroke="#7fc8a9" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <g class="ga-anim ga-float"><rect x="62" y="112" width="116" height="32" rx="16" fill="#7fc8a9" ${artStroke}/>
+        <text x="120" y="135" font-size="21" font-weight="900" fill="#fff" text-anchor="middle">一心一意</text></g>
+      <path d="M54,170 h84" stroke="#c9d4e6" stroke-width="7" stroke-linecap="round"/>
+      <g><circle cx="52" cy="40" r="21" fill="#f0a6c0" ${artStroke}/>
+        <text x="52" y="52" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">“</text></g>
+      <g><circle cx="192" cy="196" r="19" fill="#f2a65a" ${artStroke}/>
+        <text x="192" y="207" font-size="27" font-weight="900" fill="#fff" text-anchor="middle">”</text></g>
+      ${artBadge(76, 214, '選成語', '#5a9ec9', -4, 82)}`),
+    // 🔍 成語方格尋寶：漢字方格＋圈出成語路徑＋放大鏡＋寶石
+    search: () => artBase('search', '#fdeeda', '#f0c08a', `
+      <rect x="42" y="34" width="148" height="148" rx="16" fill="#fdf6e9" ${artStroke}/>
+      ${[['山', '水', '成', '語'], ['花', '尋', '寶', '月'], ['風', '雲', '星', '光'], ['日', '月', '同', '輝']].map((row, r) =>
+        row.map((ch, c) => {
+          const hot = (r === 0 && c >= 2) || (r === 1 && c >= 1 && c <= 2);
+          return `<rect x="${52 + c * 34}" y="${44 + r * 34}" width="30" height="30" rx="8" fill="${hot ? '#fde3c2' : '#eef3fa'}"/>
+            <text x="${67 + c * 34}" y="${67 + r * 34}" font-size="20" font-weight="900" fill="${hot ? '#c96a2e' : '#7a8aa5'}" text-anchor="middle">${ch}</text>`;
+        }).join('')).join('')}
+      <rect x="116" y="40" width="72" height="72" rx="15" fill="none" stroke="#ef8f7b" stroke-width="5.4"/>
+      <circle cx="188" cy="40" r="8" fill="#ef8f7b" ${artStroke}/>
+      <path d="M184,40 l3,3 l5,-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="ga-anim ga-sway"><circle cx="186" cy="168" r="34" fill="rgba(191,227,245,.55)" ${artStroke}/>
+        <path d="M168,150 q8,-10 20,-9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M210,194 L232,216" stroke="#8a6a4a" stroke-width="13" stroke-linecap="round"/>
+        <polygon points="186,146 204,164 186,192 168,164" fill="#7db8e8" ${artStroke}/>
+        <polygon points="186,146 196,164 186,192 176,164" fill="rgba(255,255,255,.45)"/>
+        <path d="M168,164 h36" stroke="rgba(255,255,255,.8)" stroke-width="3"/></g>
+      ${artBadge(74, 208, '尋寶', '#e8835a', -5, 66)}`),
+    // 🧐 挑錯字達人：句子裡錯字紅圈＋放大鏡＋正確字徽章
+    typoHunt: () => artBase('typoHunt', '#e6e0f5', '#a99bd8', `
+      <rect x="28" y="58" width="184" height="116" rx="18" fill="#fdf6e9" ${artStroke}/>
+      <path d="M48,86 h144" stroke="#e3def7" stroke-width="5" stroke-linecap="round"/>
+      ${'我門一起去玩'.split('').map((ch, i) =>
+        `<text x="${58 + i * 27}" y="128" font-size="27" font-weight="900" fill="${i === 1 ? '#d96a5a' : ART_INK}" text-anchor="middle">${ch}</text>`).join('')}
+      <ellipse cx="85" cy="118" rx="19" ry="23" fill="none" stroke="#ef8f7b" stroke-width="5" transform="rotate(-7 85 118)"/>
+      <path d="M48,152 h96" stroke="#c9d4e6" stroke-width="7" stroke-linecap="round"/>
+      <path d="M48,152 h40" stroke="#a99bd8" stroke-width="7" stroke-linecap="round"/>
+      <g class="ga-anim ga-sway"><circle cx="184" cy="64" r="34" fill="rgba(191,227,245,.5)" ${artStroke}/>
+        <path d="M164,44 q8,-10 21,-9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M208,90 L228,112" stroke="#8a6a4a" stroke-width="13" stroke-linecap="round"/>
+        <text x="184" y="78" font-size="38" font-weight="900" fill="#5a4a8a" text-anchor="middle">們</text></g>
+      <g><circle cx="62" cy="196" r="20" fill="#7fc8a9" ${artStroke}/>
+        <path d="M52,196 l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      ${artBadge(142, 202, '找錯字', '#8b7fc7', 4, 82)}
+      <path d="M40,40 q14,-12 30,-6 M170,34 q16,-4 28,8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>`),
+    // 🏎️ 部首極速賽車：青綠賽車＋車門部首＋路邊國字牌＋終點旗
+    radicalRace: () => artBase('radicalRace', '#d7f0e2', '#5aa873', `
+      <path d="M12,70 h42 M6,96 h50 M16,122 h34" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <g><rect x="196" y="26" width="6" height="52" fill="#8a6a4a" ${artStroke}/>
+        ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${202 + c * 11}" y="${26 + r * 11}" width="11" height="11" fill="${(r + c) % 2 ? ART_INK : '#fff'}"/>`).join('')).join('')}
+        <rect x="202" y="26" width="33" height="33" fill="none" ${artStroke}/></g>
+      <g><rect x="150" y="40" width="42" height="42" rx="11" fill="#fdf6e9" ${artStroke}/>
+        <text x="171" y="72" font-size="30" font-weight="900" fill="${ART_INK}" text-anchor="middle">河</text>
+        <path d="M171,82 v18" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/></g>
+      <rect x="18" y="184" width="204" height="26" rx="10" fill="#5a6b85"/>
+      <path d="M28,197 h26 M70,197 h26 M112,197 h26 M154,197 h26 M196,197 h16" stroke="#fdf6e9" stroke-width="6" stroke-linecap="round"/>
+      <path d="M32,170 Q38,142 76,136 L102,106 Q110,96 126,96 L154,96 Q170,96 182,114 L194,132 Q214,138 212,156 Q211,170 194,170 L180,170 A24,24 0 0 0 132,170 L102,170 A24,24 0 0 0 54,170 L42,170 Q30,170 32,170Z" fill="#4fae94" ${artStroke}/>
+      <path d="M102,108 L86,134 L120,134 L120,108Z M130,108 L130,134 L170,134 L154,108Z" fill="#d7f0e2" ${artStroke}/>
+      <path d="M38,152 Q108,140 206,150" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="28,134 56,126 60,140 34,146" fill="#44536b" ${artStroke}/>
+      <rect x="42" y="142" width="8" height="16" fill="#44536b" ${artStroke}/>
+      <circle cx="78" cy="170" r="23" fill="#33415c" ${artStroke}/>
+      <circle cx="78" cy="170" r="11" fill="#dbe7fa" ${artStroke}/>
+      <path d="M78,161 v18 M69,170 h18" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="156" cy="170" r="23" fill="#33415c" ${artStroke}/>
+      <circle cx="156" cy="170" r="11" fill="#dbe7fa" ${artStroke}/>
+      <path d="M156,161 v18 M147,170 h18" stroke="#8fa5c4" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="117" cy="148" r="15" fill="#fdf6e9" ${artStroke}/>
+      <text x="117" y="157" font-size="20" font-weight="900" fill="#2f7d63" text-anchor="middle">氵</text>
+      <ellipse cx="204" cy="152" rx="8" ry="6" fill="#f9e2ae" ${artStroke}/>
+      ${artBadge(66, 48, '部首', '#f2a65a', -6, 66)}`),
+    // 📖 閱讀理解小偵探：故事書＋偵探帽＋放大鏡找線索＋腳印
+    readingDetective: () => artBase('readingDetective', '#fdeeda', '#d9a05b', `
+      <path d="M108,102 Q82,86 46,92 V186 Q82,180 108,196 Q134,180 170,186 V92 Q134,86 108,102Z" fill="#fdf6e9" ${artStroke}/>
+      <path d="M108,102 V196" stroke="#e8d5b5" stroke-width="4"/>
+      <path d="M60,112 q20,-5 36,3 M60,130 q20,-5 36,3 M60,148 q20,-5 36,3 M120,115 q16,-8 36,-3 M120,133 q16,-8 36,-3" fill="none" stroke="#c9d4e6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M46,92 Q82,86 108,102 Q134,86 170,92 L170,80 Q134,74 108,90 Q82,74 46,80Z" fill="#7fc8a9" ${artStroke}/>
+      <g transform="rotate(-9 84 66)">
+        <path d="M48,74 Q52,40 84,38 Q116,40 120,74Z" fill="#b07a4f" ${artStroke}/>
+        <path d="M66,44 q18,-8 36,0" fill="none" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="84" cy="76" rx="50" ry="11" fill="#c98f5f" ${artStroke}/>
+        <rect x="52" y="62" width="64" height="10" rx="5" fill="#8a6a4a"/></g>
+      <g class="ga-anim ga-sway"><circle cx="176" cy="140" r="38" fill="rgba(191,227,245,.55)" ${artStroke}/>
+        <path d="M152,118 q9,-11 24,-10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M203,168 L226,194" stroke="#8a6a4a" stroke-width="13" stroke-linecap="round"/>
+        ${artSpark(176, 140, 17, '#f6d492', '-0.4')}</g>
+      <g fill="#c9a27e"><ellipse cx="42" cy="206" rx="8" ry="11" transform="rotate(-18 42 206)"/>
+        <ellipse cx="66" cy="214" rx="8" ry="11" transform="rotate(14 66 214)"/>
+        <ellipse cx="92" cy="206" rx="8" ry="11" transform="rotate(-18 92 206)"/></g>
+      ${artBadge(196, 52, '找線索', '#c97b4a', 6, 82)}`),
+    // 🖼️ Look & Choose：圖畫框裡蘋果樹＋單字牌＋勾勾
+    enPicture: () => artBase('enPicture', '#d6ecfa', '#7db8e8', `
+      <rect x="42" y="30" width="156" height="138" rx="16" fill="#b07a4f" ${artStroke}/>
+      <rect x="54" y="42" width="132" height="114" rx="10" fill="#eaf6fd"/>
+      <circle cx="158" cy="66" r="15" fill="#f9e2ae"/>
+      <ellipse cx="84" cy="62" rx="24" ry="12" fill="#fff"/><ellipse cx="104" cy="56" rx="18" ry="11" fill="#fff"/>
+      <path d="M54,156 Q92,116 128,140 Q158,120 186,142 V156Z" fill="#a8dcc0"/>
+      <path d="M114,156 v-34" stroke="#8a6a4a" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="120" cy="94" r="34" fill="#8fd0b2" ${artStroke}/>
+      <circle cx="98" cy="108" r="24" fill="#7fc8a9"/><circle cx="144" cy="108" r="24" fill="#7fc8a9"/>
+      <g><circle cx="104" cy="88" r="10" fill="#ef8f7b" ${artStroke}/><path d="M104,78 q2,-7 8,-8" fill="none" stroke="#8a6a4a" stroke-width="3.4" stroke-linecap="round"/></g>
+      <g><circle cx="136" cy="102" r="10" fill="#f28b82" ${artStroke}/><path d="M136,92 q2,-7 8,-8" fill="none" stroke="#8a6a4a" stroke-width="3.4" stroke-linecap="round"/></g>
+      <circle cx="118" cy="116" r="9" fill="#ef8f7b" ${artStroke}/>
+      <g class="ga-anim ga-float"><rect x="66" y="176" width="108" height="38" rx="19" fill="#fff" ${artStroke}/>
+        <text x="112" y="202" font-size="25" font-weight="900" fill="${ART_INK}" text-anchor="middle">apple</text>
+        <circle cx="156" cy="195" r="12" fill="#7fc8a9"/>
+        <path d="M150,195 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="rotate(-10 36 190)"><rect x="18" y="172" width="36" height="36" rx="9" fill="#f2a65a" ${artStroke}/>
+        <text x="36" y="198" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">A</text></g>`),
+    // ✍️ Complete the Word：字母方格缺一字母＋浮起的 a＋鉛筆
+    enSpell: () => artBase('enSpell', '#e6e0f5', '#a99bd8', `
+      <path class="ga-anim ga-dash" d="M120,86 v30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <polygon points="120,126 110,110 130,110" fill="#f6d492" ${artStroke}/>
+      <g class="ga-anim ga-float"><rect x="92" y="28" width="56" height="56" rx="13" fill="#f0a6c0" ${artStroke}/>
+        <rect x="100" y="36" width="40" height="40" rx="8" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/>
+        <text x="120" y="70" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">a</text></g>
+      <rect x="34" y="130" width="52" height="60" rx="13" fill="#fdf6e9" ${artStroke}/>
+      <text x="60" y="172" font-size="40" font-weight="900" fill="${ART_INK}" text-anchor="middle">c</text>
+      <rect x="94" y="130" width="52" height="60" rx="13" fill="rgba(255,255,255,.55)" stroke="#c97b9a" stroke-width="3.4" stroke-dasharray="7 6"/>
+      <text x="120" y="172" font-size="36" font-weight="900" fill="#c97b9a" text-anchor="middle">?</text>
+      <rect x="154" y="130" width="52" height="60" rx="13" fill="#fdf6e9" ${artStroke}/>
+      <text x="180" y="172" font-size="40" font-weight="900" fill="${ART_INK}" text-anchor="middle">t</text>
+      <g transform="rotate(30 196 66)"><rect x="188" y="26" width="16" height="58" rx="4" fill="#f6d492" ${artStroke}/>
+        <polygon points="188,84 204,84 196,104" fill="#f6cfa8" ${artStroke}/>
+        <polygon points="192.6,95 199.4,95 196,104" fill="${ART_INK}"/>
+        <rect x="188" y="26" width="16" height="13" fill="#7db8e8" ${artStroke}/></g>
+      <g><circle cx="52" cy="62" r="19" fill="#fff" ${artStroke}/>
+        <path d="M40,52 l6,-9 l6,8 M58,52 l6,-9 l6,8" fill="#f2c9a0" ${artStroke}/>
+        <circle cx="52" cy="63" r="14" fill="#f6cfa8"/>
+        <circle cx="47" cy="62" r="2.2" fill="${ART_INK}"/><circle cx="57" cy="62" r="2.2" fill="${ART_INK}"/>
+        <path d="M48,68 q4,3 8,0 M36,66 h-8 M68,66 h8" fill="none" stroke="${ART_INK}" stroke-width="2.2" stroke-linecap="round"/></g>
+      ${artBadge(120, 216, 'spell!', '#8b7fc7', 0, 78)}`),
+    // 💬 Fill in the Blank：英文句子卡＋單字膠囊填入＋小貓
+    enSentence: () => artBase('enSentence', '#d7f0e2', '#6fb7a5', `
+      <rect x="30" y="56" width="180" height="124" rx="18" fill="#fdf6e9" ${artStroke}/>
+      <rect x="30" y="56" width="180" height="30" rx="15" fill="#6fb7a5"/>
+      <text x="120" y="77" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">Fill in!</text>
+      <text x="48" y="122" font-size="26" font-weight="900" fill="${ART_INK}">I</text>
+      <rect x="68" y="96" width="74" height="34" rx="17" fill="rgba(242,166,90,.16)" stroke="#f2a65a" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <text x="148" y="122" font-size="24" font-weight="900" fill="${ART_INK}">a cat.</text>
+      <g class="ga-anim ga-float"><rect x="71" y="92" width="68" height="34" rx="17" fill="#f2a65a" ${artStroke}/>
+        <text x="105" y="116" font-size="21" font-weight="900" fill="#fff" text-anchor="middle">have</text></g>
+      <path d="M52,148 h96 M52,166 h64" stroke="#c9d4e6" stroke-width="7" stroke-linecap="round"/>
+      <g><path d="M168,146 l5,-13 l9,9 M192,146 l9,-9 l5,13" fill="#f2c9a0" ${artStroke}/>
+        <circle cx="187" cy="158" r="21" fill="#f6cfa8" ${artStroke}/>
+        <circle cx="180" cy="156" r="2.8" fill="${ART_INK}"/><circle cx="194" cy="156" r="2.8" fill="${ART_INK}"/>
+        <path d="M183,164 q4,3 8,0 M162,162 h-11 M212,162 h-11" fill="none" stroke="${ART_INK}" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="173" cy="163" r="4.4" fill="#f2a6a0" opacity=".8"/><circle cx="201" cy="163" r="4.4" fill="#f2a6a0" opacity=".8"/></g>
+      ${artBadge(74, 212, 'choose', '#4f9d7d', -4, 88)}`),
+    // 🔊 Phonics Match：大喇叭＋聲波＋聲音積木 sh / ip
+    enPhonics: () => artBase('enPhonics', '#fdeeda', '#f2a65a', `
+      <path d="M138,66 q26,22 0,48 M156,50 q40,36 0,80 M174,36 q52,48 0,108" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+      <path d="M138,66 q26,22 0,48" fill="none" stroke="#f6d492" stroke-width="5" stroke-linecap="round"/>
+      <g class="ga-anim ga-sway">
+        <path d="M44,84 h24 l52,-38 v96 l-52,-38 h-24Z" fill="#ef8f7b" ${artStroke}/>
+        <path d="M104,58 q14,32 0,64" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="36" y="82" width="18" height="28" rx="7" fill="#c97b9a" ${artStroke}/>
+        <path d="M58,112 l8,44 q2,12 15,11 q12,-1 10,-14 l-7,-41Z" fill="#5a6b85" ${artStroke}/></g>
+      <g transform="rotate(-6 84 186)"><rect x="48" y="162" width="72" height="48" rx="13" fill="#7db8e8" ${artStroke}/>
+        <text x="84" y="196" font-size="31" font-weight="900" fill="#fff" text-anchor="middle">sh</text></g>
+      <text x="128" y="196" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+      <g transform="rotate(6 172 186)"><rect x="136" y="162" width="72" height="48" rx="13" fill="#7fc8a9" ${artStroke}/>
+        <text x="172" y="196" font-size="31" font-weight="900" fill="#fff" text-anchor="middle">ip</text></g>
+      ${artBadge(62, 44, 'listen', '#e8835a', -6, 84)}`),
+    // 🗣️ Dialogue Practice：兩隻小怪獸對話泡泡問答
+    enDialogue: () => artBase('enDialogue', '#fde3ec', '#e8a0b8', `
+      <g class="ga-anim ga-float"><rect x="26" y="34" width="104" height="48" rx="22" fill="#fff" ${artStroke}/>
+        <polygon points="52,80 70,80 54,98" fill="#fff" ${artStroke}/>
+        <text x="78" y="66" font-size="24" font-weight="900" fill="${ART_INK}" text-anchor="middle">Hello!</text></g>
+      <g class="ga-anim ga-float"><rect x="116" y="98" width="104" height="48" rx="22" fill="#7db8e8" ${artStroke}/>
+        <polygon points="186,146 168,146 184,164" fill="#7db8e8" ${artStroke}/>
+        <text x="168" y="130" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">Hi there!</text></g>
+      <g><path d="M40,140 l-8,-18 l20,8 M84,140 l8,-18 l-20,8" fill="#f6d492" ${artStroke}/>
+        <ellipse cx="62" cy="172" rx="34" ry="32" fill="#8fd0b2" ${artStroke}/>
+        <ellipse cx="62" cy="186" rx="19" ry="15" fill="#eafaf1"/>
+        <circle cx="62" cy="160" r="13" fill="#fff" ${artStroke}/>
+        <circle cx="62" cy="161" r="6" fill="${ART_INK}"/><circle cx="64.4" cy="158.6" r="2.2" fill="#fff"/>
+        <path d="M50,182 q12,9 24,0" fill="none" stroke="${ART_INK}" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="40" cy="176" r="5.6" fill="#f2a6a0" opacity=".85"/><circle cx="84" cy="176" r="5.6" fill="#f2a6a0" opacity=".85"/></g>
+      <g><path d="M158,190 q20,-16 40,0" fill="none" stroke="#c97b9a" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="178" cy="190" rx="30" ry="24" fill="#f0a6c0" ${artStroke}/>
+        <circle cx="166" cy="184" r="4" fill="${ART_INK}"/><circle cx="190" cy="184" r="4" fill="${ART_INK}"/>
+        <circle cx="167.4" cy="182.6" r="1.5" fill="#fff"/><circle cx="191.4" cy="182.6" r="1.5" fill="#fff"/>
+        <path d="M168,196 q10,8 20,0" fill="none" stroke="${ART_INK}" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="156" cy="194" r="5" fill="#f28b82" opacity=".7"/><circle cx="200" cy="194" r="5" fill="#f28b82" opacity=".7"/>
+        <path d="M178,166 v-10" stroke="#c97b9a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="178" cy="150" r="7" fill="#f6d492" ${artStroke}/></g>
+      ${artBadge(196, 46, 'Q & A', '#c97b9a', 6, 72)}`),
+    // 🔤 自然發音拼讀：字母依序排隊 1-2-3＋播放鈕＋聲波路徑
+    phonicsSpell: () => artBase('phonicsSpell', '#d6ecfa', '#5a9ec9', `
+      <path class="ga-anim ga-dash" d="M52,148 Q120,84 188,148" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+      <g transform="rotate(-8 52 158)"><rect x="24" y="130" width="56" height="56" rx="13" fill="#f2a65a" ${artStroke}/>
+        <text x="52" y="168" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">c</text>
+        <circle cx="80" cy="130" r="12" fill="#fff" ${artStroke}/>
+        <text x="80" y="136" font-size="15" font-weight="900" fill="#e8835a" text-anchor="middle">1</text></g>
+      <g><rect x="92" y="118" width="56" height="56" rx="13" fill="#7fc8a9" ${artStroke}/>
+        <text x="120" y="156" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">a</text>
+        <circle cx="148" cy="118" r="12" fill="#fff" ${artStroke}/>
+        <text x="148" y="124" font-size="15" font-weight="900" fill="#4f9d7d" text-anchor="middle">2</text></g>
+      <g transform="rotate(8 188 158)"><rect x="160" y="130" width="56" height="56" rx="13" fill="#a99bd8" ${artStroke}/>
+        <text x="188" y="168" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">t</text>
+        <circle cx="216" cy="130" r="12" fill="#fff" ${artStroke}/>
+        <text x="216" y="136" font-size="15" font-weight="900" fill="#8b7fc7" text-anchor="middle">3</text></g>
+      <g class="ga-anim ga-float"><circle cx="120" cy="62" r="30" fill="#ef8f7b" ${artStroke}/>
+        <polygon points="110,46 110,78 138,62" fill="#fff"/></g>
+      <path d="M62,52 q-12,10 0,22 M178,52 q12,10 0,22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      ${artBadge(120, 214, 'c-a-t', '#5a9ec9', 0, 82)}`),
+    // 🗣️ 英文情境對話：小店櫃檯＋點餐泡泡＋水杯
+    enRoleplay: () => artBase('enRoleplay', '#fdeeda', '#e8a0b8', `
+      <path d="M36,84 L48,44 h144 l12,40Z" fill="#ef8f7b" ${artStroke}/>
+      <path d="M72,44 L66,84 M108,44 L106,84 M144,44 L146,84 M180,44 L186,84" stroke="rgba(255,255,255,.75)" stroke-width="9"/>
+      <path d="M36,84 q12,13 24,0 q12,13 24,0 q12,13 24,0 q12,13 24,0 q12,13 24,0 q12,13 24,0 q12,13 24,0" fill="#f6a09a" ${artStroke}/>
+      <rect x="52" y="96" width="136" height="62" rx="10" fill="#fdf6e9" ${artStroke}/>
+      <rect x="64" y="108" width="52" height="38" rx="8" fill="#d6ecfa"/>
+      <circle cx="150" cy="120" r="15" fill="#f6cfa8" ${artStroke}/>
+      <path d="M135,118 q2,-16 15,-16 q13,0 15,16 q-8,-8 -15,-8 q-7,0 -15,8Z" fill="#8a6a4a"/>
+      <circle cx="145" cy="122" r="2.2" fill="${ART_INK}"/><circle cx="155" cy="122" r="2.2" fill="${ART_INK}"/>
+      <path d="M145,129 q5,4 10,0" fill="none" stroke="${ART_INK}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M132,158 q4,-20 18,-20 q14,0 18,20Z" fill="#7db8e8" ${artStroke}/>
+      <rect x="40" y="158" width="160" height="18" rx="8" fill="#b07a4f" ${artStroke}/>
+      <rect x="52" y="176" width="136" height="30" rx="8" fill="#c98f5f" ${artStroke}/>
+      <path d="M86,176 v30 M120,176 v30 M154,176 v30" stroke="rgba(90,58,32,.4)" stroke-width="4"/>
+      <g><path d="M84,158 l4,-26 h24 l4,26Z" fill="#eaf6fd" ${artStroke}/>
+        <path d="M87,142 h30 l2,16 H85Z" fill="#7db8e8"/>
+        <path d="M104,132 l10,-18" stroke="#ef8f7b" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="ga-anim ga-float"><rect x="104" y="6" width="128" height="36" rx="18" fill="#fff" ${artStroke}/>
+        <polygon points="150,42 166,42 152,56" fill="#fff" ${artStroke}/>
+        <text x="168" y="30" font-size="17" font-weight="900" fill="${ART_INK}" text-anchor="middle">Water, please!</text></g>
+      ${artBadge(58, 26, 'shop', '#c97b9a', -6, 72)}`),
+    // 🏎️ Color Race：俯視賽車衝彩虹車道＋顏色牌
+    colorRace: () => artBase('colorRace', '#ffe0d6', '#f0a08a', `
+      <defs><clipPath id="ga-colorRace-clip"><circle cx="120" cy="116" r="97"/></clipPath></defs>
+      <g clip-path="url(#ga-colorRace-clip)"><g transform="rotate(-14 120 120)">
+        <rect x="52" y="8" width="34" height="224" fill="#f28b82"/>
+        <rect x="86" y="8" width="34" height="224" fill="#f7b26a"/>
+        <rect x="120" y="8" width="34" height="224" fill="#f9d976"/>
+        <rect x="154" y="8" width="34" height="224" fill="#8fd0b2"/>
+        <path d="M69,20 v18 M69,58 v18 M69,96 v18 M69,134 v18 M69,172 v18 M103,38 v18 M103,76 v18 M103,114 v18 M103,152 v18 M137,20 v18 M137,58 v18 M137,96 v18 M137,134 v18 M171,38 v18 M171,76 v18 M171,114 v18 M171,152 v18" stroke="rgba(255,255,255,.85)" stroke-width="6" stroke-linecap="round"/>
+      </g></g>
+      <path d="M30,60 h34 M22,88 h40 M32,116 h30" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <g transform="rotate(90 120 122)">
+        <rect x="52" y="88" width="136" height="68" rx="30" fill="#ef8f7b" ${artStroke}/>
+        <path d="M52,122 h136" stroke="rgba(255,255,255,.55)" stroke-width="8"/>
+        <rect x="96" y="98" width="48" height="48" rx="16" fill="#bfe3f5" ${artStroke}/>
+        <path d="M104,106 q10,-5 22,0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <rect x="44" y="94" width="18" height="56" rx="8" fill="#44536b" ${artStroke}/>
+        <ellipse cx="182" cy="104" rx="7" ry="9" fill="#f9e2ae" ${artStroke}/>
+        <ellipse cx="182" cy="140" rx="7" ry="9" fill="#f9e2ae" ${artStroke}/>
+        <rect x="76" y="80" width="26" height="14" rx="6" fill="#33415c"/>
+        <rect x="76" y="150" width="26" height="14" rx="6" fill="#33415c"/>
+        <rect x="142" y="80" width="26" height="14" rx="6" fill="#33415c"/>
+        <rect x="142" y="150" width="26" height="14" rx="6" fill="#33415c"/>
+        <circle cx="120" cy="122" r="13" fill="#fdf6e9" ${artStroke}/>
+        <text x="120" y="129" font-size="16" font-weight="900" fill="#e8835a" text-anchor="middle" transform="rotate(-90 120 122)">7</text></g>
+      <g transform="rotate(-10 52 196)"><rect x="20" y="178" width="64" height="36" rx="18" fill="#d96a5a" ${artStroke}/>
+        <text x="52" y="202" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">RED</text></g>
+      <g transform="rotate(8 192 52)"><rect x="158" y="34" width="68" height="36" rx="18" fill="#5a9ec9" ${artStroke}/>
+        <text x="192" y="58" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">BLUE</text></g>
+      <circle cx="204" cy="188" r="12" fill="#f9d976" ${artStroke}/>
+      <circle cx="36" cy="150" r="9" fill="#8fd0b2" ${artStroke}/>`),
+    // 🧩 幾何拼圖挑戰：九宮格拼圖板＋幾何小屋目標＋浮起的待拼積木與拖曳虛線
+    geomDrop: () => artBase('geomDrop', '#e6e0f5', '#8b7fc7', `
+      <rect x="56" y="44" width="128" height="132" rx="18" fill="#fdf6e9" ${artStroke}/>
+      <path d="M99,44 v132 M141,44 v132 M56,88 h128 M56,132 h128" stroke="#ddd6f2" stroke-width="3.4"/>
+      <polygon points="76,102 120,62 164,102" fill="#ef8f7b" ${artStroke}/>
+      <path d="M88,92 L120,64 L152,92" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="84" y="102" width="72" height="58" fill="#f9d976" ${artStroke}/>
+      <circle cx="106" cy="122" r="13" fill="#bfe3f5" ${artStroke}/>
+      <path d="M106,109 v26 M93,122 h26" stroke="#7db8e8" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M128,160 v-30 a12,12 0 0 1 24,0 v30Z" fill="#8fd0b2" ${artStroke}/>
+      <circle cx="146" cy="146" r="3" fill="#fdf6e9"/>
+      <rect x="84" y="102" width="36" height="29" fill="rgba(255,255,255,.28)"/>
+      <path class="ga-anim ga-dash" d="M40,66 Q62,52 82,74" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <g class="ga-anim ga-float"><polygon points="38,38 62,72 14,72" fill="#7db8e8" ${artStroke}/>
+        <path d="M38,48 L50,66 H27Z" fill="rgba(255,255,255,.45)"/></g>
+      <g class="ga-anim ga-float"><polygon points="202,34 224,58 202,82 180,58" fill="#f0a6c0" ${artStroke}/>
+        <polygon points="202,46 213,58 202,70 191,58" fill="rgba(255,255,255,.5)"/></g>
+      <path class="ga-anim ga-dash" d="M196,92 Q186,112 168,122" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <g transform="rotate(-14 42 156)"><path d="M14,168 A28,28 0 0 1 70,168Z" fill="#7fc8a9" ${artStroke}/>
+        <path d="M26,168 A16,16 0 0 1 58,168Z" fill="#a8dcc0"/></g>
+      <rect x="186" y="140" width="36" height="36" rx="9" fill="#f2a65a" ${artStroke} transform="rotate(12 204 158)"/>
+      <path d="M196,150 l16,16 M212,150 l-16,16" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/>
+      ${artBadge(120, 206, '拼拼看！', '#8b7fc7', 0, 92)}`),
+    // 🎨 調色盤挑戰：大調色盤＋紅黃兩顆色球混出橘色＋畫筆
+    colorDrop: () => artBase('colorDrop', '#fde3ec', '#e8a0b8', `
+      <path d="M54,176 C28,146 40,96 82,82 C122,69 172,82 188,116 C201,145 182,182 142,192 C104,201 70,196 54,176Z" fill="#f6cfa8" ${artStroke}/>
+      <path d="M66,168 C50,144 58,108 90,96" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="88" cy="166" rx="15" ry="11" fill="#fdf6e9" ${artStroke} transform="rotate(-24 88 166)"/>
+      <circle cx="76" cy="116" r="17" fill="#f28b82" ${artStroke}/>
+      <circle cx="112" cy="98" r="16" fill="#f9d976" ${artStroke}/>
+      <circle cx="150" cy="104" r="16" fill="#7db8e8" ${artStroke}/>
+      <circle cx="168" cy="136" r="15" fill="#8fd0b2" ${artStroke}/>
+      <circle cx="138" cy="164" r="16" fill="#a99bd8" ${artStroke}/>
+      <path d="M70,108 q5,-7 13,-7 M106,90 q5,-6 12,-6 M144,96 q5,-6 12,-6 M162,128 q5,-6 11,-5 M132,156 q5,-6 12,-6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4.4" stroke-linecap="round"/>
+      <g class="ga-anim ga-float"><circle cx="120" cy="138" r="24" fill="#f7b26a" ${artStroke}/>
+        <path d="M104,130 q16,-13 32,0 q-16,11 -32,0Z" fill="#f28b82" opacity=".85"/>
+        <path d="M106,148 q14,10 28,0 q-14,-9 -28,0Z" fill="#f9d976" opacity=".9"/>
+        <circle cx="112" cy="124" r="5" fill="rgba(255,255,255,.8)"/></g>
+      <g><circle cx="62" cy="52" r="23" fill="#f28b82" ${artStroke}/>
+        <circle cx="53" cy="43" r="6.4" fill="rgba(255,255,255,.8)"/></g>
+      <text x="94" y="62" font-size="30" font-weight="900" fill="#c97b9a" text-anchor="middle">+</text>
+      <g><circle cx="126" cy="52" r="23" fill="#f9d976" ${artStroke}/>
+        <circle cx="117" cy="43" r="6.4" fill="rgba(255,255,255,.85)"/></g>
+      <text x="158" y="62" font-size="30" font-weight="900" fill="#c97b9a" text-anchor="middle">=</text>
+      <g><circle cx="190" cy="52" r="23" fill="#f7b26a" ${artStroke}/>
+        <circle cx="181" cy="43" r="6.4" fill="rgba(255,255,255,.8)"/></g>
+      <g class="ga-anim ga-sway" transform="rotate(34 196 168)">
+        <rect x="188" y="104" width="15" height="62" rx="7" fill="#7db8e8" ${artStroke}/>
+        <path d="M188,166 h15 l-2,20 q-5,10 -11,0Z" fill="#a8b6cc" ${artStroke}/>
+        <path d="M191,184 q5,14 10,0 q-1,16 -5,20 q-4,-4 -5,-20Z" fill="#f7b26a" ${artStroke}/></g>
+      ${artBadge(58, 212, '調色', '#c97b9a', -5, 66)}`),
+    // 🧠 圖形邏輯推演：圖形序列找下一個＋星星數量規律＋放大鏡
+    logicPuzzle: () => artBase('logicPuzzle', '#dbe7fa', '#7d9fd8', `
+      <rect x="26" y="40" width="188" height="142" rx="20" fill="#fdf6e9" ${artStroke}/>
+      <rect x="26" y="40" width="188" height="32" rx="16" fill="#8b7fc7"/>
+      <circle cx="48" cy="56" r="6" fill="#fff"/><circle cx="70" cy="56" r="6" fill="#fde3ec"/><circle cx="92" cy="56" r="6" fill="#fff3c4"/>
+      <text x="172" y="63" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">規律</text>
+      ${[0, 1, 2, 3, 4].map(i => `<rect x="${32 + i * 31}" y="84" width="27" height="27" rx="8" fill="${['#eaf4fb', '#fdeeda', '#dcf2e2', '#eaf4fb', '#fdeeda'][i]}"/>`).join('')}
+      <circle cx="45" cy="97" r="9" fill="#7db8e8" ${artStroke}/>
+      <polygon points="76,86 87,106 65,106" fill="#f2a65a" ${artStroke}/>
+      <rect x="98" y="88" width="18" height="18" rx="4" fill="#7fc8a9" ${artStroke}/>
+      <circle cx="138" cy="97" r="9" fill="#7db8e8" ${artStroke}/>
+      <polygon points="169,86 180,106 158,106" fill="#f2a65a" ${artStroke}/>
+      <rect x="187" y="84" width="27" height="27" rx="8" fill="rgba(240,166,192,.25)" stroke="#c97b9a" stroke-width="3" stroke-dasharray="6 5"/>
+      <g class="ga-anim ga-float"><text x="200" y="107" font-size="24" font-weight="900" fill="#c97b9a" text-anchor="middle">？</text></g>
+      <path d="M44,126 h152" stroke="#e3def7" stroke-width="4" stroke-linecap="round"/>
+      ${[1, 2, 3].map((n, gi) => Array.from({ length: n }, (_, si) =>
+        artSpark(56 + gi * 52 + (si - (n - 1) / 2) * 17, 148, 8, '#f6d492', `${-0.3 * (gi + si)}`)).join('')).join('')}
+      <path d="M82,148 h14 M134,148 h14" stroke="#a8b6cc" stroke-width="5" stroke-linecap="round"/>
+      <rect x="182" y="134" width="28" height="28" rx="8" fill="rgba(240,166,192,.25)" stroke="#c97b9a" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="196" y="156" font-size="21" font-weight="900" fill="#c97b9a" text-anchor="middle">？</text>
+      <g class="ga-anim ga-sway"><circle cx="52" cy="196" r="27" fill="rgba(191,227,245,.55)" ${artStroke}/>
+        <path d="M38,182 q7,-8 17,-8" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round"/>
+        <path d="M72,216 L90,232" stroke="#8a6a4a" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="52" cy="196" r="9" fill="#7db8e8" ${artStroke}/></g>
+      <g><circle cx="196" cy="202" r="21" fill="#8fd0b2" ${artStroke}/>
+        <path d="M186,202 l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      ${artBadge(134, 208, '找規律', '#5a7fc9', 0, 88)}`),
+    // 🔢 數獨：4×4 粗框宮格＋浮起的數字磚填入空格＋鉛筆
+    sudoku: () => artBase('sudoku', '#fdeeda', '#f0a868', `
+      <rect x="46" y="38" width="140" height="140" rx="16" fill="#fdf6e9" ${artStroke}/>
+      ${[[1, 3, 4, 2], [4, 2, 1, 3], [3, 1, 2, 4], [2, 4, 3, 0]].map((row, r) =>
+        row.map((n, c) => {
+          const x = 46 + c * 35, y = 38 + r * 35;
+          const box = (Math.floor(r / 2) + Math.floor(c / 2)) % 2 === 0;
+          return `<rect x="${x + 2}" y="${y + 2}" width="31" height="31" rx="7" fill="${n === 0 ? 'rgba(240,166,192,.3)' : (box ? '#eef3fa' : '#fdeeda')}"/>
+            ${n ? `<text x="${x + 17.5}" y="${y + 26}" font-size="24" font-weight="900" fill="${[1, 2, 3, 4][n - 1] ? ['#5a9ec9', '#4f9d7d', '#c97b9a', '#e8835a'][n - 1] : ART_INK}" text-anchor="middle">${n}</text>`
+              : `<text x="${x + 17.5}" y="${y + 26}" font-size="23" font-weight="900" fill="#c97b9a" text-anchor="middle">？</text>`}`;
+        }).join('')).join('')}
+      <path d="M81,42 v132 M151,42 v132 M50,73 h132 M50,143 h132" stroke="#d8c9ae" stroke-width="2.6"/>
+      <path d="M116,40 v136 M48,108 h136" stroke="${ART_INK}" stroke-width="4.6" stroke-linecap="round"/>
+      <rect x="46" y="38" width="140" height="140" rx="16" fill="none" ${artStroke}/>
+      <path class="ga-anim ga-dash" d="M196,84 Q188,118 172,138" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <g class="ga-anim ga-float"><rect x="178" y="30" width="48" height="48" rx="13" fill="#5a9ec9" ${artStroke}/>
+        <rect x="186" y="38" width="32" height="32" rx="8" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/>
+        <text x="202" y="66" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">1</text></g>
+      <g transform="rotate(20 26 158)"><rect x="18" y="112" width="16" height="58" rx="4" fill="#f6d492" ${artStroke}/>
+        <polygon points="18,170 34,170 26,190" fill="#f6cfa8" ${artStroke}/>
+        <polygon points="22.6,181 29.4,181 26,190" fill="${ART_INK}"/>
+        <rect x="18" y="112" width="16" height="13" fill="#f0a6c0" ${artStroke}/></g>
+      <g><circle cx="202" cy="186" r="20" fill="#7fc8a9" ${artStroke}/>
+        <path d="M192,186 l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      ${artBadge(102, 210, '不重複', '#e8835a', 0, 88)}`),
+    // 🕰️ 小小鐘錶匠：鬧鐘大時鐘（3 點整、紅分針深色時針）＋齒輪＋扳手
+    clockMaker: () => artBase('clockMaker', '#fdeeda', '#e8a868', `
+      <g class="ga-anim ga-sway">${[0, 45, 90, 135, 180, 225, 270, 315].map(a =>
+        `<rect x="188" y="26" width="11" height="15" rx="4" fill="#a99bd8" ${artStroke} transform="rotate(${a} 193.5 58)"/>`).join('')}
+        <circle cx="193.5" cy="58" r="24" fill="#c9bfe8" ${artStroke}/>
+        <circle cx="193.5" cy="58" r="10" fill="#fdf6e9" ${artStroke}/></g>
+      <path d="M52,66 Q34,38 58,28 Q80,20 86,44Z" fill="#f6d492" ${artStroke}/>
+      <path d="M168,66 Q186,38 162,28 Q140,20 134,44Z" fill="#f6d492" ${artStroke}/>
+      <path d="M64,44 l14,16 M156,44 l-14,16" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="110" cy="44" r="10" fill="#ef8f7b" ${artStroke}/>
+      <path d="M110,54 v12" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M70,182 l-14,24 M150,182 l14,24" stroke="#5a6b85" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="110" cy="126" r="72" fill="#6fb7a5" ${artStroke}/>
+      <circle cx="110" cy="126" r="60" fill="#fdf6e9" ${artStroke}/>
+      ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => {
+        const r1 = a % 90 === 0 ? 47 : 52, rad = a * Math.PI / 180;
+        return `<line x1="${110 + r1 * Math.sin(rad)}" y1="${126 - r1 * Math.cos(rad)}" x2="${110 + 57 * Math.sin(rad)}" y2="${126 - 57 * Math.cos(rad)}" stroke="${a % 90 === 0 ? ART_INK : '#a8b6cc'}" stroke-width="${a % 90 === 0 ? 5 : 3.4}" stroke-linecap="round"/>`;
+      }).join('')}
+      <text x="110" y="88" font-size="21" font-weight="900" fill="${ART_INK}" text-anchor="middle">12</text>
+      <text x="150" y="134" font-size="21" font-weight="900" fill="${ART_INK}" text-anchor="middle">3</text>
+      <text x="110" y="176" font-size="21" font-weight="900" fill="${ART_INK}" text-anchor="middle">6</text>
+      <text x="70" y="134" font-size="21" font-weight="900" fill="${ART_INK}" text-anchor="middle">9</text>
+      <path d="M110,126 L110,82" stroke="#ef8f7b" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M110,126 L140,126" stroke="${ART_INK}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="110" cy="126" r="8.6" fill="#f2a65a" ${artStroke}/>
+      <circle cx="92" cy="142" r="5.4" fill="#f2a6a0" opacity=".8"/><circle cx="128" cy="142" r="5.4" fill="#f2a6a0" opacity=".8"/>
+      <path d="M74,88 Q86,72 104,68" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <g class="ga-anim ga-sway" transform="rotate(28 202 158)">
+        <path d="M202,104 a17,17 0 1 0 12,29 l-4,58 a9,9 0 0 0 18,0 l-5,-52 a17,17 0 0 0 -9,-29 l-6,13 h-13Z" fill="#a8b6cc" ${artStroke}/>
+        <circle cx="211" cy="196" r="4.6" fill="#fdf6e9"/></g>
+      ${artBadge(110, 220, '3 點整', '#4f9d7d', 0, 84)}`),
+    // 🗺️ 台灣縣市點點名：台灣島形＋縣市界線＋北中南定位針＋羅盤海浪
+    taiwanMap: () => artBase('taiwanMap', '#d6ecfa', '#6fb7c9', `
+      <path d="M18,84 q12,-10 24,0 q12,10 24,0 M176,196 q12,-10 24,0 q12,10 24,0 M14,176 q12,-10 24,0 q12,10 24,0" fill="none" stroke="#eaf6fd" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="34" cy="128" r="5" fill="#a8dcc0" ${artStroke}/><circle cx="52" cy="142" r="4" fill="#a8dcc0" ${artStroke}/>
+      <circle cx="196" cy="88" r="4.6" fill="#a8dcc0" ${artStroke}/><circle cx="210" cy="104" r="3.6" fill="#a8dcc0" ${artStroke}/>
+      <path d="M104,30 C122,20 148,26 160,44 C168,56 166,74 162,96 C158,122 150,152 136,182 C128,198 118,212 110,210 C100,208 94,188 86,164 C76,136 68,108 72,80 C76,54 88,38 104,30Z" fill="#8fd0b2" ${artStroke}/>
+      <path d="M104,30 C122,20 148,26 160,44 C152,34 132,30 116,38 C96,48 84,70 82,96 C84,66 92,40 104,30Z" fill="rgba(255,255,255,.35)"/>
+      <path d="M76,68 Q116,56 164,70 M72,100 Q114,90 162,102 M78,132 Q112,124 154,132 M88,164 Q110,156 140,164" fill="none" stroke="rgba(47,107,79,.5)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M116,32 Q110,84 114,132 Q116,172 110,208 M142,42 Q136,92 134,140" fill="none" stroke="rgba(47,107,79,.42)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104,84 l9,-11 l8,8 M110,120 l8,-10 l7,7" fill="none" stroke="rgba(90,168,115,.75)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      ${[[134, 48, '#ef8f7b'], [98, 110, '#f2a65a'], [102, 178, '#c97b9a']].map(([x, y, c], i) => `
+        <g class="ga-anim ga-float" style="animation-delay:${-i * 0.7}s">
+          <path d="M${x},${y + 19} C${x - 10},${y + 6} ${x - 11},${y - 3} ${x},${y - 10} C${x + 11},${y - 3} ${x + 10},${y + 6} ${x},${y + 19}Z" fill="${c}" ${artStroke}/>
+          <circle cx="${x}" cy="${y}" r="4.8" fill="#fff"/></g>`).join('')}
+      <g><circle cx="198" cy="44" r="21" fill="#fdf6e9" ${artStroke}/>
+        <polygon points="198,28 204,44 198,40 192,44" fill="#ef8f7b"/>
+        <polygon points="198,60 204,44 198,48 192,44" fill="#a8b6cc"/>
+        <text x="198" y="24" font-size="15" font-weight="900" fill="#fff" text-anchor="middle">N</text></g>
+      ${artBadge(52, 44, '台灣', '#4f9d7d', -6, 68)}`),
+    // 🖍️ 小新生活問答：粗眉小朋友＋大蠟筆＋問號泡泡＋小房子
+    shinchanQuiz: () => artBase('shinchanQuiz', '#fdf0d3', '#f2c078', `
+      <circle cx="202" cy="46" r="19" fill="#f9e2ae"/>
+      <path d="M202,16 v-8 M228,30 l7,-6 M176,30 l-7,-6" stroke="#f2a65a" stroke-width="5" stroke-linecap="round"/>
+      <g><rect x="22" y="150" width="52" height="44" rx="6" fill="#fdf6e9" ${artStroke}/>
+        <polygon points="16,152 48,124 80,152" fill="#ef8f7b" ${artStroke}/>
+        <rect x="40" y="168" width="16" height="26" rx="4" fill="#b07a4f" ${artStroke}/>
+        <rect x="27" y="158" width="11" height="11" rx="3" fill="#bfe3f5" ${artStroke}/></g>
+      <path d="M30,206 h180" stroke="#a8dcc0" stroke-width="10" stroke-linecap="round"/>
+      <path d="M74,150 q-24,8 -30,26 M140,150 q22,-4 34,-20" fill="none" stroke="#f6cfa8" stroke-width="15" stroke-linecap="round"/>
+      <path d="M74,150 q-24,8 -30,26 M140,150 q22,-4 34,-20" fill="none" stroke="${ART_INK}" stroke-width="17" stroke-linecap="round" opacity=".16"/>
+      <path d="M78,138 h58 l6,44 h-70Z" fill="#ef8f7b" ${artStroke}/>
+      <path d="M78,138 h58 l2,14 h-62Z" fill="rgba(255,255,255,.35)"/>
+      <path d="M74,182 h66 l-4,24 h-24 l-5,-16 l-5,16 h-24Z" fill="#f9d976" ${artStroke}/>
+      <path d="M88,206 v14 M126,206 v14" stroke="#f6cfa8" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="84" cy="224" rx="14" ry="7" fill="#7db8e8" ${artStroke}/>
+      <ellipse cx="130" cy="224" rx="14" ry="7" fill="#7db8e8" ${artStroke}/>
+      <ellipse cx="107" cy="92" rx="54" ry="48" fill="#f6cfa8" ${artStroke}/>
+      <path d="M53,90 Q50,42 107,40 Q164,42 161,90 Q152,64 138,70 Q140,56 124,60 Q118,50 104,56 Q90,48 80,60 Q64,62 53,90Z" fill="#4a3a32"/>
+      <path d="M70,84 q13,-8 26,-2 M118,82 q13,-6 26,2" fill="none" stroke="#2e2622" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="84" cy="100" r="5.4" fill="${ART_INK}"/><circle cx="130" cy="100" r="5.4" fill="${ART_INK}"/>
+      <circle cx="85.8" cy="98.2" r="1.9" fill="#fff"/><circle cx="131.8" cy="98.2" r="1.9" fill="#fff"/>
+      <circle cx="68" cy="114" r="8" fill="#f2a6a0" opacity=".85"/><circle cx="146" cy="114" r="8" fill="#f2a6a0" opacity=".85"/>
+      <path d="M92,116 q15,16 30,0 q-3,14 -15,14 q-12,0 -15,-14Z" fill="#8a4a3a" ${artStroke}/>
+      <path d="M98,126 q9,6 18,0" fill="none" stroke="#f28b82" stroke-width="5" stroke-linecap="round"/>
+      <g class="ga-anim ga-sway" transform="rotate(24 196 140)">
+        <rect x="184" y="92" width="24" height="72" rx="6" fill="#7fc8a9" ${artStroke}/>
+        <polygon points="184,164 208,164 196,192" fill="#a8dcc0" ${artStroke}/>
+        <polygon points="190,178 202,178 196,192" fill="#4f9d7d"/>
+        <rect x="184" y="92" width="24" height="14" fill="#fdf6e9" ${artStroke}/>
+        <path d="M184,124 h24 M184,146 h24" stroke="rgba(255,255,255,.7)" stroke-width="4"/></g>
+      <g class="ga-anim ga-float"><circle cx="44" cy="58" r="25" fill="#fff" ${artStroke}/>
+        <polygon points="54,80 68,80 52,96" fill="#fff" ${artStroke}/>
+        <text x="44" y="72" font-size="36" font-weight="900" fill="#e8835a" text-anchor="middle">？</text></g>
+      ${artBadge(196, 216, '生活問答', '#e8835a', 4, 96)}`),
+    // 🧲 磁鐵接物大挑戰：U 型磁鐵 N/S 極＋磁場線＋吸蘋果彈飛炸彈
+    magnetGame: () => artBase('magnetGame', '#e6e0f5', '#8b84c9', `
+      <path d="M52,70 Q120,6 188,70 M40,104 Q120,26 200,104" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+      <path class="ga-anim ga-dash" d="M52,70 Q120,6 188,70" fill="none" stroke="#f6d492" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <path d="M76,72 V142 A44,44 0 0 0 164,142 V72" fill="none" stroke="${ART_INK}" stroke-width="40" stroke-linecap="butt"/>
+      <path d="M76,72 V142 A44,44 0 0 0 164,142 V72" fill="none" stroke="#ef8f7b" stroke-width="32" stroke-linecap="butt"/>
+      <path d="M76,104 V142 A44,44 0 0 0 164,142 V104" fill="none" stroke="#e8835a" stroke-width="32" opacity=".55"/>
+      <rect x="58" y="44" width="36" height="34" rx="7" fill="#fdf6e9" ${artStroke}/>
+      <rect x="146" y="44" width="36" height="34" rx="7" fill="#7db8e8" ${artStroke}/>
+      <text x="76" y="70" font-size="25" font-weight="900" fill="#d96a5a" text-anchor="middle">N</text>
+      <text x="164" y="70" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+      <path d="M66,86 v52 M174,86 v52" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+      <g class="ga-anim ga-float" transform="translate(-6 12)"><path d="M34,118 q-14,-18 2,-30 q7,-5 12,2 q5,-7 12,-2 q16,12 2,30 q-7,9 -14,5 q-7,4 -14,-5Z" fill="#f28b82" ${artStroke}/>
+        <path d="M48,88 q1,-10 10,-13 q1,10 -10,13Z" fill="#7fc8a9" ${artStroke}/>
+        <circle cx="40" cy="102" r="4.6" fill="rgba(255,255,255,.8)"/></g>
+      <path d="M66,104 q10,4 14,12 M62,122 q10,2 16,8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <g transform="rotate(16 202 122)"><circle cx="202" cy="128" r="24" fill="#44536b" ${artStroke}/>
+        <circle cx="193" cy="119" r="6" fill="rgba(255,255,255,.55)"/>
+        <rect x="194" y="98" width="16" height="12" rx="4" fill="#8a6a4a" ${artStroke}/>
+        <path d="M202,98 q2,-12 14,-14" fill="none" stroke="#f2a65a" stroke-width="4.4" stroke-linecap="round"/>
+        ${artSpark(220, 82, 9, '#f6d492', '-0.4')}</g>
+      <g><circle cx="52" cy="196" r="19" fill="#7fc8a9" ${artStroke}/>
+        <path d="M42,196 l7,8 l13,-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g><circle cx="192" cy="198" r="19" fill="#f28b82" ${artStroke}/>
+        <path d="M184,190 l16,16 M200,190 l-16,16" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+      ${artBadge(120, 216, '吸！彈！', '#8b7fc7', 0, 88)}`),
+    // 🦷 身體小醫生：牙齒小醫生＋頭鏡聽診器＋愛心蘋果＋營養紅綠燈
+    bodyDoctor: () => artBase('bodyDoctor', '#dcf2e2', '#7fc8a9', `
+      <g class="ga-anim ga-float"><path d="M196,92 C176,74 172,58 182,48 C190,40 196,46 196,54 C196,46 202,40 210,48 C220,58 216,74 196,92Z" fill="#f28b82" ${artStroke}/>
+        <path d="M184,56 q3,-6 9,-7" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4.4" stroke-linecap="round"/></g>
+      <g><rect x="26" y="52" width="34" height="78" rx="16" fill="#44536b" ${artStroke}/>
+        <circle cx="43" cy="72" r="10" fill="#f28b82"/><circle cx="43" cy="91" r="10" fill="#f9d976"/><circle cx="43" cy="110" r="10" fill="#8fd0b2"/>
+        <path d="M43,130 v18" stroke="#44536b" stroke-width="7" stroke-linecap="round"/></g>
+      <path d="M76,60 C94,45 110,57 118,57 C126,57 142,45 160,60 C177,74 171,99 163,121 C157,139 155,167 145,185 C137,199 127,191 123,171 C120,157 116,157 113,171 C109,191 99,199 91,185 C81,167 79,139 73,121 C65,99 59,74 76,60Z" fill="#fffef8" ${artStroke}/>
+      <path d="M82,72 Q92,60 106,62" fill="none" stroke="#dbe7fa" stroke-width="7" stroke-linecap="round"/>
+      <path d="M74,84 Q118,66 162,84 L162,70 Q118,52 74,70Z" fill="#7db8e8" ${artStroke}/>
+      <circle cx="118" cy="66" r="15" fill="#eaf6fd" ${artStroke}/>
+      <circle cx="118" cy="66" r="7" fill="#bfe3f5"/>
+      <path d="M110,58 q4,-4 9,-3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="98" cy="104" r="4.6" fill="${ART_INK}"/><circle cx="138" cy="104" r="4.6" fill="${ART_INK}"/>
+      <circle cx="99.6" cy="102.4" r="1.7" fill="#fff"/><circle cx="139.6" cy="102.4" r="1.7" fill="#fff"/>
+      <circle cx="86" cy="116" r="6.4" fill="#f2a6a0" opacity=".85"/><circle cx="150" cy="116" r="6.4" fill="#f2a6a0" opacity=".85"/>
+      <path d="M104,118 q14,13 28,0" fill="none" stroke="${ART_INK}" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M72,128 Q66,172 104,180 Q142,188 158,158" fill="none" stroke="#5a6b85" stroke-width="7" stroke-linecap="round"/>
+      <path d="M72,128 Q66,172 104,180" fill="none" stroke="#7db8e8" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="164" cy="150" r="15" fill="#a8b6cc" ${artStroke}/>
+      <circle cx="164" cy="150" r="7.4" fill="#eaf6fd"/>
+      <g><path d="M44,190 q-13,-16 2,-27 q6,-5 11,2 q5,-7 11,-2 q15,11 2,27 q-6,8 -13,5 q-7,3 -13,-5Z" fill="#f28b82" ${artStroke}/>
+        <path d="M57,163 q1,-9 9,-12 q1,9 -9,12Z" fill="#7fc8a9" ${artStroke}/></g>
+      <g><circle cx="198" cy="198" r="17" fill="#fff" ${artStroke}/>
+        <path d="M198,186 v24 M186,198 h24" stroke="#7fc8a9" stroke-width="7" stroke-linecap="round"/></g>
+      ${artBadge(118, 220, '小醫生', '#4f9d7d', 0, 84)}`),
+    // 📏 量詞大考驗：句子卡「一＿水」＋大水杯＋量詞選項徽章＋尺
+    measureQuiz: () => artBase('measureQuiz', '#dbe7fa', '#7db8d8', `
+      <rect x="44" y="28" width="152" height="52" rx="18" fill="#fdf6e9" ${artStroke}/>
+      <text x="76" y="65" font-size="30" font-weight="900" fill="${ART_INK}" text-anchor="middle">一</text>
+      <rect x="96" y="40" width="40" height="28" rx="9" fill="rgba(240,166,192,.25)" stroke="#c97b9a" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="116" y="64" font-size="24" font-weight="900" fill="#c97b9a" text-anchor="middle">？</text>
+      <text x="162" y="65" font-size="30" font-weight="900" fill="${ART_INK}" text-anchor="middle">水</text>
+      <g class="ga-anim ga-float"><rect x="88" y="88" width="64" height="40" rx="20" fill="#7fc8a9" ${artStroke}/>
+        <text x="112" y="116" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">杯</text>
+        <circle cx="138" cy="108" r="11" fill="#fff"/>
+        <path d="M132,108 l4,5 l8,-10" fill="none" stroke="#4f9d7d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path class="ga-anim ga-dash" d="M120,132 v14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <g><path d="M82,148 h76 l-8,62 a10,10 0 0 1 -10,8 h-40 a10,10 0 0 1 -10,-8Z" fill="rgba(234,246,253,.92)" ${artStroke}/>
+        <path d="M86,168 h68 l-5,42 a8,8 0 0 1 -8,7 h-42 a8,8 0 0 1 -8,-7Z" fill="#7db8e8"/>
+        <path d="M86,168 q12,-9 24,0 q12,9 24,0 q10,-7 20,0" fill="#bfe3f5"/>
+        <circle cx="106" cy="192" r="5" fill="rgba(255,255,255,.75)"/><circle cx="128" cy="202" r="4" fill="rgba(255,255,255,.7)"/><circle cx="138" cy="184" r="3.4" fill="rgba(255,255,255,.75)"/>
+        <path d="M126,148 l16,-30" stroke="#ef8f7b" stroke-width="8" stroke-linecap="round"/>
+        <path d="M94,156 v44" stroke="rgba(255,255,255,.8)" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="rotate(-10 48 128)"><rect x="20" y="108" width="56" height="40" rx="20" fill="#f2a65a" ${artStroke}/>
+        <text x="48" y="136" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">隻</text></g>
+      <g transform="rotate(10 194 128)"><rect x="166" y="108" width="56" height="40" rx="20" fill="#a99bd8" ${artStroke}/>
+        <text x="194" y="136" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">條</text></g>
+      <g transform="rotate(-7 120 222)"><rect x="42" y="210" width="156" height="24" rx="8" fill="#f9d976" ${artStroke}/>
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<path d="M${58 + i * 14},210 v${i % 5 === 0 ? 13 : 8}" stroke="#c98a3a" stroke-width="3" stroke-linecap="round"/>`).join('')}
+        <text x="176" y="228" font-size="14" font-weight="900" fill="#a86e28" text-anchor="middle">cm</text></g>`),
+  };
+
+  // 保底佔位圖：主題色底盤＋主題紋樣＋遊戲 emoji（v192 起 39 款皆有專屬圖，僅供未來新增遊戲未補圖時保底）
+  const ISLAND_ART_THEME = {
+    math:  { c1: '#fde3c2', c2: '#e8835a' },
+    idiom: { c1: '#dcf2e2', c2: '#5aa873' },
+    en:    { c1: '#d6ecfa', c2: '#5a9ec9' },
+    brain: { c1: '#e6e0f5', c2: '#8b7fc7' },
+    life:  { c1: '#fde3ec', c2: '#d17a9b' }
+  };
+  function islandMotif(islandId) {
+    if (islandId === 'idiom') return `
+      <path d="M34,206 V64 M206,206 V52" stroke="#5aa873" stroke-width="13" stroke-linecap="round"/>
+      <path d="M27,104 h14 M27,146 h14 M199,96 h14 M199,140 h14" stroke="#dcf2e2" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34,64 q-22,-16 -34,-6 q16,16 34,6Z M206,52 q22,-16 34,-6 q-16,16 -34,6Z" fill="#7fc8a9" ${artStroke}/>`;
+    if (islandId === 'en') return `
+      <ellipse cx="52" cy="192" rx="42" ry="19" fill="#fff" opacity=".92"/><ellipse cx="188" cy="192" rx="42" ry="19" fill="#fff" opacity=".92"/>
+      <ellipse cx="120" cy="204" rx="52" ry="20" fill="#eaf6fd"/>
+      <g transform="rotate(-9 44 56)"><rect x="26" y="38" width="36" height="36" rx="9" fill="#f2a65a" ${artStroke}/><text x="44" y="65" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">A</text></g>
+      <g transform="rotate(9 198 62)"><rect x="180" y="44" width="36" height="36" rx="9" fill="#f0a6c0" ${artStroke}/><text x="198" y="71" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">B</text></g>`;
+    if (islandId === 'brain') return `
+      <path d="M36,196 V120 h44 v-44 h60 v44 h64" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="ga-anim ga-dash" d="M36,196 V120 h44 v-44 h60 v44 h64" fill="none" stroke="#f6d492" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 12"/>
+      <circle cx="36" cy="196" r="8" fill="#fff" ${artStroke}/><circle cx="204" cy="120" r="8" fill="#f6d492" ${artStroke}/>`;
+    if (islandId === 'life') return `
+      <g><rect x="24" y="150" width="48" height="44" rx="6" fill="#fdf6e9" ${artStroke}/><polygon points="18,152 48,124 78,152" fill="#ef8f7b" ${artStroke}/><rect x="40" y="168" width="16" height="26" rx="4" fill="#b07a4f" ${artStroke}/></g>
+      <g><rect x="170" y="156" width="44" height="38" rx="6" fill="#eaf4fb" ${artStroke}/><polygon points="164,158 192,132 220,158" fill="#7db8e8" ${artStroke}/><rect x="184" y="170" width="15" height="24" rx="4" fill="#8a6a4a" ${artStroke}/></g>
+      <circle cx="200" cy="48" r="17" fill="#f9e2ae"/><circle cx="200" cy="48" r="17" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/>`;
+    return `<path d="M52,206 Q84,120 120,116 Q156,120 188,206Z" fill="rgba(255,255,255,.35)"/>
+      <ellipse cx="120" cy="118" rx="30" ry="10" fill="#f7b26a" ${artStroke}/>`;
+  }
+  function placeholderGameArt(islandId, game) {
+    const theme = ISLAND_ART_THEME[islandId] || ISLAND_ART_THEME.math;
+    const safeKey = String(game.key || 'game').replace(/[^a-zA-Z0-9]/g, '');
+    return artBase(`ph-${safeKey}`, theme.c1, theme.c2, `
+      ${islandMotif(islandId)}
+      <circle cx="120" cy="118" r="58" fill="rgba(255,255,255,.55)"/>
+      <circle cx="120" cy="118" r="58" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <text x="120" y="152" font-size="84" text-anchor="middle">${game.emoji || '🎮'}</text>`);
+  }
+  // 依 key 取圖（英文變體 key 退回基礎 key；無專屬圖用島主題佔位圖）
+  function gameArt(key, islandId, game) {
+    const baseKey = String(key || '').replace(/\d+$/, '');
+    const fn = GAME_ART[key] || GAME_ART[baseKey];
+    return fn ? fn() : placeholderGameArt(islandId, game || { key });
+  }
+
+  // Ollie 切換遊戲唸遊戲名（英文名用英文語音）
+  function speakGameName(g) {
+    try {
+      const name = String(g.name || '').replace(/\s*\(Hard\)/i, '');
+      if (!/[一-鿿]/.test(name) && /[A-Za-z]/.test(name)) speakEn(name);
+      else speak(name);
+    } catch (_) { /* 唸不出來不報錯 */ }
+  }
+
+  /* ---------- 🎠 各島遊戲選單輪播（v192 共用框架；難度開放沿用 buildGameEntries） ---------- */
+  const gameCarouselIndex = {}; // 記住每島選中的遊戲（回選單不跳回第一款）
+  function buildGameCarousel(level, isl, games, iSt, player, isTest, cardUpdaters) {
+    const memKey = `${level}:${isl.id}`;
+    const items = games.map(g => Object.assign({}, g, {
+      aria: `${g.name}，${g.sub}${iSt.wonKeys.includes(g.key) ? '，今日已通關' : ''}`,
+      data: { key: g.key }
+    }));
+    const carousel = buildCarousel({
+      wrapClass: 'game-carousel-wrap',
+      slideClass: 'game-slide',
+      ariaLabel: `${isl.name}遊戲選單，左右滑動或點兩邊的遊戲切換，點中間的遊戲開始玩`,
+      items,
+      initialIndex: gameCarouselIndex[memKey] || 0,
+      spacing: 76,
+      sideScale: 0.46,
+      showCounter: true,
+      prevLabel: '上一個遊戲',
+      nextLabel: '下一個遊戲',
+      render: g => `
+        <div class="menu-slide-stage" aria-hidden="true">
+          <div class="carousel-spotlight"></div>
+          <div class="carousel-spot-floor"></div>
+          <div class="game-slide-artwrap">${gameArt(g.key, isl.id, g)}</div>
+          ${iSt.wonKeys.includes(g.key) ? '<span class="done-today-pill">✅ 今日通關</span>' : ''}
+        </div>
+        <div class="game-slide-label" aria-hidden="true">
+          <div class="game-slide-name" style="--menu-accent:${isl.accent}">${g.emoji} ${g.name}</div>
+          <div class="game-slide-sub">${g.sub}</div>
+          <div><span class="play-badge game-play-badge"></span></div>
+          <div class="game-slide-enter">👆 點我開始玩！</div>
+        </div>`,
+      onCenter: g => launchGame(g.key, g.name),
+      onChange: (idx, g) => {
+        gameCarouselIndex[memKey] = idx;
+        if (level === 'k') speakGameName(g); // Ollie 看不懂遊戲名，切換就唸
+      }
+    });
+    // 遊玩次數徽章／鎖定狀態（沿用原卡片規則，雲端同步回來後由 cardUpdaters 刷新）
+    games.forEach((g, i) => {
+      const $slide = carousel.slides[i];
+      const $badge = $slide.querySelector('.game-play-badge');
+      const refresh = () => {
+        if (isTest) {
+          $slide.classList.remove('locked');
+          $badge.className = 'play-badge game-play-badge';
+          $badge.textContent = '🧪 測試不限次';
+          return;
+        }
+        if (!window.Rewards || !Rewards.getPlayStatus) return;
+        const ps = Rewards.getPlayStatus(player, g.key);
+        if (ps.remaining > 0) {
+          $slide.classList.remove('locked');
+          $badge.className = 'play-badge game-play-badge';
+          $badge.textContent = `⚡ 剩 ${ps.remaining} / ${ps.limit} 次`;
+        } else {
+          $slide.classList.add('locked');
+          $badge.className = 'play-badge game-play-badge full';
+          $badge.textContent = `⏳ 約 ${ps.waitMin} 分後開放`;
+        }
+      };
+      refresh();
+      cardUpdaters.push(refresh);
+    });
+    // Ollie 進選單先唸目前選中的遊戲（瀏覽器擋自動播放就靜默，之後切換會唸）
+    if (level === 'k' && games.length) {
+      setTimeout(() => speakGameName(games[carousel.getIndex()]), 350);
+    }
+    return carousel.$wrap;
+  }
+
+  // 輪播選島（v192 改用共用 buildCarousel 框架＋手遊風名牌膠囊/聚光燈）：中間最大、左右露出、滑動/點兩邊/箭頭/圓點循環
+  let carouselIndex = 0;        // 記住選中的島（回首頁不跳回第一座）
+  let carouselSpokenOnce = false; // Ollie 首次進首頁唸一次島名（自動播放被擋也不報錯）
+
+  function buildIslandCarousel(level, byIsland, worldStatus) {
+    const items = ISLANDS.map(isl => {
+      const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
+      const games = (byIsland[isl.id] || []).length;
+      return {
+        isl, iSt, games,
+        name: isl.name,
+        cls: `${isl.cls}${iSt.rescued ? ' rescued' : ''}`,
+        data: { island: isl.id },
+        aria: `${isl.name}，${isl.desc}共 ${games} 種遊戲，${iSt.rescued ? '今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`}`
+      };
+    });
+    const carousel = buildCarousel({
+      wrapClass: 'island-carousel-wrap',
+      slideClass: 'island-slide',
+      ariaLabel: '五大主題島嶼，左右滑動或點兩邊的島切換，點中間的島進入遊戲',
+      items,
+      initialIndex: carouselIndex,
+      spacing: 80,
+      sideScale: 0.43,
+      prevLabel: '上一座島',
+      nextLabel: '下一座島',
+      render: ({ isl, iSt, games }) => {
+        const stars = [0, 1, 2].map(k =>
+          `<span class="carousel-star${k < iSt.count ? ' on' : ''}">★</span>`).join('');
+        const flag = iSt.rescued ? `<g class="map-flag" aria-hidden="true">
+            <rect x="78" y="-104" width="6" height="76" rx="3" fill="#a98a68" stroke="#33415c" stroke-width="2.5"/>
+            <polygon points="84,-104 122,-90 84,-76" fill="#a8dcc0" stroke="#33415c" stroke-width="3" stroke-linejoin="round"/>
+            <text x="92" y="-84" font-size="17">🏆</text>
+          </g>` : '';
+        const sub = iSt.rescued
+          ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
+          : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
+        return `
+        <div class="menu-slide-stage" aria-hidden="true">
+          <div class="carousel-spotlight"></div>
+          <div class="carousel-spot-floor"></div>
+          <svg class="island-slide-art" viewBox="-132 -218 264 264" aria-hidden="true">${islandArt(isl.id, 0, 0)}${flag}</svg>
+        </div>
+        <div class="island-slide-label" aria-hidden="true">
+          <div class="island-slide-stars">${stars}</div>
+          <div class="island-slide-name" style="--menu-accent:${isl.accent}">${isl.emoji} ${isl.name}</div>
+          <div class="island-slide-sub">${sub}</div>
+          <div class="island-slide-enter">👆 點我進入！</div>
+        </div>`;
+      },
+      onCenter: item => showLevel(level, item.isl.id),
+      onChange: idx => {
+        carouselIndex = idx;
+        // Ollie 看不懂島名，換島就唸出來讓他選
+        if (level === 'k') { try { speak(ISLANDS[idx].name); } catch (_) { /* 唸不出來不報錯 */ } }
+      }
+    });
     // Ollie 首次進首頁：唸目前選中的島（瀏覽器擋自動播放就靜默，之後換島互動會唸）
     if (level === 'k' && !carouselSpokenOnce) {
       carouselSpokenOnce = true;
-      setTimeout(() => { try { speak(ISLANDS[cur].name); } catch (_) { /* 靜默 */ } }, 350);
+      setTimeout(() => { try { speak(ISLANDS[carousel.getIndex()].name); } catch (_) { /* 靜默 */ } }, 350);
     }
-    return $wrap;
+    return carousel.$wrap;
   }
 
   function buildGameEntries(level, isTest) {
@@ -2631,36 +3709,7 @@
       ? Rewards.getDailyQuests(L.player, flat)
       : null;
 
-    const cardUpdaters = [];
-    const card = (key, cls, emoji, name, sub, wonToday = false) => {
-      const $badge = el('span', { class: 'play-badge' });
-      const $done = wonToday ? el('span', { class: 'done-today-pill' }, '✅ 今日通關') : null;
-      const btn = el('button', { class: 'big-card ' + cls + (wonToday ? ' is-done-today' : ''), onclick: () => launchGame(key, name) },
-        $done,
-        el('span', { class: 'emoji' }, emoji), name, el('span', { class: 'sub' }, sub), $badge);
-      const refresh = () => {
-        if (isTest) {
-          btn.classList.remove('locked');
-          $badge.className = 'play-badge';
-          $badge.textContent = '🧪 測試不限次';
-          return;
-        }
-        if (!window.Rewards || !Rewards.getPlayStatus) return;
-        const ps = Rewards.getPlayStatus(L.player, key);
-        if (ps.remaining > 0) {
-          btn.classList.remove('locked');
-          $badge.className = 'play-badge';
-          $badge.textContent = `⚡ 剩 ${ps.remaining} / ${ps.limit} 次`;
-        } else {
-          btn.classList.add('locked');
-          $badge.className = 'play-badge full';
-          $badge.textContent = `⏳ 約 ${ps.waitMin} 分後開放`;
-        }
-      };
-      refresh();
-      cardUpdaters.push(refresh);
-      return btn;
-    };
+    const cardUpdaters = []; // 遊戲選單徽章刷新（buildGameCarousel 註冊，雲端同步後呼叫）
 
     // 圖鑑／獎勵入口已移到頂部 BAR（#btn-dex／#btn-hub），首頁不再放大小卡
     if (!isTest && window.Rewards && Rewards.getApiUrl()) {
@@ -2682,7 +3731,7 @@
       )
     ) : null;
 
-    // ─── 子頁面：單一主題島嶼內的遊戲清單 ───
+    // ─── 子頁面：單一主題島嶼內的遊戲選單輪播（v192） ───
     if (islandId) {
       const isl = ISLANDS.find(x => x.id === islandId) || ISLANDS[0];
       const iSt = worldStatus ? worldStatus.islands[isl.id] : { wonKeys: [], count: 0, target: 3, rescued: false };
@@ -2711,9 +3760,7 @@
       setScreen([
         $testBar,
         $islHead,
-        el('div', { class: 'menu-grid' },
-          games.map(g => card(g.key, g.cls, g.emoji, g.name, g.sub, iSt.wonKeys.includes(g.key)))
-        )
+        buildGameCarousel(level, isl, games, iSt, L.player, isTest, cardUpdaters)
       ], { title: `${isl.emoji} ${isl.name}`, screen: 'level' });
       return;
     }

@@ -4,7 +4,7 @@
 - **所屬島嶼**：🔤 英文天空城（英文第 8 款）
 - **遊戲 key**：`enRoleplay`（與既有 `enDialogue` Dialogue Practice 區分；三級共用同一 key，難度依玩家等級）
 - **開放對象／難度分級**：全體（Ollie `k`／珊珊 `g12`／Vic `g3`，`54088` 可即時切換三級）
-- **相關檔案**：`js/english.js`（`startEnRoleplay`、`buildRoleplayBank`、`RP_K_RAW`／`RP_G12_RAW`／`RP_G3_RAW`、`rpZyMap`）、`js/app.js`（英文天空城島嶼 keys 與選單卡片）、`css/style.css`（`.rp-*`）
+- **相關檔案**：`js/english.js`（`startEnRoleplay`、`buildRoleplayBank`、`RP_K_RAW`／`RP_G12_RAW`／`RP_G3_RAW`、`rpZyMap`）、`js/app.js`（英文天空城島嶼 keys 與選單輪播項目）、`css/style.css`（`.rp-*`）
 
 ## 玩法
 
