@@ -5814,3 +5814,160 @@ rt, rt.zy-rt {
 @media (prefers-reduced-motion: reduce) {
   .player-slide.is-center .suit-figure { animation: none; }
 }
+
+/* ============================================================
+   藝術總監改版 v204–v206
+   v204 設計系統＋主畫面一致性 / v205 島嶼・選單圖・怪獸 /
+   v206 關卡內 UI・戰鬥舞台・獎勵特效
+   方向：現代手遊 3D 角色核心、深藍星空、柔和粉/淺藍/暖金、
+   無雜亂底色、兒童大圖高對比。不改玩法與存檔。
+   ============================================================ */
+:root{
+  --ad-bg:#0b1230; --ad-bg2:#141d47; --ad-panel:rgba(16,24,56,.96);
+  --ad-panel-soft:rgba(255,255,255,.06);
+  --ad-ink:#f4f7ff; --ad-muted:#b9c6e8;
+  --ad-pink:#f7a8c9; --ad-blue:#9fd8f5; --ad-gold:#f6d488;
+  --ad-mint:#a8e6c3; --ad-violet:#c9b8f5;
+  --ad-line:rgba(200,218,250,.22);
+  --ad-radius:20px; --ad-radius-s:14px;
+  --ad-shadow:0 18px 44px rgba(2,6,24,.5);
+  --ad-glow:0 0 24px rgba(159,216,245,.35);
+  --ad-font:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  --ad-ease:cubic-bezier(.22,.9,.28,1);
+}
+html{scrollbar-color:rgba(159,216,245,.45) transparent}
+body{
+  font-family:var(--ad-font); color:var(--ad-ink);
+  background:
+    radial-gradient(1100px 620px at 50% -8%,rgba(90,120,220,.34),transparent 62%),
+    radial-gradient(800px 520px at 88% 108%,rgba(247,168,201,.14),transparent 60%),
+    radial-gradient(700px 500px at 6% 96%,rgba(159,216,245,.13),transparent 60%),
+    linear-gradient(180deg,#0d1538 0%,var(--ad-bg) 46%,#080e28 100%);
+  background-attachment:fixed;
+}
+::selection{background:rgba(247,168,201,.45)}
+button{font-family:var(--ad-font);transition:transform .16s var(--ad-ease),filter .16s,box-shadow .16s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--ad-blue);outline-offset:2px}
+
+/* ---- v204 頂部 BAR：玻璃感、統一膠囊按鈕 ---- */
+.topbar{
+  background:linear-gradient(180deg,rgba(24,34,78,.92),rgba(13,20,52,.88));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ad-line);
+  box-shadow:0 10px 30px rgba(2,6,24,.45);
+}
+.topbar .title{
+  background:linear-gradient(92deg,#fff 8%,var(--ad-blue) 55%,var(--ad-pink) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(80,130,230,.35));
+}
+.topbar button,.topbar .top-btn{
+  border-radius:999px!important;border:1px solid var(--ad-line)!important;
+  background:rgba(255,255,255,.07)!important;color:var(--ad-ink)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.topbar button:hover{filter:brightness(1.18);box-shadow:var(--ad-glow)}
+#top-version{border-color:rgba(246,212,136,.4)!important;color:var(--ad-gold)!important}
+
+/* ---- v204 輪播舞台：聚光燈柔化、名牌玻璃膠囊 ---- */
+.carousel-spotlight{filter:blur(2px);opacity:.9}
+.carousel-spot-floor{background:radial-gradient(ellipse at center,rgba(190,220,255,.34),transparent 68%)}
+.player-slide.is-center .suit-figure,.island-slide.is-center svg,.game-slide.is-center svg{
+  filter:drop-shadow(0 16px 26px rgba(2,6,24,.55)) drop-shadow(0 0 22px rgba(159,216,245,.32));
+}
+.carousel-dot{transition:all .25s var(--ad-ease)}
+.carousel-dot.on,.carousel-dot.active{
+  background:linear-gradient(90deg,var(--ad-blue),var(--ad-pink))!important;
+  box-shadow:0 0 12px rgba(247,168,201,.55);
+}
+.carousel-arrow{
+  width:52px;height:52px;border-radius:50%!important;
+  border:1px solid var(--ad-line)!important;background:rgba(20,30,70,.55)!important;
+  color:#fff!important;font-size:1.5rem;backdrop-filter:blur(8px);
+}
+.carousel-arrow:hover{box-shadow:var(--ad-glow);filter:brightness(1.25)}
+
+/* ---- v204 Modal 統一：深藍實心、圓角、進場 ---- */
+.modal-backdrop{background:rgba(4,8,26,.78);backdrop-filter:blur(6px)}
+.modal-box,.outfit-shop-modal-box,.dex-modal{
+  background:linear-gradient(180deg,rgba(26,37,86,.98),var(--ad-panel))!important;
+  border:1px solid var(--ad-line)!important;border-radius:26px!important;
+  box-shadow:var(--ad-shadow),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  animation:adPop .32s var(--ad-ease);
+}
+@keyframes adPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.modal-title{letter-spacing:.5px;text-shadow:0 2px 12px rgba(90,140,240,.4)}
+
+/* ---- v204 商店/圖鑑/獎勵/任務卡片統一 ---- */
+.suit-shop-item,.outfit-shop-item,.dex-card,.bag-item,.daily-quest-card{
+  border-radius:var(--ad-radius)!important;border:1px solid var(--ad-line)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform .18s var(--ad-ease),box-shadow .18s,border-color .18s;
+}
+.suit-shop-item:hover,.dex-card:hover{transform:translateY(-3px);box-shadow:var(--ad-glow)}
+.suit-shop-item.selected,.outfit-shop-item.selected{
+  border-color:var(--ad-pink)!important;
+  box-shadow:0 0 0 2px rgba(247,168,201,.4),0 0 26px rgba(247,168,201,.3)!important;
+}
+.dex-card-img,.dex-modal-img-wrap{background:radial-gradient(circle at 50% 38%,rgba(120,160,240,.24),transparent 70%)!important;border-radius:16px}
+
+/* ---- v205 島嶼與遊戲圖案：柔光、星芒、去雜色 ---- */
+.island-slide svg,.game-slide svg{overflow:visible}
+.game-slide:not(.is-center) svg,.island-slide:not(.is-center) svg{filter:saturate(.82) brightness(.86)}
+.game-slide.is-center .ga-anim,.island-slide.is-center svg{animation:adBob 3.2s ease-in-out infinite alternate}
+@keyframes adBob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.dex-card-name,.dex-modal-title{color:var(--ad-ink)}
+.dex-card-stars,.dex-modal-stars{color:var(--ad-gold);text-shadow:0 0 10px rgba(246,212,136,.5)}
+
+/* ---- v206 關卡內 UI：題目大字、選項玻璃卡、答對答錯 ---- */
+.big-card,.clock-card,.colmath-card,.color-top-card,.dlg-card,.board{
+  border-radius:24px!important;border:1px solid var(--ad-line)!important;
+  background:linear-gradient(180deg,rgba(28,40,92,.92),rgba(15,22,54,.94))!important;
+  box-shadow:var(--ad-shadow),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.action-btn,.dlg-opt-btn,.body-opt,.colmath-key,.catch-lr-btn,.battle-item-btn{
+  border-radius:16px!important;border:1px solid var(--ad-line)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04))!important;
+  color:var(--ad-ink)!important;box-shadow:0 6px 16px rgba(2,6,24,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+.action-btn:hover,.dlg-opt-btn:hover,.body-opt:hover{filter:brightness(1.16);box-shadow:var(--ad-glow)!important}
+.correct,.is-correct,.opt-correct{border-color:var(--ad-mint)!important;box-shadow:0 0 22px rgba(168,230,195,.45)!important}
+.wrong,.is-wrong,.opt-wrong{border-color:#f2a0a0!important;box-shadow:0 0 18px rgba(242,160,160,.35)!important}
+.combo-badge{background:linear-gradient(90deg,#f6d488,#f7a8c9)!important;color:#3a2408!important;border-radius:999px;box-shadow:0 0 18px rgba(246,212,136,.5)}
+
+/* ---- v206 戰鬥舞台：景深、地面光、VS ---- */
+.battle-stage{border-radius:26px;overflow:hidden;border:1px solid var(--ad-line);box-shadow:var(--ad-shadow)}
+.battle-bg{background:radial-gradient(900px 480px at 50% 0%,rgba(100,140,235,.4),transparent 62%),linear-gradient(180deg,#16215c,#0a1132)!important}
+.battle-vignette{background:radial-gradient(ellipse at center,transparent 52%,rgba(3,6,22,.55) 100%)!important}
+.battle-vs{
+  background:linear-gradient(135deg,var(--ad-gold),var(--ad-pink))!important;color:#33184a!important;
+  border-radius:50%;box-shadow:0 0 26px rgba(247,168,201,.55);font-weight:900;
+}
+.fighter{filter:drop-shadow(0 14px 18px rgba(2,6,24,.55))}
+.battle-bars{backdrop-filter:blur(8px)}
+
+/* ---- v206 轉盤/寶箱/結算：金光儀式感 ---- */
+.chest-title,.boss-title{
+  background:linear-gradient(92deg,#fff,var(--ad-gold) 60%,var(--ad-pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.chest-btn,.dex-claim-btn{
+  background:linear-gradient(180deg,#ffe3a3,#f2bd63)!important;color:#4a2c05!important;
+  border:none!important;border-radius:999px!important;font-weight:900;
+  box-shadow:0 10px 26px rgba(242,189,99,.4),inset 0 1px 0 #fff8!important;
+}
+.chest-reveal-tile{border-radius:18px;border:1px solid rgba(246,212,136,.5);box-shadow:0 0 24px rgba(246,212,136,.35)}
+.confetti{filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+
+/* ---- 全站捲軸與小螢幕 ---- */
+@media (max-width:720px){
+  .carousel-arrow{width:44px;height:44px}
+  .modal-box,.outfit-shop-modal-box{border-radius:20px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .modal-box,.outfit-shop-modal-box,.dex-modal{animation:none}
+  .game-slide.is-center .ga-anim,.island-slide.is-center svg{animation:none}
+  button{transition:none}
+}
