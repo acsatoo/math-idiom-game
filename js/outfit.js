@@ -25,9 +25,9 @@
   const CATALOG = [
     /* ===== 男生 top 衣服 ===== */
     { id: 'b-top-flame-tee',     cat: 'top', gender: 'boy', name: '烈焰T恤',     price: 150,  rarity: 'common', desc: '胸前一把火，跑起來超有氣勢！' },
-    { id: 'b-top-ocean-hoodie',  cat: 'top', gender: 'boy', name: '海洋連帽衫',   price: 220,  rarity: 'common', desc: '海浪藍帽T，口袋可以裝寶物。' },
+    { id: 'b-top-ocean-hoodie',  cat: 'top', gender: 'boy', name: '海洋上衣',     price: 220,  rarity: 'common', desc: '海浪藍上衣，口袋可以裝寶物。' },
     { id: 'b-top-soccer-jersey', cat: 'top', gender: 'boy', name: '足球隊球衣',   price: 180,  rarity: 'common', desc: '穿上就像國家隊王牌前鋒。' },
-    { id: 'b-top-dino-jacket',   cat: 'top', gender: 'boy', name: '恐龍外套',     price: 300,  rarity: 'common', desc: '背後有恐龍背鰭，吼～' },
+    { id: 'b-top-dino-jacket',   cat: 'top', gender: 'boy', name: '恐龍上衣',     price: 300,  rarity: 'common', desc: '背後有恐龍背鰭，吼～' },
     { id: 'b-top-ninja-suit',    cat: 'top', gender: 'boy', name: '忍者夜行衣',   price: 650,  rarity: 'rare',   desc: '來無影去無蹤，帥氣忍者裝。' },
     { id: 'b-top-knight-armor',  cat: 'top', gender: 'boy', name: '騎士鎧甲',     price: 900,  rarity: 'rare',   desc: '閃亮銀甲，怪獸看了都怕。' },
     { id: 'b-top-dragon-robe',   cat: 'top', gender: 'boy', name: '龍皇戰袍',     price: 2600, rarity: 'legend', desc: '傳說中的龍皇披風戰袍，金光閃閃！' },
@@ -169,7 +169,7 @@
   /* ---------- 繪圖參數（內部）：style 決定版型、pal 配色、kind 決定武器姿勢/特效 ---------- */
   const ART = {
     'b-top-flame-tee':     { style: 'tee',    pal: { main: '#e2543e', dark: '#b23a28', light: '#f28a6d', accent: '#fde047', emblem: 'flame' } },
-    'b-top-ocean-hoodie':  { style: 'hoodie', pal: { main: '#3a8fb7', dark: '#27688a', light: '#7cc3de', accent: '#f8fafc', emblem: 'wave' } },
+    'b-top-ocean-hoodie':  { style: 'hoodie', hood: false, pal: { main: '#3a8fb7', dark: '#27688a', light: '#7cc3de', accent: '#f8fafc', emblem: 'wave' } },
     'b-top-soccer-jersey': { style: 'jersey', pal: { main: '#2f9e5f', dark: '#1f7a45', light: '#ffffff', accent: '#fde047', emblem: 'ball' } },
     'b-top-dino-jacket':   { style: 'dino',   pal: { main: '#5da653', dark: '#3f7d38', light: '#f2e3a1', accent: '#f97316', emblem: 'none' } },
     'b-top-ninja-suit':    { style: 'ninja',  pal: { main: '#2b3040', dark: '#171b26', light: '#4a5268', accent: '#e2543e', emblem: 'none' } },
@@ -497,7 +497,7 @@
           ${dots}${snow}${stars}</g>`;
       }
       return `${cape}${skirt}
-        <path d="M78,86 Q100,76 122,86 L118,122 Q100,130 82,122Z" fill="${pal.dark}" ${INK}/>
+        <path d="M78,88 Q100,80 122,88 L118,122 Q100,130 82,122Z" fill="${pal.dark}" ${INK}/>
         <path d="M82,88 Q100,100 118,88 L116,100 Q100,110 84,100Z" fill="${pal.light}"/>
         <path d="M86,114 Q100,106 114,114 L112,126 Q100,120 88,126Z" fill="${pal.accent === '#ffffff' ? pal.dark : pal.accent}" ${INK}/>
         ${emblem(pal.emblem === 'snow' || pal.emblem === 'star' ? 'gem' : pal.emblem, pal, 100, 102)}
@@ -506,21 +506,25 @@
 
     let behind = cape, front = '', sleeveKind = 'long';
     if (style === 'hoodie') {
-      behind += `<path d="M70,98 Q64,70 86,64 L114,64 Q136,70 130,98 L118,88 Q100,79 82,88Z" fill="${pal.dark}" ${INK}/>`;
-      front = `<path d="M84,82 Q100,94 116,82 L111,72 Q100,81 89,72Z" fill="${pal.dark}" ${INK}/>
-        <path d="M91,90 v16 M109,90 v16" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round"/>
-        <circle cx="91" cy="108" r="3.2" fill="${pal.accent}" ${INK}/><circle cx="109" cy="108" r="3.2" fill="${pal.accent}" ${INK}/>
+      /* hood:false（v198 海洋上衣）＝無帽版：不畫頭後帽兜、不畫抽繩，圓領在下巴下方不遮臉。
+         有帽版（Vic 預設）領口同步下移，避免蓋住下巴／嘴巴。 */
+      const hasHood = art.hood !== false;
+      if (hasHood) behind += `<path d="M70,98 Q64,72 86,66 L114,66 Q136,72 130,98 L118,90 Q100,82 82,90Z" fill="${pal.dark}" ${INK}/>`;
+      front = `<path d="M84,86 Q100,97 116,86 L112,80 Q100,88 88,80Z" fill="${pal.dark}" ${INK}/>
+        ${hasHood ? `<path d="M91,93 v14 M109,93 v14" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="91" cy="109" r="3.2" fill="${pal.accent}" ${INK}/><circle cx="109" cy="109" r="3.2" fill="${pal.accent}" ${INK}/>` : ''}
         <path d="M80,128 h40 l-6,22 H86Z" fill="${pal.dark}" ${INK}/>
         <path d="M80,128 l8,8 M120,128 l-8,8" stroke="rgba(20,30,60,.5)" stroke-width="3" stroke-linecap="round"/>
         ${emblem(pal.emblem, pal, 100, 114)}`;
     } else if (style === 'tee' || style === 'jersey') {
       sleeveKind = 'short';
-      front = `<path d="M84,82 Q100,94 116,82 L112,74 Q100,82 88,74Z" fill="${pal.light}" ${INK}/>
+      front = `<path d="M84,86 Q100,97 116,86 L112,80 Q100,88 88,80Z" fill="${pal.light}" ${INK}/>
         ${style === 'jersey' ? `<path d="M74,104 h52 M75,140 h50" stroke="${pal.light}" stroke-width="6" opacity=".9"/>` : ''}
         ${emblem(pal.emblem, pal, 100, 118)}`;
     } else if (style === 'dino') {
-      behind += `<path d="M78,84 Q72,58 100,54 Q128,58 122,84 L112,74 Q100,68 88,74Z" fill="${pal.main}" ${INK}/>
-        <polygon points="84,62 90,48 96,60" fill="${pal.accent}" ${INK}/><polygon points="98,58 104,44 110,58" fill="${pal.accent}" ${INK}/><polygon points="110,62 117,50 121,64" fill="${pal.accent}" ${INK}/>`;
+      /* v198 無帽版：拿掉帽兜與頭頂背鰭（會遮眼睛），背鰭改從背後兩側露出（肩膀以下不遮臉） */
+      behind += `<polygon points="76,96 58,108 76,116" fill="${pal.accent}" ${INK}/><polygon points="74,122 55,135 74,143" fill="${pal.accent}" ${INK}/>
+        <polygon points="124,96 142,108 124,116" fill="${pal.accent}" ${INK}/><polygon points="126,122 145,135 126,143" fill="${pal.accent}" ${INK}/>`;
       front = `<path d="M86,92 Q100,86 114,92 L112,150 Q100,156 88,150Z" fill="${pal.light}" ${INK}/>
         <path d="M88,108 h24 M88,124 h24 M89,140 h22" stroke="${pal.dark}" stroke-width="3" opacity=".55" stroke-linecap="round"/>
         <path d="M100,86 v66" stroke="${pal.dark}" stroke-width="3.4" stroke-dasharray="5 4"/>`;
@@ -528,7 +532,7 @@
       front = `<path d="M74,92 L126,140 M126,92 L74,140" stroke="${pal.light}" stroke-width="7" opacity=".55"/>
         <rect x="75" y="138" width="50" height="12" rx="5" fill="${pal.accent}" ${INK}/>
         <circle cx="100" cy="144" r="5" fill="#fde047" ${INK}/>
-        <path d="M86,80 Q100,90 114,80 L112,92 Q100,100 88,92Z" fill="${pal.dark}" ${INK}/>`;
+        <path d="M86,84 Q100,93 114,84 L112,94 Q100,101 88,94Z" fill="${pal.dark}" ${INK}/>`;
     } else if (style === 'armor') {
       front = `<path d="M78,92 Q100,84 122,92 L120,118 Q100,126 80,118Z" fill="${pal.light}" ${INK}/>
         <path d="M100,88 v62 M80,126 h40" stroke="${pal.dark}" stroke-width="3.4" stroke-linecap="round"/>
@@ -539,14 +543,14 @@
         <path d="M60,88 Q70,80 80,88 M120,88 Q130,80 140,88" fill="none" stroke="${pal.light}" stroke-width="3.4" stroke-linecap="round"/>`;
       sleeveKind = 'short';
     } else if (style === 'robe') {
-      front = `<path d="M84,80 L100,116 L116,80 L108,74 L100,92 L92,74Z" fill="${pal.accent}" ${INK}/>
+      front = `<path d="M84,84 L100,116 L116,84 L108,79 L100,94 L92,79Z" fill="${pal.accent}" ${INK}/>
         <path d="M78,92 L96,150 M122,92 L104,150" stroke="${pal.accent}" stroke-width="3.6" stroke-linecap="round"/>
         <rect x="75" y="140" width="50" height="11" rx="4" fill="${pal.dark}" ${INK}/>
         <rect x="92" y="141" width="16" height="9" rx="2" fill="${pal.accent}" ${INK}/>
         ${emblem('dragon', pal, 100, 122)}`;
     } else if (style === 'blouse') {
       sleeveKind = 'puff';
-      front = `<path d="M84,82 Q100,94 116,82 L112,74 Q100,82 88,74Z" fill="#fff" ${INK}/>
+      front = `<path d="M84,86 Q100,97 116,86 L112,80 Q100,88 88,80Z" fill="#fff" ${INK}/>
         ${[[84, 108], [116, 104], [92, 132], [112, 134], [100, 118]].map(([x, y]) =>
           `<circle cx="${x}" cy="${y}" r="3" fill="${pal.accent}"/><circle cx="${x + 5}" cy="${y + 4}" r="2.2" fill="#4ade80"/>`).join('')}
         ${emblem('flower', pal, 100, 122)}`;
