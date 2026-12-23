@@ -1341,7 +1341,7 @@ rt, rt.zy-rt {
 .ninja-stage {
   background: #1b2230; border-radius: var(--radius);
   border: var(--border); box-shadow: var(--shadow);
-  padding: 6px; margin: 0 auto 10px; max-width: 620px;
+  padding: 6px; margin: 0 auto 16px; max-width: 620px;
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .ninja-canvas {
@@ -3535,7 +3535,7 @@ rt, rt.zy-rt {
 .island-carousel-wrap {
   position: relative;
   max-width: 780px;
-  height: calc(min(72vw, 380px) + 118px);
+  height: calc(min(72vw, 380px) + 178px);
   margin: 0 auto 10px;
   overflow: hidden;
   touch-action: pan-y; /* 垂直捲動放行、水平滑動攔截換島 */
@@ -3557,7 +3557,7 @@ rt, rt.zy-rt {
 .island-slide-art { display: block; width: 100%; height: auto; pointer-events: none; }
 .island-slide:focus-visible .island-slide-art { filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.95)); }
 .island-slide-label {
-  margin-top: -6px;
+  margin-top: 2px;
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -3566,13 +3566,13 @@ rt, rt.zy-rt {
   pointer-events: none;
 }
 .island-slide.is-center .island-slide-label { opacity: 1; visibility: visible; transform: none; }
-.island-slide-stars { font-size: 1.35rem; line-height: 1; letter-spacing: 6px; }
+.island-slide-stars { font-size: 1.35rem; line-height: 1.15; letter-spacing: 8px; margin-bottom: 10px; }
 .carousel-star { color: rgba(15, 23, 42, 0.28); }
 .carousel-star.on { color: #facc15; text-shadow: 0 1px 0 #1b2230; }
 .island-slide-name {
   display: inline-block;
-  margin-top: 2px;
-  padding: 3px 20px;
+  margin-top: 0;
+  padding: 6px 24px;
   border: 4px solid #1b2230;
   border-radius: 999px;
   background: rgba(13, 25, 48, 0.92);
@@ -3581,11 +3581,11 @@ rt, rt.zy-rt {
   font-weight: 900;
   line-height: 1.25;
 }
-.island-slide-sub { margin-top: 3px; font-size: 1rem; font-weight: 800; color: #fde68a; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
-.island-slide-enter { margin-top: 1px; font-size: 0.9rem; font-weight: 800; color: #e2e8f0; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
+.island-slide-sub { margin-top: 12px; line-height: 1.35; font-size: 1rem; font-weight: 800; color: #fde68a; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
+.island-slide-enter { margin-top: 9px; line-height: 1.35; font-size: 0.9rem; font-weight: 800; color: #e2e8f0; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
 .carousel-arrow {
   position: absolute;
-  top: 38%;
+  top: 34%;
   z-index: 20;
   width: 48px;
   height: 48px;
@@ -3606,11 +3606,12 @@ rt, rt.zy-rt {
   left: 0; right: 0; bottom: 0;
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 16px;
+  padding: 6px 0 2px;
   z-index: 20;
 }
 .carousel-dot {
-  width: 14px; height: 14px;
+  width: 15px; height: 15px;
   padding: 0;
   border-radius: 50%;
   border: 2.5px solid #1b2230;
@@ -3638,6 +3639,32 @@ rt, rt.zy-rt {
   75% { transform: translate(calc(var(--wander-dist, 36px) * 0.75), -3px); }
   100% { transform: translate(var(--wander-dist, 36px), 0); }
 }
+/* 島嶼圖案微動畫（v183 細節升級）；非中間島暫停省效能 */
+.isl-anim { transform-box: fill-box; transform-origin: center; }
+.island-slide:not(.is-center) .isl-anim,
+.island-slide:not(.is-center) .map-smoke { animation-play-state: paused; }
+.isl-float { animation: islFloat 3.6s ease-in-out infinite alternate; }
+@keyframes islFloat { from { transform: translateY(3px); } to { transform: translateY(-6px); } }
+.isl-sway { animation: islSway 3.8s ease-in-out infinite alternate; }
+@keyframes islSway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+.isl-twinkle { animation: islTwinkle 1.9s ease-in-out infinite alternate; }
+@keyframes islTwinkle { from { opacity: 0.35; transform: scale(0.78); } to { opacity: 1; transform: scale(1.14); } }
+.isl-flicker { animation: islFlicker 2.3s ease-in-out infinite alternate; }
+@keyframes islFlicker { from { opacity: 0.72; } to { opacity: 1; } }
+.isl-lava-flow { stroke-dasharray: 11 13; animation: islFlow 1.15s linear infinite; }
+.isl-route { stroke-dasharray: 3 13; animation: islFlow 0.9s linear infinite; }
+@keyframes islFlow { to { stroke-dashoffset: -24; } }
+.isl-spin { animation: islSpin 14s linear infinite; }
+@keyframes islSpin { to { transform: rotate(360deg); } }
+.isl-leaf { animation: islLeaf 4.6s ease-in-out infinite alternate; }
+@keyframes islLeaf {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 0.95; }
+  to { transform: translate(-13px, 26px) rotate(52deg); opacity: 0.55; }
+}
+.isl-drift { animation: islDrift 6.5s ease-in-out infinite alternate; }
+@keyframes islDrift { from { transform: translateX(-5px); } to { transform: translateX(7px); } }
+.isl-flag-wave { transform-origin: 0% 50%; animation: islFlagWave 1.7s ease-in-out infinite alternate; }
+@keyframes islFlagWave { from { transform: skewY(-3deg) scaleX(0.96); } to { transform: skewY(3deg) scaleX(1.04); } }
 .map-flag {
   pointer-events: none;
   transform-box: fill-box;
@@ -3662,7 +3689,7 @@ rt, rt.zy-rt {
 }
 .island-progress-txt { font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  .map-smoke, .map-wanderer, .map-flag { animation: none; }
+  .map-smoke, .map-wanderer, .map-flag, .isl-anim { animation: none; }
   .island-slide, .island-slide-label { transition: none; }
 }
 

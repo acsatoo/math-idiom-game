@@ -1584,8 +1584,13 @@
 
   /* ---------- 🎠 五島輪播選島（carousel，純 SVG 自繪島圖案，無背景） ---------- */
   function mapSand(cx, cy, ground) {
-    return `<ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" fill="#fde68a" stroke="#1b2230" stroke-width="3.5"/>
-      <ellipse cx="${cx}" cy="${cy - 7}" rx="92" ry="22" fill="${ground}" stroke="#1b2230" stroke-width="3"/>`;
+    const speckles = [[-88, 8], [-58, 16], [-24, 20], [18, 18], [54, 14], [86, 6], [-40, 6], [38, 4]]
+      .map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="2.4" fill="rgba(146,64,14,0.35)"/>`).join('');
+    return `<ellipse cx="${cx}" cy="${cy + 16}" rx="104" ry="20" fill="rgba(2,6,23,0.38)"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="114" ry="31" fill="#fde68a" stroke="#1b2230" stroke-width="3.5"/>
+      <path d="M${cx - 104},${cy - 8} Q${cx},${cy - 34} ${cx + 104},${cy - 8} Q${cx},${cy + 12} ${cx - 104},${cy - 8} Z" fill="rgba(255,255,255,0.35)"/>
+      <ellipse cx="${cx}" cy="${cy - 7}" rx="93" ry="22" fill="${ground}" stroke="#1b2230" stroke-width="3"/>
+      <ellipse cx="${cx - 30}" cy="${cy - 13}" rx="52" ry="10" fill="rgba(255,255,255,0.20)"/>${speckles}`;
   }
 
   // 島上隨機閒晃的方塊小人（裝飾，pointer-events none）
@@ -1596,93 +1601,284 @@
 
   function islandArt(id, cx, cy) {
     const ink = 'stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"';
+    const sparkle = (x, y, r, c, delay) =>
+      `<path class="isl-anim isl-twinkle" style="animation-delay:${delay}s" d="M${x},${y - r} L${x + r * 0.28},${y - r * 0.28} L${x + r},${y} L${x + r * 0.28},${y + r * 0.28} L${x},${y + r} L${x - r * 0.28},${y + r * 0.28} L${x - r},${y} L${x - r * 0.28},${y - r * 0.28} Z" fill="${c}"/>`;
     if (id === 'math') {
-      return `${mapSand(cx, cy, '#78716c')}
-        <circle class="map-smoke" cx="${cx - 8}" cy="${cy - 138}" r="13" fill="#e2e8f0" opacity="0.9"/>
-        <circle class="map-smoke" style="animation-delay:-1.4s" cx="${cx + 12}" cy="${cy - 158}" r="17" fill="#cbd5e1" opacity="0.85"/>
-        <circle class="map-smoke" style="animation-delay:-2.8s" cx="${cx - 2}" cy="${cy - 182}" r="21" fill="#e2e8f0" opacity="0.75"/>
-        <polygon points="${cx - 80},${cy - 6} ${cx - 31},${cy - 108} ${cx + 31},${cy - 108} ${cx + 80},${cy - 6}" fill="#7c2d12" ${ink}/>
-        <polygon points="${cx},${cy - 108} ${cx + 31},${cy - 108} ${cx + 80},${cy - 6} ${cx + 22},${cy - 6}" fill="#9a3412"/>
-        <ellipse cx="${cx}" cy="${cy - 108}" rx="33" ry="11" fill="#fb923c" ${ink}/>
-        <ellipse cx="${cx}" cy="${cy - 108}" rx="19" ry="6" fill="#facc15"/>
-        <path d="M${cx - 4},${cy - 100} L${cx - 12},${cy - 62} L${cx - 2},${cy - 34} L${cx - 10},${cy - 10}" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
-        <path d="M${cx + 22},${cy - 98} L${cx + 34},${cy - 64} L${cx + 28},${cy - 38}" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
-        <rect x="${cx - 84}" y="${cy - 34}" width="17" height="17" fill="#57534e" ${ink} transform="rotate(-12 ${cx - 76} ${cy - 26})"/>
-        <rect x="${cx + 66}" y="${cy - 28}" width="15" height="15" fill="#44403c" ${ink} transform="rotate(14 ${cx + 74} ${cy - 20})"/>
-        <text x="${cx - 102}" y="${cy - 72}" font-size="24" font-weight="900" fill="#fde68a">+</text>
-        <text x="${cx + 84}" y="${cy - 84}" font-size="22" font-weight="900" fill="#fde68a">×</text>
+      const embers = [[-58, -52], [-38, -88], [44, -76], [62, -44], [18, -128], [-70, -24]]
+        .map(([dx, dy], i) => `<circle class="isl-anim isl-twinkle" style="animation-delay:${-i * 0.37}s" cx="${cx + dx}" cy="${cy + dy}" r="${2.6 + (i % 3)}" fill="${i % 2 ? '#fbbf24' : '#fb7185'}"/>`).join('');
+      const badge = (x, y, t, c, delay) => `<g class="isl-anim isl-float" style="animation-delay:${delay}s">
+          <rect x="${cx + x - 15}" y="${cy + y - 15}" width="30" height="30" rx="8" fill="${c}" ${ink} transform="rotate(-8 ${cx + x} ${cy + y})"/>
+          <text x="${cx + x}" y="${cy + y + 8}" font-size="21" font-weight="900" fill="#fff" text-anchor="middle">${t}</text></g>`;
+      return `<defs>
+          <linearGradient id="islMathRock" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a16207"/><stop offset="0.35" stop-color="#7c2d12"/>
+            <stop offset="0.72" stop-color="#431407"/><stop offset="1" stop-color="#292524"/>
+          </linearGradient>
+          <radialGradient id="islMathGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fef08a" stop-opacity="0.95"/>
+            <stop offset="0.45" stop-color="#f97316" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="islMathLava" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fef9c3"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#ea580c"/>
+          </linearGradient>
+        </defs>
+        ${mapSand(cx, cy, '#57534e')}
+        <ellipse class="isl-anim isl-flicker" cx="${cx}" cy="${cy - 112}" rx="72" ry="42" fill="url(#islMathGlow)"/>
+        <circle class="map-smoke isl-anim" cx="${cx - 16}" cy="${cy - 140}" r="12" fill="#e2e8f0" opacity="0.9"/>
+        <circle class="map-smoke isl-anim" style="animation-delay:-1.1s" cx="${cx + 8}" cy="${cy - 156}" r="16" fill="#cbd5e1" opacity="0.85"/>
+        <circle class="map-smoke isl-anim" style="animation-delay:-2.2s" cx="${cx - 8}" cy="${cy - 178}" r="20" fill="#e2e8f0" opacity="0.72"/>
+        <circle class="map-smoke isl-anim" style="animation-delay:-3.1s" cx="${cx + 22}" cy="${cy - 196}" r="14" fill="#f1f5f9" opacity="0.6"/>
+        <polygon points="${cx - 88},${cy - 4} ${cx - 34},${cy - 112} ${cx + 34},${cy - 112} ${cx + 88},${cy - 4}" fill="url(#islMathRock)" ${ink}/>
+        <polygon points="${cx - 34},${cy - 112} ${cx - 4},${cy - 112} ${cx - 26},${cy - 4} ${cx - 88},${cy - 4}" fill="rgba(255,255,255,0.13)"/>
+        <polygon points="${cx + 10},${cy - 112} ${cx + 34},${cy - 112} ${cx + 88},${cy - 4} ${cx + 34},${cy - 4}" fill="rgba(0,0,0,0.28)"/>
+        <path d="M${cx - 58},${cy - 42} L${cx - 42},${cy - 70} L${cx - 50},${cy - 92} M${cx + 52},${cy - 34} L${cx + 42},${cy - 62} L${cx + 54},${cy - 86} M${cx - 70},${cy - 18} L${cx - 52},${cy - 30}" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M${cx - 64},${cy - 58} L${cx - 48},${cy - 84} M${cx + 62},${cy - 52} L${cx + 50},${cy - 78}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="${cx}" cy="${cy - 112}" rx="36" ry="12" fill="#7c2d12" ${ink}/>
+        <ellipse class="isl-anim isl-flicker" cx="${cx}" cy="${cy - 112}" rx="27" ry="8.5" fill="url(#islMathLava)"/>
+        <ellipse cx="${cx - 8}" cy="${cy - 114}" rx="10" ry="3" fill="#fff7cc"/>
+        <path d="M${cx - 6},${cy - 104} L${cx - 16},${cy - 68} L${cx - 4},${cy - 38} L${cx - 14},${cy - 8}" fill="none" stroke="#f97316" stroke-width="15" stroke-linecap="round" opacity="0.5"/>
+        <path class="isl-anim isl-lava-flow" d="M${cx - 6},${cy - 104} L${cx - 16},${cy - 68} L${cx - 4},${cy - 38} L${cx - 14},${cy - 8}" fill="none" stroke="url(#islMathLava)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M${cx + 24},${cy - 102} L${cx + 38},${cy - 70} L${cx + 30},${cy - 40} L${cx + 42},${cy - 12}" fill="none" stroke="#f97316" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+        <path class="isl-anim isl-lava-flow" style="animation-delay:-0.7s" d="M${cx + 24},${cy - 102} L${cx + 38},${cy - 70} L${cx + 30},${cy - 40} L${cx + 42},${cy - 12}" fill="none" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+        <path class="isl-anim isl-lava-flow" style="animation-delay:-1.3s" d="M${cx - 30},${cy - 100} L${cx - 44},${cy - 72} L${cx - 38},${cy - 46}" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <ellipse class="isl-anim isl-flicker" cx="${cx + 4}" cy="${cy - 6}" rx="46" ry="10" fill="url(#islMathLava)" opacity="0.9"/>
+        <polygon points="${cx - 96},${cy - 8} ${cx - 82},${cy - 34} ${cx - 64},${cy - 26} ${cx - 68},${cy - 6}" fill="#44403c" ${ink}/>
+        <polygon points="${cx + 66},${cy - 6} ${cx + 76},${cy - 30} ${cx + 94},${cy - 20} ${cx + 92},${cy - 4}" fill="#292524" ${ink}/>
+        <polygon points="${cx - 78},${cy - 30} ${cx - 72},${cy - 48} ${cx - 64},${cy - 30}" fill="#fbbf24" ${ink}/>
+        <polygon points="${cx + 78},${cy - 26} ${cx + 85},${cy - 42} ${cx + 90},${cy - 24}" fill="#fb7185" ${ink}/>
+        ${embers}
+        ${badge(-104, -84, '+', '#dc2626', '0')}
+        ${badge(102, -96, '×', '#7c3aed', '-1.2')}
+        ${badge(96, -38, '÷', '#0284c7', '-2.1')}
+        ${sparkle(cx - 92, cy - 132, 9, '#fde68a', '-0.4')}
         ${mapWanderer(cx, cy, { shirt: '#dc2626', pants: '#1e3a8a', hair: '#111827' })}`;
     }
     if (id === 'idiom') {
-      const bamboo = (x, h, c) => {
+      const leaf = (x, y, len, rot, c, delay) =>
+        `<g transform="translate(${cx + x} ${cy + y}) rotate(${rot})"><path class="isl-anim isl-sway" style="animation-delay:${delay}s" d="M0,0 Q${len * 0.55},${-len * 0.28} ${len},0 Q${len * 0.55},${len * 0.16} 0,0 Z" fill="${c}" stroke="#14532d" stroke-width="2"/></g>`;
+      const bamboo = (x, h, w, fill, front) => {
         let seg = '';
-        for (let yy = cy - h + 24; yy < cy - 14; yy += 26) seg += `<line x1="${x}" y1="${yy}" x2="${x + 16}" y2="${yy}" stroke="#1b2230" stroke-width="2.6"/>`;
-        return `<rect x="${x}" y="${cy - h}" width="16" height="${h - 4}" fill="${c}" ${ink}/>${seg}`;
+        for (let yy = cy - h + 26; yy < cy - 16; yy += 27)
+          seg += `<path d="M${x},${yy} Q${x + w / 2},${yy + 4} ${x + w},${yy}" fill="none" stroke="rgba(20,83,45,0.75)" stroke-width="3"/>`;
+        return `<rect x="${x}" y="${cy - h}" width="${w}" height="${h - 2}" rx="${w / 2}" fill="${fill}" ${front ? ink : 'stroke="#14532d" stroke-width="2.5"'}/>
+          <rect x="${x + 3}" y="${cy - h + 6}" width="${Math.max(3, w * 0.28)}" height="${h - 18}" rx="3" fill="rgba(255,255,255,0.35)"/>${seg}`;
       };
-      return `${mapSand(cx, cy, '#4ade80')}
-        ${bamboo(cx - 72, 118, '#4ade80')}
-        ${bamboo(cx - 42, 148, '#22c55e')}
-        ${bamboo(cx - 10, 108, '#4ade80')}
-        ${bamboo(cx + 22, 132, '#16a34a')}
-        <ellipse cx="${cx - 84}" cy="${cy - 104}" rx="24" ry="8" fill="#86efac" ${ink} transform="rotate(-26 ${cx - 84} ${cy - 104})"/>
-        <ellipse cx="${cx + 52}" cy="${cy - 122}" rx="24" ry="8" fill="#86efac" ${ink} transform="rotate(24 ${cx + 52} ${cy - 122})"/>
-        <ellipse cx="${cx - 20}" cy="${cy - 152}" rx="22" ry="8" fill="#bbf7d0" ${ink} transform="rotate(-14 ${cx - 20} ${cy - 152})"/>
-        <rect x="${cx + 52}" y="${cy - 52}" width="46" height="38" fill="#fef9c3" ${ink}/>
-        <rect x="${cx + 52}" y="${cy - 52}" width="12" height="38" fill="#16a34a" ${ink}/>
-        <text x="${cx + 70}" y="${cy - 24}" font-size="24" font-weight="900" fill="#166534">語</text>
+      const lantern = (x, y, c, delay) => `<g class="isl-anim isl-sway" style="animation-delay:${delay}s">
+          <line x1="${cx + x}" y1="${cy + y - 34}" x2="${cx + x}" y2="${cy + y - 14}" stroke="#92400e" stroke-width="3"/>
+          <ellipse class="isl-anim isl-flicker" cx="${cx + x}" cy="${cy + y}" rx="17" ry="15" fill="${c}" ${ink}/>
+          <path d="M${cx + x - 10},${cy + y - 11} Q${cx + x},${cy + y} ${cx + x - 10},${cy + y + 11} M${cx + x + 10},${cy + y - 11} Q${cx + x},${cy + y} ${cx + x + 10},${cy + y + 11}" fill="none" stroke="rgba(127,29,29,0.55)" stroke-width="2.2"/>
+          <rect x="${cx + x - 7}" y="${cy + y - 18}" width="14" height="6" fill="#facc15" ${ink}/>
+          <path d="M${cx + x},${cy + y + 15} v12 M${cx + x - 5},${cy + y + 27} h10" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g>`;
+      const falling = [[-66, -96], [8, -132], [58, -78], [-18, -64]]
+        .map(([dx, dy], i) => `<ellipse class="isl-anim isl-leaf" style="animation-delay:${-i * 1.15}s" cx="${cx + dx}" cy="${cy + dy}" rx="8" ry="3.6" fill="${i % 2 ? '#fbbf24' : '#86efac'}" stroke="#166534" stroke-width="1.6"/>`).join('');
+      return `<defs>
+          <linearGradient id="islBamboo" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#16a34a"/><stop offset="0.38" stop-color="#86efac"/>
+            <stop offset="0.62" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/>
+          </linearGradient>
+          <radialGradient id="islLanternGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fef08a" stop-opacity="0.8"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        ${mapSand(cx, cy, '#22c55e')}
+        ${bamboo(cx - 96, 132, 11, '#15803d', false)}
+        ${bamboo(cx + 78, 142, 11, '#166534', false)}
+        ${bamboo(cx - 58, 164, 12, '#16a34a', false)}
+        ${bamboo(cx + 44, 156, 12, '#15803d', false)}
+        ${bamboo(cx - 78, 126, 17, 'url(#islBamboo)', true)}
+        ${bamboo(cx - 44, 158, 18, 'url(#islBamboo)', true)}
+        ${bamboo(cx - 8, 116, 16, 'url(#islBamboo)', true)}
+        ${bamboo(cx + 24, 142, 17, 'url(#islBamboo)', true)}
+        ${leaf(-70, -122, 52, -24, '#4ade80', '0')}
+        ${leaf(-36, -154, 58, -12, '#86efac', '-0.8')}
+        ${leaf(2, -112, 48, 18, '#4ade80', '-1.6')}
+        ${leaf(34, -140, 56, 8, '#bbf7d0', '-2.2')}
+        ${leaf(-88, -84, 42, 155, '#22c55e', '-1.1')}
+        ${leaf(58, -96, 44, 28, '#86efac', '-0.5')}
+        <path d="M${cx - 108},${cy - 118} Q${cx - 40},${cy - 142} ${cx + 34},${cy - 126}" fill="none" stroke="#365314" stroke-width="5" stroke-linecap="round"/>
+        <ellipse class="isl-anim isl-flicker" cx="${cx - 84}" cy="${cy - 82}" rx="34" ry="30" fill="url(#islLanternGlow)"/>
+        <ellipse class="isl-anim isl-flicker" style="animation-delay:-0.9s" cx="${cx + 76}" cy="${cy - 104}" rx="32" ry="28" fill="url(#islLanternGlow)"/>
+        ${lantern(-84, -82, '#f97316', '0')}
+        ${lantern(76, -104, '#ef4444', '-1.4')}
+        <g transform="rotate(-5 ${cx + 62} ${cy - 34})">
+          <rect x="${cx + 34}" y="${cy - 58}" width="58" height="48" rx="5" fill="#fff7d6" ${ink}/>
+          <rect x="${cx + 34}" y="${cy - 58}" width="13" height="48" fill="#b45309" ${ink}/>
+          <line x1="${cx + 54}" y1="${cy - 46}" x2="${cx + 84}" y2="${cy - 46}" stroke="#d6b25e" stroke-width="3" stroke-linecap="round"/>
+          <line x1="${cx + 54}" y1="${cy - 22}" x2="${cx + 84}" y2="${cy - 22}" stroke="#d6b25e" stroke-width="3" stroke-linecap="round"/>
+          <text x="${cx + 69}" y="${cy - 27}" font-size="25" font-weight="900" fill="#166534" text-anchor="middle">語</text>
+          <circle cx="${cx + 40}" cy="${cy - 62}" r="6" fill="#92400e" ${ink}/>
+          <circle cx="${cx + 40}" cy="${cy - 6}" r="6" fill="#92400e" ${ink}/>
+        </g>
+        <path d="M${cx - 92},${cy - 6} q6,-14 12,0 M${cx - 70},${cy - 4} q6,-16 12,0 M${cx + 96},${cy - 6} q6,-14 12,0" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="${cx - 34}" cy="${cy - 4}" rx="17" ry="6" fill="#d6d3d1" ${ink}/>
+        <ellipse cx="${cx + 8}" cy="${cy + 2}" rx="20" ry="7" fill="#e7e5e4" ${ink}/>
+        ${falling}
+        ${sparkle(cx + 104, cy - 150, 8, '#fef08a', '-0.7')}
         ${mapWanderer(cx, cy, { shirt: '#16a34a', pants: '#365314', hair: '#111827' })}`;
     }
     if (id === 'en') {
-      return `<ellipse cx="${cx}" cy="${cy + 26}" rx="86" ry="14" fill="rgba(2,20,40,0.35)"/>
-        <rect x="${cx - 34}" y="${cy - 118}" width="68" height="104" fill="#38bdf8" ${ink}/>
-        <rect x="${cx - 72}" y="${cy - 84}" width="36" height="70" fill="#7dd3fc" ${ink}/>
-        <rect x="${cx + 38}" y="${cy - 84}" width="36" height="70" fill="#7dd3fc" ${ink}/>
-        <polygon points="${cx - 78},${cy - 82} ${cx - 54},${cy - 116} ${cx - 30},${cy - 82}" fill="#f59e0b" ${ink}/>
-        <polygon points="${cx + 32},${cy - 82} ${cx + 56},${cy - 116} ${cx + 80},${cy - 82}" fill="#f59e0b" ${ink}/>
-        <rect x="${cx - 38}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
-        <rect x="${cx - 8}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
-        <rect x="${cx + 22}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
-        <rect x="${cx - 2}" y="${cy - 162}" width="5" height="32" fill="#92400e"/>
-        <polygon points="${cx + 3},${cy - 162} ${cx + 30},${cy - 154} ${cx + 3},${cy - 146}" fill="#f43f5e" ${ink}/>
-        <path d="M${cx - 13},${cy - 14} L${cx - 13},${cy - 44} Q${cx},${cy - 58} ${cx + 13},${cy - 44} L${cx + 13},${cy - 14} Z" fill="#1e3a8a" ${ink}/>
-        <rect x="${cx - 24}" y="${cy - 104}" width="14" height="18" fill="#fef9c3" ${ink}/>
-        <rect x="${cx + 12}" y="${cy - 104}" width="14" height="18" fill="#fef9c3" ${ink}/>
-        <rect x="${cx - 104}" y="${cy - 62}" width="38" height="38" fill="#f59e0b" ${ink}/>
-        <text x="${cx - 95}" y="${cy - 33}" font-size="27" font-weight="900" fill="#fff">A</text>
-        <ellipse cx="${cx - 58}" cy="${cy - 6}" rx="52" ry="22" fill="#f8fafc" ${ink}/>
-        <ellipse cx="${cx + 6}" cy="${cy + 2}" rx="62" ry="24" fill="#ffffff" ${ink}/>
-        <ellipse cx="${cx + 66}" cy="${cy - 6}" rx="48" ry="20" fill="#f1f5f9" ${ink}/>
-        <rect x="${cx + 88}" y="${cy - 108}" width="11" height="11" fill="#fde047" ${ink} transform="rotate(20 ${cx + 94} ${cy - 102})"/>
+      const bricks = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++)
+        bricks.push(`<line x1="${cx - 30 + c * 22 + (r % 2) * 8}" y1="${cy - 96 + r * 20}" x2="${cx - 14 + c * 22 + (r % 2) * 8}" y2="${cy - 96 + r * 20}" stroke="rgba(3,105,161,0.4)" stroke-width="2.4" stroke-linecap="round"/>`);
+      const block = (x, y, t, c, rot, delay) => `<g class="isl-anim isl-float" style="animation-delay:${delay}s">
+          <rect x="${cx + x - 17}" y="${cy + y - 17}" width="34" height="34" rx="7" fill="${c}" ${ink} transform="rotate(${rot} ${cx + x} ${cy + y})"/>
+          <rect x="${cx + x - 12}" y="${cy + y - 12}" width="24" height="24" rx="4" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.4" transform="rotate(${rot} ${cx + x} ${cy + y})"/>
+          <text x="${cx + x}" y="${cy + y + 8}" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">${t}</text></g>`;
+      return `<defs>
+          <linearGradient id="islCastle" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#bae6fd"/><stop offset="0.45" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/>
+          </linearGradient>
+          <linearGradient id="islRoof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fde68a"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="islCloud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="${cx}" cy="${cy + 28}" rx="92" ry="15" fill="rgba(2,20,40,0.35)"/>
+        <path d="M${cx - 124},${cy - 20} A132,132 0 0 1 ${cx + 124},${cy - 20}" fill="none" stroke="#f43f5e" stroke-width="9" opacity="0.85"/>
+        <path d="M${cx - 114},${cy - 20} A122,122 0 0 1 ${cx + 114},${cy - 20}" fill="none" stroke="#f59e0b" stroke-width="9" opacity="0.85"/>
+        <path d="M${cx - 104},${cy - 20} A112,112 0 0 1 ${cx + 104},${cy - 20}" fill="none" stroke="#22c55e" stroke-width="9" opacity="0.8"/>
+        <path d="M${cx - 94},${cy - 20} A102,102 0 0 1 ${cx + 94},${cy - 20}" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0.8"/>
+        <g class="isl-anim isl-drift"><ellipse cx="${cx - 96}" cy="${cy - 150}" rx="34" ry="15" fill="url(#islCloud)" opacity="0.92"/><ellipse cx="${cx - 78}" cy="${cy - 160}" rx="24" ry="14" fill="#fff" opacity="0.95"/></g>
+        <g class="isl-anim isl-drift" style="animation-delay:-2.4s"><ellipse cx="${cx + 98}" cy="${cy - 132}" rx="30" ry="13" fill="url(#islCloud)" opacity="0.9"/><ellipse cx="${cx + 84}" cy="${cy - 141}" rx="20" ry="12" fill="#fff" opacity="0.95"/></g>
+        <rect x="${cx - 36}" y="${cy - 124}" width="72" height="112" fill="url(#islCastle)" ${ink}/>
+        <rect x="${cx - 76}" y="${cy - 88}" width="40" height="76" fill="url(#islCastle)" ${ink}/>
+        <rect x="${cx + 38}" y="${cy - 88}" width="40" height="76" fill="url(#islCastle)" ${ink}/>
+        ${bricks.join('')}
+        <polygon points="${cx - 84},${cy - 84} ${cx - 56},${cy - 126} ${cx - 28},${cy - 84}" fill="url(#islRoof)" ${ink}/>
+        <polygon points="${cx + 30},${cy - 84} ${cx + 58},${cy - 126} ${cx + 86},${cy - 84}" fill="url(#islRoof)" ${ink}/>
+        <path d="M${cx - 72},${cy - 96} h32 M${cx - 64},${cy - 108} h16 M${cx + 42},${cy - 96} h32 M${cx + 50},${cy - 108} h16" stroke="rgba(146,64,14,0.6)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="${cx - 42}" y="${cy - 140}" width="17" height="18" fill="#0284c7" ${ink}/>
+        <rect x="${cx - 9}" y="${cy - 140}" width="17" height="18" fill="#0284c7" ${ink}/>
+        <rect x="${cx + 24}" y="${cy - 140}" width="17" height="18" fill="#0284c7" ${ink}/>
+        <rect x="${cx - 3}" y="${cy - 174}" width="6" height="36" fill="#92400e" ${ink}/>
+        <path class="isl-anim isl-flag-wave" d="M${cx + 3},${cy - 174} Q${cx + 20},${cy - 180} ${cx + 36},${cy - 168} Q${cx + 20},${cy - 160} ${cx + 3},${cy - 156} Z" fill="#f43f5e" ${ink}/>
+        <circle cx="${cx}" cy="${cy - 108}" r="13" fill="#fef9c3" ${ink}/>
+        <path d="M${cx},${cy - 116} v8 l6,4" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M${cx - 14},${cy - 12} L${cx - 14},${cy - 46} Q${cx},${cy - 62} ${cx + 14},${cy - 46} L${cx + 14},${cy - 12} Z" fill="#1e3a8a" ${ink}/>
+        <path d="M${cx},${cy - 58} V${cy - 12}" stroke="#facc15" stroke-width="3"/>
+        <circle cx="${cx - 5}" cy="${cy - 30}" r="3" fill="#facc15"/><circle cx="${cx + 5}" cy="${cy - 30}" r="3" fill="#facc15"/>
+        <rect class="isl-anim isl-flicker" x="${cx - 66}" y="${cy - 72}" width="16" height="20" rx="7" fill="#fef08a" ${ink}/>
+        <rect class="isl-anim isl-flicker" style="animation-delay:-0.8s" x="${cx + 50}" y="${cy - 72}" width="16" height="20" rx="7" fill="#fef08a" ${ink}/>
+        <rect class="isl-anim isl-flicker" style="animation-delay:-1.5s" x="${cx - 27}" y="${cy - 88}" width="14" height="18" rx="6" fill="#fef9c3" ${ink}/>
+        <rect class="isl-anim isl-flicker" style="animation-delay:-0.4s" x="${cx + 15}" y="${cy - 88}" width="14" height="18" rx="6" fill="#fef9c3" ${ink}/>
+        ${block(-108, -58, 'A', '#f59e0b', -8, '0')}
+        ${block(108, -66, 'B', '#ec4899', 9, '-1.3')}
+        ${block(-108, -118, 'C', '#22c55e', -6, '-2.2')}
+        <path d="M${cx - 92},${cy - 178} q7,-8 14,0 q7,-8 14,0 M${cx + 62},${cy - 188} q6,-7 12,0 q6,-7 12,0" fill="none" stroke="#e0f2fe" stroke-width="3.4" stroke-linecap="round"/>
+        ${sparkle(cx - 58, cy - 168, 9, '#fef08a', '-0.3')}
+        ${sparkle(cx + 74, cy - 104, 7, '#fff', '-1.1')}
+        <ellipse cx="${cx - 62}" cy="${cy - 8}" rx="56" ry="23" fill="url(#islCloud)" ${ink}/>
+        <ellipse cx="${cx + 4}" cy="${cy + 1}" rx="66" ry="25" fill="url(#islCloud)" ${ink}/>
+        <ellipse cx="${cx + 68}" cy="${cy - 8}" rx="52" ry="21" fill="url(#islCloud)" ${ink}/>
+        <path d="M${cx - 88},${cy - 14} q22,-12 44,0 M${cx - 22},${cy - 6} q26,-13 52,0 M${cx + 42},${cy - 14} q20,-10 40,0" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="3.4" stroke-linecap="round"/>
         ${mapWanderer(cx, cy + 4, { shirt: '#0284c7', pants: '#312e81', hair: '#7c2d12' })}`;
     }
     if (id === 'brain') {
-      return `${mapSand(cx, cy, '#a78bfa')}
-        <rect x="${cx - 90}" y="${cy - 86}" width="180" height="86" rx="18" fill="#7c3aed" ${ink}/>
-        <path d="M${cx - 72},${cy - 66} H${cx - 18} V${cy - 38} H${cx + 34} V${cy - 66} H${cx + 72} M${cx - 72},${cy - 18} V${cy - 44} H${cx - 44} M${cx + 6},${cy - 18} V${cy - 52} H${cx + 58} V${cy - 18}" fill="none" stroke="#e9d5ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="${cx - 96}" y="${cy - 122}" width="42" height="42" fill="#c084fc" ${ink}/>
-        <polygon points="${cx - 96},${cy - 122} ${cx - 84},${cy - 136} ${cx - 42},${cy - 136} ${cx - 54},${cy - 122}" fill="#e9d5ff" ${ink}/>
-        <circle cx="${cx - 75}" cy="${cy - 101}" r="9" fill="#f8fafc" ${ink}/>
-        <rect x="${cx + 56}" y="${cy - 118}" width="38" height="38" fill="#fde047" ${ink}/>
-        <polygon points="${cx + 56},${cy - 118} ${cx + 67},${cy - 131} ${cx + 105},${cy - 131} ${cx + 94},${cy - 118}" fill="#fef9c3" ${ink}/>
-        <circle cx="${cx}" cy="${cy - 112}" r="24" fill="#38bdf8" ${ink}/>
-        <text x="${cx}" y="${cy - 100}" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">?</text>
+      const route = `M${cx - 72},${cy - 18} V${cy - 66} H${cx - 18} V${cy - 38} H${cx + 34} V${cy - 66} H${cx + 72}`;
+      const gear = (x, y, r, c, dur) => {
+        let teeth = '';
+        for (let i = 0; i < 8; i++)
+          teeth += `<rect x="-5" y="${-r - 7}" width="10" height="13" rx="3" fill="${c}" stroke="#1b2230" stroke-width="2.6" transform="rotate(${i * 45})"/>`;
+        return `<g transform="translate(${cx + x} ${cy + y})"><g class="isl-anim isl-spin" style="animation-duration:${dur}s">${teeth}<circle r="${r}" fill="${c}" ${ink}/><circle r="${r * 0.42}" fill="#ede9fe" ${ink}/></g></g>`;
+      };
+      const nodes = [[-72, -18], [-18, -66], [34, -38], [72, -66]]
+        .map(([dx, dy], i) => `<circle class="isl-anim isl-twinkle" style="animation-delay:${-i * 0.45}s" cx="${cx + dx}" cy="${cy + dy}" r="6" fill="#fde047" stroke="#1b2230" stroke-width="2.6"/>`).join('');
+      return `<defs>
+          <linearGradient id="islMaze" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/>
+          </linearGradient>
+          <radialGradient id="islBrainGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ddd6fe" stop-opacity="0.75"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        ${mapSand(cx, cy, '#8b5cf6')}
+        <ellipse class="isl-anim isl-flicker" cx="${cx}" cy="${cy - 70}" rx="112" ry="82" fill="url(#islBrainGlow)"/>
+        <polygon points="${cx - 92},${cy - 86} ${cx - 72},${cy - 106} ${cx + 104},${cy - 106} ${cx + 88},${cy - 86}" fill="#c4b5fd" ${ink}/>
+        <polygon points="${cx + 88},${cy - 86} ${cx + 104},${cy - 106} ${cx + 104},${cy - 18} ${cx + 88},${cy}" fill="#5b21b6" ${ink}/>
+        <rect x="${cx - 92}" y="${cy - 86}" width="180" height="88" rx="16" fill="url(#islMaze)" ${ink}/>
+        <path d="M${cx - 76},${cy - 72} h34 M${cx + 44},${cy - 72} h28 M${cx - 76},${cy - 28} h20" stroke="rgba(255,255,255,0.35)" stroke-width="4" stroke-linecap="round"/>
+        <path d="${route} M${cx - 72},${cy - 44} H${cx - 44} M${cx + 6},${cy - 18} V${cy - 52} H${cx + 58} V${cy - 18}" fill="none" stroke="rgba(46,16,101,0.65)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${route} M${cx - 72},${cy - 44} H${cx - 44} M${cx + 6},${cy - 18} V${cy - 52} H${cx + 58} V${cy - 18}" fill="none" stroke="#e9d5ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="isl-anim isl-route" d="${route}" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${nodes}
+        <path d="M${cx - 14},${cy} v-24 q14,-16 28,0 v24 Z" fill="#2e1065" ${ink}/>
+        <path d="M${cx - 7},${cy} v-18 q7,-9 14,0 v18" fill="none" stroke="#fde047" stroke-width="3"/>
+        ${gear(-102, -122, 17, '#c084fc', 14)}
+        ${gear(102, -96, 13, '#facc15', 10)}
+        <g class="isl-anim isl-float">
+          <circle cx="${cx}" cy="${cy - 142}" r="27" fill="#38bdf8" ${ink}/>
+          <circle cx="${cx - 9}" cy="${cy - 151}" r="8" fill="rgba(255,255,255,0.55)"/>
+          <text x="${cx}" y="${cy - 129}" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">?</text>
+          <polygon points="${cx - 8},${cy - 118} ${cx + 4},${cy - 118} ${cx - 4},${cy - 104}" fill="#38bdf8" ${ink}/>
+        </g>
+        <g class="isl-anim isl-float" style="animation-delay:-1.6s">
+          <path d="M${cx + 60},${cy - 148} h13 a8.5,8.5 0 1 1 17,0 h13 v11 a8.5,8.5 0 1 1 0,17 v7 h-43 Z" fill="#f472b6" ${ink} transform="rotate(8 ${cx + 82} ${cy - 131})"/>
+        </g>
+        <polygon points="${cx - 108},${cy - 34} ${cx - 96},${cy - 62} ${cx - 84},${cy - 34}" fill="#67e8f9" ${ink}/>
+        <polygon points="${cx + 92},${cy - 30} ${cx + 102},${cy - 52} ${cx + 112},${cy - 28}" fill="#f0abfc" ${ink}/>
+        ${sparkle(cx - 66, cy - 168, 9, '#e9d5ff', '-0.5')}
+        ${sparkle(cx + 52, cy - 178, 7, '#fde047', '-1.4')}
         ${mapWanderer(cx, cy, { shirt: '#7c3aed', pants: '#1e293b', hair: '#facc15' })}`;
     }
-    const house = (x, w, h, wall, roof) => `
-      <rect x="${x}" y="${cy - h}" width="${w}" height="${h - 4}" fill="${wall}" ${ink}/>
-      <polygon points="${x - 7},${cy - h + 4} ${x + w / 2},${cy - h - 30} ${x + w + 7},${cy - h + 4}" fill="${roof}" ${ink}/>
-      <rect x="${x + w / 2 - 8}" y="${cy - 30}" width="16" height="26" fill="#92400e" ${ink}/>
-      <rect x="${x + 7}" y="${cy - h + 16}" width="13" height="13" fill="#93c5fd" ${ink}/>
-      <rect x="${x + w - 20}" y="${cy - h + 16}" width="13" height="13" fill="#93c5fd" ${ink}/> `;
-    return `${mapSand(cx, cy, '#86efac')}
-      ${house(cx - 96, 56, 66, '#fef3c7', '#f43f5e')}
-      ${house(cx - 30, 64, 84, '#fce7f3', '#db2777')}
-      ${house(cx + 42, 52, 58, '#dbeafe', '#fb923c')}
-      <rect x="${cx + 92}" y="${cy - 44}" width="10" height="40" fill="#92400e" ${ink}/>
-      <rect x="${cx + 76}" y="${cy - 92}" width="44" height="52" fill="#22c55e" ${ink}/>
-      <rect x="${cx + 84}" y="${cy - 82}" width="9" height="9" fill="#f43f5e"/>
-      <rect x="${cx + 102}" y="${cy - 64}" width="9" height="9" fill="#facc15"/>
-      <rect x="${cx - 118}" y="${cy - 128}" width="20" height="20" fill="#fde047" ${ink} transform="rotate(15 ${cx - 108} ${cy - 118})"/>
+    const house = (x, w, h, wall, roof, chimney) => `
+      ${chimney ? `<rect x="${x + w - 18}" y="${cy - h - 24}" width="13" height="24" fill="#b45309" ${ink}/>
+        <circle class="map-smoke isl-anim" cx="${x + w - 11}" cy="${cy - h - 34}" r="7" fill="#f1f5f9" opacity="0.9"/>
+        <circle class="map-smoke isl-anim" style="animation-delay:-1.8s" cx="${x + w - 6}" cy="${cy - h - 48}" r="10" fill="#e2e8f0" opacity="0.75"/>` : ''}
+      <rect x="${x}" y="${cy - h}" width="${w}" height="${h - 2}" fill="${wall}" ${ink}/>
+      <rect x="${x}" y="${cy - h}" width="${w * 0.32}" height="${h - 2}" fill="rgba(255,255,255,0.28)"/>
+      <polygon points="${x - 8},${cy - h + 5} ${x + w / 2},${cy - h - 32} ${x + w + 8},${cy - h + 5}" fill="${roof}" ${ink}/>
+      <path d="M${x + 4},${cy - h - 4} L${x + w / 2},${cy - h - 24} L${x + w - 4},${cy - h - 4} M${x + 14},${cy - h + 2} L${x + w / 2},${cy - h - 15} L${x + w - 14},${cy - h + 2}" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="3" stroke-linecap="round"/>
+      <rect x="${x + w / 2 - 9}" y="${cy - 32}" width="18" height="30" rx="4" fill="#92400e" ${ink}/>
+      <circle cx="${x + w / 2 + 5}" cy="${cy - 17}" r="2.6" fill="#facc15"/>
+      <rect class="isl-anim isl-flicker" x="${x + 7}" y="${cy - h + 17}" width="14" height="15" rx="3" fill="#fef08a" ${ink}/>
+      <rect class="isl-anim isl-flicker" style="animation-delay:-1.1s" x="${x + w - 21}" y="${cy - h + 17}" width="14" height="15" rx="3" fill="#fef9c3" ${ink}/>
+      <path d="M${x + 14},${cy - h + 17} v15 M${x + w - 14},${cy - h + 17} v15" stroke="#92400e" stroke-width="2.2"/>`;
+    const tree = (x, s) => `<g transform="translate(${cx + x} ${cy}) scale(${s})">
+        <rect x="-5" y="-42" width="10" height="42" fill="#92400e" ${ink}/>
+        <circle cx="-17" cy="-52" r="19" fill="#16a34a" ${ink}/>
+        <circle cx="17" cy="-52" r="19" fill="#22c55e" ${ink}/>
+        <circle cx="0" cy="-72" r="23" fill="#4ade80" ${ink}/>
+        <circle cx="-9" cy="-66" r="4" fill="#f43f5e"/><circle cx="12" cy="-58" r="4" fill="#f43f5e"/>
+        <circle cx="2" cy="-82" r="4" fill="#fbbf24"/><circle cx="-20" cy="-46" r="3.4" fill="#fbbf24"/></g>`;
+    return `<defs>
+        <linearGradient id="islTownSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fde68a"/>
+        </linearGradient>
+        <radialGradient id="islLampGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      ${mapSand(cx, cy, '#4ade80')}
+      <g class="isl-anim isl-drift"><ellipse cx="${cx - 92}" cy="${cy - 158}" rx="32" ry="14" fill="#fff" opacity="0.92"/><ellipse cx="${cx - 76}" cy="${cy - 167}" rx="21" ry="12" fill="#fff" opacity="0.95"/></g>
+      <circle class="isl-anim isl-flicker" cx="${cx + 102}" cy="${cy - 158}" r="24" fill="url(#islTownSky)"/>
+      <circle cx="${cx + 102}" cy="${cy - 158}" r="15" fill="#facc15" ${ink}/>
+      ${house(cx - 104, 58, 68, '#fef3c7', '#f43f5e', true)}
+      ${house(cx - 34, 68, 90, '#fce7f3', '#db2777', true)}
+      ${house(cx + 42, 54, 60, '#dbeafe', '#fb923c', false)}
+      <g>
+        <path d="M${cx + 38},${cy - 44} h62 l-7,16 h-48 Z" fill="#0ea5e9" ${ink}/>
+        <path d="M${cx + 50},${cy - 44} l-4,16 M${cx + 68},${cy - 44} v16 M${cx + 86},${cy - 44} l4,16" stroke="#fff" stroke-width="5"/>
+        <rect x="${cx + 52}" y="${cy - 66}" width="38" height="20" rx="5" fill="#fff7d6" ${ink}/>
+        <text x="${cx + 71}" y="${cy - 51}" font-size="15" font-weight="900" fill="#b45309" text-anchor="middle">小店</text>
+      </g>
+      ${tree(-102, 0.85)}
+      ${tree(104, 0.75)}
+      <g>
+        <rect x="${cx - 60}" y="${cy - 58}" width="6" height="56" fill="#334155" ${ink}/>
+        <ellipse class="isl-anim isl-flicker" cx="${cx - 57}" cy="${cy - 68}" rx="24" ry="22" fill="url(#islLampGlow)"/>
+        <circle class="isl-anim isl-flicker" cx="${cx - 57}" cy="${cy - 68}" r="9" fill="#fef08a" ${ink}/>
+        <polygon points="${cx - 70},${cy - 74} ${cx - 57},${cy - 86} ${cx - 44},${cy - 74}" fill="#0f766e" ${ink}/>
+      </g>
+      <path d="M${cx - 108},${cy - 12} h34 M${cx + 74},${cy - 12} h34" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M${cx - 102},${cy - 20} v16 M${cx - 88},${cy - 20} v16 M${cx - 74},${cy - 20} v16 M${cx + 80},${cy - 20} v16 M${cx + 94},${cy - 20} v16 M${cx + 108},${cy - 20} v16" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+      <path d="M${cx - 26},${cy + 8} L${cx - 8},${cy - 14} H${cx + 24} L${cx + 42},${cy + 8} Z" fill="#e7e5e4" ${ink}/>
+      <path d="M${cx - 12},${cy} h34 M${cx - 4},${cy - 8} h24" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${cx - 92}" cy="${cy - 8}" r="5" fill="#f472b6"/><circle cx="${cx - 78}" cy="${cy - 4}" r="4" fill="#facc15"/>
+      <circle cx="${cx + 88}" cy="${cy - 6}" r="5" fill="#fb7185"/><circle cx="${cx + 100}" cy="${cy - 2}" r="4" fill="#fff"/>
+      ${sparkle(cx - 46, cy - 168, 8, '#fef08a', '-0.6')}
       ${mapWanderer(cx, cy, { shirt: '#db2777', pants: '#0f766e', hair: '#111827' })}
       ${mapWanderer(cx + 30, cy + 2, { shirt: '#f59e0b', pants: '#7c2d12', hair: '#111827' })}`;
   }
@@ -1759,10 +1955,10 @@
       slides.forEach(($slide, i) => {
         const off = wrapOffset(i - cur);
         const abs = Math.abs(off);
-        const scale = abs === 0 ? 1 : (abs === 1 ? 0.62 : 0.45);
+        const scale = abs === 0 ? 1 : (abs === 1 ? 0.43 : 0.32);
         $slide.style.transform =
-          `translateX(calc(-50% + ${off * 58}% + var(--drag, 0px))) scale(${scale})`;
-        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.45' : '0');
+          `translateX(calc(-50% + ${off * 80}% + var(--drag, 0px))) scale(${scale})`;
+        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.38' : '0');
         $slide.style.zIndex = String(10 - abs);
         $slide.style.pointerEvents = abs > 1 ? 'none' : 'auto';
         $slide.classList.toggle('is-center', off === 0);
