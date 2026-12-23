@@ -4893,3 +4893,45 @@ rt, rt.zy-rt {
   .player-slide.is-center .player-spotlight,
   .player-slide.is-center .player-spot-floor { animation: none; }
 }
+
+/* ---------- 🎠 v186 人物無背景填色＋頂部 BAR 重新設計 ---------- */
+.player-carousel-wrap { height: calc(min(68vw, 340px) + 128px); }
+.player-slide, .player-slide-stage, .player-slide-art { background: none; }
+.home-hero-stage {
+  border: 3px solid rgba(253,224,71,.85);
+  border-radius: 22px;
+  padding: 16px 22px 14px;
+  margin-bottom: 6px;
+  background:
+    radial-gradient(ellipse 46% 90% at 50% -20%, rgba(254,249,195,.28), transparent 62%),
+    radial-gradient(circle at 14% 20%, rgba(244,114,182,.20), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(56,189,248,.22), transparent 44%),
+    linear-gradient(180deg, #0a1024 0%, #141d3d 70%, #1b1440 100%);
+  box-shadow: 0 6px 0 #090d16, inset 0 -18px 28px rgba(0,0,0,.35);
+}
+.home-hero-stage::before, .home-hero-stage::after {
+  content: ""; position: absolute; top: -6px; width: 180px; height: 118%;
+  pointer-events: none; opacity: .5;
+  background: linear-gradient(180deg, rgba(254,249,195,.55), rgba(253,224,71,0) 78%);
+  clip-path: polygon(44% 0, 56% 0, 96% 100%, 4% 100%);
+}
+.home-hero-stage::before { left: 4%; transform: rotate(7deg); }
+.home-hero-stage::after { right: 4%; transform: rotate(-7deg); }
+.home-squad { align-items: flex-end; }
+.home-hero-ico { width: 84px; height: 84px; }
+.home-hero-ico.h1, .home-hero-ico.h2 { margin-right: -22px; }
+.home-center-banner { padding: 0 4px; }
+.home-vs-icon { font-size: 1.7rem; }
+.home-banner-title { font-size: 2.15rem; letter-spacing: .14em; margin: 2px 0 4px; }
+.home-banner-sub { color: #fde68a; letter-spacing: .08em; }
+.home-boss-wrap { width: 112px; height: 106px; }
+@media (max-width: 760px) {
+  .home-hero-stage { padding: 12px 12px 10px; }
+  .home-hero-ico { width: 62px; height: 62px; }
+  .home-hero-ico.h1, .home-hero-ico.h2 { margin-right: -16px; }
+  .home-boss-wrap { width: 84px; height: 80px; }
+  .home-banner-title { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-stage::before, .home-hero-stage::after { animation: none; }
+}

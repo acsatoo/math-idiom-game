@@ -9,9 +9,9 @@
   const $hubBtn = document.getElementById('btn-hub');
 
   const LEVELS = {
-    k:   { name: "I'm Ollie", player: 'Ollie', emoji: '🧒' },
-    g12: { name: "I'm 珊珊",  player: '珊珊',  emoji: '👧' },
-    g3:  { name: "I'm Vic",   player: 'Vic',   emoji: '🧑' }
+    k:   { name: "Ollie", player: 'Ollie', emoji: '🧒' },
+    g12: { name: "珊珊",  player: '珊珊',  emoji: '👧' },
+    g3:  { name: "Vic",   player: 'Vic',   emoji: '🧑' }
   };
 
   function currentPlayer() {
@@ -1446,7 +1446,7 @@
     const backdrop = el('div', { class: 'modal-backdrop' },
       el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
         el('div', { style: 'font-size:2.8rem' }, '🛡️'),
-        el('h3', { class: 'modal-title' }, "I'm administrator"),
+        el('h3', { class: 'modal-title' }, 'administrator'),
         el('div', { style: 'font-size:0.95rem;font-weight:700;color:#5b6980' }, '管理員專用後台，請輸入密碼進入（密碼由雲端驗證）'),
         $input,
         $err,
@@ -1469,12 +1469,11 @@
   // Ollie：卡通玩具 AK（橘色槍口標示玩具，兒童向）
   function ollieHomeSvg(uid) {
     return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><linearGradient id="ollieSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05240"/><stop offset="1" stop-color="#992b1e"/></linearGradient></defs>
-    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#fbbf24" opacity="0.16"/>
+    <defs><linearGradient id="ollieSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
     <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
-    <path d="M52,58 Q30,104 38,148 L58,148 Q50,108 62,68 Z" fill="#7c2d12" ${HOME_INK}/>
-    <rect x="52" y="108" width="22" height="34" rx="4" fill="#2b4570" ${HOME_INK}/>
-    <rect x="86" y="108" width="22" height="34" rx="4" fill="#2b4570" ${HOME_INK}/>
+    <path d="M52,58 Q30,104 38,148 L58,148 Q50,108 62,68 Z" fill="#831843" ${HOME_INK}/>
+    <rect x="52" y="108" width="22" height="34" rx="4" fill="#111827" ${HOME_INK}/>
+    <rect x="86" y="108" width="22" height="34" rx="4" fill="#111827" ${HOME_INK}/>
     <path d="M50,138 L76,138 L78,150 L48,150 Q47,142 50,138 Z" fill="#451a03" ${HOME_INK}/>
     <path d="M84,138 L110,138 Q113,142 112,150 L82,150 Z" fill="#451a03" ${HOME_INK}/>
     <rect x="46" y="58" width="68" height="52" rx="7" fill="url(#ollieSuit${uid})" ${HOME_INK}/>
@@ -1497,22 +1496,26 @@
     <ellipse cx="59" cy="53" rx="4.4" ry="2.2" fill="#f87171" opacity="0.45"/>
     <ellipse cx="101" cy="53" rx="4.4" ry="2.2" fill="#f87171" opacity="0.45"/>
     <path d="M73,54 Q80,58.5 87,53.5" fill="none" stroke="#a05a42" stroke-width="3" stroke-linecap="round"/>
-    <!-- 玩具 AK：斜背持槍，橘槍口＋瞄具＋彎彈匣 -->
-    <g transform="rotate(-16 84 92)">
-      <path d="M30,84 L52,80 L52,96 L34,100 Z" fill="#92400e" ${HOME_INK}/>
-      <rect x="50" y="78" width="62" height="17" rx="5" fill="#334155" ${HOME_INK}/>
-      <rect x="56" y="82" width="34" height="5" rx="2.5" fill="#64748b"/>
-      <rect x="110" y="82" width="30" height="8" rx="3" fill="#1e293b" ${HOME_INK}/>
-      <rect x="138" y="80" width="10" height="12" rx="3" fill="#f97316" ${HOME_INK}/>
-      <path d="M96,95 Q100,116 90,124 L80,118 Q88,106 86,95 Z" fill="#475569" ${HOME_INK}/>
-      <path d="M62,95 L72,95 L68,112 L58,108 Z" fill="#92400e" ${HOME_INK}/>
-      <rect x="66" y="66" width="24" height="10" rx="5" fill="#1e293b" ${HOME_INK}/>
-      <circle cx="90" cy="71" r="5" fill="#38bdf8" ${HOME_INK}/>
-      <path d="M104,78 L104,68 M98,68 h12" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <!-- 玩具 AK：放大版，輪廓明確（木托/護木/彎彈匣/準星/橘槍口） -->
+    <g transform="rotate(-13 80 94)">
+      <path d="M6,82 L34,76 L36,98 L12,104 Q4,96 6,82 Z" fill="#b45309" stroke="#1b2230" stroke-width="4.6" stroke-linejoin="round"/>
+      <rect x="32" y="74" width="58" height="22" rx="6" fill="#1f2937" stroke="#1b2230" stroke-width="4.6"/>
+      <rect x="38" y="79" width="40" height="6" rx="3" fill="#9ca3af"/>
+      <path d="M88,74 L118,74 L118,96 L88,96 Z" fill="#d97706" stroke="#1b2230" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M94,80 v10 M103,80 v10 M112,80 v10" stroke="#92400e" stroke-width="3.4" stroke-linecap="round"/>
+      <rect x="116" y="80" width="26" height="10" rx="3" fill="#111827" stroke="#1b2230" stroke-width="4"/>
+      <rect x="140" y="76" width="15" height="18" rx="4" fill="#f97316" stroke="#1b2230" stroke-width="4.6"/>
+      <path d="M74,96 Q82,126 66,136 L52,128 Q64,114 60,96 Z" fill="#374151" stroke="#1b2230" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M66,104 Q72,118 64,128 M62,100 Q68,112 60,122" fill="none" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+      <path d="M42,96 L56,96 L50,118 L36,112 Z" fill="#92400e" stroke="#1b2230" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M118,80 L118,64 M110,64 h16 M118,64 v-6" stroke="#111827" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <rect x="46" y="60" width="30" height="12" rx="6" fill="#111827" stroke="#1b2230" stroke-width="4"/>
+      <circle cx="78" cy="66" r="6" fill="#38bdf8" stroke="#1b2230" stroke-width="3.6"/>
+      <circle cx="52" cy="66" r="3.4" fill="#fde047"/>
     </g>
-    <path d="M48,62 Q34,84 52,98 L64,90 Q52,80 58,66 Z" fill="#c94433" ${HOME_INK}/>
+    <path d="M48,62 Q34,84 52,98 L64,90 Q52,80 58,66 Z" fill="#ec4899" ${HOME_INK}/>
     <circle cx="58" cy="96" r="8" fill="#f6d0b1" ${HOME_INK}/>
-    <path d="M112,62 Q126,78 112,92 L100,84 Q110,76 104,66 Z" fill="#c94433" ${HOME_INK}/>
+    <path d="M112,62 Q126,78 112,92 L100,84 Q110,76 104,66 Z" fill="#ec4899" ${HOME_INK}/>
     <circle cx="104" cy="88" r="8" fill="#f6d0b1" ${HOME_INK}/>
     ${homeSpark(24, 30, 9, '#fde047')}${homeSpark(140, 52, 8, '#fbbf24', 'hs2')}${homeSpark(132, 122, 7, '#fde047', 'hs3')}
     </svg>`;
@@ -1525,7 +1528,6 @@
       <linearGradient id="shanGown${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.5" stop-color="#f472b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
       <linearGradient id="shanGold${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
     </defs>
-    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#f9a8d4" opacity="0.18"/>
     <ellipse cx="80" cy="150" rx="58" ry="7" fill="#0f172a" opacity="0.3"/>
     <path d="M52,30 Q34,70 40,112 L58,112 Q52,72 60,42 Z" fill="#1c1e22" ${HOME_INK}/>
     <path d="M108,30 Q126,70 120,112 L102,112 Q108,72 100,42 Z" fill="#1c1e22" ${HOME_INK}/>
@@ -1571,58 +1573,71 @@
     </svg>`;
   }
 
-  // Vic：騎蛇板，動態扭轉姿勢＋速度線
+  // Vic：深藍 hoodie＋灰褲，騎黑橘蛇板（站姿與板面協調）
   function vicHomeSvg(uid) {
     return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><linearGradient id="vicBoard${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-    <ellipse class="hero-aura" cx="80" cy="80" rx="70" ry="72" fill="#38bdf8" opacity="0.16"/>
-    <ellipse cx="82" cy="150" rx="62" ry="7" fill="#0f172a" opacity="0.3"/>
-    <path d="M8,72 h34 M2,92 h40 M12,112 h30" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
-    <path d="M52,56 Q28,92 34,132 L54,132 Q48,96 62,66 Z" fill="#1d4ed8" ${HOME_INK}/>
-    <!-- 蛇板：前後板＋連桿＋輪 -->
-    <g transform="rotate(-4 82 140)">
-      <rect x="66" y="136" width="34" height="7" rx="3.5" fill="#334155" ${HOME_INK}/>
-      <path d="M18,132 Q16,142 30,144 L58,144 Q66,144 64,136 Q62,130 50,130 L30,130 Q20,130 18,132 Z" fill="url(#vicBoard${uid})" ${HOME_INK}/>
-      <path d="M100,130 L132,130 Q144,130 144,137 Q144,144 132,144 L104,144 Q96,144 97,137 Q98,131 100,130 Z" fill="url(#vicBoard${uid})" ${HOME_INK}/>
-      <path d="M28,136 h24 M108,136 h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>
-      <circle cx="34" cy="148" r="6" fill="#f43f5e" ${HOME_INK}/><circle cx="34" cy="148" r="2.2" fill="#fff"/>
-      <circle cx="128" cy="148" r="6" fill="#f43f5e" ${HOME_INK}/><circle cx="128" cy="148" r="2.2" fill="#fff"/>
+    <defs><linearGradient id="vicHoodie${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+    <ellipse cx="82" cy="151" rx="64" ry="7" fill="#0f172a" opacity="0.3"/>
+    <path d="M6,76 h30 M2,96 h36 M10,116 h26" stroke="#fb923c" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <!-- 蛇板：黑板面＋橘邊條＋橘輪，前後板扭轉角度 -->
+    <g>
+      <rect x="64" y="137" width="36" height="7" rx="3.5" fill="#111827" ${HOME_INK}/>
+      <path d="M64,140.5 h36" stroke="#f97316" stroke-width="3"/>
+      <g transform="rotate(-5 42 138)">
+        <path d="M16,132 Q14,143 30,145 L58,145 Q67,145 65,137 Q63,130 50,130 L30,130 Q18,130 16,132 Z" fill="#111827" ${HOME_INK}/>
+        <path d="M22,136 Q40,132 60,136" fill="none" stroke="#f97316" stroke-width="4.4" stroke-linecap="round"/>
+        <circle cx="42" cy="138" r="4" fill="#f97316"/>
+      </g>
+      <g transform="rotate(5 122 138)">
+        <path d="M98,130 L134,130 Q146,130 146,138 Q146,145 134,145 L102,145 Q94,145 95,137 Q96,131 98,130 Z" fill="#111827" ${HOME_INK}/>
+        <path d="M102,136 Q122,132 142,136" fill="none" stroke="#f97316" stroke-width="4.4" stroke-linecap="round"/>
+        <circle cx="122" cy="138" r="4" fill="#f97316"/>
+      </g>
+      <circle cx="34" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><circle cx="34" cy="149" r="2.4" fill="#111827"/>
+      <circle cx="130" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><circle cx="130" cy="149" r="2.4" fill="#111827"/>
     </g>
-    <!-- 雙腿扭轉站板 -->
-    <path d="M62,100 L46,128 L60,134 L74,108 Z" fill="#334155" ${HOME_INK}/>
-    <path d="M92,100 L112,126 L124,118 L104,96 Z" fill="#1e293b" ${HOME_INK}/>
-    <path d="M40,126 L64,128 L64,138 L38,136 Q36,129 40,126 Z" fill="#0f172a" ${HOME_INK}/>
-    <path d="M106,120 L130,116 L133,126 L108,131 Q104,124 106,120 Z" fill="#0f172a" ${HOME_INK}/>
-    <line x1="40" y1="133" x2="63" y2="134" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-    <line x1="108" y1="127" x2="131" y2="122" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-    <!-- 連帽外套上身（微傾） -->
-    <g transform="rotate(-5 80 78)">
-      <rect x="48" y="54" width="64" height="50" rx="8" fill="#3f3a36" ${HOME_INK}/>
-      <path d="M48,54 L72,54 L70,104 L48,104 Z" fill="#aeb5be" ${HOME_INK}/>
-      <path d="M88,54 L112,54 L112,104 L90,104 Z" fill="#aeb5be" ${HOME_INK}/>
-      <polygon points="80,66 88,76 80,86 72,76" fill="#38bdf8" ${HOME_INK}/>
-      <polygon points="80,71 84,76 80,81 76,76" fill="#e0f2fe"/>
-      <rect x="48" y="96" width="64" height="10" fill="#1e293b" ${HOME_INK}/>
-      <rect x="74" y="97.5" width="12" height="7" rx="2" fill="#38bdf8" ${HOME_INK}/>
+    <!-- 灰色褲子：前腳踩前板、後腳踩後板，膝蓋微彎 -->
+    <path d="M64,98 L50,124 L64,130 L76,106 Z" fill="#6b7280" ${HOME_INK}/>
+    <path d="M90,98 L108,122 L122,114 L102,94 Z" fill="#4b5563" ${HOME_INK}/>
+    <path d="M44,122 L68,125 L68,135 L42,133 Q40,125 44,122 Z" fill="#111827" ${HOME_INK}/>
+    <path d="M104,116 L128,111 L131,121 L106,127 Q102,120 104,116 Z" fill="#111827" ${HOME_INK}/>
+    <line x1="44" y1="130" x2="67" y2="132" stroke="#f97316" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="106" y1="123" x2="129" y2="118" stroke="#f97316" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- 帽子垂在背後 -->
+    <path d="M56,50 Q80,34 104,50 L100,70 Q80,58 60,70 Z" fill="#1e3a8a" ${HOME_INK}/>
+    <path d="M64,52 Q80,43 96,52" fill="none" stroke="#60a5fa" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- 深藍 hoodie 上身（微傾配合滑行） -->
+    <g transform="rotate(-4 80 78)">
+      <rect x="48" y="52" width="64" height="52" rx="10" fill="url(#vicHoodie${uid})" ${HOME_INK}/>
+      <path d="M64,52 Q80,64 96,52 L92,44 Q80,52 68,44 Z" fill="#172554" ${HOME_INK}/>
+      <path d="M72,60 v14 M88,60 v14" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="72" cy="76" r="3" fill="#f97316" ${HOME_INK}/><circle cx="88" cy="76" r="3" fill="#f97316" ${HOME_INK}/>
+      <polygon points="80,66 86,73 80,80 74,73" fill="#38bdf8" ${HOME_INK}/>
+      <!-- 袋鼠口袋 -->
+      <path d="M60,86 L100,86 L94,102 L66,102 Z" fill="#1e3a8a" ${HOME_INK}/>
+      <path d="M60,86 L68,94 M100,86 L92,94" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="48" y="100" width="64" height="7" fill="#172554" ${HOME_INK}/>
+      <path d="M56,100 v7 M66,100 v7 M76,100 v7 M86,100 v7 M96,100 v7" stroke="#334155" stroke-width="2.4"/>
     </g>
-    <!-- 雙臂張開平衡 -->
-    <path d="M52,60 Q28,52 18,34 L30,27 Q40,42 56,48 Z" fill="#aeb5be" ${HOME_INK}/>
-    <circle cx="22" cy="30" r="8" fill="#f1c49a" ${HOME_INK}/>
-    <path d="M108,58 Q132,64 142,48 L131,40 Q122,52 106,48 Z" fill="#aeb5be" ${HOME_INK}/>
-    <circle cx="138" cy="44" r="8" fill="#f1c49a" ${HOME_INK}/>
-    <!-- 頭＋反戴帽 -->
-    <rect x="46" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
-    <rect x="103" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
-    <rect x="56" y="16" width="52" height="42" rx="10" fill="#f1c49a" ${HOME_INK}/>
-    <path d="M54,32 L54,20 Q58,10 82,10 Q106,10 108,20 L108,32 L100,25 L93,30 L86,24 L80,29 L73,24 L67,30 L60,25 Z" fill="#181b20" ${HOME_INK}/>
-    <path d="M54,20 Q82,2 110,20 L110,13 Q82,-2 54,13 Z" fill="#2563eb" ${HOME_INK}/>
-    <path d="M56,15 Q34,10 28,18 Q42,23 55,21 Z" fill="#1d4ed8" ${HOME_INK}/>
-    <polygon points="82,4 87,10 82,16 77,10" fill="#fde047" ${HOME_INK}/>
-    <path d="M66,38 L74,37.5 M90,37.5 L98,38" stroke="#181b20" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="70" cy="44" r="4.4" fill="#1b2230"/><circle cx="68.5" cy="42.5" r="1.5" fill="#fff"/>
-    <circle cx="94" cy="44" r="4.4" fill="#1b2230"/><circle cx="92.5" cy="42.5" r="1.5" fill="#fff"/>
-    <path d="M75,52 Q82,56 89,51.5" fill="none" stroke="#9a5d42" stroke-width="3" stroke-linecap="round"/>
-    ${homeSpark(146, 96, 8, '#38bdf8')}${homeSpark(18, 128, 7, '#fde047', 'hs2')}
+    <!-- 雙臂張開平衡（hoodie 袖＋橘袖口） -->
+    <path d="M52,58 Q28,50 18,32 L31,25 Q41,40 57,46 Z" fill="#1e40af" ${HOME_INK}/>
+    <path d="M24,30 L33,25 L38,33 L29,38 Z" fill="#f97316" ${HOME_INK}/>
+    <circle cx="21" cy="28" r="8" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M108,56 Q132,62 143,45 L132,37 Q123,50 106,46 Z" fill="#1e40af" ${HOME_INK}/>
+    <path d="M133,40 L142,46 L137,54 L128,48 Z" fill="#f97316" ${HOME_INK}/>
+    <circle cx="140" cy="42" r="8" fill="#f1c49a" ${HOME_INK}/>
+    <!-- 頭 -->
+    <rect x="46" y="30" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="103" y="30" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="56" y="14" width="52" height="42" rx="10" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M54,30 L54,18 Q58,8 82,8 Q106,8 108,18 L108,30 L100,23 L93,28 L86,22 L80,27 L73,22 L67,28 L60,23 Z" fill="#181b20" ${HOME_INK}/>
+    <path d="M62,14 Q78,8 96,13" fill="none" stroke="#fff" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+    <path d="M66,36 L74,35.5 M90,35.5 L98,36" stroke="#181b20" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="70" cy="42" r="4.4" fill="#1b2230"/><circle cx="68.5" cy="40.5" r="1.5" fill="#fff"/>
+    <circle cx="94" cy="42" r="4.4" fill="#1b2230"/><circle cx="92.5" cy="40.5" r="1.5" fill="#fff"/>
+    <ellipse cx="62" cy="49" rx="4" ry="2" fill="#fb923c" opacity="0.5"/>
+    <path d="M75,50 Q82,55 89,49.5" fill="none" stroke="#9a5d42" stroke-width="3" stroke-linecap="round"/>
+    ${homeSpark(148, 92, 8, '#fb923c')}${homeSpark(16, 52, 7, '#38bdf8', 'hs2')}
     </svg>`;
   }
 
@@ -1633,7 +1648,6 @@
       <linearGradient id="richSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
       <linearGradient id="richGold${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#b45309"/></linearGradient>
     </defs>
-    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#facc15" opacity="0.18"/>
     <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
     <rect x="52" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
     <rect x="86" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
@@ -1695,7 +1709,6 @@
       <linearGradient id="guardSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#172554"/></linearGradient>
       <linearGradient id="guardBeam${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fef08a" stop-opacity="0.85"/><stop offset="1" stop-color="#fef08a" stop-opacity="0"/></linearGradient>
     </defs>
-    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#60a5fa" opacity="0.16"/>
     <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
     <rect x="52" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
     <rect x="86" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
@@ -1760,7 +1773,7 @@
     const wrapOffset = d => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2);
     const $wrap = el('div', {
       class: 'player-carousel-wrap', role: 'group',
-      'aria-label': '選擇玩家，左右滑動或點兩邊的人物切換，點中間的人物進入'
+      'aria-label': '選擇玩家，左右滑動或點兩邊的人物切換，點中間的人物'
     });
     const $live = el('div', { class: 'carousel-live', 'aria-live': 'polite' });
     let suppressClickUntil = 0;
@@ -1779,7 +1792,6 @@
         <div class="player-slide-label" aria-hidden="true">
           <div class="player-slide-name" style="border-color:${en.accent}">${en.name}</div>
           ${en.badge ? `<div class="player-slide-badge">${en.badge}</div>` : ''}
-          <div class="player-slide-enter">👆 點我進入！</div>
         </div>`;
       $slide.addEventListener('click', () => {
         if (Date.now() < suppressClickUntil) return;
@@ -1914,21 +1926,21 @@
     );
 
     const $playerCarousel = buildPlayerCarousel([
-      { id: 'ollie', cls: 'c-pink', name: "I'm Ollie", speakName: 'Ollie', speakLang: 'en', accent: '#f472b6',
-        aria: "I'm Ollie，點我進入", art: ollieHomeSvg('Card'),
+      { id: 'ollie', cls: 'c-pink', name: "Ollie", speakName: 'Ollie', speakLang: 'en', accent: '#f472b6',
+        aria: "Ollie", art: ollieHomeSvg('Card'),
         onEnter: () => { state.testMode = false; showLevel('k'); } },
-      { id: 'shan', cls: 'c-orange', name: "I'm 珊珊", speakName: '珊珊', accent: '#fb923c',
-        aria: "I'm 珊珊，點我進入", art: shanHomeSvg('Card'),
+      { id: 'shan', cls: 'c-orange', name: "珊珊", speakName: '珊珊', accent: '#fb923c',
+        aria: "珊珊", art: shanHomeSvg('Card'),
         onEnter: () => { state.testMode = false; showLevel('g12'); } },
-      { id: 'vic', cls: 'c-blue', name: "I'm Vic", speakName: 'Vic', speakLang: 'en', accent: '#38bdf8',
-        aria: "I'm Vic，點我進入", art: vicHomeSvg('Card'),
+      { id: 'vic', cls: 'c-blue', name: "Vic", speakName: 'Vic', speakLang: 'en', accent: '#38bdf8',
+        aria: "Vic", art: vicHomeSvg('Card'),
         onEnter: () => { state.testMode = false; showLevel('g3'); } },
       { id: 'test54088', cls: 'c-green', name: '54088', speakName: '五四零八八', accent: '#34d399',
-        aria: '54088 測試模式，點我進入', art: richHomeSvg('Card'),
+        aria: '54088 測試模式', art: richHomeSvg('Card'),
         badge: APP_VERSION ? `版本 ${APP_VERSION}` : '',
         onEnter: () => { state.testMode = true; showLevel('g3'); } },
-      { id: 'admin', cls: 'c-purple', name: "I'm administrator", speakName: 'administrator', speakLang: 'en', accent: '#a78bfa',
-        aria: "I'm administrator，點我進入管理員登入", art: guardHomeSvg('Card'),
+      { id: 'admin', cls: 'c-purple', name: "administrator", speakName: 'administrator', speakLang: 'en', accent: '#a78bfa',
+        aria: "administrator 管理員登入", art: guardHomeSvg('Card'),
         onEnter: promptAdminLogin }
     ]);
 
