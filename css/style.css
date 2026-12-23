@@ -5507,3 +5507,37 @@ rt, rt.zy-rt {
   .game-slide.is-center .game-slide-artwrap,
   .ga-anim { animation: none !important; }
 }
+
+/* ---------- v194 遊戲選單不要底色：橫幅/名牌/箭頭/徽章全透明，深色底＋聚光燈直接呈現 ---------- */
+.island-banner, .island-banner.isl-math, .island-banner.isl-idiom, .island-banner.isl-en,
+.island-banner.isl-brain, .island-banner.isl-life {
+  background: none; border: none; box-shadow: none; border-radius: 0; padding: 6px 4px;
+}
+.island-banner-name { color: #fff; text-shadow: 0 2px 8px rgba(10,18,40,.6); }
+.island-banner-sub { color: #c9d9f2; text-shadow: 0 1px 4px rgba(10,18,40,.6); }
+.island-back-btn {
+  background: none; border: 2px solid rgba(255,255,255,.45); box-shadow: none; color: #eaf2fd;
+  text-shadow: 0 1px 4px rgba(10,18,40,.6);
+}
+.island-back-btn:active { box-shadow: none; }
+.island-progress-bar { background: rgba(255,255,255,.14); border: none; }
+.island-progress-txt { color: #dbe7fa; text-shadow: 0 1px 4px rgba(10,18,40,.6); }
+.island-slide-name, .game-slide-name {
+  background: none; border: none; box-shadow: none; border-radius: 0; padding: 4px 8px;
+  color: #fff; text-shadow: 0 2px 10px rgba(10,18,40,.75), 0 0 22px rgba(140,180,240,.35);
+}
+.menu-carousel-wrap .carousel-arrow {
+  background: none; border: none; box-shadow: none; color: rgba(234,242,253,.85);
+  text-shadow: 0 2px 8px rgba(10,18,40,.7); font-size: 1.6rem;
+}
+.menu-carousel-wrap .carousel-arrow:active { box-shadow: none; }
+.carousel-counter { background: none; border: none; color: #b9cdf0; text-shadow: 0 1px 4px rgba(10,18,40,.65); }
+.game-play-badge, .game-play-badge.full {
+  background: none; border: none; color: #c9d9f2; text-shadow: 0 1px 4px rgba(10,18,40,.65);
+}
+.game-slide .done-today-pill {
+  background: none; border: none; box-shadow: none; color: #a8dcc0;
+  text-shadow: 0 1px 5px rgba(10,18,40,.7);
+}
+.game-carousel-wrap, .island-carousel-wrap, .game-slide, .island-slide,
+.menu-slide-stage, .game-slide-label, .island-slide-label { background: none; }
