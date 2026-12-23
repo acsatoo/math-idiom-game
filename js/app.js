@@ -1814,7 +1814,7 @@
         { key: 'taiwanMap', cls: 'c-green', emoji: '🗺️', name: '台灣縣市點點名', sub: '本島 19 縣市看名點圖 × 看圖選名' },
         { key: 'shinchanQuiz', cls: 'c-pink', emoji: '🖍️', name: '小新生活問答', sub: level === 'k' ? '大班趣味生活題！看小新大笑或懷疑' : (level === 'g12' ? '低年級生活常識＆安全問答' : '中年級生活科學與台灣常識') },
         { key: 'magnetGame', cls: 'c-purple', emoji: '🧲', name: '磁鐵接物大挑戰', sub: '異極相吸接食物・同極相斥彈飛炸彈！' },
-        { key: 'shopChange', cls: 'c-orange', emoji: '💰', name: '小小老闆找錢', sub: level === 'k' ? '當小老闆收錢數硬幣！100 元以內慢慢數' : (level === 'g12' ? '當小老闆收錢找零・沒百鈔用零錢找' : '大鈔找零・湊整數付款・最少張數獎勵') },
+        { key: 'shopChange', cls: 'c-orange', emoji: '💰', name: '小小老闆找錢', sub: level === 'k' ? '當小老闆收錢數硬幣！100 元以內慢慢數' : (level === 'g12' ? '當小老闆收錢找零・沒50元硬幣用零錢找' : '大鈔找零・湊整數付款・最少張數獎勵') },
         { key: 'bodyDoctor', cls: 'c-green', emoji: '🦷', name: '身體小醫生', sub: level === 'k' ? '當小醫生認身體部位・刷牙洗手好習慣！' : (level === 'g12' ? '當小醫生把食物放進營養紅綠燈！' : '身體系統情境題・心臟骨骼消化大挑戰！') },
         (isTest || level !== 'g3') ? { key: 'measureQuiz', cls: 'c-blue', emoji: '📏', name: '量詞大考驗', sub: level === 'k' ? '全注音 218 題！6 選 1 猜對數量用詞' : '進階 200 題！難字注音・6 選 1 挑戰' } : null
       ].filter(Boolean),

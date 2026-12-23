@@ -1697,9 +1697,13 @@
   /* ==================== 6. 小小老闆找錢 ==================== */
   // 玩家統一是小老闆：收錢題把收到的錢放進收銀台；找零題從收銀機拿錢放進找零盤。
   // Ollie：100 以內數硬幣（20 以內 1 元逐一點數；20 以上只以 10 為單位）
-  // 珊珊：認面額湊錢／找零；含「沒有百元鈔、只能用零錢找」題
+  // 珊珊：認面額湊錢／找零；含「沒有 50 元硬幣、只能用小零錢找」題
   // Vic：10000 以內多件合計、打折、買二送一、湊整數付款、沒百鈔找零、最少張數獎勵
-  // 錢包面額無限量（不顯示庫存）；只有沒百鈔題停用 100 元鈔。
+  // 錢包面額無限量（不顯示庫存）；只有缺面額題停用該面額（珊珊 50 元、Vic 100 元）。
+  // 付款合理性：只用台灣常用面額 1000/500/100/50/10/5/1，不出現 200 元；
+  // 客人付最接近的整鈔／整數（珊珊一般找零總價<50 付 50、50～100 付 100，缺 50 題付 100；
+  // Vic 進位到下一個 500，如 3xx 付 500、6xx 付 1000、2,390 付 2,500），
+  // 不給遠超總價又不湊整的金額（如買 78 元付 200 元）。
   // 答案不洩漏：找零題題目／標籤／朗讀只給總價（珊珊）與客人付的錢，不寫找多少；
   // Vic 連總價都不給，只給單價×數量、優惠條件與付款金額，總價與找零都自己算，
   // 結算解析才列完整計算過程。收錢題總價是數錢目標，可以給。
@@ -1801,21 +1805,23 @@
         };
       } else if (level === 'g12') {
         const item = pick(SHOP_ITEMS_G12);
-        // 每 6 題 1 題沒百鈔：客人付兩張 100 元，找零超過 100 元，
-        // 店裡沒有百元鈔，只能用 50/10/5/1 硬幣湊（總價仍在 100 元內）。
+        // 每 6 題 1 題缺面額：珊珊尺度改「沒有 50 元硬幣」——總價 15～45 元、
+        // 客人付一張 100 元（最接近的整鈔），找零 55～85 元本來會用到 50 元硬幣，
+        // 店裡沒有，只能用 10/5/1 小零錢湊。舊版付兩張 100 元（200 元）不合理：
+        // 買幾十元的東西不會付 200 元，台灣也很少用 200 元幣值。
         if (seed % 6 === 0) {
-          const total = ri(55, 95);
-          const paid = 200;
+          const total = ri(15, 45);
+          const paid = 100;
           const target = paid - total;
-          const denoms = SHOP_DENOMS.g12.slice();
+          const denoms = [10, 5, 1];
           q = {
-            id: `shop_g12_${seed}`, mode: 'change', variant: 'no100',
+            id: `shop_g12_${seed}`, mode: 'change', variant: 'no50',
             items: [{ ...item, price: total, qty: 1 }],
             total, paid, target, denoms,
-            displayDenoms: [100, 50, 10, 5, 1], disabledDenoms: [100],
-            promo: '店裡沒有百元鈔',
-            prompt: `你是小老闆。客人買${item.name}共 ${total} 元，付了兩張 100 元（共 ${paid} 元）。店裡沒有百元鈔了，只能用零錢找！想一想你要找他多少錢，從收銀機拿錢放進找零盤。`,
-            explain: `${paid} − ${total} ＝ 找 ${target} 元；沒有百元鈔，用零錢湊：${shopComboText(target, denoms)}`
+            displayDenoms: [50, 10, 5, 1], disabledDenoms: [50],
+            promo: '店裡沒有 50 元硬幣',
+            prompt: `你是小老闆。客人買${item.name}共 ${total} 元，付了 ${paid} 元。店裡沒有 50 元硬幣了，只能用 10 元、5 元、1 元零錢找！想一想你要找他多少錢，從收銀機拿錢放進找零盤。`,
+            explain: `${paid} − ${total} ＝ 找 ${target} 元；沒有 50 元硬幣，用小零錢湊：${shopComboText(target, denoms)}`
           };
         } else {
           const qty = seed % 3 === 0 ? 2 : 1;
@@ -1865,7 +1871,8 @@
             const price1 = pick(it1.prices);
             const price2 = pick(it2.prices) + (rng() < 0.5 ? 5 : -5); // 讓合計尾數是 5
             const sum = price1 + price2;
-            const tail = sum % 100; // 5、15、…、95，客人多給的零錢
+            const tail = sum % 100; // 客人多給的零錢，只取 5～45：多給一大把零錢不合理
+            if (tail < 5 || tail > 45) continue;
             const paidTry = Math.ceil((sum + 1) / 500) * 500 + tail;
             const change = paidTry - sum; // 整百（100～500）
             // 題目會顯示的數字（單價、數量、付款金額與付款組合面額／張數）
@@ -1935,12 +1942,13 @@
         }
         if (kind === 5) variant = 'no100';
         if (paid == null) {
-          const unit = total < 400 ? 100 : (total < 2000 ? 500 : 1000);
-          paid = Math.ceil((total + 1) / unit) * unit;
+          // 付款進位到下一個 500（1000/500 鈔組合）：3xx 付 500、6xx 付 1000、
+          // 2,390 付 2,500、7,070 付 7,500，超付不超過 500 元，接近真實付款。
+          paid = Math.ceil((total + 1) / 500) * 500;
           if (paid > 10000) paid = 10000;
-          // 沒百鈔題找零必須 ≥100 才有意義：不夠就讓客人多付一張大鈔
+          // 沒百鈔題找零必須 ≥100 才有意義：不夠就讓客人多付一張 500 鈔
           if (variant === 'no100' && paid - total < 100) {
-            paid += paid < 1000 ? 500 : 1000;
+            paid += 500;
             if (paid > 10000) paid = 10000;
           }
         }
@@ -2088,7 +2096,7 @@
           : `${trayTitle}共 ${shopFmt(sum)} 元（${tray.length} 張／個）`;
       }
       function renderWallet() {
-        // 面額無限量，不顯示庫存；只有沒百鈔題的 100 元鈔停用
+        // 面額無限量，不顯示庫存；只有缺面額題停用該面額
         q.displayDenoms.forEach(d => {
           const btn = walletBtns[d];
           if (!btn) return;
@@ -2118,7 +2126,7 @@
 
       q.displayDenoms.forEach(d => {
         const unavailable = q.disabledDenoms.includes(d);
-        const btn = el('button', { class: 'shop-wallet-btn', 'data-denom': d, title: unavailable ? '店裡沒有百元鈔了' : '' },
+        const btn = el('button', { class: 'shop-wallet-btn', 'data-denom': d, title: unavailable ? `店裡沒有 ${d} 元${d >= 100 ? '鈔' : '硬幣'}了` : '' },
           moneyNode(d),
           unavailable ? el('span', { class: 'shop-wallet-none' }, '沒有了') : null
         );
