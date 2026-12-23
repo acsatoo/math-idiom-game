@@ -3894,3 +3894,71 @@ rt, rt.zy-rt {
   .logic-cell.is-long { font-size: 1.25rem; }
   .logic-grid3 { grid-template-columns: repeat(3, minmax(56px, 80px)); }
 }
+
+/* ---------- 🔢 數獨 ---------- */
+.sudoku-card { padding: 16px 12px; }
+.sudoku-rule { font-weight: 800; color: var(--muted); margin-bottom: 10px; }
+.sudoku-board {
+  display: grid; grid-template-columns: repeat(var(--n), 1fr);
+  width: min(92vw, 460px); margin: 0 auto;
+  border: 4px solid #1b2230; border-radius: 12px; overflow: hidden;
+  background: #fff;
+}
+.sudoku-board.size-4 { width: min(88vw, 380px); }
+.sudoku-board.size-5 { width: min(92vw, 420px); }
+.sudoku-cell {
+  aspect-ratio: 1; border: 1px solid #cbd5e1; background: #fff;
+  display: flex; align-items: center; justify-content: center; position: relative;
+  font-weight: 900; color: #2563eb; cursor: pointer; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.sudoku-board.size-4 .sudoku-cell { font-size: 2rem; }
+.sudoku-board.size-5 .sudoku-cell { font-size: 1.8rem; }
+.sudoku-board.size-6 .sudoku-cell { font-size: 1.6rem; }
+.sudoku-board.size-7 .sudoku-cell { font-size: 1.35rem; }
+.sudoku-board.size-8 .sudoku-cell { font-size: 1.2rem; }
+.sudoku-cell.box-right { border-right: 3.5px solid #1b2230; }
+.sudoku-cell.box-bottom { border-bottom: 3.5px solid #1b2230; }
+.sudoku-cell.is-given { background: #e8eef7; color: #1b2230; }
+.sudoku-cell.is-filled { background: #dcfce7; color: #15803d; animation: pop .35s; }
+.sudoku-cell.is-peer { background: #fef9c3; }
+.sudoku-cell.is-given.is-peer { background: #fde68a; }
+.sudoku-cell.is-same { background: #bfdbfe; }
+.sudoku-cell.is-selected { background: #fde047; box-shadow: inset 0 0 0 3.5px #f59e0b; z-index: 1; }
+.sudoku-cell.is-wrong { animation: sudoku-shake .45s; background: #fee2e2; }
+@keyframes sudoku-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.sudoku-icon { line-height: 1; }
+.sudoku-num {
+  position: absolute; right: 3px; bottom: 1px;
+  font-size: .72rem; font-weight: 900; color: #64748b;
+}
+.sudoku-keypad {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  margin-top: 14px;
+}
+.sudoku-key {
+  min-width: 56px; min-height: 60px; padding: 4px 8px;
+  border: 3px solid #1b2230; border-radius: 14px; background: #fff;
+  font-size: 1.7rem; font-weight: 900; color: #2563eb; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; -webkit-tap-highlight-color: transparent;
+}
+.sudoku-key:active { transform: scale(.95); }
+.sudoku-key .sudoku-key-main { line-height: 1.1; position: relative; }
+.sudoku-key .sudoku-key-main .sudoku-num { position: static; margin-left: 2px; }
+.sudoku-key-left { font-size: .72rem; font-weight: 800; color: #64748b; }
+.sudoku-key.is-done { background: #dcfce7; color: #15803d; opacity: .75; }
+.sudoku-key.is-hint { background: #fde047; box-shadow: 0 0 0 4px #f59e0b; animation: pop .4s infinite alternate; }
+@media (max-width: 520px) {
+  .sudoku-board { width: min(94vw, 460px); }
+  .sudoku-board.size-4 .sudoku-cell { font-size: 1.7rem; }
+  .sudoku-board.size-5 .sudoku-cell { font-size: 1.5rem; }
+  .sudoku-board.size-6 .sudoku-cell { font-size: 1.35rem; }
+  .sudoku-board.size-7 .sudoku-cell { font-size: 1.15rem; }
+  .sudoku-board.size-8 .sudoku-cell { font-size: 1.05rem; }
+  .sudoku-key { min-width: 48px; min-height: 54px; font-size: 1.45rem; }
+}

@@ -1,4 +1,4 @@
-/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰、圖形邏輯推演 */
+/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰、圖形邏輯推演、數獨 */
 (function () {
   const { el, rand, shuffle, rubyWord } = App;
 
@@ -1429,7 +1429,333 @@
   }
 
 
+  /* ==================== 4. 數獨 ==================== */
+  // Ollie 4×4／5×5、珊珊 5×5／6×6、Vic 7×7／8×8，每局隨機選尺寸。
+  // 4×4 用 2×2 宮、6×6 用 2×3 宮、8×8 用 2×4 宮（標準數獨）；
+  // 5×5、7×7 無整齊宮格，用拉丁方規則（每列／每行不重複）。
+  // 題目以種子隨機生成完整解後挖空，逐格驗證唯一解；種子經 smartShuffle 防重複。
+  const SUDOKU_CONFIG = {
+    k:   { sizes: [4, 5], holes: { 4: 6,  5: 8  } },
+    g12: { sizes: [5, 6], holes: { 5: 10, 6: 14 } },
+    g3:  { sizes: [7, 8], holes: { 7: 20, 8: 26 } }
+  };
+  const SUDOKU_BOX = { 4: [2, 2], 6: [2, 3], 8: [2, 4] }; // [宮高, 宮寬]；5、7 無宮
+  const SUDOKU_ICONS = ['🍎', '🍌', '🍇', '🍊', '🍓', '🍑', '🍍', '🥝'];
+
+  function sudokuRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function sudokuShuffle(arr, rng) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  // 候選遮罩：bit v（1..n）可用為 1
+  function sudokuCandidates(grid, n, box, r, c) {
+    let used = 0;
+    for (let i = 0; i < n; i++) {
+      if (grid[r][i]) used |= (1 << grid[r][i]);
+      if (grid[i][c]) used |= (1 << grid[i][c]);
+    }
+    if (box) {
+      const br = Math.floor(r / box[0]) * box[0];
+      const bc = Math.floor(c / box[1]) * box[1];
+      for (let i = br; i < br + box[0]; i++)
+        for (let j = bc; j < bc + box[1]; j++)
+          if (grid[i][j]) used |= (1 << grid[i][j]);
+    }
+    return ((1 << (n + 1)) - 2) & ~used;
+  }
+  function sudokuPickCell(grid, n, box) {
+    let best = null, bestMask = 0, bestCount = Infinity;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (grid[r][c]) continue;
+      const mask = sudokuCandidates(grid, n, box, r, c);
+      let cnt = 0, m = mask;
+      while (m) { cnt += m & 1; m >>= 1; }
+      if (cnt === 0) return { r, c, mask: 0 };
+      if (cnt < bestCount) { bestCount = cnt; best = { r, c }; bestMask = mask; if (cnt === 1) return { r, c, mask }; }
+    }
+    return best ? { r: best.r, c: best.c, mask: bestMask } : null;
+  }
+  // 數解的個數（上限 cap，預設 2：只分 0／1／多解）
+  function sudokuCountSolutions(grid, n, cap) {
+    const box = SUDOKU_BOX[n] || null;
+    const g = grid.map(row => row.slice());
+    let count = 0;
+    (function dfs() {
+      if (count >= cap) return;
+      const cell = sudokuPickCell(g, n, box);
+      if (!cell) { count++; return; }
+      if (!cell.mask) return;
+      for (let v = 1; v <= n; v++) {
+        if (!(cell.mask & (1 << v))) continue;
+        g[cell.r][cell.c] = v;
+        dfs();
+        g[cell.r][cell.c] = 0;
+        if (count >= cap) return;
+      }
+    })();
+    return count;
+  }
+  function sudokuFullGrid(n, rng) {
+    const box = SUDOKU_BOX[n] || null;
+    const g = Array.from({ length: n }, () => Array(n).fill(0));
+    (function dfs() {
+      const cell = sudokuPickCell(g, n, box);
+      if (!cell) return true;
+      if (!cell.mask) return false;
+      const vals = sudokuShuffle(
+        Array.from({ length: n }, (_, i) => i + 1).filter(v => cell.mask & (1 << v)), rng);
+      for (const v of vals) {
+        g[cell.r][cell.c] = v;
+        if (dfs()) return true;
+        g[cell.r][cell.c] = 0;
+      }
+      return false;
+    })();
+    return g;
+  }
+  // 生成一盤：{ n, puzzle（0=空格）, solution, holes }
+  function generateSudoku(level, seed) {
+    const cfg = SUDOKU_CONFIG[level] || SUDOKU_CONFIG.g12;
+    const rng = sudokuRng(seed * 2654435761 + level.length * 97 + cfg.sizes[0]);
+    const n = cfg.sizes[Math.floor(rng() * cfg.sizes.length)];
+    const targetHoles = cfg.holes[n];
+    let best = null;
+    for (let attempt = 0; attempt < 16; attempt++) {
+      const solution = sudokuFullGrid(n, rng);
+      const puzzle = solution.map(row => row.slice());
+      const order = sudokuShuffle(
+        Array.from({ length: n * n }, (_, i) => i), rng);
+      let holes = 0;
+      for (const idx of order) {
+        if (holes >= targetHoles) break;
+        const r = Math.floor(idx / n), c = idx % n;
+        const keep = puzzle[r][c];
+        puzzle[r][c] = 0;
+        if (sudokuCountSolutions(puzzle, n, 2) === 1) holes++;
+        else puzzle[r][c] = keep;
+      }
+      if (!best || holes > best.holes) best = { n, puzzle, solution, holes };
+      if (holes >= targetHoles) break;
+    }
+    return best;
+  }
+
+  function startSudoku() {
+    const level = App.state.level;
+    // 種子池經 smartShuffle 排序，跨回合不重複同一盤
+    const seeds = Array.from({ length: 80 }, (_, i) => i + 1);
+    const seed = App.smartShuffle('sudoku_' + level, seeds, x => String(x))[0];
+    const game = generateSudoku(level, seed);
+    const n = game.n;
+    const box = SUDOKU_BOX[n] || null;
+    const totalHoles = game.holes;
+    const battle = App.createBattle({ bossMaxHp: totalHoles });
+    const monster = battle.monster();
+
+    const grid = game.puzzle.map(row => row.slice());
+    const given = game.puzzle.map(row => row.map(v => v !== 0));
+    let filled = 0, mistakes = 0, ended = false, selected = null;
+    let finishTimer = null, hintTimer = null;
+
+    const ruleText = box
+      ? `每一排、每一行、每個粗框小宮格裡，${level === 'k' ? '圖案' : '數字'}都不能重複！`
+      : `每一排、每一行裡，${level === 'k' ? '圖案' : '數字'}都不能重複！`;
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $fb = el('div');
+    const $board = el('div', { class: `sudoku-board size-${n}` });
+    $board.style.setProperty('--n', n);
+    const cellEls = [];
+    const keyEls = {};
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🔢 填對 ${filled} / ${totalHoles} 格`;
+    }
+
+    function cellContent(v) {
+      if (!v) return '';
+      if (level === 'k') {
+        return `<span class="sudoku-icon">${SUDOKU_ICONS[v - 1]}</span><span class="sudoku-num">${v}</span>`;
+      }
+      return String(v);
+    }
+
+    function refreshHighlights() {
+      const selVal = selected ? grid[selected.r][selected.c] : 0;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const node = cellEls[r][c];
+        node.classList.toggle('is-selected', !!selected && selected.r === r && selected.c === c);
+        const peer = !!selected && (selected.r === r || selected.c === c ||
+          (box && Math.floor(selected.r / box[0]) === Math.floor(r / box[0]) &&
+                  Math.floor(selected.c / box[1]) === Math.floor(c / box[1])));
+        node.classList.toggle('is-peer', peer && !(selected.r === r && selected.c === c));
+        node.classList.toggle('is-same', !!selVal && grid[r][c] === selVal &&
+          !(selected.r === r && selected.c === c));
+      }
+      // 鍵盤：某符號已全部填完就停用並打勾
+      for (let v = 1; v <= n; v++) {
+        let cnt = 0;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (grid[r][c] === v) cnt++;
+        const btn = keyEls[v];
+        btn.disabled = cnt >= n;
+        btn.classList.toggle('is-done', cnt >= n);
+        btn.querySelector('.sudoku-key-left').textContent = cnt >= n ? '✓' : `剩 ${n - cnt}`;
+      }
+    }
+
+    function selectCell(r, c) {
+      if (ended) return;
+      selected = { r, c };
+      App.sfx('flip');
+      refreshHighlights();
+    }
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `數獨大師！完成 ${n}×${n}，打倒 LV.${monster.tier} ${monster.zh}！` };
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `${n}×${n} 數獨填對 ${filled} / ${totalHoles} 格（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startSudoku
+      });
+    }
+
+    function tryFill(v) {
+      if (ended || !selected) return;
+      const { r, c } = selected;
+      if (grid[r][c]) return; // 給定／已填對的格子不可改
+      if (v === game.solution[r][c]) {
+        grid[r][c] = v;
+        filled++;
+        const node = cellEls[r][c];
+        node.innerHTML = cellContent(v);
+        node.classList.add('is-filled');
+        battle.hitBoss();
+        App.confetti(14);
+        updateHud();
+        $fb.innerHTML = '';
+        if (filled >= totalHoles) {
+          $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 整盤完成，太厲害了！'));
+          finishTimer = setTimeout(finish, 1000);
+        } else {
+          // 自動跳到下一個空格，減少點擊
+          outer: for (let i = 1; i <= n * n; i++) {
+            const idx = (r * n + c + i) % (n * n);
+            const nr = Math.floor(idx / n), nc = idx % n;
+            if (!grid[nr][nc]) { selected = { r: nr, c: nc }; break outer; }
+          }
+        }
+        refreshHighlights();
+      } else {
+        mistakes++;
+        const node = cellEls[r][c];
+        node.classList.remove('is-wrong');
+        void node.offsetWidth;
+        node.classList.add('is-wrong');
+        battle.hitHero();
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          `😅 這格不是${level === 'k' ? '這個圖案' : '這個數字'}喔，檢查同一排／同一行${box ? '／同一宮' : ''}！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+        if (battle.isHeroDead()) finishTimer = setTimeout(finish, 1100);
+      }
+    }
+
+    // 放大鏡道具：提示目前選中空格（或第一個空格）的正確符號（閃爍鍵盤鈕，不直接填）
+    if (battle.setOptionHintFn) {
+      battle.setOptionHintFn(() => {
+        if (ended) return false;
+        let target = (selected && !grid[selected.r][selected.c]) ? selected : null;
+        if (!target) {
+          outer: for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+            if (!grid[r][c]) { target = { r, c }; break outer; }
+          }
+        }
+        if (!target) return false;
+        selected = target;
+        refreshHighlights();
+        const btn = keyEls[game.solution[target.r][target.c]];
+        btn.classList.add('is-hint');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => btn.classList.remove('is-hint'), 2600);
+        return true;
+      });
+    }
+
+    for (let r = 0; r < n; r++) {
+      cellEls.push([]);
+      for (let c = 0; c < n; c++) {
+        const cls = ['sudoku-cell'];
+        if (given[r][c]) cls.push('is-given');
+        if (box && c % box[1] === box[1] - 1 && c !== n - 1) cls.push('box-right');
+        if (box && r % box[0] === box[0] - 1 && r !== n - 1) cls.push('box-bottom');
+        const node = el('button', { class: cls.join(' '), html: cellContent(grid[r][c]) });
+        node.addEventListener('click', () => selectCell(r, c));
+        cellEls[r].push(node);
+        $board.appendChild(node);
+      }
+    }
+
+    const $keypad = el('div', { class: 'sudoku-keypad' });
+    for (let v = 1; v <= n; v++) {
+      const btn = el('button', { class: 'sudoku-key' },
+        el('span', { class: 'sudoku-key-main', html: cellContent(v) }),
+        el('span', { class: 'sudoku-key-left' }, '')
+      );
+      btn.addEventListener('click', () => tryFill(v));
+      keyEls[v] = btn;
+      $keypad.appendChild(btn);
+    }
+
+    const $card = el('div', { class: 'question-card sudoku-card' },
+      el('div', { class: 'prompt' }, `🔢 ${n}×${n} 數獨：點空格，再選${level === 'k' ? '圖案' : '數字'}填進去！`),
+      el('div', { class: 'sudoku-rule' }, ruleText),
+      $board,
+      $keypad
+    );
+    if (level === 'k' && App.speakBtn) {
+      const $speak = App.speakBtn(() => ruleText);
+      if ($speak) $card.appendChild($speak);
+    }
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $card,
+      $fb
+    ], { title: `${App.levelTitle()}｜數獨` });
+
+    // 預選第一個空格
+    outer: for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (!grid[r][c]) { selected = { r, c }; break outer; }
+    }
+    refreshHighlights();
+    if (level === 'k' && App.speak) App.speak(ruleText);
+    App.onCleanup(() => { clearTimeout(finishTimer); clearTimeout(hintTimer); });
+  }
+
   App.games.geomDrop = { start: startGeomDrop };
   App.games.colorDrop = { start: startColorDrop };
   App.games.logicPuzzle = { start: startLogicPuzzle, buildBank: buildLogicBank };
+  App.games.sudoku = { start: startSudoku, generate: generateSudoku, countSolutions: sudokuCountSolutions, config: SUDOKU_CONFIG };
 })();
