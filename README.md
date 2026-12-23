@@ -1,10 +1,10 @@
 # 🧱 方塊冒險島｜數學 × 語文 × English × 腦力激盪 × 生活
 
-純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。33 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
+純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。34 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=161
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=162
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=161`
+- **目前版本**：`?v=162`
 
 ## 👥 玩家與角色入口
 
@@ -65,12 +65,13 @@
 | 25 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
 | 26 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
 | 27 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
+| 28 | [💰 小小老闆找錢](docs/games/shopChange.md) | `shopChange` | 全體 |
 ### 🔤 英文天空城
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 28 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
-| 29 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
-| 30 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
-| 31 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
-| 32 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
-| 33 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
+| 29 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
+| 30 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
+| 31 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
+| 32 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
+| 33 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
+| 34 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |

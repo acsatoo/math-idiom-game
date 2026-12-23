@@ -3962,3 +3962,68 @@ rt, rt.zy-rt {
   .sudoku-board.size-8 .sudoku-cell { font-size: 1.05rem; }
   .sudoku-key { min-width: 48px; min-height: 54px; font-size: 1.45rem; }
 }
+
+/* ---------- 💰 小小老闆找錢 ---------- */
+.shop-card { padding: 16px 12px; }
+.shop-prompt { line-height: 1.5; }
+.shop-items { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+.shop-item {
+  display: flex; align-items: center; gap: 6px; background: #fff7ed;
+  border: 2.5px solid #1b2230; border-radius: 14px; padding: 6px 12px; font-weight: 800;
+}
+.shop-item-emoji { font-size: 1.6rem; }
+.shop-item-price { color: #b45309; }
+.shop-info { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-weight: 900; margin-bottom: 10px; }
+.shop-info span { background: #e0f2fe; border-radius: 999px; padding: 4px 14px; }
+.shop-info .shop-promo { background: #fce7f3; color: #be185d; }
+.shop-tray {
+  min-height: 76px; border: 3.5px dashed #b45309; border-radius: 16px;
+  background: #fffbeb; display: flex; flex-wrap: wrap; gap: 6px;
+  align-items: center; justify-content: center; padding: 10px;
+}
+.shop-tray.is-wrong { animation: sudoku-shake .45s; background: #fee2e2; }
+.shop-tray.is-hint { box-shadow: 0 0 0 4px #f59e0b; }
+.shop-tray-empty { color: #92400e; font-weight: 800; }
+.shop-tray-chip { border: 0; background: transparent; padding: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shop-tray-chip:active { transform: scale(.92); }
+.shop-tray-sum { text-align: center; font-weight: 900; color: #92400e; margin: 8px 0 4px; }
+.shop-wallet-label { text-align: center; font-weight: 800; color: var(--muted); margin: 8px 0 6px; }
+.shop-wallet { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.shop-wallet-btn {
+  border: 3px solid #1b2230; border-radius: 16px; background: #fff; cursor: pointer;
+  padding: 8px 10px 5px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.shop-wallet-btn:active { transform: scale(.94); }
+.shop-wallet-btn.is-empty { opacity: .38; }
+.shop-wallet-btn.is-hint { background: #fde047; box-shadow: 0 0 0 4px #f59e0b; animation: pop .4s infinite alternate; }
+.shop-wallet-left { font-size: .78rem; font-weight: 800; color: #64748b; }
+.shop-money {
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px;
+  font-weight: 900; color: #1b2230; border: 2.5px solid #1b2230; line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
+}
+.shop-money.is-coin { border-radius: 50%; width: 58px; height: 58px; align-items: center; flex-direction: column; gap: 0; }
+.shop-money.is-bill { border-radius: 8px; width: 92px; height: 50px; align-items: center; }
+.shop-money.is-small.is-coin { width: 44px; height: 44px; }
+.shop-money.is-small.is-bill { width: 70px; height: 38px; }
+.shop-money-val { font-size: 1.25rem; }
+.shop-money.is-small .shop-money-val { font-size: .95rem; }
+.shop-money-unit { font-size: .7rem; }
+.shop-money.d1 { background: radial-gradient(circle at 35% 30%, #f8fafc, #cbd5e1 70%); }
+.shop-money.d5 { background: radial-gradient(circle at 35% 30%, #fef9c3, #eab308 75%); }
+.shop-money.d10 { background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 75%); }
+.shop-money.d50 { background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 78%); }
+.shop-money.d100 { background: linear-gradient(135deg, #fecaca, #f87171); }
+.shop-money.d500 { background: linear-gradient(135deg, #e9d5ff, #a78bfa); }
+.shop-money.d1000 { background: linear-gradient(135deg, #bfdbfe, #60a5fa); }
+.shop-actions { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.shop-fly { position: fixed; z-index: 999; pointer-events: none; margin: 0; }
+@media (max-width: 520px) {
+  .shop-money.is-coin { width: 52px; height: 52px; }
+  .shop-money.is-bill { width: 80px; height: 46px; }
+  .shop-money.is-small.is-coin { width: 40px; height: 40px; }
+  .shop-money.is-small.is-bill { width: 62px; height: 34px; }
+  .shop-wallet { gap: 7px; }
+  .shop-wallet-btn { padding: 6px 7px 4px; }
+}

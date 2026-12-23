@@ -1628,9 +1628,448 @@
     rafId = requestAnimationFrame(loop);
   }
 
+
+  /* ==================== 6. 小小老闆找錢 ==================== */
+  // Ollie：100 以內數硬幣（20 以內 1 元逐一點數；20 以上只以 10 為單位）
+  // 珊珊：100 以內認面額湊錢／找零（50/10/5/1）
+  // Vic：10000 以內多件合計、打折、買二送一、大鈔找零、最少張數獎勵
+  const SHOP_DENOMS = {
+    k: [10, 1],
+    g12: [50, 10, 5, 1],
+    g3: [1000, 500, 100, 50, 10, 5, 1]
+  };
+  const SHOP_ITEMS_K_SMALL = [
+    { emoji: '🍬', name: '糖果' }, { emoji: '🍭', name: '棒棒糖' },
+    { emoji: '🍪', name: '餅乾' }, { emoji: '🧃', name: '果汁' },
+    { emoji: '🍎', name: '蘋果' }, { emoji: '✏️', name: '鉛筆' },
+    { emoji: '🍦', name: '冰棒' }, { emoji: '🍩', name: '甜甜圈' }
+  ];
+  const SHOP_ITEMS_K_BIG = [
+    { emoji: '🧸', name: '小熊玩偶' }, { emoji: '🚗', name: '玩具車' },
+    { emoji: '⚽', name: '皮球' }, { emoji: '📚', name: '故事書' },
+    { emoji: '🎨', name: '彩色筆' }, { emoji: '🧩', name: '拼圖' },
+    { emoji: '🪁', name: '風箏' }, { emoji: '🎒', name: '小背包' }
+  ];
+  const SHOP_ITEMS_G12 = [
+    { emoji: '🍦', name: '冰淇淋' }, { emoji: '🧁', name: '杯子蛋糕' },
+    { emoji: '📒', name: '筆記本' }, { emoji: '🖍️', name: '蠟筆' },
+    { emoji: '🍔', name: '漢堡' }, { emoji: '🥤', name: '珍珠奶茶' },
+    { emoji: '🧸', name: '娃娃' }, { emoji: '🚙', name: '小汽車' },
+    { emoji: '🍓', name: '草莓' }, { emoji: '🎈', name: '氣球' }
+  ];
+  const SHOP_ITEMS_G3 = [
+    { emoji: '📚', name: '百科全書', prices: [350, 480, 650, 880] },
+    { emoji: '🎒', name: '書包', prices: [690, 850, 990, 1280] },
+    { emoji: '👟', name: '運動鞋', prices: [890, 1180, 1450, 1980] },
+    { emoji: '🧸', name: '大玩偶', prices: [450, 680, 920] },
+    { emoji: '🚲', name: '腳踏車', prices: [2800, 3500, 4200, 4800] },
+    { emoji: '⌚', name: '兒童手錶', prices: [590, 790, 1090] },
+    { emoji: '🎮', name: '遊戲片', prices: [990, 1290, 1590, 1890] },
+    { emoji: '🧩', name: '樂高積木', prices: [760, 1150, 1680, 2400] },
+    { emoji: '🏸', name: '羽球拍', prices: [550, 820, 1100] },
+    { emoji: '🎧', name: '耳機', prices: [690, 990, 1490] },
+    { emoji: '🍰', name: '生日蛋糕', prices: [480, 680, 880] },
+    { emoji: '🛴', name: '滑板車', prices: [1350, 1750, 2200] }
+  ];
+
+  function shopRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // 貪婪找零（台灣面額為 canonical，最少張數即貪婪解）
+  function shopGreedy(amount, denoms) {
+    const counts = {};
+    let rest = amount, pieces = 0;
+    denoms.forEach(d => {
+      counts[d] = Math.floor(rest / d);
+      pieces += counts[d];
+      rest -= counts[d] * d;
+    });
+    return { counts, pieces, rest };
+  }
+  function shopWallet(target, denoms, rng, extraMax) {
+    const g = shopGreedy(target, denoms);
+    const wallet = {};
+    denoms.forEach(d => {
+      wallet[d] = g.counts[d] + Math.floor(rng() * (extraMax + 1));
+    });
+    return wallet;
+  }
+  function shopFmt(n) { return n.toLocaleString('en-US'); }
+
+  function buildShopBank(level) {
+    const bank = [];
+    const N = 120;
+    for (let seed = 1; seed <= N; seed++) {
+      const rng = shopRng(seed * 2654435761 + level.length * 131 + level.charCodeAt(0));
+      const ri = (min, max) => min + Math.floor(rng() * (max - min + 1));
+      const pick = arr => arr[Math.floor(rng() * arr.length)];
+      let q = null;
+
+      if (level === 'k') {
+        const big = seed % 2 === 0;
+        const item = pick(big ? SHOP_ITEMS_K_BIG : SHOP_ITEMS_K_SMALL);
+        const total = big ? ri(3, 10) * 10 : ri(3, 20);
+        const denom = big ? 10 : 1;
+        q = {
+          id: `shop_k_${seed}`, mode: 'pay', items: [{ ...item, price: total, qty: 1 }],
+          total, paid: null, target: total, denoms: [denom],
+          wallet: { [denom]: total / denom + ri(0, 3) },
+          prompt: big
+            ? `客人買${item.name} ${total} 元，請數 ${total / 10} 個 10 元硬幣放進收銀台！`
+            : `客人買${item.name} ${total} 元，請數 ${total} 個 1 元硬幣放進收銀台！`,
+          explain: `${total} 元 ＝ ${total / denom} 個 ${denom} 元硬幣`
+        };
+      } else if (level === 'g12') {
+        const item = pick(SHOP_ITEMS_G12);
+        const qty = seed % 3 === 0 ? 2 : 1;
+        let total = ri(6, qty === 2 ? 45 : 95);
+        if (qty === 2) total = total * 2;
+        const unit = Math.round(total / qty);
+        total = unit * qty;
+        const mode = seed % 2 === 0 ? 'change' : 'pay';
+        const paid = mode === 'change' ? (total < 50 ? 50 : 100) : null;
+        const target = mode === 'change' ? paid - total : total;
+        q = {
+          id: `shop_g12_${seed}`, mode,
+          items: [{ ...item, price: unit, qty }],
+          total, paid, target, denoms: SHOP_DENOMS.g12.slice(),
+          wallet: shopWallet(target, SHOP_DENOMS.g12, rng, 2),
+          prompt: mode === 'change'
+            ? `客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付了 ${paid} 元，要找多少錢？`
+            : `客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，請湊出剛好的錢！`,
+          explain: mode === 'change'
+            ? `${paid} − ${total} ＝ ${target} 元`
+            : `剛好 ${total} 元`
+        };
+      } else {
+        const kind = seed % 5; // 0,1,2 一般多件；3 打折；4 買二送一
+        let items = [], total = 0, promoText = '';
+        if (kind === 3) {
+          const it = pick(SHOP_ITEMS_G3);
+          const price = pick(it.prices.filter(p => p % 10 === 0)) || it.prices[0];
+          const qty = ri(1, 2);
+          const rate = pick([9, 8, 7]);
+          total = Math.round(price * qty * rate / 10);
+          items = [{ emoji: it.emoji, name: it.name, price, qty }];
+          promoText = `今天打 ${rate} 折！`;
+          q = { promo: `打${rate}折`, explain: `${shopFmt(price)} × ${qty} × ${rate}/10 ＝ ${shopFmt(total)} 元` };
+        } else if (kind === 4) {
+          const it = pick(SHOP_ITEMS_G3.filter(x => x.prices[0] <= 2000));
+          const price = pick(it.prices);
+          total = price * 2;
+          items = [{ emoji: it.emoji, name: it.name, price, qty: 3 }];
+          promoText = '買二送一！';
+          q = { promo: '買二送一', explain: `買二送一，只付 2 個的錢：${shopFmt(price)} × 2 ＝ ${shopFmt(total)} 元` };
+        } else {
+          const count = ri(2, 3);
+          const used = new Set();
+          for (let i = 0; i < count; i++) {
+            let it = pick(SHOP_ITEMS_G3);
+            let guard = 0;
+            while (used.has(it.name) && guard++ < 10) it = pick(SHOP_ITEMS_G3);
+            used.add(it.name);
+            const price = pick(it.prices);
+            const qty = ri(1, 2);
+            items.push({ emoji: it.emoji, name: it.name, price, qty });
+            total += price * qty;
+          }
+          if (total > 9800) { // 超出就縮減數量，保證 10000 以內
+            items.forEach(x => { x.qty = 1; });
+            total = items.reduce((s, x) => s + x.price, 0);
+          }
+          q = { promo: '', explain: items.map(x => `${shopFmt(x.price)}×${x.qty}`).join('＋') + ` ＝ ${shopFmt(total)} 元` };
+        }
+        const unit = total < 400 ? 100 : (total < 2000 ? 500 : 1000);
+        let paid = Math.ceil((total + 1) / unit) * unit;
+        if (paid > 10000) paid = 10000;
+        const target = paid - total;
+        const itemText = items.map(x => `${x.name}×${x.qty}`).join('、');
+        q = Object.assign(q, {
+          id: `shop_g3_${seed}`, mode: 'change', items, total, paid, target,
+          denoms: SHOP_DENOMS.g3.slice(),
+          wallet: shopWallet(target, SHOP_DENOMS.g3, rng, 1),
+          prompt: `客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元，要找多少錢？用最少張數找零有獎勵！`
+        });
+        q.explain += `；${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(target)} 元`;
+      }
+      q.level = level;
+      q.minPieces = shopGreedy(q.target, q.denoms).pieces;
+      bank.push(q);
+    }
+    return bank;
+  }
+
+  function startShopChange() {
+    const level = App.state.level;
+    const battle = App.createBattle({ capBossHp: 8 });
+    const monster = battle.monster();
+    const bank = buildShopBank(level);
+    const queue = App.smartShuffle('shopChange_' + level, bank, x => x.id);
+    let idx = 0, correct = 0, mistakes = 0, bonus = 0, ended = false, locked = false;
+    let nextTimer = null, hintTimer = null;
+    const history = [];
+    const zyMap = (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {};
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `💰 找對 ${correct} / ${battle.bossMaxHp()} 位客人` + (bonus ? `・🏅最少張數獎勵 ×${bonus}` : '');
+    }
+    function zyText(str) {
+      if (level !== 'k') return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) {
+        frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
+      }
+      return frag;
+    }
+    function moneyNode(d, small) {
+      const isBill = d >= 100;
+      return el('span', { class: `shop-money d${d}` + (isBill ? ' is-bill' : ' is-coin') + (small ? ' is-small' : '') },
+        el('span', { class: 'shop-money-val' }, shopFmt(d)),
+        el('span', { class: 'shop-money-unit' }, '元')
+      );
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+      const q = queue[idx % queue.length];
+      let hist = history.find(h => h.id === q.id);
+      if (!hist) {
+        hist = { id: q.id, q: q.prompt, ans: `找／付 ${shopFmt(q.target)} 元`, tip: q.explain, wrong: false };
+        history.push(hist);
+      }
+      const tray = []; // 已放入收銀台的面額陣列
+      const walletLeft = Object.assign({}, q.wallet);
+
+      const $items = el('div', { class: 'shop-items' },
+        q.items.map(x => el('div', { class: 'shop-item' },
+          el('span', { class: 'shop-item-emoji' }, x.emoji),
+          el('span', { class: 'shop-item-name' }, zyText(x.name + (x.qty > 1 ? ` ×${x.qty}` : ''))),
+          el('span', { class: 'shop-item-price' }, `${shopFmt(x.price)} 元`)
+        ))
+      );
+      const $info = el('div', { class: 'shop-info' },
+        el('span', null, `🧾 總共 ${shopFmt(q.total)} 元`),
+        q.paid ? el('span', null, `💵 客人付 ${shopFmt(q.paid)} 元`) : null,
+        q.promo ? el('span', { class: 'shop-promo' }, `🏷️ ${q.promo}`) : null
+      );
+      const $tray = el('div', { class: 'shop-tray' });
+      const $traySum = el('div', { class: 'shop-tray-sum' });
+      const $wallet = el('div', { class: 'shop-wallet' });
+      const $fb = el('div');
+      const walletBtns = {};
+
+      function trayTotal() { return tray.reduce((s, d) => s + d, 0); }
+      function renderTray() {
+        $tray.innerHTML = '';
+        if (!tray.length) {
+          $tray.appendChild(el('span', { class: 'shop-tray-empty' }, '🛒 收銀台是空的，點下面的錢放進來'));
+        } else {
+          tray.forEach((d, i) => {
+            const chip = el('button', { class: 'shop-tray-chip', title: '點一下拿回來' }, moneyNode(d, true));
+            chip.addEventListener('click', () => {
+              if (locked || ended) return;
+              tray.splice(i, 1);
+              walletLeft[d]++;
+              App.sfx('flip');
+              renderTray(); renderWallet();
+            });
+            $tray.appendChild(chip);
+          });
+        }
+        const sum = trayTotal();
+        $traySum.textContent = level === 'k'
+          ? `收銀台裡有 ${tray.length} 個硬幣，共 ${shopFmt(sum)} 元`
+          : `收銀台共 ${shopFmt(sum)} 元（${tray.length} 張／個）`;
+      }
+      function renderWallet() {
+        q.denoms.forEach(d => {
+          const btn = walletBtns[d];
+          if (!btn) return;
+          btn.disabled = locked || walletLeft[d] <= 0;
+          btn.querySelector('.shop-wallet-left').textContent = `剩 ${walletLeft[d]}`;
+          btn.classList.toggle('is-empty', walletLeft[d] <= 0);
+        });
+      }
+      function flyToTray(fromBtn, d) {
+        try {
+          const a = fromBtn.getBoundingClientRect();
+          const b = $tray.getBoundingClientRect();
+          if (!a.width || !b.width || !document.body.animate) return;
+          const clone = moneyNode(d, true);
+          clone.classList.add('shop-fly');
+          clone.style.left = (a.left + a.width / 2 - 26) + 'px';
+          clone.style.top = (a.top + a.height / 2 - 18) + 'px';
+          document.body.appendChild(clone);
+          const anim = clone.animate([
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.7)`, opacity: .85 }
+          ], { duration: 380, easing: 'ease-in-out' });
+          anim.onfinish = () => clone.remove();
+          setTimeout(() => clone.remove(), 600);
+        } catch (e) { /* 動畫失敗不影響遊戲 */ }
+      }
+
+      q.denoms.forEach(d => {
+        const btn = el('button', { class: 'shop-wallet-btn' },
+          moneyNode(d),
+          el('span', { class: 'shop-wallet-left' }, '')
+        );
+        btn.addEventListener('click', () => {
+          if (locked || ended || walletLeft[d] <= 0) return;
+          walletLeft[d]--;
+          tray.push(d);
+          App.sfx('flip');
+          flyToTray(btn, d);
+          renderTray(); renderWallet();
+        });
+        walletBtns[d] = btn;
+        $wallet.appendChild(btn);
+      });
+
+      const $clearBtn = el('button', { class: 'pill-btn', onclick: () => {
+        if (locked || ended) return;
+        tray.forEach(d => walletLeft[d]++);
+        tray.length = 0;
+        App.sfx('flip');
+        renderTray(); renderWallet();
+      } }, '↩️ 清除重來');
+
+      const $submitBtn = el('button', { class: 'action-btn c-green', onclick: submit },
+        q.mode === 'change' ? '✅ 確定找錢！' : '✅ 確定付錢！');
+
+      function submit() {
+        if (locked || ended) return;
+        const sum = trayTotal();
+        if (sum === q.target) {
+          locked = true;
+          correct++;
+          const isMin = tray.length === q.minPieces;
+          if (level === 'g3' && isMin) bonus++;
+          battle.hitBoss();
+          App.confetti(isMin && level === 'g3' ? 40 : 24);
+          updateHud();
+          renderWallet();
+          $fb.innerHTML = '';
+          $fb.appendChild(el('div', { class: 'feedback good' },
+            el('div', null, level === 'g3' && isMin
+              ? `🏅 太厲害了！${shopFmt(q.target)} 元而且是最少張數（${tray.length} 張／個），拿到獎勵！`
+              : `🎉 找對了！${shopFmt(q.target)} 元，客人開心離開！`),
+            el('span', { class: 'meaning' }, `💡 ${q.explain}`)
+          ));
+          const isDone = battle.isHeroDead() || battle.isBossDead();
+          nextTimer = setTimeout(() => {
+            if (isDone) return finish();
+            idx++;
+            show();
+          }, 2100);
+        } else {
+          mistakes++;
+          hist.wrong = true;
+          battle.hitHero();
+          updateHud();
+          $tray.classList.remove('is-wrong');
+          void $tray.offsetWidth;
+          $tray.classList.add('is-wrong');
+          $fb.innerHTML = '';
+          $fb.appendChild(el('div', { class: 'feedback bad' },
+            sum < q.target
+              ? `🙅 客人搖頭：「還不夠喔，再多放一點！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`
+              : `🙅 客人搖頭：「太多了啦，拿回來一點！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+          if (battle.isHeroDead()) {
+            locked = true;
+            nextTimer = setTimeout(finish, 1200);
+          }
+        }
+      }
+
+      // 放大鏡道具：閃爍提示下一個該放的面額（貪婪解的下一步）
+      if (battle.setOptionHintFn) {
+        battle.setOptionHintFn(() => {
+          if (ended || locked) return false;
+          const need = q.target - trayTotal();
+          if (need <= 0) {
+            $tray.classList.add('is-hint');
+            clearTimeout(hintTimer);
+            hintTimer = setTimeout(() => $tray.classList.remove('is-hint'), 2600);
+            return true;
+          }
+          const d = q.denoms.find(x => x <= need && walletLeft[x] > 0) || q.denoms[q.denoms.length - 1];
+          const btn = walletBtns[d];
+          if (!btn) return false;
+          btn.classList.add('is-hint');
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(() => btn.classList.remove('is-hint'), 2600);
+          return true;
+        });
+      }
+
+      const $card = el('div', { class: 'question-card shop-card' },
+        el('div', { class: 'prompt shop-prompt' }, '💰 ', zyText(q.prompt)),
+        $items,
+        $info,
+        $tray,
+        $traySum,
+        el('div', { class: 'shop-wallet-label' }, level === 'k' ? '👇 點硬幣放進收銀台' : '👇 點錢放進收銀台（點收銀台裡的錢可以拿回來）'),
+        $wallet,
+        el('div', { class: 'shop-actions' }, $clearBtn, $submitBtn)
+      );
+      if (App.speakBtn) {
+        const $speak = App.speakBtn(() => q.prompt);
+        if ($speak) $card.appendChild($speak);
+      }
+
+      renderTray();
+      renderWallet();
+      $body.append($card, $fb);
+      if (level === 'k' && App.speak) App.speak(q.prompt);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `小小老闆！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(history, '💰 小小老闆找錢解析');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `找對 ${correct} / ${battle.bossMaxHp()} 位客人（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️${bonus ? `・🏅最少張數獎勵 ×${bonus}` : ''}）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startShopChange, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $body
+    ], { title: `${App.levelTitle()}｜小小老闆找錢` });
+
+    show();
+    App.onCleanup(() => { clearTimeout(nextTimer); clearTimeout(hintTimer); });
+  }
+
+
   App.games.clockMaker = { start: startClockMaker };
   App.games.taiwanMap = { start: startTaiwanMap };
   App.games.shinchanQuiz = { start: startShinchanQuiz };
   App.games.measureQuiz = { start: startMeasureQuiz };
   App.games.magnetGame = { start: startMagnetGame };
+  App.games.shopChange = { start: startShopChange, buildBank: buildShopBank, greedy: shopGreedy };
 })();
