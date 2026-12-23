@@ -6205,3 +6205,7 @@ html,body{color:#f4f7ff}
 @keyframes frogSplash{0%{opacity:1;transform:scale(.4, .18)}100%{opacity:0;transform:scale(5.2,1.5)}}
 @media (max-width:520px){.frog-hero{width:62px;height:85px}}
 @media (prefers-reduced-motion:reduce){.frog-ripples,.frog-hero.celebrate .frog-hero-img,.frog-splash{animation:none!important}}
+
+/* v230 注音看不到修正：深藍注音在深藍底改淺黃高對比；黃/金亮底保留深字 */
+rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.tw-target-name rt,.tw-target-name rt.zy-rt,.frog-sign rt,.combo-badge rt,.dlg-mode-badge rt{color:#1f2a44!important;text-shadow:none}
