@@ -2,9 +2,9 @@
 
 純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。39 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=190
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=191
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=190`
+- **目前版本**：`?v=191`
 
 ## 👥 玩家與角色入口
 

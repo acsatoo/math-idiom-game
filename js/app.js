@@ -7,6 +7,7 @@
   const $sound = document.getElementById('btn-sound');
   const $dexBtn = document.getElementById('btn-dex');
   const $hubBtn = document.getElementById('btn-hub');
+  const $version = document.getElementById('top-version');
 
   const LEVELS = {
     k:   { name: "Ollie", player: 'Ollie', emoji: '🧒' },
@@ -25,6 +26,7 @@
       return m ? `v${m[1]}` : '';
     } catch (_) { return ''; }
   })();
+  if ($version && APP_VERSION) { $version.textContent = `版本 ${APP_VERSION}`; $version.hidden = false; }
 
   const state = {
     level: null,          // 'k' | 'g12' | 'g3'
@@ -1941,7 +1943,6 @@
         onEnter: () => { state.testMode = false; showLevel('g3'); } },
       { id: 'test54088', cls: 'c-green', name: '54088', speakName: '五四零八八', accent: '#d9b380',
         aria: '54088 測試模式', art: dadHomeSvg('Card'),
-        badge: APP_VERSION ? `版本 ${APP_VERSION}` : '',
         onEnter: () => { state.testMode = true; showLevel('g3'); } },
       { id: 'admin', cls: 'c-purple', name: "administrator", speakName: 'administrator', speakLang: 'en', accent: '#e8c476',
         aria: "administrator 管理員登入", art: gearHomeSvg('Card'),
