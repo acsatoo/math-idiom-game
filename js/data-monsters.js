@@ -321,8 +321,12 @@ window.buildMonsterSvg = function (m) {
 
 window.getMonsterImgSrc = function (m) {
   if (!m) return '';
-  const data = window.MONSTER_IMAGE_DATA && window.MONSTER_IMAGE_DATA[m.id];
+  const data = window.monsterImageData ? window.monsterImageData(m.id)
+    : (window.MONSTER_IMAGE_DATA && window.MONSTER_IMAGE_DATA[m.id]);
   if (data) return 'data:image/webp;base64,' + data;
+  if (window.loadMonsterChunk) window.loadMonsterChunk(m.id);
   if (m.hasSvg) return `img/monsters/${m.id}.svg?v=24`;
-  return window.buildMonsterSvg(m);
+  // 保底 SVG 內嵌 monster 標記，chunk 載入後載入器可辨識並換成 3D 圖
+  return window.buildMonsterSvg(m).replace('%3C%2Fsvg%3E',
+    encodeURIComponent('<!--monster:' + m.id + '-->') + '%3C%2Fsvg%3E');
 };

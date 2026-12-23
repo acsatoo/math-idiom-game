@@ -10,10 +10,27 @@
     if (tier === 'age10') return { all: window.ENGLISH_G3 || [], imgDir: 'img/en-g3', badge: '🔥 English (Age 10)', harder: true };
     return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
   }
+  const enPicChunksLoading = {};
+  function loadEnPicChunk(slug) {
+    const n = window.EN_PIC_CHUNK && window.EN_PIC_CHUNK[slug];
+    if (!n || enPicChunksLoading[n]) return;
+    enPicChunksLoading[n] = true;
+    const s = document.createElement('script');
+    s.src = 'js/en-pics-' + n + '.js?v=236';
+    s.onload = () => {
+      document.querySelectorAll('img[src*=".svg"]').forEach(img => {
+        const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);
+        const d3 = m && window.EN_PIC_DATA && window.EN_PIC_DATA[m[1]];
+        if (d3) img.src = 'data:image/webp;base64,' + d3;
+      });
+    };
+    document.head.appendChild(s);
+  }
   function imgSrc(item, imgDir) {
     const slug = item.img || (item.src || '').split('/').pop().replace(/\.svg$/, '');
     const d3 = window.EN_PIC_DATA && window.EN_PIC_DATA[slug];
     if (d3) return 'data:image/webp;base64,' + d3;
+    loadEnPicChunk(slug);
     return `${item.src || (imgDir + '/' + item.img + '.svg')}?v=${IMG_VER}`;
   }
 
