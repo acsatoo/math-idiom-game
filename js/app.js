@@ -1319,13 +1319,25 @@
       placeholder: '請輸入管理員密碼',
       autocomplete: 'off'
     });
-    const submit = () => {
-      if ($input.value === 'howdareyou') {
+    let verifying = false;
+    const submit = async () => {
+      if (verifying) return;
+      if (!window.Rewards || !Rewards.verifyAdmin) {
+        $err.textContent = '❌ 後台驗證功能尚未載入，請重新整理頁面。';
+        return;
+      }
+      verifying = true;
+      $err.style.color = '#5b6980';
+      $err.textContent = '⏳ 正在向雲端驗證…';
+      const result = await Rewards.verifyAdmin($input.value);
+      verifying = false;
+      if (result && result.ok) {
         backdrop.remove();
-        if (window.Rewards && Rewards.showAdmin) Rewards.showAdmin();
+        Rewards.showAdmin();
       } else {
         sfx('bad');
-        $err.textContent = '❌ 密碼錯誤，請再試一次！';
+        $err.style.color = '#e03c31';
+        $err.textContent = '❌ ' + ((result && result.message) || '驗證失敗，請稍後再試。');
         $input.value = '';
         $input.focus();
       }
@@ -1336,7 +1348,7 @@
       el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
         el('div', { style: 'font-size:2.8rem' }, '🛡️'),
         el('h3', { class: 'modal-title' }, "I'm administrator"),
-        el('div', { style: 'font-size:0.95rem;font-weight:700;color:#5b6980' }, '管理員專用後台，請輸入密碼進入'),
+        el('div', { style: 'font-size:0.95rem;font-weight:700;color:#5b6980' }, '管理員專用後台，請輸入密碼進入（密碼由雲端驗證）'),
         $input,
         $err,
         el('div', { class: 'btn-row' },

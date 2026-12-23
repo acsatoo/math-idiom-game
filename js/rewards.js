@@ -4,6 +4,9 @@
   const CONFIG = {
     // 貼上你的 Google Apps Script 網頁應用程式網址（也可在遊戲內「⚙️ 雲端設定」貼上）
     SHEET_API_URL: 'https://script.google.com/macros/s/AKfycbx7830CDTnBzmMyp3eehy4IGZiK2Am67-4qVheJHcb5D_Z6S644AcW0iYr4DI99ef92KQ/exec',
+    // 同步 token：必須與 Apps Script 指令碼屬性 SYNC_TOKEN 完全相同。
+    // 它會出現在公開前端，只能擋隨機掃描／誤觸；後台密碼不在前端，存在 Apps Script 指令碼屬性。
+    SYNC_TOKEN: '675875e1c73bf210fb39a5e94c4babb440536f01132f2324',
 
     // 5 種大獎與對應字卡（吃牛排、吃燒肉共用「吃」字卡）
     PRIZES: [
@@ -147,14 +150,14 @@
     try { localStorage.setItem(LS_ADMIN_KEY, JSON.stringify(norm)); } catch (e) {}
     const st = defaultState();
     st.shopBought = { _adminCfg: norm };
-    return pushToSheet('__CONFIG__', st, '管理員設定', logDetail || '更新後台設定');
+    return pushToSheet('__CONFIG__', st, '管理員設定', logDetail || '更新後台設定', { admin: true });
   }
 
   async function syncAdminConfig() {
     const url = getApiUrl();
     if (!url) return getAdminConfig();
     try {
-      const res = await fetch(`${url}?player=${encodeURIComponent('__CONFIG__')}&_=${Date.now()}`);
+      const res = await fetch(`${url}?player=${encodeURIComponent('__CONFIG__')}&token=${encodeURIComponent(CONFIG.SYNC_TOKEN)}&_=${Date.now()}`);
       const data = await res.json();
       if (data && data.ok && data.state && data.state.shopBought && data.state.shopBought._adminCfg) {
         const norm = normalizeAdminConfig(data.state.shopBought._adminCfg);
@@ -171,6 +174,40 @@
   }
   function setApiUrl(url) {
     try { localStorage.setItem(LS_URL_KEY, (url || '').trim()); } catch (e) {}
+  }
+
+  /* ---------- 家長後台驗證（密碼只存在 Apps Script 指令碼屬性） ---------- */
+  let adminSession = null; // { token, expiresAt }，只放記憶體，重新整理後需重新登入
+
+  function isAdminSessionValid() {
+    return !!(adminSession && adminSession.token && adminSession.expiresAt > Date.now());
+  }
+
+  async function verifyAdmin(password) {
+    const url = getApiUrl();
+    if (!url) return { ok: false, error: 'NO_API_URL', message: '尚未設定雲端同步網址，無法驗證後台密碼。' };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'adminAuth', token: CONFIG.SYNC_TOKEN, password: String(password || '') })
+      });
+      const data = await res.json();
+      if (data && data.ok && data.adminToken) {
+        adminSession = { token: data.adminToken, expiresAt: Number(data.expiresAt) || (Date.now() + 30 * 60 * 1000) };
+        return { ok: true };
+      }
+      adminSession = null;
+      const messages = {
+        BAD_PASSWORD: '密碼錯誤，請再試一次！',
+        BAD_TOKEN: '同步驗證設定不一致，請確認 Apps Script 的 SYNC_TOKEN 設定。',
+        SERVER_NOT_CONFIGURED: '雲端後端尚未完成安全設定（指令碼屬性未設定），請先完成部署步驟。'
+      };
+      return { ok: false, error: (data && data.error) || 'AUTH_FAILED', message: messages[data && data.error] || '驗證失敗，請稍後再試。' };
+    } catch (e) {
+      adminSession = null;
+      return { ok: false, error: 'OFFLINE', message: '連不上雲端，無法驗證密碼。請確認網路後再試；孩子遊玩與本機存檔不受影響。' };
+    }
   }
 
   function defaultState() {
@@ -266,7 +303,7 @@
     if (!url) return loadLocal(player);
     syncStatus = { state: 'syncing', msg: '同步中...' };
     try {
-      const res = await fetch(`${url}?player=${encodeURIComponent(player)}&_=${Date.now()}`);
+      const res = await fetch(`${url}?player=${encodeURIComponent(player)}&token=${encodeURIComponent(CONFIG.SYNC_TOKEN)}&_=${Date.now()}`);
       const data = await res.json();
       if (data && data.ok && data.state) {
         const remote = normalizeState(data.state);
@@ -308,7 +345,14 @@
     const url = getApiUrl();
     if (!url) return Promise.resolve(false);
     syncStatus = { state: 'syncing', msg: '儲存至雲端...' };
-    const snapshot = JSON.stringify({ player, state, logAction, logDetail });
+    const snapshot = JSON.stringify({
+      action: 'sync',
+      token: CONFIG.SYNC_TOKEN,
+      player, state, logAction, logDetail,
+      admin: !!(options && options.admin),
+      adminToken: (options && options.admin && isAdminSessionValid()) ? adminSession.token : undefined,
+      forceOverwriteDex: !!forceDex
+    });
     const prev = pushQueues[player] || Promise.resolve(true);
     const task = prev.then(() =>
       fetch(url, {
@@ -332,9 +376,16 @@
             }
             saveLocal(player, latest);
             syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
+            // 伺服器增幅截斷（多半是離線累積）：用最新本機狀態自動補送分批追上，不影響遊玩
+            const retry = (options && options._clampRetry) || 0;
+            if (d.clamped && d.clamped.length && retry < 20 && player !== '__CONFIG__') {
+              return pushToSheet(player, loadLocal(player), '同步補送', '離線進度分批同步', { _clampRetry: retry + 1 });
+            }
             return true;
           }
-          syncStatus = { state: 'err', msg: '雲端同步失敗' };
+          syncStatus = { state: 'err', msg: d && d.error === 'ADMIN_AUTH_REQUIRED'
+            ? '管理員驗證已失效，雲端未更新（本機已保留）'
+            : '雲端同步失敗（本機已保留）' };
           return false;
         })
         .catch(() => {
@@ -640,7 +691,7 @@
     if (st.shopBought && (st.shopBought._playLog || st.shopBought._restUntil)) {
       delete st.shopBought._playLog;
       delete st.shopBought._restUntil;
-      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數與休息鎖定`);
+      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數與休息鎖定`, { admin: isAdminSessionValid() });
     }
     return st;
   }
@@ -894,6 +945,7 @@
 
   /* ==================== 🛡️ 管理員後台 (I'm administrator) ==================== */
   function showAdmin() {
+    if (!isAdminSessionValid()) return false; // 未經 Apps Script 驗證不開後台
     const { el } = App;
     let cfg = getAdminConfig();
     let states = {};
@@ -1161,7 +1213,7 @@
                   class: 'pill-btn on',
                   onclick: () => {
                     st.vouchers.splice(idx, 1);
-                    pushToSheet(p, st, '管理員核銷', `管理員核銷兌換券【${v.name}】`);
+                    pushToSheet(p, st, '管理員核銷', `管理員核銷兌換券【${v.name}】`, { admin: true });
                     App.sfx('good');
                     notify(`✅ 已幫 ${p} 核銷【${v.name}】並同步雲端！`);
                   }
@@ -1181,7 +1233,7 @@
               id: 'v_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               prizeId: pr.id, emoji: pr.emoji, name: pr.name, createdAt: stamp + '（管理員頒發）'
             });
-            pushToSheet(p, st, '管理員頒發', `管理員頒發兌換券【${pr.name}】`);
+            pushToSheet(p, st, '管理員頒發', `管理員頒發兌換券【${pr.name}】`, { admin: true });
             App.sfx('win');
             notify(`🎁 已手動頒發【${pr.name}】兌換券給 ${p}！`);
           }
@@ -1202,7 +1254,7 @@
             onclick: async () => {
               st.coins = Math.max(0, Number($coinsIn.value) || 0);
               st.certs = Math.max(0, Number($certsIn.value) || 0);
-              await pushToSheet(p, st, '管理員調整資產', `金幣=${st.coins}, 獎狀=${st.certs}, 字卡總數=${Object.values(st.cards).reduce((a, b) => a + b, 0)}`);
+              await pushToSheet(p, st, '管理員調整資產', `金幣=${st.coins}, 獎狀=${st.certs}, 字卡總數=${Object.values(st.cards).reduce((a, b) => a + b, 0)}`, { admin: true });
               App.sfx('win');
               notify(`✅ 已儲存 ${p} 的金幣、獎狀與字卡並同步至 Google Sheet！`);
             }
@@ -1373,7 +1425,7 @@
             onclick: async () => {
               st.shopBought._dexClaimed = Math.max(0, Math.floor(Number($claimedIn.value) || 0));
               const cnt = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
-              await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/100 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true });
+              await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/100 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true, admin: true });
               App.sfx('win');
               notify(`✅ 已儲存 ${p} 的怪獸圖鑑（${cnt} / 100 隻）並同步至 Google Sheet！`);
             }
@@ -2249,6 +2301,8 @@
     getApiUrl,
     setApiUrl,
     showHub,
+    verifyAdmin,
+    isAdminSessionValid,
     showAdmin
   };
 })();
