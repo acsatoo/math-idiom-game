@@ -185,10 +185,10 @@
     'b-shoes-canvas':      { style: 'sneaker', pal: { main: '#f8fafc', dark: '#cbd5e1', accent: '#e2543e' } },
     'b-shoes-runner':      { style: 'sneaker', pal: { main: '#2563eb', dark: '#1d4ed8', accent: '#fde047' } },
     'b-shoes-skate':       { style: 'sneaker', pal: { main: '#1f2430', dark: '#11151f', accent: '#f97316' } },
-    'b-shoes-hiking':      { style: 'boots',   pal: { main: '#8a5a33', dark: '#66401f', accent: '#d9a05b' } },
+    'b-shoes-hiking':      { style: 'boots',   detail: 'lace', pal: { main: '#8a5a33', dark: '#66401f', accent: '#d9a05b' } },
     'b-shoes-ninja-tabi':  { style: 'tabi',    pal: { main: '#2b3040', dark: '#171b26', accent: '#e2543e' } },
     'b-shoes-jet':         { style: 'jet',     pal: { main: '#e2543e', dark: '#b23a28', accent: '#fde047' } },
-    'b-shoes-gold-boots':  { style: 'boots',   pal: { main: '#e8b84b', dark: '#b8862e', accent: '#fff3c4' } },
+    'b-shoes-gold-boots':  { style: 'boots',   detail: 'gold', pal: { main: '#e8b84b', dark: '#b8862e', accent: '#fff3c4' } },
     'b-hair-spiky':        { style: 'spiky',  pal: { main: '#33302e', dark: '#1c1a19', light: '#6b6560' } },
     'b-hair-cap':          { style: 'cap',    pal: { main: '#2563eb', dark: '#1d4ed8', light: '#7d9bf0', accent: '#fde047', hair: '#4a3428' } },
     'b-hair-curly':        { style: 'curly',  pal: { main: '#5b3a24', dark: '#3d2716', light: '#8a5f3d' } },
@@ -229,7 +229,7 @@
     'g-shoes-sandals':     { style: 'sandals', pal: { main: '#fbbf24', dark: '#d97706', accent: '#fb7185' } },
     'g-shoes-mary-jane':   { style: 'maryjane',pal: { main: '#3a2a3a', dark: '#241a26', accent: '#fb7185' } },
     'g-shoes-ballet':      { style: 'ballet',  pal: { main: '#f7a8c4', dark: '#e57ba6', accent: '#fde7f3' } },
-    'g-shoes-ice-boots':   { style: 'boots',   pal: { main: '#a8d8f0', dark: '#6fb3dd', accent: '#ffffff', fur: true } },
+    'g-shoes-ice-boots':   { style: 'boots',   detail: 'fur',  pal: { main: '#a8d8f0', dark: '#6fb3dd', accent: '#ffffff', fur: true } },
     'g-shoes-crystal':     { style: 'crystal', pal: { main: '#cdeffb', dark: '#8fc7e8', accent: '#ffffff' } },
     'g-shoes-star':        { style: 'crystal', pal: { main: '#3b3f7a', dark: '#262a57', accent: '#fde047' } },
     'g-hair-bow-band':     { style: 'bowband', pal: { main: '#3a2230', dark: '#241420', light: '#6b4459', accent: '#fb7185' } },
@@ -574,9 +574,33 @@
     const one = ([fx, fy], flip) => {
       const d = flip ? -1 : 1;
       if (style === 'boots') {
-        return `<path d="M${fx - 11},${fy - 22} h22 l2,${22} q${14 * d},2 ${13 * d},8 q-1,6 -13,6 h-${24} q-6,0 -6,-6Z" fill="${pal.main}" ${INK}/>
-          <rect x="${fx - 12}" y="${fy - 24}" width="24" height="9" rx="4" fill="${pal.fur ? '#ffffff' : pal.dark}" ${INK}/>
-          <path d="M${fx - 11},${fy + 8} h${26 * d}" stroke="${pal.accent}" stroke-width="3.6" stroke-linecap="round"/>`;
+        /* 正面靴（v199 重繪）：鞋筒包住褲管、鞋頭朝外、左右鏡像不交叉；
+           Vic 站蛇板雙腿斜張，鞋筒上緣往身體中線偏移貼合小腿，鞋底保持水平踩板。
+           o = 朝外為正的水平偏移，X(o) 換算實際座標。 */
+        const out = flip ? 1 : -1;
+        const X = o => fx + out * o;
+        const s = stance === 'vic' ? 10 : 0; // 鞋筒上緣內移量
+        const cuffFill = pal.fur ? '#ffffff' : pal.dark;
+        const laces = art.detail === 'lace'
+          ? [-13, -7, -1].map(dy =>
+              `<path d="M${X(-s - 6)},${fy + dy} L${X(-s + 6)},${fy + dy + 3} M${X(-s + 6)},${fy + dy} L${X(-s - 6)},${fy + dy + 3}" stroke="${pal.accent}" stroke-width="2.6" stroke-linecap="round"/>`).join('')
+          : '';
+        const deco = art.detail === 'gold'
+          ? `<polygon points="${starPts(X(-s), fy - 8, 6)}" fill="${pal.accent}" ${INK}/>`
+          : art.detail === 'fur'
+            ? `<polygon points="${starPts(X(-s), fy - 6, 5)}" fill="#ffffff" opacity=".95"/>`
+            : '';
+        const furBumps = pal.fur
+          ? [-8, 0, 8].map(o => `<circle cx="${X(-s + o)}" cy="${fy - 17}" r="4.6" fill="#ffffff"/>`).join('')
+          : '';
+        return `<path d="M${X(-s - 11)},${fy - 22} L${X(-s + 11)},${fy - 22} L${X(10 - s * 0.4)},${fy - 3}
+            Q${X(11)},${fy + 2} ${X(16)},${fy + 5} Q${X(22)},${fy + 7} ${X(21)},${fy + 11}
+            Q${X(20)},${fy + 14} ${X(14)},${fy + 14} L${X(-12)},${fy + 14}
+            Q${X(-15)},${fy + 14} ${X(-15)},${fy + 9} L${X(-13)},${fy + 3}Z" fill="${pal.main}" ${INK}/>
+          <path d="M${X(-14)},${fy + 8} Q${X(2)},${fy + 11} ${X(21)},${fy + 9} L${X(20)},${fy + 14} L${X(-12)},${fy + 14} Q${X(-15)},${fy + 13} ${X(-15)},${fy + 8}Z" fill="${pal.dark}" ${INK}/>
+          <path d="M${X(-s - 12)},${fy - 25} L${X(-s + 12)},${fy - 25} L${X(-s + 11)},${fy - 16} L${X(-s - 11)},${fy - 16}Z" fill="${cuffFill}" ${INK}/>
+          ${furBumps}${laces}${deco}
+          <path d="M${X(9)},${fy + 1} Q${X(15)},${fy + 4} ${X(19)},${fy + 8}" fill="none" stroke="${pal.accent}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
       }
       if (style === 'sandals') {
         return `<path d="M${fx - 14},${fy + 6} Q${fx},${fy} ${fx + 16},${fy + 5} L${fx + 16},${fy + 12} Q${fx},${fy + 16} ${fx - 14},${fy + 12}Z" fill="${pal.main}" ${INK}/>

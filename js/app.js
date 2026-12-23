@@ -1523,19 +1523,7 @@
     let activeCat = cats[0] ? cats[0].id : 'top';
     let outfit = Rewards.getOutfit(player, testOpt);
     let dirty = false; // 購買/裝備/卸下成功後，關閉商店要重繪選島頁讓人物造型即時生效
-    // Ollie/珊珊注音（Vic 由 body.no-zhuyin 隱藏 rt）：zyK＋商店專用補字
-    const zyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, {
-      '鏡':'ㄐㄧㄥˋ','武':'ㄨˇ','烈':'ㄌㄧㄝˋ','焰':'ㄧㄢˋ','連':'ㄌㄧㄢˊ','忍':'ㄖㄣˇ','者':'ㄓㄜˇ','士':'ㄕˋ',
-      '鎧':'ㄎㄞˇ','甲':'ㄐㄧㄚˇ','戰':'ㄓㄢˋ','袍':'ㄆㄠˊ','仔':'ㄗㄞˇ','格':'ㄍㄜˊ','紋':'ㄨㄣˊ','迷':'ㄇㄧˊ',
-      '虹':'ㄏㄨㄥˊ','探':'ㄊㄢˋ','險':'ㄒㄧㄢˇ','登':'ㄉㄥ','靴':'ㄒㄩㄝ','射':'ㄕㄜˋ','刺':'ㄘˋ','蝟':'ㄨㄟˋ',
-      '捲':'ㄐㄩㄢˇ','龐':'ㄆㄤˊ','莫':'ㄇㄛˋ','霍':'ㄏㄨㄛˋ','級':'ㄐㄧˊ','框':'ㄎㄨㄤ','酷':'ㄎㄨˋ','炫':'ㄒㄩㄢˋ',
-      '目':'ㄇㄨˋ','罩':'ㄓㄠˋ','未':'ㄨㄟˋ','科':'ㄎㄜ','技':'ㄐㄧˋ','劍':'ㄐㄧㄢˋ','壘':'ㄌㄟˇ','槍':'ㄑㄧㄤ',
-      '獵':'ㄌㄧㄝˋ','弓':'ㄍㄨㄥ','箭':'ㄐㄧㄢˋ','雷':'ㄌㄟˊ','屠':'ㄊㄨˊ','聖':'ㄕㄥˋ','碎':'ㄙㄨㄟˋ','芭':'ㄅㄚ',
-      '蕾':'ㄌㄟˇ','雪':'ㄒㄩㄝˇ','主':'ㄓㄨˇ','女':'ㄋㄩˇ','尾':'ㄨㄟˇ','光':'ㄍㄨㄤ','蓬':'ㄆㄥˊ','晶':'ㄐㄧㄥ',
-      '箍':'ㄍㄨ','丸':'ㄨㄢˊ','編':'ㄅㄧㄢ','墨':'ㄇㄛˋ','寶':'ㄅㄠˇ','鑽':'ㄗㄨㄢˋ','魔':'ㄇㄛˊ','法':'ㄈㄚˇ',
-      '權':'ㄑㄩㄢˊ','精':'ㄐㄧㄥ','靈':'ㄌㄧㄥˊ','普':'ㄆㄨˇ','傳':'ㄔㄨㄢˊ','造':'ㄗㄠˋ','櫃':'ㄍㄨㄟˋ','已':'ㄧˇ','幣':'ㄅㄧˋ'
-    });
-    const zyText = (t) => rubyWord(String(t), [...String(t)].map(ch => zyMap[ch]));
+    // 商店不顯示注音（v199 起，所有玩家）；朗讀 🔊 保留
     let tryEquipped = Object.assign({}, outfit.equipped);
     let selectedId = tryEquipped[activeCat] || null;
     let message = state.testMode ? '🧪 測試模式：免費試穿／購買，不寫入紀錄' : '點商品先試穿，喜歡再買或裝備！';
@@ -1613,7 +1601,7 @@
                 'Shop' + (++outfitUidSeq), { animated: false })
             }),
             item ? el('div', { class: 'outfit-shop-selected' },
-              el('strong', { class: 'outfit-shop-selected-name' }, zyText(item.name),
+              el('strong', { class: 'outfit-shop-selected-name' }, item.name,
                 optSpeakBtn(() => `${item.name}。${item.desc || ''}`)),
               el('span', null, `${rarityName[item.rarity] || item.rarity}・${item.desc || ''}`),
               shortCoins > 0
@@ -1641,7 +1629,7 @@
                 if (state.level === 'k') speak(cat.name); // Ollie 看不懂分類名，切換就唸
                 render();
               }
-            }, `${cat.emoji} `, zyText(cat.name)))),
+            }, `${cat.emoji} `, cat.name))),
             el('div', { class: 'outfit-shop-grid' },
               catalog.filter(it => it.cat === activeCat).map(it => {
                 const has = owned.has(it.id);
@@ -1663,7 +1651,7 @@
                     class: 'outfit-shop-item-art',
                     html: Outfit.renderItemPreview(it, player, 'ShopItem' + (++outfitUidSeq))
                   }),
-                  el('span', { class: 'outfit-shop-item-name' }, zyText(it.name)),
+                  el('span', { class: 'outfit-shop-item-name' }, it.name),
                   el('span', { class: 'outfit-shop-item-meta' },
                     wearing ? '✅ 穿著中' : has ? '衣櫃已有' : (state.testMode ? '🧪 免費' : `🪙 ${it.price}`))
                 );
