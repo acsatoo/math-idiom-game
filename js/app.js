@@ -1526,9 +1526,18 @@
     // 商店不顯示注音（v199 起，所有玩家）；朗讀 🔊 保留
     let tryEquipped = Object.assign({}, outfit.equipped);
     let selectedId = tryEquipped[activeCat] || null;
-    let message = state.testMode ? '🧪 測試模式：免費試穿／購買，不寫入紀錄' : '點商品先試穿，喜歡再買或裝備！';
+    let message = state.testMode ? '🧪 54088 無限金幣 ∞：隨便亂買，不寫入紀錄' : '點商品先試穿，喜歡再買或裝備！';
     let backdrop;
     const rarityName = { common: '普通', rare: '稀有', legend: '傳說' };
+    // 每分類第一格 DEFAULT（v201）：點了回到預設（眼鏡＝不戴），試穿與裝備都可選
+    const defaultInfo = {
+      top: { name: '預設上衣', desc: '回到招牌預設上衣。' },
+      pants: { name: '預設褲子', desc: '回到招牌預設褲子。' },
+      shoes: { name: '預設鞋子', desc: '回到招牌預設鞋子。' },
+      hair: { name: '預設髮型', desc: '回到招牌預設髮型。' },
+      eyes: { name: '不戴眼鏡', desc: '把眼鏡拿掉，露出眼睛。' },
+      weapon: { name: '預設武器', desc: '回到招牌預設武器。' }
+    };
     const close = () => {
       document.removeEventListener('keydown', onKeydown);
       if (backdrop) backdrop.remove();
@@ -1567,9 +1576,11 @@
         ? (equippedId
           ? el('button', {
               class: 'action-btn c-blue outfit-shop-action', type: 'button',
-              onclick: () => refreshAfter(Rewards.equipOutfitItem(player, activeCat, null, testOpt), '已卸下，回到預設造型')
-            }, '卸下，回到預設造型')
-          : el('button', { class: 'action-btn c-blue outfit-shop-action', type: 'button', disabled: true }, '選一件造型試穿'))
+              onclick: () => refreshAfter(Rewards.equipOutfitItem(player, activeCat, null, testOpt),
+                `已換回「${defaultInfo[activeCat].name}」`)
+            }, `裝備「${defaultInfo[activeCat].name}」`)
+          : el('button', { class: 'action-btn c-blue outfit-shop-action', type: 'button', disabled: true },
+              `✅ 目前就是「${defaultInfo[activeCat].name}」`))
         : isEquipped
           ? el('button', {
               class: 'action-btn c-blue outfit-shop-action', type: 'button',
@@ -1583,14 +1594,14 @@
             : el('button', {
                 class: 'action-btn c-orange outfit-shop-action' + (shortCoins > 0 ? ' cant-afford' : ''), type: 'button',
                 onclick: () => refreshAfter(Rewards.buyOutfitItem(player, item.id, testOpt), `買到「${item.name}」，已自動裝備！`)
-              }, state.testMode ? `免費買「${item.name}」` : `🪙 ${item.price} 買「${item.name}」`);
+              }, state.testMode ? `🪙 ∞ 亂買「${item.name}」` : `🪙 ${item.price} 買「${item.name}」`);
       const $card = el('div', { class: 'outfit-shop-card' },
         el('div', { class: 'outfit-shop-head' },
           el('div', null,
             el('div', { class: 'outfit-shop-title' }, `🛍️ ${player} 的造型商店`),
             el('div', { class: 'outfit-shop-sub' }, message)
           ),
-          el('div', { class: 'outfit-shop-coins' }, state.testMode ? '🧪 免費測試' : `🪙 ${coinsNow()}`),
+          el('div', { class: 'outfit-shop-coins' }, state.testMode ? '🪙 ∞ 無限' : `🪙 ${coinsNow()}`),
           $closeBtn
         ),
         el('div', { class: 'outfit-shop-body' },
@@ -1607,17 +1618,20 @@
               shortCoins > 0
                 ? el('span', { class: 'outfit-shop-short' }, `🪙 金幣還不夠，還差 ${shortCoins} 金幣（目前 ${coinsNow()}）`)
                 : null
-            ) : el('div', { class: 'outfit-shop-selected' }, '目前是預設造型'),
+            ) : el('div', { class: 'outfit-shop-selected' },
+              el('strong', { class: 'outfit-shop-selected-name' }, defaultInfo[activeCat].name,
+                optSpeakBtn(() => `${defaultInfo[activeCat].name}。${defaultInfo[activeCat].desc}`)),
+              el('span', null, `預設・${defaultInfo[activeCat].desc}`)),
             actionBtn,
-            equippedId ? el('button', {
-              class: 'outfit-shop-default', type: 'button',
+            state.testMode ? el('button', {
+              class: 'action-btn c-green outfit-shop-action', type: 'button',
               onclick: () => {
-                selectedId = null;
-                tryEquipped = Object.assign({}, tryEquipped, { [activeCat]: null });
-                message = '試穿預設造型中，尚未儲存';
-                render();
+                let last = null;
+                catalog.forEach(it => { if (!owned.has(it.id)) last = Rewards.buyOutfitItem(player, it.id, testOpt); });
+                refreshAfter(last && last.ok ? last : { ok: true, outfit: Rewards.getOutfit(player, testOpt) },
+                  '🪙 ∞ 全部買下了，隨便換裝！');
               }
-            }, '試穿預設造型') : null
+            }, '🪙 ∞ 全部買下（54088）') : null,
           ),
           el('div', { class: 'outfit-shop-main' },
             el('div', { class: 'outfit-shop-tabs' }, cats.map(cat => el('button', {
@@ -1631,7 +1645,30 @@
               }
             }, `${cat.emoji} `, cat.name))),
             el('div', { class: 'outfit-shop-grid' },
-              catalog.filter(it => it.cat === activeCat).map(it => {
+              [withOptSpeak(el('button', {
+                class: 'outfit-shop-item rarity-default' +
+                  (selectedId === null ? ' selected' : '') + (!equippedId ? ' wearing' : ''),
+                type: 'button', 'aria-label': defaultInfo[activeCat].name,
+                onclick: () => {
+                  selectedId = null;
+                  tryEquipped = Object.assign({}, tryEquipped, { [activeCat]: null });
+                  message = equippedId
+                    ? `試穿「${defaultInfo[activeCat].name}」中，按裝備就換回去`
+                    : `目前就是「${defaultInfo[activeCat].name}」`;
+                  if (state.level === 'k') speak(defaultInfo[activeCat].name);
+                  render();
+                }
+              },
+                el('span', { class: 'outfit-shop-rarity rarity-default' }, '預設'),
+                el('span', {
+                  class: 'outfit-shop-item-art',
+                  html: Outfit.renderDefaultPreview
+                    ? Outfit.renderDefaultPreview(activeCat, player, 'ShopDefault' + (++outfitUidSeq)) : ''
+                }),
+                el('span', { class: 'outfit-shop-item-name' }, defaultInfo[activeCat].name),
+                el('span', { class: 'outfit-shop-item-meta' }, !equippedId ? '✅ 使用中' : '免費')
+              ), () => `${defaultInfo[activeCat].name}。${defaultInfo[activeCat].desc}`)]
+              .concat(catalog.filter(it => it.cat === activeCat).map(it => {
                 const has = owned.has(it.id);
                 const wearing = equippedId === it.id;
                 const $itemBtn = el('button', {
@@ -1653,10 +1690,10 @@
                   }),
                   el('span', { class: 'outfit-shop-item-name' }, it.name),
                   el('span', { class: 'outfit-shop-item-meta' },
-                    wearing ? '✅ 穿著中' : has ? '衣櫃已有' : (state.testMode ? '🧪 免費' : `🪙 ${it.price}`))
+                    wearing ? '✅ 穿著中' : has ? '衣櫃已有' : (state.testMode ? `🪙 ${it.price}・∞` : `🪙 ${it.price}`))
                 );
                 return withOptSpeak($itemBtn, () => `${it.name}。${it.desc || ''}`);
-              })
+              }))
             )
           )
         )

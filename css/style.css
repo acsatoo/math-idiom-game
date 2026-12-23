@@ -4202,7 +4202,8 @@ rt, rt.zy-rt {
 }
 
 /* 🧮 直式計算擂台 */
-.colmath-card { --colmath-cell: clamp(46px, 13vw, 64px); text-align: center; overflow: hidden; }
+.colmath-card { --colmath-cell: clamp(46px, 13vw, 64px); text-align: center;  overflow: hidden;
+}
 .colmath-prompt { font-size: 1.15rem; padding: 0 46px; }
 .colmath-step-label {
   display: inline-block; max-width: 100%; font-weight: 900; font-size: 1.08rem;
@@ -5683,7 +5684,7 @@ rt, rt.zy-rt {
 .outfit-shop-avatar {
   height: 300px; display: flex; align-items: flex-end; justify-content: center;
   filter: drop-shadow(0 14px 18px rgba(0,0,0,.35));
-}
+ overflow: hidden; }
 .outfit-shop-avatar svg { height: 100%; max-width: 100%; }
 .outfit-shop-selected { min-height: 48px; display: flex; flex-direction: column; gap: 2px; color: #f4f8ff; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
 .outfit-shop-selected span { color: #c9d9f2; font-size: .9rem; }
@@ -5708,7 +5709,8 @@ rt, rt.zy-rt {
 .outfit-shop-item.rarity-legend { border-color: rgba(253,224,71,.75); box-shadow: 0 0 16px rgba(253,224,71,.16); }
 .outfit-shop-item.selected { border-color: #f9a8d4; box-shadow: 0 0 18px rgba(249,168,212,.35); }
 .outfit-shop-item.wearing { background: rgba(168,220,192,.08); }
-.outfit-shop-item-art { width: 112px; height: 104px; display: flex; align-items: center; justify-content: center; }
+.outfit-shop-item-art { width: 112px; height: 104px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.outfit-shop-item-art svg, .outfit-shop-avatar svg { filter: drop-shadow(0 4px 6px rgba(8,12,32,.45)); }
 .outfit-shop-item-art svg { width: 100%; height: 100%; }
 .outfit-shop-item-name { font-weight: 900; text-shadow: 0 1px 5px rgba(10,18,40,.7); }
 .outfit-shop-item-meta { color: #c9d9f2; font-size: .86rem; font-weight: 800; }
@@ -5746,8 +5748,33 @@ rt, rt.zy-rt {
 }
 .outfit-shop-rarity.rarity-rare { color: #bae6fd; border-color: rgba(125,184,232,.7); }
 .outfit-shop-rarity.rarity-legend { color: #fde68a; border-color: rgba(253,224,71,.8); }
+/* v201 每分類第一格 DEFAULT（預設/不戴眼鏡）：虛線框跟商品區分 */
+.outfit-shop-item.rarity-default { border-style: dashed; border-color: rgba(168,220,192,.65); }
+.outfit-shop-rarity.rarity-default { color: #bbf7d0; border-color: rgba(168,220,192,.75); }
 .outfit-shop-short { color: #fca5a5 !important; font-weight: 900; }
 .outfit-shop-action.cant-afford { filter: saturate(.45) brightness(.85); }
 .outfit-shop-tab { min-height: 52px; padding: 10px 16px; font-size: 1.02rem; }
 .outfit-shop-action { min-height: 56px; font-size: 1.08rem; }
 .outfit-shop-default { min-height: 44px; }
+
+/* ---------- v201 商店不透明度拉高：面板近乎實心，不透出底下畫面顯雜亂 ---------- */
+.outfit-shop-backdrop {
+  background: radial-gradient(ellipse at 50% 34%, rgba(60,42,84,.96), rgba(6,10,28,.97) 68%);
+}
+.outfit-shop-modal-box {
+  background: rgba(13,20,44,.97);
+  border: 2px solid rgba(219,231,250,.28);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  padding: 20px 22px;
+}
+.outfit-shop-item { background: rgba(255,255,255,.07); }
+.outfit-shop-item.wearing { background: rgba(168,220,192,.18); }
+.outfit-shop-item.selected { background: rgba(249,168,212,.14); }
+.outfit-shop-tab { background: rgba(255,255,255,.07); }
+.outfit-shop-tab.on { background: rgba(249,168,212,.20); }
+.outfit-shop-coins { background: rgba(253,224,71,.14); }
+.outfit-shop-rarity { background: rgba(255,255,255,.10); }
+@media (max-width: 720px) {
+  .outfit-shop-modal-box { padding: 14px 12px; border-radius: 18px; }
+}

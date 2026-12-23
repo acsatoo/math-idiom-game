@@ -652,17 +652,17 @@
     switch (style) {
       case 'fringe': return cap('L117,32 L110,46 L100,30 L90,46 L83,32') + shine;
       case 'spiky': return `<path d="M71,50 L66,22 L80,34 L82,8 L94,26 L100,2 L107,26 L118,8 L120,34 L134,22 L129,50 L117,36 L108,48 L100,34 L92,48 L83,36Z" fill="${pal.main}" ${INK}/>` + shine;
-      case 'super': return `<path d="M70,52 L58,18 L76,30 L74,-2 L90,22 L96,-12 L104,20 L116,-6 L118,26 L136,10 L130,52 L118,36 L109,50 L100,34 L91,50 L82,36Z" fill="${pal.main}" ${INK}/>
-        <path d="M84,18 l6,-12 M100,14 l4,-14 M114,20 l8,-10" stroke="${pal.light}" stroke-width="3.4" stroke-linecap="round"/>
+      case 'super': return `<path d="M70,52 L58,20 L76,32 L74,4 L90,24 L96,2 L104,22 L116,6 L118,28 L136,14 L130,52 L118,36 L109,50 L100,34 L91,50 L82,36Z" fill="${pal.main}" ${INK}/>
+        <path d="M84,22 l6,-10 M100,18 l4,-11 M114,24 l8,-9" stroke="${pal.light}" stroke-width="3.4" stroke-linecap="round"/>
         ${spark(40, 40, 7, '#fde047')}${spark(162, 52, 6, '#fde047', 'hs2')}`;
-      case 'flame': return `<path d="M71,52 Q62,26 76,16 Q74,30 84,22 Q84,4 98,0 Q96,16 106,10 Q110,-4 120,6 Q130,0 128,18 Q138,26 129,52 L117,36 L108,50 L100,34 L92,50 L83,36Z" fill="${pal.main}" ${INK}/>
+      case 'flame': return `<path d="M71,52 Q62,28 76,18 Q74,32 84,24 Q84,8 98,4 Q96,18 106,13 Q110,2 120,9 Q130,4 128,20 Q138,28 129,52 L117,36 L108,50 L100,34 L92,50 L83,36Z" fill="${pal.main}" ${INK}/>
         <path d="M84,34 Q86,16 96,12 Q96,26 104,20 Q108,8 116,16 Q122,26 116,38 Q100,28 84,34Z" fill="${pal.light}" opacity=".9"/>`;
       case 'curly': return [[76, 34], [84, 20], [100, 14], [116, 20], [124, 34], [72, 48], [128, 48]].map(([x, y]) =>
           `<circle cx="${x}" cy="${y}" r="13" fill="${pal.main}" ${INK}/>`).join('') +
         `<path d="M78,44 Q100,30 122,44 L120,54 Q100,42 80,54Z" fill="${pal.main}"/>` + shine;
       case 'mohawk': return `<path d="M71,50 Q66,16 86,10 L114,10 Q134,16 129,50 L117,36 L108,48 L100,34 L92,48 L83,36Z" fill="${pal.hair}" ${INK}/>
-        <path d="M92,34 Q86,-6 100,-16 Q114,-6 108,34 Q100,26 92,34Z" fill="${pal.main}" ${INK}/>
-        <path d="M97,20 Q96,2 100,-8" fill="none" stroke="${pal.light}" stroke-width="3.4" stroke-linecap="round"/>`;
+        <path d="M92,34 Q87,4 100,2 Q113,4 108,34 Q100,26 92,34Z" fill="${pal.main}" ${INK}/>
+        <path d="M97,24 Q96,10 100,5" fill="none" stroke="${pal.light}" stroke-width="3.4" stroke-linecap="round"/>`;
       case 'cap': return `<path d="M71,48 Q66,14 100,11 Q134,14 129,48 L117,34 L108,46 L100,32 L92,46 L83,34Z" fill="${pal.hair}" ${INK}/>
         <path d="M70,38 Q68,6 100,4 Q132,6 130,38 Q100,28 70,38Z" fill="${pal.main}" ${INK}/>
         <path d="M118,34 Q146,30 152,42 Q134,50 118,44Z" fill="${pal.dark}" ${INK}/>
@@ -692,15 +692,15 @@
         <path d="M126,30 Q154,44 156,96 Q154,126 140,132 Q130,110 132,72 Q130,44 120,36Z" fill="${pal.main}" ${INK}/>
         ${cap('L117,32 L109,46 L100,30 L91,46 L83,32')}${shine}
         <circle cx="70" cy="34" r="7" fill="${pal.accent}" ${INK}/><circle cx="130" cy="34" r="7" fill="${pal.accent}" ${INK}/>`;
-      case 'bun': return `<circle cx="100" cy="6" r="15" fill="${pal.main}" ${INK}/>
-        <path d="M90,0 Q100,-8 110,0" fill="none" stroke="${pal.light}" stroke-width="3.2" stroke-linecap="round"/>
+      case 'bun': return `<circle cx="100" cy="17" r="14" fill="${pal.main}" ${INK}/>
+        <path d="M91,12 Q100,5 109,12" fill="none" stroke="${pal.light}" stroke-width="3.2" stroke-linecap="round"/>
         <path d="M76,34 Q56,78 60,124 Q68,134 77,122 Q70,84 82,50Z" fill="${pal.main}" ${INK}/>
         <path d="M124,34 Q144,78 140,124 Q132,134 123,122 Q130,84 118,50Z" fill="${pal.main}" ${INK}/>
         ${cap('L117,32 L109,46 L100,30 L91,46 L83,32')}${shine}
-        <polygon points="${starPts(118, 14, 7)}" fill="${pal.accent}" ${INK}/>`;
+        <polygon points="${starPts(118, 20, 7)}" fill="${pal.accent}" ${INK}/>`;
       case 'bowband': return longSides(140, false) + cap('L117,32 L109,46 L100,30 L91,46 L83,32') + shine +
-        `<path d="M100,14 L76,-2 Q68,14 78,26Z M100,14 L124,-2 Q132,14 122,26Z" fill="${pal.accent}" ${INK}/>
-         <circle cx="100" cy="14" r="7" fill="#e11d48" ${INK}/>`;
+        `<path d="M100,16 L77,3 Q69,16 79,27Z M100,16 L123,3 Q131,16 121,27Z" fill="${pal.accent}" ${INK}/>
+         <circle cx="100" cy="16" r="7" fill="#e11d48" ${INK}/>`;
       default: return cap('L117,32 L110,46 L100,30 L90,46 L83,32') + shine;
     }
   }
@@ -781,9 +781,9 @@
     });
     return shapes.join('');
   }
-  function weaponLayer(art, P, player, animated) {
+  function weaponLayer(art, P, player, animated, hideHand) {
     const { kind, style, pal } = art;
-    const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="8.5" fill="${P.skin[1]}" ${INK}/>`;
+    const hand = (x, y) => hideHand ? '' : `<circle cx="${x}" cy="${y}" r="8.5" fill="${P.skin[1]}" ${INK}/>`;
     if (kind === 'gun') {
       let body = '', fx = '';
       if (style === 'ak') {
@@ -847,7 +847,7 @@
       : (player === '珊珊' && kind === 'wand' ? ' class="act act-shan-wand"' : ' class="act act-weapon-swing"');
     let body = '', fx = '';
     if (kind === 'bat') {
-      body = `<path d="M146,92 L182,26 Q188,14 196,20 Q202,26 194,40 L162,100Z" fill="${pal.main}" ${INK}/>
+      body = `<path d="M146,92 L180,28 Q186,16 193,21 Q198,27 191,41 L162,100Z" fill="${pal.main}" ${INK}/>
         <path d="M172,52 L190,40" stroke="${pal.accent}" stroke-width="6" stroke-linecap="round"/>
         <rect x="142" y="86" width="16" height="12" rx="5" fill="${pal.dark}" ${INK} transform="rotate(28 150 92)"/>`;
     } else if (kind === 'blade') {
@@ -895,12 +895,111 @@
     return `<g${swingCls}>${body}</g>${fx}${hand(152, 84)}`;
   }
 
+
+  /* ---------- v200 精緻化：漸層光影＋細節層（84 件全套用） ----------
+     每件商品主色改三段漸層（light→main→dark），再依分類/版型疊縫線、高光、
+     陰影、紋樣與稀有度星芒；配色沿用各商品 pal，風格一致不跳色。 */
+  function gradId(uid, cat) { return `ofG${uid}${cat}`; }
+  function gradDef(uid, cat, pal) {
+    const light = pal.light || pal.accent || pal.main;
+    const dark = pal.dark || pal.main;
+    return `<linearGradient id="${gradId(uid, cat)}" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="${light}"/><stop offset=".45" stop-color="${pal.main}"/><stop offset="1" stop-color="${dark}"/></linearGradient>`;
+  }
+  function gradientize(svg, pal, uid, cat) {
+    if (!pal || !pal.main) return svg;
+    return svg.split(`fill="${pal.main}"`).join(`fill="url(#${gradId(uid, cat)})"`);
+  }
+  const stitch = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w || 2}" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity=".75"/>`;
+  const gloss = (d, w) => `<path d="${d}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="${w || 3.4}" stroke-linecap="round"/>`;
+  function raritySparkles(art, spots) {
+    if (!art || !art._rarity || art._rarity === 'common') return '';
+    const c = art._rarity === 'legend' ? '#fde047' : '#bae6fd';
+    return spots.map(([x, y], i) => spark(x, y, art._rarity === 'legend' ? 6.5 : 5, c, 'hs' + (i % 3 + 1))).join('');
+  }
+  function topDetail(art) {
+    const { style, pal } = art;
+    if (DRESS_STYLES[style]) {
+      const hemY = style === 'tutu' ? 174 : style === 'mermaid' ? 196 : 208;
+      return `${stitch(`M52,${hemY} Q100,${hemY + 14} 148,${hemY}`, 'rgba(255,255,255,.8)')}
+        ${gloss(`M66,140 Q58,${hemY - 30} 54,${hemY - 2}`, 4)}
+        ${[[86, 150], [114, 150], [100, 172]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${pal.accent}" opacity=".9"/>`).join('')}
+        ${raritySparkles(art, [[48, 150], [152, 158]])}`;
+    }
+    let d = `${stitch('M78,148 Q100,155 122,148', pal.accent)}
+      ${gloss('M80,96 Q76,120 79,142', 3.6)}
+      <path d="M118,94 Q122,122 120,146" fill="none" stroke="rgba(40,30,70,.20)" stroke-width="4" stroke-linecap="round"/>`;
+    if (style === 'tee' || style === 'jersey') d += stitch('M84,90 Q100,100 116,90', pal.accent) +
+      `<path d="M72,104 l-4,10 M128,104 l4,10" stroke="${pal.dark}" stroke-width="3.4" stroke-linecap="round"/>`;
+    if (style === 'hoodie') d += stitch('M83,131 h34', pal.accent) +
+      `<circle cx="100" cy="124" r="3" fill="${pal.accent}"/>`;
+    if (style === 'ninja' || style === 'robe') d += `<path d="M84,96 L98,134 M116,96 L102,134" fill="none" stroke="${pal.accent}" stroke-width="2.2" opacity=".65"/>`;
+    if (style === 'armor') d += gloss('M84,96 Q88,116 86,136', 4.4) +
+      [[84, 104], [116, 104], [84, 132], [116, 132]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${pal.dark}"/>`).join('');
+    if (style === 'dino') d += [[92, 102], [108, 116], [94, 134]].map(([x, y]) =>
+      `<circle cx="${x}" cy="${y}" r="3" fill="${pal.dark}" opacity=".35"/>`).join('');
+    if (style === 'blouse' || style === 'sailor') d += stitch('M80,142 Q100,149 120,142', pal.accent);
+    return d + raritySparkles(art, [[62, 104], [138, 116]]);
+  }
+  function pantsDetail(art, stance) {
+    const { style, pal } = art;
+    if (style === 'skirt' || style === 'tutu' || style === 'longskirt' || style === 'tail') {
+      return `${gloss('M74,158 Q68,182 66,202', 3.6)}${stitch('M64,196 Q100,207 136,196', 'rgba(255,255,255,.8)')}
+        ${raritySparkles(art, [[56, 176], [144, 184]])}`;
+    }
+    const vic = stance === 'vic';
+    let d = vic
+      ? `${gloss('M72,158 L60,196', 3.4)}<path d="M112,160 L128,198" fill="none" stroke="rgba(40,30,70,.22)" stroke-width="3.6" stroke-linecap="round"/>`
+      : `${gloss('M82,160 L79,204', 3.4)}<path d="M118,160 L121,204" fill="none" stroke="rgba(40,30,70,.22)" stroke-width="3.6" stroke-linecap="round"/>
+         ${stitch('M76,158 Q84,166 92,158 M108,158 Q116,166 124,158', pal.accent)}
+         <path d="M100,150 v10" stroke="${pal.dark}" stroke-width="2.6" stroke-linecap="round"/>`;
+    if (style === 'shorts') d += stitch(vic ? 'M68,182 L88,188 M112,188 L132,182' : 'M74,178 h20 M106,178 h20', pal.accent);
+    if (style === 'armor') d += gloss('M80,164 L78,200 M110,164 L114,200', 3);
+    return d + raritySparkles(art, [[60, 170], [140, 178]]);
+  }
+  function shoesDetail(art, stance) {
+    const feet = legPaths(stance).feet;
+    const per = ([fx, fy], flip) => {
+      const d = flip ? 1 : -1;
+      return `${gloss(`M${fx - 10},${fy - 2} Q${fx},${fy - 7} ${fx + 9},${fy - 2}`, 3)}
+        <path d="M${fx - 12},${fy + 12} h${d * 4} M${fx - 2},${fy + 13} h${d * 4} M${fx + 8},${fy + 12} h${d * 4}" stroke="rgba(40,30,70,.35)" stroke-width="2.2" stroke-linecap="round"/>`;
+    };
+    return per(feet[0], false) + per(feet[1], true) + raritySparkles(art, [[44, 196], [156, 200]]);
+  }
+  function hairDetail(art) {
+    const { style, pal } = art;
+    let d = `<path d="M80,30 Q84,16 98,12 M92,34 Q98,20 112,17 M112,34 Q118,24 124,30" fill="none" stroke="${pal.light}" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>`;
+    if (['princess', 'queen', 'longcurl', 'rainbow', 'bowband', 'bun', 'twin', 'braid'].includes(style)) {
+      d += `<path d="M64,66 Q60,104 64,138 M136,66 Q140,104 136,138" fill="none" stroke="${pal.light}" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>`;
+    }
+    if (style === 'curly') d += [[84, 22], [100, 16], [116, 22]].map(([x, y]) =>
+      `<path d="M${x - 6},${y} q6,-6 12,0" fill="none" stroke="${pal.light}" stroke-width="2.6" stroke-linecap="round"/>`).join('');
+    if (style === 'cap') d += stitch('M74,32 Q100,24 126,32', pal.accent) + gloss('M82,16 Q96,9 112,13', 3.4);
+    return d + raritySparkles(art, [[52, 34], [148, 42]]);
+  }
+  function eyesDetail(art) {
+    if (!art) return '';
+    return `<path d="M82,50 l6,9 M104,50 l6,9" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-linecap="round"/>
+      ${raritySparkles(art, [[64, 40], [138, 38]])}`;
+  }
+  function weaponDetail(art) {
+    const { kind, pal } = art;
+    let d = '';
+    if (kind === 'gun') d = `<g transform="rotate(-12 105 124)">${gloss('M56,104 L128,100', 3.4)}${stitch('M64,132 l12,3 M100,132 l10,3', pal.accent)}</g>`;
+    else if (kind === 'bow') d = gloss('M164,76 Q180,128 164,182', 3) ;
+    else if (kind === 'wand') d = `<path d="M154,84 L168,52" stroke="rgba(255,255,255,.5)" stroke-width="2.4" stroke-linecap="round"/>`;
+    else d = gloss('M162,72 L186,28', 3.4) + `<path d="M146,92 l10,-4 M144,98 l10,-4" stroke="${pal.dark}" stroke-width="2.6" stroke-linecap="round"/>`;
+    return d + raritySparkles(art, [[150, 30], [188, 62]]);
+  }
+
   /* ---------- 主渲染 ---------- */
   function resolveArt(player, equipped, cat) {
     const P = PLAYERS[player];
     const id = equipped && equipped[cat];
     const it = typeof id === 'string' ? BY_ID[id] : null;
-    if (it && it.cat === cat && it.gender === genderFor(player) && ART[id]) return ART[id];
+    if (it && it.cat === cat && it.gender === genderFor(player) && ART[id]) {
+      return Object.assign({}, ART[id], { _id: id, _rarity: it.rarity });
+    }
     return cat === 'eyes' ? null : P[cat];
   }
   /* renderAvatar(player, outfit, uid, opts)
@@ -929,12 +1028,12 @@
 
     const inner = `
       ${bodyBase(P, pose, safeUid, animated)}
-      ${pantsLayer(pants, P.stance)}
-      ${topLayer(top, pose, animated, name === '珊珊')}
-      ${shoesLayer(shoes, P.stance)}
-      ${hairLayer(hair, safeUid)}
-      ${eyesLayer(eyes)}
-      ${weaponLayer(weapon, P, name, animated)}`;
+      ${gradientize(pantsLayer(pants, P.stance), pants.pal, safeUid, 'pants')}${pantsDetail(pants, P.stance)}
+      ${gradientize(topLayer(top, pose, animated, name === '珊珊'), top.pal, safeUid, 'top')}${topDetail(top)}
+      ${gradientize(shoesLayer(shoes, P.stance), shoes.pal, safeUid, 'shoes')}${shoesDetail(shoes, P.stance)}
+      ${gradientize(hairLayer(hair, safeUid), hair.pal, safeUid, 'hair')}${hairDetail(hair)}
+      ${eyesLayer(eyes)}${eyesDetail(eyes)}
+      ${gradientize(weaponLayer(weapon, P, name, animated), weapon.pal, safeUid, 'weapon')}${weaponDetail(weapon)}`;
     let wrapped = inner;
     if (animated) {
       if (name === 'Ollie') wrapped = `<g class="act ${weapon.kind === 'gun' ? 'act-ollie-body' : 'act-body-bob'}">${inner}</g>`;
@@ -945,7 +1044,8 @@
       ? spark(28, 52, 9, '#fde047') + spark(30, 168, 7, name === '珊珊' ? '#f7b8d2' : '#fde047', 'hs3')
       : '';
     return `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><linearGradient id="ofSkin${safeUid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.skin[0]}"/><stop offset="1" stop-color="${P.skin[1]}"/></linearGradient></defs>
+    <defs><linearGradient id="ofSkin${safeUid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.skin[0]}"/><stop offset="1" stop-color="${P.skin[1]}"/></linearGradient>
+    ${gradDef(safeUid, 'top', top.pal)}${gradDef(safeUid, 'pants', pants.pal)}${gradDef(safeUid, 'shoes', shoes.pal)}${gradDef(safeUid, 'hair', hair.pal)}${gradDef(safeUid, 'weapon', weapon.pal)}</defs>
     <ellipse cx="100" cy="231" rx="${P.stance === 'vic' ? 74 : 62}" ry="8" fill="#0f172a" opacity=".30"/>
     ${P.stance === 'vic' ? snakeBoard(animated) : ''}
     ${wrapped}
@@ -953,35 +1053,89 @@
     </svg>`;
   }
 
-  /* 商品預覽：把商品套在該玩家人偶上（其餘部位預設造型），依分類裁切放大。
-     item 可傳商品物件或 id；player 決定人偶（男生商品預設 Ollie、女生珊珊）。 */
-  const PREVIEW_BOX = {
-    top: '34 54 132 146', pants: '34 128 132 112', shoes: '30 176 140 64',
-    hair: '34 -16 132 118', eyes: '44 18 112 84', weapon: '92 -8 108 154'
-  };
+  /* 商品預覽（v201）：只畫物品本身，不連人一起出來。
+     直接取該分類圖層（衣服含袖子、武器不畫手掌），依分類裁切置中；
+     試穿區人偶大圖仍用 renderAvatar。item 可傳商品物件或 id。 */
+  const LONG_HAIR = { princess: 1, queen: 1, longcurl: 1, rainbow: 1, braid: 1, twin: 1, bowband: 1 };
   function renderItemPreview(item, player, uid) {
     const it = typeof item === 'string' ? BY_ID[item] : item;
-    if (!it || !BY_ID[it.id]) return renderAvatar(player, null, uid, { animated: false });
+    if (!it || !BY_ID[it.id] || !ART[it.id]) return renderAvatar(player, null, uid, { animated: false });
     const name = player ? normPlayer(player) : (it.gender === 'girl' ? '珊珊' : 'Ollie');
-    const equipped = defaultEquipped(name);
-    /* 預覽基底要讓商品看得見：男生非武器預覽改拿木劍（預設 AK 會擋住上衣/褲子）；
-       珊珊預覽褲子/鞋子改穿碎花上衣（預設公主裙會蓋住下著與鞋子） */
-    if (it.cat !== 'weapon' && it.gender === 'boy') equipped.weapon = 'b-weapon-wood-sword';
-    if ((it.cat === 'pants' || it.cat === 'shoes') && it.gender === 'girl') equipped.top = 'g-top-floral-blouse';
-    equipped[it.cat] = it.id;
-    let box = PREVIEW_BOX[it.cat] || '0 0 200 240';
-    if (it.cat === 'weapon') {
-      const kind = ART[it.id] && ART[it.id].kind;
-      if (kind === 'gun') box = '0 56 200 134';
-      else if (kind === 'bow') box = '100 40 100 172';
+    const P = PLAYERS[name];
+    const safeUid = String(uid == null ? 'x' : uid).replace(/[^A-Za-z0-9_-]/g, '') || 'x';
+    const art = Object.assign({}, ART[it.id], { _id: it.id, _rarity: it.rarity });
+    /* 衣服單品：雙袖自然下垂對稱，不用持武器姿勢 */
+    const flatPose = { name: 'flat', armL: [[74, 96], [58, 124], [56, 148]], armR: [[126, 96], [142, 124], [144, 148]] };
+    let layer = '', box = '0 0 200 240';
+    if (it.cat === 'top') {
+      layer = gradientize(topLayer(art, flatPose, false, it.gender === 'girl'), art.pal, safeUid, 'top') + topDetail(art);
+      box = DRESS_STYLES[art.style] ? '36 66 128 148' : '36 66 128 106';
+    } else if (it.cat === 'pants') {
+      layer = gradientize(pantsLayer(art, 'normal'), art.pal, safeUid, 'pants') + pantsDetail(art, 'normal');
+      box = '48 128 104 98';
+    } else if (it.cat === 'shoes') {
+      layer = gradientize(shoesLayer(art, 'normal'), art.pal, safeUid, 'shoes') + shoesDetail(art, 'normal');
+      box = '54 182 92 62';
+    } else if (it.cat === 'hair') {
+      layer = gradientize(hairLayer(art, safeUid), art.pal, safeUid, 'hair') + hairDetail(art);
+      box = LONG_HAIR[art.style] ? '38 -6 124 176' : '50 -6 100 74';
+    } else if (it.cat === 'eyes') {
+      layer = eyesLayer(art) + eyesDetail(art);
+      box = '58 30 84 52';
+    } else if (it.cat === 'weapon') {
+      layer = gradientize(weaponLayer(art, P, name, false, true), art.pal, safeUid, 'weapon') + weaponDetail(art);
+      box = art.kind === 'gun' ? '6 60 190 120'
+        : art.kind === 'bow' ? '126 52 76 156'
+        : '132 2 72 112';
     }
-    return renderAvatar(name, { owned: [it.id], equipped }, uid,
-      { animated: false, viewBox: box });
+    return `<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>${gradDef(safeUid, it.cat, art.pal)}</defs>
+    ${layer}
+    </svg>`;
+  }
+
+  /* 預設選項預覽（v201）：商店每分類第一格 DEFAULT，只畫該分類招牌預設物品本身
+     （比照 renderItemPreview 不帶人偶）；眼鏡預設＝不戴，畫灰色眼鏡＋禁止圈。 */
+  function renderDefaultPreview(cat, player, uid) {
+    const name = normPlayer(player);
+    const P = PLAYERS[name];
+    const safeUid = String(uid == null ? 'd' : uid).replace(/[^A-Za-z0-9_-]/g, '') || 'd';
+    let defs = '', inner = '', box = '0 0 200 240';
+    if (cat === 'eyes') {
+      box = '52 8 96 96';
+      inner = `<g opacity=".55" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
+        <circle cx="78" cy="58" r="17"/><circle cx="122" cy="58" r="17"/>
+        <path d="M95,54 Q100,48 105,54 M61,52 L44,44 M139,52 L156,44"/></g>
+        <circle cx="100" cy="58" r="42" fill="none" stroke="#fb7185" stroke-width="7"/>
+        <path d="M70,88 L130,28" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>`;
+    } else {
+      const art = P[cat];
+      if (!art) return renderAvatar(player, null, uid, { animated: false });
+      defs = gradDef(safeUid, cat, art.pal);
+      const flatPose = { name: 'flat', armL: [[74, 96], [58, 124], [56, 148]], armR: [[126, 96], [142, 124], [144, 148]] };
+      if (cat === 'top') {
+        inner = gradientize(topLayer(art, flatPose, false, name === '珊珊'), art.pal, safeUid, 'top') + topDetail(art);
+        box = DRESS_STYLES[art.style] ? '36 66 128 148' : '36 66 128 106';
+      } else if (cat === 'pants') {
+        inner = gradientize(pantsLayer(art, 'normal'), art.pal, safeUid, 'pants') + pantsDetail(art, 'normal');
+        box = '48 128 104 98';
+      } else if (cat === 'shoes') {
+        inner = gradientize(shoesLayer(art, 'normal'), art.pal, safeUid, 'shoes') + shoesDetail(art, 'normal');
+        box = '54 182 92 62';
+      } else if (cat === 'hair') {
+        inner = gradientize(hairLayer(art, safeUid), art.pal, safeUid, 'hair') + hairDetail(art);
+        box = LONG_HAIR[art.style] ? '38 -6 124 176' : '50 -6 100 74';
+      } else if (cat === 'weapon') {
+        inner = gradientize(weaponLayer(art, P, name, false, true), art.pal, safeUid, 'weapon') + weaponDetail(art);
+        box = art.kind === 'gun' ? '6 60 190 120' : art.kind === 'bow' ? '126 52 76 156' : '132 2 72 112';
+      }
+    }
+    return `<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs}</defs>${inner}</svg>`;
   }
 
   window.Outfit = {
     CATEGORIES, CATALOG, catalogFor, itemById, defaultEquipped,
-    normalizeOutfit, renderAvatar, renderItemPreview,
+    normalizeOutfit, renderAvatar, renderItemPreview, renderDefaultPreview,
     genderFor, normPlayer
   };
 })();
