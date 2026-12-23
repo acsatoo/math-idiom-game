@@ -1,10 +1,10 @@
 # 🧱 方塊冒險島｜數學 × 語文 × English × 腦力激盪 × 生活
 
-純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。41 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
+純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。40 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=175
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=177
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=175`
+- **目前版本**：`?v=177`
 
 ## 👥 玩家與角色入口
 
@@ -60,25 +60,24 @@
 | 23 | [🎨 調色盤挑戰](docs/games/colorDrop.md) | `colorDrop` | 全體 |
 | 24 | [🧠 圖形邏輯推演](docs/games/logicPuzzle.md) | `logicPuzzle` | 全體 |
 | 25 | [🔢 數獨](docs/games/sudoku.md) | `sudoku` | 全體 |
-| 26 | [🎵 節奏大師](docs/games/rhythmMaster.md) | `rhythmMaster` | 全體 |
 ### 🏠 生活小鎮
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 27 | [🕰️ 小小鐘錶匠](docs/games/clockMaker.md) | `clockMaker` | 全體 |
-| 28 | [🗺️ 台灣縣市點點名](docs/games/taiwanMap.md) | `taiwanMap` | 全體 |
-| 29 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
-| 30 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
-| 31 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
-| 32 | [💰 小小老闆找錢](docs/games/shopChange.md) | `shopChange` | 全體 |
-| 33 | [🦷 身體小醫生](docs/games/bodyDoctor.md) | `bodyDoctor` | 全體 |
+| 26 | [🕰️ 小小鐘錶匠](docs/games/clockMaker.md) | `clockMaker` | 全體 |
+| 27 | [🗺️ 台灣縣市點點名](docs/games/taiwanMap.md) | `taiwanMap` | 全體 |
+| 28 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
+| 29 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
+| 30 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
+| 31 | [💰 小小老闆找錢](docs/games/shopChange.md) | `shopChange` | 全體 |
+| 32 | [🦷 身體小醫生](docs/games/bodyDoctor.md) | `bodyDoctor` | 全體 |
 ### 🔤 英文天空城
 | # | 遊戲 | key | 開放對象 |
 | :-: | :--- | :--- | :--- |
-| 34 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
-| 35 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
-| 36 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
-| 37 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
-| 38 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
-| 39 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
-| 40 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
-| 41 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
+| 33 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
+| 34 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
+| 35 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
+| 36 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
+| 37 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
+| 38 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
+| 39 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
+| 40 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |

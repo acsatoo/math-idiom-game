@@ -1497,7 +1497,7 @@
     {
       id: 'brain', emoji: '🧩', name: '腦力迷宮',
       cls: 'isl-brain', accent: '#7c3aed',
-      keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku', 'rhythmMaster'] // 七巧板 tangram 已下架收起（v176），程式保留在 brain.js
+      keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku'] // 七巧板 tangram（v176）、節奏大師 rhythmMaster（v177）已下架收起，程式保留在 brain.js
     },
     {
       id: 'life', emoji: '🏡', name: '生活小鎮',
@@ -1596,9 +1596,8 @@
         { key: 'geomDrop', cls: 'c-purple', emoji: '🧩', name: '幾何拼圖挑戰', sub: level === 'k' ? '從 8 塊中選 2 塊拼出目標形狀' : (level === 'g12' ? '從 8 塊中選 2～3 塊拼出目標形狀' : '從 8 塊中選 2～4 塊拼出目標形狀') },
         { key: 'colorDrop', cls: 'c-pink', emoji: '🎨', name: '調色盤挑戰', sub: '從 8 顆彩球中選 2 顆調出目標顏色！' },
         { key: 'logicPuzzle', cls: 'c-blue', emoji: '🧠', name: '圖形邏輯推演', sub: level === 'k' ? '看規律選下一個・找不一樣（3 選 1）' : (level === 'g12' ? '序列規律・九宮格推演（4 選 1）' : '數列・棋盤格・九宮格進階推演（4 選 1）') },
-        { key: 'sudoku', cls: 'c-orange', emoji: '🔢', name: '數獨', sub: level === 'k' ? '圖案數獨 4×4～5×5，每排每行不重複！' : (level === 'g12' ? '數獨 5×5～6×6，動腦填滿整盤！' : '數獨 7×7～8×8，挑戰完整一盤！') },
-        // 七巧板選單已移除（v176 下架，程式保留）
-        { key: 'rhythmMaster', cls: 'c-pink', emoji: '🎵', name: '節奏大師', sub: level === 'k' ? '聽怪獸打鼓，跟著拍大鼓！2～3 拍慢慢來' : (level === 'g12' ? '聽節奏跟著拍！4 拍含休止符，沒打不要拍' : '8 拍切分音＋附點節奏，聽準拍點跟著拍！') }
+        { key: 'sudoku', cls: 'c-orange', emoji: '🔢', name: '數獨', sub: level === 'k' ? '圖案數獨 4×4～5×5，每排每行不重複！' : (level === 'g12' ? '數獨 5×5～6×6，動腦填滿整盤！' : '數獨 7×7～8×8，挑戰完整一盤！') }
+        // 七巧板（v176）、節奏大師（v177）選單已移除下架，程式保留
       ],
       life: [
         { key: 'clockMaker', cls: 'c-orange', emoji: '🕰️', name: '小小鐘錶匠', sub: level === 'k' ? '認識整點、半點與 5 分刻度' : (level === 'g12' ? '撥時鐘與簡單經過時間' : '精準指針與生活時間應用題') },
