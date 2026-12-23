@@ -964,7 +964,16 @@
     ['rabbit', '🐰', '兔子'], ['rain', '🌧️', '雨'], ['sun', '☀️', '太陽'],
     ['snake', '🐍', '蛇'], ['tiger', '🐯', '老虎'], ['turtle', '🐢', '烏龜'],
     ['umbrella', '☂️', '雨傘'], ['van', '🚐', '廂型車'], ['violin', '🎻', '小提琴'],
-    ['whale', '🐳', '鯨魚'], ['wolf', '🐺', '狼'], ['zebra', '🦓', '斑馬']
+    ['whale', '🐳', '鯨魚'], ['wolf', '🐺', '狼'], ['zebra', '🦓', '斑馬'],
+    ['banana', '🍌', '香蕉'], ['cow', '🐄', '牛'], ['deer', '🦌', '鹿'],
+    ['dolphin', '🐬', '海豚'], ['ear', '👂', '耳朵'], ['flower', '🌸', '花'],
+    ['giraffe', '🦒', '長頸鹿'], ['hippo', '🦛', '河馬'], ['horse', '🐴', '馬'],
+    ['kangaroo', '🦘', '袋鼠'], ['mango', '🥭', '芒果'], ['mouse', '🐭', '老鼠'],
+    ['nest', '🪺', '鳥巢'], ['panda', '🐼', '熊貓'], ['peach', '🍑', '桃子'],
+    ['pear', '🍐', '梨子'], ['pumpkin', '🎃', '南瓜'], ['rooster', '🐓', '公雞'],
+    ['sheep', '🐑', '綿羊'], ['shoe', '👟', '鞋子'], ['spider', '🕷️', '蜘蛛'],
+    ['strawberry', '🍓', '草莓'], ['tree', '🌳', '樹'], ['truck', '🚚', '卡車'],
+    ['watermelon', '🍉', '西瓜']
   ];
   const PS_G12_RAW = [
     ['cat', '🐱', '貓'], ['dog', '🐶', '狗'], ['pig', '🐷', '豬'], ['hen', '🐔', '母雞'],
@@ -978,7 +987,13 @@
     ['lip', '👄', '嘴唇'], ['log', '🪵', '木頭'], ['man', '👨', '男人'], ['mop', '🧹', '拖把'],
     ['nut', '🥜', '堅果'], ['pan', '🍳', '平底鍋'], ['pet', '🐾', '寵物'], ['pot', '🍲', '鍋子'],
     ['rat', '🐀', '老鼠'], ['sad', '😢', '難過的'], ['six', '6️⃣', '六'], ['tub', '🛁', '浴缸'],
-    ['wet', '💧', '濕的'], ['yes', '✅', '是的'], ['egg', '🥚', '蛋'], ['ant', '🐜', '螞蟻']
+    ['wet', '💧', '濕的'], ['yes', '✅', '是的'], ['egg', '🥚', '蛋'], ['ant', '🐜', '螞蟻'],
+    ['dad', '👨', '爸爸'], ['nap', '😴', '小睡'], ['tag', '🏷️', '標籤'], ['gas', '⛽', '汽油'],
+    ['gem', '💎', '寶石'], ['vet', '🧑‍⚕️', '獸醫'], ['beg', '🙏', '請求'], ['men', '👬', '男人們'],
+    ['big', '🐘', '大的'], ['bin', '🗑️', '垃圾桶'], ['pin', '📌', '圖釘'], ['win', '🏆', '贏'],
+    ['fog', '🌫️', '霧'], ['hop', '🐰', '跳'], ['jog', '🏃', '慢跑'], ['cob', '🌽', '玉米芯'],
+    ['bug', '🐛', '蟲子'], ['bun', '🍞', '小圓麵包'], ['hug', '🤗', '擁抱'], ['pup', '🐶', '小狗'],
+    ['fun', '🎉', '好玩'], ['cut', '✂️', '剪']
   ];
   const PS_G3_RAW = [
     ['ship', '🚢', '船', ['sh', 'i', 'p']], ['shop', '🏪', '商店', ['sh', 'o', 'p']],
@@ -1010,7 +1025,12 @@
     ['horse', '🐴', '馬', ['h', 'or', 'se']], ['tiger', '🐯', '老虎', ['t', 'i', 'g', 'er']],
     ['sister', '👧', '姊妹', ['s', 'i', 's', 't', 'er']], ['duck', '🦆', '鴨子', ['d', 'u', 'ck']],
     ['clock', '🕰️', '時鐘', ['c', 'l', 'o', 'ck']], ['king', '🤴', '國王', ['k', 'i', 'ng']],
-    ['sing', '🎤', '唱歌', ['s', 'i', 'ng']], ['pink', '🩷', '粉紅色', ['p', 'i', 'nk']]
+    ['sing', '🎤', '唱歌', ['s', 'i', 'ng']], ['pink', '🩷', '粉紅色', ['p', 'i', 'nk']],
+    ['shark', '🦈', '鯊魚', ['sh', 'ar', 'k']], ['chair', '🪑', '椅子', ['ch', 'ai', 'r']],
+    ['three', '3️⃣', '三', ['th', 'r', 'ee']], ['dream', '💭', '夢', ['d', 'r', 'ea', 'm']],
+    ['cloud', '☁️', '雲', ['c', 'l', 'ou', 'd']], ['brown', '🟤', '棕色', ['b', 'r', 'ow', 'n']],
+    ['clay', '🏺', '黏土', ['c', 'l', 'ay']], ['fork', '🍴', '叉子', ['f', 'or', 'k']],
+    ['snail', '🐌', '蝸牛', ['s', 'n', 'ai', 'l']], ['black', '⚫', '黑色', ['b', 'l', 'a', 'ck']]
   ];
   function buildPhonicsSpellBank(level) {
     const raw = level === 'k' ? PS_K_RAW : (level === 'g12' ? PS_G12_RAW : PS_G3_RAW);
@@ -1033,7 +1053,8 @@
     '太':'ㄊㄞˋ','陽':'ㄧㄤˊ','蛇':'ㄕㄜˊ','老':'ㄌㄠˇ','虎':'ㄏㄨˇ','烏':'ㄨ','龜':'ㄍㄨㄟ','傘':'ㄙㄢˇ',
     '廂':'ㄒㄧㄤ','型':'ㄒㄧㄥˊ','車':'ㄔㄜ','小':'ㄒㄧㄠˇ','提':'ㄊㄧˊ','琴':'ㄑㄧㄣˊ','鯨':'ㄐㄧㄥ',
     '狼':'ㄌㄤˊ','斑':'ㄅㄢ','馬':'ㄇㄚˇ','你':'ㄋㄧˇ','一':'ㄧ','出':'ㄔㄨ','來':'ㄌㄞˊ','正':'ㄓㄥˋ',
-    '確':'ㄑㄩㄝˋ','的':'ㄉㄜ˙','這':'ㄓㄜˋ','開':'ㄎㄞ','始':'ㄕˇ','吧':'ㄅㄚ˙'
+    '確':'ㄑㄩㄝˋ','的':'ㄉㄜ˙','這':'ㄓㄜˋ','開':'ㄎㄞ','始':'ㄕˇ','吧':'ㄅㄚ˙',
+    '豚':'ㄊㄨㄣˊ','芒':'ㄇㄤˊ','巢':'ㄔㄠˊ','桃':'ㄊㄠˊ','梨':'ㄌㄧˊ','綿':'ㄇㄧㄢˊ','蜘':'ㄓ','蛛':'ㄓㄨ'
   };
   function psZyMap() {
     return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, PS_ZY_EXTRA);
@@ -1350,7 +1371,26 @@
     ['🎨', '你畫完圖給媽媽看。', 'Mom', '👩', 'Wow, beautiful!', 'Thank you!', '🙏', [['Good night!', '🌙'], ['Sorry!', '😢']], '謝謝你'],
     ['🛝', '朋友邀你玩溜滑梯，你想玩。', 'Tom', '👦', "Let's play!", "OK! Let's go!", '🛝', [['Good night!', '🌙'], ['No, thank you.', '🙅']], '好，我們走吧'],
     ['🍦', '你想吃冰淇淋。', 'Dad', '👨', 'What do you want?', 'Ice cream, please.', '🍦', [['Bye!', '🚶'], ['Sorry!', '😢']], '請給我冰淇淋'],
-    ['🐶', '你看到小狗，想摸牠。', 'Sam', '👦', 'Hello! This is my dog.', 'Can I touch it?', '🐶', [['Good night!', '🌙'], ['Thank you!', '🙏']], '我可以摸牠嗎']
+    ['🐶', '你看到小狗，想摸牠。', 'Sam', '👦', 'Hello! This is my dog.', 'Can I touch it?', '🐶', [['Good night!', '🌙'], ['Thank you!', '🙏']], '我可以摸牠嗎'],
+    ['🙋', '新朋友問你的名字。', 'Mia', '👧', "What's your name?", 'My name is Ollie.', '🙋', [["I'm fine.", '😊'], ['Bye!', '🚶']], '我叫 Ollie'],
+    ['🔴', '老師指著紅色的球。', 'Teacher', '👩‍🏫', 'What color is it?', 'Red!', '🔴', [['Blue!', '🔵'], ['Green!', '🟢']], '紅色'],
+    ['🍎', '你看到兩顆蘋果。', 'Teacher', '👩‍🏫', 'How many apples?', 'Two!', '2️⃣', [['One!', '1️⃣'], ['Three!', '3️⃣']], '兩顆'],
+    ['🐶', '老師問小狗怎麼叫。', 'Teacher', '👩‍🏫', 'What does a dog say?', 'Woof woof!', '🐶', [['Meow!', '🐱'], ['Moo!', '🐄']], '汪汪'],
+    ['👃', '老師指著你的鼻子。', 'Teacher', '👩‍🏫', "What's this?", "It's a nose!", '👃', [["It's an ear!", '👂'], ["It's a mouth!", '👄']], '這是鼻子'],
+    ['🐰', '你看到一隻兔子。', 'Teacher', '👩‍🏫', "What's this?", "It's a rabbit!", '🐰', [["It's a dog!", '🐶'], ["It's a cat!", '🐱']], '這是兔子'],
+    ['☀️', '今天是晴天。', 'Mom', '👩', "How's the weather?", "It's sunny!", '☀️', [["It's rainy!", '🌧️'], ["It's snowy!", '❄️']], '今天是晴天'],
+    ['🍽️', '你肚子餓了。', 'Mom', '👩', 'Are you hungry?', 'Yes, I am.', '😋', [['No, thank you.', '🙅'], ['Good night!', '🌙']], '是的，我餓了'],
+    ['🥱', '你很想睡覺。', 'Dad', '👨', "What's wrong?", "I'm sleepy.", '🥱', [["I'm happy!", '😄'], ['Thank you!', '🙏']], '我想睡覺'],
+    ['😄', '你今天很開心。', 'Mia', '👧', 'How are you?', "I'm happy!", '😄', [["I'm sad.", '😢'], ['Bye!', '🚶']], '我很開心'],
+    ['🚶', '前面有人擋住路，你想走過去。', 'Man', '👨', 'Hello!', 'Excuse me!', '🙏', [['Thank you!', '😊'], ['Good night!', '🌙']], '借過一下'],
+    ['🤔', '你聽不懂老師說的話。', 'Teacher', '👩‍🏫', 'Open your book to page ten.', "Sorry, I don't understand.", '🤔', [['Thank you!', '🙏'], ['Bye!', '🚶']], '對不起，我聽不懂'],
+    ['🔁', '故事講完了，你想再聽一次。', 'Mom', '👩', 'The end.', 'Again, please!', '🔁', [['Good night!', '🌙'], ['Bye!', '🚶']], '請再講一次'],
+    ['🍚', '你吃飽了，不想再吃了。', 'Mom', '👩', 'Do you want more?', "No, thank you. I'm full.", '😋', [['Yes, please.', '🍚'], ['Hello!', '👋']], '不用了，我吃飽了'],
+    ['🌤️', '下午在學校遇到老師。', 'Teacher', '👩‍🏫', 'Good afternoon!', 'Good afternoon!', '🌤️', [['Good morning!', '☀️'], ['Good night!', '🌙']], '午安'],
+    ['🌇', '放學了，你跟朋友約明天見。', 'Mia', '👧', 'Bye!', 'See you tomorrow!', '👋', [['Hello!', '😊'], ['Good night!', '🌙']], '明天見'],
+    ['🏠', '朋友來你家玩。', 'Tom', '👦', 'Hello!', 'Welcome!', '🏠', [['Bye!', '🚶'], ['Sorry!', '😢']], '歡迎你'],
+    ['🚪', '朋友站在門口，你請他進來。', 'Mia', '👧', 'Hello!', 'Come in, please.', '🚪', [['Bye!', '🚶'], ['Good night!', '🌙']], '請進來'],
+    ['☔', '外面下雨了，你想拿雨傘。', 'Mom', '👩', "It's raining.", 'Umbrella, please.', '☂️', [['Bye!', '🚶'], ['Sorry!', '😢']], '請給我雨傘']
   ];
   // 珊珊／Vic：[情境圖, 情境名, 英文名, 你的任務, 對方名字, 對方圖, 輪次]
   // 輪次：[對方說, 你要說, [干擾句...], 解析]
@@ -1433,6 +1473,56 @@
     ['📞', '打電話給奶奶', 'Calling Grandma', '你打電話給奶奶，想跟她說你想她。', 'Grandma', '👵', [
       ['Hello?', "Hi, Grandma! It's me.", ['Bye, Grandma!', 'I want juice.'], '打電話先打招呼：Hi, Grandma! It’s me.「奶奶，是我」。'],
       ['How are you?', "I'm fine. I miss you!", ['My head hurts.', "It's sunny."], 'I miss you! 是「我想你」。']
+    ]],
+    ['🍎', '水果攤買蘋果', 'At a Fruit Stand', '你想買三顆紅蘋果。', 'Clerk', '🧑', [
+      ['Can I help you?', 'I want apples, please.', ['I want shoes, please.', "I'm fine, thank you."], '說出你想買的東西：apples「蘋果」。'],
+      ['How many apples do you want?', 'Three red ones, please.', ['Juice, please.', "I'm fine, thank you."], 'How many ...? 是問「多少個？」；red ones 是「紅色的（蘋果）」。'],
+      ['Here you are.', 'Thank you!', ["I'm sorry.", 'Good night!'], '拿到蘋果說 Thank you!']
+    ]],
+    ['🐼', '動物園看貓熊', 'At the Zoo', '你想看貓熊，覺得牠很可愛，還想拍照。', 'Mom', '👩', [
+      ['What animals do you want to see?', 'I want to see pandas.', ['I want juice.', "I'm a panda."], 'pandas 是「貓熊」；I want to see ... 是「我想看…」。'],
+      ['Look! The panda is sleeping.', "It's so cute!", ["It's rainy.", 'I want a book.'], 'cute 是「可愛的」；It’s so cute! 是「牠好可愛！」'],
+      ["Let's take a picture!", 'OK! Smile!', ['Good night!', "I'm sorry."], 'take a picture 是「拍照」；Smile! 是「微笑！」']
+    ]],
+    ['🏊', '學游泳', 'Swimming Lesson', '你會游泳，想下水玩；水有點冷但沒關係，你也不累，想多游一會兒。', 'Coach', '🧑‍🏫', [
+      ['Can you swim?', 'Yes, I can.', ["No, I can't.", 'I want juice.'], 'Can you ...? 問「你會…嗎？」，會就回答 Yes, I can.'],
+      ['The water is a little cold.', "It's OK. Let's swim!", ['Good night!', "I'm hungry."], 'a little 是「一點點」；It’s OK. 是「沒關係」。'],
+      ['Are you tired?', "No, I'm not. I want to swim more.", ['Yes, I am.', 'Thank you.'], 'tired 是「累的」；more 是「再多一點」。']
+    ]],
+    ['🎨', '美術課畫貓', 'Art Class', '你正在畫一隻橘色的貓，畫完給老師看。', 'Teacher', '👩‍🏫', [
+      ['What are you drawing?', "I'm drawing a cat.", ['I like cats.', "It's sunny."], 'What are you drawing? 是「你在畫什麼？」；I’m drawing ... 是「我正在畫…」。'],
+      ['What color is your cat?', "It's orange.", ["It's juice.", "I'm fine, thank you."], 'orange 是「橘色」。'],
+      ["Wow, it's beautiful!", 'Thank you, Teacher!', ["I'm sorry, Teacher.", 'Good night, Teacher.'], 'beautiful 是「漂亮的」，老師稱讚你，要說謝謝。']
+    ]],
+    ['🚂', '搭火車去奶奶家', 'Taking a Train', '你和爸爸搭火車去奶奶家，火車來了，你要上車坐好。', 'Dad', '👨', [
+      ['Where are we going today?', "We're going to Grandma's house!", ['I want a train.', "I'm fine, thank you."], 'We’re going to ... 是「我們要去…」；Grandma’s house 是「奶奶家」。'],
+      ['The train is coming.', "Let's get on!", ["Let's sleep!", 'Good night!'], 'get on 是「上車」。'],
+      ['Sit here, please.', 'Thank you!', ["I'm sorry.", 'Bye!'], 'Sit here. 是「坐這裡」，回答 Thank you!']
+    ]],
+    ['🍳', '幫忙做早餐', 'Helping Make Breakfast', '你想幫媽媽做早餐，先洗手，再吃煎蛋。', 'Mom', '👩', [
+      ['Can you help me make breakfast?', 'Yes, I can. What can I do?', ['No, thank you.', 'Good night!'], 'What can I do? 是「我可以做什麼？」'],
+      ['Wash your hands first.', 'OK!', ["Let's eat now!", "I'm sleepy."], 'first 是「先」；做菜前要先洗手。'],
+      ['The eggs are ready.', 'Yummy! Thank you, Mom!', ["I'm sorry, Mom.", 'Where is the park?'], 'ready 是「準備好了」；Yummy! 是「好好吃！」']
+    ]],
+    ['🐟', '餵金魚', 'Feeding the Fish', '魚缸裡有五條魚，牠們餓了，你要餵牠們。', 'Lily', '👧', [
+      ['The fish are hungry.', "Let's feed them!", ["Let's eat them!", 'Good night!'], 'feed 是「餵」；them 是「牠們」。'],
+      ['How many fish are there?', 'There are five.', ["It's five o'clock.", "I'm five."], 'How many ... are there? 問「有多少？」；There are five. 是「有五條」。'],
+      ['Good job!', 'Thank you!', ["I'm sorry.", 'Where is the zoo?'], 'Good job! 是「做得好！」，回答 Thank you!']
+    ]],
+    ['⚽', '約踢足球', 'Playing Soccer', '你想放學後跟 Ben 踢足球，你有球。', 'Ben', '👦', [
+      ['Do you want to play soccer with me?', "Yes, let's play!", ['No, thank you.', "I'm hungry."], 'Do you want to ...? 是問「你想…嗎？」'],
+      ['When do you want to play?', 'After school.', ['At the park.', "It's sunny."], 'When 是「什麼時候」；after school 是「放學後」。At the park 回答的是地點。'],
+      ['I have a ball.', 'Great! See you after school!', ['Good night!', "I'm sorry."], 'See you after school! 是「放學後見！」']
+    ]],
+    ['🥛', '超市買牛奶', 'At the Supermarket', '你要幫媽媽買一瓶牛奶，還要問價錢。', 'Clerk', '🧑', [
+      ['Can I help you?', 'I want a bottle of milk, please.', ['I want a book, please.', "I'm fine, thank you."], 'a bottle of milk 是「一瓶牛奶」。'],
+      ['Here you are.', 'Thank you! How much is it?', ['Where is it?', "I'm hungry."], 'How much is it? 是問「多少錢？」'],
+      ["It's fifty dollars.", 'Here you are.', ['Thank you very much!', "I'm sorry."], 'fifty dollars 是「五十元」；付錢時說 Here you are.「給你」。']
+    ]],
+    ['🌙', '睡前故事', 'Bedtime Story', '你想聽爸爸講一個關於熊的故事，聽完說晚安。', 'Dad', '👨', [
+      ['Do you want a bedtime story?', 'Yes, please!', ['No, thank you.', 'Bye!'], 'bedtime story 是「睡前故事」。'],
+      ['What story do you want?', 'A story about a bear, please.', ['A hamburger, please.', 'Good morning!'], 'about 是「關於」；bear 是「熊」。'],
+      ['The end. Good night!', 'Good night, Dad! Thank you!', ['Good morning, Dad!', "Let's play!"], 'The end. 是「故事結束」；睡覺前說 Good night!']
     ]]
   ];
   const RP_G3_RAW = [
@@ -1549,6 +1639,68 @@
       ['Can you bring sandwiches?', "Sure. I'll make cheese sandwiches.", ['Sandwiches bring me.', 'Cheese makes yesterday.', 'I sure a picnic.'], 'I’ll make ... 是「我會做…」：我做起司三明治。'],
       ['What if it rains?', 'Then we can eat inside my house.', ['Rain eats the house.', 'Inside is Sunday.', 'If is a sandwich.'], 'What if it rains? 是「如果下雨怎麼辦？」；inside 是「在室內」。'],
       ['Great plan! See you Sunday.', 'See you then!', ['The plan sees me.', 'Sunday is inside.', 'Then is yesterday.'], 'See you then! 是「到時候見！」']
+    ]],
+    ['🎬', '看電影', 'At the Movies', '你想買兩張三點的卡通電影票，還要一小份爆米花，不要飲料。', 'Clerk', '🧑', [
+      ['Hello! How can I help you?', 'Two tickets for the cartoon at three, please.', ['The cartoon helps me yesterday.', 'Three tickets are a movie.', 'I ticket a cartoon.'], 'tickets 是「票」；for the cartoon at three 是「三點的卡通電影」。'],
+      ['Would you like popcorn?', 'Yes, a small popcorn, please.', ['Popcorn likes me.', 'Small is yesterday.', 'I popcorn a movie.'], 'a small popcorn 是「一小份爆米花」。'],
+      ['Anything to drink?', 'No, thank you. Just popcorn.', ['Drink is a ticket.', 'Just is yesterday popcorn.', 'No, I am popcorn.'], 'Just popcorn. 是「只要爆米花就好」。'],
+      ['Here are your tickets. Enjoy the movie!', 'Thank you very much!', ['The movie enjoys me.', 'Tickets are three dollars yesterday.', 'Sorry, I am a cartoon.'], 'Enjoy the movie! 是「好好享受電影」，回答謝謝。']
+    ]],
+    ['📮', '寄包裹', 'At the Post Office', '你要寄一個箱子給住在台南的奶奶，裡面是易碎的玻璃杯，想問多久會到。', 'Clerk', '🧑', [
+      ['How can I help you?', "I'd like to send this box to my grandma.", ['The box sends me yesterday.', 'Grandma is a post office.', 'I help a box.'], 'send ... to ... 是「把…寄給…」。'],
+      ['Where does she live?', 'She lives in Tainan.', ['She live in Tainan yesterday.', 'Tainan lives she.', 'Live is my grandma.'], '主詞 she 後面的動詞要加 s：She lives in Tainan.'],
+      ['Is there anything fragile inside?', 'Yes, there are glass cups inside.', ['Fragile is inside me.', 'Cups are yesterday fragile.', 'Inside is a grandma.'], 'fragile 是「易碎的」，glass cups 是「玻璃杯」。'],
+      ['It will arrive in two days.', 'In two days. How much is it?', ['Arrive is two dollars.', 'Days send me.', 'How much are you?'], 'arrive 是「到達」；接著問郵資多少。'],
+      ['Eighty dollars, please.', 'Here you are. Thank you!', ['Eighty is my box.', 'You are dollars yesterday.', 'Thank you, I am fragile.'], '付錢時說 Here you are.「給你」。']
+    ]],
+    ['🦷', '看牙醫', 'At the Dentist', '你的牙齒從昨天開始痛，吃東西的時候更痛。', 'Dentist', '🧑‍⚕️', [
+      ["What's the problem?", 'My tooth hurts.', ['The tooth hurts me yesterday book.', 'Problem is a dentist.', 'I hurt a tooth lunch.'], 'My tooth hurts. 是「我的牙齒痛」。'],
+      ['When did it start hurting?', 'It started yesterday.', ['Yesterday starts me.', 'It hurt tomorrow.', 'Start is a tooth.'], 'When did ...? 問「什麼時候開始的」，回答 It started yesterday.'],
+      ['Does it hurt when you eat?', 'Yes, it hurts more when I eat.', ['Eat hurts a dentist.', 'More is yesterday.', 'Yes, I eat a tooth.'], 'more 是「更」：吃東西的時候更痛。'],
+      ['Open your mouth, please.', 'OK.', ['Mouth opens a dentist yesterday.', 'No, I am a tooth.', 'Please is my mouth.'], '牙醫請你張開嘴巴檢查，回答 OK.'],
+      ['Brush your teeth twice a day.', 'Twice a day. Thank you!', ['Teeth brush me yesterday.', 'Twice is a dentist.', 'A day is two teeth.'], 'twice a day 是「一天兩次」。']
+    ]],
+    ['🏕️', '露營', 'Camping Trip', '你和爸爸在湖邊露營，你幫忙搭帳篷，晚上想看星星。', 'Dad', '👨', [
+      ['Shall we put up the tent here?', 'Yes, by the lake is perfect.', ['The tent puts me yesterday.', 'Lake is a tent.', 'Here is perfect lunch.'], 'put up the tent 是「搭帳篷」；by the lake 是「在湖邊」。'],
+      ['Can you hold this rope?', 'Sure. Like this?', ['Rope holds me yesterday.', 'Like is a tent.', 'I hold a lake.'], 'hold 是「握住」；Like this? 是問「像這樣嗎？」'],
+      ['Great! Now the tent is ready.', 'Can we look at the stars tonight?', ['Stars look me yesterday.', 'Tonight is a tent.', 'Ready is the lake.'], 'look at the stars 是「看星星」。'],
+      ['Of course, if the sky is clear.', 'I hope it stays clear!', ['Clear hopes me.', 'Sky is yesterday tent.', 'Stay is a star.'], 'clear 是「晴朗無雲的」；I hope ... 是「我希望…」。']
+    ]],
+    ['🎹', '鋼琴課', 'Piano Lesson', '你每天練琴二十分鐘，這首曲子很難，你想慢慢再彈一次。', 'Teacher', '👩‍🏫', [
+      ['Did you practice this week?', 'Yes, I practiced twenty minutes every day.', ['Practice did me yesterday.', 'Twenty is a piano.', 'I practice tomorrow yesterday.'], 'practice 是「練習」；every day 是「每天」。'],
+      ["This song is difficult, isn't it?", 'Yes, it is. May I play it again slowly?', ['Difficult plays me.', 'Slowly is a song yesterday.', 'Again is my teacher.'], 'difficult 是「困難的」，slowly 是「慢慢地」；May I ...? 是禮貌地問「我可以…嗎？」'],
+      ['Of course. Take your time.', 'Thank you. Here I go.', ['Time takes me yesterday.', 'Go is a piano.', 'Here is difficult.'], 'Take your time. 是「慢慢來，不用急」。'],
+      ['Much better! Keep practicing.', 'I will. Thank you, Teacher!', ['Better keeps me.', 'Practice is yesterday song.', 'Thank you, I am a piano.'], 'Keep practicing. 是「繼續練習」；I will. 是「我會的」。']
+    ]],
+    ['🐶', '領養小狗', 'Adopting a Puppy', '你想領養一隻棕色的小狗，你會每天餵牠、帶牠散步。', 'Clerk', '🧑', [
+      ['Are you looking for a pet?', "Yes, I'd like to adopt a puppy.", ['The puppy adopts me yesterday.', 'Pet is looking lunch.', 'I look a puppy house.'], 'adopt 是「領養」，puppy 是「小狗」。'],
+      ['Which puppy do you like?', 'The brown one, please.', ['Brown likes me yesterday.', 'One is a puppy lunch.', 'Which is brown.'], 'the brown one 是「棕色的那一隻」。'],
+      ['Can you take care of her every day?', "Yes, I'll feed her and walk her every day.", ['Care takes me yesterday.', 'Feed is a puppy.', 'Walk her yesterday tomorrow.'], 'take care of 是「照顧」；feed 是「餵」，walk her 是「帶牠散步」。'],
+      ['Then she is yours now.', "Thank you! I'll take good care of her.", ['Yours is yesterday puppy.', 'Care takes her lunch.', 'Thank you, I am brown.'], 'yours 是「你的」；I’ll take good care of her. 是「我會好好照顧她」。']
+    ]],
+    ['🚖', '搭計程車', 'Taking a Taxi', '你要搭計程車去火車站，你趕時間，想知道要開多久。', 'Driver', '🧑‍✈️', [
+      ['Where to?', 'To the train station, please.', ['Station goes me yesterday.', 'Where is a taxi lunch.', 'To please train.'], 'Where to? 是司機問「要去哪裡？」，回答目的地。'],
+      ['OK. The traffic is heavy today.', "I'm in a hurry. How long will it take?", ['Hurry takes me yesterday.', 'Traffic is a station.', 'Long is please taxi.'], 'traffic 是「交通」；in a hurry 是「趕時間」；How long will it take? 問「要多久？」'],
+      ['About fifteen minutes.', 'Fifteen minutes is fine. Thank you.', ['Minutes take me yesterday.', 'Fine is a station.', 'Thank you, I am traffic.'], '複述時間確認：大約十五分鐘，可以。'],
+      ["Here we are. That's two hundred dollars.", 'Here you are. Thank you!', ['Dollars are a station.', 'We are yesterday taxi.', 'Thank you, I am hurry.'], 'Here we are. 是「我們到了」；付錢說 Here you are.']
+    ]],
+    ['🧪', '科學實驗', 'Science Experiment', '你的豆子植物需要每天澆水，它會朝著陽光生長，你每週量一次高度。', 'Teacher', '👩‍🏫', [
+      ['What are you growing?', "I'm growing a bean plant.", ['Growing grows me yesterday.', 'Bean is a teacher.', 'I grow a science lunch.'], 'grow 是「種植／生長」，bean plant 是「豆子植物」。'],
+      ['How often do you water it?', 'I water it every day.', ['Water waters me yesterday.', 'Often is a plant.', 'Every day is bean.'], 'How often ...? 問「多久一次」，回答 every day「每天」。'],
+      ['Why does it lean toward the window?', 'Because it grows toward the sunlight.', ['Sunlight leans me yesterday.', 'Because is a window.', 'Grow toward yesterday bean.'], 'lean toward 是「朝…傾斜」，因為植物朝陽光生長。'],
+      ['How do you record its growth?', 'I measure it every week.', ['Measure measures me.', 'Week is a plant yesterday.', 'Growth records lunch.'], 'measure 是「測量」；every week 是「每週」。']
+    ]],
+    ['🏊', '游泳課', 'Swimming Lesson', '你在學游泳，你怕深水，想先在淺水區練習踢水。', 'Coach', '🧑‍🏫', [
+      ['Are you ready to swim in the deep end?', "Not yet. I'm afraid of deep water.", ['Deep swims me yesterday.', 'Afraid is a pool.', 'Ready is yesterday water.'], 'deep 是「深的」；be afraid of 是「害怕…」。'],
+      ["That's OK. Let's start in the shallow end.", 'Thank you. Can I practice kicking first?', ['Shallow starts me.', 'Kicking is yesterday pool.', 'First is deep.'], 'shallow 是「淺的」；practice kicking 是「練習踢水」。'],
+      ['Good idea. Hold the wall and kick.', 'Like this?', ['Wall holds me yesterday.', 'Kick is a pool lunch.', 'Like is shallow.'], 'hold the wall 是「扶著牆壁」；Like this? 是問「像這樣嗎？」'],
+      ["Perfect! You're getting better.", 'Thank you! I feel braver now.', ['Better gets me yesterday.', 'Brave is a pool.', 'Feel is shallow lunch.'], 'braver 是「更勇敢」：我現在覺得比較不怕了。']
+    ]],
+    ['🎒', '遺失的書包', 'Lost and Found', '你的藍色書包忘在公車上，上面有星星圖案，裡面有數學課本。', 'Clerk', '🧑', [
+      ['Can I help you?', 'I left my backpack on the bus.', ['The backpack lefts me yesterday.', 'Bus is a backpack.', 'I help a bus lunch.'], 'leave ... on the bus 是「把…忘在公車上」，left 是 leave 的過去式。'],
+      ['What color is it?', "It's blue with a star on it.", ['Blue stars me yesterday.', 'Color is a bus.', 'Star on yesterday backpack.'], 'with a star on it 是「上面有星星圖案」。'],
+      ["What's inside?", 'My math book is inside.', ['Inside is yesterday math.', 'Book insides me.', 'Math is a bus.'], 'inside 是「裡面」：裡面有數學課本。'],
+      ['Is this your backpack?', 'Yes, it is! Thank you so much!', ['Backpack is yesterday yours.', 'Yes, I am a star.', 'Thank you, I am blue.'], '找到書包，回答 Yes, it is! 並道謝。']
     ]]
   ];
   function buildRoleplayBank(level) {
@@ -1577,7 +1729,9 @@
     '題':'ㄊㄧˊ','境':'ㄐㄧㄥˋ','成':'ㄔㄥˊ','揮':'ㄏㄨㄟ','覺':'ㄐㄩㄝˋ','回':'ㄏㄨㄟˊ','見':'ㄐㄧㄢˋ',
     '撞':'ㄓㄨㄤˋ','渴':'ㄎㄜˇ','問':'ㄨㄣˋ','嚏':'ㄊㄧˋ','祝':'ㄓㄨˋ','健':'ㄐㄧㄢˋ','排':'ㄆㄞˊ',
     '椰':'ㄧㄝ','廁':'ㄘㄜˋ','所':'ㄙㄨㄛˇ','邀':'ㄧㄠ','溜':'ㄌㄧㄡ','淇':'ㄑㄧˊ','淋':'ㄌㄧㄣˊ',
-    '摸':'ㄇㄛ','牠':'ㄊㄚ'
+    '摸':'ㄇㄛ','牠':'ㄊㄚ',
+    '名':'ㄇㄧㄥˊ','指':'ㄓˇ','怎':'ㄗㄣˇ','麼':'ㄇㄜ˙','汪':'ㄨㄤ','晴':'ㄑㄧㄥˊ','肚':'ㄉㄨˋ','餓':'ㄜˋ',
+    '擋':'ㄉㄤˇ','懂':'ㄉㄨㄥˇ','講':'ㄐㄧㄤˇ','飽':'ㄅㄠˇ','遇':'ㄩˋ','約':'ㄩㄝ','明':'ㄇㄧㄥˊ','迎':'ㄧㄥˊ'
   };
   function rpZyMap() {
     return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, PS_ZY_EXTRA, RP_ZY_EXTRA);

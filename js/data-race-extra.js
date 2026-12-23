@@ -170,7 +170,7 @@ window.RADICAL_DATA = {
   ]
 };
 
-/* 🏎️ Color Race（Ollie 顏色極速賽車：11 基本色 ＋ 17 進階色＝共 28 色）
+/* 🏎️ Color Race（Ollie 顏色極速賽車：11 基本色 ＋ 33 進階色＝共 44 色）
    group 用來避免同一回合出現肉眼太難區分的相近色（例如 RED 和 CRIMSON 不同場出現）
 */
 window.RACE_COLORS = [
@@ -186,7 +186,7 @@ window.RACE_COLORS = [
   { name: 'BLACK',     hex: '#111827', group: 'black',  zh: '黑色' },
   { name: 'WHITE',     hex: '#ffffff', group: 'white',  zh: '白色' },
   { name: 'GRAY',      hex: '#6b7280', group: 'gray',   zh: '灰色' },
-  // 進階挑戰色（17，挫挫銳氣！）
+  // 進階挑戰色（33，挫挫銳氣！group 依最相近色系歸類，避免同回合出現太像的顏色）
   { name: 'NAVY',      hex: '#1e3a8a', group: 'blue',   zh: '深海軍藍' },
   { name: 'CYAN',      hex: '#06b6d4', group: 'cyan',   zh: '青色' },
   { name: 'TEAL',      hex: '#0f766e', group: 'teal',   zh: '藍綠色' },
@@ -203,5 +203,21 @@ window.RACE_COLORS = [
   { name: 'CRIMSON',   hex: '#be123c', group: 'red',    zh: '深緋紅' },
   { name: 'OLIVE',     hex: '#65a30d', group: 'olive',  zh: '橄欖綠' },
   { name: 'LAVENDER',  hex: '#c4b5fd', group: 'lavender',zh:'薰衣草紫' },
-  { name: 'MINT',      hex: '#6ee7b7', group: 'mint',   zh: '薄荷綠' }
+  { name: 'MINT',      hex: '#6ee7b7', group: 'mint',   zh: '薄荷綠' },
+  { name: 'AZURE',     hex: '#007fff', group: 'blue',   zh: '天藍色' },
+  { name: 'AQUA',      hex: '#00e5ee', group: 'cyan',   zh: '水藍色' },
+  { name: 'SCARLET',   hex: '#ff2400', group: 'red',    zh: '猩紅色' },
+  { name: 'ROSE',      hex: '#ff007f', group: 'magenta',zh: '玫瑰紅' },
+  { name: 'AMBER',     hex: '#ffbf00', group: 'gold',   zh: '琥珀色' },
+  { name: 'KHAKI',     hex: '#c3b091', group: 'beige',  zh: '卡其色' },
+  { name: 'TAN',       hex: '#d2b48c', group: 'beige',  zh: '棕褐色' },
+  { name: 'IVORY',     hex: '#fffff0', group: 'white',  zh: '象牙白' },
+  { name: 'CHARCOAL',  hex: '#36454f', group: 'black',  zh: '炭灰色' },
+  { name: 'PLUM',      hex: '#8e4585', group: 'purple', zh: '梅紫色' },
+  { name: 'PEACH',     hex: '#ffdab9', group: 'beige',  zh: '桃子色' },
+  { name: 'JADE',      hex: '#00a86b', group: 'teal',   zh: '翡翠綠' },
+  { name: 'RUBY',      hex: '#e0115f', group: 'red',    zh: '紅寶石色' },
+  { name: 'SAPPHIRE',  hex: '#0f52ba', group: 'blue',   zh: '藍寶石色' },
+  { name: 'EMERALD',   hex: '#50c878', group: 'green',  zh: '祖母綠' },
+  { name: 'LILAC',     hex: '#c8a2c8', group: 'lavender',zh:'丁香紫' }
 ];

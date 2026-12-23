@@ -1481,26 +1481,31 @@
   const ISLANDS = [
     {
       id: 'math', emoji: '🌋', name: '數學火山',
+      desc: '算式挑戰、應用題、分數披薩與直式計算，邊玩邊練心算。適合喜歡數字、想挑戰速度的人！',
       cls: 'isl-math', accent: '#ea580c',
       keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem', 'fractionPizza', 'columnMath']
     },
     {
       id: 'idiom', emoji: '🎋', name: '語文竹林',
+      desc: '成語填空、注音青蛙、部首賽車與閱讀小偵探。適合喜歡聽故事、認字闖關的人！',
       cls: 'isl-idiom', accent: '#16a34a',
       keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace', 'readingDetective']
     },
     {
       id: 'en', emoji: '☁️', name: '英文天空城',
+      desc: '看圖選字、拼字、自然發音與情境對話，開口說英文。適合想練聽力、勇敢開口的人！',
       cls: 'isl-en', accent: '#0284c7',
       keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace']
     },
     {
       id: 'brain', emoji: '🧩', name: '腦力迷宮',
+      desc: '幾何拼圖、調色盤、圖形規律與數獨，慢慢想、找規律。適合喜歡動腦解謎、不怕挑戰的人！',
       cls: 'isl-brain', accent: '#7c3aed',
       keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku'] // 七巧板 tangram（v176）、節奏大師 rhythmMaster（v177）已下架收起，程式保留在 brain.js
     },
     {
       id: 'life', emoji: '🏡', name: '生活小鎮',
+      desc: '小小鐘錶匠、台灣地圖、老闆找錢、身體小醫生與生活常識。適合好奇生活大小事的人！',
       cls: 'isl-life', accent: '#db2777',
       keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz', 'shopChange', 'bodyDoctor']
     }
@@ -1512,57 +1517,214 @@
     return isl ? isl.id : null;
   }
 
-  function islandSvg(id) {
+  /* ---------- 🧱 ROBLOX 方塊風島嶼插圖（純 SVG 自繪，無外部圖片） ---------- */
+  // 方塊小人：黃方頭＋方身體＋方手腳（場景裡的小居民）
+  function blockPerson(x, y, s, shirt, pants, hair) {
+    return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round">
+      <rect x="1" y="15" width="6" height="15" fill="#fcd34d"/>
+      <rect x="25" y="15" width="6" height="15" fill="#fcd34d"/>
+      <rect x="7" y="30" width="8" height="13" fill="${pants}"/>
+      <rect x="17" y="30" width="8" height="13" fill="${pants}"/>
+      <rect x="7" y="15" width="18" height="16" fill="${shirt}"/>
+      <rect x="8" y="0" width="16" height="15" fill="#fcd34d"/>
+      <rect x="8" y="0" width="16" height="5" fill="${hair}"/>
+      <circle cx="13" cy="9" r="1.4" fill="#1b2230" stroke="none"/>
+      <circle cx="19" cy="9" r="1.4" fill="#1b2230" stroke="none"/>
+      <path d="M13,12 Q16,14.5 19,12" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  /* ---------- 🗺️ 世界地圖：海洋＋五島地貌＋虛線航線（純 SVG 自繪，無外部圖片） ---------- */
+  const MAP_POS = {
+    math: { x: 165, y: 208 },
+    en: { x: 500, y: 200 },
+    idiom: { x: 160, y: 478 },
+    brain: { x: 505, y: 470 },
+    life: { x: 332, y: 668 }
+  };
+
+  function mapWaves() {
+    let rows = '';
+    for (let y = 74; y <= 734; y += 66) {
+      const off = (y % 132 === 74) ? 0 : 24;
+      rows += `<path d="M${-46 + off},${y} q18,-13 36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0"/>`;
+    }
+    return `<g class="map-waves" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity="0.28" aria-hidden="true">${rows}</g>`;
+  }
+
+  function mapCloud(x, y, s, dur, dist) {
+    return `<g transform="translate(${x} ${y}) scale(${s})" aria-hidden="true"><g class="map-cloud" style="--cloud-dur:${dur}s;--cloud-dist:${dist}px">
+      <ellipse cx="0" cy="0" rx="34" ry="17" fill="#f8fafc"/>
+      <ellipse cx="-24" cy="6" rx="24" ry="13" fill="#f1f5f9"/>
+      <ellipse cx="25" cy="6" rx="26" ry="14" fill="#f8fafc"/>
+      <rect x="-42" y="2" width="86" height="14" rx="7" fill="#f8fafc"/>
+    </g></g>`;
+  }
+
+  function mapSand(cx, cy, ground) {
+    return `<ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" fill="#fde68a" stroke="#1b2230" stroke-width="3.5"/>
+      <ellipse cx="${cx}" cy="${cy - 7}" rx="92" ry="22" fill="${ground}" stroke="#1b2230" stroke-width="3"/>`;
+  }
+
+  // 島上隨機閒晃的方塊小人（裝飾，pointer-events none）
+  function mapWanderer(cx, cy, look) {
+    const x = cx + rand(-62, 14);
+    return `<g transform="translate(${x} ${cy - 40})"><g class="map-wanderer" style="--wander-dist:${rand(22, 50)}px;--wander-dur:${(rand(36, 70) / 10).toFixed(1)}s;--wander-delay:${(-rand(0, 60) / 10).toFixed(1)}s" aria-hidden="true">${blockPerson(0, 0, 0.9, look.shirt, look.pants, look.hair)}</g></g>`;
+  }
+
+  function islandArt(id, cx, cy) {
+    const ink = 'stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"';
     if (id === 'math') {
-      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
-        <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
-        <polygon points="18,62 50,18 70,18 102,62" fill="#7c2d12" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-        <polygon points="48,20 60,12 72,20 66,30 58,25 52,32" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="56" cy="9" r="4" fill="#fde047"/><circle cx="65" cy="7" r="3" fill="#ef4444"/>
-        <path d="M55,28 L52,46 L60,52" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
-        <text x="27" y="55" font-size="13" font-weight="900" fill="#fde68a">+</text>
-        <text x="83" y="55" font-size="13" font-weight="900" fill="#fde68a">×</text>
-      </svg>`;
+      return `${mapSand(cx, cy, '#78716c')}
+        <circle class="map-smoke" cx="${cx - 8}" cy="${cy - 138}" r="13" fill="#e2e8f0" opacity="0.9"/>
+        <circle class="map-smoke" style="animation-delay:-1.4s" cx="${cx + 12}" cy="${cy - 158}" r="17" fill="#cbd5e1" opacity="0.85"/>
+        <circle class="map-smoke" style="animation-delay:-2.8s" cx="${cx - 2}" cy="${cy - 182}" r="21" fill="#e2e8f0" opacity="0.75"/>
+        <polygon points="${cx - 80},${cy - 6} ${cx - 31},${cy - 108} ${cx + 31},${cy - 108} ${cx + 80},${cy - 6}" fill="#7c2d12" ${ink}/>
+        <polygon points="${cx},${cy - 108} ${cx + 31},${cy - 108} ${cx + 80},${cy - 6} ${cx + 22},${cy - 6}" fill="#9a3412"/>
+        <ellipse cx="${cx}" cy="${cy - 108}" rx="33" ry="11" fill="#fb923c" ${ink}/>
+        <ellipse cx="${cx}" cy="${cy - 108}" rx="19" ry="6" fill="#facc15"/>
+        <path d="M${cx - 4},${cy - 100} L${cx - 12},${cy - 62} L${cx - 2},${cy - 34} L${cx - 10},${cy - 10}" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+        <path d="M${cx + 22},${cy - 98} L${cx + 34},${cy - 64} L${cx + 28},${cy - 38}" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+        <rect x="${cx - 84}" y="${cy - 34}" width="17" height="17" fill="#57534e" ${ink} transform="rotate(-12 ${cx - 76} ${cy - 26})"/>
+        <rect x="${cx + 66}" y="${cy - 28}" width="15" height="15" fill="#44403c" ${ink} transform="rotate(14 ${cx + 74} ${cy - 20})"/>
+        <text x="${cx - 102}" y="${cy - 72}" font-size="24" font-weight="900" fill="#fde68a">+</text>
+        <text x="${cx + 84}" y="${cy - 84}" font-size="22" font-weight="900" fill="#fde68a">×</text>
+        ${mapWanderer(cx, cy, { shirt: '#dc2626', pants: '#1e3a8a', hair: '#111827' })}`;
     }
     if (id === 'idiom') {
-      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
-        <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
-        <rect x="20" y="52" width="80" height="14" rx="7" fill="#15803d" stroke="#1b2230" stroke-width="3"/>
-        <rect x="36" y="16" width="9" height="40" rx="3" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
-        <rect x="56" y="10" width="9" height="46" rx="3" fill="#22c55e" stroke="#1b2230" stroke-width="3"/>
-        <rect x="76" y="20" width="9" height="36" rx="3" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
-        <ellipse cx="29" cy="24" rx="10" ry="4" transform="rotate(-24 29 24)" fill="#86efac" stroke="#1b2230" stroke-width="2"/>
-        <ellipse cx="92" cy="26" rx="10" ry="4" transform="rotate(24 92 26)" fill="#86efac" stroke="#1b2230" stroke-width="2"/>
-      </svg>`;
+      const bamboo = (x, h, c) => {
+        let seg = '';
+        for (let yy = cy - h + 24; yy < cy - 14; yy += 26) seg += `<line x1="${x}" y1="${yy}" x2="${x + 16}" y2="${yy}" stroke="#1b2230" stroke-width="2.6"/>`;
+        return `<rect x="${x}" y="${cy - h}" width="16" height="${h - 4}" fill="${c}" ${ink}/>${seg}`;
+      };
+      return `${mapSand(cx, cy, '#4ade80')}
+        ${bamboo(cx - 72, 118, '#4ade80')}
+        ${bamboo(cx - 42, 148, '#22c55e')}
+        ${bamboo(cx - 10, 108, '#4ade80')}
+        ${bamboo(cx + 22, 132, '#16a34a')}
+        <ellipse cx="${cx - 84}" cy="${cy - 104}" rx="24" ry="8" fill="#86efac" ${ink} transform="rotate(-26 ${cx - 84} ${cy - 104})"/>
+        <ellipse cx="${cx + 52}" cy="${cy - 122}" rx="24" ry="8" fill="#86efac" ${ink} transform="rotate(24 ${cx + 52} ${cy - 122})"/>
+        <ellipse cx="${cx - 20}" cy="${cy - 152}" rx="22" ry="8" fill="#bbf7d0" ${ink} transform="rotate(-14 ${cx - 20} ${cy - 152})"/>
+        <rect x="${cx + 52}" y="${cy - 52}" width="46" height="38" fill="#fef9c3" ${ink}/>
+        <rect x="${cx + 52}" y="${cy - 52}" width="12" height="38" fill="#16a34a" ${ink}/>
+        <text x="${cx + 70}" y="${cy - 24}" font-size="24" font-weight="900" fill="#166534">語</text>
+        ${mapWanderer(cx, cy, { shirt: '#16a34a', pants: '#365314', hair: '#111827' })}`;
     }
     if (id === 'en') {
-      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
-        <ellipse cx="60" cy="65" rx="44" ry="7" fill="rgba(0,0,0,0.14)"/>
-        <path d="M22,52 Q16,38 32,36 Q38,22 58,24 Q74,16 84,30 Q104,32 98,48 Q98,58 84,58 L32,58 Q22,58 22,52 Z" fill="#f8fafc" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
-        <rect x="46" y="18" width="28" height="22" rx="4" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
-        <polygon points="44,19 60,7 76,19" fill="#f59e0b" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-        <text x="53" y="34" font-size="13" font-weight="900" fill="#fff">A</text>
-      </svg>`;
+      return `<ellipse cx="${cx}" cy="${cy + 26}" rx="86" ry="14" fill="rgba(2,20,40,0.35)"/>
+        <rect x="${cx - 34}" y="${cy - 118}" width="68" height="104" fill="#38bdf8" ${ink}/>
+        <rect x="${cx - 72}" y="${cy - 84}" width="36" height="70" fill="#7dd3fc" ${ink}/>
+        <rect x="${cx + 38}" y="${cy - 84}" width="36" height="70" fill="#7dd3fc" ${ink}/>
+        <polygon points="${cx - 78},${cy - 82} ${cx - 54},${cy - 116} ${cx - 30},${cy - 82}" fill="#f59e0b" ${ink}/>
+        <polygon points="${cx + 32},${cy - 82} ${cx + 56},${cy - 116} ${cx + 80},${cy - 82}" fill="#f59e0b" ${ink}/>
+        <rect x="${cx - 38}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
+        <rect x="${cx - 8}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
+        <rect x="${cx + 22}" y="${cy - 132}" width="16" height="16" fill="#0284c7" ${ink}/>
+        <rect x="${cx - 2}" y="${cy - 162}" width="5" height="32" fill="#92400e"/>
+        <polygon points="${cx + 3},${cy - 162} ${cx + 30},${cy - 154} ${cx + 3},${cy - 146}" fill="#f43f5e" ${ink}/>
+        <path d="M${cx - 13},${cy - 14} L${cx - 13},${cy - 44} Q${cx},${cy - 58} ${cx + 13},${cy - 44} L${cx + 13},${cy - 14} Z" fill="#1e3a8a" ${ink}/>
+        <rect x="${cx - 24}" y="${cy - 104}" width="14" height="18" fill="#fef9c3" ${ink}/>
+        <rect x="${cx + 12}" y="${cy - 104}" width="14" height="18" fill="#fef9c3" ${ink}/>
+        <rect x="${cx - 104}" y="${cy - 62}" width="38" height="38" fill="#f59e0b" ${ink}/>
+        <text x="${cx - 95}" y="${cy - 33}" font-size="27" font-weight="900" fill="#fff">A</text>
+        <ellipse cx="${cx - 58}" cy="${cy - 6}" rx="52" ry="22" fill="#f8fafc" ${ink}/>
+        <ellipse cx="${cx + 6}" cy="${cy + 2}" rx="62" ry="24" fill="#ffffff" ${ink}/>
+        <ellipse cx="${cx + 66}" cy="${cy - 6}" rx="48" ry="20" fill="#f1f5f9" ${ink}/>
+        <rect x="${cx + 88}" y="${cy - 108}" width="11" height="11" fill="#fde047" ${ink} transform="rotate(20 ${cx + 94} ${cy - 102})"/>
+        ${mapWanderer(cx, cy + 4, { shirt: '#0284c7', pants: '#312e81', hair: '#7c2d12' })}`;
     }
     if (id === 'brain') {
-      return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
-        <ellipse cx="60" cy="64" rx="48" ry="8" fill="rgba(0,0,0,0.18)"/>
-        <rect x="28" y="20" width="32" height="32" rx="6" fill="#c084fc" stroke="#1b2230" stroke-width="3"/>
-        <rect x="60" y="28" width="30" height="30" rx="6" fill="#fde047" stroke="#1b2230" stroke-width="3"/>
-        <rect x="42" y="38" width="26" height="24" rx="5" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="44" cy="36" r="5" fill="#f8fafc" stroke="#1b2230" stroke-width="2"/>
-        <circle cx="75" cy="43" r="5" fill="#f43f5e" stroke="#1b2230" stroke-width="2"/>
-      </svg>`;
+      return `${mapSand(cx, cy, '#a78bfa')}
+        <rect x="${cx - 90}" y="${cy - 86}" width="180" height="86" rx="18" fill="#7c3aed" ${ink}/>
+        <path d="M${cx - 72},${cy - 66} H${cx - 18} V${cy - 38} H${cx + 34} V${cy - 66} H${cx + 72} M${cx - 72},${cy - 18} V${cy - 44} H${cx - 44} M${cx + 6},${cy - 18} V${cy - 52} H${cx + 58} V${cy - 18}" fill="none" stroke="#e9d5ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="${cx - 96}" y="${cy - 122}" width="42" height="42" fill="#c084fc" ${ink}/>
+        <polygon points="${cx - 96},${cy - 122} ${cx - 84},${cy - 136} ${cx - 42},${cy - 136} ${cx - 54},${cy - 122}" fill="#e9d5ff" ${ink}/>
+        <circle cx="${cx - 75}" cy="${cy - 101}" r="9" fill="#f8fafc" ${ink}/>
+        <rect x="${cx + 56}" y="${cy - 118}" width="38" height="38" fill="#fde047" ${ink}/>
+        <polygon points="${cx + 56},${cy - 118} ${cx + 67},${cy - 131} ${cx + 105},${cy - 131} ${cx + 94},${cy - 118}" fill="#fef9c3" ${ink}/>
+        <circle cx="${cx}" cy="${cy - 112}" r="24" fill="#38bdf8" ${ink}/>
+        <text x="${cx}" y="${cy - 100}" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">?</text>
+        ${mapWanderer(cx, cy, { shirt: '#7c3aed', pants: '#1e293b', hair: '#facc15' })}`;
     }
-    return `<svg viewBox="0 0 120 74" class="isl-svg" aria-hidden="true">
-      <ellipse cx="60" cy="64" rx="50" ry="9" fill="rgba(0,0,0,0.18)"/>
-      <rect x="24" y="50" width="72" height="14" rx="7" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
-      <rect x="34" y="30" width="32" height="26" rx="3" fill="#fef3c7" stroke="#1b2230" stroke-width="3"/>
-      <polygon points="28,32 50,14 72,32" fill="#f43f5e" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="46" y="42" width="10" height="14" rx="2" fill="#92400e" stroke="#1b2230" stroke-width="2"/>
-      <rect x="74" y="34" width="16" height="22" rx="3" fill="#93c5fd" stroke="#1b2230" stroke-width="3"/>
-      <polygon points="71,35 82,22 93,35" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
+    const house = (x, w, h, wall, roof) => `
+      <rect x="${x}" y="${cy - h}" width="${w}" height="${h - 4}" fill="${wall}" ${ink}/>
+      <polygon points="${x - 7},${cy - h + 4} ${x + w / 2},${cy - h - 30} ${x + w + 7},${cy - h + 4}" fill="${roof}" ${ink}/>
+      <rect x="${x + w / 2 - 8}" y="${cy - 30}" width="16" height="26" fill="#92400e" ${ink}/>
+      <rect x="${x + 7}" y="${cy - h + 16}" width="13" height="13" fill="#93c5fd" ${ink}/>
+      <rect x="${x + w - 20}" y="${cy - h + 16}" width="13" height="13" fill="#93c5fd" ${ink}/> `;
+    return `${mapSand(cx, cy, '#86efac')}
+      ${house(cx - 96, 56, 66, '#fef3c7', '#f43f5e')}
+      ${house(cx - 30, 64, 84, '#fce7f3', '#db2777')}
+      ${house(cx + 42, 52, 58, '#dbeafe', '#fb923c')}
+      <rect x="${cx + 92}" y="${cy - 44}" width="10" height="40" fill="#92400e" ${ink}/>
+      <rect x="${cx + 76}" y="${cy - 92}" width="44" height="52" fill="#22c55e" ${ink}/>
+      <rect x="${cx + 84}" y="${cy - 82}" width="9" height="9" fill="#f43f5e"/>
+      <rect x="${cx + 102}" y="${cy - 64}" width="9" height="9" fill="#facc15"/>
+      <rect x="${cx - 118}" y="${cy - 128}" width="20" height="20" fill="#fde047" ${ink} transform="rotate(15 ${cx - 108} ${cy - 118})"/>
+      ${mapWanderer(cx, cy, { shirt: '#db2777', pants: '#0f766e', hair: '#111827' })}
+      ${mapWanderer(cx + 30, cy + 2, { shirt: '#f59e0b', pants: '#7c2d12', hair: '#111827' })}`;
+  }
+
+  function buildWorldMap(level, byIsland, worldStatus) {
+    const islands = ISLANDS.map(isl => {
+      const { x: cx, y: cy } = MAP_POS[isl.id];
+      const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
+      const games = (byIsland[isl.id] || []).length;
+      const stars = [0, 1, 2].map(i =>
+        `<text x="${cx - 36 + i * 36}" y="${cy + 4}" font-size="30" text-anchor="middle" fill="${i < iSt.count ? '#facc15' : 'rgba(15,23,42,0.4)'}" stroke="#1b2230" stroke-width="1">★</text>`).join('');
+      const flag = iSt.rescued ? `<g class="map-flag" aria-hidden="true">
+          <rect x="${cx + 78}" y="${cy - 104}" width="6" height="76" fill="#92400e" stroke="#1b2230" stroke-width="2.5"/>
+          <polygon points="${cx + 84},${cy - 104} ${cx + 122},${cy - 90} ${cx + 84},${cy - 76}" fill="#facc15" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+          <text x="${cx + 92}" y="${cy - 84}" font-size="17">🏆</text>
+        </g>` : '';
+      const sub = iSt.rescued
+        ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
+        : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
+      return `<g class="map-island ${isl.cls}${iSt.rescued ? ' rescued' : ''}" data-island="${isl.id}" tabindex="0" role="button" aria-label="${isl.name}，${isl.desc}共 ${games} 種遊戲，${iSt.rescued ? '今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`}，點選進入">
+        <title>${isl.emoji} ${isl.name}：${isl.desc}</title>
+        <ellipse class="map-hit" cx="${cx}" cy="${cy - 48}" rx="118" ry="118" fill="transparent"/>
+        <g class="map-island-art">${islandArt(isl.id, cx, cy)}${flag}</g>
+        <g class="map-label" aria-hidden="true">
+          ${stars}
+          <rect x="${cx - 130}" y="${cy + 12}" width="260" height="64" rx="17" fill="rgba(13,25,48,0.92)" stroke="${isl.accent}" stroke-width="4"/>
+          <text x="${cx}" y="${cy + 42}" font-size="29" font-weight="900" fill="#fff" text-anchor="middle">${isl.emoji} ${isl.name}</text>
+          <text x="${cx}" y="${cy + 68}" font-size="20" font-weight="800" fill="#fde68a" text-anchor="middle">${sub}</text>
+        </g>
+      </g>`;
+    }).join('');
+
+    const $map = el('div', { class: 'world-map-wrap' });
+    $map.innerHTML = `<svg class="world-map" viewBox="0 0 660 760" role="group" aria-label="五大主題島嶼世界地圖，點選一座島進入遊戲">
+      <defs>
+        <linearGradient id="mapOcean" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0e5a8a"/>
+          <stop offset="0.55" stop-color="#0a4470"/>
+          <stop offset="1" stop-color="#072c52"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="660" height="760" fill="url(#mapOcean)"/>
+      ${mapWaves()}
+      <path class="map-route" stroke="#fde68a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17" opacity="0.9" d="M165,208 C280,118 400,118 500,200 C592,282 592,388 505,470 C448,566 402,618 332,668 C246,640 196,572 160,478 C128,382 132,292 165,208" fill="none" aria-hidden="true"/>
+      <g class="map-compass" transform="translate(332 84)" aria-hidden="true">
+        <circle r="34" fill="rgba(13,25,48,0.55)" stroke="#fde68a" stroke-width="3"/>
+        <polygon points="0,-28 8,0 0,28 -8,0" fill="#fde68a"/>
+        <polygon points="-28,0 0,-8 28,0 0,8" fill="#f8fafc"/>
+        <text y="-42" font-size="22" font-weight="900" fill="#fde68a" text-anchor="middle">N</text>
+      </g>
+      ${mapCloud(84, 52, 0.85, 9, 26)}
+      ${mapCloud(592, 330, 0.75, 11, -30)}
+      ${mapCloud(58, 640, 0.8, 10, 24)}
+      ${islands}
+      ${mapCloud(596, 706, 0.9, 8, -26)}
     </svg>`;
+    $map.querySelectorAll('.map-island').forEach(g => {
+      const go = () => showLevel(level, g.dataset.island);
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+    return $map;
   }
 
   function buildGameEntries(level, isTest) {
@@ -1855,27 +2017,7 @@
         : null
     ) : null;
 
-    const $islandGrid = el('div', { class: 'island-grid' },
-      ISLANDS.map(isl => {
-        const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
-        const pct = iSt.target > 0 ? Math.min(100, Math.round((iSt.count / iSt.target) * 100)) : 0;
-        return el('button', {
-          class: `island-card ${isl.cls}` + (iSt.rescued ? ' rescued' : ''),
-          onclick: () => showLevel(level, isl.id)
-        },
-          iSt.rescued ? el('div', { class: 'isl-rescued-tag' }, '🏆 今日已拯救') : null,
-          el('div', { class: 'isl-art', html: islandSvg(isl.id) }),
-          el('div', { class: 'isl-title' }, `${isl.emoji} ${isl.name}`),
-          el('div', { class: 'isl-sub' }, `🎮 ${(byIsland[isl.id] || []).length} 種遊戲`),
-          el('div', { class: 'isl-foot' },
-            el('div', { class: 'isl-pbar' },
-              el('div', { class: 'isl-pfill', style: `width:${pct}%` })
-            ),
-            el('span', { class: 'isl-ptxt' }, iSt.rescued ? '🏆 今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`)
-          )
-        );
-      })
-    );
+    const $worldMap = buildWorldMap(level, byIsland, worldStatus);
 
     setScreen([
       $testBar,
@@ -1886,7 +2028,7 @@
       ),
       $questCard,
       $worldBar,
-      $islandGrid
+      $worldMap
     ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `🗺️ ${L.player} 的方塊冒險世界`, screen: 'level' });
   }
 

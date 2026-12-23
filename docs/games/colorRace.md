@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-`js/data-race-extra.js` 28 色（11 基本＋17 進階）。
+`js/data-race-extra.js` 44 色。
 
 ## 特色與互動亮點
 

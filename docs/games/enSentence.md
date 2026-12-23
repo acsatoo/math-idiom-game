@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-`js/data-en-sentences.js` 各級 60 句。
+`js/data-en-sentences.js` k/age7/age8 各 90 句、age10 60 句。
 
 ## 特色與互動亮點
 

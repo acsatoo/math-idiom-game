@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-`js/data-shinchan.js` 每級 30 題（lv1／lv2／lv3）。
+`js/data-shinchan.js` 每級 60 題（lv1／lv2／lv3）。
 
 ## 特色與互動亮點
 

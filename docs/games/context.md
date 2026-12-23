@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-`js/data-sentences.js` 64 句成語例句。
+`js/data-sentences.js` 125 句成語例句。
 
 ## 特色與互動亮點
 

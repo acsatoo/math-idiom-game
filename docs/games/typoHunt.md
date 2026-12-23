@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-`js/data-typos.js` 79 句。
+`js/data-typos.js` 121 句。
 
 ## 特色與互動亮點
 

@@ -12,7 +12,7 @@
 
 ## 題庫來源與規模
 
-原創短文（台灣生活情境、內容適齡正向），寫在 `js/idiom.js` 的 `READING_RAW`：Ollie 24 則故事、珊珊 24 篇、Vic 22 篇，每篇 1～2 題。智慧不重複出題以「篇」為單位（`smartShuffle('readingDetective_'+level)`）。
+原創短文（台灣生活情境、內容適齡正向），寫在 `js/idiom.js` 的 `READING_RAW`：Ollie 36 則故事、珊珊 36 篇、Vic 34 篇，每篇 1～2 題。智慧不重複出題以「篇」為單位（`smartShuffle('readingDetective_'+level)`）。
 
 ## 特色與互動亮點
 

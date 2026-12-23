@@ -930,7 +930,7 @@
 
     if (level === 'g12') {
       // 國小 1～2 年級：100 以內加減、兩步驟加減、基礎 2~5 乘法、買賣找錢、比較多幾個
-      const t = rand(0, 9);
+      const t = rand(0, 18);
       if (t === 0) {
         const item = pick(['顆糖果', '張貼紙', '塊積木', '顆彈珠', '張遊戲卡']);
         const a = rand(12, 48), b = rand(8, 35);
@@ -950,7 +950,7 @@
         explain = `${a} + ${b} − ${c} = ${ans}`;
       } else if (t === 3) {
         const item = pick(['橡皮擦', '彩色筆', '筆記本', '小貼紙', '方塊吊飾']);
-        const price = rand(12, 68), pay = price <= 50 ? 50 : 100;
+        const price = rand(12, 68), pay = price < 50 ? 50 : 100;
         ans = pay - price; unit = '元';
         q = `${kid}買了一個 ${price} 元的${item}，拿一張 ${pay} 元付錢，老闆要找回幾元？`;
         explain = `${pay} − ${price} = ${ans}`;
@@ -981,16 +981,63 @@
         ans = legs.n * cnt; unit = '隻';
         q = `草地上有 ${cnt} 隻${legs.name}，每隻有 ${legs.n} 隻腳，牠們全部一共有幾隻腳？`;
         explain = `${legs.n} × ${cnt} = ${ans}`;
-      } else {
+      } else if (t === 9) {
         const a = rand(25, 65), b = rand(5, 18), c = rand(4, 15);
         const total = Math.max(a, b + c + 5);
         ans = total - b - c; unit = '頁';
         q = `一本繪本共有 ${total} 頁，${kid}昨天看了 ${b} 頁，今天又看了 ${c} 頁，還剩幾頁沒看？`;
         explain = `${total} − ${b} − ${c} = ${ans}`;
+      } else if (t === 10) {
+        // 排隊：前面＋自己＋後面（別忘了自己也要算進去）
+        const front = rand(3, 18), back = rand(2, 15);
+        ans = front + 1 + back; unit = '人';
+        q = `${kid}排隊買冰淇淋，前面有 ${front} 人，後面有 ${back} 人，這一排總共有幾人？`;
+        explain = `${front} + 1（${kid}自己）+ ${back} = ${ans}`;
+      } else if (t === 11) {
+        const older = rand(9, 15), younger = rand(5, older - 2);
+        ans = older - younger; unit = '歲';
+        q = `哥哥今年 ${older} 歲，${kid}今年 ${younger} 歲，哥哥比${kid}大幾歲？`;
+        explain = `${older} − ${younger} = ${ans}`;
+      } else if (t === 12) {
+        const per = rand(3, 5), packs = rand(3, 6), eat = rand(2, per * packs - 3);
+        ans = per * packs - eat; unit = '顆';
+        q = `一包軟糖有 ${per} 顆，${kid}買了 ${packs} 包，吃掉 ${eat} 顆之後，還剩下幾顆？`;
+        explain = `${per} × ${packs} − ${eat} = ${ans}`;
+      } else if (t === 13) {
+        const a = rand(12, 28), b = rand(8, 45 - a);
+        ans = 50 - a - b; unit = '元';
+        q = `${kid}帶了 50 元去文具店，買橡皮擦花 ${a} 元、買尺花 ${b} 元，還剩下幾元？`;
+        explain = `50 − ${a} − ${b} = ${ans}`;
+      } else if (t === 14) {
+        const tall = rand(125, 155), diff = rand(6, 28);
+        ans = tall - diff; unit = '公分';
+        q = `姐姐身高 ${tall} 公分，${kid}比姐姐矮 ${diff} 公分，${kid}身高幾公分？`;
+        explain = `${tall} − ${diff} = ${ans}`;
+      } else if (t === 15) {
+        const start = rand(1, 8), hours = rand(2, Math.min(4, 11 - start));
+        ans = start + hours; unit = '點';
+        q = `${kid}下午 ${start} 點開始做勞作，做了 ${hours} 小時才完成，完成時是下午幾點？`;
+        explain = `${start} + ${hours} = ${ans}（下午 ${ans} 點）`;
+      } else if (t === 16) {
+        const weeks = rand(2, 5);
+        ans = 7 * weeks; unit = '天';
+        q = `一個星期有 7 天，${weeks} 個星期總共有幾天？`;
+        explain = `7 × ${weeks} = ${ans}`;
+      } else if (t === 17) {
+        const per = rand(4, 5), rows = rand(3, 6), empty = rand(2, per * rows - 6);
+        ans = per * rows - empty; unit = '人';
+        q = `教室裡排了 ${rows} 排椅子，每排有 ${per} 張，其中 ${empty} 張椅子沒有人坐，教室裡坐了幾人？`;
+        explain = `${per} × ${rows} − ${empty} = ${ans}`;
+      } else {
+        const perDay = rand(2, 4), days = rand(3, 6), extra = rand(3, 15);
+        const total = perDay * days + extra;
+        ans = extra; unit = '顆';
+        q = `媽媽買了 ${total} 顆橘子，${kid}每天吃 ${perDay} 顆，吃了 ${days} 天之後，還剩下幾顆？`;
+        explain = `${total} − ${perDay} × ${days} = ${ans}`;
       }
     } else {
       // 國小三年級：九九乘法、整除平分、兩步驟四則混合、找零、倍數、時間、周長
-      const t = rand(0, 11);
+      const t = rand(0, 20);
       if (t === 0) {
         const per = rand(4, 9), boxes = rand(3, 8), eat = rand(3, per * boxes - 5);
         ans = per * boxes - eat; unit = '顆';
@@ -1003,7 +1050,7 @@
         explain = `${total} ÷ ${groups} = ${ans}`;
       } else if (t === 2) {
         const price = rand(12, 35), cnt = rand(3, 6), cost = price * cnt;
-        const pay = cost <= 100 ? 100 : (cost <= 200 ? 200 : 500);
+        const pay = cost < 100 ? 100 : (cost < 200 ? 200 : 500);
         ans = pay - cost; unit = '元';
         q = `一本筆記本賣 ${price} 元，${kid}買了 ${cnt} 本，付給老闆 ${pay} 元，應該找回幾元？`;
         explain = `${pay} − (${price} × ${cnt}) = ${ans}`;
@@ -1051,11 +1098,67 @@
         ans = each - share; unit = '張';
         q = `${total} 張貼紙平分給 ${people} 個人，${kid}拿到自己的份之後，又送給妹妹 ${share} 張，還剩幾張？`;
         explain = `${total} ÷ ${people} − ${share} = ${ans}`;
-      } else {
+      } else if (t === 11) {
         const p1 = rand(25, 65), p2 = rand(18, 45), cnt = rand(2, 4);
         ans = p1 + p2 * cnt; unit = '元';
         q = `一個漢堡 ${p1} 元，一杯紅茶 ${p2} 元，買 1 個漢堡和 ${cnt} 杯紅茶，總共要付幾元？`;
         explain = `${p1} + ${p2} × ${cnt} = ${ans}`;
+      } else if (t === 12) {
+        // 有餘數的除法：裝滿幾袋之後還剩幾顆
+        const per = rand(4, 9), bags = rand(4, 9), rem = rand(1, per - 1);
+        const total = per * bags + rem;
+        ans = rem; unit = '顆';
+        q = `有 ${total} 顆彈珠，每 ${per} 顆裝成一袋，裝滿整袋之後，還剩下幾顆？`;
+        explain = `${total} ÷ ${per} = ${bags} 袋…餘 ${rem} 顆`;
+      } else if (t === 13) {
+        const w = rand(4, 15), h = rand(3, 12);
+        ans = w * h; unit = '平方公分';
+        q = `一張長方形色紙長 ${w} 公分、寬 ${h} 公分，它的面積是多少平方公分？`;
+        explain = `${w} × ${h} = ${ans}`;
+      } else if (t === 14) {
+        const liters = rand(1, 4), ml = rand(2, 9) * 100;
+        ans = liters * 1000 + ml; unit = '毫升';
+        q = `水壺裡有 ${liters} 公升又 ${ml} 毫升的水，全部合起來是幾毫升？（1 公升＝1000 毫升）`;
+        explain = `${liters} × 1000 + ${ml} = ${ans}`;
+      } else if (t === 15) {
+        const per = rand(3, 9), bags = rand(3, 8), used = rand(2, per * bags - 5);
+        ans = per * bags - used; unit = '公斤';
+        q = `一袋米重 ${per} 公斤，餐廳買了 ${bags} 袋，用掉 ${used} 公斤之後，還剩下幾公斤？`;
+        explain = `${per} × ${bags} − ${used} = ${ans}`;
+      } else if (t === 16) {
+        const weeks = rand(2, 6), days = rand(1, 6);
+        ans = weeks * 7 + days; unit = '天';
+        q = `暑假作業要寫 ${weeks} 個星期又 ${days} 天，總共是幾天？（一個星期有 7 天）`;
+        explain = `${weeks} × 7 + ${days} = ${ans}`;
+      } else if (t === 17) {
+        // 倍數反推：哥哥的錢是弟弟的幾倍，求弟弟的錢
+        const younger = rand(6, 25), times = rand(3, 8);
+        const older = younger * times;
+        ans = younger; unit = '元';
+        q = `哥哥存了 ${older} 元，是弟弟存的錢的 ${times} 倍，請問弟弟存了幾元？`;
+        explain = `${older} ÷ ${times} = ${ans}`;
+      } else if (t === 18) {
+        const p1 = rand(15, 40), c1 = rand(2, 5), p2 = rand(10, 35), c2 = rand(2, 4);
+        const cost = p1 * c1 + p2 * c2;
+        const pay = cost < 200 ? 200 : 500;
+        ans = pay - cost; unit = '元';
+        q = `一枝彩色筆 ${p1} 元、一本貼紙簿 ${p2} 元，${kid}買了 ${c1} 枝彩色筆和 ${c2} 本貼紙簿，付 ${pay} 元，應該找回幾元？`;
+        explain = `${pay} − (${p1} × ${c1} + ${p2} × ${c2}) = ${ans}`;
+      } else if (t === 19) {
+        // 植樹：兩端都種，棵數＝間隔數＋1
+        const gap = rand(3, 9), intervals = rand(4, 10);
+        const len = gap * intervals;
+        ans = intervals + 1; unit = '棵';
+        q = `一條 ${len} 公尺長的小路，每隔 ${gap} 公尺種一棵樹，路的兩端都要種，總共要種幾棵樹？`;
+        explain = `${len} ÷ ${gap} = ${intervals} 個間隔，${intervals} + 1 = ${ans} 棵`;
+      } else {
+        // 分數初步：一盒平分成幾份，拿其中一份是幾顆
+        const parts = pick([2, 3, 4, 6]);
+        const each = rand(3, 12);
+        const total = parts * each;
+        ans = each; unit = '顆';
+        q = `一盒巧克力有 ${total} 顆，平分成 ${parts} 份，${kid}拿走其中 1 份（就是 1/${parts} 盒），他拿到幾顆？`;
+        explain = `${total} ÷ ${parts} = ${ans}`;
       }
     }
 
@@ -4648,50 +4751,145 @@
       let q = null;
 
       if (lv === 'g12') {
-        const kind = ['half', 'quarter', 'look'][seed % 3];
+        // 珊珊（1～2 年級分數初步）：分母只用 2/4（課綱內）；6 種題型輪流出現，
+        // 每種題型有 8～12 種情境文案輪替（配料口味也輪替），題面 50+ 種不重複。
+        // 題面只給客人點的分數／情境，不直接寫出要拿幾份（答案不洩漏）。
+        const kinds = ['half', 'quarter', 'take24', 'take34', 'look', 'equiv'];
+        const kind = kinds[seed % kinds.length];
+        const vi = Math.floor(seed / kinds.length); // 同題型每出現一次，換一個情境
+        const flavors = ['起司', '蘑菇', '鳳梨', '玉米', '火腿', '蔬菜', '番茄', '海鮮'];
+        const flavor = flavors[(seed + vi) % flavors.length];
+        const scen = arr => arr[vi % arr.length].replaceAll('{F}', flavor);
+        const cutChoices = shuffle([2, 4]);
+
         if (kind === 'half') {
           q = {
-            kind, denom: 2, take: 1, cutChoices: [2, 4],
-            prompt: '你是披薩店老闆。客人說：「披薩切一半給我！」先選要切成幾等份，再拿出客人要的那一份。',
+            kind, denom: 2, take: 1, cutChoices,
+            prompt: scen([
+              '你是披薩店老闆。客人說：「{F}披薩切一半給我！」先選要切成幾等份，再拿出客人要的那一份。',
+              '你和好朋友要平分一個{F}披薩，一人一半！先選要切成幾等份，再拿出你的一份。',
+              '媽媽說：「{F}披薩我們一人吃一半。」先選要切成幾等份，再拿出其中一份。',
+              '客人點了 1/2 個{F}披薩！先選要切成幾等份，再拿出正確的份數。',
+              '兩個小朋友分一個{F}披薩，要分得一樣多。先選要切成幾等份，再拿出其中一份。',
+              '野餐時間！{F}披薩要分給你和妹妹，一人一半。先選切法，再拿一份放進盒子。',
+              '客人說：「我只要半個{F}披薩就好。」先選要切成幾等份，再拿出客人要的。',
+              '生日派對上，你和弟弟平分一個{F}披薩。先選要切成幾等份，再拿出你的一份。'
+            ]),
             ansText: '切 2 等份，拿 1 份 ＝ 1/2 個披薩',
             explain: '把一個披薩平分成 2 等份，拿其中 1 份，就是 1/2（一半）。'
           };
         } else if (kind === 'quarter') {
           q = {
-            kind, denom: 4, take: 1, cutChoices: [2, 4],
-            prompt: '四個好朋友分一個披薩，一人一份！先選要切成幾等份，再拿出其中一份。',
+            kind, denom: 4, take: 1, cutChoices,
+            prompt: scen([
+              '四個好朋友分一個{F}披薩，一人一份！先選要切成幾等份，再拿出其中一份。',
+              '客人點了 1/4 個{F}披薩！先選要切成幾等份，再拿出正確的份數。',
+              '一家人四個人分一個{F}披薩，要分得一樣多。先選切法，再拿一份。',
+              '客人說：「{F}披薩給我四分之一就好。」先選要切成幾等份，再拿出客人要的。',
+              '同組四位同學分一個{F}披薩，一人一塊。先選要切成幾等份，再拿出一塊。',
+              '野餐墊上有一個{F}披薩，四個小朋友平分。先選切法，再拿出你的一份。',
+              '奶奶說：「{F}披薩切成四等份，我吃其中一份。」先選切法，再拿出奶奶的一份。',
+              '客人點了四分之一個{F}披薩外帶！先選要切成幾等份，再拿出正確的份數。'
+            ]),
             ansText: '切 4 等份，拿 1 份 ＝ 1/4 個披薩',
             explain: '四個人平分，要切成 4 等份，一人拿 1 份，就是 1/4（四分之一）。'
           };
-        } else {
-          const denom = pick([2, 4]);
+        } else if (kind === 'take24') {
           q = {
-            kind, denom, take: 1, removed: denom - 1,
-            prompt: denom === 2
-              ? '披薩切成 2 等份，客人拿走一半，盤子上剩下的是幾分之幾？'
-              : '披薩切成 4 等份，客人拿走 3 份，盤子上剩下的是幾分之幾？',
-            options: shuffle([{ a: 1, b: 2 }, { a: 1, b: 4 }]),
-            ansText: `剩下 1/${denom} 個披薩`,
-            explain: denom === 2
-              ? '切成 2 等份，剩下 1 份，就是 1/2。'
-              : '切成 4 等份，剩下 1 份，就是 1/4。'
+            kind, denom: 4, take: 2, cutChoices,
+            prompt: scen([
+              '客人點了 2/4 個{F}披薩！先選要切成幾等份，再拿出正確的份數。',
+              '客人說：「{F}披薩給我四分之二。」先選要切成幾等份，再拿出客人要的份數。',
+              '兩位客人各點了 1/4 個{F}披薩，要裝在同一個盒子。先選切法，再拿出他們的份數。',
+              '你和哥哥各吃 1/4 個{F}披薩，合起來要拿幾份？先選切法，再拿出正確份數。',
+              '客人點了四分之二個{F}披薩外帶！先選要切成幾等份，再拿出正確的份數。',
+              '四個好朋友分{F}披薩，其中兩個人的一份要先裝盒。先選切法，再拿出這兩份。',
+              '媽媽買了 2/4 個{F}披薩回家。先選要切成幾等份，再拿出正確的份數。',
+              '客人說：「我和朋友一起吃，{F}披薩要四分之二。」先選切法，再拿出客人要的。'
+            ]),
+            ansText: '切 4 等份，拿 2 份 ＝ 2/4 個披薩',
+            explain: '把一個披薩平分成 4 等份，拿其中 2 份，就是 2/4。'
+          };
+        } else if (kind === 'take34') {
+          q = {
+            kind, denom: 4, take: 3, cutChoices,
+            prompt: scen([
+              '客人點了 3/4 個{F}披薩！先選要切成幾等份，再拿出正確的份數。',
+              '客人說：「{F}披薩給我四分之三。」先選要切成幾等份，再拿出客人要的份數。',
+              '四個好朋友分{F}披薩，三個人的一份要先裝盒。先選切法，再拿出這三份。',
+              '客人點了四分之三個{F}披薩外帶！先選要切成幾等份，再拿出正確的份數。',
+              '爸爸買了 3/4 個{F}披薩回家。先選要切成幾等份，再拿出正確的份數。',
+              '客人說：「我們三個人吃，{F}披薩要四分之三。」先選切法，再拿出客人要的。',
+              '派對上{F}披薩要切四等份，只留一份給遲到的朋友，其他先裝盒。先選切法，再拿出要裝盒的份數。',
+              '客人點了 3/4 個{F}披薩，還說要趁熱吃！先選要切成幾等份，再拿出正確的份數。'
+            ]),
+            ansText: '切 4 等份，拿 3 份 ＝ 3/4 個披薩',
+            explain: '把一個披薩平分成 4 等份，拿其中 3 份，就是 3/4。'
+          };
+        } else if (kind === 'look') {
+          // 看圖剩幾分之幾：剩 1/2、1/4、2/4、3/4 都會出現；選項不放等值分數避免爭議
+          const looks = [
+            [2, 1, '{F}披薩切成 2 等份，客人拿走一半，盤子上剩下的是幾分之幾？'],
+            [2, 1, '盤子上的{F}披薩被拿走了一半，剩下的是幾分之幾？數數看！'],
+            [4, 3, '{F}披薩切成 4 等份，客人拿走 3 份，盤子上剩下的是幾分之幾？'],
+            [4, 3, '{F}披薩只剩下一小塊了！它原本切成 4 等份，剩下的是幾分之幾？'],
+            [4, 2, '{F}披薩切成 4 等份，客人拿走 2 份，盤子上剩下的是幾分之幾？'],
+            [4, 2, '看看盤子上的{F}披薩：切成 4 等份，剩下的是幾分之幾？數數看！'],
+            [4, 2, '兩位客人各拿走 1 份{F}披薩（切成 4 等份），盤子上剩下幾分之幾？'],
+            [4, 1, '{F}披薩切成 4 等份，客人拿走 1 份，盤子上剩下的是幾分之幾？'],
+            [4, 1, '{F}披薩還剩好多！它切成 4 等份，只被拿走一小塊，剩下的是幾分之幾？'],
+            [4, 1, '客人只拿走 1 份{F}披薩（切成 4 等份），盤子上剩下幾分之幾？'],
+            [2, 1, '你和朋友平分{F}披薩，朋友把他的一半拿走了，你的剩下幾分之幾？'],
+            [4, 3, '四個好朋友分{F}披薩，三個人都拿走了，盤子上剩下的是幾分之幾？']
+          ];
+          const [denom, removed, text] = looks[vi % looks.length];
+          const remain = denom - removed;
+          const options = denom === 2
+            ? [{ a: 1, b: 2 }, { a: 1, b: 4 }, { a: 3, b: 4 }]
+            : [{ a: 1, b: 4 }, { a: 2, b: 4 }, { a: 3, b: 4 }];
+          q = {
+            kind, denom, take: remain, removed,
+            prompt: text.replaceAll('{F}', flavor),
+            options: shuffle(options),
+            ansText: `剩下 ${remain}/${denom} 個披薩`,
+            explain: remain === 2 && denom === 4
+              ? '4 等份裡剩下 2 份，就是 2/4，和一半一樣多。'
+              : `${denom} 等份裡剩下 ${remain} 份，就是 ${remain}/${denom}。`
+          };
+        } else {
+          // 等值概念：披薩已切 4 等份，客人要一半（1/2），要拿幾份才一樣多（不寫出份數）
+          q = {
+            kind, denom: 4, take: 2,
+            prompt: scen([
+              '你是披薩店老闆。客人想要半個{F}披薩，可是店裡的披薩已經切成 4 等份了，要拿幾份才一樣多？',
+              '客人點了 1/2 個{F}披薩，可是披薩已經切成 4 等份，要拿幾份才對？',
+              '你和妹妹平分{F}披薩，披薩已經切成 4 等份，你的一半要拿幾份？',
+              '客人說：「{F}披薩一半就好。」可是披薩切成 4 等份了，要拿幾份給客人？',
+              '媽媽要半個{F}披薩，盤子上的披薩切成 4 等份，要拿幾份才是一半？',
+              '兩個小朋友平分一個{F}披薩，披薩已經切成 4 等份，一個人要拿幾份？',
+              '客人點了二分之一個{F}披薩，可是店裡只剩切成 4 等份的，要拿幾份？',
+              '野餐時{F}披薩切成 4 等份，你想吃半個，要拿幾份放進盤子？'
+            ]),
+            ansText: '切 4 等份，拿 2 份 ＝ 2/4，和 1/2（一半）一樣多',
+            explain: '一半是把披薩平分成 2 份拿 1 份；切成 4 等份時，拿 2 份合起來也是一半，所以 2/4 和 1/2 一樣多。'
           };
         }
       } else {
         const kind = ['cut', 'look', 'equiv', 'addsub'][seed % 4];
+        const flavor = ['起司', '蘑菇', '鳳梨', '玉米', '火腿', '蔬菜', '番茄', '海鮮'][seed % 8];
         if (kind === 'cut') {
-          const denom = pick([3, 4, 6, 8, 12]);
+          const denom = pick([3, 4, 5, 6, 8, 10, 12]);
           const take = ri(1, denom - 1);
-          const pool = [3, 4, 6, 8, 12].filter(d => d !== denom);
+          const pool = [3, 4, 5, 6, 8, 10, 12].filter(d => d !== denom);
           const cutChoices = shuffle([denom, ...shuffle(pool).slice(0, 3)]).sort((x, y) => x - y);
           q = {
             kind, denom, take, cutChoices,
-            prompt: `你是披薩店老闆。客人點了 ${take}/${denom} 個披薩！先選要切成幾等份，再拿出正確的份數。`,
+            prompt: `你是披薩店老闆。客人點了 ${take}/${denom} 個${flavor}披薩！先選要切成幾等份，再拿出正確的份數。`,
             ansText: `切 ${denom} 等份，拿 ${take} 份 ＝ ${take}/${denom}`,
             explain: `分母 ${denom} 表示切成 ${denom} 等份，分子 ${take} 表示拿 ${take} 份，所以是 ${take}/${denom}。`
           };
         } else if (kind === 'look') {
-          const denom = pick([3, 4, 6, 8, 12]);
+          const denom = pick([3, 4, 5, 6, 8, 10, 12]);
           const removed = ri(1, denom - 1);
           const remain = denom - removed;
           const cand = [{ a: remain, b: denom }];
@@ -4703,24 +4901,24 @@
           }
           q = {
             kind, denom, take: remain, removed,
-            prompt: `披薩切成 ${denom} 等份，客人拿走 ${removed} 份，盤子上剩下幾分之幾？`,
+            prompt: `${flavor}披薩切成 ${denom} 等份，客人拿走 ${removed} 份，盤子上剩下幾分之幾？`,
             options: shuffle(cand),
             ansText: `剩下 ${remain}/${denom}`,
             explain: `${denom} 份拿走 ${removed} 份，剩 ${denom} − ${removed} ＝ ${remain} 份，就是 ${remain}/${denom}。`
           };
         } else if (kind === 'equiv') {
-          const base = pick([{ a: 1, b: 2 }, { a: 1, b: 3 }, { a: 2, b: 3 }, { a: 1, b: 4 }, { a: 3, b: 4 }, { a: 1, b: 6 }, { a: 5, b: 6 }]);
+          const base = pick([{ a: 1, b: 2 }, { a: 1, b: 3 }, { a: 2, b: 3 }, { a: 1, b: 4 }, { a: 3, b: 4 }, { a: 1, b: 6 }, { a: 5, b: 6 }, { a: 2, b: 4 }, { a: 2, b: 6 }, { a: 3, b: 6 }, { a: 4, b: 6 }]);
           const k = pick([2, 3, 4].filter(x => base.b * x <= 12));
           const denom = base.b * k;
           const take = base.a * k;
           q = {
             kind, denom, take, baseA: base.a, baseB: base.b, mult: k,
-            prompt: `你是披薩店老闆。客人點了 ${base.a}/${base.b} 個披薩，可是店裡的披薩已經切成 ${denom} 等份了，要拿幾份才一樣多？`,
+            prompt: `你是披薩店老闆。客人點了 ${base.a}/${base.b} 個${flavor}披薩，可是店裡的披薩已經切成 ${denom} 等份了，要拿幾份才一樣多？`,
             ansText: `${base.a}/${base.b} ＝ ${take}/${denom}，拿 ${take} 份`,
             explain: `${base.a}/${base.b} 的分子分母同乘 ${k}，等於 ${take}/${denom}，所以拿 ${take} 份。`
           };
         } else {
-          const denom = pick([4, 6, 8, 12]);
+          const denom = pick([4, 5, 6, 8, 10, 12]);
           const isAdd = seed % 8 < 4;
           let a, b, take;
           if (isAdd) {
@@ -4729,7 +4927,7 @@
             take = a + b;
             q = {
               kind, denom, take, a, b, op: '+',
-              prompt: `你是披薩店老闆。客人先點 ${a}/${denom} 個披薩，又加點 ${b}/${denom} 個（披薩切成 ${denom} 等份），總共要拿幾份？`,
+              prompt: `你是披薩店老闆。客人先點 ${a}/${denom} 個${flavor}披薩，又加點 ${b}/${denom} 個（披薩切成 ${denom} 等份），總共要拿幾份？`,
               ansText: `${a}/${denom} ＋ ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
               explain: `同分母加法：分母不變，分子相加，${a} ＋ ${b} ＝ ${take}，所以是 ${take}/${denom}。`
             };
@@ -4739,7 +4937,7 @@
             take = a - b;
             q = {
               kind, denom, take, a, b, op: '−',
-              prompt: `你是披薩店老闆。客人本來點 ${a}/${denom} 個披薩，後來取消 ${b}/${denom} 個（披薩切成 ${denom} 等份），最後要拿幾份？`,
+              prompt: `你是披薩店老闆。客人本來點 ${a}/${denom} 個${flavor}披薩，後來取消 ${b}/${denom} 個（披薩切成 ${denom} 等份），最後要拿幾份？`,
               ansText: `${a}/${denom} − ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
               explain: `同分母減法：分母不變，分子相減，${a} − ${b} ＝ ${take}，所以是 ${take}/${denom}。`
             };
@@ -4937,7 +5135,7 @@
                 $fb.innerHTML = '';
                 $fb.appendChild(el('div', { class: 'feedback good' },
                   level === 'g12'
-                    ? `✅ 切成 ${d} 等份了！第二步：點披薩，拿出客人要的那一份放進盒子。`
+                    ? `✅ 切成 ${d} 等份了！第二步：點披薩，拿出客人要的份數放進盒子。`
                     : `✅ 切成 ${d} 等份了！第二步：點披薩拿出 ${q.take} 份放進盒子。`));
               } else {
                 btn.disabled = true;
@@ -4950,7 +5148,7 @@
           $stage.appendChild(row);
         } else if (stage === 'take') {
           $stage.appendChild(el('div', { class: 'pizza-stage-label' },
-            level === 'g12' ? '👆 點披薩拿一份放進盒子（再點一次可以放回去）' : `👆 點披薩拿份數放進盒子（再點一次可以放回去）`));
+            '👆 點披薩拿份數放進盒子（再點一次可以放回去）'));
           const submit = el('button', { class: 'action-btn c-green pizza-submit' }, '✅ 出餐！');
           submit.addEventListener('click', () => {
             if (locked || ended) return;

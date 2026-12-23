@@ -3507,54 +3507,73 @@ rt, rt.zy-rt {
 .wr-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 2px; }
 .wr-claim-btn { flex-shrink: 0; }
 
-.island-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.island-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 14px 12px 12px;
-  border-radius: 20px;
+/* ---------- 🗺️ 世界地圖（SVG 海洋＋五島） ---------- */
+.world-map-wrap {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
   border: 4px solid #1b2230;
   box-shadow: 0 7px 0 #1b2230;
-  color: #fff;
-  cursor: pointer;
-  transition: transform 0.12s, box-shadow 0.12s;
+  overflow: hidden;
+  background: #072c52;
 }
-.island-card:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #1b2230; }
-.island-card:active { transform: translateY(4px); box-shadow: 0 3px 0 #1b2230; }
-.island-card.isl-math  { background: linear-gradient(155deg, #fb923c 0%, #dc2626 100%); }
-.island-card.isl-idiom { background: linear-gradient(155deg, #4ade80 0%, #15803d 100%); }
-.island-card.isl-en    { background: linear-gradient(155deg, #38bdf8 0%, #4338ca 100%); }
-.island-card.isl-brain { background: linear-gradient(155deg, #c084fc 0%, #6d28d9 100%); }
-.island-card.isl-life  { background: linear-gradient(155deg, #f472b6 0%, #be123c 100%); }
-.island-card.rescued { box-shadow: 0 0 0 3px #facc15, 0 7px 0 #1b2230; }
-
-.isl-rescued-tag {
-  position: absolute;
-  top: -10px;
-  right: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #facc15;
-  color: #1b2230;
-  border: 2.5px solid #1b2230;
-  font-size: 0.76rem;
-  font-weight: 900;
-  box-shadow: 0 3px 0 #1b2230;
+.world-map { display: block; width: 100%; height: auto; }
+.map-waves {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.28;
+  pointer-events: none;
+  animation: mapWaveDrift 7s ease-in-out infinite alternate;
 }
-.isl-art { width: 100%; max-width: 140px; }
-.isl-svg { width: 100%; height: auto; display: block; }
-.isl-title { font-size: 1.28rem; font-weight: 900; margin-top: 4px; text-shadow: 0 2px 0 rgba(0,0,0,0.3); }
-.isl-sub { font-size: 0.8rem; opacity: 0.94; margin: 4px 0 10px; line-height: 1.35; }
-.isl-foot { width: 100%; display: flex; align-items: center; gap: 8px; margin-top: auto; }
-.isl-pbar, .island-progress-bar {
+@keyframes mapWaveDrift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+.map-route {
+  stroke: #fde68a;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17;
+  opacity: 0.9;
+  pointer-events: none;
+  animation: mapRouteFlow 2.6s linear infinite;
+}
+@keyframes mapRouteFlow { to { stroke-dashoffset: -17.1; } }
+.map-cloud {
+  opacity: 0.92;
+  pointer-events: none;
+  animation: mapCloudDrift var(--cloud-dur, 9s) ease-in-out infinite alternate;
+}
+@keyframes mapCloudDrift { from { transform: translateX(0); } to { transform: translateX(var(--cloud-dist, 24px)); } }
+.map-compass { pointer-events: none; }
+.map-island { cursor: pointer; outline: none; }
+.map-hit { fill: transparent; stroke: transparent; stroke-width: 4; stroke-dasharray: 10 8; }
+.map-island:focus-visible .map-hit { stroke: #fde047; }
+.map-island-art { transition: transform 0.15s ease; }
+.map-island:hover .map-island-art,
+.map-island:focus-visible .map-island-art { transform: translateY(-5px); }
+.map-island:active .map-island-art { transform: translateY(2px); }
+.map-smoke { pointer-events: none; animation: mapSmokeRise 4.2s ease-in-out infinite alternate; }
+@keyframes mapSmokeRise { from { transform: translateY(4px); opacity: 0.65; } to { transform: translateY(-9px); opacity: 0.95; } }
+.map-wanderer {
+  pointer-events: none;
+  animation: mapWander var(--wander-dur, 5s) ease-in-out var(--wander-delay, 0s) infinite alternate;
+}
+@keyframes mapWander {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(calc(var(--wander-dist, 36px) * 0.25), -3px); }
+  50% { transform: translate(calc(var(--wander-dist, 36px) * 0.5), 0); }
+  75% { transform: translate(calc(var(--wander-dist, 36px) * 0.75), -3px); }
+  100% { transform: translate(var(--wander-dist, 36px), 0); }
+}
+.map-flag {
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.95));
+  animation: mapFlagGlow 1.5s ease-in-out infinite alternate;
+}
+@keyframes mapFlagGlow { from { transform: rotate(-2deg) scale(1); } to { transform: rotate(2deg) scale(1.05); } }
+.island-progress-bar {
   flex: 1;
   height: 10px;
   border-radius: 999px;
@@ -3562,13 +3581,20 @@ rt, rt.zy-rt {
   border: 2px solid #1b2230;
   overflow: hidden;
 }
-.isl-pfill, .island-progress-fill {
+.island-progress-fill {
   height: 100%;
   background: #fde047;
   border-radius: 999px;
   transition: width 0.3s ease;
 }
-.isl-ptxt, .island-progress-txt { font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
+.island-progress-txt { font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .map-waves, .map-route, .map-cloud, .map-smoke, .map-wanderer, .map-flag { animation: none; }
+  .map-island-art { transition: none; }
+  .map-island:hover .map-island-art,
+  .map-island:focus-visible .map-island-art,
+  .map-island:active .map-island-art { transform: none; }
+}
 
 .island-banner {
   display: flex;
