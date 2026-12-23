@@ -1506,11 +1506,448 @@
     App.setScreen([
       el('div', { class: 'hud' }, $progress, $score),
       battle.el,
+      el('div', { class: 'btn-row logic-teach-entry-row' },
+        el('button', {
+          class: 'action-btn c-purple logic-teach-entry',
+          onclick: () => startLogicTeach(startLogicPuzzle)
+        }, '📚 先學推理（動畫教學）')
+      ),
       $body
     ], { title: `${App.levelTitle()}｜圖形邏輯推演` });
 
     show();
     App.onCleanup(() => clearTimeout(nextTimer));
+  }
+
+
+
+  /* ==================== 3b. 圖形邏輯推演・基礎教學 ==================== */
+  // 動畫一步步演示每種規律怎麼推理；不扣血、不計分、不寫進度，
+  // 每章最後一題小練習（答對進下一章，也可跳過）。三難度都能進，
+  // 章節標示適合年齡，Ollie 章節文字全注音＋朗讀。
+  const LOGIC_TEACH_ZY_EXTRA = {
+    '推': 'ㄊㄨㄟ', '理': 'ㄌㄧˇ', '規': 'ㄍㄨㄟ', '律': 'ㄌㄩˋ', '察': 'ㄔㄚˊ',
+    '差': 'ㄔㄚ', '距': 'ㄐㄩˋ', '倍': 'ㄅㄟˋ', '旋': 'ㄒㄩㄢˊ', '轉': 'ㄓㄨㄢˇ',
+    '箭': 'ㄐㄧㄢˋ', '順': 'ㄕㄨㄣˋ', '序': 'ㄒㄩˋ', '章': 'ㄓㄤ', '練': 'ㄌㄧㄢˋ',
+    '習': 'ㄒㄧˊ', '跳': 'ㄊㄧㄠˋ', '播': 'ㄅㄛ', '暫': 'ㄗㄢˋ', '停': 'ㄊㄧㄥˊ',
+    '繼': 'ㄐㄧˋ', '續': 'ㄒㄩˋ', '重': 'ㄔㄨㄥˊ', '階': 'ㄐㄧㄝ', '梯': 'ㄊㄧ',
+    '增': 'ㄗㄥ', '乘': 'ㄔㄥˊ', '等': 'ㄉㄥˇ', '級': 'ㄐㄧˊ', '數': 'ㄕㄨˋ',
+    '缺': 'ㄑㄩㄝ', '排': 'ㄆㄞˊ', '列': 'ㄌㄧㄝˋ', '彩': 'ㄘㄞˇ', '虹': 'ㄏㄨㄥˊ',
+    '相': 'ㄒㄧㄤˋ', '圓': 'ㄩㄢˊ', '固': 'ㄍㄨˋ', '定': 'ㄉㄧㄥˋ', '觀': 'ㄍㄨㄢ',
+    '怎': 'ㄗㄣˇ', '麼': 'ㄇㄜ˙', '步': 'ㄅㄨˋ', '驟': 'ㄗㄡˋ', '體': 'ㄊㄧˇ', '適': 'ㄕˋ', '第': 'ㄉㄧˋ', '案': 'ㄢˋ', '左': 'ㄗㄨㄛˇ', '清': 'ㄑㄧㄥ', '楚': 'ㄔㄨˇ', '鄰': 'ㄌㄧㄣˊ', '什': 'ㄕㄣˊ', '顏': 'ㄧㄢˊ', '量': 'ㄌㄧㄤˋ', '換': 'ㄏㄨㄢˋ', '猜': 'ㄘㄞ', '月': 'ㄩㄝˋ', '交': 'ㄐㄧㄠ', '替': 'ㄊㄧˋ', '複': 'ㄈㄨˋ', '樣': 'ㄧㄤˋ', '先': 'ㄒㄧㄢ', '所': 'ㄙㄨㄛˇ', '圈': 'ㄑㄩㄢ', '題': 'ㄊㄧˊ', '加': 'ㄐㄧㄚ', '珊': 'ㄕㄢ', '算': 'ㄙㄨㄢˋ', '像': 'ㄒㄧㄤˋ', '樓': 'ㄌㄡˊ', '檢': 'ㄐㄧㄢˇ', '查': 'ㄔㄚˊ', '法': 'ㄈㄚˇ', '格': 'ㄍㄜˊ', '而': 'ㄦˊ', '成': 'ㄔㄥˊ', '越': 'ㄩㄝˋ', '胞': 'ㄅㄠ', '裂': 'ㄌㄧㄝˋ', '身': 'ㄕㄣ', '目': 'ㄇㄨˋ', '度': 'ㄉㄨˋ', '鐘': 'ㄓㄨㄥ', '指': 'ㄓˇ', '針': 'ㄓㄣ', '回': 'ㄏㄨㄟˊ', '逆': 'ㄋㄧˋ', '往': 'ㄨㄤˇ', '同': 'ㄊㄨㄥˊ', '答': 'ㄉㄚˊ', '九': 'ㄐㄧㄡˇ', '宮': 'ㄍㄨㄥ', '則': 'ㄗㄜˊ', '已': 'ㄧˇ', '經': 'ㄐㄧㄥ', '棋': 'ㄑㄧˊ', '道': 'ㄉㄠˋ', '錯': 'ㄘㄨㄛˋ', '應': 'ㄧㄥ', '該': 'ㄍㄞ', '些': 'ㄒㄧㄝ', '橙': 'ㄔㄥˊ', '眉': 'ㄇㄟˊ', '弦': 'ㄒㄧㄢˊ', '盈': 'ㄧㄥˊ', '凸': 'ㄊㄨˊ', '位': 'ㄨㄟˋ', '置': 'ㄓˋ', '怪': 'ㄍㄨㄞˋ', '獸': 'ㄕㄡˋ', '表': 'ㄅㄧㄠˇ', '自': 'ㄗˋ', '剛': 'ㄍㄤ', '試': 'ㄕˋ', '戲': 'ㄒㄧˋ', '形': 'ㄒㄧㄥˊ', '邏': 'ㄌㄨㄛˊ', '輯': 'ㄐㄧˊ', '演': 'ㄧㄢˇ', '迷': 'ㄇㄧˊ'
+  };
+  function logicTeachZyMap() {
+    return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, LOGIC_TEACH_ZY_EXTRA);
+  }
+
+  // view 型別：seq 序列格（badges 為格與格之間的標籤）、bars 階梯長條、
+  // groups 星星群組、grid 九宮格。hi 為要高亮的格子 index。
+  const LOGIC_TEACH_CHAPTERS = [
+    {
+      id: 'how', emoji: '🔍', title: '怎麼推理？三個步驟', age: '全體適合', levels: ['k', 'g12', 'g3'],
+      steps: [
+        { text: '第一步：慢慢看。把每一個圖案從左到右看清楚。',
+          view: { type: 'seq', cells: ['🔴', '🔵', '🔴', '🔵', '？'], hi: [0, 1, 2, 3] } },
+        { text: '第二步：找差別。相鄰兩個之間，什麼變了？顏色變了嗎？數量變了嗎？',
+          view: { type: 'seq', cells: ['🔴', '🔵', '🔴', '🔵', '？'], hi: [0, 1], badges: ['換色', '', '', ''] } },
+        { text: '第三步：猜下一個。把找到的規律接下去，？ 就出來了！',
+          view: { type: 'seq', cells: ['🔴', '🔵', '🔴', '🔵', '🔴'], hi: [4] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['⭐', '🌙', '⭐', '🌙'], answer: '⭐', options: ['⭐', '🌙', '☀️'],
+        why: '星星和月亮輪流出現，下一個換星星。' }
+    },
+    {
+      id: 'alternate', emoji: '🔁', title: '交替重複：輪流出現', age: 'Ollie 適合', levels: ['k', 'g12'],
+      steps: [
+        { text: '紅、藍、紅、藍……兩個顏色輪流出現，這叫交替。',
+          view: { type: 'seq', cells: ['🔴', '🔵', '🔴', '🔵', '🔴'], hi: [0, 2, 4] } },
+        { text: '也可以兩個一樣的、再換一個：星星、星星、月亮，三個一組重複。',
+          view: { type: 'seq', cells: ['⭐', '⭐', '🌙', '⭐', '⭐', '🌙'], hi: [2, 5] } },
+        { text: '三隻動物排隊也可以：狗、貓、兔子，再從狗開始。先找出「一組」有幾個！',
+          view: { type: 'seq', cells: ['🐶', '🐱', '🐰', '🐶', '🐱', '？'], hi: [0, 1, 2] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['🍎', '🍎', '🍌', '🍎', '🍎'], answer: '🍌', options: ['🍎', '🍌', '🍇'],
+        why: '兩個蘋果、一個香蕉，三個一組，所以下一個是香蕉。' }
+    },
+    {
+      id: 'count', emoji: '🍎', title: '數量每次多 1 個', age: 'Ollie 適合', levels: ['k', 'g12'],
+      steps: [
+        { text: '數一數：1 個、2 個、3 個、4 個。每次都多 1 個蘋果。',
+          view: { type: 'groups', icon: '🍎', counts: [1, 2, 3, 4], badges: ['+1', '+1', '+1'] } },
+        { text: '把多出來的那 1 個圈起來看，是不是每次都只多 1 個？',
+          view: { type: 'groups', icon: '🍎', counts: [1, 2, 3, 4], badges: ['+1', '+1', '+1'], hiLast: true } },
+        { text: '所以下一個是 4 + 1 = 5 個。數量題先數、再比差多少！',
+          view: { type: 'groups', icon: '🍎', counts: [1, 2, 3, 4, 5], badges: ['+1', '+1', '+1', '+1'] } }
+      ],
+      practice: { q: '下一個有幾個星星？', cells: ['⭐', '⭐⭐', '⭐⭐⭐'], answer: '⭐⭐⭐⭐', options: ['⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'],
+        why: '1、2、3，每次多 1 個，下一個是 4 個。' }
+    },
+    {
+      id: 'arith', emoji: '🪜', title: '等差級數：每次加一樣多', age: '珊珊／Vic 適合', levels: ['g12', 'g3'],
+      steps: [
+        { text: '看數字：3、6、9、12。先算相鄰兩個差多少：6−3=3，9−6=3，12−9=3。',
+          view: { type: 'bars', values: [3, 6, 9, 12], badges: ['+3', '+3', '+3'] } },
+        { text: '每次都加一樣多（都是 +3），這叫「等差級數」。像走樓梯，每一階一樣高。',
+          view: { type: 'bars', values: [3, 6, 9, 12], badges: ['+3', '+3', '+3'], hi: [0, 1, 2, 3] } },
+        { text: '下一個就是 12 + 3 = 15。檢查方法：先算差，差都一樣就是等差！',
+          view: { type: 'bars', values: [3, 6, 9, 12, 15], badges: ['+3', '+3', '+3', '+3'], hi: [4] } },
+        { text: '字母跳格也一樣：B、D、F、H，每次跳 2 格，也是等差。',
+          view: { type: 'seq', cells: ['B', 'D', 'F', 'H', '？'], badges: ['+2', '+2', '+2', '+2'] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['4', '7', '10', '13'], answer: '16', options: ['15', '16', '17', '14'],
+        why: '每次都 +3（等差），13 + 3 = 16。' }
+    },
+    {
+      id: 'geo', emoji: '⭐', title: '等比級數：每次乘一樣倍', age: '珊珊／Vic 適合', levels: ['g12', 'g3'],
+      steps: [
+        { text: '星星變多了：1 顆、2 顆、4 顆、8 顆。不是每次多一樣，而是每次變成 2 倍！',
+          view: { type: 'groups', icon: '⭐', counts: [1, 2, 4, 8], badges: ['×2', '×2', '×2'] } },
+        { text: '看數字：2、4、8、16。算一算：4÷2=2，8÷4=2，16÷8=2，每次都乘以 2。',
+          view: { type: 'bars', values: [2, 4, 8, 16], badges: ['×2', '×2', '×2'] } },
+        { text: '每次乘一樣倍，叫「等比級數」。它長得越來越快，像細胞分裂一樣！',
+          view: { type: 'bars', values: [2, 4, 8, 16, 32], badges: ['×2', '×2', '×2', '×2'], hi: [4] } },
+        { text: '怎麼分等差和等比？先看差：差一樣是等差。差越來越大，再看是不是每次乘一樣倍。',
+          view: { type: 'seq', cells: ['3', '6', '12', '24', '？'], badges: ['×2', '×2', '×2', '×2'] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['3', '6', '12', '24'], answer: '48', options: ['36', '48', '30', '42'],
+        why: '每次都乘以 2（等比），24 × 2 = 48。' }
+    },
+    {
+      id: 'gap', emoji: '📈', title: '差距變大：+1、+2、+3', age: '珊珊／Vic 適合', levels: ['g12', 'g3'],
+      steps: [
+        { text: '1、2、4、7。算差距：+1、+2、+3。差距本身也在變大！',
+          view: { type: 'bars', values: [1, 2, 4, 7], badges: ['+1', '+2', '+3'] } },
+        { text: '把差距排出來看：1、2、3，下一個差距就是 4。',
+          view: { type: 'seq', cells: ['+1', '+2', '+3', '？'], hi: [3] } },
+        { text: '所以下一個是 7 + 4 = 11。Vic 的題目差距會 +2、+4、+6，方法一樣！',
+          view: { type: 'bars', values: [1, 2, 4, 7, 11], badges: ['+1', '+2', '+3', '+4'], hi: [4] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['2', '3', '5', '8'], answer: '12', options: ['11', '12', '13', '10'],
+        why: '差距 +1、+2、+3，下一個差距 +4，8 + 4 = 12。' }
+    },
+    {
+      id: 'rotate', emoji: '🧭', title: '旋轉：箭頭每次轉 90 度', age: 'Ollie／珊珊適合', levels: ['k', 'g12'],
+      steps: [
+        { text: '箭頭在轉圈：上、右、下、左，像時鐘的指針順時鐘轉。',
+          view: { type: 'seq', cells: ['⬆️', '➡️', '⬇️', '⬅️'], badges: ['轉90°', '轉90°', '轉90°'] } },
+        { text: '每次轉四分之一圈（90 度）。轉滿一圈，就回到上面重新開始。',
+          view: { type: 'seq', cells: ['⬆️', '➡️', '⬇️', '⬅️', '⬆️'], hi: [0, 4] } },
+        { text: '也有逆時鐘轉的：上、左、下、右。先看它往哪邊轉！',
+          view: { type: 'seq', cells: ['⬆️', '⬅️', '⬇️', '➡️', '？'], badges: ['轉90°', '轉90°', '轉90°', '轉90°'] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['➡️', '⬇️', '⬅️', '⬆️'], answer: '➡️', options: ['⬆️', '➡️', '⬇️'],
+        why: '箭頭順時鐘轉：右、下、左、上，下一個回到右。' }
+    },
+    {
+      id: 'odd', emoji: '🕵️', title: '找不同：哪個不一樣', age: 'Ollie 適合', levels: ['k', 'g12'],
+      steps: [
+        { text: '先看大多數：草莓、草莓、草莓、葡萄、草莓。四個是草莓。',
+          view: { type: 'seq', cells: ['🍓', '🍓', '🍓', '🍇', '🍓'], hi: [0, 1, 2, 4] } },
+        { text: '只有葡萄跟別人不一樣，它就是答案！先找一樣的，再找不一樣的。',
+          view: { type: 'seq', cells: ['🍓', '🍓', '🍓', '🍇', '🍓'], hi: [3] } }
+      ],
+      practice: { q: '哪一個不一樣？', cells: ['🐶', '🐶', '🐱', '🐶', '🐶'], answer: '🐱', options: ['🐶', '🐱', '🐰'],
+        why: '四隻是狗，只有貓不一樣。' }
+    },
+    {
+      id: 'grid', emoji: '🎨', title: '九宮格：每排每行不重複', age: '珊珊／Vic 適合', levels: ['g12', 'g3'],
+      steps: [
+        { text: '九宮格裡有紅、藍、綠三種顏色。規則：每一排、每一行，三種顏色各一個。',
+          view: { type: 'grid', cells: ['🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🟢', '🔴', '？'] } },
+        { text: '看最後一排：已經有綠和紅，缺的是藍色。',
+          view: { type: 'grid', cells: ['🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🟢', '🔴', '？'], hi: [6, 7, 8] } },
+        { text: '再看最後一行：綠、紅、？，缺的也是藍色。兩邊都對上，答案就是藍色！',
+          view: { type: 'grid', cells: ['🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🟢', '🔴', '🔵'], hi: [2, 5, 8] } },
+        { text: '棋盤格也一樣道理：黑白交錯，右下角和左上角相同。',
+          view: { type: 'grid', cells: ['⬛', '⬜', '⬛', '⬜', '⬛', '⬜', '⬛', '⬜', '⬛'], hi: [0, 8] } }
+      ],
+      practice: { q: '右下角應該是什麼？', matrix: ['⭐', '❤️', '🌙', '❤️', '🌙', '⭐', '🌙', '⭐'],
+        answer: '❤️', options: ['⭐', '❤️', '🌙', '🎈'],
+        why: '最後一排有月亮和星星，缺的是愛心；最後一行也缺愛心。' }
+    },
+    {
+      id: 'order', emoji: '🌈', title: '固定順序：彩虹和月亮', age: '珊珊適合', levels: ['g12', 'g3'],
+      steps: [
+        { text: '有些順序是固定的，要背下來：彩虹是紅、橙、黃、綠、藍、紫。',
+          view: { type: 'seq', cells: ['🟥', '🟧', '🟨', '🟩', '🟦', '🟪'] } },
+        { text: '月亮也照順序變：新月、眉月、上弦月、盈凸月、滿月，慢慢變圓。',
+          view: { type: 'seq', cells: ['🌑', '🌒', '🌓', '🌔', '🌕'] } },
+        { text: '滿月之後再慢慢變缺。看到這種題，先想：它在固定順序的哪一個位置？',
+          view: { type: 'seq', cells: ['🌕', '🌖', '🌗', '🌘', '？'], hi: [0] } }
+      ],
+      practice: { q: '下一個是什麼？', cells: ['🟥', '🟧', '🟨', '🟩'], answer: '🟦', options: ['🟪', '🟦', '🟥', '🟧'],
+        why: '彩虹順序紅、橙、黃、綠、藍、紫，綠的下一個是藍。' }
+    }
+  ];
+
+  function startLogicTeach(backToGame) {
+    const level = App.state.level;
+    const isK = level === 'k';
+    const zyMap = logicTeachZyMap();
+    let timer = null;
+    let playing = false;
+
+    function zyText(str) {
+      if (!isK) return document.createTextNode(str);
+      const frag = document.createDocumentFragment();
+      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? App.rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
+      return frag;
+    }
+    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } playing = false; }
+
+    function seqView(view) {
+      const $row = el('div', { class: 'logic-teach-seq' });
+      view.cells.forEach((c, i) => {
+        if (i > 0) {
+          const badge = view.badges && view.badges[i - 1];
+          $row.appendChild(el('span', { class: 'logic-teach-badge' + (badge ? '' : ' is-arrow') }, badge || '›'));
+        }
+        const cell = cellNode(c, (view.hi && view.hi.includes(i)) ? 'is-teach-hi' : (c === '？' ? 'is-qm' : ''));
+        cell.style.animationDelay = (i * 0.14) + 's';
+        cell.classList.add('logic-teach-pop');
+        $row.appendChild(cell);
+      });
+      return $row;
+    }
+    function barsView(view) {
+      const max = Math.max(...view.values);
+      const $row = el('div', { class: 'logic-teach-bars' });
+      view.values.forEach((v, i) => {
+        if (i > 0 && view.badges && view.badges[i - 1]) {
+          $row.appendChild(el('span', { class: 'logic-teach-badge is-up' }, view.badges[i - 1]));
+        }
+        const h = 34 + Math.round((v / max) * 96);
+        const $bar = el('div', { class: 'logic-teach-bar-wrap logic-teach-pop' },
+          el('div', { class: 'logic-teach-bar-val' }, String(v)),
+          el('div', { class: 'logic-teach-bar' + ((view.hi && view.hi.includes(i)) ? ' is-teach-hi' : ''), style: `height:${h}px` })
+        );
+        $bar.style.animationDelay = (i * 0.14) + 's';
+        $row.appendChild($bar);
+      });
+      return $row;
+    }
+    function groupsView(view) {
+      const $row = el('div', { class: 'logic-teach-groups' });
+      view.counts.forEach((n, i) => {
+        if (i > 0 && view.badges && view.badges[i - 1]) {
+          $row.appendChild(el('span', { class: 'logic-teach-badge' }, view.badges[i - 1]));
+        }
+        const icons = [];
+        for (let t = 0; t < n; t++) {
+          icons.push(el('span', {
+            class: 'logic-teach-icon' + (view.hiLast && t === n - 1 && i > 0 ? ' is-teach-hi' : '')
+          }, view.icon));
+        }
+        const $g = el('div', { class: 'logic-teach-group logic-teach-pop' },
+          el('div', { class: 'logic-teach-group-icons' }, icons),
+          el('div', { class: 'logic-teach-group-num' }, `${n} 個`)
+        );
+        $g.style.animationDelay = (i * 0.16) + 's';
+        $row.appendChild($g);
+      });
+      return $row;
+    }
+    function gridView(view) {
+      const $g = el('div', { class: 'logic-grid3 logic-teach-grid' });
+      view.cells.forEach((c, i) => {
+        const cell = cellNode(c, (view.hi && view.hi.includes(i)) ? 'is-teach-hi' : (c === '？' ? 'is-qm' : ''));
+        cell.style.animationDelay = (i * 0.09) + 's';
+        cell.classList.add('logic-teach-pop');
+        $g.appendChild(cell);
+      });
+      return $g;
+    }
+    function renderView(view) {
+      if (view.type === 'bars') return barsView(view);
+      if (view.type === 'groups') return groupsView(view);
+      if (view.type === 'grid') return gridView(view);
+      return seqView(view);
+    }
+    // 與遊戲共用格子樣式（cellNode 在 startLogicPuzzle 內，這裡自備一份）
+    function cellNode(text, cls) {
+      const long = [...text].length > 2;
+      const big = Object.prototype.hasOwnProperty.call(LOGIC_CLOCK_HOURS, text) || LOGIC_MOONS.includes(text);
+      return el('div', {
+        class: 'logic-cell' + (long ? ' is-long' : '') + (big ? ' has-big-glyph' : '') + (cls ? ' ' + cls : '')
+      }, logicGlyphNode(text));
+    }
+
+    function showList() {
+      stopTimer();
+      const $list = el('div', { class: 'logic-teach-list' });
+      LOGIC_TEACH_CHAPTERS.forEach((ch, i) => {
+        const mine = ch.levels.includes(level);
+        $list.appendChild(el('button', {
+          class: 'logic-teach-chapter' + (mine ? ' is-mine' : ''),
+          onclick: () => showChapter(i, 0)
+        },
+          el('span', { class: 'logic-teach-ch-emoji' }, ch.emoji),
+          el('span', { class: 'logic-teach-ch-main' },
+            el('span', { class: 'logic-teach-ch-title' }, zyText(`第 ${i + 1} 章・${ch.title}`)),
+            el('span', { class: 'logic-teach-ch-age' }, ch.age + (mine ? '・⭐ 你現在適合' : ''))
+          ),
+          el('span', { class: 'logic-teach-ch-go' }, '▶')
+        ));
+      });
+      App.setScreen([
+        el('div', { class: 'question-card logic-teach-head' },
+          el('div', { class: 'prompt' }, zyText('📚 先學推理，再打怪獸！')),
+          el('div', { class: 'logic-teach-sub' }, zyText('每一章用動畫一步步教你看規律，最後有一題小練習。不扣血、不計分，慢慢學。'))
+        ),
+        $list,
+        el('div', { class: 'btn-row' },
+          el('button', { class: 'action-btn c-green', onclick: () => { stopTimer(); backToGame(); } }, zyText('🧠 回去玩圖形邏輯推演')),
+          el('button', { class: 'action-btn c-blue', onclick: () => { stopTimer(); App.showLevel(level, 'brain'); } }, zyText('🧩 回腦力迷宮'))
+        )
+      ], { title: `${App.levelTitle()}｜先學推理` });
+      App.onCleanup(stopTimer);
+      if (isK && App.speak) App.speak('先學推理，再打怪獸！選一章開始學。');
+    }
+
+    function showChapter(ci, si) {
+      stopTimer();
+      const ch = LOGIC_TEACH_CHAPTERS[ci];
+      const step = ch.steps[si];
+      const isLast = si >= ch.steps.length - 1;
+
+      const $stage = el('div', { class: 'logic-teach-stage' }, renderView(step.view));
+      const $text = el('div', { class: 'logic-teach-text' }, zyText(step.text));
+      const $dots = el('div', { class: 'logic-teach-dots' },
+        ch.steps.map((_, i) => el('span', { class: 'logic-teach-dot' + (i === si ? ' is-on' : '') })));
+
+      const $playBtn = el('button', { class: 'action-btn c-purple logic-teach-ctrl' }, '▶️ 自動播放');
+      function setPlaying(on) {
+        stopTimer();
+        if (!on) { $playBtn.textContent = '▶️ 自動播放'; return; }
+        playing = true;
+        $playBtn.textContent = '⏸️ 暫停';
+        timer = setInterval(() => {
+          if (si < ch.steps.length - 1) showChapterKeepPlay(ci, si + 1);
+          else { stopTimer(); $playBtn.textContent = '▶️ 自動播放'; }
+        }, 3200);
+      }
+      function showChapterKeepPlay(nci, nsi) {
+        const wasPlaying = playing;
+        showChapter(nci, nsi);
+        if (wasPlaying) {
+          const btn = document.querySelector('.logic-teach-play');
+          if (btn) btn.click();
+        }
+      }
+      $playBtn.classList.add('logic-teach-play');
+      $playBtn.addEventListener('click', () => setPlaying(!playing));
+
+      const controls = [
+        el('button', {
+          class: 'action-btn c-blue logic-teach-ctrl', disabled: si === 0 ? true : null,
+          onclick: () => showChapter(ci, si - 1)
+        }, zyText('⬅️ 上一步')),
+        $playBtn,
+        el('button', {
+          class: 'action-btn c-blue logic-teach-ctrl',
+          onclick: () => showChapter(ci, 0)
+        }, zyText('🔄 重播')),
+        isLast
+          ? el('button', { class: 'action-btn c-green logic-teach-ctrl', onclick: () => showPractice(ci) }, zyText('✏️ 小練習'))
+          : el('button', { class: 'action-btn c-green logic-teach-ctrl', onclick: () => showChapter(ci, si + 1) }, zyText('下一步 ➡️'))
+      ];
+      if (App.speakBtn) {
+        const $speak = App.speakBtn(() => step.text);
+        if ($speak) controls.push($speak);
+      }
+
+      App.setScreen([
+        el('div', { class: 'question-card logic-teach-card' },
+          el('div', { class: 'logic-teach-chapter-tag' }, zyText(`${ch.emoji} 第 ${ci + 1} 章・${ch.title}（${ch.age}）`)),
+          $stage,
+          $text,
+          $dots
+        ),
+        el('div', { class: 'btn-row logic-teach-controls' }, controls),
+        el('div', { class: 'btn-row' },
+          el('button', { class: 'action-btn c-orange', onclick: showList }, zyText('📚 回章節列表'))
+        )
+      ], { title: `${App.levelTitle()}｜先學推理` });
+      App.onCleanup(stopTimer);
+      if (isK && App.speak) App.speak(step.text);
+    }
+
+    function showPractice(ci) {
+      stopTimer();
+      const ch = LOGIC_TEACH_CHAPTERS[ci];
+      const p = ch.practice;
+      let done = false;
+      const $stage = el('div', { class: 'logic-teach-stage' },
+        p.matrix
+          ? gridView({ cells: p.matrix.concat(['？']) })
+          : seqView({ cells: p.cells.concat(['？']) }));
+      const $fb = el('div');
+      const $nextRow = el('div', { class: 'btn-row' });
+      const hasNext = ci < LOGIC_TEACH_CHAPTERS.length - 1;
+
+      function nextButtons() {
+        $nextRow.innerHTML = '';
+        if (hasNext) {
+          $nextRow.appendChild(el('button', {
+            class: 'action-btn c-green', onclick: () => showChapter(ci + 1, 0)
+          }, zyText('➡️ 下一章')));
+        }
+        $nextRow.appendChild(el('button', {
+          class: 'action-btn c-blue', onclick: showList
+        }, zyText('📚 回章節列表')));
+        $nextRow.appendChild(el('button', {
+          class: 'action-btn c-orange', onclick: () => backToGame()
+        }, zyText('🧠 去玩遊戲')));
+      }
+
+      const $opts = el('div', { class: 'options logic-opts logic-teach-opts' + (p.options.length === 3 ? ' cols-3' : '') });
+      shuffle(p.options).forEach(opt => {
+        const btn = el('button', { class: 'opt logic-opt' + ([...opt].length > 2 ? ' is-long' : '') }, logicGlyphNode(opt));
+        btn.addEventListener('click', () => {
+          if (done || btn.disabled) return;
+          if (opt === p.answer) {
+            done = true;
+            btn.classList.add('correct');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            if (App.confetti) App.confetti(30);
+            if (App.sfx) App.sfx('good');
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good' },
+              el('div', null, zyText('🎉 答對了，你學會這一章了！')),
+              el('span', { class: 'meaning' }, zyText(`💡 ${p.why}`))));
+            nextButtons();
+          } else {
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            if (App.sfx) App.sfx('bad');
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              zyText('😅 不是這個喔，想想剛剛學的規律，再試一次！')));
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      App.setScreen([
+        el('div', { class: 'question-card logic-teach-card' },
+          el('div', { class: 'logic-teach-chapter-tag' }, zyText(`${ch.emoji} 第 ${ci + 1} 章小練習`)),
+          el('div', { class: 'prompt' }, zyText(`🧠 ${p.q}`)),
+          $stage
+        ),
+        $opts,
+        $fb,
+        $nextRow,
+        el('div', { class: 'btn-row' },
+          el('button', { class: 'action-btn c-purple', onclick: () => showChapter(ci, 0) }, zyText('🔄 再看一次教學')),
+          el('button', { class: 'action-btn c-blue', onclick: nextButtons }, zyText('⏭️ 跳過練習'))
+        )
+      ], { title: `${App.levelTitle()}｜先學推理` });
+      App.onCleanup(stopTimer);
+      if (isK && App.speak) App.speak(p.q);
+    }
+
+    App.onCleanup(stopTimer);
+    showList();
   }
 
 
@@ -2879,7 +3316,7 @@
 
   App.games.geomDrop = { start: startGeomDrop };
   App.games.colorDrop = { start: startColorDrop };
-  App.games.logicPuzzle = { start: startLogicPuzzle, buildBank: buildLogicBank };
+  App.games.logicPuzzle = { start: startLogicPuzzle, buildBank: buildLogicBank, teach: () => startLogicTeach(startLogicPuzzle), chapters: LOGIC_TEACH_CHAPTERS };
   App.games.sudoku = { start: startSudoku, generate: generateSudoku, countSolutions: sudokuCountSolutions, config: SUDOKU_CONFIG };
   App.games.tangram = { start: startTangram, figures: TANGRAM_FIGURES, pieces: TANGRAM_PIECES, validate: validateTangramFigure, polygon: tangramPolygon };
   App.games.rhythmMaster = { start: startRhythmMaster, patterns: RHYTHM_PATTERNS, config: RHYTHM_CONFIG, validate: validateRhythmPattern, judgeTap: rhythmJudgeTap, evaluate: rhythmEvaluate };

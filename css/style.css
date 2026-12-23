@@ -4509,3 +4509,76 @@ rt, rt.zy-rt {
   .rp-opts.is-k .rp-opt { min-height: 78px; font-size: 1.3rem; }
   .rp-opt-emoji { font-size: 2.1rem; }
 }
+
+/* ---------- 📚 圖形邏輯推演・基礎教學 ---------- */
+.logic-teach-entry-row { margin: 6px 0 10px; }
+.logic-teach-entry { font-size: 1.05rem; }
+.logic-teach-head, .logic-teach-card { padding: 18px 14px; }
+.logic-teach-sub { font-weight: 800; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.logic-teach-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.logic-teach-chapter {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 14px 16px; border: 3px solid #1b2230; border-radius: 16px;
+  background: #ffffff; cursor: pointer; width: 100%;
+  box-shadow: 0 4px 0 #1b2230; font-family: inherit;
+}
+.logic-teach-chapter:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b2230; }
+.logic-teach-chapter.is-mine { background: #fef9c3; border-color: #b45309; }
+.logic-teach-ch-emoji { font-size: 2.1rem; line-height: 1; }
+.logic-teach-ch-main { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.logic-teach-ch-title { font-size: 1.15rem; font-weight: 900; color: var(--ink); }
+.logic-teach-ch-age { font-size: .92rem; font-weight: 800; color: #b45309; }
+.logic-teach-ch-go { font-size: 1.3rem; color: #7c3aed; font-weight: 900; }
+.logic-teach-chapter-tag {
+  display: inline-block; background: #ede9fe; border: 2.5px solid #7c3aed; color: #5b21b6;
+  font-weight: 900; border-radius: 999px; padding: 4px 14px; margin-bottom: 12px; font-size: 1rem;
+}
+.logic-teach-stage { min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 8px 2px; }
+.logic-teach-seq, .logic-teach-groups {
+  display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.logic-teach-badge {
+  background: #dc2626; color: #fff; font-weight: 900; font-size: 1rem;
+  border: 2.5px solid #7f1d1d; border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.logic-teach-badge.is-arrow { background: none; border: none; color: #9ca3af; font-size: 1.5rem; padding: 0; }
+.logic-cell.is-teach-hi { background: #fde047; border-color: #b45309; box-shadow: 0 0 0 4px rgba(245, 158, 11, .45); }
+.logic-teach-bars { display: flex; align-items: flex-end; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.logic-teach-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.logic-teach-bar-val { font-size: 1.5rem; font-weight: 900; color: var(--ink); }
+.logic-teach-bar {
+  width: 52px; background: #38bdf8; border: 3.5px solid #1b2230; border-radius: 10px 10px 4px 4px;
+}
+.logic-teach-bar.is-teach-hi { background: #facc15; border-color: #b45309; box-shadow: 0 0 0 4px rgba(245, 158, 11, .45); }
+.logic-teach-badge.is-up { align-self: center; margin-bottom: 34px; }
+.logic-teach-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.logic-teach-group-icons {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+  width: 92px; min-height: 76px; background: #f3f4f6; border: 3px solid #1b2230; border-radius: 14px; padding: 6px;
+}
+.logic-teach-icon { font-size: 1.45rem; line-height: 1.25; }
+.logic-teach-icon.is-teach-hi { background: #fde047; border-radius: 50%; box-shadow: 0 0 0 3px #f59e0b; }
+.logic-teach-group-num { font-weight: 900; color: var(--ink); }
+.logic-teach-text {
+  font-size: 1.22rem; font-weight: 800; line-height: 1.75; color: var(--ink);
+  background: #fffbeb; border: 3px solid #f59e0b; border-radius: 16px; padding: 12px 16px; margin-top: 10px;
+}
+.logic-teach-dots { display: flex; gap: 7px; justify-content: center; margin-top: 12px; }
+.logic-teach-dot { width: 13px; height: 13px; border-radius: 50%; background: #d1d5db; border: 2px solid #9ca3af; }
+.logic-teach-dot.is-on { background: #7c3aed; border-color: #5b21b6; }
+.logic-teach-controls { margin-top: 14px; }
+.logic-teach-ctrl { font-size: 1.02rem; }
+.logic-teach-ctrl:disabled { opacity: .45; }
+.logic-teach-pop { animation: logic-teach-pop .45s both; }
+@keyframes logic-teach-pop {
+  from { opacity: 0; transform: translateY(14px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 520px) {
+  .logic-teach-stage { min-height: 126px; }
+  .logic-teach-bar { width: 42px; }
+  .logic-teach-group-icons { width: 76px; min-height: 66px; }
+  .logic-teach-icon { font-size: 1.2rem; }
+  .logic-teach-text { font-size: 1.08rem; }
+  .logic-teach-badge { font-size: .88rem; padding: 1px 7px; }
+}
