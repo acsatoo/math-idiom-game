@@ -1461,6 +1461,424 @@
     setTimeout(() => $input.focus(), 50);
   }
 
+  /* ---------- 🎠 v185 玩家選擇輪播：新造型人物（首頁專用，戰鬥舞台人物不變） ---------- */
+  const homeSpark = (x, y, r, c, cls = 'hs1') =>
+    `<polygon class="hero-spark ${cls}" points="${x},${y - r} ${x + r * 0.28},${y - r * 0.28} ${x + r},${y} ${x + r * 0.28},${y + r * 0.28} ${x},${y + r} ${x - r * 0.28},${y + r * 0.28} ${x - r},${y} ${x - r * 0.28},${y - r * 0.28}" fill="${c}" stroke="#1b2230" stroke-width="1.4" stroke-linejoin="round"/>`;
+  const HOME_INK = 'stroke="#1b2230" stroke-width="3.6" stroke-linejoin="round"';
+
+  // Ollie：卡通玩具 AK（橘色槍口標示玩具，兒童向）
+  function ollieHomeSvg(uid) {
+    return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="ollieSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05240"/><stop offset="1" stop-color="#992b1e"/></linearGradient></defs>
+    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#fbbf24" opacity="0.16"/>
+    <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
+    <path d="M52,58 Q30,104 38,148 L58,148 Q50,108 62,68 Z" fill="#7c2d12" ${HOME_INK}/>
+    <rect x="52" y="108" width="22" height="34" rx="4" fill="#2b4570" ${HOME_INK}/>
+    <rect x="86" y="108" width="22" height="34" rx="4" fill="#2b4570" ${HOME_INK}/>
+    <path d="M50,138 L76,138 L78,150 L48,150 Q47,142 50,138 Z" fill="#451a03" ${HOME_INK}/>
+    <path d="M84,138 L110,138 Q113,142 112,150 L82,150 Z" fill="#451a03" ${HOME_INK}/>
+    <rect x="46" y="58" width="68" height="52" rx="7" fill="url(#ollieSuit${uid})" ${HOME_INK}/>
+    <path d="M46,72 h68 M46,96 h68" stroke="rgba(0,0,0,0.22)" stroke-width="4"/>
+    <rect x="46" y="100" width="68" height="11" fill="#451a03" ${HOME_INK}/>
+    <rect x="73" y="101.5" width="14" height="8" rx="2" fill="#fbbf24" ${HOME_INK}/>
+    <rect x="52" y="112" width="13" height="12" rx="3" fill="#365314" ${HOME_INK}/>
+    <rect x="95" y="112" width="13" height="12" rx="3" fill="#365314" ${HOME_INK}/>
+    <polygon points="60,68 62.4,73.6 68,74 63.6,77.6 65,83 60,79.8 55,83 56.4,77.6 52,74 57.6,73.6" fill="#fde047" ${HOME_INK}/>
+    <rect x="42" y="34" width="11" height="15" rx="5" fill="#f6d0b1" ${HOME_INK}/>
+    <rect x="107" y="34" width="11" height="15" rx="5" fill="#f6d0b1" ${HOME_INK}/>
+    <rect x="52" y="18" width="56" height="44" rx="10" fill="#f6d0b1" ${HOME_INK}/>
+    <path d="M49,34 Q50,12 80,11 Q110,12 111,34 L102,27 L95,33 L87,26 L80,32 L72,26 L65,33 L57,27 Z" fill="#2a221d" ${HOME_INK}/>
+    <path d="M48,26 Q80,6 112,26 L112,19 Q80,2 48,19 Z" fill="#365314" ${HOME_INK}/>
+    <path d="M104,20 Q130,18 134,27 Q118,31 106,28 Z" fill="#4d7c0f" ${HOME_INK}/>
+    <circle cx="80" cy="15" r="5" fill="#fde047" ${HOME_INK}/>
+    <path d="M63,40 Q68,38 73,39.5 M87,39.5 Q92,38 97,40" stroke="#2a221d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <circle cx="68" cy="46" r="4.6" fill="#1b2230"/><circle cx="66.4" cy="44.4" r="1.6" fill="#fff"/>
+    <circle cx="92" cy="46" r="4.6" fill="#1b2230"/><circle cx="90.4" cy="44.4" r="1.6" fill="#fff"/>
+    <ellipse cx="59" cy="53" rx="4.4" ry="2.2" fill="#f87171" opacity="0.45"/>
+    <ellipse cx="101" cy="53" rx="4.4" ry="2.2" fill="#f87171" opacity="0.45"/>
+    <path d="M73,54 Q80,58.5 87,53.5" fill="none" stroke="#a05a42" stroke-width="3" stroke-linecap="round"/>
+    <!-- 玩具 AK：斜背持槍，橘槍口＋瞄具＋彎彈匣 -->
+    <g transform="rotate(-16 84 92)">
+      <path d="M30,84 L52,80 L52,96 L34,100 Z" fill="#92400e" ${HOME_INK}/>
+      <rect x="50" y="78" width="62" height="17" rx="5" fill="#334155" ${HOME_INK}/>
+      <rect x="56" y="82" width="34" height="5" rx="2.5" fill="#64748b"/>
+      <rect x="110" y="82" width="30" height="8" rx="3" fill="#1e293b" ${HOME_INK}/>
+      <rect x="138" y="80" width="10" height="12" rx="3" fill="#f97316" ${HOME_INK}/>
+      <path d="M96,95 Q100,116 90,124 L80,118 Q88,106 86,95 Z" fill="#475569" ${HOME_INK}/>
+      <path d="M62,95 L72,95 L68,112 L58,108 Z" fill="#92400e" ${HOME_INK}/>
+      <rect x="66" y="66" width="24" height="10" rx="5" fill="#1e293b" ${HOME_INK}/>
+      <circle cx="90" cy="71" r="5" fill="#38bdf8" ${HOME_INK}/>
+      <path d="M104,78 L104,68 M98,68 h12" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path d="M48,62 Q34,84 52,98 L64,90 Q52,80 58,66 Z" fill="#c94433" ${HOME_INK}/>
+    <circle cx="58" cy="96" r="8" fill="#f6d0b1" ${HOME_INK}/>
+    <path d="M112,62 Q126,78 112,92 L100,84 Q110,76 104,66 Z" fill="#c94433" ${HOME_INK}/>
+    <circle cx="104" cy="88" r="8" fill="#f6d0b1" ${HOME_INK}/>
+    ${homeSpark(24, 30, 9, '#fde047')}${homeSpark(140, 52, 8, '#fbbf24', 'hs2')}${homeSpark(132, 122, 7, '#fde047', 'hs3')}
+    </svg>`;
+  }
+
+  // 珊珊：公主裙＋皇冠＋星星魔法棒
+  function shanHomeSvg(uid) {
+    return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="shanGown${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.5" stop-color="#f472b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+      <linearGradient id="shanGold${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    </defs>
+    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#f9a8d4" opacity="0.18"/>
+    <ellipse cx="80" cy="150" rx="58" ry="7" fill="#0f172a" opacity="0.3"/>
+    <path d="M52,30 Q34,70 40,112 L58,112 Q52,72 60,42 Z" fill="#1c1e22" ${HOME_INK}/>
+    <path d="M108,30 Q126,70 120,112 L102,112 Q108,72 100,42 Z" fill="#1c1e22" ${HOME_INK}/>
+    <!-- 蓬蓬公主裙三層裙襬 -->
+    <path d="M62,84 Q28,118 24,146 Q52,156 80,150 Q108,156 136,146 Q132,118 98,84 Z" fill="url(#shanGown${uid})" ${HOME_INK}/>
+    <path d="M58,104 Q80,118 102,104 Q116,124 122,140 Q80,152 38,140 Q44,124 58,104 Z" fill="#f9a8d4" opacity="0.75"/>
+    <path d="M66,88 Q58,118 52,144 M80,90 V148 M94,88 Q102,118 108,144" fill="none" stroke="rgba(157,23,77,0.55)" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="52" cy="126" r="3" fill="#fff"/><circle cx="80" cy="134" r="3.4" fill="#fde047"/><circle cx="108" cy="126" r="3" fill="#fff"/>
+    <circle cx="66" cy="142" r="2.6" fill="#fde047"/><circle cx="94" cy="142" r="2.6" fill="#fff"/>
+    <path d="M58,146 Q80,154 102,146 L100,152 Q80,158 60,152 Z" fill="#fff" ${HOME_INK}/>
+    <!-- 上身＋泡泡袖 -->
+    <path d="M60,56 L100,56 L98,88 Q80,96 62,88 Z" fill="#ec4899" ${HOME_INK}/>
+    <path d="M62,58 Q80,70 98,58 L97,70 Q80,80 63,70 Z" fill="#fbcfe8"/>
+    <circle cx="42" cy="62" r="14" fill="#f9a8d4" ${HOME_INK}/>
+    <circle cx="118" cy="62" r="14" fill="#f9a8d4" ${HOME_INK}/>
+    <path d="M40,70 Q32,88 44,96 L54,88 Q48,80 50,70 Z" fill="#f4cdb0" ${HOME_INK}/>
+    <path d="M120,70 Q130,84 124,96 L112,90 Q116,80 112,70 Z" fill="#f4cdb0" ${HOME_INK}/>
+    <circle cx="47" cy="95" r="7.5" fill="#f4cdb0" ${HOME_INK}/>
+    <circle cx="120" cy="94" r="7.5" fill="#f4cdb0" ${HOME_INK}/>
+    <path d="M68,84 Q80,78 92,84 L90,94 Q80,90 70,94 Z" fill="#f43f5e" ${HOME_INK}/>
+    <circle cx="80" cy="88" r="5" fill="#fde047" ${HOME_INK}/>
+    <!-- 頭＋皇冠 -->
+    <rect x="44" y="34" width="11" height="15" rx="5" fill="#f4cdb0" ${HOME_INK}/>
+    <rect x="105" y="34" width="11" height="15" rx="5" fill="#f4cdb0" ${HOME_INK}/>
+    <rect x="54" y="18" width="52" height="42" rx="10" fill="#f4cdb0" ${HOME_INK}/>
+    <path d="M52,34 L52,20 Q56,10 80,10 Q104,10 108,20 L108,34 L100,27 L93,32 L86,25 L80,31 L73,25 L67,32 L60,27 Z" fill="#1c1e22" ${HOME_INK}/>
+    <path d="M62,16 L66,2 L76,12 L80,-2 L84,12 L94,2 L98,16 Q80,21 62,16 Z" fill="url(#shanGold${uid})" ${HOME_INK} transform="translate(0 4)"/>
+    <circle cx="80" cy="13" r="4" fill="#f43f5e" ${HOME_INK}/>
+    <circle cx="67" cy="15" r="3" fill="#38bdf8" ${HOME_INK}/>
+    <circle cx="93" cy="15" r="3" fill="#38bdf8" ${HOME_INK}/>
+    <path d="M64,39 Q68,37 73,38.5 M87,38.5 Q92,37 96,39" stroke="#1c1e22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="69" cy="45" r="4.2" fill="#1b2230"/><circle cx="67.5" cy="43.5" r="1.5" fill="#fff"/>
+    <circle cx="91" cy="45" r="4.2" fill="#1b2230"/><circle cx="89.5" cy="43.5" r="1.5" fill="#fff"/>
+    <ellipse cx="61" cy="52" rx="4.4" ry="2.2" fill="#fb7185" opacity="0.55"/>
+    <ellipse cx="99" cy="52" rx="4.4" ry="2.2" fill="#fb7185" opacity="0.55"/>
+    <path d="M73,53 Q80,59 87,53 Q80,56 73,53 Z" fill="#fff" stroke="#8a4738" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M68,60 Q80,68 92,60" fill="none" stroke="#facc15" stroke-width="3.4" stroke-linecap="round"/>
+    <polygon points="80,64 85,70 80,78 75,70" fill="#38bdf8" ${HOME_INK}/>
+    <!-- 星星魔法棒 -->
+    <line x1="120" y1="94" x2="140" y2="58" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="142,34 146.5,46 159,46.5 149,54 152.5,66 142,59 131.5,66 135,54 125,46.5 137.5,46" fill="#fde047" ${HOME_INK}/>
+    ${homeSpark(20, 44, 8, '#f9a8d4')}${homeSpark(26, 108, 7, '#fde047', 'hs2')}${homeSpark(138, 112, 8, '#f9a8d4', 'hs3')}
+    </svg>`;
+  }
+
+  // Vic：騎蛇板，動態扭轉姿勢＋速度線
+  function vicHomeSvg(uid) {
+    return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="vicBoard${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+    <ellipse class="hero-aura" cx="80" cy="80" rx="70" ry="72" fill="#38bdf8" opacity="0.16"/>
+    <ellipse cx="82" cy="150" rx="62" ry="7" fill="#0f172a" opacity="0.3"/>
+    <path d="M8,72 h34 M2,92 h40 M12,112 h30" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M52,56 Q28,92 34,132 L54,132 Q48,96 62,66 Z" fill="#1d4ed8" ${HOME_INK}/>
+    <!-- 蛇板：前後板＋連桿＋輪 -->
+    <g transform="rotate(-4 82 140)">
+      <rect x="66" y="136" width="34" height="7" rx="3.5" fill="#334155" ${HOME_INK}/>
+      <path d="M18,132 Q16,142 30,144 L58,144 Q66,144 64,136 Q62,130 50,130 L30,130 Q20,130 18,132 Z" fill="url(#vicBoard${uid})" ${HOME_INK}/>
+      <path d="M100,130 L132,130 Q144,130 144,137 Q144,144 132,144 L104,144 Q96,144 97,137 Q98,131 100,130 Z" fill="url(#vicBoard${uid})" ${HOME_INK}/>
+      <path d="M28,136 h24 M108,136 h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="34" cy="148" r="6" fill="#f43f5e" ${HOME_INK}/><circle cx="34" cy="148" r="2.2" fill="#fff"/>
+      <circle cx="128" cy="148" r="6" fill="#f43f5e" ${HOME_INK}/><circle cx="128" cy="148" r="2.2" fill="#fff"/>
+    </g>
+    <!-- 雙腿扭轉站板 -->
+    <path d="M62,100 L46,128 L60,134 L74,108 Z" fill="#334155" ${HOME_INK}/>
+    <path d="M92,100 L112,126 L124,118 L104,96 Z" fill="#1e293b" ${HOME_INK}/>
+    <path d="M40,126 L64,128 L64,138 L38,136 Q36,129 40,126 Z" fill="#0f172a" ${HOME_INK}/>
+    <path d="M106,120 L130,116 L133,126 L108,131 Q104,124 106,120 Z" fill="#0f172a" ${HOME_INK}/>
+    <line x1="40" y1="133" x2="63" y2="134" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="108" y1="127" x2="131" y2="122" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <!-- 連帽外套上身（微傾） -->
+    <g transform="rotate(-5 80 78)">
+      <rect x="48" y="54" width="64" height="50" rx="8" fill="#3f3a36" ${HOME_INK}/>
+      <path d="M48,54 L72,54 L70,104 L48,104 Z" fill="#aeb5be" ${HOME_INK}/>
+      <path d="M88,54 L112,54 L112,104 L90,104 Z" fill="#aeb5be" ${HOME_INK}/>
+      <polygon points="80,66 88,76 80,86 72,76" fill="#38bdf8" ${HOME_INK}/>
+      <polygon points="80,71 84,76 80,81 76,76" fill="#e0f2fe"/>
+      <rect x="48" y="96" width="64" height="10" fill="#1e293b" ${HOME_INK}/>
+      <rect x="74" y="97.5" width="12" height="7" rx="2" fill="#38bdf8" ${HOME_INK}/>
+    </g>
+    <!-- 雙臂張開平衡 -->
+    <path d="M52,60 Q28,52 18,34 L30,27 Q40,42 56,48 Z" fill="#aeb5be" ${HOME_INK}/>
+    <circle cx="22" cy="30" r="8" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M108,58 Q132,64 142,48 L131,40 Q122,52 106,48 Z" fill="#aeb5be" ${HOME_INK}/>
+    <circle cx="138" cy="44" r="8" fill="#f1c49a" ${HOME_INK}/>
+    <!-- 頭＋反戴帽 -->
+    <rect x="46" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="103" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="56" y="16" width="52" height="42" rx="10" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M54,32 L54,20 Q58,10 82,10 Q106,10 108,20 L108,32 L100,25 L93,30 L86,24 L80,29 L73,24 L67,30 L60,25 Z" fill="#181b20" ${HOME_INK}/>
+    <path d="M54,20 Q82,2 110,20 L110,13 Q82,-2 54,13 Z" fill="#2563eb" ${HOME_INK}/>
+    <path d="M56,15 Q34,10 28,18 Q42,23 55,21 Z" fill="#1d4ed8" ${HOME_INK}/>
+    <polygon points="82,4 87,10 82,16 77,10" fill="#fde047" ${HOME_INK}/>
+    <path d="M66,38 L74,37.5 M90,37.5 L98,38" stroke="#181b20" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="70" cy="44" r="4.4" fill="#1b2230"/><circle cx="68.5" cy="42.5" r="1.5" fill="#fff"/>
+    <circle cx="94" cy="44" r="4.4" fill="#1b2230"/><circle cx="92.5" cy="42.5" r="1.5" fill="#fff"/>
+    <path d="M75,52 Q82,56 89,51.5" fill="none" stroke="#9a5d42" stroke-width="3" stroke-linecap="round"/>
+    ${homeSpark(146, 96, 8, '#38bdf8')}${homeSpark(18, 128, 7, '#fde047', 'hs2')}
+    </svg>`;
+  }
+
+  // 54088：暴發戶（粗金項鏈、墨鏡、金戒指金錶、鈔票扇）
+  function richHomeSvg(uid) {
+    return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="richSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
+      <linearGradient id="richGold${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    </defs>
+    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#facc15" opacity="0.18"/>
+    <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
+    <rect x="52" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
+    <rect x="86" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
+    <path d="M48,138 L76,138 L78,150 L46,150 Q45,142 48,138 Z" fill="url(#richGold${uid})" ${HOME_INK}/>
+    <path d="M84,138 L112,138 Q115,142 114,150 L82,150 Z" fill="url(#richGold${uid})" ${HOME_INK}/>
+    <rect x="44" y="56" width="72" height="54" rx="8" fill="url(#richSuit${uid})" ${HOME_INK}/>
+    <path d="M62,56 L80,86 L98,56 L90,56 L80,70 L70,56 Z" fill="#fff"/>
+    <path d="M44,56 L66,56 L58,84 L44,76 Z" fill="#5b21b6" ${HOME_INK}/>
+    <path d="M116,56 L94,56 L102,84 L116,76 Z" fill="#5b21b6" ${HOME_INK}/>
+    <polygon points="98,72 108,72 103,82" fill="#f43f5e" ${HOME_INK}/>
+    <circle cx="56" cy="92" r="3.4" fill="#facc15" ${HOME_INK}/>
+    <circle cx="104" cy="92" r="3.4" fill="#facc15" ${HOME_INK}/>
+    <!-- 粗金項鏈＋錢字吊墜 -->
+    <path d="M58,58 Q80,92 102,58" fill="none" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+    <path d="M58,58 Q80,92 102,58" fill="none" stroke="url(#richGold${uid})" stroke-width="8" stroke-linecap="round" stroke-dasharray="7 4"/>
+    <circle cx="80" cy="88" r="13" fill="url(#richGold${uid})" ${HOME_INK}/>
+    <text x="80" y="95" font-size="17" font-weight="900" fill="#92400e" text-anchor="middle">$</text>
+    <!-- 左手鈔票扇＋金戒指 -->
+    <g transform="rotate(-14 34 92)">
+      <rect x="12" y="58" width="26" height="42" rx="4" fill="#4ade80" ${HOME_INK} transform="rotate(-18 25 100)"/>
+      <rect x="24" y="54" width="26" height="44" rx="4" fill="#86efac" ${HOME_INK}/>
+      <rect x="36" y="58" width="26" height="42" rx="4" fill="#4ade80" ${HOME_INK} transform="rotate(18 49 100)"/>
+      <circle cx="37" cy="76" r="8" fill="#dcfce7" ${HOME_INK}/>
+      <text x="37" y="82" font-size="13" font-weight="900" fill="#166534" text-anchor="middle">$</text>
+    </g>
+    <path d="M46,62 Q32,80 38,96 L52,92 Q48,80 54,68 Z" fill="#5b21b6" ${HOME_INK}/>
+    <circle cx="43" cy="95" r="9" fill="#f1c49a" ${HOME_INK}/>
+    <circle cx="38" cy="90" r="4" fill="none" stroke="#facc15" stroke-width="3.4"/>
+    <circle cx="48" cy="89" r="4" fill="none" stroke="#facc15" stroke-width="3.4"/>
+    <!-- 右手金錶＋比讚 -->
+    <path d="M114,62 Q130,76 124,94 L110,90 Q114,78 108,68 Z" fill="#5b21b6" ${HOME_INK}/>
+    <rect x="112" y="84" width="15" height="13" rx="4" fill="url(#richGold${uid})" ${HOME_INK}/>
+    <circle cx="119.5" cy="90.5" r="4.6" fill="#fff" stroke="#92400e" stroke-width="1.8"/>
+    <circle cx="120" cy="102" r="9" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M124,96 Q132,88 130,80 Q124,78 122,86 Z" fill="#f1c49a" ${HOME_INK}/>
+    <circle cx="115" cy="99" r="4" fill="none" stroke="#facc15" stroke-width="3.4"/>
+    <!-- 頭：油頭＋墨鏡＋金牙笑 -->
+    <rect x="42" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="107" y="32" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <circle cx="47" cy="50" r="4.6" fill="url(#richGold${uid})" ${HOME_INK}/>
+    <rect x="52" y="16" width="56" height="44" rx="11" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M50,30 Q52,8 82,8 Q110,10 110,28 Q96,16 78,18 Q60,19 50,30 Z" fill="#18181b" ${HOME_INK}/>
+    <path d="M58,15 Q78,9 98,15" fill="none" stroke="#fff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+    <path d="M54,34 L76,34 L73,46 Q64,50 56,45 Z" fill="#0f172a" ${HOME_INK}/>
+    <path d="M84,34 L106,34 L104,45 Q96,50 87,46 Z" fill="#0f172a" ${HOME_INK}/>
+    <line x1="76" y1="37" x2="84" y2="37" stroke="#facc15" stroke-width="4"/>
+    <line x1="58" y1="37" x2="68" y2="43" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    <line x1="88" y1="37" x2="98" y2="43" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    <path d="M68,52 Q80,60 93,51 L91,57 Q80,62 70,57 Z" fill="#fff" stroke="#8a4738" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="82" y="53" width="7" height="6" fill="url(#richGold${uid})" stroke="#92400e" stroke-width="1.4"/>
+    ${homeSpark(18, 30, 9, '#fde047')}${homeSpark(142, 40, 8, '#facc15', 'hs2')}${homeSpark(140, 124, 7, '#fde047', 'hs3')}
+    </svg>`;
+  }
+
+  // administrator：警衛（制服、警帽、警徽、手電筒光束、對講機）
+  function guardHomeSvg(uid) {
+    return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="guardSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#172554"/></linearGradient>
+      <linearGradient id="guardBeam${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fef08a" stop-opacity="0.85"/><stop offset="1" stop-color="#fef08a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse class="hero-aura" cx="80" cy="82" rx="70" ry="72" fill="#60a5fa" opacity="0.16"/>
+    <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
+    <rect x="52" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
+    <rect x="86" y="106" width="22" height="36" rx="4" fill="#1e293b" ${HOME_INK}/>
+    <path d="M52,112 h22 M86,112 h22" stroke="#facc15" stroke-width="3.4"/>
+    <path d="M48,138 L76,138 L78,150 L46,150 Q45,142 48,138 Z" fill="#0f172a" ${HOME_INK}/>
+    <path d="M84,138 L112,138 Q115,142 114,150 L82,150 Z" fill="#0f172a" ${HOME_INK}/>
+    <line x1="48" y1="146" x2="77" y2="146" stroke="#fff" stroke-width="2.4" opacity="0.7" stroke-linecap="round"/>
+    <line x1="83" y1="146" x2="113" y2="146" stroke="#fff" stroke-width="2.4" opacity="0.7" stroke-linecap="round"/>
+    <!-- 制服上身 -->
+    <rect x="44" y="56" width="72" height="54" rx="8" fill="url(#guardSuit${uid})" ${HOME_INK}/>
+    <path d="M68,56 L80,74 L92,56 L86,56 L80,64 L74,56 Z" fill="#dbeafe"/>
+    <polygon points="80,62 76,72 80,92 84,72" fill="#172554" ${HOME_INK}/>
+    <rect x="44" y="56" width="18" height="9" rx="3" fill="#facc15" ${HOME_INK}/>
+    <rect x="98" y="56" width="18" height="9" rx="3" fill="#facc15" ${HOME_INK}/>
+    <path d="M48,60.5 h10 M102,60.5 h10" stroke="#92400e" stroke-width="2.4"/>
+    <!-- 警徽 -->
+    <path d="M56,74 L66,70 L76,74 L74,88 Q66,94 58,88 Z" fill="#facc15" ${HOME_INK}/>
+    <polygon points="66,75 67.8,79.4 72.4,79.6 68.8,82.4 70,86.8 66,84.2 62,86.8 63.2,82.4 59.6,79.6 64.2,79.4" fill="#fff7cc" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round"/>
+    <rect x="90" y="72" width="18" height="13" rx="3" fill="#172554" ${HOME_INK}/>
+    <path d="M93,76 h12 M93,80.5 h8" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="44" y="100" width="72" height="11" fill="#0f172a" ${HOME_INK}/>
+    <rect x="72" y="101.5" width="16" height="8" rx="2" fill="#facc15" ${HOME_INK}/>
+    <rect x="50" y="112" width="12" height="13" rx="3" fill="#334155" ${HOME_INK}/>
+    <!-- 對講機 -->
+    <rect x="98" y="110" width="14" height="18" rx="3" fill="#111827" ${HOME_INK}/>
+    <line x1="108" y1="110" x2="112" y2="98" stroke="#111827" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="105" cy="117" r="3" fill="#f43f5e"/>
+    <path d="M101,123 h8" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 左手敬禮 -->
+    <path d="M46,62 Q30,54 30,36 L43,34 Q44,48 54,54 Z" fill="#1e40af" ${HOME_INK}/>
+    <path d="M30,36 L52,30 L54,38 L34,44 Z" fill="#f1c49a" ${HOME_INK}/>
+    <!-- 右手手電筒＋光束 -->
+    <polygon points="126,88 158,72 158,112 126,100" fill="url(#guardBeam${uid})"/>
+    <path d="M114,62 Q128,74 124,92 L110,88 Q112,76 106,68 Z" fill="#1e40af" ${HOME_INK}/>
+    <circle cx="118" cy="92" r="8.5" fill="#f1c49a" ${HOME_INK}/>
+    <g transform="rotate(18 126 92)">
+      <rect x="118" y="84" width="18" height="15" rx="4" fill="#334155" ${HOME_INK}/>
+      <rect x="134" y="82" width="8" height="19" rx="3" fill="#facc15" ${HOME_INK}/>
+      <circle cx="138" cy="91.5" r="4.6" fill="#fef9c3"/>
+    </g>
+    <!-- 頭＋警帽 -->
+    <rect x="44" y="34" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="105" y="34" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
+    <rect x="54" y="20" width="52" height="40" rx="10" fill="#f1c49a" ${HOME_INK}/>
+    <path d="M50,26 Q54,4 80,4 Q106,4 110,26 Z" fill="#1e3a8a" ${HOME_INK}/>
+    <path d="M48,26 Q80,16 112,26 L114,34 Q80,25 46,34 Z" fill="#172554" ${HOME_INK}/>
+    <path d="M56,30 Q80,21 104,30" fill="none" stroke="#facc15" stroke-width="3.4"/>
+    <path d="M72,8 L80,4 L88,8 L86,17 Q80,20 74,17 Z" fill="#facc15" ${HOME_INK}/>
+    <polygon points="80,7.5 81.4,11 85,11.2 82.2,13.4 83,16.8 80,14.8 77,16.8 77.8,13.4 75,11.2 78.6,11" fill="#fff7cc"/>
+    <path d="M64,42 L73,41 M87,41 L96,42" stroke="#18181b" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="69" cy="47" r="4.2" fill="#1b2230"/><circle cx="67.5" cy="45.5" r="1.4" fill="#fff"/>
+    <circle cx="91" cy="47" r="4.2" fill="#1b2230"/><circle cx="89.5" cy="45.5" r="1.4" fill="#fff"/>
+    <path d="M73,55 Q80,58.5 87,54.5" fill="none" stroke="#9a5d42" stroke-width="3" stroke-linecap="round"/>
+    ${homeSpark(18, 96, 7, '#93c5fd')}${homeSpark(142, 34, 8, '#fde047', 'hs2')}
+    </svg>`;
+  }
+
+  let playerCarouselIndex = 0; // 記住選中的人物（回首頁不跳回第一位）
+  function buildPlayerCarousel(entries) {
+    const N = entries.length;
+    let cur = ((playerCarouselIndex % N) + N) % N;
+    const wrapOffset = d => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2);
+    const $wrap = el('div', {
+      class: 'player-carousel-wrap', role: 'group',
+      'aria-label': '選擇玩家，左右滑動或點兩邊的人物切換，點中間的人物進入'
+    });
+    const $live = el('div', { class: 'carousel-live', 'aria-live': 'polite' });
+    let suppressClickUntil = 0;
+
+    const slides = entries.map((en, i) => {
+      const $slide = el('div', {
+        class: `player-slide ${en.cls}`, 'data-player': en.id, 'data-index': i,
+        tabindex: '-1', role: 'button', 'aria-label': en.aria
+      });
+      $slide.innerHTML = `
+        <div class="player-slide-stage" aria-hidden="true">
+          <div class="player-spotlight"></div>
+          <div class="player-spot-floor"></div>
+          <div class="player-slide-art">${en.art}</div>
+        </div>
+        <div class="player-slide-label" aria-hidden="true">
+          <div class="player-slide-name" style="border-color:${en.accent}">${en.name}</div>
+          ${en.badge ? `<div class="player-slide-badge">${en.badge}</div>` : ''}
+          <div class="player-slide-enter">👆 點我進入！</div>
+        </div>`;
+      $slide.addEventListener('click', () => {
+        if (Date.now() < suppressClickUntil) return;
+        const off = wrapOffset(i - cur);
+        if (off === 0) en.onEnter();
+        else if (off === -1 || off === 1) go(cur + off);
+      });
+      $slide.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $slide.click(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      });
+      return $slide;
+    });
+
+    const dots = entries.map((en, i) => el('button', {
+      type: 'button', class: 'carousel-dot', 'aria-label': `選${en.speakName}`,
+      onclick: () => go(i)
+    }));
+    const $prev = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-prev',
+      'aria-label': '上一位', onclick: () => go(cur - 1)
+    }, '◀');
+    const $next = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-next',
+      'aria-label': '下一位', onclick: () => go(cur + 1)
+    }, '▶');
+
+    function render() {
+      slides.forEach(($slide, i) => {
+        const off = wrapOffset(i - cur);
+        const abs = Math.abs(off);
+        const scale = abs === 0 ? 1 : (abs === 1 ? 0.48 : 0.36);
+        $slide.style.transform =
+          `translateX(calc(-50% + ${off * 78}% + var(--drag, 0px))) scale(${scale})`;
+        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.38' : '0');
+        $slide.style.zIndex = String(10 - abs);
+        $slide.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+        $slide.classList.toggle('is-center', off === 0);
+        $slide.setAttribute('tabindex', off === 0 ? '0' : '-1');
+        if (abs > 1) $slide.setAttribute('aria-hidden', 'true');
+        else $slide.removeAttribute('aria-hidden');
+      });
+      dots.forEach(($d, i) => $d.classList.toggle('on', i === cur));
+      $live.textContent = entries[cur].name;
+    }
+
+    function go(idx) {
+      const next = ((idx % N) + N) % N;
+      if (next === cur) { render(); return; }
+      cur = next;
+      playerCarouselIndex = cur;
+      render();
+      // 切換就唸名字，Ollie 自己選也聽得懂
+      try {
+        const en = entries[cur];
+        if (en.speakLang === 'en') speakEn(en.speakName); else speak(en.speakName);
+      } catch (_) { /* 唸不出來不報錯 */ }
+    }
+
+    let dragId = null, dragX = 0, dragY = 0, dragDX = 0, dragging = false;
+    $wrap.addEventListener('pointerdown', e => {
+      if (e.target.closest('.carousel-arrow, .carousel-dot')) return;
+      dragId = e.pointerId; dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragging = false;
+    });
+    $wrap.addEventListener('pointermove', e => {
+      if (dragId === null || e.pointerId !== dragId) return;
+      const dx = e.clientX - dragX, dy = e.clientY - dragY;
+      if (!dragging) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
+        dragging = true;
+        $wrap.classList.add('dragging');
+        try { $wrap.setPointerCapture(dragId); } catch (_) { /* 不支援就忽略 */ }
+      }
+      dragDX = dx;
+      $wrap.style.setProperty('--drag', `${dx}px`);
+    });
+    const endDrag = e => {
+      if (dragId === null || (e.pointerId !== undefined && e.pointerId !== dragId)) return;
+      const wasDragging = dragging, dx = dragDX;
+      dragId = null; dragging = false; dragDX = 0;
+      $wrap.classList.remove('dragging');
+      $wrap.style.setProperty('--drag', '0px');
+      if (wasDragging) {
+        suppressClickUntil = Date.now() + 350;
+        if (dx <= -48) go(cur + 1);
+        else if (dx >= 48) go(cur - 1);
+        else render();
+      }
+    };
+    $wrap.addEventListener('pointerup', endDrag);
+    $wrap.addEventListener('pointercancel', endDrag);
+
+    $wrap.append(...slides, $prev, $next,
+      el('div', { class: 'carousel-dots' }, dots), $live);
+    render();
+    return $wrap;
+  }
+
   function showHome() {
     state.level = null;
     if (window.Rewards && Rewards.syncAdminConfig) Rewards.syncAdminConfig();
@@ -1481,9 +1899,9 @@
       el('div', { class: 'home-stage-stars' }),
       ...embers,
       el('div', { class: 'home-squad' },
-        el('div', { class: 'home-hero-ico h1', html: OLLIE_HERO_SVG }),
-        el('div', { class: 'home-hero-ico h2', html: SHAN_HERO_SVG }),
-        el('div', { class: 'home-hero-ico h3', html: VIC_HERO_SVG })
+        el('div', { class: 'home-hero-ico h1', html: ollieHomeSvg('Banner') }),
+        el('div', { class: 'home-hero-ico h2', html: shanHomeSvg('Banner') }),
+        el('div', { class: 'home-hero-ico h3', html: vicHomeSvg('Banner') })
       ),
       el('div', { class: 'home-center-banner' },
         el('div', { class: 'home-vs-icon' }, '⚔️'),
@@ -1495,21 +1913,28 @@
       )
     );
 
+    const $playerCarousel = buildPlayerCarousel([
+      { id: 'ollie', cls: 'c-pink', name: "I'm Ollie", speakName: 'Ollie', speakLang: 'en', accent: '#f472b6',
+        aria: "I'm Ollie，點我進入", art: ollieHomeSvg('Card'),
+        onEnter: () => { state.testMode = false; showLevel('k'); } },
+      { id: 'shan', cls: 'c-orange', name: "I'm 珊珊", speakName: '珊珊', accent: '#fb923c',
+        aria: "I'm 珊珊，點我進入", art: shanHomeSvg('Card'),
+        onEnter: () => { state.testMode = false; showLevel('g12'); } },
+      { id: 'vic', cls: 'c-blue', name: "I'm Vic", speakName: 'Vic', speakLang: 'en', accent: '#38bdf8',
+        aria: "I'm Vic，點我進入", art: vicHomeSvg('Card'),
+        onEnter: () => { state.testMode = false; showLevel('g3'); } },
+      { id: 'test54088', cls: 'c-green', name: '54088', speakName: '五四零八八', accent: '#34d399',
+        aria: '54088 測試模式，點我進入', art: richHomeSvg('Card'),
+        badge: APP_VERSION ? `版本 ${APP_VERSION}` : '',
+        onEnter: () => { state.testMode = true; showLevel('g3'); } },
+      { id: 'admin', cls: 'c-purple', name: "I'm administrator", speakName: 'administrator', speakLang: 'en', accent: '#a78bfa',
+        aria: "I'm administrator，點我進入管理員登入", art: guardHomeSvg('Card'),
+        onEnter: promptAdminLogin }
+    ]);
+
     setScreen([
       $heroStage,
-      el('div', { class: 'menu-grid' },
-        el('button', { class: 'big-card c-pink', onclick: () => { state.testMode = false; showLevel('k'); } },
-          el('span', { class: 'emoji home-card-avatar', html: OLLIE_HERO_SVG }), "I'm Ollie"),
-        el('button', { class: 'big-card c-orange', onclick: () => { state.testMode = false; showLevel('g12'); } },
-          el('span', { class: 'emoji home-card-avatar', html: SHAN_HERO_SVG }), "I'm 珊珊"),
-        el('button', { class: 'big-card c-blue', onclick: () => { state.testMode = false; showLevel('g3'); } },
-          el('span', { class: 'emoji home-card-avatar', html: VIC_HERO_SVG }), "I'm Vic"),
-        el('button', { class: 'big-card c-green', onclick: () => { state.testMode = true; showLevel('g3'); } },
-          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="48" width="44" height="28" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><polygon points="34,48 40,62 46,48" fill="#ffffff"/><polygon points="40,51 37,62 40,68 43,62" fill="#ef4444"/><rect x="14" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="58" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="20" y="13" width="40" height="36" rx="14" fill="#f1c49a" stroke="#0f172a" stroke-width="3"/><path d="M18,26 Q18,8 41,7 Q62,7 62,25 Q54,14 40,16 Q28,15 18,26 Z" fill="#18181b" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/><path d="M22,27 L38,27 L36,36 Q29,39 23,35 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><path d="M42,27 L58,27 L57,35 Q51,39 44,36 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><line x1="37" y1="29" x2="43" y2="29" stroke="#0f172a" stroke-width="3"/><line x1="25" y1="29" x2="31" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="29" x2="52" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><path d="M33,42 Q40,46 49,40.5" fill="none" stroke="#9a5d42" stroke-width="2.6" stroke-linecap="round"/><polygon points="62,10 64,15 69,17 64,19 62,24 60,19 55,17 60,15" fill="#fde047" stroke="#0f172a" stroke-width="1"/><ellipse class="hero-aura hero-ring" cx="40" cy="40" rx="37" ry="37" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="5 6" opacity="0.85"/><path d="M24,48 L34,48 L31,66 L22,58 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><path d="M56,48 L46,48 L49,66 L58,58 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><polygon points="52,60 60,60 56,66" fill="#fde047" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/><rect x="36" y="58" width="8" height="2.6" rx="1.2" fill="#fde047" stroke="#0f172a" stroke-width="1"/><circle cx="40" cy="71" r="2" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/><polygon class="hero-spark hs1" points="10,9 11.4,12.6 15,14 11.4,15.4 10,19 8.6,15.4 5,14 8.6,12.6" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="70,39.5 71.26,42.74 74.5,44 71.26,45.26 70,48.5 68.74,45.26 65.5,44 68.74,42.74" fill="#7dd3fc" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/></svg>` }), '54088',
-          APP_VERSION ? el('span', { class: 'play-badge', style: 'background:rgba(15,23,42,0.85);color:#fde047;border-color:#fde047' }, `版本 ${APP_VERSION}`) : null),
-        el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
-          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldFinger" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><polygon points="22,8 24.5,14.5 31,17 24.5,19.5 22,26 19.5,19.5 13,17 19.5,14.5" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/><polygon points="60,16 62,21 67,23 62,25 60,30 58,25 53,23 58,21" fill="#fde047" stroke="#78350f" stroke-width="1.2"/><path d="M33,40 L33,15 Q33,9 39,9 Q45,9 45,15 L45,35 L49,35 Q54,35 54,40 L54,38 Q59,38 59,43 L59,41 Q64,41 64,47 L64,56 Q64,71 46,72 Q29,72 25,58 L19,46 Q17,41 22,39 Q27,37 30,43 Z" fill="url(#goldFinger)" stroke="#451a03" stroke-width="3.2" stroke-linejoin="round"/><path d="M37,16 L37,33" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round"/><path d="M45,38 L45,50 M54,41 L54,51 M59,44 L59,52" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/><circle class="hero-aura hero-ring" cx="40" cy="40" r="36" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="5 6" opacity="0.8"/><rect x="24" y="64" width="34" height="10" rx="4" fill="#7c3aed" stroke="#451a03" stroke-width="2.8"/><circle cx="41" cy="69" r="3" fill="#fde047" stroke="#451a03" stroke-width="1.6"/><polygon points="39,50 43,50 41,55" fill="#38bdf8" stroke="#451a03" stroke-width="1.4" stroke-linejoin="round"/><polygon class="hero-spark hs1" points="68,47 69.4,50.6 73,52 69.4,53.4 68,57 66.6,53.4 63,52 66.6,50.6" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="12,53.5 13.26,56.74 16.5,58 13.26,59.26 12,62.5 10.74,59.26 7.5,58 10.74,56.74" fill="#f9a8d4" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/></svg>` }), "I'm administrator")
-      )
+      $playerCarousel
     ], { showHome: false, screen: 'home' });
   }
 
