@@ -1851,7 +1851,7 @@
       const t = tiers[m.tier] || { hp: 10, atk: 1, stars: '⭐', zh: '初級', color: '#00b06f' };
       const sk = window.getMonsterSkill ? window.getMonsterSkill(m) : null;
       const isEquipped = getPartnerId(player) === m.id;
-      const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
+      const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+m.id;
       const numStr = `#${String(m.no || 0).padStart(3, '0')}`;
       const $partnerBtn = sk ? el('button', {
         class: 'action-btn ' + (isEquipped ? 'c-orange' : 'c-blue'),
@@ -1915,7 +1915,7 @@
         ? el('div', { class: 'dex-partner-bar', style: `border-color:${activeP.skill.color}` },
             el('img', {
               class: 'dex-partner-img',
-              src: window.getMonsterImgSrc ? window.getMonsterImgSrc(activeP.monster) : `img/monsters/${activeP.monster.id}.svg?v=24`,
+              src: window.getMonsterImgSrc ? window.getMonsterImgSrc(activeP.monster) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+activeP.monster.id,
               alt: activeP.monster.zh
             }),
             el('div', { class: 'dex-partner-info' },
@@ -1991,7 +1991,7 @@
           const t = tiers[m.tier] || { color: '#00b06f', stars: '⭐' };
           const sk = window.getMonsterSkill ? window.getMonsterSkill(m) : null;
           const isPartner = curPartnerId === m.id;
-          const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : `img/monsters/${m.id}.svg?v=24`;
+          const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+m.id;
           return el('button', {
             class: 'dex-card unlocked' + (isPartner ? ' is-partner' : ''),
             style: `border-color:${isPartner ? '#f59e0b' : t.color}`,

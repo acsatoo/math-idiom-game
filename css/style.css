@@ -6236,3 +6236,11 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .bank-3d{width:100%;height:100%;object-fit:cover;display:block}
 .mole-3d{width:100%;height:100%;object-fit:contain;display:block}
 .shin-3d{width:100%;height:100%;object-fit:contain;display:block}
+
+/* v238 SVG全面3D化第二批：保底全換3D圖＋功能幾何3D質感（判定不變） */
+.gp-wheel-3d{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.home-hero-3d{height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.pizza-svg,.clock-svg,.logic-clock,.logic-moon{filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.tangram-piece svg,.tangram-svg{filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.color-target-swatch svg{filter:drop-shadow(0 7px 8px rgba(0,0,0,.5)) saturate(1.08)}
+.geom-piece-anim,.logic-glyph svg{filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}

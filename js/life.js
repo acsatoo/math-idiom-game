@@ -225,8 +225,10 @@
     const $clockSvg = svgEl('svg', {
       class: 'clock-svg', viewBox: `0 0 ${SIZE} ${SIZE}`
     },
-      svgEl('circle', { cx: CX, cy: CY, r: R + 8, fill: '#ffe066', stroke: '#1b2230', 'stroke-width': 6 }),
-      svgEl('circle', { cx: CX, cy: CY, r: R, fill: '#ffffff', stroke: '#1b2230', 'stroke-width': 4 }),
+      svgEl('defs', {}, svgEl('radialGradient', { id: 'clockFace3d', cx: '38%', cy: '30%', r: '85%' }, svgEl('stop', { offset: '0', 'stop-color': '#ffffff' }), svgEl('stop', { offset: '0.65', 'stop-color': '#fef9c3' }), svgEl('stop', { offset: '1', 'stop-color': '#fde68a' })), svgEl('linearGradient', { id: 'clockRim3d', x1: '0', y1: '0', x2: '1', y2: '1' }, svgEl('stop', { offset: '0', 'stop-color': '#fef08a' }), svgEl('stop', { offset: '0.5', 'stop-color': '#f59e0b' }), svgEl('stop', { offset: '1', 'stop-color': '#b45309' }))),
+      svgEl('ellipse', { cx: CX, cy: CY + 10, rx: R + 6, ry: R, fill: 'rgba(0,0,0,0.35)' }),
+      svgEl('circle', { cx: CX, cy: CY, r: R + 8, fill: 'url(#clockRim3d)', stroke: '#1b2230', 'stroke-width': 6 }),
+      svgEl('circle', { cx: CX, cy: CY, r: R, fill: 'url(#clockFace3d)', stroke: '#1b2230', 'stroke-width': 4 }), svgEl('ellipse', { cx: CX - 42, cy: CY - 58, rx: 52, ry: 30, fill: 'rgba(255,255,255,0.5)', transform: `rotate(-24 ${CX - 42} ${CY - 58})` }),
       ...ticks,
       ...nums,
       $ansHourHand, $ansMinHand,

@@ -864,67 +864,7 @@
 
   /* ---------- 5. 青蛙過河（Ollie 專屬：純語音播 2 次，跳上大注音荷葉） ---------- */
   function startFrogRiver() {
-    const FROG_SVG = `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
-      <!-- 折疊後腿與蹼 -->
-      <ellipse cx="26" cy="78" rx="18" ry="13" fill="#22c55e" stroke="#14532d" stroke-width="3.5" transform="rotate(-18 26 78)"/>
-      <ellipse cx="94" cy="78" rx="18" ry="13" fill="#22c55e" stroke="#14532d" stroke-width="3.5" transform="rotate(18 94 78)"/>
-      <path d="M10 92 Q18 82 28 88 Q22 97 10 92 Z" fill="#16a34a" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M110 92 Q102 82 92 88 Q98 97 110 92 Z" fill="#16a34a" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
-      <!-- 圓滾滾身體 -->
-      <ellipse cx="60" cy="66" rx="34" ry="27" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
-      <!-- 奶油色肚肚 -->
-      <ellipse cx="60" cy="72" rx="22" ry="16" fill="#fef9c3"/>
-      <!-- 前腳與可愛小趾 -->
-      <path d="M36 74 Q32 88 38 94 M42 88 L46 95 M34 89 L29 94" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M84 74 Q88 88 82 94 M78 88 L74 95 M86 89 L91 94" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- 寬圓青蛙頭 -->
-      <ellipse cx="60" cy="46" rx="33" ry="22" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
-      <!-- 兩顆凸起的大眼睛 -->
-      <circle cx="38" cy="26" r="15" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
-      <circle cx="82" cy="26" r="15" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
-      <circle cx="38" cy="26" r="10.5" fill="#ffffff" stroke="#14532d" stroke-width="2.5"/>
-      <circle cx="82" cy="26" r="10.5" fill="#ffffff" stroke="#14532d" stroke-width="2.5"/>
-      <circle cx="39" cy="26" r="6" fill="#1b2230"/>
-      <circle cx="81" cy="26" r="6" fill="#1b2230"/>
-      <circle cx="36.5" cy="23.5" r="2.6" fill="#ffffff"/>
-      <circle cx="78.5" cy="23.5" r="2.6" fill="#ffffff"/>
-      <!-- 粉紅腮紅與大微笑 -->
-      <ellipse cx="32" cy="50" rx="6.5" ry="4" fill="#fb7185" opacity="0.65"/>
-      <ellipse cx="88" cy="50" rx="6.5" ry="4" fill="#fb7185" opacity="0.65"/>
-      <circle cx="53" cy="43" r="1.8" fill="#14532d"/>
-      <circle cx="67" cy="43" r="1.8" fill="#14532d"/>
-      <path d="M40 52 Q60 64 80 52" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
-    </svg>`;
-
-    const LILY_PAD_SVG = (withFlower) => `<svg viewBox="0 0 160 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- 水波紋 -->
-      <ellipse cx="80" cy="60" rx="76" ry="44" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
-      <!-- 帶經典 V 型缺口的真實圓形荷葉 -->
-      <path d="M80 54 L148 38 A72 44 0 1 1 132 22 Z" fill="#22c55e" stroke="#14532d" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M80 54 L142 40 A64 38 0 1 1 127 26 Z" fill="#4ade80" opacity="0.65"/>
-      <!-- 放射狀葉脈 -->
-      <g stroke="#15803d" stroke-width="2.2" stroke-linecap="round" opacity="0.55">
-        <line x1="80" y1="54" x2="22" y2="48"/>
-        <line x1="80" y1="54" x2="36" y2="24"/>
-        <line x1="80" y1="54" x2="78" y2="14"/>
-        <line x1="80" y1="54" x2="38" y2="82"/>
-        <line x1="80" y1="54" x2="80" y2="94"/>
-        <line x1="80" y1="54" x2="126" y2="80"/>
-      </g>
-      <!-- 水珠反光 -->
-      <circle cx="42" cy="36" r="4" fill="#dcfce7" opacity="0.8"/>
-      <circle cx="52" cy="28" r="2.5" fill="#ffffff" opacity="0.85"/>
-      ${withFlower ? `
-      <!-- 小粉紅荷花苞 -->
-      <g transform="translate(116,14)">
-        <ellipse cx="0" cy="10" rx="10" ry="6" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-        <ellipse cx="-6" cy="8" rx="6" ry="9" fill="#f9a8d4" stroke="#831843" stroke-width="2" transform="rotate(-24 -6 8)"/>
-        <ellipse cx="6" cy="8" rx="6" ry="9" fill="#f9a8d4" stroke="#831843" stroke-width="2" transform="rotate(24 6 8)"/>
-        <ellipse cx="0" cy="6" rx="6" ry="10" fill="#fbcfe8" stroke="#831843" stroke-width="2"/>
-        <circle cx="0" cy="8" r="3" fill="#fde047"/>
-      </g>` : ''}
-    </svg>`;
-
+    /* v238 青蛙/荷葉保底 SVG 已移除（3D 圖 frog-data） */
     const CROC_SVG = window.svg3dImg('croc','croc-3d');
 
     const level = App.state.level;

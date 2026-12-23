@@ -4883,7 +4883,7 @@
     const topColors = ['#dc2626', '#16a34a', '#7c2d12', '#facc15'];
     let parts = '';
     // 盤子
-    parts += `<circle cx="${cx}" cy="${cy}" r="106" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>`;
+    parts += `<defs><radialGradient id="pizzaCheese" cx="0.38" cy="0.32" r="0.85"><stop offset="0" stop-color="#fde68a"/><stop offset="0.55" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></radialGradient><radialGradient id="pizzaPlate" cx="0.38" cy="0.3" r="0.9"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy+8}" rx="104" ry="100" fill="rgba(0,0,0,0.35)"/><circle cx="${cx}" cy="${cy}" r="106" fill="url(#pizzaPlate)" stroke="#94a3b8" stroke-width="3"/>`;
     for (let i = 0; i < denom; i++) {
       const a0 = -Math.PI / 2 + (i / denom) * Math.PI * 2;
       const a1 = -Math.PI / 2 + ((i + 1) / denom) * Math.PI * 2;
@@ -4899,11 +4899,11 @@
         ? ''
         : `M ${cx + ox} ${cy + oy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
       if (denom === 1) {
-        parts += `<circle class="pizza-slice" data-i="0" cx="${cx}" cy="${cy}" r="${R}" fill="#fbbf24" stroke="#b45309" stroke-width="10"/>`;
+        parts += `<circle class="pizza-slice" data-i="0" cx="${cx}" cy="${cy}" r="${R}" fill="url(#pizzaCheese)" stroke="#b45309" stroke-width="10"/>`;
       } else if (isRemoved) {
         parts += `<path class="pizza-slice is-removed" data-i="${i}" d="${d}" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4"/>`;
       } else {
-        parts += `<path class="pizza-slice${isSel ? ' is-sel' : ''}" data-i="${i}" d="${d}" fill="${isSel ? '#f59e0b' : '#fbbf24'}" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>`;
+        parts += `<path class="pizza-slice${isSel ? ' is-sel' : ''}" data-i="${i}" d="${d}" fill="${isSel ? '#f59e0b' : 'url(#pizzaCheese)'}" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>`;
         // 餅皮弧
         parts += `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="9" pointer-events="none"/>`;
       }
@@ -4914,7 +4914,7 @@
           const rr = R * (0.3 + rng() * 0.55);
           const tx = cx + ox + Math.cos(ang) * rr, ty = cy + oy + Math.sin(ang) * rr;
           const col = topColors[Math.floor(rng() * topColors.length)];
-          toppings.push(`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${col === '#dc2626' ? 7 : 4.5}" fill="${col}" opacity="0.9" pointer-events="none"/>`);
+          toppings.push(`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${col === '#dc2626' ? 7 : 4.5}" fill="${col}" opacity="0.95" stroke="rgba(0,0,0,0.25)" stroke-width="1" pointer-events="none"/><circle cx="${(tx-1.5).toFixed(1)}" cy="${(ty-1.5).toFixed(1)}" r="1.6" fill="rgba(255,255,255,0.55)" pointer-events="none"/>`);
         }
       }
     }

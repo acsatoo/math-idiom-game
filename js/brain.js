@@ -210,7 +210,7 @@
     const rects = norm.map(([r, c]) => {
       const x = ox + c * cell;
       const y = oy + r * cell;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="${color}" stroke="${strokeColor}" stroke-width="2.2"/>` +
+      return `<rect x="${(x+1.6).toFixed(1)}" y="${(y+2.2).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="rgba(0,0,0,0.35)"/>` + `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="3.5" fill="${color}" stroke="${strokeColor}" stroke-width="2.2"/>` +
         `<rect x="${(x + 2.5).toFixed(1)}" y="${(y + 2.5).toFixed(1)}" width="${Math.max(2, cell - 5).toFixed(1)}" height="${Math.max(2, cell * 0.24).toFixed(1)}" rx="1.5" fill="rgba(255,255,255,0.42)"/>`;
     }).join('');
     return `<svg viewBox="0 0 ${sizePx} ${sizePx}" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
@@ -1364,7 +1364,7 @@
       ticks += `<line x1="${(50 + r1 * Math.sin(a)).toFixed(1)}" y1="${(50 - r1 * Math.cos(a)).toFixed(1)}" x2="${(50 + 43 * Math.sin(a)).toFixed(1)}" y2="${(50 - 43 * Math.cos(a)).toFixed(1)}" stroke="#111827" stroke-width="${big ? 3.5 : 2}" stroke-linecap="round"/>`;
     }
     return `<svg class="logic-clock" viewBox="0 0 100 100" role="img" aria-label="${hour} 點">`
-      + `<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#111827" stroke-width="5"/>`
+      + `<defs><radialGradient id="logicClockFace" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#fef9c3"/><stop offset="1" stop-color="#fde68a"/></radialGradient></defs><circle cx="50" cy="53" r="46" fill="rgba(0,0,0,0.35)"/><circle cx="50" cy="50" r="46" fill="url(#logicClockFace)" stroke="#111827" stroke-width="5"/><ellipse cx="34" cy="28" rx="18" ry="10" fill="rgba(255,255,255,0.55)" transform="rotate(-24 34 28)"/>`
       + ticks
       + `<text x="50" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">12</text>`
       + `<text x="79" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">3</text>`
@@ -1392,7 +1392,7 @@
     ];
     return `<svg class="logic-moon" viewBox="0 0 100 100" role="img" aria-label="月亮">`
       + `<defs><clipPath id="logicMoon${uid}"><circle cx="50" cy="50" r="44"/></clipPath></defs>`
-      + `<circle cx="50" cy="50" r="44" fill="${lit}"/>`
+      + `<defs><radialGradient id="logicMoonLit${uid}" cx="0.38" cy="0.32" r="0.85"><stop offset="0" stop-color="#fef9c3"/><stop offset="0.6" stop-color="#facc15"/><stop offset="1" stop-color="#d97706"/></radialGradient></defs><circle cx="50" cy="53" r="44" fill="rgba(0,0,0,0.35)"/><circle cx="50" cy="50" r="44" fill="url(#logicMoonLit${uid})"/>`
       + `<g clip-path="url(#logicMoon${uid})">${overlays[phase]}</g>`
       + `<circle cx="50" cy="50" r="44" fill="none" stroke="#111827" stroke-width="5"/>`
       + `</svg>`;
@@ -2559,7 +2559,7 @@
     function pieceSvg(piece) {
       const pts = tangramPolygon(piece.type, 0, 0, piece.rot, piece.flip)
         .map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ');
-      return `<svg viewBox="-1.65 -1.65 3.3 3.3" aria-hidden="true"><polygon points="${pts}" fill="${TANGRAM_PIECES[piece.type].color}" stroke="#1b2230" stroke-width="0.09" stroke-linejoin="round"></polygon></svg>`;
+      const ptsSh = tangramPolygon(piece.type, 0.07, 0.09, piece.rot, piece.flip).map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' '); return `<svg viewBox="-1.65 -1.65 3.3 3.3" aria-hidden="true"><polygon points="${ptsSh}" fill="rgba(0,0,0,0.4)" stroke-linejoin="round"></polygon><polygon points="${pts}" fill="${TANGRAM_PIECES[piece.type].color}" stroke="#1b2230" stroke-width="0.09" stroke-linejoin="round"></polygon><polygon points="${pts}" fill="url(#tangramGloss)" opacity="0.35"></polygon><defs><linearGradient id="tangramGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient></defs></svg>`;
     }
     function renderTray() {
       $tray.innerHTML = '';
