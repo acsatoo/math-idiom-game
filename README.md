@@ -4,7 +4,7 @@
 
 - **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=239
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=239`
+- **目前版本**：`?v=241`
 
 ## 👥 玩家與角色入口
 
@@ -81,5 +81,7 @@
 | 38 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
 | 39 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
 
+- v241：算式海賊王改現代 3D 風（3D 海賊船甲板背景、7 位草帽夥伴 sprites、TNT／飛刀／石頭掉落物與寶藏箱，svg3d chunk 018–021 lazy 載入、舊 canvas 保底，玩法判定不變）。
+- v240：金幣圖顯示修正（快取 placeholder 在 chunk 載入後才進 DOM，loader 加 MutationObserver 自動換圖，coinIcon 每次即時取圖）；深溝打蟲隧道改現代 3D 風（3D 隧道場景、蜘蛛／蠍子／蜈蚣／守衛 sprites、透視車道、深藍玻璃算式牌、立體石頭按鈕）。
 - v239：緊急修正點人物進不了選島——v238 刪舊 SVG 島圖時誤刪共用輪播框架 buildCarousel，showLevel 拋 ReferenceError；已原樣還原，jsdom 實測點 Ollie 進選島（5 島）正常。
 - v238：SVG 全面 3D 化第二批（保底全換 3D＋幾何 3D 質感）。

@@ -6244,3 +6244,17 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .tangram-piece svg,.tangram-svg{filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
 .color-target-swatch svg{filter:drop-shadow(0 7px 8px rgba(0,0,0,.5)) saturate(1.08)}
 .geom-piece-anim,.logic-glyph svg{filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+
+
+/* v240 金幣圖修正＋深溝隧道 3D 化 */
+.coin-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;vertical-align:-6px}
+.coin-ico.lg{width:36px;height:36px;vertical-align:-10px}
+.coin-3d{filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.trench-stage{max-width:440px;border:1px solid rgba(147,197,253,.45);border-radius:24px;box-shadow:0 20px 42px rgba(0,0,0,.55),0 0 0 4px rgba(30,42,98,.55),inset 0 1px 0 rgba(255,255,255,.18);background:#0b1026}
+.stone-btn{border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 24%,#ffffff 0%,#cbd5e1 34%,#7c8aa5 72%,#475569 100%);box-shadow:0 7px 0 rgba(2,8,30,.85),0 12px 18px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(15,23,42,.28);color:#0f172a}
+.stone-btn.thrown-good{background:radial-gradient(circle at 32% 24%,#ecfdf5 0%,#6ee7b7 42%,#059669 100%);color:#052e16}
+.stone-btn.thrown-bad{background:radial-gradient(circle at 32% 24%,#fff1f2 0%,#fda4af 42%,#e11d48 100%);color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.trench-tip{color:#dbeafe;text-shadow:0 2px 5px rgba(0,0,0,.5)}
+
+/* v241 算式海賊王 3D 化 */
+.pirate-hero-ico{height:38px;width:auto;vertical-align:-12px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}

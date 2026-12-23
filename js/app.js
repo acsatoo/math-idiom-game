@@ -484,9 +484,8 @@
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
   }
 
-  const COIN_SVG = window.svg3dImg('coin','coin-3d');
   function coinIcon(lg = false) {
-    return el('span', { class: 'coin-ico' + (lg ? ' lg' : ''), html: COIN_SVG, 'aria-hidden': 'true' });
+    return el('span', { class: 'coin-ico' + (lg ? ' lg' : ''), html: window.svg3dImg('coin','coin-3d'), 'aria-hidden': 'true' });
   }
 
   /* ---------- ROBLOX 方塊角色 SVG ---------- */

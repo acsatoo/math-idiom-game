@@ -1799,6 +1799,8 @@
       { id: 'chopper', name: '喬巴',   skill: '丟帽子',   icon: '🎩' }
     ];
     const hero = STRAW_HATS[rand(0, STRAW_HATS.length - 1)];
+    // v241 算式海賊王 3D 化：預載海賊船背景／角色／掉落物 sprites（lazy chunk）
+    if (window.svg3dImage) ['pirate-bg', 'pirate-' + hero.id, 'pirate-tnt', 'pirate-knife', 'pirate-rock', 'pirate-treasure'].forEach(k => window.svg3dImage(k));
 
     // 角色位置
     const player = { x: W / 2, y: GROUND_Y - 34, w: 68, h: 56 };
@@ -1818,7 +1820,7 @@
 
     const $targetNum = el('span', { class: 'catch-target-num' }, '10');
     const $targetBar = el('div', { class: 'catch-target-bar' },
-      el('span', { class: 'catch-target-label' }, `${hero.icon} ${hero.name}（${hero.skill}）打答案等於`),
+      el('span', { class: 'catch-target-label', html: `${window.svg3dImg ? window.svg3dImg('pirate-' + hero.id, 'pirate-hero-ico') : hero.icon} ${hero.name}（${hero.skill}）打答案等於` }),
       $targetNum,
       el('span', { class: 'catch-target-label' }, '的算式！')
     );
@@ -1994,7 +1996,18 @@
         ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8);
       }
 
-      // 藍天草地 ROBLOX 場景
+      // v241 3D 海賊船甲板場景（未載入時舊藍天草地保底）
+      const pirateBg = window.svg3dImage && window.svg3dImage('pirate-bg');
+      if (pirateBg) {
+        ctx.drawImage(pirateBg, 0, 0, W, H);
+        const shade = ctx.createLinearGradient(0, 0, 0, H);
+        shade.addColorStop(0, 'rgba(5,8,28,0.18)');
+        shade.addColorStop(0.35, 'rgba(5,8,28,0)');
+        shade.addColorStop(1, 'rgba(5,8,28,0.22)');
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
+        const treasureImg = window.svg3dImage('pirate-treasure');
+        if (treasureImg) ctx.drawImage(treasureImg, W - 104, H - 92, 96, 86);
+      } else {
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, '#38bdf8');
       sky.addColorStop(1, '#bae6fd');
@@ -2009,6 +2022,7 @@
       ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
       ctx.fillStyle = '#15803d';
       ctx.fillRect(0, GROUND_Y, W, 5);
+      }
 
       // 天降危險算式（TNT 炸藥 / 飛刀 / 大石頭）
       const tSec = now / 1000;
@@ -2020,7 +2034,15 @@
 
         const hw = d.w / 2, hh = d.h / 2;
 
-        if (d.kind === 'tnt') {
+        const dropImg = window.svg3dImage && window.svg3dImage('pirate-' + d.kind);
+        if (dropImg) {
+          const dh = d.kind === 'knife' ? 124 : 108;
+          const dw = dh * dropImg.naturalWidth / dropImg.naturalHeight;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 6;
+          ctx.drawImage(dropImg, -dw / 2, -dh / 2 - 16, dw, dh);
+          ctx.restore();
+        } else if (d.kind === 'tnt') {
           // 頂端引信與閃爍火花
           ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(0, -hh); ctx.quadraticCurveTo(6, -hh - 10, 12, -hh - 8); ctx.stroke();
@@ -2365,6 +2387,17 @@
         ctx.translate(-cx, -(cy + 20));
       }
 
+      const heroImg = window.svg3dImage && window.svg3dImage('pirate-' + hero.id);
+      if (heroImg) {
+        const hh = hero.id === 'chopper' ? 92 : 116;
+        const hw2 = hh * heroImg.naturalWidth / heroImg.naturalHeight;
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.beginPath(); ctx.ellipse(cx + 22, cy + 50, 42, 9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+        ctx.drawImage(heroImg, cx + 22 - hw2 / 2, cy + 52 - hh, hw2, hh);
+        ctx.restore();
+      } else {
       const drawSimpleHead = (skin) => {
         roundRect(cx - 15, cy - 17, 30, 23, 6);
         ctx.fillStyle = skin; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1b2230'; ctx.stroke();
@@ -2547,6 +2580,7 @@
         }
       }
 
+      }
       if (now < muzzleUntil) {
         ctx.fillStyle = '#ffe066';
         drawStar(cx + 22, cy - 26, 13);
@@ -3506,17 +3540,19 @@
 
   /* ==================== 🪨 深溝打蟲大戰（縱向深邃隧道・蟲子由上往下・1.5×大蟲） ==================== */
   function startTrenchBug() {
+    if (window.svg3dImage) ['trench-bg', 'trench-spider', 'trench-scorpion', 'trench-centipede', 'trench-hero'].forEach(k => window.svg3dImage(k));
     const level = App.state.level;
     const battle = App.createBattle();
     const monster = battle.monster();
-    const CW = 440, CH = 520;
+    const CW = 440, CH = 600;
     const HERO_X = CW / 2;
-    const HERO_Y = 486;
+    const HERO_Y = 558;
     const WALL_L = 62;
     const WALL_R = CW - 62;
-    const CAVE_Y = 42;
-    const BARRICADE_Y = 442;
+    const CAVE_Y = 54;
+    const BARRICADE_Y = 512;
     const LANES = [132, 220, 308];
+    const laneX = (lane, y) => { const t = Math.max(0, Math.min(1, (y - CAVE_Y) / (BARRICADE_Y - CAVE_Y))); const top = [178, 220, 262][lane], bot = [116, 220, 324][lane]; return top + (bot - top) * t; };
 
     let correct = 0, mistakes = 0, ended = false;
     let bugs = [];
@@ -3646,7 +3682,7 @@
         kind,
         eq: p.text.replace(/\s+/g, ''),
         ans: p.answer,
-        x: LANES[lane],
+        x: laneX(lane, CAVE_Y + 24),
         y: CAVE_Y + 24,
         lane,
         speed: baseBugSpeed() * (0.9 + Math.random() * 0.2),
@@ -3737,6 +3773,30 @@
 
     function drawTrench(now) {
       const flicker = 0.92 + Math.sin(now * 0.0065) * 0.06;
+      const bgImg = window.svg3dImage && window.svg3dImage('trench-bg');
+      if (bgImg) {
+        ctx.drawImage(bgImg, 0, 0, CW, CH);
+        const shade = ctx.createLinearGradient(0, 0, 0, CH);
+        shade.addColorStop(0, 'rgba(5,8,28,0.62)');
+        shade.addColorStop(0.22, 'rgba(5,8,28,0.08)');
+        shade.addColorStop(0.78, 'rgba(5,8,28,0)');
+        shade.addColorStop(1, 'rgba(5,8,28,0.28)');
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, CW, CH);
+        motes.forEach(m => {
+          ctx.fillStyle = 'rgba(253,230,138,0.4)';
+          ctx.beginPath(); ctx.arc(m.x + Math.sin(m.phase) * 8, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        });
+        const heroImg = window.svg3dImage('trench-hero');
+        const throwing = performance.now() < heroThrowUntil;
+        ctx.save();
+        ctx.translate(HERO_X, HERO_Y);
+        ctx.rotate(throwing ? heroAimAngle : Math.sin(now * 0.004) * 0.025);
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.beginPath(); ctx.ellipse(0, 34, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
+        if (heroImg) ctx.drawImage(heroImg, -34, -58 + (throwing ? -5 : 0), 68, 96);
+        ctx.restore();
+        return;
+      }
 
       // 1. 縱向深溝地面（上方漆黑幽深 → 下方火把照亮土路）
       const floorGrad = ctx.createLinearGradient(0, 0, 0, CH);
@@ -3888,7 +3948,20 @@
       ctx.fillStyle = 'rgba(0,0,0,0.38)';
       ctx.beginPath(); ctx.ellipse(0, 12, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
 
-      // 害蟲本體旋轉朝下，並放大 1.5 倍！
+      const sprite = window.svg3dImage && window.svg3dImage('trench-' + b.kind);
+      if (sprite) {
+        const depth = Math.max(0, Math.min(1, (b.y - CAVE_Y) / (BARRICADE_Y - CAVE_Y)));
+        const sc = 0.78 + depth * 0.42;
+        const sizes = { spider: [104, 70], scorpion: [88, 96], centipede: [82, 90] };
+        const [sw, sh] = sizes[b.kind];
+        ctx.save();
+        ctx.rotate(Math.sin(b.phase * 0.55) * 0.055);
+        if (b.rageTimer > 0) { ctx.shadowColor = 'rgba(239,68,68,0.95)'; ctx.shadowBlur = 22; }
+        else { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 6; }
+        ctx.drawImage(sprite, -sw * sc / 2, -sh * sc / 2, sw * sc, sh * sc);
+        ctx.restore();
+      } else {
+      // 舊 canvas 害蟲保底（3D sprite 載入前）
       ctx.save();
       ctx.scale(1.5, 1.5);
       ctx.rotate(-Math.PI / 2);
@@ -3944,17 +4017,18 @@
         ctx.beginPath(); ctx.arc(-16, 2.5, 2.1, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
+      }
 
       // 保持正向水平的數學算式牌（超大超清楚）
       const eqW = Math.max(66, b.eq.length * 12 + 18);
       const eqY = -4;
-      ctx.fillStyle = b.raged ? '#fee2e2' : '#fffdf0';
-      ctx.strokeStyle = b.raged ? '#dc2626' : '#1b2230';
+      ctx.fillStyle = b.raged ? 'rgba(127,29,29,0.96)' : 'rgba(15,23,54,0.94)';
+      ctx.strokeStyle = b.raged ? '#f87171' : (isFront ? '#fde047' : 'rgba(147,197,253,0.9)');
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(-eqW / 2, eqY - 14, eqW, 28, 8);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = b.raged ? '#991b1b' : '#0f172a';
+      ctx.fillStyle = '#ffffff';
       ctx.font = '900 17px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(b.eq, 0, eqY + 0.5);
@@ -4004,6 +4078,7 @@
         if (b.dead) continue;
         b.phase += dt * 11;
         if (!b.incoming) b.y += b.speed * dt;
+        b.x = laneX(b.lane, b.y);
         if (b.rageTimer > 0) b.rageTimer = Math.max(0, b.rageTimer - dt);
         if (!b.incoming && b.y >= BARRICADE_Y - 12) {
           b.dead = true;
@@ -4049,7 +4124,7 @@
         ctx.translate(rx, ry);
         ctx.scale(scale, scale);
         ctx.rotate(u * Math.PI * 4);
-        ctx.fillStyle = rk.right ? '#e2e8f0' : '#94a3b8';
+        const rg = ctx.createRadialGradient(-4, -5, 2, 0, 0, 13); rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.45, rk.right ? '#cbd5e1' : '#94a3b8'); rg.addColorStop(1, '#475569'); ctx.fillStyle = rg;
         ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#0f172a';
