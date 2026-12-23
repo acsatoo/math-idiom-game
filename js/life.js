@@ -572,7 +572,7 @@
       comp.appendChild(svgEl('text',{x:0,y:-20,'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':900},'N'));
       g.appendChild(comp);
       // 小船
-      const boat=svgEl('g',{transform:'translate(38,392)',class:'tw-boat'});
+      const boat=svgEl('g',{transform:'translate(30,452)',class:'tw-boat'});
       boat.appendChild(svgEl('path',{d:'M-16,6 L16,6 L10,15 L-10,15 Z',fill:'#b45309',stroke:'#78350f','stroke-width':1.6,'stroke-linejoin':'round'}));
       boat.appendChild(svgEl('path',{d:'M0,5 L0,-17 L13,5 Z',fill:'#fff7ed',stroke:'#fdba74','stroke-width':1.4,'stroke-linejoin':'round'}));
       boat.appendChild(svgEl('path',{d:'M-2,5 L-2,-12 L-11,5 Z',fill:'#fde68a',stroke:'#f59e0b','stroke-width':1.2,'stroke-linejoin':'round'}));
@@ -582,6 +582,20 @@
     // 擠出層（厚度）＋主體層；主體 path 才是點擊判定
     const extrudeLayer=svgEl('g',{class:'tw-extrude','pointer-events':'none'});
     [9,6,3].forEach(dy=>{ counties.forEach(c=>extrudeLayer.appendChild(svgEl('path',{d:c.d,transform:`translate(0,${dy})`,fill:REGION_SIDE[c.r]||'#334155',stroke:REGION_SIDE[c.r]||'#334155','stroke-width':1.6,'stroke-linejoin':'round',opacity:dy===9?0.55:0.85}))); });
+    let hoveredCounty = null;
+    function restoreCountyOrder(){
+      counties.forEach(c=>{ const p=pathByName.get(c.name); if(p) $mapSvg.appendChild(p); });
+      $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
+    }
+    function liftCounty(p){
+      if(hoveredCounty && hoveredCounty!==p) hoveredCounty.classList.remove('tw-lift');
+      hoveredCounty=p; p.classList.add('tw-lift');
+      $mapSvg.appendChild(p); $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
+    }
+    function unliftCounty(p){
+      p.classList.remove('tw-lift');
+      if(hoveredCounty===p){ hoveredCounty=null; restoreCountyOrder(); }
+    }
     const countyPaths = counties.map(c => {
       const p = svgEl('path', {
         d: c.d, class: 'tw-county',
@@ -590,6 +604,11 @@
         'stroke-width': (c.name === '台北市' || c.name === '基隆市' || c.name === '新竹市' || c.name === '嘉義市') ? 2.2 : 1.7,
         'data-name': c.name
       });
+      p.addEventListener('pointerenter', () => liftCounty(p));
+      p.addEventListener('pointerdown', () => liftCounty(p));
+      p.addEventListener('pointerleave', () => unliftCounty(p));
+      p.addEventListener('pointerup', () => unliftCounty(p));
+      p.addEventListener('pointercancel', () => unliftCounty(p));
       p.addEventListener('click', () => {
         if (locked || ended || mode !== 'tap') return;
         handleAnswer(c.name, p);
@@ -629,15 +648,12 @@
 
     function resetMapClasses() {
       fxLayer.innerHTML='';
+      hoveredCounty=null;
       pathByName.forEach(p => {
-        p.classList.remove('tw-flash', 'tw-right', 'tw-wrong');
+        p.classList.remove('tw-flash', 'tw-right', 'tw-wrong', 'tw-lift');
       });
       // 永遠將所有縣市依原順序排回（確保台北/基隆/新竹市/嘉義市在最上層好點擊）
-      counties.forEach(c => {
-        const p = pathByName.get(c.name);
-        if (p) $mapSvg.appendChild(p);
-      });
-      $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
+      restoreCountyOrder();
     }
 
     function updateHud() {
@@ -804,6 +820,13 @@
         p.setAttribute('stroke-width', '1.7');
         p.setAttribute('stroke-linejoin', 'round');
         p.setAttribute('class', 'tw-ref-county');
+        const liftRef=()=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); };
+        const unliftRef=()=>p.classList.remove('tw-lift');
+        p.addEventListener('pointerenter', liftRef);
+        p.addEventListener('pointerdown', liftRef);
+        p.addEventListener('pointerleave', unliftRef);
+        p.addEventListener('pointerup', unliftRef);
+        p.addEventListener('pointercancel', unliftRef);
         p.addEventListener('click', () => {
           svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
           p.classList.add('active');
