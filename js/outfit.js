@@ -1,4 +1,4 @@
-/* 3D 角色套裝系統（v202）
+/* 3D 角色套裝系統（v202，v203 套裝圖 rembg 去背透明化）
    - 每位玩家 6 套整套造型（同一人換造型，AI 生成 3D 圖，base64 內嵌於 js/suits-data.js（push-files 只支援 UTF-8、二進位推不上去））。
    - 商店只賣套裝，不再賣單品；舊單品（v197-v201）已買者由 Rewards 一次性全額退幣遷移，
      LEGACY_PRICES 保留舊價格表供退幣計算（與後端 google-apps-script.gs 同步）。
@@ -128,7 +128,7 @@
     return imgCache[suit.id];
   }
 
-  /* 3D 套裝圖 HTML：深色底圖片以 CSS 羽化遮罩＋screen 混合融入深色背景（.suit-img）。
+  /* 3D 套裝圖 HTML：透明去背圖直接呈現（.suit-img，v203 起無羽化/screen）。
      opts.lazy=true → loading=lazy（商店非預設套裝）；預設/裝備中 eager。
      opts.suitId 可指定試穿套裝；否則依 outfit.equippedSuit。 */
   function renderAvatar(player, outfit, uid, opts) {

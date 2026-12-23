@@ -5779,19 +5779,10 @@ rt, rt.zy-rt {
   .outfit-shop-modal-box { padding: 14px 12px; border-radius: 18px; }
 }
 
-/* ---------- v202 3D 套裝圖：深色底羽化＋screen 混合融入深色背景 ---------- */
+/* ---------- v203 3D 套裝圖：rembg 去背透明圖，直接呈現（無羽化/screen） ---------- */
 .suit-figure { display: block; width: 100%; height: 100%; }
 .suit-img {
   display: block; width: 100%; height: 100%; object-fit: contain;
-  mix-blend-mode: screen;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-composite: intersect;
   pointer-events: none; user-select: none;
 }
 /* 首頁輪播：3D 圖直式，置中縮放，聚光燈保留，浮動光效 */
