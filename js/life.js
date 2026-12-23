@@ -536,38 +536,58 @@
     const $optsBox = el('div', { class: 'options tw-opts' });
     const $fb = el('div');
 
-    // 建立真實精簡台灣 22 縣市互動 SVG 地圖
+    // ===== 3D 立體浮島台灣（純 SVG：擠出厚度＋漸層浮雕＋海洋場景，點擊仍用真實縣市 path）=====
     const pathByName = new Map();
-    const insetRects = (mapData.insets || []).map(ins =>
-      svgEl('g', null,
-        svgEl('rect', {
-          x: ins.x, y: ins.y, width: ins.w, height: ins.h, rx: 10,
-          fill: 'rgba(255,255,255,0.45)', stroke: '#0369a1',
-          'stroke-width': 2, 'stroke-dasharray': '5,4'
-        }),
-        svgEl('text', {
-          x: ins.x + ins.w / 2, y: ins.y + 15,
-          'text-anchor': 'middle', fill: '#0369a1',
-          'font-size': 11, 'font-weight': 800
-        }, '離島')
-      )
-    );
-
-    const REGION_COLORS = {
-      '北部': '#93c5fd',
-      '中部': '#a7f3d0',
-      '南部': '#fde68a',
-      '東部': '#ddd6fe',
-      '離島': '#fed7aa'
-    };
-
+    const REGION_GRAD = { '北部':'twG-north','中部':'twG-central','南部':'twG-south','東部':'twG-east','離島':'twG-isle' };
+    const REGION_SIDE = { '北部':'#2563eb','中部':'#059669','南部':'#d97706','東部':'#7c3aed','離島':'#ea580c' };
+    function twDefs(prefix){
+      const grads=[['north','#bae6fd','#38bdf8','#0369a1'],['central','#bbf7d0','#4ade80','#15803d'],['south','#fef08a','#fbbf24','#b45309'],['east','#e9d5ff','#c084fc','#7e22ce'],['isle','#fed7aa','#fb923c','#c2410c'],['ocean','#7dd3fc','#0284c7','#0c2d5e'],['gold','#fef9c3','#facc15','#d97706']];
+      return svgEl('defs',null,...grads.map(g=>svgEl('linearGradient',{id:prefix+g[0],x1:'0',y1:'0',x2:'0.35',y2:'1'},
+        svgEl('stop',{offset:'0%','stop-color':g[1]}),svgEl('stop',{offset:'55%','stop-color':g[2]}),svgEl('stop',{offset:'100%','stop-color':g[3]}))),
+        svgEl('radialGradient',{id:prefix+'glow',cx:'50%',cy:'42%',r:'65%'},
+          svgEl('stop',{offset:'0%','stop-color':'#ffffff','stop-opacity':'.55'}),svgEl('stop',{offset:'60%','stop-color':'#ffffff','stop-opacity':'0'})),
+        svgEl('filter',{id:prefix+'soft',x:'-30%',y:'-30%',width:'160%',height:'160%'},
+          svgEl('feDropShadow',{dx:'0',dy:'7','stdDeviation':'6','flood-color':'#082f49','flood-opacity':'.45'})));
+    }
+    function twOcean(prefix){
+      const g=svgEl('g',{class:'tw-ocean','pointer-events':'none'});
+      g.appendChild(svgEl('rect',{x:-14,y:-8,width:388,height:556,rx:22,fill:`url(#${prefix}ocean)`}));
+      g.appendChild(svgEl('rect',{x:-14,y:-8,width:388,height:556,rx:22,fill:`url(#${prefix}glow)`}));
+      // 波紋
+      [[38,70,26],[52,430,34],[318,300,30],[300,486,24],[30,250,20],[330,150,18]].forEach(w=>{
+        g.appendChild(svgEl('ellipse',{cx:w[0],cy:w[1],rx:w[2],ry:w[2]*0.28,fill:'none',stroke:'rgba(255,255,255,.5)','stroke-width':2.4,class:'tw-wave'}));
+        g.appendChild(svgEl('ellipse',{cx:w[0],cy:w[1],rx:w[2]*0.6,ry:w[2]*0.17,fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':2,class:'tw-wave tw-wave2'}));
+      });
+      // 雲朵
+      [[52,42,1],[308,66,.75],[44,500,.9],[322,452,.7]].forEach(c=>{
+        const cl=svgEl('g',{class:'tw-cloud',transform:`translate(${c[0]},${c[1]}) scale(${c[2]})`,fill:'rgba(255,255,255,.92)'});
+        [[0,0,17],[16,3,13],[-16,4,12],[4,-8,13]].forEach(e=>cl.appendChild(svgEl('ellipse',{cx:e[0],cy:e[1],rx:e[2],ry:e[2]*0.62})));
+        g.appendChild(cl);
+      });
+      // 羅盤
+      const comp=svgEl('g',{transform:'translate(326,512)',class:'tw-compass'});
+      comp.appendChild(svgEl('circle',{r:17,fill:'rgba(8,47,73,.55)',stroke:'#fde68a','stroke-width':2}));
+      comp.appendChild(svgEl('path',{d:'M0,-14 L4,0 L0,14 L-4,0 Z',fill:'#fbbf24'}));
+      comp.appendChild(svgEl('path',{d:'M-14,0 L0,4 L14,0 L0,-4 Z',fill:'#e0f2fe'}));
+      comp.appendChild(svgEl('text',{x:0,y:-20,'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':900},'N'));
+      g.appendChild(comp);
+      // 小船
+      const boat=svgEl('g',{transform:'translate(38,392)',class:'tw-boat'});
+      boat.appendChild(svgEl('path',{d:'M-16,6 L16,6 L10,15 L-10,15 Z',fill:'#b45309',stroke:'#78350f','stroke-width':1.6,'stroke-linejoin':'round'}));
+      boat.appendChild(svgEl('path',{d:'M0,5 L0,-17 L13,5 Z',fill:'#fff7ed',stroke:'#fdba74','stroke-width':1.4,'stroke-linejoin':'round'}));
+      boat.appendChild(svgEl('path',{d:'M-2,5 L-2,-12 L-11,5 Z',fill:'#fde68a',stroke:'#f59e0b','stroke-width':1.2,'stroke-linejoin':'round'}));
+      g.appendChild(boat);
+      return g;
+    }
+    // 擠出層（厚度）＋主體層；主體 path 才是點擊判定
+    const extrudeLayer=svgEl('g',{class:'tw-extrude','pointer-events':'none'});
+    [9,6,3].forEach(dy=>{ counties.forEach(c=>extrudeLayer.appendChild(svgEl('path',{d:c.d,transform:`translate(0,${dy})`,fill:REGION_SIDE[c.r]||'#334155',stroke:REGION_SIDE[c.r]||'#334155','stroke-width':1.6,'stroke-linejoin':'round',opacity:dy===9?0.55:0.85}))); });
     const countyPaths = counties.map(c => {
       const p = svgEl('path', {
-        d: c.d,
-        class: 'tw-county',
-        fill: REGION_COLORS[c.r] || '#cbd5e1',
-        stroke: '#1e293b',
-        'stroke-width': (c.name === '台北市' || c.name === '基隆市' || c.name === '新竹市' || c.name === '嘉義市') ? 2 : 1.5,
+        d: c.d, class: 'tw-county',
+        fill: `url(#${REGION_GRAD[c.r]||'twG-north'})`,
+        stroke: 'rgba(255,255,255,.92)',
+        'stroke-width': (c.name === '台北市' || c.name === '基隆市' || c.name === '新竹市' || c.name === '嘉義市') ? 2.2 : 1.7,
         'data-name': c.name
       });
       p.addEventListener('click', () => {
@@ -577,16 +597,38 @@
       pathByName.set(c.name, p);
       return p;
     });
-
-    const $mapSvg = svgEl('svg', {
-      class: 'tw-svg',
-      viewBox: mapData.viewBox
-    },
-      ...insetRects,
-      ...countyPaths
-    );
+    // 地形浮雕裝飾（中央山脈＋地標，pointer-events none，不影響判定）
+    const decorLayer=svgEl('g',{class:'tw-decor','pointer-events':'none'});
+    [[238,96],[228,132],[216,168],[206,205],[198,244],[192,284],[188,326],[186,368]].forEach((m,i)=>{
+      const sc=1-(i%3)*0.14;
+      decorLayer.appendChild(svgEl('path',{d:`M${m[0]-11*sc},${m[1]+7} L${m[0]},${m[1]-11*sc} L${m[0]+11*sc},${m[1]+7} Z`,fill:'rgba(255,255,255,.38)',stroke:'rgba(30,64,175,.28)','stroke-width':1.2,'stroke-linejoin':'round'}));
+      decorLayer.appendChild(svgEl('path',{d:`M${m[0]-4*sc},${m[1]-4*sc} L${m[0]},${m[1]-11*sc} L${m[0]+4*sc},${m[1]-4*sc} L${m[0]+1.5*sc},${m[1]-6*sc} L${m[0]-1.5*sc},${m[1]-6*sc} Z`,fill:'rgba(255,255,255,.95)'}));
+    });
+    const fxLayer=svgEl('g',{class:'tw-fx','pointer-events':'none'});
+    const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556' },
+      twDefs('twG-'), twOcean('twG-'), extrudeLayer, ...countyPaths, decorLayer, fxLayer);
+    function twCelebrate(c){
+      fxLayer.innerHTML='';
+      const cx=c.cx, cy=c.cy;
+      [0,1,2].forEach(i=>fxLayer.appendChild(svgEl('circle',{cx,cy,r:14,class:'tw-ring',style:`animation-delay:${i*0.16}s`})));
+      for(let i=0;i<14;i++){
+        const a=i/14*Math.PI*2, dist=34+((i*37)%26);
+        const st=svgEl('text',{x:cx,y:cy,class:'tw-spark','text-anchor':'middle',
+          style:`--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist-14}px;animation-delay:${(i%5)*0.05}s`}, i%3?'⭐':'✨');
+        fxLayer.appendChild(st);
+      }
+      // 縣市名牌
+      const label=c.name, w=label.length*19+22;
+      const lx=Math.max(6,Math.min(360-w,cx-w/2)), ly=Math.max(8,cy-58);
+      const badge=svgEl('g',{class:'tw-badge'});
+      badge.appendChild(svgEl('rect',{x:lx,y:ly,width:w,height:32,rx:16,fill:'url(#twG-gold)',stroke:'#fff','stroke-width':2.4}));
+      badge.appendChild(svgEl('path',{d:`M${cx-7},${ly+31} L${cx+7},${ly+31} L${cx},${ly+42} Z`,fill:'#facc15',stroke:'#fff','stroke-width':1.6,'stroke-linejoin':'round'}));
+      badge.appendChild(svgEl('text',{x:lx+w/2,y:ly+22,'text-anchor':'middle',class:'tw-badge-text'},'📍'+label));
+      fxLayer.appendChild(badge);
+    }
 
     function resetMapClasses() {
+      fxLayer.innerHTML='';
       pathByName.forEach(p => {
         p.classList.remove('tw-flash', 'tw-right', 'tw-wrong');
       });
@@ -595,6 +637,7 @@
         const p = pathByName.get(c.name);
         if (p) $mapSvg.appendChild(p);
       });
+      $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
     }
 
     function updateHud() {
@@ -639,7 +682,7 @@
         $prompt.textContent = '地圖上閃爍的縣市是哪一個？';
         const p = pathByName.get(current.name);
         if (p) {
-          $mapSvg.appendChild(p); // 移到最上層，發光白框不會被鄰縣遮住！
+          $mapSvg.appendChild(p); $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
           p.classList.add('tw-flash');
         }
 
@@ -663,7 +706,7 @@
       const right = pickedName === current.name;
       const correctPath = pathByName.get(current.name);
       if (correctPath) {
-        $mapSvg.appendChild(correctPath);
+        $mapSvg.appendChild(correctPath); $mapSvg.appendChild(decorLayer); $mapSvg.appendChild(fxLayer);
         correctPath.classList.remove('tw-flash');
         correctPath.classList.add('tw-right');
       }
@@ -682,7 +725,8 @@
       if (right) {
         correct++;
         battle.hitBoss();
-        App.confetti(22);
+        twCelebrate(current);
+        App.confetti(34);
       } else {
         mistakes++;
         wrong.push(current);
@@ -740,7 +784,9 @@
 
       const svgNS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '-10 0 400 540');
+      svg.setAttribute('viewBox', '-14 -8 388 556');
+      svg.appendChild(twDefs('twR-')); svg.appendChild(twOcean('twR-'));
+      [8,4].forEach(dy=>{ mapData.counties.forEach(c=>{ const e=document.createElementNS(svgNS,'path'); e.setAttribute('d',c.d); e.setAttribute('transform',`translate(0,${dy})`); e.setAttribute('fill',REGION_SIDE[c.r]||'#334155'); e.setAttribute('stroke',REGION_SIDE[c.r]||'#334155'); e.setAttribute('stroke-width','1.6'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('pointer-events','none'); e.setAttribute('opacity',dy===8?'.5':'.85'); svg.appendChild(e); }); });
       svg.setAttribute('class', 'tw-ref-svg');
 
       const isOllie = App.state.level === 'k';
@@ -753,9 +799,9 @@
       mapData.counties.forEach(c => {
         const p = document.createElementNS(svgNS, 'path');
         p.setAttribute('d', c.d);
-        p.setAttribute('fill', regionFill[c.r] || '#cbd5e1');
-        p.setAttribute('stroke', '#1b2230');
-        p.setAttribute('stroke-width', '1.8');
+        p.setAttribute('fill', `url(#twR-${({ '北部':'north','中部':'central','南部':'south','東部':'east','離島':'isle' })[c.r]||'north'})`);
+        p.setAttribute('stroke', 'rgba(255,255,255,.92)');
+        p.setAttribute('stroke-width', '1.7');
         p.setAttribute('stroke-linejoin', 'round');
         p.setAttribute('class', 'tw-ref-county');
         p.addEventListener('click', () => {
@@ -796,6 +842,11 @@
       // 3. 清楚白邊標籤文字
       mapData.counties.forEach(c => {
         const lp = labelPos[c.name] || { x: c.cx, y: c.cy, inline: true };
+        const pill = document.createElementNS(svgNS, 'rect');
+        const pw = c.name.length * 15 + 12;
+        pill.setAttribute('x', lp.x - pw/2); pill.setAttribute('y', lp.y - 10);
+        pill.setAttribute('width', pw); pill.setAttribute('height', 21); pill.setAttribute('rx', 10.5);
+        pill.setAttribute('class','tw-ref-pill'); svg.appendChild(pill);
         const txt = document.createElementNS(svgNS, 'text');
         txt.setAttribute('x', lp.x);
         txt.setAttribute('y', lp.y + 4);
