@@ -1,17 +1,10 @@
 # 🧱 方塊冒險島｜數學 × 語文 × English × 腦力激盪 × 生活
 
-純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。
+純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。33 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎。
 
 - **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=161
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
 - **目前版本**：`?v=161`
-
-### 🆕 v155～v158 核心系統升級
-- **🤝 怪獸夥伴出戰小技能**（`js/data-monsters.js`, `js/rewards.js`, `js/app.js`）：100 隻怪獸皆分配 5 大系別小技能（🛡️ 盾牌抵擋 1 次／💰 招財額外 +10～15 金幣／⏱️ 慢動作 +5 秒與緩速開場／🍀 幸運 BONUS +5%／🔥 連擊 3 題爆氣＋2 倍傷），可於怪獸圖鑑設為出戰夥伴。
-- **🗺️ 五大主題島嶼世界地圖 & 每日冒險任務**（`js/app.js`, `js/rewards.js`）：33 款遊戲整合進「數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮」；每天通關 3 款不同遊戲即可拯救該島（拯救後當日不再給轉盤）；拯救 3 座以上可領額外免費轉盤；每日 3 個小目標完成後可開「每日寶箱」（+30 金幣＋1 次轉盤）。
-- **🎰 道具扭蛋機 & 🎒 實戰道具背包**（`js/rewards.js`, `js/app.js`, `js/math.js`）：兌換中心 30 金幣一抽（含 5 抽保底、兩段式轉蛋＋開蛋動畫），收錄 8 種實用道具（免死金牌／提示放大鏡／沙漏加時器／爆氣胡蘿蔔／吸金磁鐵／急救愛心果／黃金四葉草／島嶼再戰券）＋ 1 種空扭蛋。
-
----
 
 ## 👥 玩家與角色入口
 
@@ -21,78 +14,63 @@
 | **I'm 珊珊** | `g12` | 國小 1～2 年級（100 以內加減＆基礎乘法、難字注音、Age 7 基礎英文） |
 | **I'm Vic** | `g3` | 國小 3 年級（四則運算、應用題、單位換算、300 成語、Age 8/10 進階英文） |
 | **🧪 54088** | `testMode` | 測試帳號：**開放全部遊戲＋即時切換三種難度**、不限遊玩次數、**抽獎轉盤可體驗但不寫入任何紀錄** |
-| **🛡️ I'm administrator** | 後台 | 密碼 `howdareyou`；管理獎品機率、15 張字卡權重、各單元語速、遊玩次數與休息鎖、各玩家獎勵狀態、100 隻怪獸圖鑑編輯 |
+| **🛡️ I'm administrator** | 後台 | 家長管理後台（進入方式見 [記錄方式](docs/記錄方式.md#家長後台)） |
 
----
+## 📚 文件索引
+
+文件已拆分，改哪個部分就看哪一份：
+
+- [架構與規則](docs/架構與規則.md) — 專案架構、檔案組織、共用系統（五島地圖、怪獸戰鬥、獎勵經濟、字卡融合、每日任務、道具扭蛋、防沉迷）、注音語音規範、開發規則與踩坑紀錄、版本遞增慣例、題庫規模盤點
+- [記錄方式](docs/記錄方式.md) — 玩家存檔資料結構、本機 localStorage 與 Google Sheet / Apps Script 雲端同步格式、同步保護、每日任務與防重複出題紀錄、家長後台管理、獎勵數值一覽
+- `docs/games/` — 每款遊戲一份獨立說明（檔名＝遊戲 key），見下方清單連結
 
 ## 🎮 全部遊戲清單
 
-### 🔢 數學（`js/math.js`）
-| 遊戲 | key | 開放對象 | 玩法重點 |
-| :--- | :--- | :--- | :--- |
-| ⏱️ 計時算式挑戰 | `timed` | 全體 | 限時討伐（依怪獸等級加時） |
-| 🃏 數字配對翻牌 | `cards` | 全體 | 算式與答案配對（Ollie/珊珊 6 對、Vic 8 對） |
-| 🔗 算式連連看 | `connect` | 全體 | 連線配對算式與答案 |
-| 🐍 算式貪食蛇 | `snake` | 全體 | 60fps 平滑無格線連續貪食蛇吃正確答案 |
-| 🍉 忍者切水果 | `fruitNinja` | 全體 | 滑動刀光砍掉正確答案水果 |
-| 🏴‍☠️ 算式海賊王 | `catchMath` | 全體 | 草帽海賊團 7 位角色隨機登場，打掉等於目標數的算式 |
-| 🔨 算式打地鼠 | `whackMath` | 全體 | 九宮格冒地鼠；敲對打扁，敲錯嘲笑／噴口水／丟土塊 |
-| 🪨 深溝打蟲大戰 | `trenchBug` | 全體 | **縱向火把隧道**、**1.5× 大蟲**（蜘蛛/蠍子/蜈蚣）由上往下，丟正確石頭消滅最前方目標（最多 4 隻同時出現；丟錯暴怒加速 ×1.65） |
-| 🏎️ 極速數學賽車 | `mathRace` | 全體 | **偽 3D 三車道競速**、跑馬燈題目、1.5× 長跑道、左右兩顆大按鈕、Turbo 加速 |
-| ⚖️ 天秤比大小 | `scaleMath` | Vic / `54088` | 4 題型（分數×小數、公尺↔公分、公斤↔公克、公升↔毫升），**4 款專屬天秤造型**，答對自動跳下一題 |
-| 📝 數學應用題 | `wordProblem` | 珊珊 / Vic / `54088` | 文字情境題（低年級／兩步驟四則・找錢・時間・周長） |
-
-### 📖 語文（`js/idiom.js`、`js/data-k.js`、`js/data-g3.js`、`js/data-sentences.js`、`js/data-typos.js`、`js/data-race-extra.js`）
-| 遊戲 | key | 開放對象 | 玩法重點 |
-| :--- | :--- | :--- | :--- |
-| 📖 看說明猜成語 | `meaning` | Vic / `54088` | 看說明選成語／看成語選說明 |
-| ✏️ 成語填空 | `blank` | 全體 | 選出缺少的字（大班附右側大注音） |
-| 🐸 青蛙過河 | `frogRiver` | 全體 | Ollie：4×3 荷葉大注音聽 2 次；珊珊：4×4 無注音；Vic：進階無注音＋同音陷阱；每跳對一步即加速天竺鼠 |
-| 💬 句子填成語 | `context` | Vic / `54088` | 閱讀句子填入適合的成語 |
-| 🔍 成語方格尋寶 | `search` | Vic / `54088` | 10×10 漢字迷宮圈出成語 |
-| 🧐 挑錯字達人 | `typoHunt` | Vic / `54088` | 句子中找出錯字並顯示正確用字（79 句） |
-| 🏎️ 部首極速賽車 | `radicalRace` | 珊珊 / Vic / `54088` | 教育部標準部首三車道賽車（珊珊 81 題、Vic 易混淆 80 題） |
-
-### 🧠 腦力激盪（`js/brain.js`）
-| 遊戲 | key | 開放對象 | 玩法重點 |
-| :--- | :--- | :--- | :--- |
-| 🧩 幾何拼圖挑戰 | `geomDrop` | 全體 | 九宮格拖曳拼圖（支援 iPad Safari/Chrome 防捲動），拼對自動跳下一題（1.2s） |
-| 🎨 調色盤挑戰 | `colorDrop` | 全體 | 無光澤純色球調色（珊珊公主洋裝／男生玩具球），排除目標色於選項外 |
-| 🧠 圖形邏輯推演 | `logicPuzzle` | 全體 | 序列規律・九宮格・找不一樣，程式自動生成題庫（每級 30 題以上變化、不重複出題），答對顯示規律解說（Ollie 3 選 1、珊珊／Vic 4 選 1） |
-| 🔢 數獨 | `sudoku` | 全體 | Ollie 圖案數獨 4×4～5×5、珊珊 5×5～6×6、Vic 7×7～8×8，每局隨機尺寸；種子生成＋唯一解挖空、不重複出題；點空格選符號填入，填對攻擊怪獸、填錯扣血，放大鏡可提示一格 |
-
-### 🏠 生活（`js/life.js`、`js/data-taiwan.js`、`js/data-shinchan.js`、`js/data-measures.js`）
-| 遊戲 | key | 開放對象 | 玩法重點 |
-| :--- | :--- | :--- | :--- |
-| 🕰️ 小小鐘錶匠 | `clockMaker` | 全體 | 互動指針大時鐘（整點/半點 → 經過時間 → 精準分鐘應用題） |
-| 🗺️ 台灣縣市點點名 | `taiwanMap` | 全體 | 本島 19 縣市看名點圖 × 看圖選名；結束附互動參考地圖（Ollie 點擊語音介紹） |
-| 🖍️ 小新生活問答 | `shinchanQuiz` | 全體 | 每級 30 題；Ollie **100% 右側大注音＋每選項獨立 `🔊` 朗讀鈕**（不觸發作答），答對自動跳下一題（1.3s） |
-| 📏 量詞大考驗 | `measureQuiz` | Ollie / 珊珊 / `54088` | Ollie **218 題全注音**／珊珊 **200 題難字注音**，**6 選 1**，答對自動跳下一題（1.1s） |
-| 🧲 磁鐵接物大挑戰 | `magnetGame` | 全體 | **異極相吸接食物、同極相斥彈飛炸彈／石頭／大便**；只對最近一顆起作用 |
-
-### 🔤 English（`js/english.js`、`js/data-en*.js`、`js/data-phonics.js`）
-| 遊戲 | key | 開放對象 | 玩法重點 |
-| :--- | :--- | :--- | :--- |
-| 🖼️ Look & Choose | `enPicture*` | 全體 | 看圖選字（K 1000 / Age7 750 / Age8 500 / G3 1000 單字） |
-| ✍️ Complete the Word | `enSpell*` | 全體 | 單字拼字填空 |
-| 💬 Fill in the Blank | `enSentence*` | 全體 | 句子填空（各級 60 句） |
-| 🔊 Phonics Match | `enPhonics*` | 全體 | 純聽力自然發音配對（答對後才顯示圖片，語速可後台調） |
-| 🗣️ Dialogue Practice | `enDialogue*` | 全體 | **8 隻寶可夢風小精靈發問**、雙向 Q→A / A→Q 文法陷阱（Ollie/珊珊 **70 組／140 題**、Vic **205 組／410 題**） |
-| 🏎️ Color Race | `colorRace` | Ollie / `54088` | **28 色（11 基本＋17 進階）** 純色無光澤色塊賽車，自動避開相近色同場 |
-
----
-
-## 📊 主要題庫規模盤點
-
-| 題庫檔案 | 數量 |
-| :--- | :--- |
-| `js/data-monsters.js` | **100 隻怪獸**（每星等 20 隻，30 原創＋70 程式生成 SVG） |
-| `js/data-en.js` / `age7` / `age8` / `g3` | `1000` / `750` / `500` / `1000` 英文單字 |
-| `js/data-en-dialogue.js` | **275 組**（`lv1`: 70 組 / `lv2`: 205 組，雙向共 **550 題**） |
-| `js/data-measures.js` | **418 題**（Ollie 218 全注音 / 珊珊 200 難字注音） |
-| `js/data-k.js` / `data-g3.js` | `120` / `250` 句成語 |
-| `js/data-race-extra.js` | 部首 `g12`: **81**、`g3`: **80**；賽車顏色 **28 色** |
-| `js/data-typos.js` | **79 句**挑錯字 |
-| `js/data-sentences.js` | **64 句**成語例句 |
-| `js/data-en-sentences.js` | `k` / `age7` / `age8` 各 **60 句** |
-| `js/data-shinchan.js` | `lv1` / `lv2` / `lv3` 各 **30 題**（共 90 題） |
+### 🔢 數學火山
+| # | 遊戲 | key | 開放對象 |
+| :-: | :--- | :--- | :--- |
+| 1 | [⏱️ 計時算式挑戰](docs/games/timed.md) | `timed` | 全體 |
+| 2 | [🃏 數字配對翻牌](docs/games/cards.md) | `cards` | 全體 |
+| 3 | [🔗 算式連連看](docs/games/connect.md) | `connect` | 全體 |
+| 4 | [🐍 算式貪食蛇](docs/games/snake.md) | `snake` | 全體 |
+| 5 | [🍉 忍者切水果](docs/games/fruitNinja.md) | `fruitNinja` | 全體 |
+| 6 | [🏴‍☠️ 算式海賊王](docs/games/catchMath.md) | `catchMath` | 全體 |
+| 7 | [🔨 算式打地鼠](docs/games/whackMath.md) | `whackMath` | 全體 |
+| 8 | [🪨 深溝打蟲大戰](docs/games/trenchBug.md) | `trenchBug` | 全體 |
+| 9 | [🏎️ 極速數學賽車](docs/games/mathRace.md) | `mathRace` | 全體 |
+| 10 | [⚖️ 天秤比大小](docs/games/scaleMath.md) | `scaleMath` | Vic / `54088` |
+| 11 | [📝 數學應用題](docs/games/wordProblem.md) | `wordProblem` | 珊珊 / Vic / `54088` |
+### 📖 語文竹林
+| # | 遊戲 | key | 開放對象 |
+| :-: | :--- | :--- | :--- |
+| 12 | [📖 看說明猜成語](docs/games/meaning.md) | `meaning` | Vic / `54088` |
+| 13 | [✏️ 成語填空](docs/games/blank.md) | `blank` | 全體 |
+| 14 | [🐸 青蛙過河](docs/games/frogRiver.md) | `frogRiver` | 全體 |
+| 15 | [💬 句子填成語](docs/games/context.md) | `context` | Vic / `54088` |
+| 16 | [🔍 成語方格尋寶](docs/games/search.md) | `search` | Vic / `54088` |
+| 17 | [🧐 挑錯字達人](docs/games/typoHunt.md) | `typoHunt` | Vic / `54088` |
+| 18 | [🏎️ 部首極速賽車](docs/games/radicalRace.md) | `radicalRace` | 珊珊 / Vic / `54088` |
+### 🧠 腦力迷宮
+| # | 遊戲 | key | 開放對象 |
+| :-: | :--- | :--- | :--- |
+| 19 | [🧩 幾何拼圖挑戰](docs/games/geomDrop.md) | `geomDrop` | 全體 |
+| 20 | [🎨 調色盤挑戰](docs/games/colorDrop.md) | `colorDrop` | 全體 |
+| 21 | [🧠 圖形邏輯推演](docs/games/logicPuzzle.md) | `logicPuzzle` | 全體 |
+| 22 | [🔢 數獨](docs/games/sudoku.md) | `sudoku` | 全體 |
+### 🏠 生活小鎮
+| # | 遊戲 | key | 開放對象 |
+| :-: | :--- | :--- | :--- |
+| 23 | [🕰️ 小小鐘錶匠](docs/games/clockMaker.md) | `clockMaker` | 全體 |
+| 24 | [🗺️ 台灣縣市點點名](docs/games/taiwanMap.md) | `taiwanMap` | 全體 |
+| 25 | [🖍️ 小新生活問答](docs/games/shinchanQuiz.md) | `shinchanQuiz` | 全體 |
+| 26 | [📏 量詞大考驗](docs/games/measureQuiz.md) | `measureQuiz` | Ollie / 珊珊 / `54088` |
+| 27 | [🧲 磁鐵接物大挑戰](docs/games/magnetGame.md) | `magnetGame` | 全體 |
+### 🔤 英文天空城
+| # | 遊戲 | key | 開放對象 |
+| :-: | :--- | :--- | :--- |
+| 28 | [🖼️ Look & Choose](docs/games/enPicture.md) | `enPicture` | 全體 |
+| 29 | [✍️ Complete the Word](docs/games/enSpell.md) | `enSpell` | 全體 |
+| 30 | [💬 Fill in the Blank](docs/games/enSentence.md) | `enSentence` | 全體 |
+| 31 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
+| 32 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
+| 33 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
