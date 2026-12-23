@@ -925,30 +925,7 @@
       </g>` : ''}
     </svg>`;
 
-    const CROC_SVG = `<svg viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
-      <!-- 水花 -->
-      <ellipse cx="60" cy="88" rx="50" ry="12" fill="#e0f2fe" opacity="0.85"/>
-      <!-- 鱷魚張開的下顎與口腔 -->
-      <path d="M16 62 Q60 96 104 62 L98 54 L22 54 Z" fill="#166534" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M24 62 Q60 84 96 62 Z" fill="#ef4444"/>
-      <!-- 鱷魚上顎與吻部 -->
-      <path d="M14 54 Q20 26 60 28 Q100 26 106 54 Q60 66 14 54 Z" fill="#15803d" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-      <!-- 尖尖白牙齒 -->
-      <polygon points="24,56 30,68 36,57" fill="#fff" stroke="#1b2230" stroke-width="2"/>
-      <polygon points="42,58 48,71 54,59" fill="#fff" stroke="#1b2230" stroke-width="2"/>
-      <polygon points="66,59 72,71 78,58" fill="#fff" stroke="#1b2230" stroke-width="2"/>
-      <polygon points="84,57 90,68 96,56" fill="#fff" stroke="#1b2230" stroke-width="2"/>
-      <!-- 凸起眉骨與兇兇黃眼睛 -->
-      <circle cx="38" cy="28" r="12" fill="#15803d" stroke="#1b2230" stroke-width="3.5"/>
-      <circle cx="82" cy="28" r="12" fill="#15803d" stroke="#1b2230" stroke-width="3.5"/>
-      <circle cx="38" cy="28" r="7" fill="#fde047" stroke="#1b2230" stroke-width="2"/>
-      <circle cx="82" cy="28" r="7" fill="#fde047" stroke="#1b2230" stroke-width="2"/>
-      <ellipse cx="38" cy="28" rx="2.5" ry="5.5" fill="#1b2230"/>
-      <ellipse cx="82" cy="28" rx="2.5" ry="5.5" fill="#1b2230"/>
-      <!-- 鼻孔 -->
-      <circle cx="44" cy="46" r="2.8" fill="#14532d"/>
-      <circle cx="76" cy="46" r="2.8" fill="#14532d"/>
-    </svg>`;
+    const CROC_SVG = window.svg3dImg('croc','croc-3d');
 
     const level = App.state.level;
     const isK = level === 'k';
@@ -1136,52 +1113,9 @@
         )
       );
 
-      const BANK_TOP_SVG = `<svg class="frog-bank-svg" viewBox="0 0 800 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 白色水花岸緣 -->
-        <path d="M0,66 Q100,82 220,70 T460,72 T680,68 T800,74 L800,84 L0,84 Z" fill="rgba(255,255,255,0.45)"/>
-        <!-- 泥土河岸 -->
-        <path d="M0,0 L800,0 L800,66 Q680,74 560,62 T320,66 T120,60 Q50,68 0,62 Z" fill="#b47d44" stroke="#78491d" stroke-width="2.5"/>
-        <!-- 淺沙邊 -->
-        <path d="M0,0 L800,0 L800,56 Q680,64 560,52 T320,56 T120,50 Q50,58 0,52 Z" fill="#d9a86c"/>
-        <!-- 草皮陸地 -->
-        <path d="M0,0 L800,0 L800,48 Q680,58 560,44 T320,48 T120,42 Q50,50 0,44 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
-        <path d="M0,0 L800,0 L800,38 Q650,48 500,34 T210,38 Q80,44 0,36 Z" fill="#4ade80"/>
-        <!-- 鵝卵石與小草花 -->
-        <ellipse cx="640" cy="60" rx="14" ry="5.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-        <ellipse cx="662" cy="63" rx="9" ry="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
-        <ellipse cx="220" cy="58" rx="12" ry="4.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.3"/>
-        <path d="M510,36 Q506,20 500,26 M512,36 Q514,18 520,24 M510,36 Q511,22 511,16" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M720,40 Q716,24 710,30 M722,40 Q725,22 730,28" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="560" cy="24" r="5" fill="#fb7185"/><circle cx="560" cy="24" r="2" fill="#fde047"/>
-        <circle cx="690" cy="28" r="5" fill="#facc15"/><circle cx="690" cy="28" r="2" fill="#fff"/>
-        <circle cx="310" cy="22" r="4.5" fill="#f472b6"/><circle cx="310" cy="22" r="2" fill="#fff"/>
-        <circle cx="260" cy="30" r="4.5" fill="#fde047"/><circle cx="260" cy="30" r="1.8" fill="#fff"/>
-        <!-- 終點小紅旗 -->
-        <line x1="752" y1="42" x2="752" y2="10" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
-        <polygon points="754,10 778,18 754,26" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-      </svg>`;
+      const BANK_TOP_SVG = window.svg3dImg('bank-top','frog-bank-svg bank-3d');
 
-      const BANK_BOTTOM_SVG = `<svg class="frog-bank-svg" viewBox="0 0 800 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 白色水花岸緣 -->
-        <path d="M0,18 Q120,4 250,16 T520,14 T740,18 L800,14 L800,0 L0,0 Z" fill="rgba(255,255,255,0.45)"/>
-        <!-- 泥土河岸 -->
-        <path d="M0,84 L800,84 L800,18 Q680,10 560,22 T320,18 T120,24 Q50,16 0,22 Z" fill="#b47d44" stroke="#78491d" stroke-width="2.5"/>
-        <!-- 淺沙邊 -->
-        <path d="M0,84 L800,84 L800,28 Q680,20 560,32 T320,28 T120,34 Q50,26 0,32 Z" fill="#d9a86c"/>
-        <!-- 草皮陸地 -->
-        <path d="M0,84 L800,84 L800,36 Q680,26 560,40 T320,36 T120,42 Q50,34 0,40 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
-        <path d="M0,84 L800,84 L800,48 Q650,38 500,52 T210,48 Q80,42 0,50 Z" fill="#4ade80"/>
-        <!-- 鵝卵石與小草花 -->
-        <ellipse cx="180" cy="28" rx="13" ry="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-        <ellipse cx="202" cy="26" rx="8" ry="3.8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
-        <ellipse cx="590" cy="26" rx="14" ry="5.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-        <path d="M680,58 Q676,42 670,48 M682,58 Q684,38 690,46 M680,58 Q681,42 681,36" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M270,56 Q266,40 260,46 M272,56 Q275,38 280,44" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="640" cy="60" r="5" fill="#fb7185"/><circle cx="640" cy="60" r="2" fill="#fde047"/>
-        <circle cx="730" cy="54" r="5" fill="#fde047"/><circle cx="730" cy="54" r="2" fill="#fff"/>
-        <circle cx="235" cy="58" r="4.5" fill="#a78bfa"/><circle cx="235" cy="58" r="1.8" fill="#fff"/>
-        <circle cx="525" cy="62" r="4.5" fill="#facc15"/><circle cx="525" cy="62" r="1.8" fill="#fff"/>
-      </svg>`;
+      const BANK_BOTTOM_SVG = window.svg3dImg('bank-bottom','frog-bank-svg bank-3d');
 
       const $goal = el('div', { class: 'frog-goal' },
         el('div', { html: BANK_TOP_SVG }),

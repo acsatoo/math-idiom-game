@@ -941,78 +941,7 @@
 
   /* ==================== 3. 小新生活問答（招牌笑容 vs 懷疑表情） ==================== */
   function shinchanSvg(mood = 'normal') {
-    let brows = '';
-    let eyes = '';
-    let mouth = '';
-    let fx = '';
-
-    if (mood === 'smile') {
-      // 招牌開心大笑！
-      brows = `
-        <path d="M28,28 Q38,20 48,27" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>
-        <path d="M58,27 Q68,20 78,28" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
-      eyes = `
-        <path d="M31,42 Q39,34 47,42" fill="none" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
-        <path d="M59,42 Q67,34 75,42" fill="none" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>`;
-      mouth = `
-        <ellipse cx="53" cy="61" rx="14" ry="11" fill="#7f1d1d" stroke="#1b1e24" stroke-width="3"/>
-        <path d="M43,63 Q53,74 63,63 Q53,60 43,63 Z" fill="#fb7185"/>
-        <ellipse cx="29" cy="54" rx="7" ry="4.5" fill="#f87171" opacity="0.55"/>
-        <ellipse cx="77" cy="54" rx="7" ry="4.5" fill="#f87171" opacity="0.55"/>`;
-      fx = `<text x="6" y="24" font-size="20">✨</text><text x="86" y="22" font-size="20">⭐</text>`;
-    } else if (mood === 'doubt') {
-      // 超經典「懷疑」表情：粗眉挑高、半閉死魚斜眼、歪波浪嘴＋冷汗
-      brows = `
-        <path d="M26,24 Q38,16 49,29" fill="none" stroke="#1b1e24" stroke-width="8" stroke-linecap="round"/>
-        <path d="M58,31 Q68,30 78,28" fill="none" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
-      eyes = `
-        <path d="M30,40 L48,40" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
-        <path d="M31,40 Q39,50 47,40 Z" fill="#fff" stroke="#1b1e24" stroke-width="2.5"/>
-        <circle cx="43" cy="43" r="3" fill="#1b1e24"/>
-        <path d="M58,40 L76,40" stroke="#1b1e24" stroke-width="4" stroke-linecap="round"/>
-        <path d="M59,40 Q67,50 75,40 Z" fill="#fff" stroke="#1b1e24" stroke-width="2.5"/>
-        <circle cx="71" cy="43" r="3" fill="#1b1e24"/>`;
-      mouth = `
-        <path d="M40,62 Q47,58 53,62 Q59,66 65,60" fill="none" stroke="#1b1e24" stroke-width="3.6" stroke-linecap="round"/>`;
-      fx = `<path d="M84,26 Q90,38 84,42 Q78,38 84,26 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>`;
-    } else {
-      // 可愛好奇表情
-      brows = `
-        <path d="M28,28 L47,26" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>
-        <path d="M59,26 L78,28" stroke="#1b1e24" stroke-width="7.5" stroke-linecap="round"/>`;
-      eyes = `
-        <circle cx="39" cy="42" r="7.5" fill="#fff" stroke="#1b1e24" stroke-width="2.8"/>
-        <circle cx="40" cy="42" r="4.2" fill="#1b1e24"/><circle cx="38.5" cy="40.5" r="1.5" fill="#fff"/>
-        <circle cx="67" cy="42" r="7.5" fill="#fff" stroke="#1b1e24" stroke-width="2.8"/>
-        <circle cx="66" cy="42" r="4.2" fill="#1b1e24"/><circle cx="64.5" cy="40.5" r="1.5" fill="#fff"/>`;
-      mouth = `
-        <ellipse cx="53" cy="61" rx="8" ry="6" fill="#7f1d1d" stroke="#1b1e24" stroke-width="2.6"/>
-        <ellipse cx="30" cy="54" rx="5.5" ry="3.2" fill="#f87171" opacity="0.4"/>
-        <ellipse cx="76" cy="54" rx="5.5" ry="3.2" fill="#f87171" opacity="0.4"/>`;
-    }
-
-    return `<svg viewBox="0 0 108 118" xmlns="http://www.w3.org/2000/svg">
-      <!-- 黃色短褲 -->
-      <rect x="28" y="96" width="52" height="18" rx="6" fill="#facc15" stroke="#1b1e24" stroke-width="3.5"/>
-      <line x1="54" y1="98" x2="54" y2="114" stroke="#1b1e24" stroke-width="2.5"/>
-      <!-- 紅色 T 恤 -->
-      <rect x="24" y="72" width="60" height="28" rx="8" fill="#ef4444" stroke="#1b1e24" stroke-width="3.5"/>
-      <!-- 雙手 -->
-      <rect x="10" y="75" width="16" height="14" rx="6" fill="#ef4444" stroke="#1b1e24" stroke-width="3"/>
-      <circle cx="10" cy="82" r="6" fill="#fbd0b0" stroke="#1b1e24" stroke-width="2.8"/>
-      <rect x="82" y="75" width="16" height="14" rx="6" fill="#ef4444" stroke="#1b1e24" stroke-width="3"/>
-      <circle cx="98" cy="82" r="6" fill="#fbd0b0" stroke="#1b1e24" stroke-width="2.8"/>
-      <!-- 小耳朵 -->
-      <ellipse cx="18" cy="48" rx="7" ry="10" fill="#fbd0b0" stroke="#1b1e24" stroke-width="3"/>
-      <!-- 招牌馬鈴薯圓臉 -->
-      <path d="M22,42 Q20,12 54,10 Q86,12 88,38 Q92,58 76,72 Q54,82 28,70 Q14,62 22,42 Z" fill="#fbd0b0" stroke="#1b1e24" stroke-width="3.8" stroke-linejoin="round"/>
-      <!-- 黑色小平頭 -->
-      <path d="M24,25 Q30,8 54,8 Q78,8 84,24 Q74,16 54,16 Q36,16 24,25 Z" fill="#1b1e24"/>
-      ${brows}
-      ${eyes}
-      ${mouth}
-      ${fx}
-    </svg>`;
+    return window.svg3dImg(mood === 'smile' ? 'shin-happy' : mood === 'doubt' ? 'shin-doubt' : mood === 'sad' ? 'shin-sad' : 'shin-normal', 'shin-3d');
   }
 
   const SHIN_GOOD = ['哇～你超聰明的啦！', '動感超人給你按讚！', '喔喔喔～答對了耶！', '嘿嘿～不愧是天才！'];

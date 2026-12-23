@@ -2750,87 +2750,9 @@
   }
 
   /* ==================== 🔨 算式打地鼠（九宮格・隨機冒出・答對打扁・答錯嘲笑/噴口水/丟土塊） ==================== */
-  const MOLE_SVG = (mood = 'normal') => {
-    if (mood === 'squished') {
-      // 敲對：超誇張被敲扁成一塊大餅＋頭頂大紅包＋旋轉金星＋歪嘴吐舌
-      return `<svg viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
-        <!-- 爆炸光芒 -->
-        <polygon points="55,2 63,20 82,8 73,26 98,28 77,38 96,54 70,50 64,68 52,52 38,68 36,48 12,50 28,36 10,22 35,24 30,6 48,20" fill="#fde047" stroke="#ea580c" stroke-width="2.5" opacity="0.9"/>
-        <!-- 扁成一片的地鼠大餅身體 -->
-        <ellipse cx="55" cy="60" rx="48" ry="16" fill="#a46d40" stroke="#1b2230" stroke-width="4"/>
-        <ellipse cx="55" cy="64" rx="28" ry="8" fill="#f5dec4"/>
-        <!-- 扁平雙耳 -->
-        <ellipse cx="14" cy="52" rx="10" ry="5" fill="#8b5a34" stroke="#1b2230" stroke-width="3"/>
-        <ellipse cx="96" cy="52" rx="10" ry="5" fill="#8b5a34" stroke="#1b2230" stroke-width="3"/>
-        <!-- 頭頂隆起大紅包 -->
-        <ellipse cx="55" cy="39" rx="14" ry="11" fill="#ef4444" stroke="#1b2230" stroke-width="3.2"/>
-        <ellipse cx="51" cy="35" rx="4" ry="2.5" fill="#fca5a5"/>
-        <!-- 叉叉暈眼＋吐舌 -->
-        <path d="M27,51 L37,60 M37,51 L27,60 M73,51 L83,60 M83,51 L73,60" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
-        <ellipse cx="55" cy="58" rx="7" ry="4" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
-        <ellipse cx="64" cy="67" rx="7" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2"/>
-        <!-- 四散金星 -->
-        <text x="6" y="24" font-size="20">💥</text>
-        <text x="80" y="22" font-size="20">⭐</text>
-        <text x="45" y="16" font-size="18">💫</text>
-      </svg>`;
-    }
-
-    let face = '';
-    if (mood === 'laugh') {
-      face = `
-        <path d="M26,31 L38,37 L26,42" fill="none" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M64,31 L52,37 L64,42" fill="none" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="45" cy="45" rx="6.5" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
-        <path d="M31,52 Q45,70 59,52 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M37,58 Q45,74 53,58 Z" fill="#fb7185" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
-        <rect x="39" y="52" width="6" height="4.5" rx="1" fill="#fff"/>
-        <rect x="45" y="52" width="6" height="4.5" rx="1" fill="#fff"/>`;
-    } else if (mood === 'spit') {
-      // 嘟嘴大噴口水！
-      face = `
-        <path d="M28,33 L39,37" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M62,33 L51,37" stroke="#1b2230" stroke-width="3.4" stroke-linecap="round"/>
-        <circle cx="34" cy="39" r="4" fill="#1b2230"/>
-        <circle cx="56" cy="39" r="4" fill="#1b2230"/>
-        <ellipse cx="45" cy="46" rx="6.5" ry="4.5" fill="#fb7185" stroke="#1b2230" stroke-width="2.2"/>
-        <ellipse cx="45" cy="57" rx="9" ry="7.5" fill="#1e3a8a" stroke="#1b2230" stroke-width="2.5"/>
-        <circle cx="45" cy="57" r="4.5" fill="#38bdf8"/>
-        <circle cx="24" cy="54" r="5" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.8"/>
-        <circle cx="67" cy="50" r="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/>`;
-    } else if (mood === 'mud') {
-      // 壞笑準備朝玩家丟大土塊！
-      face = `
-        <path d="M26,28 L39,34" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
-        <path d="M64,28 L51,34" stroke="#1b2230" stroke-width="3.8" stroke-linecap="round"/>
-        <circle cx="34" cy="38" r="4.8" fill="#1b2230"/><circle cx="33" cy="36.5" r="1.6" fill="#fde047"/>
-        <circle cx="56" cy="38" r="4.8" fill="#1b2230"/><circle cx="55" cy="36.5" r="1.6" fill="#fde047"/>
-        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.3"/>
-        <path d="M32,56 Q45,66 58,53" fill="none" stroke="#1b2230" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- 兩手舉著土塊 -->
-        <circle cx="14" cy="42" r="10" fill="#78350f" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="11" cy="39" r="3" fill="#b45309"/>`;
-    } else {
-      face = `
-        <circle cx="34" cy="36" r="4.5" fill="#1b2230"/><circle cx="32.5" cy="34.5" r="1.5" fill="#fff"/>
-        <circle cx="56" cy="36" r="4.5" fill="#1b2230"/><circle cx="54.5" cy="34.5" r="1.5" fill="#fff"/>
-        <ellipse cx="45" cy="46" rx="7" ry="5" fill="#fb7185" stroke="#1b2230" stroke-width="2.5"/>
-        <rect x="40" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>
-        <rect x="45" y="53" width="5" height="6" rx="1" fill="#fff" stroke="#1b2230" stroke-width="1.6"/>`;
-    }
-    return `<svg viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="24" cy="24" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
-      <circle cx="24" cy="24" r="5" fill="#f5b79c"/>
-      <circle cx="66" cy="24" r="10" fill="#8b5a34" stroke="#1b2230" stroke-width="3.5"/>
-      <circle cx="66" cy="24" r="5" fill="#f5b79c"/>
-      <path d="M16,80 L16,40 Q16,12 45,12 Q74,12 74,40 L74,80 Z" fill="#a46d40" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M40,14 Q42,4 45,13 Q49,3 51,14" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="45" cy="54" rx="18" ry="15" fill="#f5dec4"/>
-      ${face}
-      <ellipse cx="26" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
-      <ellipse cx="64" cy="46" rx="4.5" ry="2.5" fill="#f87171" opacity="0.45"/>
-    </svg>`;
-  };
+  const MOLE_SVG = (mood = 'normal') => window.svg3dImg(
+      mood === 'squished' ? 'mole-squished' : mood === 'laugh' ? 'mole-laugh' :
+      mood === 'spit' ? 'mole-spit' : mood === 'mud' ? 'mole-angry' : 'mole-normal', 'mole-3d');;
 
   function launchScreenPrank(type, sourceEl) {
     const rect = sourceEl.getBoundingClientRect();

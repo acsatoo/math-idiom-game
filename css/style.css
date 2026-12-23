@@ -6224,3 +6224,15 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* v233 英文示意圖 3D 化：透明圖 contain 不裁切、去白卡邊框感（舊 SVG 自帶底色不受影響） */
 .question-card img.en-illus { object-fit: contain; border-color: transparent; background: transparent; }
 .review-thumb, .phonics-img { object-fit: contain; }
+
+/* v237 SVG 3D 化第一批圖片尺寸 */
+.coin-3d{width:100%;height:100%;object-fit:contain;display:block}
+.hero-3d,.dragon-3d,.chest-3d,.crest-3d{width:100%;height:100%;object-fit:contain;display:block}
+.slash-3d{width:100%;height:100%;object-fit:contain}
+.slash-3d.crit{filter:hue-rotate(-35deg) saturate(1.6) brightness(1.15)}
+.gacha-3d{width:100%;height:auto;object-fit:contain;display:block}
+.dlg-mascot-3d{width:100%;height:100%;object-fit:contain;display:block}
+.croc-3d{width:100%;height:auto;object-fit:contain;display:block}
+.bank-3d{width:100%;height:100%;object-fit:cover;display:block}
+.mole-3d{width:100%;height:100%;object-fit:contain;display:block}
+.shin-3d{width:100%;height:100%;object-fit:contain;display:block}

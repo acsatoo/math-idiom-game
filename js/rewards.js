@@ -2366,27 +2366,7 @@
   }
 
   function gachaMachineSvg() {
-    return `<svg viewBox="0 0 180 205" class="gacha-svg" xmlns="http://www.w3.org/2000/svg">
-      <rect x="34" y="100" width="112" height="92" rx="14" fill="#ef4444" stroke="#1b2230" stroke-width="5"/>
-      <rect x="24" y="182" width="132" height="16" rx="8" fill="#b91c1c" stroke="#1b2230" stroke-width="4.5"/>
-      <circle cx="90" cy="64" r="56" fill="#e0f2fe" stroke="#1b2230" stroke-width="5"/>
-      <path d="M52,44 Q64,22 92,24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="6" stroke-linecap="round"/>
-      <g class="gacha-dome-balls">
-        <circle cx="64" cy="78" r="14" fill="#f43f5e" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="92" cy="84" r="14" fill="#38bdf8" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="116" cy="76" r="13" fill="#facc15" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="76" cy="58" r="13" fill="#4ade80" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="104" cy="56" r="13" fill="#c084fc" stroke="#1b2230" stroke-width="3"/>
-        <circle cx="90" cy="40" r="11" fill="#fb923c" stroke="#1b2230" stroke-width="3"/>
-      </g>
-      <rect x="58" y="106" width="64" height="36" rx="8" fill="#fffbeb" stroke="#1b2230" stroke-width="4"/>
-      <g class="gacha-crank-group">
-        <circle cx="90" cy="124" r="13" fill="#facc15" stroke="#1b2230" stroke-width="3.5"/>
-        <rect x="75" y="120" width="30" height="8" rx="4" fill="#f59e0b" stroke="#1b2230" stroke-width="2.5"/>
-      </g>
-      <rect x="64" y="150" width="52" height="28" rx="8" fill="#1e293b" stroke="#1b2230" stroke-width="3.5"/>
-      <rect x="70" y="154" width="40" height="12" rx="4" fill="#334155"/>
-    </svg>`;
+    return window.svg3dImg('gacha','gacha-svg gacha-3d');
   }
 
   function buildGachaSection(player, getSt, setSt, setToast, rerender) {

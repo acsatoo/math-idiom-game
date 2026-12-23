@@ -484,216 +484,19 @@
     } catch (e) { /* 忽略不支援的瀏覽器 */ }
   }
 
-  const COIN_SVG = `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="18" cy="18" r="16" fill="#ffbe0b" stroke="#1b2230" stroke-width="3"/>
-    <circle cx="18" cy="18" r="11.5" fill="#ffe066" stroke="#d97706" stroke-width="2"/>
-    <polygon points="18,9.5 20.4,14.6 26,15.3 21.8,19.1 22.9,24.6 18,21.8 13.1,24.6 14.2,19.1 10,15.3 15.6,14.6" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
-    <ellipse cx="12.5" cy="11.5" rx="3.2" ry="1.8" fill="#ffffff" opacity="0.7" transform="rotate(-32 12.5 11.5)"/>
-  </svg>`;
+  const COIN_SVG = window.svg3dImg('coin','coin-3d');
   function coinIcon(lg = false) {
     return el('span', { class: 'coin-ico' + (lg ? ' lg' : ''), html: COIN_SVG, 'aria-hidden': 'true' });
   }
 
   /* ---------- ROBLOX 方塊角色 SVG ---------- */
-  const HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="26,42 6,84 32,80" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="30" y="14" width="34" height="28" rx="6" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <rect x="28" y="8" width="38" height="11" rx="3" fill="#0074bd" stroke="#1b2230" stroke-width="3.5"/>
-    <polygon points="44,8 47,0 50,8" fill="#6ee7ff" stroke="#1b2230" stroke-width="2.5"/>
-    <circle cx="42" cy="27" r="3.2" fill="#1b2230"/>
-    <circle cx="55" cy="27" r="3.2" fill="#1b2230"/>
-    <path d="M42 34 Q48 39 55 34" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/>
-    <rect x="24" y="42" width="46" height="33" rx="4" fill="#0074bd" stroke="#1b2230" stroke-width="4"/>
-    <polygon points="47,49 54,57 47,65 40,57" fill="#6ee7ff" stroke="#1b2230" stroke-width="2.5"/>
-    <rect x="12" y="44" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <rect x="70" y="44" width="12" height="26" rx="4" fill="#f5cd30" stroke="#1b2230" stroke-width="4"/>
-    <rect x="28" y="75" width="16" height="24" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
-    <rect x="50" y="75" width="16" height="24" rx="3" fill="#00b06f" stroke="#1b2230" stroke-width="4"/>
-    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
-  </svg>`;
+  const HERO_SVG = window.svg3dImg('hero-ollie','hero-3d');
 
-  const VIC_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-    <!-- v184 升級：光暈＋披風＋地面陰影 -->
-    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#38bdf8" opacity="0.16"/>
-    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
-    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#1d4ed8" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#1d4ed8" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
-    <!-- 灰色連帽外套領帽 -->
-    <path d="M24,46 Q20,30 34,26 L60,26 Q74,30 70,46 Z" fill="#94a3b8" stroke="#1b2230" stroke-width="3.5"/>
-    <!-- 小耳朵 -->
-    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3"/>
-    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3"/>
-    <!-- 溫暖膚色方塊頭 -->
-    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f1c49a" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 俐落黑色短髮＋層次齊瀏海 -->
-    <path d="M28,26 L28,15 Q30,7 47,7 Q64,7 66,15 L66,26 L61,21 L57,26 L53,20 L48,25 L43,19 L39,25 L34,20 Z" fill="#181b20" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- 眉毛 -->
-    <path d="M36,24 L44,23.5 M50,23.5 L58,24" stroke="#181b20" stroke-width="2" stroke-linecap="round"/>
-    <!-- 帥氣黑眼睛＋小白點反光 -->
-    <circle cx="40.5" cy="29" r="3.1" fill="#1b2230"/><circle cx="39.5" cy="28" r="1" fill="#fff"/>
-    <circle cx="53.5" cy="29" r="3.1" fill="#1b2230"/><circle cx="52.5" cy="28" r="1" fill="#fff"/>
-    <!-- 自信微抿嘴角 -->
-    <path d="M43,36 Q47,38 52,35.5" fill="none" stroke="#9a5d42" stroke-width="2.5" stroke-linecap="round"/>
-    <!-- 內搭深炭褐 T 恤 -->
-    <rect x="25" y="42" width="44" height="33" rx="5" fill="#3f3a36" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 淺灰開襟拉鍊連帽外套 -->
-    <path d="M25,42 L41,42 L40,75 L25,75 Z" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M53,42 L69,42 L69,75 L54,75 Z" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <!-- 外套翻領與拉鍊 -->
-    <polygon points="33,42 42,42 40,51" fill="#cbd5e1" stroke="#1b2230" stroke-width="2"/>
-    <polygon points="61,42 52,42 54,51" fill="#cbd5e1" stroke="#1b2230" stroke-width="2"/>
-    <line x1="40.5" y1="50" x2="40.5" y2="74" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2"/>
-    <line x1="53.5" y1="50" x2="53.5" y2="74" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2"/>
-    <!-- 外套灰色袖子＋雙手 -->
-    <rect x="12" y="44" width="13" height="19" rx="4" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="12.5" y="61" width="12" height="9" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3.2"/>
-    <rect x="69" y="44" width="13" height="19" rx="4" fill="#aeb5be" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="69.5" y="61" width="12" height="9" rx="3.5" fill="#f1c49a" stroke="#1b2230" stroke-width="3.2"/>
-    <!-- 深灰長褲 -->
-    <rect x="28" y="75" width="16" height="24" rx="3" fill="#334155" stroke="#1b2230" stroke-width="3.8"/>
-    <rect x="50" y="75" width="16" height="24" rx="3" fill="#334155" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 發光鑽石能量劍 -->
-    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
-  
-    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
-    <polygon points="47,52 53,59 47,66 41,59" fill="#38bdf8" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/><polygon points="47,55.5 50,59 47,62.5 44,59" fill="#e0f2fe"/>
-    <rect x="24" y="70" width="46" height="8" rx="3" fill="#1e293b" stroke="#1b2230" stroke-width="2.6"/>
-    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#38bdf8" stroke="#1b2230" stroke-width="1.8"/>
-    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#0f172a" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#0f172a" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
-    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#38bdf8" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
-    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
-  </svg>`;
+  const VIC_HERO_SVG = window.svg3dImg('hero-vic','hero-3d');
 
-  const OLLIE_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-    <!-- v184 升級：光暈＋披風＋地面陰影 -->
-    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#fbbf24" opacity="0.16"/>
-    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
-    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#7c2d12" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#7c2d12" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
-    <!-- 小耳朵 -->
-    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
-    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
-    <!-- 白皙溫暖膚色方塊頭 -->
-    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 柔軟深棕黑短髮＋圓潤輕柔瀏海 -->
-    <path d="M27,25 L27,15 Q30,6 47,6 Q64,6 67,15 L67,25 L62,21 L58,24 L53,19 L48,24 L43,20 L38,24 L33,20 Z" fill="#2a221d" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- 柔和小眉毛 -->
-    <path d="M36,24 Q40,22.5 44,23.5 M50,23.5 Q54,22.5 58,24" stroke="#2a221d" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-    <!-- 圓滾滾亮晶晶大眼睛 -->
-    <circle cx="40.5" cy="29.5" r="3.4" fill="#1b2230"/><circle cx="39.3" cy="28.3" r="1.2" fill="#fff"/>
-    <circle cx="53.5" cy="29.5" r="3.4" fill="#1b2230"/><circle cx="52.3" cy="28.3" r="1.2" fill="#fff"/>
-    <!-- 淡淡腮紅與可愛微笑 -->
-    <ellipse cx="35.5" cy="34.5" rx="3" ry="1.6" fill="#f87171" opacity="0.4"/>
-    <ellipse cx="58.5" cy="34.5" rx="3" ry="1.6" fill="#f87171" opacity="0.4"/>
-    <path d="M43,36.5 Q47,39 51.5,36" fill="none" stroke="#a05a42" stroke-width="2.4" stroke-linecap="round"/>
-    <!-- 磚紅色圓領長袖上衣 -->
-    <rect x="24" y="42" width="46" height="33" rx="5" fill="#c94433" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 圓領領口細節 -->
-    <path d="M38,42 Q47,48 56,42" fill="none" stroke="#992b1e" stroke-width="3" stroke-linecap="round"/>
-    <!-- 左胸可愛小口袋 -->
-    <path d="M51,51 L63,51 L63,62 Q57,66 51,62 Z" fill="#b43929" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
-    <line x1="51" y1="54" x2="63" y2="54" stroke="#1b2230" stroke-width="1.6" opacity="0.6"/>
-    <!-- 磚紅色長袖＋小手 -->
-    <rect x="11" y="44" width="13" height="19" rx="4" fill="#c94433" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="11.5" y="61" width="12" height="9" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.2"/>
-    <rect x="70" y="44" width="13" height="19" rx="4" fill="#c94433" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="70.5" y="61" width="12" height="9" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3.2"/>
-    <!-- 深藍牛仔長褲 -->
-    <rect x="28" y="75" width="16" height="24" rx="3" fill="#2b4570" stroke="#1b2230" stroke-width="3.8"/>
-    <rect x="50" y="75" width="16" height="24" rx="3" fill="#2b4570" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 發光冒險寶劍 -->
-    <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-    <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
-  
-    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
-    <polygon points="35,52 37,56.5 41.5,57 38,60 39.2,64.5 35,62 30.8,64.5 32,60 28.5,57 33,56.5" fill="#fde047" stroke="#1b2230" stroke-width="1.8" stroke-linejoin="round"/>
-    <rect x="24" y="70" width="46" height="8" rx="3" fill="#451a03" stroke="#1b2230" stroke-width="2.6"/>
-    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#fbbf24" stroke="#1b2230" stroke-width="1.8"/>
-    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
-    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#fbbf24" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
-    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
-  </svg>`;
+  const OLLIE_HERO_SVG = window.svg3dImg('hero-ollie','hero-3d');
 
-  const SHAN_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-    <!-- v184 升級：光暈＋披風＋地面陰影 -->
-    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#f9a8d4" opacity="0.16"/>
-    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
-    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#be185d" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#be185d" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
-    <!-- 綁在腦後的黑色低馬尾 -->
-    <path d="M28,32 Q15,40 16,60 Q22,64 26,56 Q27,44 34,36 Z" fill="#1c1e22" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
-    <!-- 小耳朵 -->
-    <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3"/>
-    <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3"/>
-    <!-- 溫暖膚色方塊頭 -->
-    <rect x="30" y="13" width="34" height="29" rx="7" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 黑色空氣齊瀏海＋兩側公主髮絲 -->
-    <path d="M28,26 L28,15 Q30,6 47,6 Q64,6 66,15 L66,26 L62,21 L57,24 L53,18 L48,24 L43,18 L39,24 L34,20 Z" fill="#1c1e22" stroke="#1b2230" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M29,22 Q27,34 31,42" fill="none" stroke="#1c1e22" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M65,22 Q67,34 63,42" fill="none" stroke="#1c1e22" stroke-width="3.2" stroke-linecap="round"/>
-    <!-- 柔和小眉毛 -->
-    <path d="M36,24 Q40,22.5 44,23.5 M50,23.5 Q54,22.5 58,24" stroke="#1c1e22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <!-- 明亮笑眼 -->
-    <circle cx="40.5" cy="29" r="3" fill="#1b2230"/><circle cx="39.5" cy="28" r="1.1" fill="#fff"/>
-    <circle cx="53.5" cy="29" r="3" fill="#1b2230"/><circle cx="52.5" cy="28" r="1.1" fill="#fff"/>
-    <!-- 淡淡腮紅與燦爛露齒笑 -->
-    <ellipse cx="35.5" cy="34" rx="3" ry="1.6" fill="#fb7185" opacity="0.45"/>
-    <ellipse cx="58.5" cy="34" rx="3" ry="1.6" fill="#fb7185" opacity="0.45"/>
-    <path d="M41.5,35 Q47,41 52.5,35 Z" fill="#fff" stroke="#8a4738" stroke-width="1.8" stroke-linejoin="round"/>
-    <!-- 奶油白小花荷葉邊長袖上衣 -->
-    <rect x="24" y="42" width="46" height="33" rx="5" fill="#faf7f0" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 可愛荷葉小立領 -->
-    <path d="M35,43 Q38,39 41,43 Q44,39 47,43 Q50,39 53,43 Q56,39 59,43" fill="#faf7f0" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/>
-    <!-- 碎花點點圖案 -->
-    <circle cx="32" cy="51" r="1.8" fill="#fb7185"/>
-    <circle cx="44" cy="53" r="1.6" fill="#f43f5e"/>
-    <circle cx="58" cy="50" r="1.8" fill="#4ade80"/>
-    <circle cx="37" cy="61" r="1.7" fill="#4ade80"/>
-    <circle cx="50" cy="63" r="1.8" fill="#fb7185"/>
-    <circle cx="62" cy="60" r="1.5" fill="#f43f5e"/>
-    <circle cx="31" cy="68" r="1.6" fill="#f43f5e"/>
-    <circle cx="45" cy="70" r="1.6" fill="#fb7185"/>
-    <circle cx="57" cy="69" r="1.6" fill="#4ade80"/>
-    <!-- 奶油白長袖＋小手 -->
-    <rect x="11" y="44" width="13" height="19" rx="4" fill="#faf7f0" stroke="#1b2230" stroke-width="3.5"/>
-    <circle cx="17.5" cy="52" r="1.5" fill="#fb7185"/>
-    <rect x="11.5" y="61" width="12" height="9" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.2"/>
-    <rect x="70" y="44" width="13" height="19" rx="4" fill="#faf7f0" stroke="#1b2230" stroke-width="3.5"/>
-    <circle cx="76.5" cy="53" r="1.5" fill="#f43f5e"/>
-    <rect x="70.5" y="61" width="12" height="9" rx="3.5" fill="#f4cdb0" stroke="#1b2230" stroke-width="3.2"/>
-    <!-- 柔粉裙擺／長褲 -->
-    <rect x="26" y="75" width="20" height="24" rx="4" fill="#f472b6" stroke="#1b2230" stroke-width="3.8"/>
-    <rect x="48" y="75" width="20" height="24" rx="4" fill="#f472b6" stroke="#1b2230" stroke-width="3.8"/>
-    <!-- 閃亮冒險光劍 -->
-    <polygon points="88,8 98,16 90,54 80,52" fill="#f9a8d4" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-    <rect x="73" y="50" width="24" height="7" rx="2" fill="#facc15" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
-  
-    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
-    <path d="M47,48 L38,43 Q35,48 38,53 Z M47,48 L56,43 Q59,48 56,53 Z" fill="#f43f5e" stroke="#1b2230" stroke-width="2" stroke-linejoin="round"/><circle cx="47" cy="48" r="3.2" fill="#fde047" stroke="#1b2230" stroke-width="1.8"/>
-    <rect x="24" y="70" width="46" height="8" rx="3" fill="#9d174d" stroke="#1b2230" stroke-width="2.6"/>
-    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#fde047" stroke="#1b2230" stroke-width="1.8"/>
-    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#9d174d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#9d174d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
-    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
-    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
-    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#f9a8d4" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
-    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
-  </svg>`;
+  const SHAN_HERO_SVG = window.svg3dImg('hero-shan','hero-3d');
 
   /* ---------- 👗 3D 套裝（js/outfit.js，v202） ----------
      首頁輪播／橫幅三人組／戰鬥舞台共用裝備套裝 3D 圖。
@@ -727,27 +530,9 @@
     return HERO_SVG;
   }
 
-  const SLASH_SVG = (crit) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18 96 Q54 22 108 14 Q68 50 36 106 Z" fill="${crit ? '#fff176' : '#aef7ff'}" stroke="${crit ? '#ff6b00' : '#00b4ff'}" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M32 100 Q62 42 104 24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-  </svg>`;
+  const SLASH_SVG = (crit) => window.svg3dImg('slash','slash-3d'+(crit?' crit':''));
 
-  const DRAGON_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="56,34 94,16 86,52" fill="#ff9f43" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="62,40 90,28 84,48" fill="#f5cd30" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="34" y="44" width="42" height="34" rx="5" fill="#e03c31" stroke="#1b2230" stroke-width="4"/>
-    <rect x="36" y="54" width="18" height="22" rx="3" fill="#f5cd30" stroke="#1b2230" stroke-width="3"/>
-    <rect x="14" y="20" width="38" height="28" rx="5" fill="#e03c31" stroke="#1b2230" stroke-width="4"/>
-    <polygon points="34,20 40,6 46,20" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="44,20 50,8 54,20" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="20" y="27" width="9" height="8" rx="2" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
-    <rect x="21" y="29" width="4" height="5" fill="#1b2230"/>
-    <polygon points="16,44 22,52 27,44" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
-    <polygon points="27,44 33,52 38,44" fill="#fff" stroke="#1b2230" stroke-width="2.5"/>
-    <rect x="36" y="78" width="14" height="14" rx="3" fill="#c02a20" stroke="#1b2230" stroke-width="4"/>
-    <rect x="58" y="78" width="14" height="14" rx="3" fill="#c02a20" stroke="#1b2230" stroke-width="4"/>
-    <polygon points="76,66 96,58 92,76" fill="#e03c31" stroke="#1b2230" stroke-width="4" stroke-linejoin="round"/>
-  </svg>`;
+  const DRAGON_SVG = window.svg3dImg('dragon','dragon-3d');
 
   /* ---------- 隨機抽怪獸（30 種 × 5 等級） ---------- */
   function pickMonster(excludeId) {
@@ -2166,17 +1951,7 @@
     const foes = [0, 1, 2].map(k => pool.length ? pool[(pool.indexOf(featured) + k * 3) % pool.length] : null);
     const foeSrc = m => (m && window.getMonsterImgSrc) ? window.getMonsterImgSrc(m) : 'img/monsters/fire-dragon.svg?v=24';
     // 手遊風 logo 標記：漸層圓角方塊＋小島與星（v189 拿掉 RPG 紋章盾）
-    const crestSvg = `<svg viewBox="0 0 120 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db8e8"/><stop offset=".55" stop-color="#8b9fe8"/><stop offset="1" stop-color="#b48fd6"/></linearGradient>
-      <linearGradient id="crestIsle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dcb0"/><stop offset="1" stop-color="#6fbc7e"/></linearGradient></defs>
-      <rect x="14" y="6" width="92" height="92" rx="26" fill="url(#crestBg)"/>
-      <rect x="14" y="6" width="92" height="92" rx="26" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
-      <path d="M22,74 Q60,60 98,74 Q92,88 60,88 Q28,88 22,74Z" fill="#f2e2b8"/>
-      <path d="M34,72 Q44,44 60,40 Q76,44 86,72 Q60,62 34,72Z" fill="url(#crestIsle)"/>
-      <path d="M60,40 Q54,56 52,70 M60,40 Q67,54 69,70" fill="none" stroke="rgba(70,130,80,.5)" stroke-width="3" stroke-linecap="round"/>
-      <polygon points="60,12 63.4,21 72.5,21.4 65.4,27 67.8,36 60,30.8 52.2,36 54.6,27 47.5,21.4 56.6,21" fill="#fff3c4"/>
-      <circle cx="32" cy="30" r="3.4" fill="rgba(255,255,255,.85)"/><circle cx="90" cy="38" r="2.8" fill="rgba(255,255,255,.7)"/>
-    </svg>`;
+    const crestSvg = window.svg3dImg('crest','crest-3d');
     const $heroStage = el('div', { class: 'home-hero-stage home-battle-stage' },
       el('div', { class: 'home-stage-stars' }),
       ...embers,
@@ -4065,18 +3840,7 @@
   }
 
   /* ---------- 勝利寶箱（大獎機率 1%~5% 依怪獸等級） ---------- */
-  const CHEST_SVG = `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
-    <rect x="14" y="24" width="92" height="28" rx="6" fill="#c67628" stroke="#1b2230" stroke-width="4.5"/>
-    <rect x="14" y="48" width="92" height="40" rx="5" fill="#9c5618" stroke="#1b2230" stroke-width="4.5"/>
-    <rect x="14" y="44" width="92" height="10" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="24" y="24" width="12" height="64" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="84" y="24" width="12" height="64" fill="#f5cd30" stroke="#1b2230" stroke-width="3.5"/>
-    <rect x="49" y="39" width="22" height="22" rx="4" fill="#ffe066" stroke="#1b2230" stroke-width="3.5"/>
-    <circle cx="60" cy="48" r="3.5" fill="#1b2230"/>
-    <rect x="58" y="50" width="4" height="6" fill="#1b2230"/>
-    <polygon points="18,12 22,4 26,12 34,15 26,18 22,26 18,18 10,15" fill="#ffe066" stroke="#1b2230" stroke-width="2"/>
-    <polygon points="98,8 101,2 104,8 110,11 104,14 101,20 98,14 92,11" fill="#6ee7ff" stroke="#1b2230" stroke-width="2"/>
-  </svg>`;
+  const CHEST_SVG = window.svg3dImg('chest','chest-3d');
 
   const GRAND_PRIZES = [
     { emoji: '🥩', name: '吃牛排 1 次', desc: '香噴噴大牛排券！快截圖找爸媽兌換！' },
