@@ -1191,11 +1191,12 @@
         el('div', { html: BANK_BOTTOM_SVG }),
         el('span', { class: 'frog-sign' }, '🚩 起點岸邊')
       );
-      const $frog = el('div', { class: 'frog-hero', html: FROG_SVG });
+      const $frog = el('div', { class: 'frog-hero' }, el('img', { class: 'frog-hero-img', src: 'data:image/webp;base64,' + (window.FROG_IMAGE_DATA || {}).frog, alt: '青蛙' }));
       const $board = el('div', { class: 'frog-board' });
       const $fb = el('div');
 
       const $river = el('div', { class: 'frog-river' },
+        el('div', { class: 'frog-ripples', 'aria-hidden': 'true' }),
         $goal,
         $board,
         $bank,
@@ -1211,6 +1212,20 @@
         const x = (tRect.left - rRect.left) + (tRect.width - fw) / 2;
         const y = (tRect.top - rRect.top) + (tRect.height - fh) / 2;
         $frog.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        const img = $frog.querySelector('.frog-hero-img');
+        if (img && img.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.animate([
+            { transform: 'translateY(0) scale(1,1)' },
+            { transform: 'translateY(-46px) scale(0.94,1.08)', offset: 0.45 },
+            { transform: 'translateY(0) scale(1.08,0.9)', offset: 0.82 },
+            { transform: 'translateY(0) scale(1,1)' }
+          ], { duration: 440, easing: 'cubic-bezier(.22,1,.36,1)' });
+        }
+        const splash = el('div', { class: 'frog-splash', 'aria-hidden': 'true' });
+        splash.style.left = (x + fw / 2) + 'px';
+        splash.style.top = (y + fh - 8) + 'px';
+        $river.appendChild(splash);
+        setTimeout(() => splash.remove(), 750);
       }
 
       // 同時產生 4 排 × (3 或 4) 片荷葉（畫面由上到下為第 4 排 → 第 3 排 → 第 2 排 → 第 1 排）
@@ -1223,7 +1238,7 @@
 
         options.forEach((opt, colIdx) => {
           const pad = el('button', { class: 'lily-pad' },
-            el('span', { class: 'pad-bg', html: LILY_PAD_SVG((step + colIdx) % 4 === 0) }),
+            el('span', { class: 'pad-bg pad-v' + ((step + colIdx) % 4) }, el('img', { class: 'pad-img', src: 'data:image/webp;base64,' + (window.FROG_IMAGE_DATA || {}).lily, alt: '' })),
             el('span', { class: 'pad-label' }, showZhuyin ? rubyChar(opt.ch, opt.zy) : opt.ch)
           );
           pad.addEventListener('click', () => {
@@ -1250,7 +1265,7 @@
                 battle.hitBoss();
                 App.confetti(28);
                 updateHud();
-                setTimeout(() => moveFrogTo($goal), 360);
+                setTimeout(() => { moveFrogTo($goal); $frog.classList.add('celebrate'); }, 360);
 
                 const goNext = () => {
                   if (battle.isHeroDead() || battle.isBossDead()) return finish();
