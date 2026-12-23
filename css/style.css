@@ -5778,3 +5778,48 @@ rt, rt.zy-rt {
 @media (max-width: 720px) {
   .outfit-shop-modal-box { padding: 14px 12px; border-radius: 18px; }
 }
+
+/* ---------- v202 3D 套裝圖：深色底羽化＋screen 混合融入深色背景 ---------- */
+.suit-figure { display: block; width: 100%; height: 100%; }
+.suit-img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  mix-blend-mode: screen;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none; user-select: none;
+}
+/* 首頁輪播：3D 圖直式，置中縮放，聚光燈保留，浮動光效 */
+.player-slide-art .suit-figure { width: 68%; margin: 0 auto; aspect-ratio: 1 / 2; }
+.player-slide.is-center .suit-figure {
+  animation: suitFloat 2.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 22px rgba(190,215,250,.45));
+}
+@keyframes suitFloat { from { transform: translateY(4px); } to { transform: translateY(-6px); } }
+.player-carousel-wrap { height: calc(min(62vw, 300px) * 1.02 + 124px); }
+/* 頂部橫幅三人組小圖 */
+.home-hero-ico .suit-figure { width: 100%; height: 100%; }
+.home-hero-ico .suit-img { object-fit: cover; object-position: 50% 18%; }
+/* 戰鬥舞台 */
+.fighter .suit-figure { width: 100%; height: 100%; }
+.fighter.hero { width: 92px; height: 118px; }
+@media (max-width: 560px) { .fighter.hero { width: 68px; height: 90px; } }
+.owl .suit-figure { width: 64px; height: 86px; }
+/* 套裝商店 */
+.suit-shop-avatar { height: 400px; }
+.suit-shop-avatar .suit-figure { width: 200px; height: 100%; margin: 0 auto; }
+.suit-shop-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.suit-shop-item-art { width: 118px; height: 190px; }
+.suit-shop-item-art .suit-preview-img { width: 100%; height: 100%; }
+@media (max-width: 720px) {
+  .suit-shop-avatar { height: 300px; }
+  .suit-shop-item-art { width: 96px; height: 158px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-slide.is-center .suit-figure { animation: none; }
+}

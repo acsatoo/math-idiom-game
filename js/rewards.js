@@ -239,19 +239,17 @@
     } catch (e) {}
   }
 
-  /* ---------- 造型商店存檔（第 2 步）：shopBought._outfit ----------
-     結構：{ owned:[itemId...], equipped:{top,pants,shoes,hair,eyes,weapon}, updatedAt }
-     equipped 值為 item id 或 null（null＝預設造型）。目錄/清洗規則在 js/outfit.js，
-     且 index.html 中 rewards.js 先於 outfit.js 載入，所以一律在呼叫當下 lazy 取 window.Outfit，
-     不可在載入期快取。Outfit 不存在時 getOutfit 回空造型、購買/裝備直接失敗不寫檔，
-     但合併仍以通用清洗保留既有 _outfit，不因目錄缺席把造型洗掉。 */
-  const OUTFIT_CATS = ['top', 'pants', 'shoes', 'hair', 'eyes', 'weapon'];
-  const testOutfits = {}; // 54088 測試造型：只放記憶體（每玩家一份，起始為空），不寫 localStorage/雲端
+  /* ---------- 3D 套裝商店存檔（v202）：shopBought._outfit v2 ----------
+     結構：{ v:2, ownedSuits:[suitId], equippedSuit:suitId, legacyRefunded:bool,
+             legacyRefundCoins:n, legacyOwned?:[舊單品id]（未退幣前暫存）, updatedAt }
+     舊單品商店（v197-v201）已買單品一次性全額退幣：legacyOwned 價格總和加回金幣後
+     標記 legacyRefunded 並清除 legacyOwned；合併時 refunded 取 OR、絕不重複退。
+     目錄/清洗在 js/outfit.js，rewards.js 先載入，故呼叫當下 lazy 取 window.Outfit。 */
+  const testOutfits = {}; // 54088 測試造型：只放記憶體，不寫 localStorage/雲端
 
   function outfitApi() {
-    return (window.Outfit && window.Outfit.normalizeOutfit && window.Outfit.itemById) ? window.Outfit : null;
+    return (window.Outfit && window.Outfit.normalizeOutfit && window.Outfit.suitById) ? window.Outfit : null;
   }
-  // 玩家名正規化：只接受正式玩家名與已知別名，其餘回 null（不像 Outfit.normPlayer 預設 Ollie，避免寫錯玩家存檔）
   function canonicalPlayer(player) {
     const p = String(player == null ? '' : player).trim();
     if (PLAYERS.indexOf(p) >= 0) return p;
@@ -260,75 +258,111 @@
     if (p === 'k') return 'Ollie';
     return null;
   }
-  function emptyOutfit() {
-    const equipped = {};
-    OUTFIT_CATS.forEach(c => { equipped[c] = null; });
-    return { owned: [], equipped };
+  function emptyOutfit(player) {
+    const api = outfitApi();
+    const name = canonicalPlayer(player);
+    return {
+      v: 2, ownedSuits: [],
+      equippedSuit: api && name ? api.defaultSuitId(name) : null,
+      legacyRefunded: false, legacyRefundCoins: 0
+    };
   }
-  // 清洗 _outfit 原始資料（含 updatedAt）；raw 不是物件回 null（代表「沒有造型資料」，合併時不動另一邊）
+  // 清洗 _outfit（含 updatedAt 與未退幣的舊單品清單）；raw 不是物件回 null
   function cleanOutfitRaw(player, raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     const ts = Math.max(0, Number(raw.updatedAt) || 0);
     const api = outfitApi();
     const name = canonicalPlayer(player);
+    let base;
     if (api && name) {
-      const n = api.normalizeOutfit(name, raw);
-      return { owned: n.owned, equipped: n.equipped, updatedAt: ts };
+      base = api.normalizeOutfit(name, raw);
+    } else {
+      const ownedSuits = [];
+      (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
+        if (typeof id === 'string' && /^(ollie|shan|vic)-[a-z]+$/.test(id) &&
+            ownedSuits.indexOf(id) < 0 && ownedSuits.length < 6) ownedSuits.push(id);
+      });
+      base = {
+        v: 2, ownedSuits,
+        equippedSuit: typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null,
+        legacyRefunded: !!raw.legacyRefunded,
+        legacyRefundCoins: Math.max(0, Math.floor(Number(raw.legacyRefundCoins) || 0))
+      };
     }
-    // Outfit 未載入或玩家未知：通用清洗（id 格式/分類前綴/去重/上限），保留資料等目錄回來再嚴格清洗
-    const owned = [];
-    const seen = new Set();
-    (Array.isArray(raw.owned) ? raw.owned : []).forEach(id => {
-      if (typeof id === 'string' && /^[bg]-(top|pants|shoes|hair|eyes|weapon)-/.test(id) &&
-          !seen.has(id) && owned.length < 200) {
-        seen.add(id);
-        owned.push(id);
-      }
-    });
-    const equipped = emptyOutfit().equipped;
-    const eq = (raw.equipped && typeof raw.equipped === 'object') ? raw.equipped : {};
-    OUTFIT_CATS.forEach(cat => {
-      const id = eq[cat];
-      if (typeof id === 'string' && seen.has(id) && id.split('-')[1] === cat) equipped[cat] = id;
-    });
-    return { owned, equipped, updatedAt: ts };
+    const out = Object.assign({}, base, { updatedAt: ts });
+    if (!out.legacyRefunded) {
+      // 舊格式 owned 或暫存 legacyOwned：保留到退幣完成，避免合併/同步把退幣資格洗掉
+      const legacySrc = Array.isArray(raw.legacyOwned) ? raw.legacyOwned
+        : (Array.isArray(raw.owned) ? raw.owned : []);
+      const legacyOwned = [];
+      legacySrc.forEach(id => {
+        if (typeof id === 'string' && /^[bg]-(top|pants|shoes|hair|eyes|weapon)-/.test(id) &&
+            legacyOwned.indexOf(id) < 0 && legacyOwned.length < 200) legacyOwned.push(id);
+      });
+      if (legacyOwned.length) out.legacyOwned = legacyOwned;
+      else if (raw.owned || raw.equipped) out.legacyOwned = []; // 舊格式但沒買過：待標記完成遷移
+    }
+    return out;
   }
-  /* _outfit 合併：owned 取聯集（已買造型永不遺失）、equipped 依 updatedAt 較新者為準
-     （同時間取 target）、updatedAt 取較大。舊後端未重部署時雲端會丟棄 _outfit，
-     靠這裡把本機造型合併回雲端快照，本機造型才不會被洗掉。 */
+  /* _outfit 合併：ownedSuits 聯集、equippedSuit 依 updatedAt 較新者、
+     legacyRefunded 取 OR（任一邊退過就不再退）、legacyRefundCoins 取較大、
+     未退幣時 legacyOwned 取聯集。 */
   function mergeOutfitMeta(targetSb, srcSb, player) {
     const src = cleanOutfitRaw(player, srcSb && srcSb._outfit);
-    if (!src) return false; // 來源沒有造型資料：不動 target
+    if (!src) return false;
     const tgt = cleanOutfitRaw(player, targetSb._outfit);
     if (!tgt) {
-      // target 沒有造型（舊雲端快照/舊裝置）：直接採用來源，避免洗掉已買造型
-      const hasData = src.owned.length > 0 || src.updatedAt > 0 ||
-        OUTFIT_CATS.some(c => src.equipped[c]);
+      const hasData = src.ownedSuits.length > 0 || src.updatedAt > 0 || src.legacyRefunded ||
+        (src.legacyOwned && src.legacyOwned.length > 0);
       if (!hasData) return false;
       targetSb._outfit = src;
       return true;
     }
-    const owned = tgt.owned.slice();
-    const seen = new Set(owned);
-    src.owned.forEach(id => {
-      if (!seen.has(id) && owned.length < 200) { seen.add(id); owned.push(id); }
-    });
-    const equippedSrc = src.updatedAt > tgt.updatedAt ? src.equipped : tgt.equipped;
-    const equipped = emptyOutfit().equipped;
-    OUTFIT_CATS.forEach(cat => {
-      const id = equippedSrc[cat];
-      if (id && seen.has(id)) equipped[cat] = id;
-    });
-    let merged = { owned, equipped, updatedAt: Math.max(src.updatedAt, tgt.updatedAt) };
+    const ownedSuits = tgt.ownedSuits.slice();
+    src.ownedSuits.forEach(id => { if (ownedSuits.indexOf(id) < 0) ownedSuits.push(id); });
+    const refunded = !!(tgt.legacyRefunded || src.legacyRefunded);
+    const merged = {
+      v: 2,
+      ownedSuits,
+      equippedSuit: src.updatedAt > tgt.updatedAt ? src.equippedSuit : tgt.equippedSuit,
+      legacyRefunded: refunded,
+      legacyRefundCoins: Math.max(tgt.legacyRefundCoins || 0, src.legacyRefundCoins || 0),
+      updatedAt: Math.max(src.updatedAt, tgt.updatedAt)
+    };
+    if (!refunded) {
+      const legacyOwned = (tgt.legacyOwned || []).slice();
+      (src.legacyOwned || []).forEach(id => {
+        if (legacyOwned.indexOf(id) < 0 && legacyOwned.length < 200) legacyOwned.push(id);
+      });
+      if (legacyOwned.length || tgt.legacyOwned || src.legacyOwned) merged.legacyOwned = legacyOwned;
+    }
     const api = outfitApi();
     const name = canonicalPlayer(player);
-    if (api && name) { // 聯集後再嚴格清洗一次（性別/分類），equipped 已在聯集內不會被誤刪
+    let final = merged;
+    if (api && name) {
       const n = api.normalizeOutfit(name, merged);
-      merged = { owned: n.owned, equipped: n.equipped, updatedAt: merged.updatedAt };
+      final = Object.assign({}, n, { updatedAt: merged.updatedAt });
+      if (merged.legacyOwned) final.legacyOwned = merged.legacyOwned;
     }
-    if (JSON.stringify(merged) === JSON.stringify(tgt)) return false;
-    targetSb._outfit = merged;
+    if (JSON.stringify(final) === JSON.stringify(tgt)) return false;
+    targetSb._outfit = final;
     return true;
+  }
+  /* 一次性退幣遷移：舊單品全額退還。回傳退幣金額（0＝無需退/已退）。
+     只在真實存檔執行；呼叫端負責 saveLocal/pushToSheet（或傳入 push=true 代勞）。 */
+  function applyLegacyRefund(name, st) {
+    const api = outfitApi();
+    if (!api || !name || !st.shopBought) return 0;
+    const clean = cleanOutfitRaw(name, st.shopBought._outfit);
+    if (!clean || clean.legacyRefunded || !clean.legacyOwned) return 0;
+    const refund = api.legacyRefundFor(name, clean.legacyOwned);
+    st.coins = (Number(st.coins) || 0) + refund;
+    st.shopBought._outfit = {
+      v: 2, ownedSuits: clean.ownedSuits, equippedSuit: clean.equippedSuit,
+      legacyRefunded: true, legacyRefundCoins: refund,
+      updatedAt: Math.max(Date.now(), (clean.updatedAt || 0) + 1)
+    };
+    return refund;
   }
 
   function mergeProtectedMeta(targetState, sourceState, player) {
@@ -409,6 +443,8 @@
         const localHasData = local.coins > 0 || local.certs > 0 ||
           Object.keys(local.cards).length > 0 || local.vouchers.length > 0 ||
           Object.keys((local.shopBought && local.shopBought._dex) || {}).length > 0 ||
+          (((local.shopBought && local.shopBought._outfit) || {}).ownedSuits || []).length > 0 ||
+          (((local.shopBought && local.shopBought._outfit) || {}).legacyOwned || []).length > 0 ||
           (((local.shopBought && local.shopBought._outfit) || {}).owned || []).length > 0;
         if (remoteEmpty && localHasData) {
           pushToSheet(player, local, '初始化同步', '從本機上傳現有資料');
@@ -418,9 +454,11 @@
         // 將本機已解鎖的怪獸圖鑑、造型與領獎紀錄合併進雲端資料，避免舊雲端快照覆蓋新進度！
         // （舊後端未重部署時雲端沒有 _outfit，靠這裡把本機造型合併回來，不被洗掉）
         const mergedLocalIn = mergeProtectedMeta(remote, local, player);
+        const refundCoins = applyLegacyRefund(canonicalPlayer(player), remote);
         saveLocal(player, remote);
-        if (mergedLocalIn) {
-          pushToSheet(player, remote, '圖鑑同步補傳', '補傳本機最新怪獸圖鑑/造型紀錄');
+        if (mergedLocalIn || refundCoins > 0) {
+          pushToSheet(player, remote, refundCoins > 0 ? '造型退幣遷移' : '圖鑑同步補傳',
+            refundCoins > 0 ? `舊單品商店全額退幣 ${refundCoins} 金幣，改賣 3D 套裝` : '補傳本機最新怪獸圖鑑/造型紀錄');
         }
         syncStatus = { state: 'ok', msg: '已與 Google Sheet 同步' };
         return remote;
@@ -494,33 +532,41 @@
     return task;
   }
 
-  /* ---------- 造型商店 API（第 2 步，UI 第 3 步串接） ----------
-     opts.test=true（54088）：免費、只改記憶體 testOutfits，不寫 localStorage/雲端、不扣金幣；
-     未傳 opts.test 時自動跟隨 App.state.testMode（比照 getPartnerId/getItems），
-     所以 54088 即使 UI 忘了傳 test 也不會寫入真實紀錄。opts.test=false 可強制走真實存檔。
-     回傳一律 { ok, code, reason, coins, outfit:{owned,equipped}, test }，
-     成功另含 price/item（真實購買另含 state）；reason 為可直接顯示的中文訊息。 */
+  /* ---------- 3D 套裝商店 API（v202） ----------
+     opts.test=true（54088）：無限金幣、只改記憶體 testOutfits，不寫 localStorage/雲端；
+     未傳 opts.test 時自動跟隨 App.state.testMode。回傳 { ok, code, reason, coins, outfit, test }。 */
   function isOutfitTest(opts) {
     if (opts && opts.test !== undefined) return !!opts.test;
     return !!(window.App && App.state && App.state.testMode);
   }
   function getTestOutfit(name) {
     if (!testOutfits[name]) {
-      testOutfits[name] = { owned: [], equipped: emptyOutfit().equipped, updatedAt: 0 };
+      testOutfits[name] = Object.assign(emptyOutfit(name), { legacyRefunded: true, updatedAt: 0 });
     }
     return testOutfits[name];
   }
   function outfitView(name, raw) {
     const api = outfitApi();
-    if (!api) return emptyOutfit();
+    if (!api) return emptyOutfit(name);
     const n = api.normalizeOutfit(name, raw);
-    return { owned: n.owned.slice(), equipped: Object.assign({}, n.equipped) };
+    return {
+      v: 2, ownedSuits: n.ownedSuits.slice(), equippedSuit: n.equippedSuit,
+      legacyRefunded: n.legacyRefunded, legacyRefundCoins: n.legacyRefundCoins
+    };
   }
   function getOutfit(player, opts) {
     const name = canonicalPlayer(player);
-    if (!name || !outfitApi()) return emptyOutfit(); // 目錄未載入/未知玩家：回空造型（預設外觀）
+    if (!name || !outfitApi()) return emptyOutfit(player);
     if (isOutfitTest(opts)) return outfitView(name, getTestOutfit(name));
     const st = loadLocal(name);
+    const hadLegacy = !!(st.shopBought && st.shopBought._outfit &&
+      !st.shopBought._outfit.legacyRefunded &&
+      (st.shopBought._outfit.legacyOwned || st.shopBought._outfit.owned));
+    const refund = applyLegacyRefund(name, st); // 舊單品全額退幣（一次性）
+    if (hadLegacy) {
+      saveLocal(name, st);
+      pushToSheet(name, st, '造型退幣遷移', `舊單品商店全額退幣 ${refund} 金幣，改賣 3D 套裝`);
+    }
     return outfitView(name, st.shopBought && st.shopBought._outfit);
   }
   function resetTestOutfit(player) {
@@ -528,94 +574,94 @@
     if (name) delete testOutfits[name];
     return getOutfit(player, { test: true });
   }
-  function buyOutfitItem(player, itemId, opts) {
+  function buySuit(player, suitId, opts) {
     const name = canonicalPlayer(player);
     const test = isOutfitTest(opts);
     const fail = (code, reason, coins, outfit) =>
-      ({ ok: false, code, reason, coins: coins || 0, outfit: outfit || emptyOutfit(), test });
+      ({ ok: false, code, reason, coins: coins || 0, outfit: outfit || emptyOutfit(player), test });
     if (!name) return fail('BAD_PLAYER', '未知玩家');
     const api = outfitApi();
     if (!api) return fail('NO_CATALOG', '造型目錄尚未載入，請重新整理頁面', loadLocal(name).coins);
-    const item = api.itemById(itemId);
-    if (!item) return fail('NOT_FOUND', '找不到這件造型商品', loadLocal(name).coins, getOutfit(name, opts));
-    if (item.gender !== api.genderFor(name)) {
-      return fail('WRONG_GENDER', '這件造型不是你的專屬商品喔', loadLocal(name).coins, getOutfit(name, opts));
-    }
-    if (test) { // 54088：免費模擬，只改記憶體
+    const suit = api.suitById(suitId);
+    if (!suit) return fail('NOT_FOUND', '找不到這套造型', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.player !== name) return fail('WRONG_PLAYER', '這套造型是別人的專屬喔', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.price === 0) return equipSuit(name, suit.id, opts); // 預設免費直接裝備
+    if (test) {
       const t = getTestOutfit(name);
       const view = outfitView(name, t);
-      if (view.owned.indexOf(item.id) >= 0) {
-        return fail('ALREADY_OWNED', '已經擁有這件造型囉', loadLocal(name).coins, view);
-      }
-      t.owned = view.owned.concat(item.id);
-      t.equipped = Object.assign({}, view.equipped, { [item.cat]: item.id });
+      if (view.ownedSuits.indexOf(suit.id) >= 0) return fail('ALREADY_OWNED', '已經擁有這套造型囉', loadLocal(name).coins, view);
+      t.ownedSuits = view.ownedSuits.concat(suit.id);
+      t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
-      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item, outfit: outfitView(name, t), test: true };
+      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
+    applyLegacyRefund(name, st);
     const view = outfitView(name, st.shopBought && st.shopBought._outfit);
-    if (view.owned.indexOf(item.id) >= 0) return fail('ALREADY_OWNED', '已經擁有這件造型囉', st.coins, view);
-    if (st.coins < item.price) {
-      return fail('INSUFFICIENT_COINS', `金幣不夠（需要 ${item.price} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
+    if (view.ownedSuits.indexOf(suit.id) >= 0) return fail('ALREADY_OWNED', '已經擁有這套造型囉', st.coins, view);
+    if (st.coins < suit.price) {
+      return fail('INSUFFICIENT_COINS', `金幣不夠（需要 ${suit.price} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
     }
     const prevTs = Number(st.shopBought && st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
-    st.coins -= item.price;
+    st.coins -= suit.price;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
-    const owned = view.owned.concat(item.id);
-    const equipped = Object.assign({}, view.equipped, { [item.cat]: item.id }); // 買完自動裝備
-    st.shopBought._outfit = { owned, equipped, updatedAt: Math.max(Date.now(), prevTs + 1) };
+    const ownedSuits = view.ownedSuits.concat(suit.id);
+    st.shopBought._outfit = {
+      v: 2, ownedSuits, equippedSuit: suit.id, // 買完自動裝備
+      legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
+      updatedAt: Math.max(Date.now(), prevTs + 1)
+    };
     saveLocal(name, st);
-    pushToSheet(name, st, '造型商店', `購買造型「${item.name}」花費 ${item.price} 金幣`);
+    pushToSheet(name, st, '造型商店', `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
     return {
-      ok: true, code: '', reason: '', coins: st.coins, price: item.price, item,
-      outfit: { owned: owned.slice(), equipped: Object.assign({}, equipped) }, state: st, test: false
+      ok: true, code: '', reason: '', coins: st.coins, price: suit.price, item: suit, suit,
+      outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
     };
   }
-  function equipOutfitItem(player, cat, itemIdOrNull, opts) {
+  function equipSuit(player, suitId, opts) {
     const name = canonicalPlayer(player);
     const test = isOutfitTest(opts);
     const fail = (code, reason, coins, outfit) =>
-      ({ ok: false, code, reason, coins: coins || 0, outfit: outfit || emptyOutfit(), test });
+      ({ ok: false, code, reason, coins: coins || 0, outfit: outfit || emptyOutfit(player), test });
     if (!name) return fail('BAD_PLAYER', '未知玩家');
     const api = outfitApi();
     if (!api) return fail('NO_CATALOG', '造型目錄尚未載入，請重新整理頁面', loadLocal(name).coins);
-    if (OUTFIT_CATS.indexOf(cat) < 0) return fail('BAD_CATEGORY', '未知的造型分類', loadLocal(name).coins, getOutfit(name, opts));
-    const itemId = (itemIdOrNull == null || itemIdOrNull === '') ? null : String(itemIdOrNull);
-    let item = null;
-    if (itemId) {
-      item = api.itemById(itemId);
-      if (!item) return fail('NOT_FOUND', '找不到這件造型商品', loadLocal(name).coins, getOutfit(name, opts));
-      if (item.cat !== cat) return fail('CATEGORY_MISMATCH', '這件造型不屬於這個分類', loadLocal(name).coins, getOutfit(name, opts));
-      if (item.gender !== api.genderFor(name)) return fail('WRONG_GENDER', '這件造型不是你的專屬商品喔', loadLocal(name).coins, getOutfit(name, opts));
-    }
-    const catMeta = (api.CATEGORIES || []).find(c => c.id === cat);
-    const catName = catMeta ? catMeta.name : cat;
-    if (test) { // 54088：只改記憶體，不寫記錄
+    const suit = api.suitById(suitId);
+    if (!suit) return fail('NOT_FOUND', '找不到這套造型', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.player !== name) return fail('WRONG_PLAYER', '這套造型是別人的專屬喔', loadLocal(name).coins, getOutfit(name, opts));
+    if (test) {
       const t = getTestOutfit(name);
       const view = outfitView(name, t);
-      if (itemId && view.owned.indexOf(itemId) < 0) return fail('NOT_OWNED', '還沒擁有這件造型喔', loadLocal(name).coins, view);
-      t.owned = view.owned;
-      t.equipped = Object.assign({}, view.equipped, { [cat]: itemId });
+      if (suit.price > 0 && view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '還沒擁有這套造型喔', loadLocal(name).coins, view);
+      t.ownedSuits = view.ownedSuits;
+      t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
-      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, item, outfit: outfitView(name, t), test: true };
+      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, item: suit, suit, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
+    applyLegacyRefund(name, st);
     const view = outfitView(name, st.shopBought && st.shopBought._outfit);
-    if (itemId && view.owned.indexOf(itemId) < 0) return fail('NOT_OWNED', '還沒擁有這件造型喔', st.coins, view);
-    if (view.equipped[cat] === itemId) { // 已是目標狀態：不重複寫檔/同步
-      return { ok: true, code: '', reason: '', coins: st.coins, item, outfit: view, state: st, test: false };
+    if (suit.price > 0 && view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '還沒擁有這套造型喔', st.coins, view);
+    if (view.equippedSuit === suit.id) {
+      return { ok: true, code: '', reason: '', coins: st.coins, item: suit, suit, outfit: view, state: st, test: false };
     }
     const prevTs = Number(st.shopBought && st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
-    const equipped = Object.assign({}, view.equipped, { [cat]: itemId }); // null＝卸下回預設
-    st.shopBought._outfit = { owned: view.owned, equipped, updatedAt: Math.max(Date.now(), prevTs + 1) };
+    st.shopBought._outfit = {
+      v: 2, ownedSuits: view.ownedSuits, equippedSuit: suit.id,
+      legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
+      updatedAt: Math.max(Date.now(), prevTs + 1)
+    };
     saveLocal(name, st);
-    pushToSheet(name, st, '造型商店', item ? `裝備造型「${item.name}」` : `卸下${catName}造型，回到預設`);
+    pushToSheet(name, st, '造型商店', `裝備套裝「${suit.name}」`);
     return {
-      ok: true, code: '', reason: '', coins: st.coins, item,
-      outfit: { owned: view.owned.slice(), equipped: Object.assign({}, equipped) }, state: st, test: false
+      ok: true, code: '', reason: '', coins: st.coins, item: suit, suit,
+      outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
     };
   }
+  // 舊 API 名稱相容（單品商店已移除，轉套裝）
+  function buyOutfitItem(player, suitId, opts) { return buySuit(player, suitId, opts); }
+  function equipOutfitItem(player, suitId, opts) { return equipSuit(player, suitId, opts); }
 
   /* ---------- 每日賣場（依日期＋玩家產生 3 張固定隨機字卡） ---------- */
   function todayKey() {
@@ -2493,6 +2539,8 @@
     sellCard,
     buyShopCard,
     getOutfit,
+    buySuit,
+    equipSuit,
     buyOutfitItem,
     equipOutfitItem,
     resetTestOutfit,

@@ -16,9 +16,10 @@
  * 真正的後台保護是 ADMIN_PASSWORD 只存在 Script Properties，驗證成功後發 30 分鐘簽章 session，
  * 後台設定與管理員調整資產的寫入都必須帶有效 session。正常存檔另有欄位清洗、增幅截斷與單調合併。
  *
- * 【造型商店】_outfit（owned/equipped）的清洗與購買扣款驗證在本檔，網站上線前必須先依上方
- * 「重新部署且保持網址不變」步驟貼上新版並部署新版本；未重部署時舊後端會丟棄 _outfit，
- * 前端本機造型仍保留（mergeProtectedMeta 合併），但雲端不存造型、換裝置不同步。
+ * 【3D 套裝商店 v202】_outfit v2（ownedSuits/equippedSuit）的清洗、購買扣款與
+ * 舊單品一次性退幣驗證在本檔，網站上線前必須先依上方「重新部署且保持網址不變」
+ * 步驟貼上新版並部署新版本；未重部署時舊後端會丟棄套裝欄位，前端本機仍保留，
+ * 但雲端不存套裝、退幣金幣只會以一般增幅分批同步，換裝置不同步。
  */
 
 const SHEET_PLAYERS = 'Players';
@@ -43,14 +44,25 @@ const LIMITS = {
   voucherRemoved: 10,
   dexEachUp: 20,
   itemEachDelta: 20,
-  outfitNew: 3         // 造型 owned 單次最多新增 3 件，超過截斷並回 clamped，前端自動補送分批追上
+  outfitNew: 3         // 套裝 ownedSuits 單次最多新增 3 套，超過截斷並回 clamped，前端自動補送分批追上
 };
 
-// 造型商店白名單＋價格（與 js/outfit.js CATALOG 一致：男生/女生 × 6 類 × 7 件＝84 件）。
-// 後端用它清洗 _outfit（珊珊只能 g-、Ollie/Vic 只能 b-），也用價格做購買扣款驗證；
-// 改目錄價格/新增商品時，這裡必須同步更新並重新部署，否則新商品會被後端丟棄。
-const OUTFIT_CATS = ['top', 'pants', 'shoes', 'hair', 'eyes', 'weapon'];
-const OUTFIT_PRICES = {
+// 3D 套裝白名單＋價格（與 js/outfit.js SUITS 一致：每人 6 套，預設免費）。
+// 後端用它清洗 _outfit v2（套裝必須屬於該玩家），也用價格做購買扣款驗證；
+// 改目錄價格/新增套裝時，這裡必須同步更新並重新部署，否則新套裝會被後端丟棄。
+const SUIT_PRICES = {
+  'ollie-street': 0, 'ollie-ninja': 300, 'ollie-knight': 500, 'ollie-space': 1000, 'ollie-pirate': 1500, 'ollie-dragon': 3000,
+  'shan-princess': 0, 'shan-ice': 300, 'shan-mermaid': 500, 'shan-ballet': 1000, 'shan-elf': 1500, 'shan-queen': 3000,
+  'vic-street': 0, 'vic-racer': 300, 'vic-ninja': 500, 'vic-knight': 1000, 'vic-tech': 1500, 'vic-dragon': 3000
+};
+const SUIT_DEFAULT = { Ollie: 'ollie-street', '珊珊': 'shan-princess', Vic: 'vic-street' };
+const SUIT_OWNER = {
+  'ollie-street': 'Ollie', 'ollie-ninja': 'Ollie', 'ollie-knight': 'Ollie', 'ollie-space': 'Ollie', 'ollie-pirate': 'Ollie', 'ollie-dragon': 'Ollie',
+  'shan-princess': '珊珊', 'shan-ice': '珊珊', 'shan-mermaid': '珊珊', 'shan-ballet': '珊珊', 'shan-elf': '珊珊', 'shan-queen': '珊珊',
+  'vic-street': 'Vic', 'vic-racer': 'Vic', 'vic-ninja': 'Vic', 'vic-knight': 'Vic', 'vic-tech': 'Vic', 'vic-dragon': 'Vic'
+};
+// 舊單品價格表（v197-v201 共 84 件）：只供一次性全額退幣驗證，不再販售。
+const LEGACY_PRICES = {
   // boy-top
   'b-top-flame-tee': 150, 'b-top-ocean-hoodie': 220, 'b-top-soccer-jersey': 180, 'b-top-dino-jacket': 300, 'b-top-ninja-suit': 650, 'b-top-knight-armor': 900, 'b-top-dragon-robe': 2600,
   // boy-pants
@@ -259,34 +271,56 @@ function cleanPlayLog_(raw) {
   return out;
 }
 
-// 清洗造型 _outfit：owned 必須在 84 件白名單內、符合玩家性別庫（珊珊 g-、Ollie/Vic b-）、
-// 去重、上限 200；equipped 每類必須是 owned 內的白名單 id 且分類相符（id 中段判斷），
-// 否則回預設 null（不能沒買就裝備）；updatedAt 不超過未來 5 分鐘。
-// raw 不是物件或玩家不存造型（__CONFIG__/未知）回 null，合併時視為「沒有造型資料」保留雲端既有造型。
+// 清洗套裝 _outfit v2：ownedSuits 必須在白名單內且屬於該玩家（預設免費套不入 ownedSuits）、
+// equippedSuit 必須是預設或已擁有，否則回預設；legacyRefunded/legacyRefundCoins 保留；
+// 未退幣時保留 legacyOwned（或舊格式 owned）供退幣驗證，退幣後清除。
+// raw 不是物件或玩家不存造型（__CONFIG__/未知）回 null，合併時保留雲端既有造型。
 function cleanOutfit_(raw, player) {
   if (!isPlainObject_(raw)) return null;
-  const prefix = player === '珊珊' ? 'g-' : (player === 'Ollie' || player === 'Vic') ? 'b-' : null;
-  if (!prefix) return null;
-  const owned = [];
+  if (!SUIT_DEFAULT[player]) return null;
+  const ownedSuits = [];
   const seen = {};
-  (Array.isArray(raw.owned) ? raw.owned : []).forEach(id => {
-    if (typeof id === 'string' && Object.prototype.hasOwnProperty.call(OUTFIT_PRICES, id) &&
-        id.indexOf(prefix) === 0 && !seen[id] && owned.length < 200) {
+  (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
+    if (typeof id === 'string' && SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 &&
+        !seen[id] && ownedSuits.length < 6) {
       seen[id] = true;
-      owned.push(id);
+      ownedSuits.push(id);
     }
   });
-  const equipped = {};
-  const eq = isPlainObject_(raw.equipped) ? raw.equipped : {};
-  OUTFIT_CATS.forEach(cat => {
-    const id = eq[cat];
-    equipped[cat] = (typeof id === 'string' && seen[id] && id.split('-')[1] === cat) ? id : null;
-  });
-  return {
-    owned: owned,
-    equipped: equipped,
+  let equippedSuit = typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null;
+  if (!equippedSuit || SUIT_OWNER[equippedSuit] !== player ||
+      (SUIT_PRICES[equippedSuit] > 0 && !seen[equippedSuit])) {
+    equippedSuit = SUIT_DEFAULT[player];
+  }
+  const out = {
+    v: 2,
+    ownedSuits: ownedSuits,
+    equippedSuit: equippedSuit,
+    legacyRefunded: !!raw.legacyRefunded,
+    legacyRefundCoins: clampInt_(raw.legacyRefundCoins, 0, 100000),
     updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
   };
+  if (!out.legacyRefunded) {
+    const prefix = player === '珊珊' ? 'g-' : 'b-';
+    const src = Array.isArray(raw.legacyOwned) ? raw.legacyOwned
+      : (Array.isArray(raw.owned) ? raw.owned : []);
+    const legacyOwned = [];
+    const lseen = {};
+    src.forEach(id => {
+      if (typeof id === 'string' && id.indexOf(prefix) === 0 &&
+          Object.prototype.hasOwnProperty.call(LEGACY_PRICES, id) &&
+          !lseen[id] && legacyOwned.length < 200) {
+        lseen[id] = true;
+        legacyOwned.push(id);
+      }
+    });
+    if (legacyOwned.length || raw.owned || raw.equipped) out.legacyOwned = legacyOwned;
+  }
+  return out;
+}
+function legacyRefundTotal_(outfit) {
+  if (!outfit || outfit.legacyRefunded || !Array.isArray(outfit.legacyOwned)) return 0;
+  return outfit.legacyOwned.reduce((sum, id) => sum + (LEGACY_PRICES[id] || 0), 0);
 }
 
 function cleanShopBought_(raw, isConfig, player) {
@@ -376,28 +410,34 @@ function mergeState_(incoming, existing, opts) {
   const inSb = incoming.shopBought || {};
   const exSb = existing.shopBought || {};
 
-  /* 造型 _outfit 合併（先算，因為金幣扣款額度與它綁定）：
-     - owned 取聯集（已買永不遺失），但單次新增上限 outfitNew 件，超過截斷＋clamped，
-       前端收到 clamped 會自動補送，本機快照分批追上，不會被截斷擋死。
-     - 購買力 gate：本次接受的新造型總價不得超過「雲端現有金幣＋coinsUp」，
-       超過的件延後（clamped）；偽造請求不能在沒存夠錢時白拿傳說造型，
-       合法離線先賺後買的小額落差（≤300）仍可通過。
-     - equipped 依 updatedAt 較新者為準（同時間且 >0 取 incoming；incoming 無造型或
-       updatedAt=0 的舊裝置不覆蓋雲端裝備）；被截斷延後的新件若被裝備，退回雲端原裝備。 */
+  /* 套裝 _outfit v2 合併（先算，因為金幣扣款/退幣額度與它綁定）：
+     - ownedSuits 取聯集，單次新增上限 outfitNew 套，超過截斷＋clamped 前端補送。
+     - 購買力 gate：新套裝總價不得超過「雲端現有金幣＋退幣額度＋coinsUp」。
+     - equippedSuit 依 updatedAt 較新者；被截斷的新套若被裝備，退回雲端原裝備。
+     - 舊單品退幣：雲端既有 legacyOwned 未退幣、incoming 已標記退幣時，
+       退幣額度＝雲端 legacyOwned 價格總和（後端驗證，偽造退幣不給額度）；
+       任一邊已退幣即視為完成，legacyOwned 清除、不重複退。 */
   const exOutfit = cleanOutfit_(exSb._outfit, opts.player);
   const inOutfit = cleanOutfit_(inSb._outfit, opts.player);
-  let outfitMerged = exOutfit; // incoming 沒有造型資料（舊版前端）：保留雲端造型，不洗掉
-  let outfitRequired = 0;       // 本次接受的新造型總價
+  let outfitMerged = exOutfit;
+  let outfitRequired = 0;
+  let refundAllowance = 0;
   if (inOutfit) {
-    const ownedOut = exOutfit ? exOutfit.owned.slice() : [];
+    const ownedOut = exOutfit ? exOutfit.ownedSuits.slice() : [];
     const ownedSet = {};
     ownedOut.forEach(id => { ownedSet[id] = true; });
+    const exRefunded = !!(exOutfit && exOutfit.legacyRefunded);
+    const refunded = exRefunded || inOutfit.legacyRefunded;
+    if (!exRefunded && inOutfit.legacyRefunded) {
+      refundAllowance = legacyRefundTotal_(exOutfit);
+    }
     let newCount = 0;
-    inOutfit.owned.forEach(id => {
+    inOutfit.ownedSuits.forEach(id => {
       if (ownedSet[id]) return;
-      const price = OUTFIT_PRICES[id];
-      if (newCount >= LIMITS.outfitNew || outfitRequired + price > existing.coins + LIMITS.coinsUp) {
-        if (clamped.indexOf('outfit.owned') < 0) clamped.push('outfit.owned');
+      const price = SUIT_PRICES[id];
+      if (newCount >= LIMITS.outfitNew ||
+          outfitRequired + price > existing.coins + refundAllowance + LIMITS.coinsUp) {
+        if (clamped.indexOf('outfit.ownedSuits') < 0) clamped.push('outfit.ownedSuits');
         return;
       }
       ownedSet[id] = true;
@@ -408,24 +448,38 @@ function mergeState_(incoming, existing, opts) {
     const exTs = exOutfit ? exOutfit.updatedAt : 0;
     const useIncomingEq = inOutfit.updatedAt > exTs ||
       (inOutfit.updatedAt === exTs && inOutfit.updatedAt > 0);
-    const eqSrc = useIncomingEq ? inOutfit.equipped : (exOutfit ? exOutfit.equipped : {});
-    const eqFallback = exOutfit ? exOutfit.equipped : {};
-    const equipped = {};
-    OUTFIT_CATS.forEach(cat => {
-      let id = eqSrc[cat] || null;
-      if (id && !ownedSet[id]) id = eqFallback[cat] || null;
-      if (id && !ownedSet[id]) id = null;
-      equipped[cat] = id;
-    });
+    let equippedSuit = useIncomingEq ? inOutfit.equippedSuit
+      : (exOutfit ? exOutfit.equippedSuit : SUIT_DEFAULT[opts.player]);
+    if (SUIT_PRICES[equippedSuit] > 0 && !ownedSet[equippedSuit]) {
+      equippedSuit = exOutfit ? exOutfit.equippedSuit : SUIT_DEFAULT[opts.player];
+      if (SUIT_PRICES[equippedSuit] > 0 && !ownedSet[equippedSuit]) {
+        equippedSuit = SUIT_DEFAULT[opts.player];
+      }
+    }
     outfitMerged = {
-      owned: ownedOut,
-      equipped: equipped,
+      v: 2,
+      ownedSuits: ownedOut,
+      equippedSuit: equippedSuit,
+      legacyRefunded: refunded,
+      legacyRefundCoins: Math.max(
+        exOutfit ? exOutfit.legacyRefundCoins : 0, inOutfit.legacyRefundCoins),
       updatedAt: Math.max(exTs, inOutfit.updatedAt)
     };
+    if (!refunded) {
+      const legacyOwned = exOutfit && exOutfit.legacyOwned ? exOutfit.legacyOwned.slice() : [];
+      const lseen = {};
+      legacyOwned.forEach(id => { lseen[id] = true; });
+      (inOutfit.legacyOwned || []).forEach(id => {
+        if (!lseen[id] && legacyOwned.length < 200) { lseen[id] = true; legacyOwned.push(id); }
+      });
+      if (legacyOwned.length || (exOutfit && exOutfit.legacyOwned) || inOutfit.legacyOwned) {
+        outfitMerged.legacyOwned = legacyOwned;
+      }
+    }
   }
 
   /* 金幣：一般增減幅 clamp；本次有新造型時，扣款額度放寬為 coinsDown＋新造型總價，
-     讓傳說 3000 的扣款與 owned 在同一次寫入完成（原子），避免「owned 先到、金幣分批扣」
+     讓傳說 3000 的扣款與 ownedSuits 在同一次寫入完成（原子），避免「owned 先到、金幣分批扣」
      期間關閉/重開 App 後 syncFromSheet 把未扣完的金幣拉回來變成折扣價。
      放寬只綁定本次實際授予的造型總價：偽造請求想藉此一次扣光金幣，必須同時取得等值造型
      且通過購買力 gate，扣自己金幣本身不是獲利作弊。
@@ -434,9 +488,9 @@ function mergeState_(incoming, existing, opts) {
      偽造「加造型不扣錢」的快照會被直接扣到該上限；合法快照若因離線收入 >300 被壓低，
      clamped 含 coins，前端補送會分批把金幣追回本機值。 */
   out.coins = clampDelta_(incoming.coins, existing.coins,
-    LIMITS.coinsDown + outfitRequired, LIMITS.coinsUp, 'coins', clamped);
+    LIMITS.coinsDown + outfitRequired, LIMITS.coinsUp + refundAllowance, 'coins', clamped);
   if (outfitRequired > 0) {
-    const chargeCap = existing.coins - outfitRequired + LIMITS.coinsUp;
+    const chargeCap = existing.coins - outfitRequired + refundAllowance + LIMITS.coinsUp;
     if (out.coins > chargeCap) {
       out.coins = Math.max(0, chargeCap);
       if (clamped.indexOf('coins') < 0) clamped.push('coins');
