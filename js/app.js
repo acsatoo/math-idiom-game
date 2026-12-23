@@ -4487,10 +4487,10 @@
       const islMeta = ISLANDS.find(x => x.id === gIsland);
       const islName = islMeta ? `${islMeta.emoji} ${islMeta.name}` : gIsland;
       if (dp.justRescued) {
-        islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:#fef3c7;border-color:#f59e0b;color:#92400e' },
+        islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(112,78,18,.95),rgba(66,44,10,.97));border-color:#f6d488;color:#fff3d6' },
           `🏆 恭喜成功拯救「${islName}」！（今日已拯救 ${dp.rescuedCount} / 5 座島嶼${dp.rescuedCount === 3 ? '，已解鎖額外免費轉盤！' : ''}）`);
       } else if (won && dp.alreadyRescued) {
-        islandNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#e0f2fe;border-color:#0284c7;color:#075985' },
+        islandNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(14,80,120,.95),rgba(8,48,80,.97));border-color:#7dd3fc;color:#e0f2fe' },
           `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回選島去拯救其他島嶼吧！`);
       } else if (won) {
         islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
@@ -4507,7 +4507,7 @@
       if (!state.testMode) {
         Rewards.addCoins(currentPlayer(), totalBonusCoins, `${pBonus ? activePartner.monster.zh + ' 招財' : ''}${pBonus && magnetBonus ? '＋' : ''}${magnetBonus ? '吸金磁鐵' : ''}`);
       }
-      partnerCoinNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:#fef3c7;border-color:#f59e0b;color:#92400e' },
+      partnerCoinNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(112,78,18,.95),rgba(66,44,10,.97));border-color:#f6d488;color:#fff3d6' },
         `💰 ${pBonus ? `夥伴「${activePartner.monster.zh}」+${pBonus}` : ''}${pBonus && magnetBonus ? ' ＋ ' : ''}${magnetBonus ? `🧲 吸金磁鐵 +${magnetBonus}` : ''}＝額外獲得 +${totalBonusCoins} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
     }
     const usedTicketHost = el('div', { class: 'wheel-area' });
@@ -4534,7 +4534,7 @@
       : null;
     if ($rescuedBlock) usedTicketHost.appendChild($rescuedBlock);
     if (state.testMode) {
-      dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#ecfdf5;border-color:#16a34a;color:#065f46' },
+      dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(28,96,66,.95),rgba(16,64,44,.97));border-color:#a8e6c3;color:#eafff3' },
         '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
     }
     const safeRetry = () => {
