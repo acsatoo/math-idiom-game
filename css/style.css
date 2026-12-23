@@ -5971,3 +5971,11 @@ button:focus-visible{outline:3px solid var(--ad-blue);outline-offset:2px}
   .game-slide.is-center .ga-anim,.island-slide.is-center svg{animation:none}
   button{transition:none}
 }
+
+/* ---- v207 五島 3D 圖＋遊戲選單無 spotlight ---- */
+.island-3d-img{width:100%;height:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(2,6,24,.5))}
+.island-slide.is-center .island-3d-img{animation:islandFloat 3.6s ease-in-out infinite alternate}
+@keyframes islandFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.island-rescued-flag{position:absolute;top:2%;right:8%;z-index:3;font-size:1.7rem;filter:drop-shadow(0 4px 8px rgba(242,200,121,.7))}
+.menu-slide-stage.no-spotlight .carousel-spotlight,.menu-slide-stage.no-spotlight .carousel-spot-floor{display:none!important}
+@media (prefers-reduced-motion:reduce){.island-slide.is-center .island-3d-img{animation:none}}

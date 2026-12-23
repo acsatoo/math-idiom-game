@@ -3743,9 +3743,7 @@
       prevLabel: '上一個遊戲',
       nextLabel: '下一個遊戲',
       render: g => `
-        <div class="menu-slide-stage" aria-hidden="true">
-          <div class="carousel-spotlight"></div>
-          <div class="carousel-spot-floor"></div>
+        <div class="menu-slide-stage no-spotlight" aria-hidden="true">
           <div class="game-slide-artwrap">${gameArt(g.key, isl.id, g)}</div>
           ${iSt.wonKeys.includes(g.key) ? '<span class="done-today-pill">✅ 今日通關</span>' : ''}
         </div>
@@ -3823,11 +3821,7 @@
       render: ({ isl, iSt, games }) => {
         const stars = [0, 1, 2].map(k =>
           `<span class="carousel-star${k < iSt.count ? ' on' : ''}">★</span>`).join('');
-        const flag = iSt.rescued ? `<g class="map-flag" aria-hidden="true">
-            <rect x="78" y="-104" width="6" height="76" rx="3" fill="#a98a68" stroke="#33415c" stroke-width="2.5"/>
-            <polygon points="84,-104 122,-90 84,-76" fill="#a8dcc0" stroke="#33415c" stroke-width="3" stroke-linejoin="round"/>
-            <text x="92" y="-84" font-size="17">🏆</text>
-          </g>` : '';
+        const flag = iSt.rescued ? '<span class="island-rescued-flag" aria-hidden="true">🏆</span>' : '';
         const sub = iSt.rescued
           ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
           : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
@@ -3835,7 +3829,7 @@
         <div class="menu-slide-stage" aria-hidden="true">
           <div class="carousel-spotlight"></div>
           <div class="carousel-spot-floor"></div>
-          <svg class="island-slide-art" viewBox="-132 -218 264 264" aria-hidden="true">${islandArt(isl.id, 0, 0)}${flag}</svg>
+          <img class="island-slide-art island-3d-img" alt="" draggable="false" src="data:image/webp;base64,${(window.ISLAND_IMAGE_DATA||{})[isl.id]||''}">${flag}
         </div>
         <div class="island-slide-label" aria-hidden="true">
           <div class="island-slide-stars">${stars}</div>
