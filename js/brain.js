@@ -1,4 +1,4 @@
-/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰 */
+/* 🧠 腦力激盪：幾何拼圖掉落挑戰、調色盤掉落挑戰、圖形邏輯推演 */
 (function () {
   const { el, rand, shuffle, rubyWord } = App;
 
@@ -1021,6 +1021,415 @@
     App.onCleanup(() => clearTimeout(nextTimer));
   }
 
+
+  /* ==================== 3. 圖形邏輯推演 ==================== */
+  // 題庫以程式依規律參數自動生成（序列／九宮格／找不一樣），每級 30 題以上變化；
+  // 透過 App.smartShuffle 記住已出題目 id，跨回合不重複。答對後顯示規律解說。
+  function logicOptions(answer, candidates, count) {
+    const opts = [answer];
+    for (const c of candidates) {
+      if (opts.length >= count) break;
+      if (!opts.includes(c)) opts.push(c);
+    }
+    return opts;
+  }
+  function logicItem(q, cells, answer, options, why, extra) {
+    const item = Object.assign({ q, cells, answer, options, why }, extra || {});
+    item.id = (item.matrix ? 'M:' + item.matrix.join(',') : 'S:' + cells.join(',')) + '=>' + answer;
+    return item;
+  }
+
+  function buildLogicBank(level) {
+    const items = [];
+    const seen = new Set();
+    const add = (item) => {
+      if (!item || seen.has(item.id)) return;
+      if (!item.options.includes(item.answer)) return;
+      if (new Set(item.options).size !== item.options.length) return;
+      seen.add(item.id);
+      items.push(item);
+    };
+    const rep = (s, n) => s.repeat(n);
+
+    if (level === 'k') {
+      const colors = ['🔴', '🔵', '🟢', '🟡', '🟣'];
+      // ABAB 輪流
+      colors.forEach((a, i) => colors.forEach((b, j) => {
+        if (i === j) return;
+        const third = colors.find(c => c !== a && c !== b);
+        add(logicItem('下一個是什麼？', [a, b, a, b, a], b,
+          logicOptions(b, [a, third], 3), '兩個顏色輪流出現，所以下一個換另一個顏色。'));
+      }));
+      // AAB 重複
+      const shapes = ['⭐', '🌙', '☀️', '❤️'];
+      shapes.forEach((a, i) => shapes.forEach((b, j) => {
+        if (i === j) return;
+        const third = shapes.find(c => c !== a && c !== b);
+        add(logicItem('下一個是什麼？', [a, a, b, a, a], b,
+          logicOptions(b, [a, third], 3), '兩個一樣的、再換一個，三個一組一直重複。'));
+      }));
+      // ABC 動物輪流
+      [['🐶', '🐱', '🐰'], ['🦁', '🐸', '🐷'], ['🐵', '🦊', '🐼'], ['🐢', '🐙', '🦋']].forEach(set => {
+        for (let s = 0; s < 3; s++) {
+          const seq = [0, 1, 2, 3, 4].map(t => set[(s + t) % 3]);
+          add(logicItem('下一個是什麼？', seq, set[(s + 5) % 3],
+            logicOptions(set[(s + 5) % 3], set, 3), '三隻動物排隊輪流出現，照順序接下去。'));
+        }
+      });
+      // 數量每次 +1
+      ['🍎', '🍓', '🍪', '⚽', '🌸', '🚗'].forEach(e => {
+        [1, 2].forEach(start => {
+          const cells = [0, 1, 2, 3].map(t => rep(e, start + t));
+          add(logicItem('下一個是什麼？', cells, rep(e, start + 4),
+            logicOptions(rep(e, start + 4), [rep(e, start + 3), rep(e, start + 5)], 3),
+            `每次多 1 個：${start}、${start + 1}、${start + 2}、${start + 3}，下一個是 ${start + 4} 個。`));
+        });
+      });
+      // 找不一樣
+      [['🍓', '🍇'], ['🍎', '🍌'], ['🐶', '🐱'], ['⭐', '🌙'], ['🚗', '✈️'], ['🍕', '🍔']].forEach(([main, odd], i) => {
+        const pos = i % 5;
+        const cells = [main, main, main, main, main];
+        cells[pos] = odd;
+        add(logicItem('哪一個不一樣？', cells, odd,
+          logicOptions(odd, [main, '🎈'], 3), '其他四個都一樣，只有它不一樣。', { odd: true }));
+      });
+      // 箭頭旋轉（順／逆時鐘）
+      const arrows = ['⬆️', '➡️', '⬇️', '⬅️'];
+      [1, -1].forEach(dir => {
+        for (let s = 0; s < 4; s++) {
+          const seq = [0, 1, 2, 3, 4].map(t => arrows[((s + dir * t) % 4 + 4) % 4]);
+          const ans = arrows[((s + dir * 5) % 4 + 4) % 4];
+          add(logicItem('下一個是什麼？', seq, ans,
+            logicOptions(ans, arrows, 3),
+            dir === 1 ? '箭頭順時鐘轉：上、右、下、左，照順序接下去。' : '箭頭逆時鐘轉：上、左、下、右，照順序接下去。'));
+        }
+      });
+      return items;
+    }
+
+    if (level === 'g12') {
+      // 數量每次 +1（較長序列）
+      ['🔺', '⭐', '🍎', '🟦', '❤️'].forEach(e => {
+        [1, 2, 3].forEach(start => {
+          const cells = [0, 1, 2, 3, 4].map(t => rep(e, start + t));
+          add(logicItem('下一個是什麼？', cells, rep(e, start + 5),
+            logicOptions(rep(e, start + 5), [rep(e, start + 4), rep(e, start + 6), rep(e, start + 3)], 4),
+            `每次多 1 個，下一個是 ${start + 5} 個。`));
+        });
+      });
+      // 彩虹順序
+      const rainbow = ['🟥', '🟧', '🟨', '🟩', '🟦', '🟪'];
+      [0, 1].forEach(s => {
+        add(logicItem('下一個是什麼？', rainbow.slice(s, s + 5), rainbow[s + 5],
+          logicOptions(rainbow[s + 5], rainbow, 4), '照彩虹顏色順序：紅、橙、黃、綠、藍、紫。'));
+      });
+      add(logicItem('下一個是什麼？', rainbow.slice().reverse().slice(0, 5), '🟥',
+        logicOptions('🟥', rainbow, 4), '彩虹顏色倒過來排：紫、藍、綠、黃、橙，下一個是紅。'));
+      // 數字差距越來越大
+      for (let start = 1; start <= 5; start++) {
+        for (let d = 1; d <= 3; d++) {
+          const seq = [start];
+          for (let t = 0; t < 4; t++) seq.push(seq[t] + d + t);
+          const ans = seq[4] + d + 4;
+          add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+            logicOptions(String(ans), [String(ans - 1), String(ans + 1), String(ans - 2)], 4),
+            `每次多的數字也變大：+${d}、+${d + 1}、+${d + 2}、+${d + 3}，下一個 +${d + 4}。`));
+        }
+      }
+      // 月相變化
+      const moons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
+      [0, 1, 2, 3].forEach(s => {
+        add(logicItem('下一個是什麼？', moons.slice(s, s + 4), moons[s + 4],
+          logicOptions(moons[s + 4], moons, 4), '月亮照順序慢慢變圓、再慢慢變缺，照順序接下去。'));
+      });
+      // 九宮格：每排每列三色各一
+      const cols = ['🔴', '🔵', '🟢', '🟡', '🟣'];
+      let matrixCount = 0;
+      cols.forEach((a, i) => cols.forEach((b, j) => cols.forEach((c, k) => {
+        if (i === j || j === k || i === k || matrixCount >= 20) return;
+        matrixCount++;
+        add(logicItem('右下角應該是什麼？', null, b,
+          logicOptions(b, [a, c, cols.find(x => x !== a && x !== b && x !== c)], 4),
+          '每一排、每一列都有三種顏色各一個，右下角缺的是這個顏色。',
+          { matrix: [a, b, c, b, c, a, c, a] }));
+      })));
+      // 英文字母跳格
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      [2, 3].forEach(step => {
+        for (let s = 0; s + step * 5 < 26; s++) {
+          const seq = [0, 1, 2, 3, 4].map(t => letters[s + step * t]);
+          const ans = letters[s + step * 5];
+          add(logicItem('下一個是什麼？', seq, ans,
+            logicOptions(ans, [letters[s + step * 5 - 1], letters[s + step * 5 + 1], letters[s + step * 5 - step]], 4),
+            `英文字母每次跳 ${step} 格，照順序接下去。`));
+        }
+      });
+      // 固定加法／乘法數列
+      [3, 4, 5].forEach(step => {
+        for (let start = 2; start <= 9; start++) {
+          const seq = [0, 1, 2, 3, 4].map(t => start + step * t);
+          const ans = start + step * 5;
+          add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+            logicOptions(String(ans), [String(ans - step), String(ans + 1), String(ans - 1)], 4),
+            `每次都加 ${step}，照順序接下去。`));
+        }
+      });
+      [[2, 1], [2, 2], [2, 3], [3, 1], [3, 2]].forEach(([mul, start]) => {
+        const seq = [0, 1, 2, 3].map(t => start * Math.pow(mul, t));
+        const ans = start * Math.pow(mul, 4);
+        add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+          logicOptions(String(ans), [String(ans / mul), String(ans + mul), String(ans - mul)], 4),
+          `每次都乘以 ${mul}，照順序接下去。`));
+      });
+      return items;
+    }
+
+    // g3 Vic 小三
+    for (let start = 2; start <= 6; start++) {
+      for (let d = 2; d <= 5; d++) {
+        const seq = [start];
+        for (let t = 0; t < 4; t++) seq.push(seq[t] + d + 2 * t);
+        const ans = seq[4] + d + 8;
+        add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+          logicOptions(String(ans), [String(ans - 2), String(ans + 2), String(ans - d - 6)], 4),
+          `差距每次多 2：+${d}、+${d + 2}、+${d + 4}、+${d + 6}，下一個 +${d + 8}。`));
+      }
+    }
+    // 九宮格棋盤格
+    [['⬛', '⬜'], ['🟥', '🟦'], ['🟩', '🟨'], ['🟪', '⬜']].forEach(([a, b]) => {
+      add(logicItem('右下角應該是什麼？', null, a,
+        logicOptions(a, [b, '🔴', '⭐'], 4),
+        '兩種顏色像棋盤格一樣交錯，右下角和左上角相同。',
+        { matrix: [a, b, a, b, a, b, a, b] }));
+      add(logicItem('右下角應該是什麼？', null, b,
+        logicOptions(b, [a, '🔴', '⭐'], 4),
+        '兩種顏色像棋盤格一樣交錯，右下角和左上角相同。',
+        { matrix: [b, a, b, a, b, a, b, a] }));
+    });
+    // 顏色一格一格往後換
+    const shiftCols = ['🔴', '🔵', '🟢', '🟡', '🟣', '🟠'];
+    for (let s = 0; s < 6; s++) {
+      const pair = t => shiftCols[(s + Math.floor(t / 2)) % 6] + shiftCols[(s + Math.ceil(t / 2)) % 6];
+      const seq = [0, 1, 2, 3, 4].map(pair);
+      add(logicItem('下一個是什麼？', seq, pair(5),
+        logicOptions(pair(5), [pair(6), pair(4), shiftCols[s] + shiftCols[(s + 2) % 6]], 4),
+        '顏色一格一格往後換：先換右邊、再換左邊，照順序接下去。'));
+    }
+    // 費氏數列變體
+    [[1, 1], [1, 2], [2, 3], [3, 5], [2, 2], [1, 3]].forEach(([a, b]) => {
+      const seq = [a, b];
+      while (seq.length < 6) seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+      const ans = seq[5] + seq[4];
+      add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+        logicOptions(String(ans), [String(ans - seq[4]), String(ans + 2), String(ans - 2)], 4),
+        `每個數字 = 前兩個相加：${seq[4]} + ${seq[5]} = ${ans}。`));
+    });
+    // 九宮格數量：往右 +1、往下 +1
+    ['⭐', '🍎', '🔺'].forEach(e => {
+      [0, 1, 2].forEach(base => {
+        const cell = (r, c) => rep(e, base + r + c + 1);
+        add(logicItem('右下角應該是什麼？', null, cell(2, 2),
+          logicOptions(cell(2, 2), [cell(2, 1), rep(e, base + 6), cell(1, 1)], 4),
+          '數量往右多 1、往下也多 1，右下角是最多的。',
+          { matrix: [cell(0, 0), cell(0, 1), cell(0, 2), cell(1, 0), cell(1, 1), cell(1, 2), cell(2, 0), cell(2, 1)] }));
+      });
+    });
+    // 時鐘推演
+    const clocks = ['🕛', '🕐', '🕑', '🕒', '🕓', '🕔', '🕕', '🕖', '🕗', '🕘', '🕙', '🕚'];
+    add(logicItem('下一個是什麼？', ['🕐', '🕑', '🕓', '🕗'], '🕓',
+      logicOptions('🕓', ['🕙', '🕛', '🕕'], 4),
+      '時間每次乘以 2：1 點、2 點、4 點、8 點，下一個 16 點 = 下午 4 點。'));
+    [2, 3].forEach(step => {
+      for (let s = 0; s < 6; s++) {
+        const seq = [0, 1, 2, 3].map(t => clocks[(s + step * t) % 12]);
+        const ans = clocks[(s + step * 4) % 12];
+        add(logicItem('下一個是什麼？', seq, ans,
+          logicOptions(ans, clocks, 4), `時鐘每次往後跳 ${step} 小時，照順序接下去。`));
+      }
+    });
+    // 質數／平方數
+    const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+    [0, 1, 2, 3].forEach(s => {
+      add(logicItem('下一個是什麼？', primes.slice(s, s + 5).map(String), String(primes[s + 5]),
+        logicOptions(String(primes[s + 5]), [String(primes[s + 5] - 2), String(primes[s + 5] + 2), String(primes[s + 5] + 4)], 4),
+        '這些是質數（只能被 1 和自己整除的數），照順序接下去。'));
+    });
+    [1, 2, 3].forEach(s => {
+      const seq = [0, 1, 2, 3, 4].map(t => (s + t) * (s + t));
+      const ans = (s + 5) * (s + 5);
+      add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+        logicOptions(String(ans), [String(ans - (2 * s + 9)), String(ans + 2), String(ans - 2)], 4),
+        `這些是平方數：${s}×${s}、${s + 1}×${s + 1}、…，下一個是 ${s + 5}×${s + 5}。`));
+    });
+    // 交替運算 +a −b
+    [[5, 2], [6, 3], [4, 1], [7, 3], [8, 4]].forEach(([a, b]) => {
+      [3, 10].forEach(start => {
+        const seq = [start];
+        for (let t = 0; t < 5; t++) seq.push(seq[t] + (t % 2 === 0 ? a : -b));
+        const ans = seq[5] - b;
+        add(logicItem('下一個是什麼？', seq.map(String), String(ans),
+          logicOptions(String(ans), [String(seq[5] + a), String(ans + b), String(ans - 1)], 4),
+          `交替 +${a}、−${b}，照順序接下去。`));
+      });
+    });
+    // 九宮格形狀拉丁方
+    const shapeSets = [['🔺', '🟦', '🟢'], ['⭐', '❤️', '🌙'], ['🍎', '🍌', '🍇']];
+    shapeSets.forEach(([a, b, c]) => {
+      add(logicItem('右下角應該是什麼？', null, b,
+        logicOptions(b, [a, c, '🎈'], 4),
+        '每一排、每一列都有三種圖形各一個，右下角缺的是這個圖形。',
+        { matrix: [a, b, c, b, c, a, c, a] }));
+    });
+    return items;
+  }
+
+  function startLogicPuzzle() {
+    const level = App.state.level;
+    const battle = App.createBattle({ capBossHp: 10 });
+    const monster = battle.monster();
+    const bank = buildLogicBank(level);
+    const queue = App.smartShuffle('logicPuzzle_' + level, bank, x => x.id);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let nextTimer = null;
+    const history = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🧠 推對 ${correct} / ${battle.bossMaxHp()} 題`;
+    }
+
+    function cellNode(text, cls) {
+      const long = [...text].length > 2;
+      return el('div', { class: 'logic-cell' + (long ? ' is-long' : '') + (cls ? ' ' + cls : '') }, text);
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+
+      const item = queue[idx % queue.length];
+      let hist = history.find(h => h.id === item.id);
+      if (!hist) {
+        hist = {
+          id: item.id,
+          q: item.matrix ? item.matrix.join(' ') + ' ？' : item.cells.join(' → ') + (item.odd ? '' : ' → ？'),
+          ans: item.answer, tip: item.why, wrong: false
+        };
+        history.push(hist);
+      }
+
+      const $stage = el('div', { class: item.matrix ? 'logic-grid3' : 'logic-seq' });
+      if (item.matrix) {
+        item.matrix.forEach(c => $stage.appendChild(cellNode(c)));
+        $stage.appendChild(cellNode('？', 'is-qm'));
+      } else if (item.odd) {
+        item.cells.forEach(c => $stage.appendChild(cellNode(c)));
+      } else {
+        item.cells.forEach((c, i) => {
+          if (i > 0) $stage.appendChild(el('span', { class: 'logic-arrow' }, '›'));
+          $stage.appendChild(cellNode(c));
+        });
+        $stage.appendChild(el('span', { class: 'logic-arrow' }, '›'));
+        $stage.appendChild(cellNode('？', 'is-qm'));
+      }
+
+      const $card = el('div', { class: 'question-card logic-card' },
+        el('div', { class: 'prompt' }, `🧠 ${item.q}`),
+        $stage
+      );
+      if (level === 'k' && App.speakBtn) {
+        const $speak = App.speakBtn(() => item.q);
+        if ($speak) $card.appendChild($speak);
+      }
+
+      const $fb = el('div');
+      const $opts = el('div', { class: 'options logic-opts' + (item.options.length === 3 ? ' cols-3' : '') });
+      shuffle(item.options).forEach(opt => {
+        const btn = el('button', {
+          class: 'opt logic-opt' + ([...opt].length > 2 ? ' is-long' : ''),
+          'data-lens-wrong': opt !== item.answer ? '1' : '0'
+        }, opt);
+        btn.addEventListener('click', () => {
+          if (locked || ended || btn.disabled) return;
+          if (opt === item.answer) {
+            locked = true;
+            correct++;
+            btn.classList.add('correct');
+            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            const qm = $stage.querySelector('.is-qm');
+            if (qm) { qm.textContent = item.answer; qm.classList.remove('is-qm'); qm.classList.add('is-filled'); }
+            battle.hitBoss();
+            App.confetti(26);
+            updateHud();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good' },
+              el('div', null, '🎉 推對了！'),
+              el('span', { class: 'meaning' }, `💡 ${item.why}`)
+            ));
+            const isDone = battle.isHeroDead() || battle.isBossDead();
+            nextTimer = setTimeout(() => {
+              if (isDone) return finish();
+              idx++;
+              show();
+            }, 1900);
+          } else {
+            mistakes++;
+            hist.wrong = true;
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            battle.hitHero();
+            updateHud();
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback bad' },
+              `😅 不是這個喔，再看一次規律！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+            if (battle.isHeroDead()) {
+              locked = true;
+              nextTimer = setTimeout(finish, 1100);
+            }
+          }
+        });
+        $opts.appendChild(btn);
+      });
+
+      $body.append($card, $opts, $fb);
+      if (level === 'k' && App.speak) App.speak(item.q);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `邏輯小偵探！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(history, '🧠 圖形邏輯推演解析');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `推對 ${correct} / ${battle.bossMaxHp()} 題（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startLogicPuzzle, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $body
+    ], { title: `${App.levelTitle()}｜圖形邏輯推演` });
+
+    show();
+    App.onCleanup(() => clearTimeout(nextTimer));
+  }
+
+
   App.games.geomDrop = { start: startGeomDrop };
   App.games.colorDrop = { start: startColorDrop };
+  App.games.logicPuzzle = { start: startLogicPuzzle, buildBank: buildLogicBank };
 })();

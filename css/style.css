@@ -3866,3 +3866,31 @@ rt, rt.zy-rt {
     font-size: 0.72rem;
   }
 }
+
+/* ---------- 🧠 圖形邏輯推演 ---------- */
+.logic-card { padding: 18px 14px; }
+.logic-seq {
+  display: flex; justify-content: center; align-items: center;
+  gap: 6px; flex-wrap: wrap; margin-top: 8px;
+}
+.logic-grid3 {
+  display: grid; grid-template-columns: repeat(3, minmax(64px, 92px));
+  gap: 8px; justify-content: center; margin-top: 8px;
+}
+.logic-cell {
+  min-width: 64px; min-height: 72px; padding: 6px 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f3f4f6; border: 3px solid #1b2230; border-radius: 14px;
+  font-size: 2.4rem; font-weight: 900; line-height: 1.15; word-break: break-all;
+}
+.logic-cell.is-long { font-size: 1.55rem; letter-spacing: 1px; }
+.logic-cell.is-qm { background: #fff4c2; border-style: dashed; border-color: var(--orange); color: var(--orange); }
+.logic-cell.is-filled { background: #b8f7d4; border-color: #008a57; color: var(--ink); animation: pop .35s; }
+.logic-arrow { font-size: 1.5rem; font-weight: 900; color: #9ca3af; }
+.logic-opts .logic-opt { font-size: 2.2rem; }
+.logic-opts .logic-opt.is-long { font-size: 1.5rem; }
+@media (max-width: 520px) {
+  .logic-cell { min-width: 52px; min-height: 60px; font-size: 1.9rem; }
+  .logic-cell.is-long { font-size: 1.25rem; }
+  .logic-grid3 { grid-template-columns: repeat(3, minmax(56px, 80px)); }
+}
