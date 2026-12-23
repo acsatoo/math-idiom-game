@@ -1,7 +1,7 @@
 # 🦷 身體小醫生
 
-- **編號**：32 / 40
-- **所屬島嶼**：🏠 生活小鎮（生活第 7 款）
+- **編號**：31 / 39
+- **所屬島嶼**：🏠 生活小鎮（生活第 6 款）
 - **遊戲 key**：`bodyDoctor`
 - **開放對象／難度分級**：全體
 - **相關檔案**：`js/life.js`（`startBodyDoctor`、`buildBodyBank`、`BODY_K_RAW`／`BODY_G12_RAW`／`BODY_G3_RAW`）
