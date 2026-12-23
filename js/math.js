@@ -4624,6 +4624,428 @@
     });
   }
 
+
+  /* ---------- 🍕 分數披薩店（珊珊：一半／四分之一；Vic：完整分數；Ollie 不開放） ---------- */
+  function pizzaRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pizzaFracText(a, b) { return `${a}/${b}`; }
+
+  function buildPizzaBank(level) {
+    const lv = level === 'k' ? 'g12' : level; // Ollie 不開放；54088 切到 k 時以珊珊版體驗
+    const bank = [];
+    const N = 120;
+    for (let seed = 1; seed <= N; seed++) {
+      const rng = pizzaRng(seed * 2246822519 + lv.length * 97 + lv.charCodeAt(0));
+      const ri = (min, max) => min + Math.floor(rng() * (max - min + 1));
+      const pick = arr => arr[Math.floor(rng() * arr.length)];
+      let q = null;
+
+      if (lv === 'g12') {
+        const kind = ['half', 'quarter', 'look'][seed % 3];
+        if (kind === 'half') {
+          q = {
+            kind, denom: 2, take: 1, cutChoices: [2, 4],
+            prompt: '客人說：「披薩切一半給我！」先選要切成幾等份，再拿出客人要的那一份。',
+            ansText: '切 2 等份，拿 1 份 ＝ 1/2 個披薩',
+            explain: '把一個披薩平分成 2 等份，拿其中 1 份，就是 1/2（一半）。'
+          };
+        } else if (kind === 'quarter') {
+          q = {
+            kind, denom: 4, take: 1, cutChoices: [2, 4],
+            prompt: '四個好朋友分一個披薩，一人一份！先選要切成幾等份，再拿出其中一份。',
+            ansText: '切 4 等份，拿 1 份 ＝ 1/4 個披薩',
+            explain: '四個人平分，要切成 4 等份，一人拿 1 份，就是 1/4（四分之一）。'
+          };
+        } else {
+          const denom = pick([2, 4]);
+          q = {
+            kind, denom, take: 1, removed: denom - 1,
+            prompt: denom === 2
+              ? '披薩切成 2 等份，客人拿走一半，盤子上剩下的是幾分之幾？'
+              : '披薩切成 4 等份，客人拿走 3 份，盤子上剩下的是幾分之幾？',
+            options: shuffle([{ a: 1, b: 2 }, { a: 1, b: 4 }]),
+            ansText: `剩下 1/${denom} 個披薩`,
+            explain: denom === 2
+              ? '切成 2 等份，剩下 1 份，就是 1/2。'
+              : '切成 4 等份，剩下 1 份，就是 1/4。'
+          };
+        }
+      } else {
+        const kind = ['cut', 'look', 'equiv', 'addsub'][seed % 4];
+        if (kind === 'cut') {
+          const denom = pick([3, 4, 6, 8, 12]);
+          const take = ri(1, denom - 1);
+          const pool = [3, 4, 6, 8, 12].filter(d => d !== denom);
+          const cutChoices = shuffle([denom, ...shuffle(pool).slice(0, 3)]).sort((x, y) => x - y);
+          q = {
+            kind, denom, take, cutChoices,
+            prompt: `客人點了 ${take}/${denom} 個披薩！先選要切成幾等份，再拿出正確的份數。`,
+            ansText: `切 ${denom} 等份，拿 ${take} 份 ＝ ${take}/${denom}`,
+            explain: `分母 ${denom} 表示切成 ${denom} 等份，分子 ${take} 表示拿 ${take} 份，所以是 ${take}/${denom}。`
+          };
+        } else if (kind === 'look') {
+          const denom = pick([3, 4, 6, 8, 12]);
+          const removed = ri(1, denom - 1);
+          const remain = denom - removed;
+          const cand = [{ a: remain, b: denom }];
+          if (removed !== remain) cand.push({ a: removed, b: denom });
+          let guard = 0;
+          while (cand.length < 4 && guard++ < 50) {
+            const a = ri(1, denom - 1);
+            if (!cand.some(c => c.a === a && c.b === denom)) cand.push({ a, b: denom });
+          }
+          q = {
+            kind, denom, take: remain, removed,
+            prompt: `披薩切成 ${denom} 等份，客人拿走 ${removed} 份，盤子上剩下幾分之幾？`,
+            options: shuffle(cand),
+            ansText: `剩下 ${remain}/${denom}`,
+            explain: `${denom} 份拿走 ${removed} 份，剩 ${denom} − ${removed} ＝ ${remain} 份，就是 ${remain}/${denom}。`
+          };
+        } else if (kind === 'equiv') {
+          const base = pick([{ a: 1, b: 2 }, { a: 1, b: 3 }, { a: 2, b: 3 }, { a: 1, b: 4 }, { a: 3, b: 4 }, { a: 1, b: 6 }, { a: 5, b: 6 }]);
+          const k = pick([2, 3, 4].filter(x => base.b * x <= 12));
+          const denom = base.b * k;
+          const take = base.a * k;
+          q = {
+            kind, denom, take, baseA: base.a, baseB: base.b, mult: k,
+            prompt: `客人點了 ${base.a}/${base.b} 個披薩，可是店裡的披薩已經切成 ${denom} 等份了，要拿幾份才一樣多？`,
+            ansText: `${base.a}/${base.b} ＝ ${take}/${denom}，拿 ${take} 份`,
+            explain: `${base.a}/${base.b} 的分子分母同乘 ${k}，等於 ${take}/${denom}，所以拿 ${take} 份。`
+          };
+        } else {
+          const denom = pick([4, 6, 8, 12]);
+          const isAdd = seed % 8 < 4;
+          let a, b, take;
+          if (isAdd) {
+            a = ri(1, denom - 2);
+            b = ri(1, denom - a - 1);
+            take = a + b;
+            q = {
+              kind, denom, take, a, b, op: '+',
+              prompt: `客人先點 ${a}/${denom} 個披薩，又加點 ${b}/${denom} 個（披薩切成 ${denom} 等份），總共要拿幾份？`,
+              ansText: `${a}/${denom} ＋ ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
+              explain: `同分母加法：分母不變，分子相加，${a} ＋ ${b} ＝ ${take}，所以是 ${take}/${denom}。`
+            };
+          } else {
+            a = ri(2, denom - 1);
+            b = ri(1, a - 1);
+            take = a - b;
+            q = {
+              kind, denom, take, a, b, op: '−',
+              prompt: `客人本來點 ${a}/${denom} 個披薩，後來取消 ${b}/${denom} 個（披薩切成 ${denom} 等份），最後要拿幾份？`,
+              ansText: `${a}/${denom} − ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
+              explain: `同分母減法：分母不變，分子相減，${a} − ${b} ＝ ${take}，所以是 ${take}/${denom}。`
+            };
+          }
+        }
+      }
+      q.id = `pizza_${lv}_${seed}`;
+      q.level = lv;
+      q.seed = seed;
+      bank.push(q);
+    }
+    return bank;
+  }
+
+  // SVG 披薩：denom 等份；removed 前幾份顯示空盤；selected 為已選份索引 Set；whole=true 未切
+  function pizzaSvg(q, state) {
+    const cx = 110, cy = 110, R = 96, rIn = 0;
+    const denom = state.whole ? 1 : q.denom;
+    const rng = pizzaRng(q.seed * 40503 + 7);
+    const toppings = [];
+    const topColors = ['#dc2626', '#16a34a', '#7c2d12', '#facc15'];
+    let parts = '';
+    // 盤子
+    parts += `<circle cx="${cx}" cy="${cy}" r="106" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>`;
+    for (let i = 0; i < denom; i++) {
+      const a0 = -Math.PI / 2 + (i / denom) * Math.PI * 2;
+      const a1 = -Math.PI / 2 + ((i + 1) / denom) * Math.PI * 2;
+      const mid = (a0 + a1) / 2;
+      const isRemoved = !state.whole && q.removed && i < q.removed;
+      const isSel = state.selected && state.selected.has(i);
+      const off = isSel ? 14 : 0;
+      const ox = Math.cos(mid) * off, oy = Math.sin(mid) * off;
+      const x0 = cx + ox + Math.cos(a0) * R, y0 = cy + oy + Math.sin(a0) * R;
+      const x1 = cx + ox + Math.cos(a1) * R, y1 = cy + oy + Math.sin(a1) * R;
+      const large = (a1 - a0) > Math.PI ? 1 : 0;
+      const d = denom === 1
+        ? ''
+        : `M ${cx + ox} ${cy + oy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
+      if (denom === 1) {
+        parts += `<circle class="pizza-slice" data-i="0" cx="${cx}" cy="${cy}" r="${R}" fill="#fbbf24" stroke="#b45309" stroke-width="10"/>`;
+      } else if (isRemoved) {
+        parts += `<path class="pizza-slice is-removed" data-i="${i}" d="${d}" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4"/>`;
+      } else {
+        parts += `<path class="pizza-slice${isSel ? ' is-sel' : ''}" data-i="${i}" d="${d}" fill="${isSel ? '#f59e0b' : '#fbbf24'}" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>`;
+        // 餅皮弧
+        parts += `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="9" pointer-events="none"/>`;
+      }
+      if (!isRemoved) {
+        const nTop = denom === 1 ? 14 : Math.max(2, Math.round(16 / denom));
+        for (let t = 0; t < nTop; t++) {
+          const ang = a0 + (0.18 + rng() * 0.64) * (a1 - a0);
+          const rr = R * (0.3 + rng() * 0.55);
+          const tx = cx + ox + Math.cos(ang) * rr, ty = cy + oy + Math.sin(ang) * rr;
+          const col = topColors[Math.floor(rng() * topColors.length)];
+          toppings.push(`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${col === '#dc2626' ? 7 : 4.5}" fill="${col}" opacity="0.9" pointer-events="none"/>`);
+        }
+      }
+    }
+    return `<svg class="pizza-svg${state.cutting ? ' is-cutting' : ''}" viewBox="0 0 220 220" role="img" aria-label="披薩">${parts}${toppings.join('')}</svg>`;
+  }
+
+  function startFractionPizza() {
+    const level = App.state.level === 'k' ? 'g12' : App.state.level;
+    const battle = App.createBattle({ capBossHp: 8 });
+    const monster = battle.monster();
+    const bank = buildPizzaBank(level);
+    const queue = App.smartShuffle('fractionPizza_' + level, bank, x => x.id);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let nextTimer = null, hintTimer = null;
+    const history = [];
+
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+    const $body = el('div');
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
+      $score.textContent = `🍕 出餐 ${correct} / ${battle.bossMaxHp()} 位客人`;
+    }
+    function fracNode(a, b) {
+      return el('span', { class: 'pizza-frac' },
+        el('span', { class: 'pizza-frac-num' }, String(a)),
+        el('span', { class: 'pizza-frac-den' }, String(b)));
+    }
+
+    function show() {
+      clearTimeout(nextTimer);
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false;
+      updateHud();
+      $body.innerHTML = '';
+      const q = queue[idx % queue.length];
+      let hist = history.find(h => h.id === q.id);
+      if (!hist) {
+        hist = { id: q.id, q: q.prompt, ans: q.ansText, tip: q.explain, wrong: false };
+        history.push(hist);
+      }
+      const selected = new Set();
+      let stage = q.cutChoices ? 'cut' : (q.options ? 'options' : 'take');
+
+      const $pizzaWrap = el('div', { class: 'pizza-wrap' });
+      const $box = el('div', { class: 'pizza-box' }, '📦 盒子裡：0 份');
+      const $stage = el('div', { class: 'pizza-stage' });
+      const $fb = el('div');
+
+      function renderPizza(cutting) {
+        $pizzaWrap.innerHTML = pizzaSvg(q, {
+          whole: stage === 'cut',
+          selected,
+          cutting: !!cutting
+        });
+        if (stage === 'take') {
+          $pizzaWrap.querySelectorAll('.pizza-slice').forEach(node => {
+            node.addEventListener('click', () => {
+              if (locked || ended) return;
+              const i = Number(node.getAttribute('data-i'));
+              if (selected.has(i)) selected.delete(i);
+              else { selected.add(i); flyToBox(node); }
+              App.sfx('flip');
+              renderPizza(false);
+              renderStage();
+            });
+          });
+        }
+        $box.textContent = `📦 盒子裡：${selected.size} 份`;
+      }
+      function flyToBox(fromNode) {
+        try {
+          const a = fromNode.getBoundingClientRect();
+          const b = $box.getBoundingClientRect();
+          if (!a.width || !b.width || !document.body.animate) return;
+          const clone = el('div', { class: 'pizza-fly' }, '🍕');
+          clone.style.left = (a.left + a.width / 2 - 18) + 'px';
+          clone.style.top = (a.top + a.height / 2 - 18) + 'px';
+          document.body.appendChild(clone);
+          const anim = clone.animate([
+            { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.55) rotate(40deg)`, opacity: .85 }
+          ], { duration: 420, easing: 'ease-in-out' });
+          anim.onfinish = () => clone.remove();
+          setTimeout(() => clone.remove(), 650);
+        } catch (e) { /* 動畫失敗不影響遊戲 */ }
+      }
+      function wrongFeedback(msg) {
+        mistakes++;
+        hist.wrong = true;
+        battle.hitHero();
+        updateHud();
+        $pizzaWrap.classList.remove('is-wrong');
+        void $pizzaWrap.offsetWidth;
+        $pizzaWrap.classList.add('is-wrong');
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
+          `🙅 客人搖頭：「${msg}」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+        if (battle.isHeroDead()) {
+          locked = true;
+          nextTimer = setTimeout(finish, 1200);
+        }
+      }
+      function succeed() {
+        locked = true;
+        correct++;
+        battle.hitBoss();
+        App.confetti(26);
+        updateHud();
+        $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
+          el('div', null, `🎉 出餐成功！${q.ansText}，客人開心帶走！`),
+          el('span', { class: 'meaning' }, `💡 ${q.explain}`)
+        ));
+        renderStage();
+        const isDone = battle.isHeroDead() || battle.isBossDead();
+        nextTimer = setTimeout(() => {
+          if (isDone) return finish();
+          idx++;
+          show();
+        }, 2300);
+      }
+
+      function renderStage() {
+        $stage.innerHTML = '';
+        if (locked) return;
+        if (stage === 'cut') {
+          $stage.appendChild(el('div', { class: 'pizza-stage-label' }, '🔪 第一步：要切成幾等份？'));
+          const row = el('div', { class: 'pizza-btn-row' });
+          q.cutChoices.forEach(d => {
+            const btn = el('button', { class: 'action-btn c-orange pizza-cut-btn', 'data-cut': String(d) }, `切 ${d} 等份`);
+            btn.addEventListener('click', () => {
+              if (locked || ended) return;
+              if (d === q.denom) {
+                App.sfx('flip');
+                stage = 'take';
+                renderPizza(true);
+                renderStage();
+                $fb.innerHTML = '';
+                $fb.appendChild(el('div', { class: 'feedback good' },
+                  level === 'g12'
+                    ? `✅ 切成 ${d} 等份了！第二步：點披薩，拿出客人要的那一份放進盒子。`
+                    : `✅ 切成 ${d} 等份了！第二步：點披薩拿出 ${q.take} 份放進盒子。`));
+              } else {
+                btn.disabled = true;
+                btn.classList.add('is-wrong-btn');
+                wrongFeedback(level === 'g12' ? '不是切這樣喔，想想看要平分成幾份！' : `分母是 ${q.denom}，要切成 ${q.denom} 等份才對喔！`);
+              }
+            });
+            row.appendChild(btn);
+          });
+          $stage.appendChild(row);
+        } else if (stage === 'take') {
+          $stage.appendChild(el('div', { class: 'pizza-stage-label' },
+            level === 'g12' ? '👆 點披薩拿一份放進盒子（再點一次可以放回去）' : `👆 點披薩拿份數放進盒子（再點一次可以放回去）`));
+          const submit = el('button', { class: 'action-btn c-green pizza-submit' }, '✅ 出餐！');
+          submit.addEventListener('click', () => {
+            if (locked || ended) return;
+            if (selected.size === q.take) succeed();
+            else if (selected.size < q.take) wrongFeedback('份數還不夠喔，再多拿一點！');
+            else wrongFeedback('拿太多了啦，放回去一點！');
+          });
+          $stage.appendChild(el('div', { class: 'pizza-btn-row' }, submit));
+        } else {
+          $stage.appendChild(el('div', { class: 'pizza-stage-label' }, '🤔 選出正確的分數'));
+          const row = el('div', { class: 'pizza-btn-row' });
+          q.options.forEach(opt => {
+            const btn = el('button', { class: 'action-btn c-blue pizza-opt-btn', 'data-frac': `${opt.a}/${opt.b}` }, fracNode(opt.a, opt.b));
+            btn.addEventListener('click', () => {
+              if (locked || ended) return;
+              if (opt.a === q.take && opt.b === q.denom) {
+                // 剩下的份高亮
+                for (let i = q.removed || 0; i < q.denom; i++) selected.add(i);
+                renderPizza(false);
+                succeed();
+              } else {
+                btn.disabled = true;
+                btn.classList.add('is-wrong-btn');
+                wrongFeedback('不對喔，數數看盤子上剩下幾份、總共切幾份！');
+              }
+            });
+            row.appendChild(btn);
+          });
+          $stage.appendChild(row);
+        }
+      }
+
+      // 放大鏡道具：提示下一步（正確切法／還差幾份／正確選項閃爍）
+      if (battle.setOptionHintFn) {
+        battle.setOptionHintFn(() => {
+          if (ended || locked) return false;
+          let target = null;
+          if (stage === 'cut') target = $stage.querySelector(`[data-cut="${q.denom}"]`);
+          else if (stage === 'options') target = $stage.querySelector(`[data-frac="${q.take}/${q.denom}"]`);
+          else target = $box;
+          if (!target) return false;
+          target.classList.add('is-hint');
+          if (stage === 'take') {
+            const need = q.take - selected.size;
+            $fb.innerHTML = '';
+            $fb.appendChild(el('div', { class: 'feedback good' },
+              need > 0 ? `🔍 提示：還要再拿 ${need} 份喔！` : need < 0 ? `🔍 提示：多拿了 ${-need} 份，放回去吧！` : '🔍 提示：份數剛剛好，按出餐吧！'));
+          }
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(() => target.classList.remove('is-hint'), 2600);
+          return true;
+        });
+      }
+
+      const $card = el('div', { class: 'question-card pizza-card' },
+        el('div', { class: 'prompt pizza-prompt' }, '🍕 ' + q.prompt),
+        $pizzaWrap,
+        $box,
+        $stage
+      );
+      if (App.speakBtn) {
+        const $speak = App.speakBtn(() => q.prompt);
+        if ($speak) $card.appendChild($speak);
+      }
+      renderPizza(false);
+      renderStage();
+      $body.append($card, $fb);
+    }
+
+    function finish() {
+      ended = true;
+      const lost = battle.isHeroDead();
+      const c = lost
+        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 打敗了！` }
+        : { emoji: '🏆', title: `分數披薩大師！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const { extra, modal } = App.buildQuizReview(history, '🍕 分數披薩店解析');
+      App.showResult({
+        emoji: c.emoji, title: c.title,
+        score: `出餐成功 ${correct} / ${battle.bossMaxHp()} 位客人（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startFractionPizza, extra, modal
+      });
+    }
+
+    updateHud();
+    App.setScreen([
+      el('div', { class: 'hud' }, $progress, $score),
+      battle.el,
+      $body
+    ], { title: `${App.levelTitle()}｜分數披薩店` });
+
+    show();
+    App.onCleanup(() => { clearTimeout(nextTimer); clearTimeout(hintTimer); });
+  }
+
   App.games.timed = { start: startTimed };
   App.games.cards = { start: startCards };
   App.games.connect = { start: startConnect };
@@ -4637,4 +5059,5 @@
   App.games.colorRace = { start: startColorRace };
   App.games.fruitNinja = { start: startFruitNinja };
   App.games.catchMath = { start: startCatchMath };
+  App.games.fractionPizza = { start: startFractionPizza, buildBank: buildPizzaBank };
 })();

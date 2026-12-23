@@ -1468,27 +1468,27 @@
   /* ---------- 🗺️ 五大主題島嶼定義 ---------- */
   const ISLANDS = [
     {
-      id: 'math', emoji: '🌋', name: '數學火山', sub: '算式・競速・切水果・打地鼠・天秤',
+      id: 'math', emoji: '🌋', name: '數學火山',
       cls: 'isl-math', accent: '#ea580c',
-      keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem']
+      keys: ['timed', 'cards', 'connect', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'scaleMath', 'wordProblem', 'fractionPizza']
     },
     {
-      id: 'idiom', emoji: '🎋', name: '語文竹林', sub: '成語・青蛙過河・挑錯字・部首賽車',
+      id: 'idiom', emoji: '🎋', name: '語文竹林',
       cls: 'isl-idiom', accent: '#16a34a',
       keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace']
     },
     {
-      id: 'en', emoji: '☁️', name: '英文天空城', sub: '單字・拼字・聽力・對話・顏色賽車',
+      id: 'en', emoji: '☁️', name: '英文天空城',
       cls: 'isl-en', accent: '#0284c7',
       keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'colorRace']
     },
     {
-      id: 'brain', emoji: '🧩', name: '腦力迷宮', sub: '幾何拼圖拖曳・調色盤・圖形邏輯推演・數獨',
+      id: 'brain', emoji: '🧩', name: '腦力迷宮',
       cls: 'isl-brain', accent: '#7c3aed',
       keys: ['geomDrop', 'colorDrop', 'logicPuzzle', 'sudoku']
     },
     {
-      id: 'life', emoji: '🏡', name: '生活小鎮', sub: '時鐘・台灣地圖・小新・量詞・磁鐵・找錢',
+      id: 'life', emoji: '🏡', name: '生活小鎮',
       cls: 'isl-life', accent: '#db2777',
       keys: ['clockMaker', 'taiwanMap', 'shinchanQuiz', 'magnetGame', 'measureQuiz', 'shopChange']
     }
@@ -1566,7 +1566,8 @@
         { key: 'trenchBug', cls: 'c-orange', emoji: '🪨', name: '深溝打蟲大戰', sub: '丟正確答案的石頭打蜘蛛／蠍子／蜈蚣！' },
         { key: 'mathRace', cls: 'c-blue', emoji: '🏎️', name: '極速數學賽車', sub: '左中右三車道狂飆，衝過正確答案！' },
         (isTest || level === 'g3') ? { key: 'scaleMath', cls: 'c-blue', emoji: '⚖️', name: '天秤比大小', sub: '分數小數・公尺公分・公斤公克・公升毫升換算！' } : null,
-        (isTest || level !== 'k') ? { key: 'wordProblem', cls: 'c-pink', emoji: '📝', name: '數學應用題', sub: level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題' } : null
+        (isTest || level !== 'k') ? { key: 'wordProblem', cls: 'c-pink', emoji: '📝', name: '數學應用題', sub: level === 'g12' ? '讀文字情境題，算出正確答案！' : '兩步驟四則・找錢・時間・周長應用題' } : null,
+        (isTest || level !== 'k') ? { key: 'fractionPizza', cls: 'c-orange', emoji: '🍕', name: '分數披薩店', sub: level === 'g3' ? '切披薩學分數・等值分數・分數加減！' : '切一半、四個人分披薩，認識 1/2 和 1/4！' } : null
       ].filter(Boolean),
       idiom: [
         (isTest || level === 'g3') ? { key: 'meaning', cls: 'c-green', emoji: '📖', name: '看說明猜成語', sub: '看說明選成語・看成語選說明' } : null,
@@ -1770,7 +1771,7 @@
           el('div', { class: 'island-progress-bar' },
             el('div', { class: 'island-progress-fill', style: `width:${pct}%` })
           ),
-          el('span', { class: 'island-progress-txt' }, iSt.rescued ? '✅ 已拯救' : `${iSt.count} / ${iSt.target}`)
+          el('span', { class: 'island-progress-txt' }, iSt.rescued ? '✅ 今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`)
         )
       );
 
@@ -1847,12 +1848,12 @@
           iSt.rescued ? el('div', { class: 'isl-rescued-tag' }, '🏆 今日已拯救') : null,
           el('div', { class: 'isl-art', html: islandSvg(isl.id) }),
           el('div', { class: 'isl-title' }, `${isl.emoji} ${isl.name}`),
-          el('div', { class: 'isl-sub' }, isl.sub),
+          el('div', { class: 'isl-sub' }, `🎮 ${(byIsland[isl.id] || []).length} 種遊戲`),
           el('div', { class: 'isl-foot' },
             el('div', { class: 'isl-pbar' },
               el('div', { class: 'isl-pfill', style: `width:${pct}%` })
             ),
-            el('span', { class: 'isl-ptxt' }, iSt.rescued ? '已拯救' : `${iSt.count} / ${iSt.target} 款`)
+            el('span', { class: 'isl-ptxt' }, iSt.rescued ? '🏆 今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`)
           )
         );
       })
