@@ -1461,7 +1461,7 @@
     setTimeout(() => $input.focus(), 50);
   }
 
-  /* ---------- 🎠 v185 玩家選擇輪播：新造型人物（首頁專用，戰鬥舞台人物不變） ---------- */
+  /* ---------- 🎠 v185 玩家選擇輪播：新造型人物（首頁專用，戰鬥舞台人物不變；v187 中間人物專屬動作） ---------- */
   const homeSpark = (x, y, r, c, cls = 'hs1') =>
     `<polygon class="hero-spark ${cls}" points="${x},${y - r} ${x + r * 0.28},${y - r * 0.28} ${x + r},${y} ${x + r * 0.28},${y + r * 0.28} ${x},${y + r} ${x - r * 0.28},${y + r * 0.28} ${x - r},${y} ${x - r * 0.28},${y - r * 0.28}" fill="${c}" stroke="#1b2230" stroke-width="1.4" stroke-linejoin="round"/>`;
   const HOME_INK = 'stroke="#1b2230" stroke-width="3.6" stroke-linejoin="round"';
@@ -1471,6 +1471,7 @@
     return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs><linearGradient id="ollieSuit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
     <ellipse cx="80" cy="150" rx="56" ry="7" fill="#0f172a" opacity="0.3"/>
+    <g class="act act-ollie-body">
     <path d="M52,58 Q30,104 38,148 L58,148 Q50,108 62,68 Z" fill="#831843" ${HOME_INK}/>
     <rect x="52" y="108" width="22" height="34" rx="4" fill="#111827" ${HOME_INK}/>
     <rect x="86" y="108" width="22" height="34" rx="4" fill="#111827" ${HOME_INK}/>
@@ -1517,6 +1518,11 @@
     <circle cx="58" cy="96" r="8" fill="#f6d0b1" ${HOME_INK}/>
     <path d="M112,62 Q126,78 112,92 L100,84 Q110,76 104,66 Z" fill="#ec4899" ${HOME_INK}/>
     <circle cx="104" cy="88" r="8" fill="#f6d0b1" ${HOME_INK}/>
+    <!-- 卡通玩具槍口火光＋彈殼（只在中間選中時播放） -->
+    <polygon class="act act-ollie-muzzle" points="151,68 158,61 156,68 160,72 153,73 156,80 149,75 145,80 146,72 140,70 147,66 145,59" fill="#fde047" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"/>
+    <g class="act act-ollie-shell act-shell-1"><rect x="70" y="62" width="9" height="5" rx="2" fill="#facc15" stroke="#92400e" stroke-width="1.6"/></g>
+    <g class="act act-ollie-shell act-shell-2"><rect x="74" y="58" width="9" height="5" rx="2" fill="#fde047" stroke="#92400e" stroke-width="1.6"/></g>
+    </g>
     ${homeSpark(24, 30, 9, '#fde047')}${homeSpark(140, 52, 8, '#fbbf24', 'hs2')}${homeSpark(132, 122, 7, '#fde047', 'hs3')}
     </svg>`;
   }
@@ -1532,12 +1538,14 @@
     <path d="M52,30 Q34,70 40,112 L58,112 Q52,72 60,42 Z" fill="#1c1e22" ${HOME_INK}/>
     <path d="M108,30 Q126,70 120,112 L102,112 Q108,72 100,42 Z" fill="#1c1e22" ${HOME_INK}/>
     <!-- 蓬蓬公主裙三層裙襬 -->
+    <g class="act act-shan-skirt">
     <path d="M62,84 Q28,118 24,146 Q52,156 80,150 Q108,156 136,146 Q132,118 98,84 Z" fill="url(#shanGown${uid})" ${HOME_INK}/>
     <path d="M58,104 Q80,118 102,104 Q116,124 122,140 Q80,152 38,140 Q44,124 58,104 Z" fill="#f9a8d4" opacity="0.75"/>
     <path d="M66,88 Q58,118 52,144 M80,90 V148 M94,88 Q102,118 108,144" fill="none" stroke="rgba(157,23,77,0.55)" stroke-width="3.4" stroke-linecap="round"/>
     <circle cx="52" cy="126" r="3" fill="#fff"/><circle cx="80" cy="134" r="3.4" fill="#fde047"/><circle cx="108" cy="126" r="3" fill="#fff"/>
     <circle cx="66" cy="142" r="2.6" fill="#fde047"/><circle cx="94" cy="142" r="2.6" fill="#fff"/>
     <path d="M58,146 Q80,154 102,146 L100,152 Q80,158 60,152 Z" fill="#fff" ${HOME_INK}/>
+    </g>
     <!-- 上身＋泡泡袖 -->
     <path d="M60,56 L100,56 L98,88 Q80,96 62,88 Z" fill="#ec4899" ${HOME_INK}/>
     <path d="M62,58 Q80,70 98,58 L97,70 Q80,80 63,70 Z" fill="#fbcfe8"/>
@@ -1566,9 +1574,16 @@
     <path d="M73,53 Q80,59 87,53 Q80,56 73,53 Z" fill="#fff" stroke="#8a4738" stroke-width="2.2" stroke-linejoin="round"/>
     <path d="M68,60 Q80,68 92,60" fill="none" stroke="#facc15" stroke-width="3.4" stroke-linecap="round"/>
     <polygon points="80,64 85,70 80,78 75,70" fill="#38bdf8" ${HOME_INK}/>
-    <!-- 星星魔法棒 -->
-    <line x1="120" y1="94" x2="140" y2="58" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
-    <polygon points="142,34 146.5,46 159,46.5 149,54 152.5,66 142,59 131.5,66 135,54 125,46.5 137.5,46" fill="#fde047" ${HOME_INK}/>
+    <!-- 星星魔法棒＋施魔法粒子/光圈 -->
+    <ellipse class="act act-shan-ring" cx="80" cy="148" rx="52" ry="9" fill="none" stroke="#f9a8d4" stroke-width="4"/>
+    <g class="act act-shan-wand">
+      <line x1="120" y1="94" x2="140" y2="58" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="142,34 146.5,46 159,46.5 149,54 152.5,66 142,59 131.5,66 135,54 125,46.5 137.5,46" fill="#fde047" ${HOME_INK}/>
+    </g>
+    <path class="act act-shan-particle act-particle-1" d="M132,42 q4,-7 9,0 q5,-7 9,0 q0,8 -9,13 q-9,-5 -9,-13Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.6"/>
+    <polygon class="act act-shan-particle act-particle-2" points="124,62 126.5,68 132,68 127.5,71.5 129,77 124,73.5 119,77 120.5,71.5 116,68 121.5,68" fill="#fde047" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="act act-shan-particle act-particle-3" d="M104,34 q3.5,-6 8,0 q4.5,-6 8,0 q0,7 -8,11 q-8,-4 -8,-11Z" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>
+    <circle class="act act-shan-particle act-particle-4" cx="142" cy="82" r="4" fill="#fde047" stroke="#d97706" stroke-width="1.4"/>
     ${homeSpark(20, 44, 8, '#f9a8d4')}${homeSpark(26, 108, 7, '#fde047', 'hs2')}${homeSpark(138, 112, 8, '#f9a8d4', 'hs3')}
     </svg>`;
   }
@@ -1578,9 +1593,9 @@
     return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs><linearGradient id="vicHoodie${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
     <ellipse cx="82" cy="151" rx="64" ry="7" fill="#0f172a" opacity="0.3"/>
-    <path d="M6,76 h30 M2,96 h36 M10,116 h26" stroke="#fb923c" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <path class="act act-vic-speed" d="M6,76 h30 M2,96 h36 M10,116 h26" stroke="#fb923c" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
     <!-- 蛇板：黑板面＋橘邊條＋橘輪，前後板扭轉角度 -->
-    <g>
+    <g class="act act-vic-board">
       <rect x="64" y="137" width="36" height="7" rx="3.5" fill="#111827" ${HOME_INK}/>
       <path d="M64,140.5 h36" stroke="#f97316" stroke-width="3"/>
       <g transform="rotate(-5 42 138)">
@@ -1593,10 +1608,11 @@
         <path d="M102,136 Q122,132 142,136" fill="none" stroke="#f97316" stroke-width="4.4" stroke-linecap="round"/>
         <circle cx="122" cy="138" r="4" fill="#f97316"/>
       </g>
-      <circle cx="34" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><circle cx="34" cy="149" r="2.4" fill="#111827"/>
-      <circle cx="130" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><circle cx="130" cy="149" r="2.4" fill="#111827"/>
+      <g class="act act-vic-wheel act-wheel-front"><circle cx="34" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><path d="M34,143 v12 M28,149 h12" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="149" r="2.4" fill="#111827"/></g>
+      <g class="act act-vic-wheel act-wheel-back"><circle cx="130" cy="149" r="6.5" fill="#f97316" ${HOME_INK}/><path d="M130,143 v12 M124,149 h12" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/><circle cx="130" cy="149" r="2.4" fill="#111827"/></g>
     </g>
     <!-- 灰色褲子：前腳踩前板、後腳踩後板，膝蓋微彎 -->
+    <g class="act act-vic-body">
     <path d="M64,98 L50,124 L64,130 L76,106 Z" fill="#6b7280" ${HOME_INK}/>
     <path d="M90,98 L108,122 L122,114 L102,94 Z" fill="#4b5563" ${HOME_INK}/>
     <path d="M44,122 L68,125 L68,135 L42,133 Q40,125 44,122 Z" fill="#111827" ${HOME_INK}/>
@@ -1637,6 +1653,7 @@
     <circle cx="94" cy="42" r="4.4" fill="#1b2230"/><circle cx="92.5" cy="40.5" r="1.5" fill="#fff"/>
     <ellipse cx="62" cy="49" rx="4" ry="2" fill="#fb923c" opacity="0.5"/>
     <path d="M75,50 Q82,55 89,49.5" fill="none" stroke="#9a5d42" stroke-width="3" stroke-linecap="round"/>
+    </g>
     ${homeSpark(148, 92, 8, '#fb923c')}${homeSpark(16, 52, 7, '#38bdf8', 'hs2')}
     </svg>`;
   }
@@ -1663,16 +1680,21 @@
     <!-- 粗金項鏈＋錢字吊墜 -->
     <path d="M58,58 Q80,92 102,58" fill="none" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
     <path d="M58,58 Q80,92 102,58" fill="none" stroke="url(#richGold${uid})" stroke-width="8" stroke-linecap="round" stroke-dasharray="7 4"/>
-    <circle cx="80" cy="88" r="13" fill="url(#richGold${uid})" ${HOME_INK}/>
-    <text x="80" y="95" font-size="17" font-weight="900" fill="#92400e" text-anchor="middle">$</text>
+    <g class="act act-rich-pendant">
+      <circle cx="80" cy="88" r="13" fill="url(#richGold${uid})" ${HOME_INK}/>
+      <text x="80" y="95" font-size="17" font-weight="900" fill="#92400e" text-anchor="middle">$</text>
+    </g>
     <!-- 左手鈔票扇＋金戒指 -->
-    <g transform="rotate(-14 34 92)">
+    <g class="act act-rich-fan"><g transform="rotate(-14 34 92)">
       <rect x="12" y="58" width="26" height="42" rx="4" fill="#4ade80" ${HOME_INK} transform="rotate(-18 25 100)"/>
       <rect x="24" y="54" width="26" height="44" rx="4" fill="#86efac" ${HOME_INK}/>
       <rect x="36" y="58" width="26" height="42" rx="4" fill="#4ade80" ${HOME_INK} transform="rotate(18 49 100)"/>
       <circle cx="37" cy="76" r="8" fill="#dcfce7" ${HOME_INK}/>
       <text x="37" y="82" font-size="13" font-weight="900" fill="#166534" text-anchor="middle">$</text>
-    </g>
+    </g></g>
+    <g class="act act-rich-bill act-bill-1"><rect x="18" y="18" width="28" height="17" rx="3" fill="#86efac" ${HOME_INK}/><text x="32" y="31" font-size="13" font-weight="900" fill="#166534" text-anchor="middle">$</text></g>
+    <g class="act act-rich-bill act-bill-2"><rect x="112" y="10" width="28" height="17" rx="3" fill="#4ade80" ${HOME_INK}/><text x="126" y="23" font-size="13" font-weight="900" fill="#14532d" text-anchor="middle">$</text></g>
+    <g class="act act-rich-bill act-bill-3"><rect x="124" y="48" width="26" height="16" rx="3" fill="#bbf7d0" ${HOME_INK}/><text x="137" y="60" font-size="12" font-weight="900" fill="#166534" text-anchor="middle">$</text></g>
     <path d="M46,62 Q32,80 38,96 L52,92 Q48,80 54,68 Z" fill="#5b21b6" ${HOME_INK}/>
     <circle cx="43" cy="95" r="9" fill="#f1c49a" ${HOME_INK}/>
     <circle cx="38" cy="90" r="4" fill="none" stroke="#facc15" stroke-width="3.4"/>
@@ -1738,17 +1760,19 @@
     <circle cx="105" cy="117" r="3" fill="#f43f5e"/>
     <path d="M101,123 h8" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
     <!-- 左手敬禮 -->
-    <path d="M46,62 Q30,54 30,36 L43,34 Q44,48 54,54 Z" fill="#1e40af" ${HOME_INK}/>
-    <path d="M30,36 L52,30 L54,38 L34,44 Z" fill="#f1c49a" ${HOME_INK}/>
+    <g class="act act-guard-salute">
+      <path d="M46,62 Q30,54 30,36 L43,34 Q44,48 54,54 Z" fill="#1e40af" ${HOME_INK}/>
+      <path d="M30,36 L52,30 L54,38 L34,44 Z" fill="#f1c49a" ${HOME_INK}/>
+    </g>
     <!-- 右手手電筒＋光束 -->
-    <polygon points="126,88 158,72 158,112 126,100" fill="url(#guardBeam${uid})"/>
+    <polygon class="act act-guard-beam" points="126,88 158,72 158,112 126,100" fill="url(#guardBeam${uid})"/>
     <path d="M114,62 Q128,74 124,92 L110,88 Q112,76 106,68 Z" fill="#1e40af" ${HOME_INK}/>
     <circle cx="118" cy="92" r="8.5" fill="#f1c49a" ${HOME_INK}/>
-    <g transform="rotate(18 126 92)">
+    <g class="act act-guard-torch"><g transform="rotate(18 126 92)">
       <rect x="118" y="84" width="18" height="15" rx="4" fill="#334155" ${HOME_INK}/>
       <rect x="134" y="82" width="8" height="19" rx="3" fill="#facc15" ${HOME_INK}/>
       <circle cx="138" cy="91.5" r="4.6" fill="#fef9c3"/>
-    </g>
+    </g></g>
     <!-- 頭＋警帽 -->
     <rect x="44" y="34" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
     <rect x="105" y="34" width="11" height="15" rx="5" fill="#f1c49a" ${HOME_INK}/>
