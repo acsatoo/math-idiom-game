@@ -4705,3 +4705,81 @@ rt, rt.zy-rt {
   .logic-teach-text { font-size: 1.08rem; }
   .logic-teach-badge { font-size: .88rem; padding: 1px 7px; }
 }
+
+/* ---------- v184 首頁玩家選擇視覺升級（比照輪播選島標準） ---------- */
+.hero-spark { transform-box: fill-box; transform-origin: center; animation: heroSpark 1.5s ease-in-out infinite alternate; }
+.hero-spark.hs2 { animation-delay: .45s; }
+.hero-spark.hs3 { animation-delay: .9s; }
+@keyframes heroSpark { from { opacity: .35; transform: scale(.72) rotate(-8deg); } to { opacity: 1; transform: scale(1.18) rotate(10deg); } }
+.hero-aura { animation: heroAura 2.2s ease-in-out infinite alternate; }
+@keyframes heroAura { from { opacity: .10; } to { opacity: .24; } }
+.hero-ring { animation-name: heroRing; }
+@keyframes heroRing { from { opacity: .45; } to { opacity: .95; } }
+.hero-sword-shine { animation: heroShine 1.8s ease-in-out infinite alternate; }
+@keyframes heroShine { from { opacity: .15; } to { opacity: .75; } }
+
+/* 卡片：人物放大＋主題漸層＋光暈裝飾（保留代表色） */
+.menu-grid .big-card { min-height: 216px; gap: 10px; padding: 22px 18px; isolation: isolate; }
+.menu-grid .big-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255,255,255,.42), transparent 46%),
+    radial-gradient(rgba(255,255,255,.20) 16%, transparent 18%);
+  background-size: auto, 24px 24px;
+}
+.menu-grid .big-card::after {
+  content: ""; position: absolute; left: -30%; right: -30%; bottom: -46%; height: 62%;
+  z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15,23,42,.34), transparent 68%);
+}
+.menu-grid .big-card.c-pink   { background-image: linear-gradient(165deg, #f472b6 0%, #e84393 52%, #be185d 100%); }
+.menu-grid .big-card.c-orange { background-image: linear-gradient(165deg, #fbbf24 0%, #f5821f 52%, #c2410c 100%); }
+.menu-grid .big-card.c-blue   { background-image: linear-gradient(165deg, #38bdf8 0%, #0074bd 52%, #1e3a8a 100%); }
+.menu-grid .big-card.c-green  { background-image: linear-gradient(165deg, #34d399 0%, #00b06f 52%, #065f46 100%); }
+.menu-grid .big-card.c-purple { background-image: linear-gradient(165deg, #a78bfa 0%, #7b4dff 52%, #4c1d95 100%); }
+.menu-grid .big-card:hover .home-card-avatar { transform: translateY(-5px) scale(1.05); }
+.home-card-avatar {
+  width: 112px; height: 112px; margin-bottom: 2px;
+  animation: heroIdle 1.9s ease-in-out infinite alternate;
+  transition: transform .18s ease;
+}
+.home-card-avatar svg { filter: drop-shadow(0 7px 6px rgba(15,23,42,.38)); }
+
+/* 頂部橫幅：三人組與怪獸放大、標題發光、星空加密 */
+.home-hero-stage { padding: 22px 20px 24px; }
+.home-hero-ico { width: 92px; height: 92px; }
+.home-hero-ico.h1, .home-hero-ico.h2 { margin-right: -18px; }
+.home-boss-wrap { width: 128px; height: 122px; }
+.home-vs-icon { font-size: 2.5rem; }
+.home-banner-title {
+  font-size: 1.95rem; letter-spacing: .06em;
+  background: linear-gradient(180deg, #fef9c3 0%, #fde047 45%, #f59e0b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(9,13,22,.9)) drop-shadow(0 0 16px rgba(251,191,36,.55));
+}
+.home-banner-sub { font-size: 1rem; }
+.home-stage-stars {
+  background-image:
+    radial-gradient(#fde047 1.8px, transparent 2.4px),
+    radial-gradient(#ffffff 1.4px, transparent 2px),
+    radial-gradient(#38bdf8 1.8px, transparent 2.4px),
+    radial-gradient(#f9a8d4 1.3px, transparent 2px);
+  background-size: 72px 56px, 52px 44px, 88px 64px, 118px 84px;
+  background-position: 8px 8px, 30px 24px, 52px 6px, 70px 40px;
+}
+@media (max-width: 760px) {
+  .home-hero-ico { width: 72px; height: 72px; }
+  .home-hero-ico.h1, .home-hero-ico.h2 { margin-right: -14px; }
+  .home-boss-wrap { width: 100px; height: 96px; }
+  .home-banner-title { font-size: 1.55rem; }
+  .home-card-avatar { width: 96px; height: 96px; }
+  .menu-grid .big-card { min-height: 196px; }
+}
+@media (max-width: 560px) {
+  .home-hero-ico { width: 76px; height: 76px; }
+  .home-boss-wrap { width: 104px; height: 98px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-spark, .hero-aura, .hero-sword-shine, .home-card-avatar,
+  .home-hero-ico, .home-boss-wrap, .home-vs-icon, .home-ember, .home-stage-stars { animation: none; }
+}

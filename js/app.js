@@ -513,6 +513,11 @@
   </svg>`;
 
   const VIC_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- v184 升級：光暈＋披風＋地面陰影 -->
+    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#38bdf8" opacity="0.16"/>
+    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
+    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#1d4ed8" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#1d4ed8" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
     <!-- 灰色連帽外套領帽 -->
     <path d="M24,46 Q20,30 34,26 L60,26 Q74,30 70,46 Z" fill="#94a3b8" stroke="#1b2230" stroke-width="3.5"/>
     <!-- 小耳朵 -->
@@ -551,9 +556,26 @@
     <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
     <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  
+    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
+    <polygon points="47,52 53,59 47,66 41,59" fill="#38bdf8" stroke="#1b2230" stroke-width="2.2" stroke-linejoin="round"/><polygon points="47,55.5 50,59 47,62.5 44,59" fill="#e0f2fe"/>
+    <rect x="24" y="70" width="46" height="8" rx="3" fill="#1e293b" stroke="#1b2230" stroke-width="2.6"/>
+    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#38bdf8" stroke="#1b2230" stroke-width="1.8"/>
+    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#0f172a" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#0f172a" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
+    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#38bdf8" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
   </svg>`;
 
   const OLLIE_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- v184 升級：光暈＋披風＋地面陰影 -->
+    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#fbbf24" opacity="0.16"/>
+    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
+    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#7c2d12" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#7c2d12" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
     <!-- 小耳朵 -->
     <rect x="24" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
     <rect x="62" y="25" width="8" height="11" rx="3.5" fill="#f6d0b1" stroke="#1b2230" stroke-width="3"/>
@@ -589,9 +611,26 @@
     <polygon points="88,8 98,16 90,54 80,52" fill="#6ee7ff" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
     <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#f5821f" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  
+    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
+    <polygon points="35,52 37,56.5 41.5,57 38,60 39.2,64.5 35,62 30.8,64.5 32,60 28.5,57 33,56.5" fill="#fde047" stroke="#1b2230" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="24" y="70" width="46" height="8" rx="3" fill="#451a03" stroke="#1b2230" stroke-width="2.6"/>
+    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#fbbf24" stroke="#1b2230" stroke-width="1.8"/>
+    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#7f1d1d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
+    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#fbbf24" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
   </svg>`;
 
   const SHAN_HERO_SVG = `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- v184 升級：光暈＋披風＋地面陰影 -->
+    <ellipse class="hero-aura" cx="52" cy="54" rx="47" ry="50" fill="#f9a8d4" opacity="0.16"/>
+    <ellipse cx="50" cy="104" rx="40" ry="5.5" fill="#0f172a" opacity="0.28"/>
+    <path d="M30,42 Q12,72 18,102 L34,102 Q28,74 36,48 Z" fill="#be185d" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64,42 Q80,72 76,102 L60,102 Q66,74 58,48 Z" fill="#be185d" stroke="#1b2230" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>
     <!-- 綁在腦後的黑色低馬尾 -->
     <path d="M28,32 Q15,40 16,60 Q22,64 26,56 Q27,44 34,36 Z" fill="#1c1e22" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
     <!-- 小耳朵 -->
@@ -640,6 +679,18 @@
     <polygon points="88,8 98,16 90,54 80,52" fill="#f9a8d4" stroke="#1b2230" stroke-width="3.5" stroke-linejoin="round"/>
     <line x1="89" y1="16" x2="85" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
     <rect x="73" y="50" width="24" height="7" rx="2" fill="#facc15" stroke="#1b2230" stroke-width="3" transform="rotate(12 85 53)"/>
+  
+    <!-- v184 升級：徽章＋腰帶＋鞋子＋劍光星光 -->
+    <path d="M47,48 L38,43 Q35,48 38,53 Z M47,48 L56,43 Q59,48 56,53 Z" fill="#f43f5e" stroke="#1b2230" stroke-width="2" stroke-linejoin="round"/><circle cx="47" cy="48" r="3.2" fill="#fde047" stroke="#1b2230" stroke-width="1.8"/>
+    <rect x="24" y="70" width="46" height="8" rx="3" fill="#9d174d" stroke="#1b2230" stroke-width="2.6"/>
+    <rect x="42" y="71" width="10" height="6" rx="1.6" fill="#fde047" stroke="#1b2230" stroke-width="1.8"/>
+    <path d="M27,95 L45,95 L46,104 L25,104 Q24,98 27,95 Z" fill="#9d174d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M49,95 L67,95 Q70,98 69,104 L48,104 Z" fill="#9d174d" stroke="#1b2230" stroke-width="2.8" stroke-linejoin="round"/>
+    <line x1="26" y1="101" x2="45" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <line x1="49" y1="101" x2="68" y2="101" stroke="#ffffff" stroke-width="2" opacity="0.75" stroke-linecap="round"/>
+    <path d="M35,11 Q47,7 59,11" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
+    <polygon class="hero-spark hs1" points="100,0 101.68,4.32 106,6 101.68,7.68 100,12 98.32,7.68 94,6 98.32,4.32" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="8,29 9.4,32.6 13,34 9.4,35.4 8,39 6.6,35.4 3,34 6.6,32.6" fill="#f9a8d4" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="102,57.5 103.26,60.74 106.5,62 103.26,63.26 102,66.5 100.74,63.26 97.5,62 100.74,60.74" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon class="hero-sword-shine" points="90,12 94,15 88,48 85,47" fill="#ffffff" opacity="0.55"/>
   </svg>`;
 
   function currentHeroSvg() {
@@ -1454,10 +1505,10 @@
         el('button', { class: 'big-card c-blue', onclick: () => { state.testMode = false; showLevel('g3'); } },
           el('span', { class: 'emoji home-card-avatar', html: VIC_HERO_SVG }), "I'm Vic"),
         el('button', { class: 'big-card c-green', onclick: () => { state.testMode = true; showLevel('g3'); } },
-          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="48" width="44" height="28" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><polygon points="34,48 40,62 46,48" fill="#ffffff"/><polygon points="40,51 37,62 40,68 43,62" fill="#ef4444"/><rect x="14" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="58" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="20" y="13" width="40" height="36" rx="14" fill="#f1c49a" stroke="#0f172a" stroke-width="3"/><path d="M18,26 Q18,8 41,7 Q62,7 62,25 Q54,14 40,16 Q28,15 18,26 Z" fill="#18181b" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/><path d="M22,27 L38,27 L36,36 Q29,39 23,35 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><path d="M42,27 L58,27 L57,35 Q51,39 44,36 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><line x1="37" y1="29" x2="43" y2="29" stroke="#0f172a" stroke-width="3"/><line x1="25" y1="29" x2="31" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="29" x2="52" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><path d="M33,42 Q40,46 49,40.5" fill="none" stroke="#9a5d42" stroke-width="2.6" stroke-linecap="round"/><polygon points="62,10 64,15 69,17 64,19 62,24 60,19 55,17 60,15" fill="#fde047" stroke="#0f172a" stroke-width="1"/></svg>` }), '54088',
+          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="48" width="44" height="28" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><polygon points="34,48 40,62 46,48" fill="#ffffff"/><polygon points="40,51 37,62 40,68 43,62" fill="#ef4444"/><rect x="14" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="58" y="26" width="8" height="11" rx="4" fill="#f1c49a" stroke="#0f172a" stroke-width="2.6"/><rect x="20" y="13" width="40" height="36" rx="14" fill="#f1c49a" stroke="#0f172a" stroke-width="3"/><path d="M18,26 Q18,8 41,7 Q62,7 62,25 Q54,14 40,16 Q28,15 18,26 Z" fill="#18181b" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/><path d="M22,27 L38,27 L36,36 Q29,39 23,35 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><path d="M42,27 L58,27 L57,35 Q51,39 44,36 Z" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><line x1="37" y1="29" x2="43" y2="29" stroke="#0f172a" stroke-width="3"/><line x1="25" y1="29" x2="31" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="29" x2="52" y2="33" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><path d="M33,42 Q40,46 49,40.5" fill="none" stroke="#9a5d42" stroke-width="2.6" stroke-linecap="round"/><polygon points="62,10 64,15 69,17 64,19 62,24 60,19 55,17 60,15" fill="#fde047" stroke="#0f172a" stroke-width="1"/><ellipse class="hero-aura hero-ring" cx="40" cy="40" rx="37" ry="37" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="5 6" opacity="0.85"/><path d="M24,48 L34,48 L31,66 L22,58 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><path d="M56,48 L46,48 L49,66 L58,58 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><polygon points="52,60 60,60 56,66" fill="#fde047" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/><rect x="36" y="58" width="8" height="2.6" rx="1.2" fill="#fde047" stroke="#0f172a" stroke-width="1"/><circle cx="40" cy="71" r="2" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/><polygon class="hero-spark hs1" points="10,9 11.4,12.6 15,14 11.4,15.4 10,19 8.6,15.4 5,14 8.6,12.6" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs2" points="70,39.5 71.26,42.74 74.5,44 71.26,45.26 70,48.5 68.74,45.26 65.5,44 68.74,42.74" fill="#7dd3fc" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/></svg>` }), '54088',
           APP_VERSION ? el('span', { class: 'play-badge', style: 'background:rgba(15,23,42,0.85);color:#fde047;border-color:#fde047' }, `版本 ${APP_VERSION}`) : null),
         el('button', { class: 'big-card c-purple', onclick: promptAdminLogin },
-          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldFinger" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><polygon points="22,8 24.5,14.5 31,17 24.5,19.5 22,26 19.5,19.5 13,17 19.5,14.5" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/><polygon points="60,16 62,21 67,23 62,25 60,30 58,25 53,23 58,21" fill="#fde047" stroke="#78350f" stroke-width="1.2"/><path d="M33,40 L33,15 Q33,9 39,9 Q45,9 45,15 L45,35 L49,35 Q54,35 54,40 L54,38 Q59,38 59,43 L59,41 Q64,41 64,47 L64,56 Q64,71 46,72 Q29,72 25,58 L19,46 Q17,41 22,39 Q27,37 30,43 Z" fill="url(#goldFinger)" stroke="#451a03" stroke-width="3.2" stroke-linejoin="round"/><path d="M37,16 L37,33" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round"/><path d="M45,38 L45,50 M54,41 L54,51 M59,44 L59,52" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/></svg>` }), "I'm administrator")
+          el('span', { class: 'emoji home-card-avatar', html: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldFinger" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><polygon points="22,8 24.5,14.5 31,17 24.5,19.5 22,26 19.5,19.5 13,17 19.5,14.5" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/><polygon points="60,16 62,21 67,23 62,25 60,30 58,25 53,23 58,21" fill="#fde047" stroke="#78350f" stroke-width="1.2"/><path d="M33,40 L33,15 Q33,9 39,9 Q45,9 45,15 L45,35 L49,35 Q54,35 54,40 L54,38 Q59,38 59,43 L59,41 Q64,41 64,47 L64,56 Q64,71 46,72 Q29,72 25,58 L19,46 Q17,41 22,39 Q27,37 30,43 Z" fill="url(#goldFinger)" stroke="#451a03" stroke-width="3.2" stroke-linejoin="round"/><path d="M37,16 L37,33" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round"/><path d="M45,38 L45,50 M54,41 L54,51 M59,44 L59,52" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/><circle class="hero-aura hero-ring" cx="40" cy="40" r="36" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="5 6" opacity="0.8"/><rect x="24" y="64" width="34" height="10" rx="4" fill="#7c3aed" stroke="#451a03" stroke-width="2.8"/><circle cx="41" cy="69" r="3" fill="#fde047" stroke="#451a03" stroke-width="1.6"/><polygon points="39,50 43,50 41,55" fill="#38bdf8" stroke="#451a03" stroke-width="1.4" stroke-linejoin="round"/><polygon class="hero-spark hs1" points="68,47 69.4,50.6 73,52 69.4,53.4 68,57 66.6,53.4 63,52 66.6,50.6" fill="#fde047" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/><polygon class="hero-spark hs3" points="12,53.5 13.26,56.74 16.5,58 13.26,59.26 12,62.5 10.74,59.26 7.5,58 10.74,56.74" fill="#f9a8d4" stroke="#1b2230" stroke-width="1.2" stroke-linejoin="round"/></svg>` }), "I'm administrator")
       )
     ], { showHome: false, screen: 'home' });
   }
