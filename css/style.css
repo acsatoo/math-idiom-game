@@ -6069,3 +6069,38 @@ html,body{color:#f4f7ff}
 @media (prefers-reduced-motion: reduce) {
   .player-slide.is-center .home-extra-gear img { animation: none; }
 }
+
+/* ---- v216 緊急修正：白底磚配白字殘留（英文缺字字母磚截圖） ----
+   主因：.spell-ch 等磚底色仍淺色，文字繼承 v209 body 白字。
+   統一深藍玻璃底＋白字；狀態色保留語意（金=待填、薄荷=填好、紅=答錯）。 */
+.spell-ch,.idiom-line .ch,.mw-slot,.phonics-slot,.logic-cell,.ws-cell,
+.connect-tile,.color-tile,.typo-char,.colmath-key,.sudoku-key,.tangram-piece,
+.catch-lr-btn,.battle-item-btn,.shop-item,.admin-preview,.admin-limit-row,
+.admin-mini-card,.admin-dex-item,.dex-modal-img-wrap,.dex-skill-box,
+.color-top-card,.tw-ref-box,.hub-empty,.prize-status,.shop-card.sold,
+.char-slot.missing .card-tile,.fuse-btn,.bag-item.empty,.dq-item.done{
+  background:linear-gradient(180deg,rgba(30,42,98,.94),rgba(15,22,54,.96))!important;
+  color:#f4f7ff!important;border-color:var(--ad-line)!important}
+.spell-ch.blank.active,.phonics-slot.active,.connect-tile.selected,
+.logic-cell.is-qm,.colmath-cell.is-step,.ws-cell.start-pick{
+  background:rgba(246,212,136,.2)!important;color:var(--ad-gold)!important;border-color:var(--ad-gold)!important}
+.spell-ch.missed,.connect-tile.wrong,.ws-cell.wrong-flash,.color-tile.wrong-pop,
+.typo-char.bad-found,.sudoku-cell.is-wrong,.shop-tray.is-wrong,.body-light.wrong{
+  background:linear-gradient(180deg,rgba(150,52,64,.95),rgba(96,30,44,.96))!important;
+  color:#ffecec!important;border-color:#f2a0a0!important}
+.connect-tile.matched,.mw-slot.filled{
+  background:linear-gradient(180deg,rgba(46,140,96,.95),rgba(24,92,64,.96))!important;
+  color:#eafff3!important;border-color:var(--ad-mint)!important}
+/* hover 淺黃底配白字（桌機滑過看不見）改亮一階深藍 */
+.dlg-opt-btn:hover:not(:disabled),.shin-opt-btn:hover:not(:disabled),
+.rp-opt:hover:not(:disabled),.scale-opt-btn:hover:not(:disabled),
+.mw-opt-btn:hover:not(:disabled),.typo-char:hover:not(:disabled),
+.color-tile.selected,.tangram-piece.is-selected,.sudoku-cell.is-peer,
+.sudoku-cell.is-given.is-peer,.logic-teach-chapter.is-mine,.admin-mini-card.has,
+.bag-item.owned.r-rare,.bag-item.owned.r-legend,.dex-partner-bar.empty{
+  background:linear-gradient(180deg,rgba(52,68,140,.96),rgba(28,38,92,.97))!important;
+  color:#f4f7ff!important}
+.sudoku-cell.is-selected{background:rgba(246,212,136,.35)!important;color:#fff!important}
+.feedback.bad,.ws-toast.bad{background:linear-gradient(180deg,rgba(150,52,64,.95),rgba(96,30,44,.96))!important;color:#ffecec!important}
+.review-item.is-wrong{background:rgba(150,52,64,.35)!important;color:#ffecec!important}
+.review-item.is-ok{background:rgba(46,140,96,.3)!important;color:#eafff3!important}
