@@ -1217,7 +1217,7 @@
           '每一排、每一列都有三種顏色各一個，右下角缺的是這個顏色。',
           { matrix: [a, b, c, b, c, a, c, a] }));
       })));
-      // 英文字母跳格
+      // 英文字母數列（每次往後數 step 個、跳過中間 step-1 個）
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
       [2, 3].forEach(step => {
         for (let s = 0; s + step * 5 < 26; s++) {
@@ -1225,7 +1225,7 @@
           const ans = letters[s + step * 5];
           add(logicItem('下一個是什麼？', seq, ans,
             logicOptions(ans, [letters[s + step * 5 - 1], letters[s + step * 5 + 1], letters[s + step * 5 - step]], 4),
-            `英文字母每次跳 ${step} 格，照順序接下去。`));
+            `英文字母每次往後數 ${step} 個（跳過中間 ${step - 1} 個），照順序接下去。`));
         }
       });
       // 固定加法／乘法數列
@@ -1308,7 +1308,7 @@
         const seq = [0, 1, 2, 3].map(t => clocks[(s + step * t) % 12]);
         const ans = clocks[(s + step * 4) % 12];
         add(logicItem('下一個是什麼？', seq, ans,
-          logicOptions(ans, clocks, 4), `時鐘每次往後跳 ${step} 小時，照順序接下去。`));
+          logicOptions(ans, clocks, 4), `時鐘每次往後推 ${step} 小時，照順序接下去。`));
       }
     });
     // 質數／平方數
@@ -1655,7 +1655,7 @@
           view: { type: 'bars', values: [3, 6, 9, 12], badges: ['+3', '+3', '+3'], hi: [0, 1, 2, 3] } },
         { text: '下一個就是 12 + 3 = 15。檢查方法：先算差，差都一樣就是等差！',
           view: { type: 'bars', values: [3, 6, 9, 12, 15], badges: ['+3', '+3', '+3', '+3'], hi: [4] } },
-        { text: '字母跳格也一樣：B、D、F、H，每次跳 2 格，也是等差。',
+        { text: '字母數列也一樣：B、D、F、H，每次往後數 2 個字母（跳過中間 1 個），也是等差。',
           view: { type: 'seq', cells: ['B', 'D', 'F', 'H', '？'], badges: ['+2', '+2', '+2', '+2'] } }
       ],
       practice: { q: '下一個是什麼？', cells: ['4', '7', '10', '13'], answer: '16', options: ['15', '16', '17', '14'],
