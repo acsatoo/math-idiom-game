@@ -2016,7 +2016,7 @@
             locked = true;
             correct++;
             btn.classList.add('correct');
-            $opts.querySelectorAll('button').forEach(b => { b.disabled = true; });
+            $opts.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
             sentenceNodes.forEach(n => n.classList.remove('is-marked'));
             if (sentenceNodes[question.clue]) sentenceNodes[question.clue].classList.add('is-clue-hint');
             battle.hitBoss();
@@ -2051,12 +2051,13 @@
               zyText(`😅 這不是線索指的答案喔，再讀一次故事找找看！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`)));
             if (battle.isHeroDead()) {
               locked = true;
-              $opts.querySelectorAll('button').forEach(b => { b.disabled = true; });
+              $opts.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
               setTimeout(finish, 1200);
             }
           }
         });
-        $opts.appendChild(btn);
+        // Ollie 看不懂字：選項名稱加朗讀鈕（只唸名稱、不選答；故事/題目已有朗讀）
+        $opts.appendChild(isK ? App.withOptSpeak(btn, opt.text) : btn);
       });
 
       $body.append($card, $opts, $fb);

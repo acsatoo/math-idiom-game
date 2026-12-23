@@ -5,6 +5,8 @@
   const $title = document.getElementById('top-title');
   const $zhuyin = document.getElementById('btn-zhuyin');
   const $sound = document.getElementById('btn-sound');
+  const $dexBtn = document.getElementById('btn-dex');
+  const $hubBtn = document.getElementById('btn-hub');
 
   const LEVELS = {
     k:   { name: "I'm Ollie", player: 'Ollie', emoji: '🧒' },
@@ -344,12 +346,36 @@
     u.pitch = 1.0;
     synth.speak(u);
   }
-  function speakBtn(getText) {
+  function speakBtn(getText, lang) {
     if (!synth) return null;
     return el('button', {
       class: 'speak-btn', 'aria-label': '朗讀',
-      onclick: (e) => { e.stopPropagation(); speak(typeof getText === 'function' ? getText() : getText); }
+      onclick: (e) => {
+        e.stopPropagation();
+        const t = typeof getText === 'function' ? getText() : getText;
+        if (lang === 'en') speakEn(t); else speak(t);
+      }
     }, '🔊');
+  }
+  // Ollie 文字選項朗讀：獨立小按鈕，點了只朗讀、不選答（stopPropagation＋preventDefault）
+  function optSpeakBtn(getText, lang) {
+    if (!synth) return null;
+    return el('button', {
+      type: 'button',
+      class: 'opt-speak-btn', 'aria-label': '朗讀這個選項', title: '聽一聽這個選項',
+      onclick: (e) => {
+        e.stopPropagation(); e.preventDefault();
+        const t = typeof getText === 'function' ? getText() : getText;
+        if (lang === 'en') speakEn(t); else speak(t);
+      }
+    }, '🔊');
+  }
+  // 把選項按鈕包一層，右上角疊朗讀鈕（避免 button 巢狀）；lang: 'zh'（預設）| 'en'
+  function withOptSpeak(optNode, getText, lang) {
+    const btn = optSpeakBtn(getText, lang);
+    if (!btn || !optNode) return optNode;
+    optNode.classList.add('has-opt-speak');
+    return el('div', { class: 'opt-speak-wrap' }, optNode, btn);
   }
 
   /* ---------- 音效（Web Audio，不需要音檔） ---------- */
@@ -1290,6 +1316,27 @@
 
   /* ---------- 畫面 ---------- */
   let currentScreen = 'home';
+  // 頂部 BAR 圖鑑／獎勵入口：選好玩家後（level 畫面，含島嶼子頁）顯示，測試模式不顯示
+  function updateTopNav() {
+    const show = currentScreen === 'level' && !state.testMode && !!LEVELS[state.level];
+    if ($dexBtn) $dexBtn.hidden = !show;
+    if ($hubBtn) $hubBtn.hidden = !show;
+    if (!show || !window.Rewards) return;
+    const player = currentPlayer();
+    try {
+      const ds = Rewards.getDexStatus ? Rewards.getDexStatus(player) : null;
+      if ($dexBtn && ds) {
+        $dexBtn.textContent = ds.pendingSpins > 0 ? `📖 圖鑑 🎁×${ds.pendingSpins}` : `📖 圖鑑 ${ds.unlockedCount}/${ds.total}`;
+        $dexBtn.title = `怪獸圖鑑：已收服 ${ds.unlockedCount} / ${ds.total} 隻`;
+      }
+      const st = Rewards.loadLocal ? Rewards.loadLocal(player) : null;
+      if ($hubBtn && st) {
+        const ct = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        $hubBtn.textContent = '🎁 獎勵';
+        $hubBtn.title = `獎勵與兌換中心：金幣 ${st.coins}・卡片 ${ct}・證書 ${st.certs}・兌換券 ${st.vouchers.length}`;
+      }
+    } catch (e) { /* 頂部標籤更新失敗不影響畫面 */ }
+  }
   function setScreen(nodes, { title, showHome = true, screen = 'game' } = {}) {
     currentScreen = screen;
     if (cleanupFn) { cleanupFn(); cleanupFn = null; }
@@ -1299,6 +1346,7 @@
     $title.textContent = title || '🧱 方塊冒險島';
     $home.hidden = !showHome;
     $zhuyin.hidden = state.level !== 'g3';
+    updateTopNav();
     applyZhuyin();
     window.scrollTo(0, 0);
   }
@@ -1869,53 +1917,13 @@
       return btn;
     };
 
-    const st = window.Rewards ? Rewards.loadLocal(L.player) : { coins: 0, certs: 0, vouchers: [], cards: {} };
-    const $hubSub = el('span', { class: 'sub' });
-    function renderHubSub(s) {
-      const ct = Object.values(s.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-      $hubSub.innerHTML = '';
-      $hubSub.append(coinIcon(), ` ${s.coins}・🃏 ${ct}・📜 ${s.certs}・🎟️ ${s.vouchers.length}`);
-    }
-    renderHubSub(st);
-    const $hubBanner = el('button', {
-      class: 'big-card c-orange',
-      onclick: () => window.Rewards && Rewards.showHub(L.player)
-    },
-      el('span', { class: 'emoji' }, '🎁'),
-      '獎勵與兌換中心',
-      $hubSub
-    );
-
-    const $dexSub = el('span', { class: 'sub' });
-    function renderDexSub() {
-      if (!window.Rewards || !Rewards.getDexStatus) {
-        $dexSub.textContent = '100 隻怪獸等你收服';
-        return;
-      }
-      const ds = Rewards.getDexStatus(L.player);
-      const ap = Rewards.getActivePartner ? Rewards.getActivePartner(L.player) : null;
-      const pTxt = ap ? `・${ap.skill.icon}${ap.monster.zh}` : '';
-      $dexSub.textContent = ds.pendingSpins > 0
-        ? `${ds.unlockedCount} / ${ds.total}・🎁 可抽 ${ds.pendingSpins} 次！${pTxt}`
-        : `已收服 ${ds.unlockedCount} / ${ds.total} 隻${pTxt}`;
-    }
-    renderDexSub();
-    const $dexBanner = el('button', {
-      class: 'big-card c-purple',
-      onclick: () => window.Rewards && Rewards.showDex && Rewards.showDex(L.player)
-    },
-      el('span', { class: 'emoji' }, '📖'),
-      '怪獸圖鑑',
-      $dexSub
-    );
-
+    // 圖鑑／獎勵入口已移到頂部 BAR（#btn-dex／#btn-hub），首頁不再放大小卡
     if (!isTest && window.Rewards && Rewards.getApiUrl()) {
       Promise.all([
         Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
         Rewards.syncFromSheet(L.player)
-      ]).then(([, fresh]) => {
-        renderHubSub(fresh);
-        renderDexSub();
+      ]).then(() => {
+        updateTopNav();
         cardUpdaters.forEach(fn => fn());
       });
     }
@@ -2019,16 +2027,13 @@
 
     const $worldMap = buildWorldMap(level, byIsland, worldStatus);
 
+    // 首頁順序：世界地圖最上面（第一眼看到地圖）→ 今日拯救橫幅 → 每日任務 → 吉祥物招呼
     setScreen([
       $testBar,
-      isTest ? null : mascot(`哈囉 ${L.player}！選擇一座主題島嶼去拯救它，每天完成 3 個任務就能開每日寶箱喔！`),
-      isTest ? null : el('div', { class: 'menu-grid', style: 'margin-bottom:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))' },
-        $hubBanner,
-        $dexBanner
-      ),
-      $questCard,
+      $worldMap,
       $worldBar,
-      $worldMap
+      $questCard,
+      isTest ? null : mascot(`哈囉 ${L.player}！選擇一座主題島嶼去拯救它，每天完成 3 個任務就能開每日寶箱喔！圖鑑和獎勵在最上面的 BAR 喔！`)
     ], { title: isTest ? `🧪 54088 測試模式（${L.player} 難度）` : `🗺️ ${L.player} 的方塊冒險世界`, screen: 'level' });
   }
 
@@ -2556,6 +2561,8 @@
 
   /* ---------- 上方按鈕 ---------- */
   // 遊戲中 → 回遊戲選單；遊戲選單 → 回首頁
+  if ($dexBtn) $dexBtn.addEventListener('click', () => window.Rewards && Rewards.showDex && Rewards.showDex(currentPlayer()));
+  if ($hubBtn) $hubBtn.addEventListener('click', () => window.Rewards && Rewards.showHub && Rewards.showHub(currentPlayer()));
   $home.addEventListener('click', () => (currentScreen === 'game' ? showLevel(state.level, state.currentIsland || null) : showHome()));
   $title.addEventListener('click', showHome);
   $zhuyin.addEventListener('click', () => { state.zhuyinG3 = !state.zhuyinG3; applyZhuyin(); });
@@ -2567,7 +2574,7 @@
   window.App = {
     state, games: {},
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
-    speak, speakEn, getSpeechRate, speakBtn, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
+    speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, cheer,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,

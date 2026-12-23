@@ -278,7 +278,8 @@
 
       function endQuestion(isRight) {
         $opts.dataset.locked = '1';
-        [...$opts.children].forEach(b => (b.disabled = true));
+        // 只 disable 字母選項，朗讀鈕答完還能按
+        $opts.querySelectorAll('.opt').forEach(b => (b.disabled = true));
         if (isRight) {
           correct++;
           battle.hitBoss();
@@ -331,12 +332,13 @@
             }
           } else {
             btn.classList.add('wrong');
-            const rightBtn = [...$opts.children].find(b => b.textContent === expected);
+            const rightBtn = [...$opts.querySelectorAll('.opt')].find(b => b.textContent === expected);
             if (rightBtn) rightBtn.classList.add('correct');
             endQuestion(false);
           }
         });
-        $opts.appendChild(btn);
+        // Ollie：朗讀字母名幫辨認選項；題目已唸整字＋圖＋部分拼寫，字母名不直接給缺字
+        $opts.appendChild(t === 'k' ? App.withOptSpeak(btn, letter.toUpperCase(), 'en') : btn);
       });
       $body.appendChild($opts);
     }
@@ -470,7 +472,8 @@
         btn.addEventListener('click', () => {
           if ($opts.dataset.locked) return;
           $opts.dataset.locked = '1';
-          const btns = [...$opts.children];
+          // 只 disable 單字選項，朗讀鈕答完還能按
+          const btns = [...$opts.querySelectorAll('.opt')];
           btns.forEach(b => (b.disabled = true));
           const right = w === item.w;
           btn.classList.add(right ? 'correct' : 'wrong');
@@ -508,7 +511,8 @@
           ));
           timeoutId = setTimeout(goNext, right ? 2300 : 3800);
         });
-        $opts.appendChild(btn);
+        // Ollie：朗讀選項單字；題目朗讀只唸句子（空格唸 blank），不洩漏答案字
+        $opts.appendChild(t === 'k' ? App.withOptSpeak(btn, w, 'en') : btn);
       });
       $body.appendChild($opts);
     }
@@ -881,7 +885,8 @@
             locked = true;
             correct++;
             btn.classList.add('right');
-            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            // 只 disable 回應選項，朗讀鈕答完還能按
+            $opts.querySelectorAll('.dlg-opt-btn').forEach(b => (b.disabled = true));
             battle.hitBoss();
             App.confetti(24);
             updateHud();
@@ -913,7 +918,8 @@
             }
           }
         });
-        $opts.appendChild(btn);
+        // Ollie：朗讀選項句子，聽懂意思再選回應／問句，不直接給答案
+        $opts.appendChild(t === 'k' ? App.withOptSpeak(btn, opt, 'en') : btn);
       });
 
       $body.append($card, $opts, $fb);

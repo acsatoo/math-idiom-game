@@ -64,6 +64,17 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: none; }
   border: 3px solid #111315; box-shadow: 0 4px 0 #111315;
 }
 .pill-btn.on { background: var(--yellow); color: var(--ink); }
+/* 頂部 BAR 圖鑑／獎勵入口 */
+.top-nav-btn { white-space: nowrap; padding: 0 12px; }
+#btn-dex { background: #7c3aed; }
+#btn-hub { background: #ea580c; }
+@media (max-width: 640px) {
+  .topbar { gap: 8px; padding: 8px 10px; }
+  .topbar .title { font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-right { gap: 6px; }
+  .top-nav-btn { padding: 0 9px; font-size: 0.88rem; height: 42px; }
+  .icon-btn { width: 42px; height: 42px; }
+}
 
 main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
 
@@ -524,6 +535,19 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
   border: 3px solid #1b2230; box-shadow: 0 4px 0 #1b2230;
 }
 .speak-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b2230; }
+
+/* Ollie 文字選項朗讀鈕：疊在選項右上角，44px 好按、不擋選答主體 */
+.opt-speak-wrap { position: relative; display: flex; min-width: 0; }
+.opt-speak-wrap > .has-opt-speak { flex: 1 1 auto; width: 100%; min-width: 0; padding-right: 56px; }
+.opt-speak-btn {
+  position: absolute; right: 6px; top: 6px; z-index: 3;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--yellow); font-size: 1.25rem; line-height: 1;
+  border: 3px solid #1b2230; box-shadow: 0 3px 0 #1b2230;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation;
+}
+.opt-speak-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #1b2230; }
 
 .options {
   display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr);

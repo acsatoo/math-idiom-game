@@ -652,7 +652,8 @@
             if (locked || ended) return;
             handleAnswer(o.name, btn);
           });
-          $optsBox.appendChild(btn);
+          // 看圖選名：朗讀縣市名只幫認字、不洩漏位置（閃爍縣市在哪仍要自己判斷）
+          $optsBox.appendChild(isK ? App.withOptSpeak(btn, o.name) : btn);
         });
       }
     }
@@ -668,10 +669,10 @@
       }
 
       if (mode === 'pick') {
-        [...$optsBox.children].forEach(b => (b.disabled = true));
+        $optsBox.querySelectorAll('.tw-opt').forEach(b => (b.disabled = true));
         if (targetNode && targetNode.classList) targetNode.classList.add(right ? 'correct' : 'wrong');
         if (!right) {
-          const rightBtn = [...$optsBox.children].find(b => b.textContent.includes(current.name));
+          const rightBtn = [...$optsBox.querySelectorAll('.tw-opt')].find(b => b.textContent.includes(current.name));
           if (rightBtn) rightBtn.classList.add('correct');
         }
       } else if (!right && targetNode) {
@@ -1246,7 +1247,7 @@
             locked = true;
             correct++;
             btn.classList.add('right');
-            $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+            $opts.querySelectorAll('.mw-opt-btn').forEach(b => (b.disabled = true));
             $slot.className = 'mw-slot filled';
             $slot.innerHTML = '';
             $slot.appendChild(zyMap[ans] ? rubyChar(ans, zyMap[ans]) : document.createTextNode(ans));
@@ -1287,7 +1288,8 @@
             }
           }
         });
-        $opts.appendChild(btn);
+        // Ollie：量詞選項加朗讀（題目唸的是「什麼」不含答案，聽選項是認字、仍要自己判斷搭配）
+        $opts.appendChild(isK ? App.withOptSpeak(btn, mw) : btn);
       });
 
       $body.append($card, $opts, $fb);
@@ -2570,7 +2572,7 @@
         locked = true;
         correct++;
         btn.classList.add('correct');
-        $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
+        $opts.querySelectorAll('.opt').forEach(b => (b.disabled = true));
         battle.hitBoss();
         App.confetti(26);
         updateHud();
