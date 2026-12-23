@@ -3531,51 +3531,100 @@ rt, rt.zy-rt {
 .wr-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 2px; }
 .wr-claim-btn { flex-shrink: 0; }
 
-/* ---------- 🗺️ 世界地圖（SVG 海洋＋五島） ---------- */
-.world-map-wrap {
+/* ---------- 🎠 五島輪播選島（carousel，無背景） ---------- */
+.island-carousel-wrap {
+  position: relative;
   max-width: 780px;
-  margin: 0 auto 18px;
-  border-radius: 22px;
-  border: 4px solid #1b2230;
-  box-shadow: 0 7px 0 #1b2230;
+  height: calc(min(72vw, 380px) + 118px);
+  margin: 0 auto 10px;
   overflow: hidden;
-  background: #072c52;
+  touch-action: pan-y; /* 垂直捲動放行、水平滑動攔截換島 */
+  user-select: none;
+  -webkit-user-select: none;
 }
-.world-map { display: block; width: 100%; height: auto; }
-.map-waves {
-  fill: none;
-  stroke: #7dd3fc;
-  stroke-width: 4;
-  stroke-linecap: round;
-  opacity: 0.28;
+.island-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(72vw, 380px);
+  cursor: pointer;
+  outline: none;
+  transform-origin: 50% 42%;
+  transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.island-carousel-wrap.dragging .island-slide { transition: none; cursor: grabbing; }
+.island-slide-art { display: block; width: 100%; height: auto; pointer-events: none; }
+.island-slide:focus-visible .island-slide-art { filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.95)); }
+.island-slide-label {
+  margin-top: -6px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
   pointer-events: none;
-  animation: mapWaveDrift 7s ease-in-out infinite alternate;
 }
-@keyframes mapWaveDrift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
-.map-route {
-  stroke: #fde68a;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 17;
-  opacity: 0.9;
-  pointer-events: none;
-  animation: mapRouteFlow 2.6s linear infinite;
+.island-slide.is-center .island-slide-label { opacity: 1; visibility: visible; transform: none; }
+.island-slide-stars { font-size: 1.35rem; line-height: 1; letter-spacing: 6px; }
+.carousel-star { color: rgba(15, 23, 42, 0.28); }
+.carousel-star.on { color: #facc15; text-shadow: 0 1px 0 #1b2230; }
+.island-slide-name {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 3px 20px;
+  border: 4px solid #1b2230;
+  border-radius: 999px;
+  background: rgba(13, 25, 48, 0.92);
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.25;
 }
-@keyframes mapRouteFlow { to { stroke-dashoffset: -17.1; } }
-.map-cloud {
-  opacity: 0.92;
-  pointer-events: none;
-  animation: mapCloudDrift var(--cloud-dur, 9s) ease-in-out infinite alternate;
+.island-slide-sub { margin-top: 3px; font-size: 1rem; font-weight: 800; color: #fde68a; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
+.island-slide-enter { margin-top: 1px; font-size: 0.9rem; font-weight: 800; color: #e2e8f0; text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
+.carousel-arrow {
+  position: absolute;
+  top: 38%;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3.5px solid #1b2230;
+  background: rgba(13, 25, 48, 0.85);
+  color: #fde68a;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1b2230;
 }
-@keyframes mapCloudDrift { from { transform: translateX(0); } to { transform: translateX(var(--cloud-dist, 24px)); } }
-.map-compass { pointer-events: none; }
-.map-island { cursor: pointer; outline: none; }
-.map-hit { fill: transparent; stroke: transparent; stroke-width: 4; stroke-dasharray: 10 8; }
-.map-island:focus-visible .map-hit { stroke: #fde047; }
-.map-island-art { transition: transform 0.15s ease; }
-.map-island:hover .map-island-art,
-.map-island:focus-visible .map-island-art { transform: translateY(-5px); }
-.map-island:active .map-island-art { transform: translateY(2px); }
+.carousel-arrow:active { transform: translateY(2px); box-shadow: 0 2px 0 #1b2230; }
+.carousel-arrow-prev { left: 2px; }
+.carousel-arrow-next { right: 2px; }
+.carousel-dots {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 20;
+}
+.carousel-dot {
+  width: 14px; height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2.5px solid #1b2230;
+  background: rgba(226, 232, 240, 0.45);
+  cursor: pointer;
+}
+.carousel-dot.on { background: #facc15; transform: scale(1.25); }
+.carousel-live {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* 方塊小人只在中間島閒晃 */
+.island-slide .map-wanderer { opacity: 0; transition: opacity 0.35s ease; }
+.island-slide.is-center .map-wanderer { opacity: 1; }
 .map-smoke { pointer-events: none; animation: mapSmokeRise 4.2s ease-in-out infinite alternate; }
 @keyframes mapSmokeRise { from { transform: translateY(4px); opacity: 0.65; } to { transform: translateY(-9px); opacity: 0.95; } }
 .map-wanderer {
@@ -3613,11 +3662,8 @@ rt, rt.zy-rt {
 }
 .island-progress-txt { font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  .map-waves, .map-route, .map-cloud, .map-smoke, .map-wanderer, .map-flag { animation: none; }
-  .map-island-art { transition: none; }
-  .map-island:hover .map-island-art,
-  .map-island:focus-visible .map-island-art,
-  .map-island:active .map-island-art { transform: none; }
+  .map-smoke, .map-wanderer, .map-flag { animation: none; }
+  .island-slide, .island-slide-label { transition: none; }
 }
 
 .island-banner {

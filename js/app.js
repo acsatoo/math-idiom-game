@@ -1582,33 +1582,7 @@
     </g>`;
   }
 
-  /* ---------- 🗺️ 世界地圖：海洋＋五島地貌＋虛線航線（純 SVG 自繪，無外部圖片） ---------- */
-  const MAP_POS = {
-    math: { x: 165, y: 208 },
-    en: { x: 500, y: 200 },
-    idiom: { x: 160, y: 478 },
-    brain: { x: 505, y: 470 },
-    life: { x: 332, y: 668 }
-  };
-
-  function mapWaves() {
-    let rows = '';
-    for (let y = 74; y <= 734; y += 66) {
-      const off = (y % 132 === 74) ? 0 : 24;
-      rows += `<path d="M${-46 + off},${y} q18,-13 36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0"/>`;
-    }
-    return `<g class="map-waves" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity="0.28" aria-hidden="true">${rows}</g>`;
-  }
-
-  function mapCloud(x, y, s, dur, dist) {
-    return `<g transform="translate(${x} ${y}) scale(${s})" aria-hidden="true"><g class="map-cloud" style="--cloud-dur:${dur}s;--cloud-dist:${dist}px">
-      <ellipse cx="0" cy="0" rx="34" ry="17" fill="#f8fafc"/>
-      <ellipse cx="-24" cy="6" rx="24" ry="13" fill="#f1f5f9"/>
-      <ellipse cx="25" cy="6" rx="26" ry="14" fill="#f8fafc"/>
-      <rect x="-42" y="2" width="86" height="14" rx="7" fill="#f8fafc"/>
-    </g></g>`;
-  }
-
+  /* ---------- 🎠 五島輪播選島（carousel，純 SVG 自繪島圖案，無背景） ---------- */
   function mapSand(cx, cy, ground) {
     return `<ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" fill="#fde68a" stroke="#1b2230" stroke-width="3.5"/>
       <ellipse cx="${cx}" cy="${cy - 7}" rx="92" ry="22" fill="${ground}" stroke="#1b2230" stroke-width="3"/>`;
@@ -1713,66 +1687,148 @@
       ${mapWanderer(cx + 30, cy + 2, { shirt: '#f59e0b', pants: '#7c2d12', hair: '#111827' })}`;
   }
 
-  function buildWorldMap(level, byIsland, worldStatus) {
-    const islands = ISLANDS.map(isl => {
-      const { x: cx, y: cy } = MAP_POS[isl.id];
+  // 輪播選島：中間最大最清楚、左右露出上一座/下一座（縮小半透明），滑動/拖曳/點兩邊/箭頭循環切換
+  let carouselIndex = 0;        // 記住選中的島（回首頁不跳回第一座）
+  let carouselSpokenOnce = false; // Ollie 首次進首頁唸一次島名（自動播放被擋也不報錯）
+
+  function buildIslandCarousel(level, byIsland, worldStatus) {
+    const N = ISLANDS.length;
+    let cur = ((carouselIndex % N) + N) % N;
+    const wrapOffset = d => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2); // -2..2
+
+    const $wrap = el('div', {
+      class: 'island-carousel-wrap', role: 'group',
+      'aria-label': '五大主題島嶼，左右滑動或點兩邊的島切換，點中間的島進入遊戲'
+    });
+    const $live = el('div', { class: 'carousel-live', 'aria-live': 'polite' });
+
+    const slides = ISLANDS.map((isl, i) => {
       const iSt = worldStatus ? worldStatus.islands[isl.id] : { count: 0, target: 3, rescued: false };
       const games = (byIsland[isl.id] || []).length;
-      const stars = [0, 1, 2].map(i =>
-        `<text x="${cx - 36 + i * 36}" y="${cy + 4}" font-size="30" text-anchor="middle" fill="${i < iSt.count ? '#facc15' : 'rgba(15,23,42,0.4)'}" stroke="#1b2230" stroke-width="1">★</text>`).join('');
+      const stars = [0, 1, 2].map(k =>
+        `<span class="carousel-star${k < iSt.count ? ' on' : ''}">★</span>`).join('');
       const flag = iSt.rescued ? `<g class="map-flag" aria-hidden="true">
-          <rect x="${cx + 78}" y="${cy - 104}" width="6" height="76" fill="#92400e" stroke="#1b2230" stroke-width="2.5"/>
-          <polygon points="${cx + 84},${cy - 104} ${cx + 122},${cy - 90} ${cx + 84},${cy - 76}" fill="#facc15" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-          <text x="${cx + 92}" y="${cy - 84}" font-size="17">🏆</text>
+          <rect x="78" y="-104" width="6" height="76" fill="#92400e" stroke="#1b2230" stroke-width="2.5"/>
+          <polygon points="84,-104 122,-90 84,-76" fill="#facc15" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+          <text x="92" y="-84" font-size="17">🏆</text>
         </g>` : '';
       const sub = iSt.rescued
         ? `🎮 ${games} 種遊戲・🏆 今日已拯救`
         : `🎮 ${games} 種遊戲・今日拯救 ${iSt.count}/${iSt.target}`;
-      return `<g class="map-island ${isl.cls}${iSt.rescued ? ' rescued' : ''}" data-island="${isl.id}" tabindex="0" role="button" aria-label="${isl.name}，${isl.desc}共 ${games} 種遊戲，${iSt.rescued ? '今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`}，點選進入">
-        <title>${isl.emoji} ${isl.name}：${isl.desc}</title>
-        <ellipse class="map-hit" cx="${cx}" cy="${cy - 48}" rx="118" ry="118" fill="transparent"/>
-        <g class="map-island-art">${islandArt(isl.id, cx, cy)}${flag}</g>
-        <g class="map-label" aria-hidden="true">
-          ${stars}
-          <rect x="${cx - 130}" y="${cy + 12}" width="260" height="64" rx="17" fill="rgba(13,25,48,0.92)" stroke="${isl.accent}" stroke-width="4"/>
-          <text x="${cx}" y="${cy + 42}" font-size="29" font-weight="900" fill="#fff" text-anchor="middle">${isl.emoji} ${isl.name}</text>
-          <text x="${cx}" y="${cy + 68}" font-size="20" font-weight="800" fill="#fde68a" text-anchor="middle">${sub}</text>
-        </g>
-      </g>`;
-    }).join('');
-
-    const $map = el('div', { class: 'world-map-wrap' });
-    $map.innerHTML = `<svg class="world-map" viewBox="0 0 660 760" role="group" aria-label="五大主題島嶼世界地圖，點選一座島進入遊戲">
-      <defs>
-        <linearGradient id="mapOcean" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0e5a8a"/>
-          <stop offset="0.55" stop-color="#0a4470"/>
-          <stop offset="1" stop-color="#072c52"/>
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="660" height="760" fill="url(#mapOcean)"/>
-      ${mapWaves()}
-      <path class="map-route" stroke="#fde68a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17" opacity="0.9" d="M165,208 C280,118 400,118 500,200 C592,282 592,388 505,470 C448,566 402,618 332,668 C246,640 196,572 160,478 C128,382 132,292 165,208" fill="none" aria-hidden="true"/>
-      <g class="map-compass" transform="translate(332 84)" aria-hidden="true">
-        <circle r="34" fill="rgba(13,25,48,0.55)" stroke="#fde68a" stroke-width="3"/>
-        <polygon points="0,-28 8,0 0,28 -8,0" fill="#fde68a"/>
-        <polygon points="-28,0 0,-8 28,0 0,8" fill="#f8fafc"/>
-        <text y="-42" font-size="22" font-weight="900" fill="#fde68a" text-anchor="middle">N</text>
-      </g>
-      ${mapCloud(84, 52, 0.85, 9, 26)}
-      ${mapCloud(592, 330, 0.75, 11, -30)}
-      ${mapCloud(58, 640, 0.8, 10, 24)}
-      ${islands}
-      ${mapCloud(596, 706, 0.9, 8, -26)}
-    </svg>`;
-    $map.querySelectorAll('.map-island').forEach(g => {
-      const go = () => showLevel(level, g.dataset.island);
-      g.addEventListener('click', go);
-      g.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      const $slide = el('div', {
+        class: `island-slide ${isl.cls}${iSt.rescued ? ' rescued' : ''}`,
+        'data-island': isl.id, 'data-index': i, tabindex: '-1', role: 'button',
+        'aria-label': `${isl.name}，${isl.desc}共 ${games} 種遊戲，${iSt.rescued ? '今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`}`
       });
+      $slide.innerHTML = `
+        <svg class="island-slide-art" viewBox="-132 -218 264 264" aria-hidden="true">${islandArt(isl.id, 0, 0)}${flag}</svg>
+        <div class="island-slide-label" aria-hidden="true">
+          <div class="island-slide-stars">${stars}</div>
+          <div class="island-slide-name" style="border-color:${isl.accent}">${isl.emoji} ${isl.name}</div>
+          <div class="island-slide-sub">${sub}</div>
+          <div class="island-slide-enter">👆 點我進入！</div>
+        </div>`;
+      $slide.addEventListener('click', () => {
+        if (Date.now() < suppressClickUntil) return;
+        const off = wrapOffset(i - cur);
+        if (off === 0) showLevel(level, isl.id);
+        else if (off === -1 || off === 1) go(cur + off);
+      });
+      $slide.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $slide.click(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      });
+      return $slide;
     });
-    return $map;
+
+    const dots = ISLANDS.map((isl, i) => el('button', {
+      type: 'button', class: 'carousel-dot', 'aria-label': `選${isl.name}`,
+      onclick: () => go(i)
+    }));
+    const $prev = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-prev',
+      'aria-label': '上一座島', onclick: () => go(cur - 1)
+    }, '◀');
+    const $next = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-next',
+      'aria-label': '下一座島', onclick: () => go(cur + 1)
+    }, '▶');
+
+    function render() {
+      slides.forEach(($slide, i) => {
+        const off = wrapOffset(i - cur);
+        const abs = Math.abs(off);
+        const scale = abs === 0 ? 1 : (abs === 1 ? 0.62 : 0.45);
+        $slide.style.transform =
+          `translateX(calc(-50% + ${off * 58}% + var(--drag, 0px))) scale(${scale})`;
+        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.45' : '0');
+        $slide.style.zIndex = String(10 - abs);
+        $slide.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+        $slide.classList.toggle('is-center', off === 0);
+        $slide.setAttribute('tabindex', off === 0 ? '0' : '-1');
+        if (abs > 1) $slide.setAttribute('aria-hidden', 'true');
+        else $slide.removeAttribute('aria-hidden');
+      });
+      dots.forEach(($d, i) => $d.classList.toggle('on', i === cur));
+      $live.textContent = ISLANDS[cur].name;
+    }
+
+    function go(idx) {
+      const next = ((idx % N) + N) % N;
+      if (next === cur) { render(); return; }
+      cur = next;
+      carouselIndex = cur;
+      render();
+      // Ollie 看不懂島名，換島就唸出來讓他選
+      if (level === 'k') { try { speak(ISLANDS[cur].name); } catch (_) { /* 唸不出來不報錯 */ } }
+    }
+
+    // 滑動 / 拖曳：水平攔截、垂直放行（CSS touch-action: pan-y）
+    let dragId = null, dragX = 0, dragY = 0, dragDX = 0, dragging = false;
+    let suppressClickUntil = 0;
+    $wrap.addEventListener('pointerdown', e => {
+      if (e.target.closest('.carousel-arrow, .carousel-dot')) return;
+      dragId = e.pointerId; dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragging = false;
+    });
+    $wrap.addEventListener('pointermove', e => {
+      if (dragId === null || e.pointerId !== dragId) return;
+      const dx = e.clientX - dragX, dy = e.clientY - dragY;
+      if (!dragging) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return; // 垂直捲動放行
+        dragging = true;
+        $wrap.classList.add('dragging');
+        try { $wrap.setPointerCapture(dragId); } catch (_) { /* 不支援就忽略 */ }
+      }
+      dragDX = dx;
+      $wrap.style.setProperty('--drag', `${dx}px`);
+    });
+    const endDrag = e => {
+      if (dragId === null || (e.pointerId !== undefined && e.pointerId !== dragId)) return;
+      const wasDragging = dragging, dx = dragDX;
+      dragId = null; dragging = false; dragDX = 0;
+      $wrap.classList.remove('dragging');
+      $wrap.style.setProperty('--drag', '0px');
+      if (wasDragging) {
+        suppressClickUntil = Date.now() + 350; // 滑完不要誤觸點島
+        if (dx <= -48) go(cur + 1);
+        else if (dx >= 48) go(cur - 1);
+        else render();
+      }
+    };
+    $wrap.addEventListener('pointerup', endDrag);
+    $wrap.addEventListener('pointercancel', endDrag);
+
+    $wrap.append(...slides, $prev, $next,
+      el('div', { class: 'carousel-dots' }, dots), $live);
+    render();
+
+    // Ollie 首次進首頁：唸目前選中的島（瀏覽器擋自動播放就靜默，之後換島互動會唸）
+    if (level === 'k' && !carouselSpokenOnce) {
+      carouselSpokenOnce = true;
+      setTimeout(() => { try { speak(ISLANDS[cur].name); } catch (_) { /* 靜默 */ } }, 350);
+    }
+    return $wrap;
   }
 
   function buildGameEntries(level, isTest) {
@@ -1946,7 +2002,7 @@
 
       const $islHead = el('div', { class: `island-banner ${isl.cls}` },
         el('div', { class: 'island-banner-left' },
-          el('button', { class: 'action-btn c-blue island-back-btn', onclick: () => showLevel(level, null) }, '⬅️ 返回世界地圖'),
+          el('button', { class: 'action-btn c-blue island-back-btn', onclick: () => showLevel(level, null) }, '⬅️ 返回選島'),
           el('div', { class: 'island-banner-titles' },
             el('div', { class: 'island-banner-name' }, `${isl.emoji} ${isl.name}`),
             el('div', { class: 'island-banner-sub' },
@@ -1973,7 +2029,7 @@
       return;
     }
 
-    // ─── 主頁面：🗺️ 方塊冒險世界地圖與每日任務 ───
+    // ─── 主頁面：🎠 五島輪播選島與每日任務 ───
     const $questCard = dailyQuests ? el('div', { class: 'daily-quest-card' },
       el('div', { class: 'dq-head' },
         el('span', { class: 'dq-title' }, '📜 今日冒險任務'),
@@ -2025,9 +2081,9 @@
         : null
     ) : null;
 
-    const $worldMap = buildWorldMap(level, byIsland, worldStatus);
+    const $worldMap = buildIslandCarousel(level, byIsland, worldStatus);
 
-    // 首頁順序：世界地圖最上面（第一眼看到地圖）→ 今日拯救橫幅 → 每日任務 → 吉祥物招呼
+    // 首頁順序：五島輪播最上面（第一眼看到選島）→ 今日拯救橫幅 → 每日任務 → 吉祥物招呼
     setScreen([
       $testBar,
       $worldMap,
@@ -2464,7 +2520,7 @@
           `🏆 恭喜成功拯救「${islName}」！（今日已拯救 ${dp.rescuedCount} / 5 座島嶼${dp.rescuedCount === 3 ? '，已解鎖額外免費轉盤！' : ''}）`);
       } else if (won && dp.alreadyRescued) {
         islandNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:#e0f2fe;border-color:#0284c7;color:#075985' },
-          `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回世界地圖去拯救其他島嶼吧！`);
+          `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回選島去拯救其他島嶼吧！`);
       } else if (won) {
         islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
           `🗺️ 「${islName}」拯救進度：今日 ${dp.islandCount} / ${dp.islandTarget} 款遊戲`);
@@ -2502,7 +2558,7 @@
               usedTicketHost.appendChild(buildChest(tier, monsterName, perfect));
             }
           }, `🎟️ 使用「島嶼再戰券」解鎖轉盤（剩 ${ticketCount} 張）`) : null,
-          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🗺️ 回到世界地圖')
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🎠 回到選島')
         )
       : null;
     if ($rescuedBlock) usedTicketHost.appendChild($rescuedBlock);
