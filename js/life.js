@@ -548,15 +548,22 @@
     // 擠出層（厚度）＋主體層；主體 path 才是點擊判定
     const extrudeLayer=svgEl('g',{class:'tw-extrude','pointer-events':'none'});
     [9,6,3].forEach(dy=>{ counties.forEach(c=>extrudeLayer.appendChild(svgEl('path',{d:c.d,transform:`translate(0,${dy})`,fill:REGION_SIDE[c.r]||'#334155',stroke:REGION_SIDE[c.r]||'#334155','stroke-width':1.6,'stroke-linejoin':'round',opacity:dy===9?0.55:0.85}))); });
+    // 小縣市／飛地市永遠在一般縣市圖層之上：鄰縣 hover 抬高只在本層置頂，不遮住它們
+    const TW_SMALL_CITIES = new Set(['基隆市','台北市','新竹市','嘉義市']);
+    const countyLayer=svgEl('g',{class:'tw-county-layer'});
+    const smallCountyLayer=svgEl('g',{class:'tw-small-county-layer'});
+    const layerForCounty=name=>TW_SMALL_CITIES.has(name)?smallCountyLayer:countyLayer;
     let hoveredCounty = null;
     function restoreCountyOrder(){
-      counties.forEach(c=>{ const p=pathByName.get(c.name); if(p) $mapSvg.appendChild(p); });
-      $mapSvg.appendChild(fxLayer);
+      counties.forEach(c=>{ const p=pathByName.get(c.name); if(p) layerForCounty(c.name).appendChild(p); });
+    }
+    function raiseCounty(p){
+      if(p) layerForCounty(p.getAttribute('data-name')).appendChild(p);
     }
     function liftCounty(p){
       if(hoveredCounty && hoveredCounty!==p) hoveredCounty.classList.remove('tw-lift');
       hoveredCounty=p; p.classList.add('tw-lift');
-      $mapSvg.appendChild(p); $mapSvg.appendChild(fxLayer);
+      raiseCounty(p);
     }
     function unliftCounty(p){
       p.classList.remove('tw-lift');
@@ -564,7 +571,7 @@
     }
     const countyPaths = counties.map(c => {
       const p = svgEl('path', {
-        d: c.d, class: 'tw-county',
+        d: c.d, class: 'tw-county' + (TW_SMALL_CITIES.has(c.name) ? ' tw-small' : ''),
         fill: `url(#${REGION_GRAD[c.r]||'twG-north'})`,
         stroke: 'rgba(255,255,255,.92)',
         'stroke-width': (c.name === '台北市' || c.name === '基隆市' || c.name === '新竹市' || c.name === '嘉義市') ? 2.2 : 1.7,
@@ -583,8 +590,9 @@
       return p;
     });
     const fxLayer=svgEl('g',{class:'tw-fx','pointer-events':'none'});
+    countyPaths.forEach(p=>layerForCounty(p.getAttribute('data-name')).appendChild(p));
     const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556' },
-      twDefs('twG-'), extrudeLayer, ...countyPaths, fxLayer);
+      twDefs('twG-'), extrudeLayer, countyLayer, smallCountyLayer, fxLayer);
     function twCelebrate(c){
       fxLayer.innerHTML='';
       const cx=c.cx, cy=c.cy;
@@ -657,7 +665,7 @@
         $prompt.textContent = '地圖上閃爍的縣市是哪一個？';
         const p = pathByName.get(current.name);
         if (p) {
-          $mapSvg.appendChild(p); $mapSvg.appendChild(fxLayer);
+          raiseCounty(p);
           p.classList.add('tw-flash');
         }
 
@@ -681,7 +689,7 @@
       const right = pickedName === current.name;
       const correctPath = pathByName.get(current.name);
       if (correctPath) {
-        $mapSvg.appendChild(correctPath); $mapSvg.appendChild(fxLayer);
+        raiseCounty(correctPath);
         correctPath.classList.remove('tw-flash');
         correctPath.classList.add('tw-right');
       }
@@ -694,6 +702,7 @@
           if (rightBtn) rightBtn.classList.add('correct');
         }
       } else if (!right && targetNode) {
+        raiseCounty(targetNode);
         targetNode.classList.add('tw-wrong');
       }
 
@@ -770,6 +779,14 @@
           ? '🔊 點地圖上的任何縣市，就會唸出小知識喔！'
           : '👆 點地圖上的任何縣市，可以看小知識喔！');
 
+      // 圖層：一般縣市 < 小縣市／飛地市 < 導引線 < 標籤；hover 只在本層置頂
+      const refCountyLayer=document.createElementNS(svgNS,'g'); refCountyLayer.setAttribute('class','tw-ref-county-layer');
+      const refSmallLayer=document.createElementNS(svgNS,'g'); refSmallLayer.setAttribute('class','tw-ref-small-county-layer');
+      const refGuideLayer=document.createElementNS(svgNS,'g'); refGuideLayer.setAttribute('class','tw-ref-guide-layer'); refGuideLayer.setAttribute('pointer-events','none');
+      const refLabelLayer=document.createElementNS(svgNS,'g'); refLabelLayer.setAttribute('class','tw-ref-label-layer'); refLabelLayer.setAttribute('pointer-events','none');
+      svg.append(refCountyLayer,refSmallLayer,refGuideLayer,refLabelLayer);
+      const refLayerFor=name=>TW_SMALL_CITIES.has(name)?refSmallLayer:refCountyLayer;
+
       // 1. 縣市色塊
       mapData.counties.forEach(c => {
         const p = document.createElementNS(svgNS, 'path');
@@ -778,8 +795,9 @@
         p.setAttribute('stroke', 'rgba(255,255,255,.92)');
         p.setAttribute('stroke-width', '1.7');
         p.setAttribute('stroke-linejoin', 'round');
-        p.setAttribute('class', 'tw-ref-county');
-        const liftRef=()=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); };
+        p.setAttribute('class', 'tw-ref-county' + (TW_SMALL_CITIES.has(c.name) ? ' tw-small' : ''));
+        p.setAttribute('data-name', c.name);
+        const liftRef=()=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); refLayerFor(c.name).appendChild(p); };
         const unliftRef=()=>p.classList.remove('tw-lift');
         p.addEventListener('pointerenter', liftRef);
         p.addEventListener('pointerdown', liftRef);
@@ -794,7 +812,7 @@
             App.speak(`${c.name}，${c.r}。${c.tip}`);
           }
         });
-        svg.appendChild(p);
+        refLayerFor(c.name).appendChild(p);
       });
 
       // 2. 導引線＋圓點
@@ -810,7 +828,7 @@
         line.setAttribute('stroke-width', '1.5');
         line.setAttribute('stroke-dasharray', '3,2');
         line.setAttribute('pointer-events', 'none');
-        svg.appendChild(line);
+        refGuideLayer.appendChild(line);
 
         const dot = document.createElementNS(svgNS, 'circle');
         dot.setAttribute('cx', lp.lx);
@@ -818,7 +836,7 @@
         dot.setAttribute('r', '2.8');
         dot.setAttribute('fill', '#f8fafc');
         dot.setAttribute('pointer-events', 'none');
-        svg.appendChild(dot);
+        refGuideLayer.appendChild(dot);
       });
 
       // 3. 清楚白邊標籤文字
@@ -828,14 +846,14 @@
         const pw = c.name.length * 15 + 12;
         pill.setAttribute('x', lp.x - pw/2); pill.setAttribute('y', lp.y - 10);
         pill.setAttribute('width', pw); pill.setAttribute('height', 21); pill.setAttribute('rx', 10.5);
-        pill.setAttribute('class','tw-ref-pill'); svg.appendChild(pill);
+        pill.setAttribute('class','tw-ref-pill'); refLabelLayer.appendChild(pill);
         const txt = document.createElementNS(svgNS, 'text');
         txt.setAttribute('x', lp.x);
         txt.setAttribute('y', lp.y + 4);
         txt.setAttribute('text-anchor', 'middle');
         txt.setAttribute('class', 'tw-ref-label');
         txt.textContent = c.name;
-        svg.appendChild(txt);
+        refLabelLayer.appendChild(txt);
       });
 
       const legend = el('div', { class: 'tw-ref-legend' },
