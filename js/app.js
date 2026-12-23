@@ -1724,6 +1724,136 @@
     return isl ? isl.id : null;
   }
 
+  /* ---------- 🎠 共用輪播框架（v192：選島與各島遊戲選單共用，比照人物輪播） ----------
+     中間最大最清楚、左右露出上一項/下一項（縮小半透明），滑動/拖曳/點兩邊/箭頭/圓點循環切換，
+     點中間進入，鍵盤 Enter/空白進入、←/→ 切換。opts:
+       items: [{ name, aria, cls?, data?{k:v}, ...自訂欄位 }]
+       render(item, i) -> slide innerHTML（舞台聚光燈＋圖案＋名牌膠囊＋說明）
+       onCenter(item, i) 點中間；onChange(i, item) 切換後（唸名等）
+       wrapClass / slideClass / ariaLabel / initialIndex / spacing(%) / sideScale
+       prevLabel / nextLabel / showCounter（顯示 n / N）
+     回傳 { $wrap, go, getIndex, slides } */
+  function buildCarousel(opts) {
+    const items = opts.items;
+    const N = items.length;
+    const spacing = opts.spacing || 78;
+    const sideScale = opts.sideScale || 0.45;
+    let cur = N ? (((opts.initialIndex || 0) % N) + N) % N : 0;
+    const wrapOffset = d => (N <= 1 ? 0 : ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2));
+
+    const $wrap = el('div', {
+      class: `menu-carousel-wrap ${opts.wrapClass || ''}`, role: 'group',
+      'aria-label': opts.ariaLabel || '左右滑動或點兩邊切換，點中間進入'
+    });
+    const $live = el('div', { class: 'carousel-live', 'aria-live': 'polite' });
+    let suppressClickUntil = 0;
+
+    const slides = items.map((item, i) => {
+      const $slide = el('div', {
+        class: `menu-carousel-slide ${opts.slideClass || ''} ${item.cls || ''}`.trim(),
+        'data-index': i, tabindex: '-1', role: 'button', 'aria-label': item.aria || item.name
+      });
+      if (item.data) Object.entries(item.data).forEach(([k, v]) => $slide.setAttribute(`data-${k}`, v));
+      $slide.innerHTML = opts.render(item, i);
+      $slide.addEventListener('click', () => {
+        if (Date.now() < suppressClickUntil) return;
+        const off = wrapOffset(i - cur);
+        if (off === 0) { if (opts.onCenter) opts.onCenter(item, i); }
+        else if (off === -1 || off === 1) go(cur + off);
+      });
+      $slide.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $slide.click(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      });
+      return $slide;
+    });
+
+    const dots = items.map((item, i) => el('button', {
+      type: 'button', class: 'carousel-dot', 'aria-label': `選${item.name}`,
+      onclick: () => go(i)
+    }));
+    const $prev = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-prev',
+      'aria-label': opts.prevLabel || '上一個', onclick: () => go(cur - 1)
+    }, '◀');
+    const $next = el('button', {
+      type: 'button', class: 'carousel-arrow carousel-arrow-next',
+      'aria-label': opts.nextLabel || '下一個', onclick: () => go(cur + 1)
+    }, '▶');
+    const $counter = opts.showCounter ? el('div', { class: 'carousel-counter', 'aria-hidden': 'true' }) : null;
+
+    function render() {
+      slides.forEach(($slide, i) => {
+        const off = wrapOffset(i - cur);
+        const abs = Math.abs(off);
+        const scale = abs === 0 ? 1 : (abs === 1 ? sideScale : sideScale * 0.78);
+        $slide.style.transform =
+          `translateX(calc(-50% + ${off * spacing}% + var(--drag, 0px))) scale(${scale})`;
+        $slide.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.42' : '0');
+        $slide.style.zIndex = String(10 - abs);
+        $slide.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+        $slide.classList.toggle('is-center', off === 0);
+        $slide.setAttribute('tabindex', off === 0 ? '0' : '-1');
+        if (abs > 1) $slide.setAttribute('aria-hidden', 'true');
+        else $slide.removeAttribute('aria-hidden');
+      });
+      dots.forEach(($d, i) => $d.classList.toggle('on', i === cur));
+      if ($counter) $counter.textContent = `${cur + 1} / ${N}`;
+      if (items[cur]) $live.textContent = items[cur].name;
+    }
+
+    function go(idx) {
+      if (!N) return;
+      const next = ((idx % N) + N) % N;
+      if (next === cur) { render(); return; }
+      const hadFocus = $wrap.contains(document.activeElement);
+      cur = next;
+      render();
+      if (hadFocus) { try { slides[cur].focus({ preventScroll: true }); } catch (_) { /* 忽略 */ } }
+      if (opts.onChange) opts.onChange(cur, items[cur]);
+    }
+
+    // 滑動 / 拖曳：水平攔截、垂直放行（CSS touch-action: pan-y）
+    let dragId = null, dragX = 0, dragY = 0, dragDX = 0, dragging = false;
+    $wrap.addEventListener('pointerdown', e => {
+      if (e.target.closest('.carousel-arrow, .carousel-dot')) return;
+      dragId = e.pointerId; dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragging = false;
+    });
+    $wrap.addEventListener('pointermove', e => {
+      if (dragId === null || e.pointerId !== dragId) return;
+      const dx = e.clientX - dragX, dy = e.clientY - dragY;
+      if (!dragging) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return; // 垂直捲動放行
+        dragging = true;
+        $wrap.classList.add('dragging');
+        try { $wrap.setPointerCapture(dragId); } catch (_) { /* 不支援就忽略 */ }
+      }
+      dragDX = dx;
+      $wrap.style.setProperty('--drag', `${dx}px`);
+    });
+    const endDrag = e => {
+      if (dragId === null || (e.pointerId !== undefined && e.pointerId !== dragId)) return;
+      const wasDragging = dragging, dx = dragDX;
+      dragId = null; dragging = false; dragDX = 0;
+      $wrap.classList.remove('dragging');
+      $wrap.style.setProperty('--drag', '0px');
+      if (wasDragging) {
+        suppressClickUntil = Date.now() + 350; // 滑完不要誤觸點中間
+        if (dx <= -48) go(cur + 1);
+        else if (dx >= 48) go(cur - 1);
+        else render();
+      }
+    };
+    $wrap.addEventListener('pointerup', endDrag);
+    $wrap.addEventListener('pointercancel', endDrag);
+
+    $wrap.append(...slides, $prev, $next,
+      el('div', { class: 'carousel-dots' }, dots), $counter, $live);
+    render();
+    return { $wrap, go, getIndex: () => cur, slides };
+  }
+
   /* v238 島嶼保底全換 3D 島圖（ISLAND_IMAGE_DATA），舊 SVG 島圖已移除 */
   /* v238 遊戲選單保底全換 3D：專屬 3D 圖優先，無圖退回該島 3D 島圖，舊 SVG 圖案已移除 */
   function gameArt(key, islandId, game) {
