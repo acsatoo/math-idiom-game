@@ -5240,3 +5240,60 @@ rt, rt.zy-rt {
   .player-slide.is-center .act-dad-shine,
   .player-slide.is-center .act-gear-spin { animation: none !important; }
 }
+
+/* ---------- ✨ v189 首頁修正：純現代手遊風（拿掉 RPG 金邊紋章）、柔和協調配色 ---------- */
+/* 名牌：手遊風膠囊牌（無襯線、柔和玻璃感） */
+.player-slide-name {
+  font-family: inherit;
+  letter-spacing: .04em;
+  border: 2.5px solid rgba(255,255,255,.75);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(70,92,140,.92), rgba(44,62,102,.94));
+  box-shadow: 0 5px 14px rgba(10,18,40,.38), inset 0 1px 0 rgba(255,255,255,.35);
+  padding: 7px 32px;
+}
+.player-slide-badge { border-color: rgba(255,255,255,.5); color: #dbe7fa; background: rgba(44,62,102,.55); }
+/* 聚光燈：柔和白光（不再金色） */
+.player-spotlight {
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(190,215,250,.30) 55%, rgba(190,215,250,.06));
+}
+.player-spot-floor {
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(190,215,250,.45) 55%, rgba(190,215,250,0) 78%);
+}
+.player-slide:focus-visible .player-slide-art { filter: drop-shadow(0 0 12px rgba(170,205,250,.95)); }
+/* 頂部 BAR：手遊風乾淨深藍漸層（無金框/紋章） */
+.home-battle-stage {
+  border: 1.5px solid rgba(255,255,255,.16);
+  outline: none;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 42% 95% at 50% -25%, rgba(200,222,252,.26), transparent 62%),
+    radial-gradient(circle at 12% 30%, rgba(125,184,232,.22), transparent 46%),
+    radial-gradient(circle at 88% 30%, rgba(240,160,190,.20), transparent 46%),
+    linear-gradient(180deg, #22335c 0%, #2a3f6e 68%, #33477a 100%);
+  box-shadow: 0 8px 22px rgba(8,14,34,.42), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.home-crest { filter: drop-shadow(0 6px 14px rgba(90,130,210,.5)); }
+.home-battle-stage .home-banner-title {
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: .1em;
+  background: linear-gradient(180deg, #ffffff, #c9dcf8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none;
+}
+.home-battle-stage .home-banner-sub { color: #b9cdf0; letter-spacing: .06em; }
+.home-foe { filter: drop-shadow(0 6px 8px rgba(240,160,190,.4)); }
+/* 攻擊特效配色柔和化 */
+.home-fx-tracer i { background: linear-gradient(90deg, transparent, #f7d98a); box-shadow: 0 0 8px rgba(240,200,120,.8); }
+.home-fx-stars { color: #f5b8d2; text-shadow: 0 0 9px rgba(240,150,190,.8); }
+.home-fx-speed i { background: linear-gradient(90deg, transparent, #f5b07a); }
+.home-fx-bolt { text-shadow: 0 0 10px rgba(247,217,138,.9); }
+.home-fx-claw i { background: linear-gradient(270deg, transparent, #f2b8c6); box-shadow: 0 0 7px rgba(240,160,190,.7); }
+.home-ember { background: #f2d492; box-shadow: 0 0 8px rgba(242,212,146,.8); }
+.home-stage-stars {
+  background-image:
+    radial-gradient(rgba(255,243,196,.9) 1.5px, transparent 2px),
+    radial-gradient(rgba(255,255,255,.85) 1.2px, transparent 2px),
+    radial-gradient(rgba(168,200,240,.9) 1.5px, transparent 2px);
+}
