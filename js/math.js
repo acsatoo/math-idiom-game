@@ -4652,7 +4652,7 @@
         if (kind === 'half') {
           q = {
             kind, denom: 2, take: 1, cutChoices: [2, 4],
-            prompt: '客人說：「披薩切一半給我！」先選要切成幾等份，再拿出客人要的那一份。',
+            prompt: '你是披薩店老闆。客人說：「披薩切一半給我！」先選要切成幾等份，再拿出客人要的那一份。',
             ansText: '切 2 等份，拿 1 份 ＝ 1/2 個披薩',
             explain: '把一個披薩平分成 2 等份，拿其中 1 份，就是 1/2（一半）。'
           };
@@ -4686,7 +4686,7 @@
           const cutChoices = shuffle([denom, ...shuffle(pool).slice(0, 3)]).sort((x, y) => x - y);
           q = {
             kind, denom, take, cutChoices,
-            prompt: `客人點了 ${take}/${denom} 個披薩！先選要切成幾等份，再拿出正確的份數。`,
+            prompt: `你是披薩店老闆。客人點了 ${take}/${denom} 個披薩！先選要切成幾等份，再拿出正確的份數。`,
             ansText: `切 ${denom} 等份，拿 ${take} 份 ＝ ${take}/${denom}`,
             explain: `分母 ${denom} 表示切成 ${denom} 等份，分子 ${take} 表示拿 ${take} 份，所以是 ${take}/${denom}。`
           };
@@ -4715,7 +4715,7 @@
           const take = base.a * k;
           q = {
             kind, denom, take, baseA: base.a, baseB: base.b, mult: k,
-            prompt: `客人點了 ${base.a}/${base.b} 個披薩，可是店裡的披薩已經切成 ${denom} 等份了，要拿幾份才一樣多？`,
+            prompt: `你是披薩店老闆。客人點了 ${base.a}/${base.b} 個披薩，可是店裡的披薩已經切成 ${denom} 等份了，要拿幾份才一樣多？`,
             ansText: `${base.a}/${base.b} ＝ ${take}/${denom}，拿 ${take} 份`,
             explain: `${base.a}/${base.b} 的分子分母同乘 ${k}，等於 ${take}/${denom}，所以拿 ${take} 份。`
           };
@@ -4729,7 +4729,7 @@
             take = a + b;
             q = {
               kind, denom, take, a, b, op: '+',
-              prompt: `客人先點 ${a}/${denom} 個披薩，又加點 ${b}/${denom} 個（披薩切成 ${denom} 等份），總共要拿幾份？`,
+              prompt: `你是披薩店老闆。客人先點 ${a}/${denom} 個披薩，又加點 ${b}/${denom} 個（披薩切成 ${denom} 等份），總共要拿幾份？`,
               ansText: `${a}/${denom} ＋ ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
               explain: `同分母加法：分母不變，分子相加，${a} ＋ ${b} ＝ ${take}，所以是 ${take}/${denom}。`
             };
@@ -4739,7 +4739,7 @@
             take = a - b;
             q = {
               kind, denom, take, a, b, op: '−',
-              prompt: `客人本來點 ${a}/${denom} 個披薩，後來取消 ${b}/${denom} 個（披薩切成 ${denom} 等份），最後要拿幾份？`,
+              prompt: `你是披薩店老闆。客人本來點 ${a}/${denom} 個披薩，後來取消 ${b}/${denom} 個（披薩切成 ${denom} 等份），最後要拿幾份？`,
               ansText: `${a}/${denom} − ${b}/${denom} ＝ ${take}/${denom}，拿 ${take} 份`,
               explain: `同分母減法：分母不變，分子相減，${a} − ${b} ＝ ${take}，所以是 ${take}/${denom}。`
             };

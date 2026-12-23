@@ -1630,9 +1630,11 @@
 
 
   /* ==================== 6. 小小老闆找錢 ==================== */
+  // 玩家統一是小老闆：收錢題把收到的錢放進收銀台；找零題從收銀機拿錢放進找零盤。
   // Ollie：100 以內數硬幣（20 以內 1 元逐一點數；20 以上只以 10 為單位）
-  // 珊珊：100 以內認面額湊錢／找零（50/10/5/1）
-  // Vic：10000 以內多件合計、打折、買二送一、大鈔找零、最少張數獎勵
+  // 珊珊：認面額湊錢／找零；含「沒有百元鈔、只能用零錢找」題
+  // Vic：10000 以內多件合計、打折、買二送一、湊整數付款、沒百鈔找零、最少張數獎勵
+  // 錢包面額無限量（不顯示庫存）；只有沒百鈔題停用 100 元鈔。
   const SHOP_DENOMS = {
     k: [10, 1],
     g12: [50, 10, 5, 1],
@@ -1692,15 +1694,21 @@
     });
     return { counts, pieces, rest };
   }
-  function shopWallet(target, denoms, rng, extraMax) {
-    const g = shopGreedy(target, denoms);
-    const wallet = {};
-    denoms.forEach(d => {
-      wallet[d] = g.counts[d] + Math.floor(rng() * (extraMax + 1));
-    });
-    return wallet;
-  }
   function shopFmt(n) { return n.toLocaleString('en-US'); }
+  // 標準答案組合文字：正常交易以最少張數（最精確）為準
+  function shopComboText(amount, denoms) {
+    const g = shopGreedy(amount, denoms);
+    const parts = denoms.filter(d => g.counts[d] > 0)
+      .map(d => `${shopFmt(d)} 元${d >= 100 ? '鈔' : '硬幣'} × ${g.counts[d]}`);
+    return `${parts.join('＋')}（共 ${g.pieces} 張／個，最少張數）`;
+  }
+  // 客人付款組合文字（湊整數題呈現客人實際給的錢）
+  function shopPaidText(paid) {
+    const g = shopGreedy(paid, SHOP_DENOMS.g3);
+    return SHOP_DENOMS.g3.filter(d => g.counts[d] > 0)
+      .map(d => `${shopFmt(d)} 元${d >= 100 ? '鈔' : '硬幣'} ${g.counts[d]} ${d >= 100 ? '張' : '個'}`)
+      .join('＋');
+  }
 
   function buildShopBank(level) {
     const bank = [];
@@ -1717,40 +1725,76 @@
         const total = big ? ri(3, 10) * 10 : ri(3, 20);
         const denom = big ? 10 : 1;
         q = {
-          id: `shop_k_${seed}`, mode: 'pay', items: [{ ...item, price: total, qty: 1 }],
+          id: `shop_k_${seed}`, mode: 'pay', variant: 'normal',
+          items: [{ ...item, price: total, qty: 1 }],
           total, paid: null, target: total, denoms: [denom],
-          wallet: { [denom]: total / denom + ri(0, 3) },
-          prompt: big
-            ? `客人買${item.name} ${total} 元，請數 ${total / 10} 個 10 元硬幣放進收銀台！`
-            : `客人買${item.name} ${total} 元，請數 ${total} 個 1 元硬幣放進收銀台！`,
+          prompt: `客人買${item.name} ${total} 元，付錢了！你是小老闆，數一數，把收到的錢放進收銀台，要剛好 ${total} 元喔！`,
           explain: `${total} 元 ＝ ${total / denom} 個 ${denom} 元硬幣`
         };
       } else if (level === 'g12') {
         const item = pick(SHOP_ITEMS_G12);
-        const qty = seed % 3 === 0 ? 2 : 1;
-        let total = ri(6, qty === 2 ? 45 : 95);
-        if (qty === 2) total = total * 2;
-        const unit = Math.round(total / qty);
-        total = unit * qty;
-        const mode = seed % 2 === 0 ? 'change' : 'pay';
-        const paid = mode === 'change' ? (total < 50 ? 50 : 100) : null;
-        const target = mode === 'change' ? paid - total : total;
-        q = {
-          id: `shop_g12_${seed}`, mode,
-          items: [{ ...item, price: unit, qty }],
-          total, paid, target, denoms: SHOP_DENOMS.g12.slice(),
-          wallet: shopWallet(target, SHOP_DENOMS.g12, rng, 2),
-          prompt: mode === 'change'
-            ? `客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付了 ${paid} 元，要找多少錢？`
-            : `客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，請湊出剛好的錢！`,
-          explain: mode === 'change'
-            ? `${paid} − ${total} ＝ ${target} 元`
-            : `剛好 ${total} 元`
-        };
+        // 每 6 題 1 題沒百鈔：客人付兩張 100 元，找零超過 100 元，
+        // 店裡沒有百元鈔，只能用 50/10/5/1 硬幣湊（總價仍在 100 元內）。
+        if (seed % 6 === 0) {
+          const total = ri(55, 95);
+          const paid = 200;
+          const target = paid - total;
+          const denoms = SHOP_DENOMS.g12.slice();
+          q = {
+            id: `shop_g12_${seed}`, mode: 'change', variant: 'no100',
+            items: [{ ...item, price: total, qty: 1 }],
+            total, paid, target, denoms,
+            displayDenoms: [100, 50, 10, 5, 1], disabledDenoms: [100],
+            promo: '店裡沒有百元鈔',
+            prompt: `你是小老闆。客人買${item.name}共 ${total} 元，付了兩張 100 元（共 ${paid} 元）。店裡沒有百元鈔了，只能用零錢找！你要找他 ${target} 元，從收銀機拿錢放進找零盤。`,
+            explain: `${paid} − ${total} ＝ 找 ${target} 元；沒有百元鈔，用零錢湊：${shopComboText(target, denoms)}`
+          };
+        } else {
+          const qty = seed % 3 === 0 ? 2 : 1;
+          let total = ri(6, qty === 2 ? 45 : 95);
+          if (qty === 2) total = total * 2;
+          const unit = Math.round(total / qty);
+          total = unit * qty;
+          const mode = seed % 2 === 0 ? 'change' : 'pay';
+          const paid = mode === 'change' ? (total < 50 ? 50 : 100) : null;
+          const target = mode === 'change' ? paid - total : total;
+          const denoms = SHOP_DENOMS.g12.slice();
+          q = {
+            id: `shop_g12_${seed}`, mode, variant: 'normal',
+            items: [{ ...item, price: unit, qty }],
+            total, paid, target, denoms,
+            prompt: mode === 'change'
+              ? `你是小老闆。客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付了 ${paid} 元。你要找他 ${target} 元，從收銀機拿錢放進找零盤，用最少張數找喔！`
+              : `你是小老闆。客人買${qty > 1 ? qty + ' 個' : ''}${item.name}共 ${total} 元，付錢了！數一數，把收到的錢放進收銀台，要剛好 ${total} 元，用最少張數喔！`,
+            explain: mode === 'change'
+              ? `${paid} − ${total} ＝ 找 ${target} 元；最少張數：${shopComboText(target, denoms)}`
+              : `剛好 ${total} 元；最少張數：${shopComboText(total, denoms)}`
+          };
+        }
       } else {
-        const kind = seed % 5; // 0,1,2 一般多件；3 打折；4 買二送一
-        let items = [], total = 0, promoText = '';
-        if (kind === 3) {
+        // kind：0,1 一般多件；2 打折；3 買二送一；4 湊整數付款；5 沒百鈔找零
+        const kind = seed % 6;
+        let items = [], total = 0, promoText = '', paid = null, variant = 'normal';
+        if (kind === 4) {
+          // 湊整數付款：總價尾數不整，客人多給零錢湊整，找零變整百。
+          // 例：買 205 元，客人給 505 元（500 鈔＋5 元硬幣），找 300 元。
+          const tail = pick([5, 15, 25, 35, 45, 55, 65, 75, 85, 95]);
+          const change = pick([100, 200, 300, 400, 500]);
+          const paidRound = ri(1, 19) * 500; // 客人給的大鈔是整數，另加零錢湊整
+          paid = paidRound + tail;
+          total = paid - change;
+          if (total <= 0) { paid += 500; total += 500; }
+          const it = total < 600 ? pick(SHOP_ITEMS_G3.filter(x => ['大玩偶', '生日蛋糕', '羽球拍'].includes(x.name)))
+            : total < 1600 ? pick(SHOP_ITEMS_G3.filter(x => ['書包', '兒童手錶', '耳機', '百科全書'].includes(x.name)))
+            : total < 3200 ? pick(SHOP_ITEMS_G3.filter(x => ['樂高積木', '滑板車', '運動鞋', '遊戲片'].includes(x.name)))
+            : pick(SHOP_ITEMS_G3.filter(x => ['腳踏車', '樂高積木'].includes(x.name)));
+          items = [{ emoji: it.emoji, name: it.name, price: total, qty: 1 }];
+          variant = 'smartPay';
+          q = {
+            promo: '客人聰明付款',
+            explain: `客人多給 ${tail} 元零錢湊整：付 ${shopFmt(paid)} 元，${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(paid - total)} 元，找零變成整數，不用找一堆零錢`
+          };
+        } else if (kind === 2) {
           const it = pick(SHOP_ITEMS_G3);
           const price = pick(it.prices.filter(p => p % 10 === 0)) || it.prices[0];
           const qty = ri(1, 2);
@@ -1759,7 +1803,7 @@
           items = [{ emoji: it.emoji, name: it.name, price, qty }];
           promoText = `今天打 ${rate} 折！`;
           q = { promo: `打${rate}折`, explain: `${shopFmt(price)} × ${qty} × ${rate}/10 ＝ ${shopFmt(total)} 元` };
-        } else if (kind === 4) {
+        } else if (kind === 3) {
           const it = pick(SHOP_ITEMS_G3.filter(x => x.prices[0] <= 2000));
           const price = pick(it.prices);
           total = price * 2;
@@ -1785,25 +1829,55 @@
           }
           q = { promo: '', explain: items.map(x => `${shopFmt(x.price)}×${x.qty}`).join('＋') + ` ＝ ${shopFmt(total)} 元` };
         }
-        const unit = total < 400 ? 100 : (total < 2000 ? 500 : 1000);
-        let paid = Math.ceil((total + 1) / unit) * unit;
-        if (paid > 10000) paid = 10000;
+        if (kind === 5) variant = 'no100';
+        if (paid == null) {
+          const unit = total < 400 ? 100 : (total < 2000 ? 500 : 1000);
+          paid = Math.ceil((total + 1) / unit) * unit;
+          if (paid > 10000) paid = 10000;
+          // 沒百鈔題找零必須 ≥100 才有意義：不夠就讓客人多付一張大鈔
+          if (variant === 'no100' && paid - total < 100) {
+            paid += paid < 1000 ? 500 : 1000;
+            if (paid > 10000) paid = 10000;
+          }
+        }
         const target = paid - total;
+        const denoms = variant === 'no100'
+          ? SHOP_DENOMS.g3.filter(d => d !== 100)
+          : SHOP_DENOMS.g3.slice();
         const itemText = items.map(x => `${x.name}×${x.qty}`).join('、');
+        let prompt;
+        if (variant === 'smartPay') {
+          prompt = `你是小老闆。客人買${itemText}共 ${shopFmt(total)} 元，聰明付款：給了 ${shopPaidText(paid)}（共 ${shopFmt(paid)} 元）。你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤。想想看，他為什麼要多給零錢？`;
+        } else if (variant === 'no100') {
+          prompt = `你是小老闆。客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元。店裡沒有百元鈔了，只能用其他面額找！你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤。`;
+          q.promo = q.promo ? `${q.promo}・沒有百元鈔` : '店裡沒有百元鈔';
+        } else {
+          prompt = `你是小老闆。客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元。你要找他 ${shopFmt(target)} 元，從收銀機拿錢放進找零盤，用最少張數找零有獎勵！`;
+        }
         q = Object.assign(q, {
-          id: `shop_g3_${seed}`, mode: 'change', items, total, paid, target,
-          denoms: SHOP_DENOMS.g3.slice(),
-          wallet: shopWallet(target, SHOP_DENOMS.g3, rng, 1),
-          prompt: `客人買${itemText}${promoText ? '，' + promoText : ''}共 ${shopFmt(total)} 元，付了 ${shopFmt(paid)} 元，要找多少錢？用最少張數找零有獎勵！`
+          id: `shop_g3_${seed}`, mode: 'change', variant, items, total, paid, target,
+          denoms,
+          displayDenoms: SHOP_DENOMS.g3.slice(),
+          disabledDenoms: variant === 'no100' ? [100] : [],
+          paidBreakdown: variant === 'smartPay' ? shopPaidText(paid) : '',
+          prompt
         });
-        q.explain += `；${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(target)} 元`;
+        if (variant !== 'smartPay') {
+          q.explain += `；${shopFmt(paid)} − ${shopFmt(total)} ＝ 找 ${shopFmt(target)} 元`;
+        }
+        q.explain += variant === 'no100'
+          ? `；沒有百元鈔，標準找法：${shopComboText(target, denoms)}`
+          : `；最少張數找法：${shopComboText(target, denoms)}`;
       }
       q.level = level;
+      q.displayDenoms = q.displayDenoms || q.denoms.slice();
+      q.disabledDenoms = q.disabledDenoms || [];
       q.minPieces = shopGreedy(q.target, q.denoms).pieces;
       bank.push(q);
     }
     return bank;
   }
+
 
   function startShopChange() {
     const level = App.state.level;
@@ -1814,7 +1888,7 @@
     let idx = 0, correct = 0, mistakes = 0, bonus = 0, ended = false, locked = false;
     let nextTimer = null, hintTimer = null;
     const history = [];
-    const zyMap = (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {};
+    const zyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, { '闆': 'ㄅㄢˇ', '付': 'ㄈㄨˋ', '錢': 'ㄑㄧㄢˊ', '剛': 'ㄍㄤ' });
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -1822,7 +1896,7 @@
 
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $score.textContent = `💰 找對 ${correct} / ${battle.bossMaxHp()} 位客人` + (bonus ? `・🏅最少張數獎勵 ×${bonus}` : '');
+      $score.textContent = `💰 服務好 ${correct} / ${battle.bossMaxHp()} 位客人` + (bonus ? `・🏅最少張數獎勵 ×${bonus}` : '');
     }
     function zyText(str) {
       if (level !== 'k') return document.createTextNode(str);
@@ -1849,11 +1923,13 @@
       const q = queue[idx % queue.length];
       let hist = history.find(h => h.id === q.id);
       if (!hist) {
-        hist = { id: q.id, q: q.prompt, ans: `找／付 ${shopFmt(q.target)} 元`, tip: q.explain, wrong: false };
+        hist = { id: q.id, q: q.prompt, ans: q.mode === 'change' ? `找給客人 ${shopFmt(q.target)} 元` : `收到的錢剛好 ${shopFmt(q.target)} 元`, tip: q.explain, wrong: false };
         history.push(hist);
       }
-      const tray = []; // 已放入收銀台的面額陣列
-      const walletLeft = Object.assign({}, q.wallet);
+      const tray = []; // 收錢題＝收到的錢；找零題＝找給客人的錢
+      const isChange = q.mode === 'change';
+      const trayName = isChange ? '找零盤' : '收銀台';
+      const trayTitle = isChange ? '找給客人的錢' : '收到的錢';
 
       const $items = el('div', { class: 'shop-items' },
         q.items.map(x => el('div', { class: 'shop-item' },
@@ -1864,7 +1940,8 @@
       );
       const $info = el('div', { class: 'shop-info' },
         el('span', null, `🧾 總共 ${shopFmt(q.total)} 元`),
-        q.paid ? el('span', null, `💵 客人付 ${shopFmt(q.paid)} 元`) : null,
+        q.paid ? el('span', null, `💵 客人付 ${shopFmt(q.paid)} 元${q.paidBreakdown ? `（${q.paidBreakdown}）` : ''}`) : null,
+        isChange ? el('span', null, `🪙 要找 ${shopFmt(q.target)} 元`) : null,
         q.promo ? el('span', { class: 'shop-promo' }, `🏷️ ${q.promo}`) : null
       );
       const $tray = el('div', { class: 'shop-tray' });
@@ -1877,14 +1954,13 @@
       function renderTray() {
         $tray.innerHTML = '';
         if (!tray.length) {
-          $tray.appendChild(el('span', { class: 'shop-tray-empty' }, '🛒 收銀台是空的，點下面的錢放進來'));
+          $tray.appendChild(el('span', { class: 'shop-tray-empty' }, zyText(isChange ? '找零盤是空的，從收銀機拿錢放進來' : '收銀台是空的，把收到的錢放進來')));
         } else {
           tray.forEach((d, i) => {
             const chip = el('button', { class: 'shop-tray-chip', title: '點一下拿回來' }, moneyNode(d, true));
             chip.addEventListener('click', () => {
               if (locked || ended) return;
               tray.splice(i, 1);
-              walletLeft[d]++;
               App.sfx('flip');
               renderTray(); renderWallet();
             });
@@ -1893,16 +1969,17 @@
         }
         const sum = trayTotal();
         $traySum.textContent = level === 'k'
-          ? `收銀台裡有 ${tray.length} 個硬幣，共 ${shopFmt(sum)} 元`
-          : `收銀台共 ${shopFmt(sum)} 元（${tray.length} 張／個）`;
+          ? `收到的錢有 ${tray.length} 個硬幣，共 ${shopFmt(sum)} 元`
+          : `${trayTitle}共 ${shopFmt(sum)} 元（${tray.length} 張／個）`;
       }
       function renderWallet() {
-        q.denoms.forEach(d => {
+        // 面額無限量，不顯示庫存；只有沒百鈔題的 100 元鈔停用
+        q.displayDenoms.forEach(d => {
           const btn = walletBtns[d];
           if (!btn) return;
-          btn.disabled = locked || walletLeft[d] <= 0;
-          btn.querySelector('.shop-wallet-left').textContent = `剩 ${walletLeft[d]}`;
-          btn.classList.toggle('is-empty', walletLeft[d] <= 0);
+          const unavailable = q.disabledDenoms.includes(d);
+          btn.disabled = locked || unavailable;
+          btn.classList.toggle('is-unavailable', unavailable);
         });
       }
       function flyToTray(fromBtn, d) {
@@ -1924,14 +2001,14 @@
         } catch (e) { /* 動畫失敗不影響遊戲 */ }
       }
 
-      q.denoms.forEach(d => {
-        const btn = el('button', { class: 'shop-wallet-btn' },
+      q.displayDenoms.forEach(d => {
+        const unavailable = q.disabledDenoms.includes(d);
+        const btn = el('button', { class: 'shop-wallet-btn', 'data-denom': d, title: unavailable ? '店裡沒有百元鈔了' : '' },
           moneyNode(d),
-          el('span', { class: 'shop-wallet-left' }, '')
+          unavailable ? el('span', { class: 'shop-wallet-none' }, '沒有了') : null
         );
         btn.addEventListener('click', () => {
-          if (locked || ended || walletLeft[d] <= 0) return;
-          walletLeft[d]--;
+          if (locked || ended || unavailable) return;
           tray.push(d);
           App.sfx('flip');
           flyToTray(btn, d);
@@ -1943,14 +2020,13 @@
 
       const $clearBtn = el('button', { class: 'pill-btn', onclick: () => {
         if (locked || ended) return;
-        tray.forEach(d => walletLeft[d]++);
         tray.length = 0;
         App.sfx('flip');
         renderTray(); renderWallet();
       } }, '↩️ 清除重來');
 
       const $submitBtn = el('button', { class: 'action-btn c-green', onclick: submit },
-        q.mode === 'change' ? '✅ 確定找錢！' : '✅ 確定付錢！');
+        q.mode === 'change' ? '✅ 找錢給客人！' : zyText('✅ 收好錢了！'));
 
       function submit() {
         if (locked || ended) return;
@@ -1959,16 +2035,18 @@
           locked = true;
           correct++;
           const isMin = tray.length === q.minPieces;
-          if (level === 'g3' && isMin) bonus++;
+          if (level !== 'k' && isMin) bonus++;
           battle.hitBoss();
-          App.confetti(isMin && level === 'g3' ? 40 : 24);
+          App.confetti(isMin && level !== 'k' ? 40 : 24);
           updateHud();
           renderWallet();
           $fb.innerHTML = '';
           $fb.appendChild(el('div', { class: 'feedback good' },
-            el('div', null, level === 'g3' && isMin
+            el('div', null, level !== 'k' && isMin
               ? `🏅 太厲害了！${shopFmt(q.target)} 元而且是最少張數（${tray.length} 張／個），拿到獎勵！`
-              : `🎉 找對了！${shopFmt(q.target)} 元，客人開心離開！`),
+              : isChange
+                ? `🎉 找對了！找給客人 ${shopFmt(q.target)} 元，客人開心離開！`
+                : `🎉 收好了！收到的錢剛好 ${shopFmt(q.target)} 元，客人開心離開！`),
             el('span', { class: 'meaning' }, `💡 ${q.explain}`)
           ));
           const isDone = battle.isHeroDead() || battle.isBossDead();
@@ -1988,8 +2066,8 @@
           $fb.innerHTML = '';
           $fb.appendChild(el('div', { class: 'feedback bad' },
             sum < q.target
-              ? `🙅 客人搖頭：「還不夠喔，再多放一點！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`
-              : `🙅 客人搖頭：「太多了啦，拿回來一點！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+              ? `🙅 客人搖頭：「${isChange ? '找的錢還不夠喔，再多放一點' : '收到的錢還不夠喔，再數一次'}！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`
+              : `🙅 客人搖頭：「${isChange ? '找太多了啦，拿回來一點' : '太多了啦，拿回來一點'}！」被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
           if (battle.isHeroDead()) {
             locked = true;
             nextTimer = setTimeout(finish, 1200);
@@ -2008,7 +2086,7 @@
             hintTimer = setTimeout(() => $tray.classList.remove('is-hint'), 2600);
             return true;
           }
-          const d = q.denoms.find(x => x <= need && walletLeft[x] > 0) || q.denoms[q.denoms.length - 1];
+          const d = q.denoms.find(x => x <= need) || q.denoms[q.denoms.length - 1];
           const btn = walletBtns[d];
           if (!btn) return false;
           btn.classList.add('is-hint');
@@ -2022,9 +2100,10 @@
         el('div', { class: 'prompt shop-prompt' }, '💰 ', zyText(q.prompt)),
         $items,
         $info,
+        el('div', { class: 'shop-tray-title' }, zyText(`🧺 ${trayTitle}`)),
         $tray,
         $traySum,
-        el('div', { class: 'shop-wallet-label' }, level === 'k' ? '👇 點硬幣放進收銀台' : '👇 點錢放進收銀台（點收銀台裡的錢可以拿回來）'),
+        el('div', { class: 'shop-wallet-label' }, zyText(isChange ? `👇 從收銀機點錢放進${trayName}（點${trayName}裡的錢可以拿回來）` : '👇 點硬幣，把收到的錢放進收銀台（點收銀台裡的錢可以拿回來）')),
         $wallet,
         el('div', { class: 'shop-actions' }, $clearBtn, $submitBtn)
       );
@@ -2048,7 +2127,7 @@
       const { extra, modal } = App.buildQuizReview(history, '💰 小小老闆找錢解析');
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `找對 ${correct} / ${battle.bossMaxHp()} 位客人（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️${bonus ? `・🏅最少張數獎勵 ×${bonus}` : ''}）`,
+        score: `服務好 ${correct} / ${battle.bossMaxHp()} 位客人（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️${bonus ? `・🏅最少張數獎勵 ×${bonus}` : ''}）`,
         won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
         retry: startShopChange, extra, modal
       });

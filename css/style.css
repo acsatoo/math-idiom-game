@@ -3976,6 +3976,7 @@ rt, rt.zy-rt {
 .shop-info { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-weight: 900; margin-bottom: 10px; }
 .shop-info span { background: #e0f2fe; border-radius: 999px; padding: 4px 14px; }
 .shop-info .shop-promo { background: #fce7f3; color: #be185d; }
+.shop-tray-title { text-align: center; font-weight: 900; color: #92400e; margin: 4px 0 6px; }
 .shop-tray {
   min-height: 76px; border: 3.5px dashed #b45309; border-radius: 16px;
   background: #fffbeb; display: flex; flex-wrap: wrap; gap: 6px;
@@ -3995,9 +3996,9 @@ rt, rt.zy-rt {
   -webkit-tap-highlight-color: transparent;
 }
 .shop-wallet-btn:active { transform: scale(.94); }
-.shop-wallet-btn.is-empty { opacity: .38; }
+.shop-wallet-btn.is-unavailable { opacity: .38; filter: grayscale(.8); cursor: not-allowed; }
 .shop-wallet-btn.is-hint { background: #fde047; box-shadow: 0 0 0 4px #f59e0b; animation: pop .4s infinite alternate; }
-.shop-wallet-left { font-size: .78rem; font-weight: 800; color: #64748b; }
+.shop-wallet-none { font-size: .78rem; font-weight: 900; color: #b91c1c; }
 .shop-money {
   display: inline-flex; align-items: baseline; justify-content: center; gap: 1px;
   font-weight: 900; color: #1b2230; border: 2.5px solid #1b2230; line-height: 1;
