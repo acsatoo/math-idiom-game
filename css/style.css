@@ -6209,3 +6209,18 @@ html,body{color:#f4f7ff}
 /* v230 注音看不到修正：深藍注音在深藍底改淺黃高對比；黃/金亮底保留深字 */
 rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .tw-target-name rt,.tw-target-name rt.zy-rt,.frog-sign rt,.combo-badge rt,.dlg-mode-badge rt{color:#1f2a44!important;text-shadow:none}
+
+/* v233 自然發音拼讀音塊高反差：深飽和色塊＋白字（原淺色塊配 v209 白字看不清）；
+   音塊盤容器與 mystery 盒同步深色玻璃 */
+.phonics-grid{background:linear-gradient(180deg,rgba(30,42,98,.94),rgba(15,22,54,.96))!important;
+  border:1px solid var(--ad-line)!important;box-shadow:var(--ad-shadow),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.phonics-tile{color:#ffffff!important;text-shadow:0 2px 3px rgba(0,0,0,.5);
+  border:3px solid rgba(255,255,255,.4)!important;box-shadow:0 5px 0 rgba(2,8,30,.85),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.phonics-tile:active:not(:disabled):not(.used){box-shadow:0 2px 0 rgba(2,8,30,.85)!important}
+.phonics-tile:hover:not(:disabled):not(.used){filter:brightness(1.18)}
+.phonics-mystery{background:linear-gradient(180deg,rgba(52,68,140,.96),rgba(28,38,92,.97))!important;
+  border-color:#8fd3f7!important;color:#fff!important}
+
+/* v233 英文示意圖 3D 化：透明圖 contain 不裁切、去白卡邊框感（舊 SVG 自帶底色不受影響） */
+.question-card img.en-illus { object-fit: contain; border-color: transparent; background: transparent; }
+.review-thumb, .phonics-img { object-fit: contain; }

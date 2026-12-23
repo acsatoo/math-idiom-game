@@ -11,6 +11,9 @@
     return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
   }
   function imgSrc(item, imgDir) {
+    const slug = item.img || (item.src || '').split('/').pop().replace(/\.svg$/, '');
+    const d3 = window.EN_PIC_DATA && window.EN_PIC_DATA[slug];
+    if (d3) return 'data:image/webp;base64,' + d3;
     return `${item.src || (imgDir + '/' + item.img + '.svg')}?v=${IMG_VER}`;
   }
 
@@ -662,7 +665,7 @@
       ]);
 
       $grid.innerHTML = '';
-      const TILE_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af', '#bae6fd', '#fde68a'];
+      const TILE_COLORS = ['#b45309', '#0f766e', '#c2410c', '#7e22ce', '#15803d', '#be123c', '#0369a1', '#a16207']; // v233 深飽和色塊配白字高反差
 
       tiles.forEach((tile, i) => {
         const node = el('button', {
@@ -690,7 +693,7 @@
               $visual.innerHTML = '';
               $visual.appendChild(el('img', {
                 class: 'phonics-img',
-                src: `${current.src}?v=${IMG_VER}`,
+                src: imgSrc(current, 'img/en'),
                 alt: current.w
               }));
               updateHud();
@@ -748,7 +751,7 @@
           wrong.map(item =>
             el('div', { class: 'review-item' },
               el('div', { class: 'review-en-row' },
-                el('img', { class: 'review-thumb', src: `${item.src}?v=${IMG_VER}`, alt: item.w }),
+                el('img', { class: 'review-thumb', src: imgSrc(item, 'img/en'), alt: item.w }),
                 el('div', { class: 'review-en-info' },
                   el('div', { class: 'review-head' },
                     el('span', { class: 'review-word' }, item.w),
@@ -1288,7 +1291,7 @@
       } else {
         const tiles = psMakeTiles(current, level);
         $keys = el('div', { class: 'phonics-grid ps-grid' + (tiles.length > 8 ? ' cols3' : '') });
-        const TILE_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af', '#bae6fd', '#fde68a', '#bbf7d0'];
+        const TILE_COLORS = ['#b45309', '#0f766e', '#c2410c', '#7e22ce', '#15803d', '#be123c', '#0369a1', '#a16207', '#166534']; // v233 深飽和色塊配白字高反差
         tiles.forEach((text, i) => {
           const btn = el('button', {
             class: 'phonics-tile ps-tile',
