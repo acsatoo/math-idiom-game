@@ -321,6 +321,8 @@ window.buildMonsterSvg = function (m) {
 
 window.getMonsterImgSrc = function (m) {
   if (!m) return '';
+  const data = window.MONSTER_IMAGE_DATA && window.MONSTER_IMAGE_DATA[m.id];
+  if (data) return 'data:image/webp;base64,' + data;
   if (m.hasSvg) return `img/monsters/${m.id}.svg?v=24`;
   return window.buildMonsterSvg(m);
 };
