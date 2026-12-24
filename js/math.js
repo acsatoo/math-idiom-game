@@ -536,6 +536,9 @@
     const COLS = 13, ROWS = 11, CELL = 44;
     const STEP_MS = level === 'k' ? 267 : (level === 'g12' ? 235 : 211);
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0'];
+    // 3D 素材（與 BLOCK_COLORS 同序：黃/青/橘/紫）；預載觸發 chunk lazy 載入，未載入前用原手繪保底
+    const FOOD_KEYS = ['snake-food-yellow', 'snake-food-teal', 'snake-food-orange', 'snake-food-purple'];
+    if (window.svg3dImage) ['snake-bg', 'snake-head', 'snake-body', 'snake-tail', ...FOOD_KEYS].forEach(k => window.svg3dImage(k));
 
     const battle = App.createBattle();
     const monster = battle.monster();
@@ -645,7 +648,7 @@
           break;
         }
         if (placed) {
-          foods.push({ x: fx, y: fy, val, color: BLOCK_COLORS[idx % BLOCK_COLORS.length] });
+          foods.push({ x: fx, y: fy, val, color: BLOCK_COLORS[idx % BLOCK_COLORS.length], key: FOOD_KEYS[idx % FOOD_KEYS.length] });
         }
       });
     }
@@ -690,87 +693,140 @@
     }
 
     function draw(alpha = 1) {
-      // 純色平滑草地背景（無格線、無棋盤格，視覺更清爽不跳動）
-      ctx.fillStyle = '#2a4d3c';
-      ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+      // 3D 草地背景鋪滿 572x484（未載入時純色平滑草地保底）
+      const bgImg = window.svg3dImage && window.svg3dImage('snake-bg');
+      if (bgImg) {
+        ctx.drawImage(bgImg, 0, 0, COLS * CELL, ROWS * CELL);
+        ctx.fillStyle = 'rgba(8, 48, 28, 0.07)';
+        ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+      } else {
+        ctx.fillStyle = '#2a4d3c';
+        ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+      }
 
-      // 畫 4 個答案方塊
+      // 畫 4 個答案方塊（3D 空白方塊＋數字疊加；未載入時原手繪方塊）
       foods.forEach(f => {
-        const px = f.x * CELL + 3, py = f.y * CELL + 3, sz = CELL - 6;
-        roundRect(px, py, sz, sz, 10);
-        ctx.fillStyle = f.color;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#1b2230';
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.32)';
-        ctx.fillRect(px + 5, py + 3, sz - 10, 5);
-
-        ctx.fillStyle = '#1b2230';
+        const cx = f.x * CELL + CELL / 2, cy = f.y * CELL + CELL / 2;
+        const foodImg = window.svg3dImage && window.svg3dImage(f.key);
+        if (foodImg) {
+          const sz = CELL + 4;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.35)';
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 3;
+          ctx.drawImage(foodImg, cx - sz / 2, cy - sz / 2, sz, sz);
+          ctx.restore();
+        } else {
+          const px = f.x * CELL + 3, py = f.y * CELL + 3, sz = CELL - 6;
+          roundRect(px, py, sz, sz, 10);
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#1b2230';
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.32)';
+          ctx.fillRect(px + 5, py + 3, sz - 10, 5);
+        }
         ctx.font = '900 21px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(f.val), f.x * CELL + CELL / 2, f.y * CELL + CELL / 2 + 1);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.strokeText(String(f.val), cx, cy + 1);
+        ctx.fillStyle = '#1b2230';
+        ctx.fillText(String(f.val), cx, cy + 1);
       });
 
       // 計算 60fps 平滑補間後的連續蛇身座標
       const pts = snake.map((seg, i) => interpSeg(prevSnake[i], seg, alpha));
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      const headImg = window.svg3dImage && window.svg3dImage('snake-head');
+      const bodyImg = window.svg3dImage && window.svg3dImage('snake-body');
+      const tailImg = window.svg3dImage && window.svg3dImage('snake-tail');
 
-      // 外層深色輪廓
-      ctx.strokeStyle = '#1b2230';
-      ctx.lineWidth = 34;
-      strokeSnakeSubpaths(pts);
-
-      // 主體連貫翠綠蛇身（無格子接縫！）
-      ctx.strokeStyle = '#00c478';
-      ctx.lineWidth = 28;
-      strokeSnakeSubpaths(pts);
-
-      // 柔和中央背紋亮條
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 8;
-      strokeSnakeSubpaths(pts);
-      ctx.restore();
-
-      // 畫圓潤蛇頭與靈活大眼睛
-      if (pts.length > 0) {
+      if (headImg && bodyImg && tailImg && pts.length > 1) {
+        // 3D 蛇：沿 pts 由尾到頭逐節旋轉貼圖（body 水平膠囊、tail 尖朝右、head 俯視面朝右）
+        const segAngle = (from, to) => {
+          const dx = to.x - from.x, dy = to.y - from.y;
+          if (Math.abs(dx) > 1.2 || Math.abs(dy) > 1.2) return null; // 穿牆跳邊，方向改用目前行進方向
+          return Math.atan2(dy, dx);
+        };
+        for (let i = pts.length - 1; i >= 1; i--) {
+          const cx = pts[i].x * CELL + CELL / 2, cy = pts[i].y * CELL + CELL / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (i === pts.length - 1) {
+            // 尾巴尖端朝遠離蛇身的方向（由倒數第二節指向尾節）
+            const a = segAngle(pts[i - 1], pts[i]);
+            ctx.rotate(a === null ? Math.atan2(-dir.y, -dir.x) : a);
+            ctx.drawImage(tailImg, -18, -15, 52, 30);
+          } else {
+            const a = segAngle(pts[i], pts[i - 1]);
+            ctx.rotate(a === null ? Math.atan2(dir.y, dir.x) : a);
+            // 靠近尾巴的節段逐漸變細
+            const thick = Math.max(23, 32 - Math.max(0, i - (pts.length - 5)) * 2.5);
+            ctx.drawImage(bodyImg, -28, -thick / 2, 56, thick);
+          }
+          ctx.restore();
+        }
+        // 蛇頭依 dir 旋轉（圖面朝右）
         const head = pts[0];
-        const cx = head.x * CELL + CELL / 2;
-        const cy = head.y * CELL + CELL / 2;
-
-        // 偶爾吐出的小紅舌頭
-        const tongueLen = 14 + Math.sin(performance.now() / 160) * 3;
-        ctx.strokeStyle = '#ff5a5f';
-        ctx.lineWidth = 3;
+        ctx.save();
+        ctx.translate(head.x * CELL + CELL / 2 + dir.x * 3, head.y * CELL + CELL / 2 + dir.y * 3);
+        ctx.rotate(Math.atan2(dir.y, dir.x));
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 7;
+        ctx.shadowOffsetY = 3;
+        ctx.drawImage(headImg, -26, -22, 52, 44);
+        ctx.restore();
+      } else {
+        // 原手繪蛇身保底（3D 素材載入前）
+        ctx.save();
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(cx + dir.x * 16, cy + dir.y * 16);
-        ctx.lineTo(cx + dir.x * (16 + tongueLen * 0.55), cy + dir.y * (16 + tongueLen * 0.55));
-        ctx.stroke();
-
-        ctx.fillStyle = '#00e68a';
+        ctx.lineJoin = 'round';
         ctx.strokeStyle = '#1b2230';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 18.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.lineWidth = 34;
+        strokeSnakeSubpaths(pts);
+        ctx.strokeStyle = '#00c478';
+        ctx.lineWidth = 28;
+        strokeSnakeSubpaths(pts);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 8;
+        strokeSnakeSubpaths(pts);
+        ctx.restore();
 
-        const e1x = cx + dir.x * 6 - dir.y * 8;
-        const e1y = cy + dir.y * 6 + dir.x * 8;
-        const e2x = cx + dir.x * 6 + dir.y * 8;
-        const e2y = cy + dir.y * 6 - dir.x * 8;
-        [[e1x, e1y], [e2x, e2y]].forEach(([ex, ey]) => {
-          ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = '#1b2230';
-          ctx.beginPath(); ctx.arc(ex + dir.x * 2, ey + dir.y * 2, 2.6, 0, Math.PI * 2); ctx.fill();
-        });
+        if (pts.length > 0) {
+          const head = pts[0];
+          const cx = head.x * CELL + CELL / 2;
+          const cy = head.y * CELL + CELL / 2;
+          const tongueLen = 14 + Math.sin(performance.now() / 160) * 3;
+          ctx.strokeStyle = '#ff5a5f';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx + dir.x * 16, cy + dir.y * 16);
+          ctx.lineTo(cx + dir.x * (16 + tongueLen * 0.55), cy + dir.y * (16 + tongueLen * 0.55));
+          ctx.stroke();
+
+          ctx.fillStyle = '#00e68a';
+          ctx.strokeStyle = '#1b2230';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const e1x = cx + dir.x * 6 - dir.y * 8;
+          const e1y = cy + dir.y * 6 + dir.x * 8;
+          const e2x = cx + dir.x * 6 + dir.y * 8;
+          const e2y = cy + dir.y * 6 - dir.x * 8;
+          [[e1x, e1y], [e2x, e2y]].forEach(([ex, ey]) => {
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#1b2230';
+            ctx.beginPath(); ctx.arc(ex + dir.x * 2, ey + dir.y * 2, 2.6, 0, Math.PI * 2); ctx.fill();
+          });
+        }
       }
 
       // 吃到答案的短暫文字特效
@@ -1262,13 +1318,19 @@
     const W = 600, H = 510;
     const GRAVITY = level === 'k' ? 320 : (level === 'g12' ? 380 : 440);
     const FRUIT_STYLES = [
-      { rind: '#2f9e44', flesh: '#ff595e', juice: '#ff595e', leaf: '#51cf66' }, // 西瓜
-      { rind: '#f76707', flesh: '#ffa94d', juice: '#ff922b', leaf: '#40c057' }, // 橘子
-      { rind: '#e03131', flesh: '#ff8787', juice: '#fa5252', leaf: '#51cf66' }, // 蘋果
-      { rind: '#fab005', flesh: '#ffe066', juice: '#ffd43b', leaf: '#69db7c' }, // 檸檬
-      { rind: '#7950f2', flesh: '#b197fc', juice: '#9775fa', leaf: '#51cf66' }, // 葡萄
-      { rind: '#5c940d', flesh: '#a9e34b', juice: '#94d82d', leaf: '#82c91e' }  // 奇異果
+      { key: 'fruit-watermelon', rind: '#2f9e44', flesh: '#ff595e', juice: '#ff595e', leaf: '#51cf66' }, // 西瓜
+      { key: 'fruit-orange',     rind: '#f76707', flesh: '#ffa94d', juice: '#ff922b', leaf: '#40c057' }, // 橘子
+      { key: 'fruit-apple',      rind: '#e03131', flesh: '#ff8787', juice: '#fa5252', leaf: '#51cf66' }, // 蘋果
+      { key: 'fruit-lemon',      rind: '#fab005', flesh: '#ffe066', juice: '#ffd43b', leaf: '#69db7c' }, // 檸檬
+      { key: 'fruit-grapes',     rind: '#7950f2', flesh: '#b197fc', juice: '#9775fa', leaf: '#51cf66' }, // 葡萄
+      { key: 'fruit-kiwi',       rind: '#5c940d', flesh: '#a9e34b', juice: '#94d82d', leaf: '#82c91e' }  // 奇異果
     ];
+    // 3D 素材預載（整顆/半顆/背景/刀光/果汁爆裂）；未載入前用原手繪保底
+    if (window.svg3dImage) {
+      ['fruit-bg', 'fruit-blade', 'fruit-splash',
+        ...FRUIT_STYLES.flatMap(st => [st.key, st.key + '-half'])
+      ].forEach(k => window.svg3dImage(k));
+    }
 
     const battle = App.createBattle();
     const monster = battle.monster();
@@ -1277,6 +1339,7 @@
     let fruits = [];    // { x, y, vx, vy, r, rot, vrot, val, style, sliced, delay }
     let halves = [];    // { x, y, vx, vy, r, rot, vrot, side, style, alpha }
     let splashes = [];  // { x, y, vx, vy, r, color, alpha }
+    let bursts = [];    // { x, y, alpha, rot } 3D 果汁爆裂疊加
     let pops = [];      // { x, y, text, color, alpha }
     let trail = [];     // [{ x, y, t }]
     let pointerDown = false;
@@ -1358,6 +1421,7 @@
           });
         });
         spawnJuice(f.x, f.y, f.style.juice, 18);
+        bursts.push({ x: f.x, y: f.y, alpha: 1, rot: Math.random() * Math.PI * 2 });
         pops.push({ x: f.x, y: f.y - 16, text: `⚔️ ${f.val}！`, color: '#ffe066', alpha: 1 });
         battle.hitBoss();
         App.confetti(22);
@@ -1374,6 +1438,7 @@
       } else {
         mistakes++;
         spawnJuice(f.x, f.y, '#ff3b30', 14);
+        bursts.push({ x: f.x, y: f.y, alpha: 0.85, rot: Math.random() * Math.PI * 2 });
         pops.push({ x: f.x, y: f.y - 16, text: '🔥 切錯了！', color: '#ff6b6b', alpha: 1 });
         battle.hitHero();
         updateHud();
@@ -1446,6 +1511,18 @@
     window.addEventListener('pointercancel', endPointer);
 
     function drawBackground() {
+      // 3D 忍者道場背景（未載入時深木紋手繪保底）
+      const bgImg = window.svg3dImage && window.svg3dImage('fruit-bg');
+      if (bgImg) {
+        ctx.drawImage(bgImg, 0, 0, W, H);
+        const shade = ctx.createLinearGradient(0, 0, 0, H);
+        shade.addColorStop(0, 'rgba(16,8,4,0.20)');
+        shade.addColorStop(0.4, 'rgba(16,8,4,0)');
+        shade.addColorStop(1, 'rgba(16,8,4,0.28)');
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, W, H);
+        return;
+      }
       // 深木紋忍者道場背景
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#3a2418');
@@ -1465,9 +1542,19 @@
       ctx.save();
       ctx.translate(f.x, f.y);
 
-      // 水果本體（帶微旋轉）
+      // 水果本體（帶微旋轉）：3D 整顆圖長邊 fit r*2，未載入時原手繪
       ctx.save();
       ctx.rotate(f.rot);
+      const fruitImg = window.svg3dImage && window.svg3dImage(f.style.key);
+      if (fruitImg) {
+        const fit = (f.r * 2) / Math.max(fruitImg.naturalWidth, fruitImg.naturalHeight);
+        const dw = fruitImg.naturalWidth * fit, dh = fruitImg.naturalHeight * fit;
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+        ctx.drawImage(fruitImg, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      } else {
       ctx.beginPath();
       ctx.arc(0, 0, f.r, 0, Math.PI * 2);
       ctx.fillStyle = f.style.rind;
@@ -1496,6 +1583,7 @@
       ctx.ellipse(-13, -15, 7, 4, -0.6, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+      }
 
       // 中央高對比白色數字圓牌（永遠保持正向，方便看清楚答案！）
       ctx.beginPath();
@@ -1520,6 +1608,18 @@
       ctx.globalAlpha = Math.max(0, h.alpha);
       ctx.translate(h.x, h.y);
       ctx.rotate(h.rot);
+      const halfImg = window.svg3dImage && window.svg3dImage(h.style.key + '-half');
+      if (halfImg) {
+        // half 圖切面朝上、圓弧朝下；另一半上下翻轉，兩半互補
+        if (h.side < 0) ctx.scale(1, -1);
+        const dw = h.r * 2, dh = dw * halfImg.naturalHeight / halfImg.naturalWidth;
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 4;
+        ctx.drawImage(halfImg, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+        return;
+      }
       ctx.beginPath();
       ctx.arc(0, 0, h.r, h.side > 0 ? 0 : Math.PI, h.side > 0 ? Math.PI : Math.PI * 2);
       ctx.closePath();
@@ -1575,6 +1675,8 @@
         s.alpha -= dt * 1.5;
       });
       splashes = splashes.filter(s => s.alpha > 0);
+      bursts.forEach(b => { b.alpha -= dt * 2.4; });
+      bursts = bursts.filter(b => b.alpha > 0);
 
       pops.forEach(p => { p.y -= 45 * dt; p.alpha -= dt * 1.3; });
       pops = pops.filter(p => p.alpha > 0);
@@ -1585,6 +1687,19 @@
       drawBackground();
       for (const f of fruits) if (!f.sliced && f.delay <= 0) drawFruit(f);
       halves.forEach(drawHalf);
+      // 切中果汁爆裂 3D 疊加（隨 alpha 淡出並放大）
+      const splashImg = window.svg3dImage && window.svg3dImage('fruit-splash');
+      if (splashImg) {
+        bursts.forEach(b => {
+          const sz = 96 + (1 - Math.max(0, b.alpha)) * 56;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.alpha) * 0.92;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.drawImage(splashImg, -sz / 2, -sz / 2, sz, sz * splashImg.naturalHeight / splashImg.naturalWidth);
+          ctx.restore();
+        });
+      }
       splashes.forEach(s => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, s.alpha);
@@ -1609,6 +1724,17 @@
           ctx.strokeStyle = `rgba(255, 255, 255, ${ratio})`;
           ctx.lineWidth = ratio * 5;
           ctx.stroke();
+        }
+        // 刀光前端疊 3D 刀弧（沿移動方向旋轉，lighter 合成讓暗底透掉）
+        const bladeImg = window.svg3dImage && window.svg3dImage('fruit-blade');
+        if (bladeImg) {
+          const pPrev = trail[trail.length - 2], pHead = trail[trail.length - 1];
+          const ang = Math.atan2(pHead.y - pPrev.y, pHead.x - pPrev.x);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.9;
+          ctx.translate(pHead.x - Math.cos(ang) * 18, pHead.y - Math.sin(ang) * 18);
+          ctx.rotate(ang);
+          ctx.drawImage(bladeImg, -46, -46, 92, 92 * bladeImg.naturalHeight / bladeImg.naturalWidth);
         }
         ctx.restore();
       }
@@ -3191,6 +3317,31 @@
   }
 
   function startScaleMath() {
+    // 3D 素材預載；DOM 無法逐幀切換，未載入的題目先用原手繪天秤，載入後下一題自動換 3D
+    const SCALE_3D_KEYS = ['scale-bg', 'scale-beam', 'scale-base', 'scale-weight-gold',
+      'scale-weight-iron', 'scale-mystery', 'scale-ruler', 'scale-beaker'];
+    if (window.svg3dImage) SCALE_3D_KEYS.forEach(k => window.svg3dImage(k));
+    const scale3dReady = () => !!(window.svg3dImg && window.SVG3D_DATA &&
+      SCALE_3D_KEYS.every(k => window.SVG3D_DATA[k]));
+    // svg3dImg 只吃 class，尺寸靠注入 inline style
+    const sImg = (key, style) => window.svg3dImg(key, 'scale-3d-img').replace('<img ', `<img style="${style}" `);
+    // 砝碼圖＋數值疊加在空白面上（position:relative 容器）
+    const weight3dHtml = (w, key, h) => {
+      const gold = key === 'scale-weight-gold';
+      const fs = w.kind === 'frac' ? 15 : (w.kind === 'unit' ? 13 : 17);
+      return `<span style="position:relative;display:inline-block;height:${h}px;line-height:0">`
+        + sImg(key, `height:${h}px;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,0.4))`)
+        + `<span style="position:absolute;left:50%;top:${gold ? 67 : 65}%;transform:translate(-50%,-50%);`
+        + `width:88px;text-align:center;line-height:1.15;font-size:${fs}px;font-weight:900;`
+        + `color:${gold ? '#4a2c00' : '#1b2230'};text-shadow:0 1px 0 rgba(255,255,255,0.6)">${fmtWeightHtml(w)}</span></span>`;
+    };
+    // 神秘寶箱＋？
+    const mystery3dHtml = () =>
+      `<span style="position:relative;display:inline-block;width:86px;line-height:0">`
+      + sImg('scale-mystery', 'width:86px;height:auto;display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,0.4))')
+      + `<span style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);`
+      + `font-size:30px;font-weight:900;color:#ffe066;text-shadow:0 2px 0 #1b2230,0 0 8px rgba(0,0,0,0.55)">？</span></span>`;
+
     const battle = App.createBattle();
     const monster = battle.monster();
     let correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
@@ -3411,52 +3562,89 @@
       scaleHistory.push(histEntry);
       const $fb = el('div');
 
+      const use3d = scale3dReady();
+      // 3D 時吊盤內容只剩圖＋數值，原方塊底/框拿掉（inline 蓋過 class）
+      const panStyle = use3d
+        ? 'background:none;border:none;box-shadow:none;padding:0;min-width:0;min-height:0;overflow:visible'
+        : null;
+      const knownHtml = use3d ? weight3dHtml(r.known, 'scale-weight-gold', 64) : fmtWeightHtml(r.known);
+      const mysteryHtml = use3d ? mystery3dHtml() : '？';
       const $leftPanContent = el('div', {
         class: r.knownSide === 'left' ? 'scale-weight known' : 'scale-weight mystery',
-        html: r.knownSide === 'left' ? fmtWeightHtml(r.known) : '？'
+        style: panStyle,
+        html: r.knownSide === 'left' ? knownHtml : mysteryHtml
       });
       const $rightPanContent = el('div', {
         class: r.knownSide === 'right' ? 'scale-weight known' : 'scale-weight mystery',
-        html: r.knownSide === 'right' ? fmtWeightHtml(r.known) : '？'
+        style: panStyle,
+        html: r.knownSide === 'right' ? knownHtml : mysteryHtml
       });
 
       const $unknownWeight = r.knownSide === 'left' ? $rightPanContent : $leftPanContent;
 
+      const hideIf3d = use3d ? 'display:none' : null;
+      // 吊盤在圖中位於錨點下方約 62px，傾斜時水平位移 sin(tilt)*62，吊掛內容反向補償對齊盤心
+      const hangStyle = `transform:rotate(${-r.tiltDeg}deg)` + (use3d
+        ? `;margin-left:${-46 - Math.round(Math.sin(r.tiltDeg * Math.PI / 180) * 62)}px` : '');
       const $beam = el('div', {
         class: 'scale-beam',
-        style: `transform:rotate(${r.tiltDeg}deg)`
+        style: `transform:rotate(${r.tiltDeg}deg)` + (use3d
+          ? ';width:min(88%,340px);height:auto;background:none;border:none;box-shadow:none'
+          : '')
       },
-        el('div', { class: 'scale-arm left' },
-          el('div', { class: 'scale-hang', style: `transform:rotate(${-r.tiltDeg}deg)` },
-            el('div', { class: 'scale-rope' }),
+        use3d ? el('div', {
+          style: 'line-height:0;pointer-events:none',
+          html: sImg('scale-beam', 'display:block;width:100%;height:auto')
+        }) : null,
+        el('div', { class: 'scale-arm left', style: use3d ? 'left:17%' : null },
+          el('div', { class: 'scale-hang', style: hangStyle },
+            el('div', { class: 'scale-rope', style: hideIf3d }),
             $leftPanContent,
-            el('div', { class: 'scale-pan' })
+            el('div', { class: 'scale-pan', style: hideIf3d })
           )
         ),
-        el('div', { class: 'scale-arm right' },
-          el('div', { class: 'scale-hang', style: `transform:rotate(${-r.tiltDeg}deg)` },
-            el('div', { class: 'scale-rope' }),
+        el('div', { class: 'scale-arm right', style: use3d ? 'right:17.8%' : null },
+          el('div', { class: 'scale-hang', style: hangStyle },
+            el('div', { class: 'scale-rope', style: hideIf3d }),
             $rightPanContent,
-            el('div', { class: 'scale-pan' })
+            el('div', { class: 'scale-pan', style: hideIf3d })
           )
         ),
-        el('div', { class: 'scale-pivot' })
+        el('div', { class: 'scale-pivot', style: hideIf3d })
       );
 
       const THEME_META = {
-        fracDec: { cls: 'theme-fracDec', tag: '👑 黃金分數小數天秤' },
-        length:  { cls: 'theme-length',  tag: '📏 工匠木尺長度天秤' },
-        weight:  { cls: 'theme-weight',  tag: '⚙️ 重裝鑄鐵重量磅秤' },
-        volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤' }
+        fracDec: { cls: 'theme-fracDec', tag: '👑 黃金分數小數天秤', icon: 'scale-weight-gold' },
+        length:  { cls: 'theme-length',  tag: '📏 工匠木尺長度天秤', icon: 'scale-ruler' },
+        weight:  { cls: 'theme-weight',  tag: '⚙️ 重裝鑄鐵重量磅秤', icon: 'scale-weight-iron' },
+        volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤', icon: 'scale-beaker' }
       };
       const tm = THEME_META[r.cat] || THEME_META.fracDec;
+      const aboveBg = use3d ? 'position:relative;z-index:1' : null;
 
-      const $stage = el('div', { class: `scale-card ${tm.cls}` },
-        el('div', { class: 'scale-theme-tag' }, tm.tag),
-        el('div', { class: 'scale-hint-badge' }, r.hintTxt),
-        el('div', { class: 'scale-arena' },
+      const $stage = el('div', {
+        class: `scale-card ${tm.cls}`,
+        style: use3d ? 'position:relative;overflow:hidden' : null
+      },
+        use3d ? el('div', {
+          style: 'position:absolute;inset:0;z-index:0;pointer-events:none;line-height:0',
+          html: sImg('scale-bg', 'width:100%;height:100%;object-fit:cover;display:block;opacity:0.5')
+            + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,48,0.30),rgba(10,16,48,0.52))"></div>'
+        }) : null,
+        el('div', {
+          class: 'scale-theme-tag', style: aboveBg,
+          html: (use3d ? sImg(tm.icon, 'height:26px;width:auto;vertical-align:-7px;margin-right:6px') : '') + tm.tag
+        }),
+        el('div', { class: 'scale-hint-badge', style: aboveBg }, r.hintTxt),
+        el('div', {
+          class: 'scale-arena',
+          style: use3d ? 'position:relative;z-index:1;height:240px;padding-top:10px' : null
+        },
           $beam,
-          el('div', { class: 'scale-base' })
+          use3d ? el('div', {
+            style: 'position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:1;pointer-events:none;line-height:0',
+            html: sImg('scale-base', 'height:168px;width:auto;display:block')
+          }) : el('div', { class: 'scale-base' })
         )
       );
 
@@ -3464,7 +3652,8 @@
       r.opts.forEach(opt => {
         const btn = el('button', {
           class: 'scale-opt-btn',
-          html: fmtWeightHtml(opt)
+          style: use3d ? 'padding:6px 4px' : null,
+          html: use3d ? weight3dHtml(opt, 'scale-weight-iron', 58) : fmtWeightHtml(opt)
         });
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
@@ -3474,7 +3663,7 @@
             btn.classList.add('right');
             $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
             $unknownWeight.className = 'scale-weight placed-win';
-            $unknownWeight.innerHTML = fmtWeightHtml(opt);
+            $unknownWeight.innerHTML = use3d ? weight3dHtml(opt, 'scale-weight-iron', 64) : fmtWeightHtml(opt);
             battle.hitBoss();
             App.confetti(26);
             updateHud();

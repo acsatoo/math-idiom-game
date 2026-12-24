@@ -1310,14 +1310,25 @@
     const SENSE_Y = 235;
     const HIT_Y = MAGNET_Y - 34;
 
-    const GOOD_ITEMS = ['🍎', '🍓', '🍌', '🍕', '🍩', '🍦', '🍔', '🍉',
-      '🍇', '🍑', '🍍', '🥭', '🍒', '🍐', '🥝', '🍋'];
-    const BAD_ITEMS = ['💣', '🪨', '💩', '🧨', '🦂', '🌵'];
+    // 3D 素材 key（好物縮減為已註冊的 8 種）；emoji 僅作素材未載入時的保底與飄字
+    const GOOD_ITEMS = ['magnet-apple', 'magnet-strawberry', 'magnet-banana', 'magnet-pizza',
+      'magnet-donut', 'magnet-icecream', 'magnet-burger', 'magnet-watermelon'];
+    const BAD_ITEMS = ['magnet-bomb', 'magnet-firecracker', 'magnet-scorpion',
+      'magnet-rock', 'magnet-poop', 'magnet-cactus'];
+    const MAGNET_EMOJI = {
+      'magnet-apple': '🍎', 'magnet-strawberry': '🍓', 'magnet-banana': '🍌', 'magnet-pizza': '🍕',
+      'magnet-donut': '🍩', 'magnet-icecream': '🍦', 'magnet-burger': '🍔', 'magnet-watermelon': '🍉',
+      'magnet-bomb': '💣', 'magnet-firecracker': '🧨', 'magnet-scorpion': '🦂',
+      'magnet-rock': '🪨', 'magnet-poop': '💩', 'magnet-cactus': '🌵'
+    };
+    // 先觸發 chunk 載入，載入前各繪製處保留原本的保底畫法
+    if (window.svg3dImage) ['magnet-bg', 'magnet-bar', ...GOOD_ITEMS, ...BAD_ITEMS]
+      .forEach(k => window.svg3dImage(k));
 
     let correct = 0, mistakes = 0, ended = false;
     let playerTop = 'N'; // 玩家磁鐵朝上的那一極：'N'（紅）或 'S'（藍）
     let flipAnim = 0;
-    let items = []; // { id, emoji, isGood, botPole, x, y, vy, state:'fall'|'repel', rot, phase }
+    let items = []; // { id, key, emoji, isGood, botPole, x, y, vy, state:'fall'|'repel', rot, phase }
     let sparks = [];
     let pops = [];
     let spawnTimer = 0.25;
@@ -1377,11 +1388,12 @@
     function spawnItem() {
       const isGood = Math.random() < 0.52;
       const pool = isGood ? GOOD_ITEMS : BAD_ITEMS;
-      const emoji = pool[rand(0, pool.length - 1)];
+      const key = pool[rand(0, pool.length - 1)];
       const botPole = Math.random() < 0.5 ? 'N' : 'S';
       items.push({
         id: nextId++,
-        emoji,
+        key,
+        emoji: MAGNET_EMOJI[key] || '❓',
         isGood,
         botPole,
         x: MAGNET_X + (Math.random() - 0.5) * 32,
@@ -1421,18 +1433,32 @@
         const sy = Math.cos(flipAnim * Math.PI * 0.5);
         ctx.scale(1 + flipAnim * 0.12, Math.max(0.2, Math.abs(sy)));
       }
-      // 上半
-      ctx.fillStyle = topColor;
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = isPlayer ? 3.5 : 2.2;
-      ctx.beginPath(); ctx.roundRect(-w / 2, -halfH, w, halfH, [8, 8, 0, 0]); ctx.fill(); ctx.stroke();
-      // 下半
-      ctx.fillStyle = botColor;
-      ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, halfH, [0, 0, 8, 8]); ctx.fill(); ctx.stroke();
-      // 文字
+      // 3D 條形磁鐵（素材本身紅上藍下、無字）：N 朝上直接畫，S 朝上垂直翻轉
+      const barImg = window.svg3dImage && window.svg3dImage('magnet-bar');
+      if (barImg) {
+        ctx.save();
+        if (topPole === 'S') ctx.scale(1, -1);
+        ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+        // 依高度等比（不拉伸），紅/藍半區與 N/S 疊字位置才對得齊
+        const bw = h * barImg.naturalWidth / barImg.naturalHeight;
+        ctx.drawImage(barImg, -bw / 2, -halfH, bw, h);
+        ctx.restore();
+      } else {
+        // 保底：上半／下半色塊
+        ctx.fillStyle = topColor;
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = isPlayer ? 3.5 : 2.2;
+        ctx.beginPath(); ctx.roundRect(-w / 2, -halfH, w, halfH, [8, 8, 0, 0]); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = botColor;
+        ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, halfH, [0, 0, 8, 8]); ctx.fill(); ctx.stroke();
+      }
+      // N/S 文字疊在圖上（深色描邊確保在 3D 圖上也讀得清）
       ctx.fillStyle = '#ffffff';
       ctx.font = `900 ${Math.round((isPlayer ? 22 : 14) * scale)}px "Noto Sans TC", sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(15, 23, 42, 0.6)';
+      ctx.strokeText(topPole, 0, -halfH / 2 + 1);
       ctx.fillText(topPole, 0, -halfH / 2 + 1);
+      ctx.strokeText(botPole, 0, halfH / 2 + 1);
       ctx.fillText(botPole, 0, halfH / 2 + 1);
       ctx.restore();
     }
@@ -1469,13 +1495,26 @@
     }
 
     function drawScene(now) {
-      // 天空與感應區背景
-      const bg = ctx.createLinearGradient(0, 0, 0, CH);
-      bg.addColorStop(0, '#0f172a');
-      bg.addColorStop(0.45, '#1e3a8a');
-      bg.addColorStop(1, '#334155');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, CW, CH);
+      // 3D 直式背景圖（cover 裁切鋪滿）；未載入時用原本漸層保底
+      const bgImg = window.svg3dImage && window.svg3dImage('magnet-bg');
+      if (bgImg) {
+        const s = Math.max(CW / bgImg.naturalWidth, CH / bgImg.naturalHeight);
+        const bw = bgImg.naturalWidth * s, bh = bgImg.naturalHeight * s;
+        ctx.drawImage(bgImg, (CW - bw) / 2, (CH - bh) / 2, bw, bh);
+        const shade = ctx.createLinearGradient(0, 0, 0, CH);
+        shade.addColorStop(0, 'rgba(5,8,28,0.20)');
+        shade.addColorStop(0.4, 'rgba(5,8,28,0)');
+        shade.addColorStop(1, 'rgba(5,8,28,0.24)');
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, CW, CH);
+      } else {
+        const bg = ctx.createLinearGradient(0, 0, 0, CH);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(0.45, '#1e3a8a');
+        bg.addColorStop(1, '#334155');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, CW, CH);
+      }
 
       // 磁場感應區提示帶
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
@@ -1485,9 +1524,11 @@
       ctx.setLineDash([8, 8]);
       ctx.beginPath(); ctx.moveTo(0, SENSE_Y); ctx.lineTo(CW, SENSE_Y); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(253, 224, 71, 0.65)';
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
       ctx.font = '900 12px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'left';
+      ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+      ctx.strokeText('⚡ 磁力感應線（只對最近一顆起作用）', 10, SENSE_Y - 7);
       ctx.fillText('⚡ 磁力感應線（只對最近一顆起作用）', 10, SENSE_Y - 7);
 
       const closest = getClosest();
@@ -1511,10 +1552,20 @@
           ctx.setLineDash([]);
         }
 
-        // 物品圖示
-        ctx.font = '44px sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(it.emoji, 0, -18);
+        // 物品圖示：3D 圖（等比塞進 58×58，中心在 (0,-18)）；未載入用 emoji 保底
+        const itemImg = window.svg3dImage && window.svg3dImage(it.key);
+        if (itemImg) {
+          const s = Math.min(58 / itemImg.naturalWidth, 58 / itemImg.naturalHeight);
+          const iw = itemImg.naturalWidth * s, ih = itemImg.naturalHeight * s;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+          ctx.drawImage(itemImg, -iw / 2, -18 - ih / 2, iw, ih);
+          ctx.restore();
+        } else {
+          ctx.font = '44px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(it.emoji, 0, -18);
+        }
 
         // 下方綁的磁鐵（注意：傳入 topPole 是 botPole 的相反極，讓朝下那一極清楚顯示！）
         const itemTopPole = it.botPole === 'N' ? 'S' : 'N';
@@ -2508,8 +2559,30 @@
   function bodyZyMap() {
     return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, BODY_ZY_EXTRA);
   }
+  // 3D 素材對照：有對照的選項／食物 emoji 換圖（🥦＝珊珊題的花椰菜），無對照保留 emoji
+  const DOCTOR_EMOJI_3D = {
+    '👁️': 'doctor-eye', '👃': 'doctor-nose', '👂': 'doctor-ear', '🧠': 'doctor-brain',
+    '✋': 'doctor-hand', '🧼': 'doctor-soap', '🦷': 'doctor-tooth', '❤️': 'doctor-heart',
+    '🪥': 'doctor-toothbrush', '👄': 'doctor-mouth', '🥦': 'doctor-broccoli'
+  };
+  // 回傳可直接放進 el() 的節點：有對照回 3D 圖（inline style 定寬高），否則回原 emoji 字串
+  function doctorEmojiNode(emoji, size = '1.6em') {
+    const key = DOCTOR_EMOJI_3D[emoji];
+    if (!key || !window.svg3dImg) return emoji;
+    const html = window.svg3dImg(key, 'doctor-3d').replace('<img ',
+      `<img style="width:${size};height:${size};object-fit:contain;vertical-align:middle;display:inline-block" `);
+    return el('span', { class: 'doctor-3d-wrap', html });
+  }
+  function doctorMascotNode() {
+    if (!window.svg3dImg) return el('span', { 'aria-hidden': 'true' }, '🩺');
+    const html = window.svg3dImg('doctor-mascot', 'doctor-mascot-3d').replace('<img ',
+      '<img style="width:3.6em;height:3.6em;object-fit:contain;display:block" ');
+    return el('span', { class: 'doctor-mascot-wrap', style: 'flex:0 0 auto', 'aria-hidden': 'true', html });
+  }
 
   function startBodyDoctor() {
+    if (window.svg3dImage) ['doctor-mascot', ...Object.values(DOCTOR_EMOJI_3D)]
+      .forEach(k => window.svg3dImage(k));
     const level = App.state.level;
     const isK = level === 'k';
     const battle = App.createBattle({ capBossHp: 8 });
@@ -2617,7 +2690,7 @@
             'data-lens-wrong': opt.text !== q.ans ? '1' : '0',
             'data-ans': opt.text
           },
-            el('span', { class: 'opt-emoji' }, opt.emoji),
+            el('span', { class: 'opt-emoji' }, doctorEmojiNode(opt.emoji)),
             el('span', { class: 'body-opt-text' }, zyText(opt.text))
           );
           btn.addEventListener('click', () => {
@@ -2650,9 +2723,11 @@
       }
 
       const $card = el('div', { class: 'question-card body-card' },
-        el('div', { class: 'body-role' }, isK ? zyText(roleText()) : roleText()),
+        el('div', { class: 'body-role', style: 'display:flex;align-items:center;gap:10px' },
+          doctorMascotNode(),
+          el('span', null, isK ? zyText(roleText()) : roleText())),
         level === 'g12' ? el('div', { class: 'body-food' },
-          el('span', { class: 'body-food-emoji' }, q.emoji),
+          el('span', { class: 'body-food-emoji' }, doctorEmojiNode(q.emoji, '1.2em')),
           el('span', { class: 'body-food-name' }, q.food)
         ) : null,
         el('div', { class: 'prompt body-prompt' + (isK ? ' is-k' : '') }, isK ? zyText(`🦷 ${q.prompt}`) : `🦷 ${q.prompt}`)

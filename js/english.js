@@ -34,6 +34,39 @@
     return `${item.src || (imgDir + '/' + item.img + '.svg')}?v=${IMG_VER}`;
   }
 
+  // 3D 素材節點：window.svg3dImg(key, cls) 回 <img> 字串，尺寸用 inline style 控制（不改 CSS）
+  function svg3dNode(key, px, fallbackEmoji) {
+    if (!window.svg3dImg) return el('span', null, fallbackEmoji || '');
+    const wrap = el('span', {
+      style: `display:inline-flex;width:${px}px;height:${px}px;flex:none;vertical-align:middle`
+    });
+    wrap.innerHTML = window.svg3dImg(key, '');
+    const im = wrap.querySelector('img');
+    if (im) im.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
+    return wrap;
+  }
+  // en-pics 3D 圖節點：slug 有 chunk 才回圖（imgSrc 先給舊 SVG 保底、chunk 載入後自動換 3D），
+  // 無對照 slug 回 null 讓呼叫端保留 emoji。少數 slug 無舊 SVG 檔（如 paw/lunchbox），
+  // 404 時先透明、等 chunk 資料到再換上，避免破圖 icon。
+  function enPicNode(slug, px) {
+    if (!slug || !(window.EN_PIC_CHUNK && window.EN_PIC_CHUNK[slug])) return null;
+    const img = el('img', {
+      alt: '', draggable: 'false',
+      style: `width:${px}px;height:${px}px;object-fit:contain;display:inline-block;vertical-align:middle`
+    });
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+      const timer = setInterval(() => {
+        const d3 = window.EN_PIC_DATA && window.EN_PIC_DATA[slug];
+        if (d3) { img.src = 'data:image/webp;base64,' + d3; clearInterval(timer); }
+      }, 150);
+      setTimeout(() => clearInterval(timer), 8000);
+    };
+    img.src = imgSrc({ img: slug }, 'img/en');
+    return img;
+  }
+
   function cheerEn(ratio) {
     if (ratio >= 0.9) return { emoji: '🏆', title: 'Amazing!' };
     if (ratio >= 0.7) return { emoji: '🌟', title: 'Great job!' };
@@ -1058,6 +1091,19 @@
     ['clay', '🏺', '黏土', ['c', 'l', 'ay']], ['fork', '🍴', '叉子', ['f', 'or', 'k']],
     ['snail', '🐌', '蝸牛', ['s', 'n', 'ai', 'l']], ['black', '⚫', '黑色', ['b', 'l', 'a', 'ck']]
   ];
+  // 單字圖：優先 en-pics slug=單字本身；同義對照與專用 3D 素材如下，其餘（無 slug）保留 emoji
+  const PS_PIC_SLUG = {
+    insect: 'ladybug', hen: 'chicken', nut: 'peanut', shoe: 'sneakers', bag: 'backpack',
+    gum: 'candy', pet: 'paw', tub: 'bathtub', bath: 'bathtub', tag: 'price-tag',
+    gem: 'diamond', cob: 'corn', bug: 'caterpillar', pup: 'puppy', ship: 'cruise-ship',
+    chip: 'french-fries', chop: 'axe', lunch: 'lunchbox', feet: 'foot', hop: 'rabbit',
+    win: 'trophy'
+  };
+  const PS_PIC_3D = { bird: 'phonics-bird', box: 'phonics-box' };
+  function psWordPic(item, px) {
+    if (PS_PIC_3D[item.w]) return svg3dNode(PS_PIC_3D[item.w], px, item.emoji);
+    return enPicNode(PS_PIC_SLUG[item.w] || item.w, px) || el('span', null, item.emoji);
+  }
   function buildPhonicsSpellBank(level) {
     const raw = level === 'k' ? PS_K_RAW : (level === 'g12' ? PS_G12_RAW : PS_G3_RAW);
     return raw.map((r, i) => ({
@@ -1198,7 +1244,8 @@
         history.push(hist);
       }
       const $fb = el('div');
-      const $pic = el('div', { class: 'ps-pic' }, isK ? current.emoji : '🎧');
+      const $pic = el('div', { class: 'ps-pic' },
+        isK ? psWordPic(current, 96) : svg3dNode('phonics-headphones', 96, '🎧'));
       const $slots = el('div', { class: 'phonics-slots ps-slots' });
       function renderSlots() {
         $slots.innerHTML = '';
@@ -1213,7 +1260,10 @@
       renderSlots();
 
       const $card = el('div', { class: 'question-card ps-card' },
-        el('div', { class: 'ps-role' }, zyText(roleText())),
+        el('div', {
+          class: 'ps-role',
+          style: 'display:flex;align-items:center;justify-content:center;gap:10px'
+        }, svg3dNode('phonics-mascot', 48, '🔤'), el('span', null, zyText(roleText()))),
         $pic,
         el('div', { class: 'prompt ps-prompt' },
           zyText(isK ? '這個單字的第一個聲音，是哪一個字母？'
@@ -1221,8 +1271,9 @@
         $slots,
         el('button', {
           class: 'pill-btn on ps-listen', 'aria-label': '聽單字',
+          style: 'display:inline-flex;align-items:center;justify-content:center;gap:8px',
           onclick: () => speakWord()
-        }, zyText('🔊 聽單字'))
+        }, svg3dNode('phonics-speaker', 30, '🔊'), zyText('聽單字'))
       );
 
       function goNext() {
@@ -1237,7 +1288,8 @@
         battle.hitBoss();
         App.confetti(26);
         updateHud();
-        $pic.textContent = current.emoji;
+        $pic.innerHTML = '';
+        $pic.appendChild(psWordPic(current, 96));
         $pic.classList.add('revealed');
         renderSlots();
         App.speakEn(current.w);
@@ -1770,6 +1822,36 @@
     '下一題', '看結果', '情境完成！'
   ];
 
+  // 頭像依 otherName 對照 3D 素材；玩家固定 dialog-you，未對照者保留原 emoji
+  const RP_AVATAR_3D = {
+    Mia: 'dialog-girl', Lily: 'dialog-girl', Emma: 'dialog-girl', Sara: 'dialog-girl',
+    Tom: 'dialog-boy', Ben: 'dialog-boy', Sam: 'dialog-boy',
+    Teacher: 'dialog-teacher',
+    Mom: 'dialog-mom', Woman: 'dialog-mom', Librarian: 'dialog-mom', Neighbor: 'dialog-mom',
+    Dad: 'dialog-dad', Man: 'dialog-dad',
+    Clerk: 'dialog-clerk', Waiter: 'dialog-waiter', Doctor: 'dialog-doctor',
+    Driver: 'dialog-driver', Staff: 'dialog-driver', Coach: 'dialog-coach',
+    Grandma: 'dialog-grandma',
+    Pharmacist: 'dialog-pharmacist', Dentist: 'dialog-pharmacist'
+  };
+  // Ollie 情境／選項圖：👋🌙 用專用 3D 素材，具體名詞試 en-pics slug，其餘保留 emoji
+  const RP_EMOJI_3D = { '👋': 'dialog-wave', '🌙': 'dialog-moon' };
+  const RP_EMOJI_SLUG = {
+    '🎁': 'gift', '🏫': 'school', '🛏️': 'bed', '🚪': 'door', '🍎': 'apple',
+    '🥛': 'milk', '💧': 'water', '🍪': 'cookie', '🧸': 'teddy-bear', '🎂': 'cake',
+    '📖': 'book', '🍌': 'banana', '🥦': 'broccoli', '🚻': 'toilet', '✋': 'hand',
+    '🎨': 'palette', '🛝': 'slide', '🍦': 'ice-cream', '🐶': 'dog', '🐱': 'cat',
+    '🐄': 'cow', '🐰': 'rabbit', '👃': 'nose', '👂': 'ear', '👄': 'mouth',
+    '🔴': 'red', '🔵': 'blue', '🟢': 'green', '☀️': 'sun', '🌧️': 'rain',
+    '❄️': 'snowflake', '🍽️': 'plate', '🍚': 'rice', '🌇': 'sunset', '🏠': 'house',
+    '☔': 'umbrella', '☂️': 'umbrella', '🤧': 'sneeze', '😢': 'sad',
+    '😄': 'happy', '🥱': 'sleepy'
+  };
+  function rpEmojiPic(emoji, px) {
+    if (RP_EMOJI_3D[emoji]) return svg3dNode(RP_EMOJI_3D[emoji], px, emoji);
+    return enPicNode(RP_EMOJI_SLUG[emoji], px) || el('span', null, emoji);
+  }
+
   function startEnRoleplay() {
     const level = App.state.level;
     const isK = level === 'k';
@@ -1816,8 +1898,13 @@
     function isFinalTurn() { return isLastTurn() && (battle.isBossDead() || sIdx >= selected.length - 1); }
 
     function bubble(who, name, emoji, text, isNow) {
+      const avatarKey = who === 'you' ? 'dialog-you' : RP_AVATAR_3D[name];
+      const avatarPic = avatarKey ? svg3dNode(avatarKey, 40, emoji || '🧱') : null;
+      if (avatarPic) { avatarPic.style.width = '100%'; avatarPic.style.height = '100%'; }
+      const avatar = el('div', { class: 'rp-avatar' + (who === 'you' ? ' you' : '') },
+        avatarPic || emoji);
       return el('div', { class: 'rp-row ' + who + (isNow ? ' is-now' : '') },
-        who === 'other' ? el('div', { class: 'rp-avatar' }, emoji) : null,
+        who === 'other' ? avatar : null,
         el('div', { class: 'rp-bubble' },
           el('div', { class: 'rp-name' }, name),
           el('div', { class: 'rp-line' },
@@ -1828,7 +1915,7 @@
             }, '🔊')
           )
         ),
-        who === 'you' ? el('div', { class: 'rp-avatar you' }, '🧱') : null
+        who === 'you' ? avatar : null
       );
     }
 
@@ -1842,7 +1929,7 @@
 
       const head = isK
         ? el('div', { class: 'rp-head' },
-            el('div', { class: 'rp-scene-emoji' }, sc.emoji),
+            el('div', { class: 'rp-scene-emoji' }, rpEmojiPic(sc.emoji, 64)),
             el('div', { class: 'rp-goal' }, zyText(sc.goalZh)),
             el('div', { class: 'rp-prompt' }, zyText('選你要說的話！')))
         : el('div', { class: 'rp-head' },
@@ -1865,7 +1952,7 @@
           'data-lens-wrong': isAnswer ? '0' : '1',
           'data-text': opt.text
         },
-          opt.emoji ? el('span', { class: 'rp-opt-emoji' }, opt.emoji) : null,
+          opt.emoji ? el('span', { class: 'rp-opt-emoji' }, rpEmojiPic(opt.emoji, 52)) : null,
           el('span', { class: 'rp-opt-text' }, opt.text));
         if (answered || disabledOpts.has(opt.text)) btn.disabled = true;
         btn.addEventListener('click', () => onPick(opt, btn));

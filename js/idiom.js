@@ -1784,6 +1784,26 @@
     }));
   });
 
+  // 3D 素材（svg3d-data）：選項 emoji 有對照換圖、無對照保留 emoji；
+  // 標題 📖 用 reading-book、role 🕵️ 吉祥物用 reading-detective。
+  const READING_3D = {
+    '🍎': 'reading-apple',
+    '🍌': 'reading-banana',
+    '🍓': 'reading-strawberry',
+    '🥕': 'reading-carrot',
+    '🦋': 'reading-butterfly',
+    '📖': 'reading-book'
+  };
+  function reading3d(key, size, wrapStyle) {
+    return el('span', {
+      class: 'reading-3d',
+      'aria-hidden': 'true',
+      style: wrapStyle || null,
+      html: window.svg3dImg(key, 'reading-3d-img').replace('<img ',
+        `<img style="width:${size};height:${size};object-fit:contain;vertical-align:middle" `)
+    });
+  }
+
   function startReadingDetective() {
     const level = App.state.level;
     const isK = level === 'k';
@@ -1855,15 +1875,20 @@
       });
 
       const roleText = isK
-        ? '🕵️ 你是小偵探！聽故事，選出正確的圖片。點句子可以再聽一次。'
+        ? '你是小偵探！聽故事，選出正確的圖片。點句子可以再聽一次。'
         : (level === 'g12'
-          ? '🕵️ 你是小偵探！在故事裡找線索，答案就藏在某一句裡。點句子可以朗讀並標記線索。'
-          : '🕵️ 你是小偵探！讀短文，用線索推論，或找出整篇的主旨。點句子可以標記線索。');
+          ? '你是小偵探！在故事裡找線索，答案就藏在某一句裡。點句子可以朗讀並標記線索。'
+          : '你是小偵探！讀短文，用線索推論，或找出整篇的主旨。點句子可以標記線索。');
 
       const $card = el('div', { class: 'question-card reading-card' },
         App.speakBtn(() => storyText + question.q),
-        el('div', { class: 'reading-role' }, zyText(roleText)),
-        el('div', { class: 'reading-title' }, zyText(`📖《${passage.title}》`)),
+        // 吉祥物：偵探 3D 圖放題卡 role 框左側，說明文字在右（注音照常）
+        el('div', { class: 'reading-role', style: 'display:flex;align-items:center;gap:10px' },
+          reading3d('reading-detective', '3em', 'flex:0 0 auto;line-height:0'),
+          el('span', { style: 'min-width:0' }, zyText(roleText))),
+        el('div', { class: 'reading-title' },
+          reading3d('reading-book', '1.5em', 'line-height:0;margin-right:4px'),
+          zyText(`《${passage.title}》`)),
         $sentences,
         el('div', { class: 'reading-q-row' },
           el('span', { class: 'reading-kind' }, question.kind),
@@ -1896,7 +1921,11 @@
           'data-lens-wrong': opt.text !== question.ans ? '1' : '0',
           'data-ans': opt.text
         },
-          opt.emoji ? el('span', { class: 'opt-emoji' }, opt.emoji) : null,
+          opt.emoji
+            ? (READING_3D[opt.emoji]
+              ? reading3d(READING_3D[opt.emoji], '1.8em', 'display:block;font-size:inherit;line-height:1;margin-bottom:2px')
+              : el('span', { class: 'opt-emoji' }, opt.emoji))
+            : null,
           el('span', { class: 'reading-opt-text' }, zyText(opt.text))
         );
         btn.addEventListener('click', () => {
