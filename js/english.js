@@ -16,7 +16,7 @@
     if (!n || enPicChunksLoading[n]) return;
     enPicChunksLoading[n] = true;
     const s = document.createElement('script');
-    s.src = 'js/en-pics-' + n + '.js?v=248';
+    s.src = 'js/en-pics-' + n + '.js?v=249';
     s.onload = () => {
       document.querySelectorAll('img[src*=".svg"]').forEach(img => {
         const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);

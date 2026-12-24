@@ -6357,3 +6357,8 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .mw-opt-btn.wrong{background:linear-gradient(180deg,#c94f5e,#8f2b3a)!important;color:#ffecec!important;border-color:#7f1d2d!important}
 .mw-opt-btn.right rt,.mw-opt-btn.wrong rt{color:#fff3c4!important}
 @media (max-width:520px){.text3d-banner{height:96px}.text3d-prop-img{height:68px}.blank-owl-img{height:90px}.en-cloud-img{height:72px}.en-cloud-groove-img{height:62px}.typo-mascot-img{height:68px}}
+
+/* v249 修正白字淺底：v208 .question-card .sentence-q 等白字規則權重(0,2,0)高於 v246 淺底卡 .cloud-q/.scroll-q/.book-q(0,1,0)，題目白字白底看不到；同權重後寫覆寫為深色高對比 */
+.question-card .cloud-q{color:#0b2a4a!important;text-shadow:none}
+.question-card .scroll-q,.question-card .book-q{color:#2e1f0a!important;text-shadow:none}
+.question-card .scroll-q rt,.question-card .book-q rt{color:#5c2d0c!important;text-shadow:none}
