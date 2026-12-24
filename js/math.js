@@ -4231,6 +4231,8 @@
     const $canvas = el('canvas', { class: 'race-canvas', width: CW, height: CH });
     const ctx = $canvas.getContext('2d');
     const $stage = el('div', { class: 'race-stage' }, $marquee, $canvas);
+    // v242 賽車系列 3D 化：預載 3D 素材（lazy chunk，未載入時舊 canvas 保底）
+    if (window.svg3dImage) ['race-bg','race-car-red','race-car-pink','race-car-blue','race-cone','race-tires','race-flag','race-trophy','race-nitro','race-pine','race-palm','race-arch','race-medal'].forEach(k => window.svg3dImage(k));
 
     function setLane(nextLane) {
       if (ended) return;
@@ -4320,39 +4322,40 @@
       ctx.save();
       ctx.translate(shakeX, shakeY);
 
-      // 1. 黃昏極速天空＋遠山剪影
-      const sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y);
-      sky.addColorStop(0, '#0f172a');
-      sky.addColorStop(0.55, '#4c1d95');
-      sky.addColorStop(0.88, '#ea580c');
-      sky.addColorStop(1, '#fde047');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, CW, HORIZON_Y);
-
-      // 夕陽大圓盤
-      ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
-      ctx.beginPath(); ctx.arc(CW / 2, HORIZON_Y + 6, 46, Math.PI, Math.PI * 2); ctx.fill();
-
-      // 遠山
-      ctx.fillStyle = '#1e1b4b';
-      ctx.beginPath();
-      ctx.moveTo(0, HORIZON_Y);
-      ctx.lineTo(75, HORIZON_Y - 38); ctx.lineTo(155, HORIZON_Y - 12);
-      ctx.lineTo(245, HORIZON_Y - 46); ctx.lineTo(320, HORIZON_Y - 16);
-      ctx.lineTo(410, HORIZON_Y - 42); ctx.lineTo(490, HORIZON_Y - 14);
-      ctx.lineTo(CW, HORIZON_Y - 30); ctx.lineTo(CW, HORIZON_Y);
-      ctx.closePath(); ctx.fill();
-
-      // 2. 草地／地面基底
-      const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, CH);
-      ground.addColorStop(0, '#14532d');
-      ground.addColorStop(0.35, '#15803d');
-      ground.addColorStop(1, '#052e16');
-      ctx.fillStyle = ground;
-      ctx.fillRect(0, HORIZON_Y, CW, CH - HORIZON_Y);
+      // 1. 3D 賽車場景背景（夕陽看台熱氣球；未載入時舊天空保底）
+      const raceBg = window.svg3dImage && window.svg3dImage('race-bg');
+      if (raceBg) {
+        ctx.drawImage(raceBg, 0, 0, CW, CH);
+        // 地面草地漸層覆蓋下半部，讓賽道融入場景
+        const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, CH);
+        ground.addColorStop(0, 'rgba(20,83,45,0.12)');
+        ground.addColorStop(0.4, 'rgba(21,128,61,0.30)');
+        ground.addColorStop(1, 'rgba(5,46,22,0.55)');
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, HORIZON_Y, CW, CH - HORIZON_Y);
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y);
+        sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.55, '#4c1d95');
+        sky.addColorStop(0.88, '#ea580c'); sky.addColorStop(1, '#fde047');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, CW, HORIZON_Y);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+        ctx.beginPath(); ctx.arc(CW / 2, HORIZON_Y + 6, 46, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.moveTo(0, HORIZON_Y);
+        ctx.lineTo(75, HORIZON_Y - 38); ctx.lineTo(155, HORIZON_Y - 12);
+        ctx.lineTo(245, HORIZON_Y - 46); ctx.lineTo(320, HORIZON_Y - 16);
+        ctx.lineTo(410, HORIZON_Y - 42); ctx.lineTo(490, HORIZON_Y - 14);
+        ctx.lineTo(CW, HORIZON_Y - 30); ctx.lineTo(CW, HORIZON_Y);
+        ctx.closePath(); ctx.fill();
+        const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, CH);
+        ground.addColorStop(0, '#14532d'); ground.addColorStop(0.35, '#15803d'); ground.addColorStop(1, '#052e16');
+        ctx.fillStyle = ground; ctx.fillRect(0, HORIZON_Y, CW, CH - HORIZON_Y);
+      }
 
       // 3. 偽 3D 柏油賽道與紅白路緣石
-      ctx.fillStyle = '#1e293b';
+      const asphalt = ctx.createLinearGradient(0, HORIZON_Y, 0, CH);
+      asphalt.addColorStop(0, '#334155'); asphalt.addColorStop(0.5, '#1e293b'); asphalt.addColorStop(1, '#0f172a');
+      ctx.fillStyle = asphalt;
       ctx.beginPath();
       ctx.moveTo((CW - ROAD_TOP_W) / 2, HORIZON_Y);
       ctx.lineTo((CW + ROAD_TOP_W) / 2, HORIZON_Y);
@@ -4405,6 +4408,27 @@
         }
       }
 
+      // 3b. 路邊 3D 道具（錐筒／輪胎／樹／旗，隨速度滾動、越近越大）
+      if (window.svg3dImage) {
+        const propKeys = ['race-cone', 'race-pine', 'race-tires', 'race-palm', 'race-flag'];
+        for (let i = 0; i < 10; i++) {
+          const z = ((i + (roadDist % 1)) / 10);
+          if (z <= 0.02 || z > 1.02) continue;
+          const m = roadMetrics(Math.min(1.02, z));
+          const size = 14 + m.persp * 74;
+          const key = propKeys[(i + Math.floor(roadDist)) % propKeys.length];
+          const img = window.svg3dImage(key);
+          if (!img) continue;
+          const off = m.w / 2 + 16 + m.persp * 46;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, 0.35 + z);
+          ctx.drawImage(img, CW / 2 - off - size / 2, m.y - size, size, size * img.naturalHeight / img.naturalWidth);
+          const img2 = window.svg3dImage(propKeys[(i + Math.floor(roadDist) + 2) % propKeys.length]);
+          if (img2) ctx.drawImage(img2, CW / 2 + off - size / 2, m.y - size, size, size * img2.naturalHeight / img2.naturalWidth);
+          ctx.restore();
+        }
+      }
+
       // 4. 三道答案障礙閘門（從地平線高速衝來！）
       if (wave) {
         const m = roadMetrics(wave.z);
@@ -4436,6 +4460,13 @@
             ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12));
             ctx.fill(); ctx.stroke();
 
+            // 3D 光澤高光
+            const gloss = ctx.createLinearGradient(gx, gy, gx, gy + gateH);
+            gloss.addColorStop(0, 'rgba(255,255,255,0.55)');
+            gloss.addColorStop(0.45, 'rgba(255,255,255,0.08)');
+            gloss.addColorStop(1, 'rgba(0,0,0,0.22)');
+            ctx.fillStyle = gloss;
+            ctx.beginPath(); ctx.roundRect(gx, gy, gw, gateH, Math.max(4, m.persp * 12)); ctx.fill();
             // 底部警戒條紋
             ctx.fillStyle = 'rgba(15,23,42,0.28)';
             ctx.fillRect(gx + 2, gy + gateH - Math.max(3, gateH * 0.16), gw - 4, Math.max(3, gateH * 0.16));
@@ -4446,6 +4477,18 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(String(opt && opt.text != null ? opt.text : opt), gx + gw / 2, gy + gateH * 0.46);
           }
+        }
+      }
+
+      // 4b. 答案閘門上方 3D 紅白拱門
+      if (wave && window.svg3dImage) {
+        const arch = window.svg3dImage('race-arch');
+        if (arch) {
+          const m = roadMetrics(wave.z);
+          const aw = m.w * 1.12, ah = aw * arch.naturalHeight / arch.naturalWidth;
+          ctx.save(); ctx.globalAlpha = Math.min(1, 0.25 + wave.z);
+          ctx.drawImage(arch, CW / 2 - aw / 2, m.y - Math.max(24, 22 + m.persp * 64) - ah * 0.72, aw, ah);
+          ctx.restore();
         }
       }
 
@@ -4482,6 +4525,16 @@
       ctx.beginPath(); ctx.moveTo(-12, 20); ctx.lineTo(-4, 20 + flameH); ctx.lineTo(4, 20); ctx.fill();
       ctx.beginPath(); ctx.moveTo(-4, 20); ctx.lineTo(4, 20 + flameH); ctx.lineTo(12, 20); ctx.fill();
 
+      // 3D 賽車 sprite（依玩家塗裝；未載入時舊 canvas 車身保底）
+      const carImg = window.svg3dImage && window.svg3dImage(level === 'k' ? 'race-car-red' : (level === 'g12' ? 'race-car-pink' : 'race-car-blue'));
+      if (carImg) {
+        const cw2 = isTurbo ? 118 : 108, ch2 = cw2 * carImg.naturalHeight / carImg.naturalWidth;
+        ctx.drawImage(carImg, -cw2 / 2, -ch2 + 26, cw2, ch2);
+        if (isTurbo && window.svg3dImage) {
+          const nitro = window.svg3dImage('race-nitro');
+          if (nitro) ctx.drawImage(nitro, 34, -6, 44, 44 * nitro.naturalHeight / nitro.naturalWidth);
+        }
+      } else {
       // 輪胎
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(-30, -14, 10, 18); ctx.fillRect(20, -14, 10, 18);
@@ -4504,6 +4557,7 @@
       // 尾燈
       ctx.fillStyle = '#ff3b30';
       ctx.fillRect(-20, 19, 10, 4); ctx.fillRect(10, 19, 10, 4);
+      }
       ctx.restore();
 
       // 火花與飄字
