@@ -83,11 +83,12 @@
     const $time = el('div', { class: 'chip' }, `⏱️ ${left} 秒`);
     const $score = el('div', { class: 'chip' }, `⚔️ 砍中 0 / ${battle.bossMaxHp()} 刀`);
     const $barFill = el('div');
-    const $bar = el('div', { class: 'timer-bar' }, $barFill);
+    const $rocket = el('span', { class: 'timed-rocket', html: window.svg3dImg ? window.svg3dImg('timed-rocket', 'timed-rocket-img') : '🚀' });
+    const $bar = el('div', { class: 'timer-bar timed-bar' }, $barFill, $rocket);
     const $expr = el('div', { class: 'expr' });
     const $card = el('div', { class: 'question-card' },
       App.speakBtn(() => current && current.speech),
-      el('div', { class: 'prompt' }, `限時 ${TOTAL} 秒打倒 LV.${m.tier} ${m.zh}！${partnerTime > 0 ? `（⏱️ 夥伴 +${partnerTime} 秒）` : ''}`), $expr);
+      el('div', { class: 'prompt timed-prompt', html: (window.svg3dImg ? window.svg3dImg('timed-hourglass', 'timed-hourglass-img') : '') + `<span>限時 ${TOTAL} 秒打倒 LV.${m.tier} ${m.zh}！${partnerTime > 0 ? `（⏱️ 夥伴 +${partnerTime} 秒）` : ''}</span>` }), $expr);
     const $opts = el('div', { class: 'options' });
     const $fb = el('div');
 
@@ -98,7 +99,7 @@
       battle.setHourglassFn((sec) => {
         left += sec;
         $time.textContent = `⏱️ ${left} 秒`;
-        $barFill.style.width = Math.min(100, (left / TOTAL) * 100) + '%';
+        $barFill.style.width = Math.min(100, (left / TOTAL) * 100) + '%'; $rocket.style.left = Math.min(96, (left / TOTAL) * 100) + '%';
         $bar.classList.toggle('low', left <= 10);
       });
     }
@@ -163,7 +164,7 @@
       if (ended) return;
       left--;
       $time.textContent = `⏱️ ${left} 秒`;
-      $barFill.style.width = (left / TOTAL) * 100 + '%';
+      $barFill.style.width = (left / TOTAL) * 100 + '%'; $rocket.style.left = Math.max(0, Math.min(96, (left / TOTAL) * 100)) + '%';
       $bar.classList.toggle('low', left <= 10);
       if (left <= 0) finish();
     }
@@ -225,7 +226,7 @@
     cards.forEach(c => {
       const btn = el('button', { class: 'flip', 'aria-label': '翻牌' },
         el('div', { class: 'inner' },
-          el('div', { class: 'face front' }, '❓'),
+          el('div', { class: 'face front', html: window.svg3dImg ? window.svg3dImg('card-back', 'card-back-img') : '❓' }),
           el('div', { class: 'face back' + (c.kind === 'ans' ? ' ans' : '') }, c.label)));
       btn.addEventListener('click', () => flip(btn, c));
       $board.appendChild(btn);
@@ -341,7 +342,7 @@
 
       const $leftCol = el('div', { class: 'connect-col' });
       const $rightCol = el('div', { class: 'connect-col' });
-      const $arena = el('div', { class: 'connect-arena' }, svg, $leftCol, $rightCol);
+      const $arena = el('div', { class: 'connect-arena', html: window.svg3dImg ? window.svg3dImg('connect-orb', 'connect-orb-img') : '' }, svg, $leftCol, $rightCol);
       $stageWrap.appendChild($arena);
 
       const leftBtns = new Map();
@@ -371,6 +372,14 @@
         svg.setAttribute('viewBox', `0 0 ${ar.width} ${ar.height}`);
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         matchedPairs.forEach(({ leftBtn, rightBtn, color }) => {
+          const glow = document.createElementNS(svgNS, 'path');
+          glow.setAttribute('d', curveD(anchorPoint(leftBtn, 'L'), anchorPoint(rightBtn, 'R')));
+          glow.setAttribute('stroke', color);
+          glow.setAttribute('stroke-width', '18');
+          glow.setAttribute('stroke-linecap', 'round');
+          glow.setAttribute('fill', 'none');
+          glow.setAttribute('opacity', '0.35');
+          svg.appendChild(glow);
           const p = document.createElementNS(svgNS, 'path');
           p.setAttribute('d', curveD(anchorPoint(leftBtn, 'L'), anchorPoint(rightBtn, 'R')));
           p.setAttribute('stroke', color);
@@ -6042,7 +6051,8 @@
       }
 
       const $card = el('div', { class: 'question-card colmath-card' },
-        el('div', { class: 'prompt colmath-prompt' }, '🧮 ' + q.prompt),
+        el('div', { class: 'column-banner', html: window.svg3dImg ? window.svg3dImg('column-bg', 'column-bg-img') : '' }),
+        el('div', { class: 'prompt colmath-prompt', html: (window.svg3dImg ? window.svg3dImg('column-glove', 'column-glove-img') : '🥊') + '<span>' + q.prompt + '</span>' }),
         $stepLabel,
         el('div', { class: 'colmath-main' },
           el('div', { class: 'colmath-board-wrap' }, $board),

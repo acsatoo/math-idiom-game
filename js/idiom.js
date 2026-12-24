@@ -499,7 +499,9 @@
     const $gridWrap = el('div', {
       class: `ws-grid-wrap size-${SIZE}` + (dragMode ? ' drag-mode' : '')
     }, $svg, $grid);
-    const $scroll = el('div', { class: 'ws-scroll' }, $gridWrap);
+    const $scroll = el('div', { class: 'ws-scroll' },
+      el('div', { class: 'search-banner', html: window.svg3dImg ? window.svg3dImg('search-bg', 'search-bg-img') + window.svg3dImg('search-magnifier', 'search-mag-img') + window.svg3dImg('search-treasure', 'search-treasure-img') : '' }),
+      $gridWrap);
 
     function drawCapsule(layer, r0, c0, r1, c1, color, isPreview) {
       const x1 = c0 * 100 + 50, y1 = r0 * 100 + 50;

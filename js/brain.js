@@ -2163,6 +2163,7 @@
     const $score = el('div', { class: 'chip' });
     const $fb = el('div');
     const $board = el('div', { class: `sudoku-board size-${n}` });
+    const $sudokuBanner = el('div', { class: 'sudoku-banner', html: window.svg3dImg ? window.svg3dImg('sudoku-bg', 'sudoku-bg-img') + window.svg3dImg('sudoku-wood', 'sudoku-wood-img') : '' });
     $board.style.setProperty('--n', n);
     const cellEls = [];
     const keyEls = {};
@@ -2315,6 +2316,7 @@
     const $card = el('div', { class: 'question-card sudoku-card' },
       el('div', { class: 'prompt' }, `🔢 ${n}×${n} 數獨：點空格，再選${level === 'k' ? '圖案' : '數字'}填進去！`),
       el('div', { class: 'sudoku-rule' }, ruleText),
+      $sudokuBanner,
       $board,
       $keypad
     );
