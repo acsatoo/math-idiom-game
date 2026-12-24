@@ -1790,24 +1790,39 @@
     }));
   });
 
-  // 3D 素材（svg3d-data）：選項 emoji 有對照換圖、無對照保留 emoji；
-  // 標題 📖 用 reading-book、role 🕵️ 吉祥物用 reading-detective。
-  const READING_3D = {
-    '🍎': 'reading-apple',
-    '🍌': 'reading-banana',
-    '🍓': 'reading-strawberry',
-    '🥕': 'reading-carrot',
-    '🦋': 'reading-butterfly',
-    '📖': 'reading-book'
+  // 3D 素材（v247 長尾全換）：選項圖依選項文字對照（同 emoji 不同意思可分圖），
+  // spec='en:<en-pics slug>' 重用英文圖庫／'svg:<svg3d key>'（含 lt-* 新圖），
+  // pic3dHtml chunk lazy 載入、未載入保底原 emoji；標題 📖 與偵探吉祥物同理。
+  const READING_PIC = {
+    '小狗': 'en:dog', '小貓': 'en:cat', '小兔': 'en:rabbit', '豆漿': 'svg:lt-soy-milk', '果汁': 'en:juice', '熱茶': 'en:tea',
+    '雨傘': 'en:umbrella', '帽子': 'en:cap', '氣球': 'en:balloon', '番茄': 'en:tomato', '小黃瓜': 'en:cucumber',
+    '茄子': 'en:eggplant', '洗手': 'svg:doctor-soap', '刷牙': 'svg:doctor-toothbrush', '穿鞋': 'en:sneakers',
+    '貝殼': 'en:seashell', '石頭': 'en:rock', '螃蟹': 'en:crab', '糖葫蘆': 'svg:lt-tanghulu', '冰淇淋': 'en:ice-cream',
+    '甜甜圈': 'en:donut', '龍': 'en:dragon', '蝴蝶': 'svg:reading-butterfly', '小鳥': 'svg:phonics-bird',
+    '長頸鹿': 'en:giraffe', '猴子': 'en:monkey', '大象': 'en:elephant', '澆水': 'en:watering-can', '剪葉子': 'en:scissors',
+    '唱歌': 'en:sing', '公車': 'en:bus', '腳踏車': 'en:bicycle', '火車': 'en:train', '牛奶': 'en:milk', '麵包': 'en:bread',
+    '蘋果': 'svg:reading-apple', '青蛙': 'en:frog', '小魚': 'en:fish', '鴨子': 'en:duck', '草莓': 'svg:reading-strawberry',
+    '巧克力': 'en:chocolate', '檸檬': 'en:lemon', '雞蛋': 'en:egg', '紅蘿蔔': 'svg:reading-carrot', '風箏': 'en:kite',
+    '泡泡': 'en:bubble', '看書': 'svg:reading-book', '畫畫': 'en:palette', '西瓜': 'en:watermelon',
+    '香蕉': 'svg:reading-banana', '救火': 'en:fire-truck', '游泳': 'en:swim', '釣魚': 'en:fishing-rod', '信箱': 'en:mailbox',
+    '書包': 'en:backpack', '籃子': 'en:basket', '地瓜': 'en:sweet-potato', '玉米': 'en:corn', '馬鈴薯': 'en:potato',
+    '蜜蜂': 'en:bee', '瓢蟲': 'en:ladybug', '山洞': 'en:cave', '大橋': 'en:bridge', '車站': 'svg:lt-train-station',
+    '紙飛機': 'svg:lt-paper-plane', '花': 'en:flower', '小船': 'en:boat', '太陽眼鏡': 'en:sunglasses', '圍巾': 'en:scarf',
+    '蟲': 'en:caterpillar', '白飯': 'en:rice', '海綿': 'en:sponge', '毛巾': 'en:towel', '掃把': 'en:broom', '竹子': 'en:bamboo',
+    '跳繩': 'en:jump-rope', '踢足球': 'en:soccer', '打籃球': 'en:basketball', '南瓜': 'en:pumpkin', '彩虹': 'en:rainbow',
+    '月亮': 'svg:dialog-moon', '星星': 'en:star', '外婆': 'svg:dialog-grandma', '爺爺': 'en:grandpa',
+    '老師': 'svg:dialog-teacher', '溫泉': 'en:hot-spring', '游泳池': 'en:swimming-pool', '海水': 'en:wave'
   };
-  function reading3d(key, size, wrapStyle) {
+  function readingPic(spec, size, emoji, wrapStyle) {
     return el('span', {
       class: 'reading-3d',
       'aria-hidden': 'true',
       style: wrapStyle || null,
-      html: window.svg3dImg(key, 'reading-3d-img').replace('<img ',
-        `<img style="width:${size};height:${size};object-fit:contain;vertical-align:middle" `)
+      html: window.pic3dHtml ? window.pic3dHtml(spec, size, emoji) : (emoji || '')
     });
+  }
+  function reading3d(key, size, wrapStyle, emoji) {
+    return readingPic('svg:' + key, size, emoji, wrapStyle);
   }
 
   function startReadingDetective() {
@@ -1890,10 +1905,10 @@
         App.speakBtn(() => storyText + question.q),
         // 吉祥物：偵探 3D 圖放題卡 role 框左側，說明文字在右（注音照常）
         el('div', { class: 'reading-role', style: 'display:flex;align-items:center;gap:10px' },
-          reading3d('reading-detective', '3em', 'flex:0 0 auto;line-height:0'),
+          reading3d('reading-detective', '3em', 'flex:0 0 auto;line-height:0', '🕵️'),
           el('span', { style: 'min-width:0' }, zyText(roleText))),
         el('div', { class: 'reading-title' },
-          reading3d('reading-book', '1.5em', 'line-height:0;margin-right:4px'),
+          reading3d('reading-book', '1.5em', 'line-height:0;margin-right:4px', '📖'),
           zyText(`《${passage.title}》`)),
         $sentences,
         el('div', { class: 'reading-q-row' },
@@ -1928,9 +1943,8 @@
           'data-ans': opt.text
         },
           opt.emoji
-            ? (READING_3D[opt.emoji]
-              ? reading3d(READING_3D[opt.emoji], '1.8em', 'display:block;font-size:inherit;line-height:1;margin-bottom:2px')
-              : el('span', { class: 'opt-emoji' }, opt.emoji))
+            ? readingPic(READING_PIC[opt.text], '1.8em', opt.emoji,
+              'display:block;font-size:inherit;line-height:1;margin-bottom:2px;text-align:center')
             : null,
           el('span', { class: 'reading-opt-text' }, zyText(opt.text))
         );

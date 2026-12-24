@@ -16,7 +16,7 @@
     if (!n || enPicChunksLoading[n]) return;
     enPicChunksLoading[n] = true;
     const s = document.createElement('script');
-    s.src = 'js/en-pics-' + n + '.js?v=236';
+    s.src = 'js/en-pics-' + n + '.js?v=247';
     s.onload = () => {
       document.querySelectorAll('img[src*=".svg"]').forEach(img => {
         const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);
@@ -43,6 +43,13 @@
     wrap.innerHTML = window.svg3dImg(key, '');
     const im = wrap.querySelector('img');
     if (im) im.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
+    return wrap;
+  }
+  // 長尾 3D 圖節點（v247）：spec='en:<slug>'/'svg:<key>'，未載入保底 emoji
+  function pic3dNode(spec, px, fallbackEmoji) {
+    if (!window.pic3dHtml) return el('span', null, fallbackEmoji || '');
+    const wrap = el('span', { style: 'display:inline-flex;flex:none;vertical-align:middle' });
+    wrap.innerHTML = window.pic3dHtml(spec, px + 'px', fallbackEmoji);
     return wrap;
   }
   // en-pics 3D 圖節點：slug 有 chunk 才回圖（imgSrc 先給舊 SVG 保底、chunk 載入後自動換 3D），
@@ -1101,7 +1108,21 @@
     win: 'trophy'
   };
   const PS_PIC_3D = { bird: 'phonics-bird', box: 'phonics-box' };
+  // v247：原本無 en-pics slug 的 42 字補齊對照（en 重用／svg 含 lt-* 新圖），全 186 字皆有 3D 圖
+  const PS_PIC_SPEC = {
+    'ten': 'svg:lt-number-10', 'hot': 'en:flame', 'net': 'en:butterfly-net', 'web': 'en:spiderweb',
+    'kid': 'svg:dialog-boy', 'mud': 'svg:lt-mud-puddle', 'jet': 'en:supersonic-jet', 'lip': 'svg:lt-lips',
+    'man': 'svg:dialog-dad', 'six': 'svg:lt-number-6', 'wet': 'en:raindrop', 'yes': 'svg:lt-checkmark',
+    'dad': 'svg:dialog-dad', 'nap': 'en:sleep', 'gas': 'en:gas-station', 'beg': 'svg:lt-begging',
+    'men': 'svg:lt-men', 'big': 'en:elephant', 'bin': 'en:trash-can', 'pin': 'en:pushpin', 'jog': 'en:run',
+    'bun': 'svg:lt-bread-roll', 'fun': 'en:party-hat', 'shop': 'svg:lt-shop', 'wish': 'svg:lt-wish-star',
+    'rich': 'en:gold-coin', 'bench': 'en:park-bench', 'chick': 'svg:lt-chick', 'kitchen': 'svg:lt-kitchen',
+    'think': 'svg:lt-thinking-face', 'math': 'en:abacus', 'thank': 'svg:lt-praying-hands', 'wheel': 'svg:lt-wheel',
+    'sea': 'en:wave', 'team': 'svg:lt-team', 'zoo': 'en:zoo-gate', 'day': 'en:sun', 'play': 'en:playground',
+    'sister': 'svg:dialog-girl', 'three': 'svg:lt-number-3', 'dream': 'svg:lt-dream', 'clay': 'en:pottery'
+  };
   function psWordPic(item, px) {
+    if (PS_PIC_SPEC[item.w]) return pic3dNode(PS_PIC_SPEC[item.w], px, item.emoji);
     if (PS_PIC_3D[item.w]) return svg3dNode(PS_PIC_3D[item.w], px, item.emoji);
     return enPicNode(PS_PIC_SLUG[item.w] || item.w, px) || el('span', null, item.emoji);
   }
@@ -1848,7 +1869,21 @@
     '☔': 'umbrella', '☂️': 'umbrella', '🤧': 'sneeze', '😢': 'sad',
     '😄': 'happy', '🥱': 'sleepy'
   };
+  // v247：原本未覆蓋的 44 種情境／選項 emoji 補齊對照（en 重用／svg 含 lt-* 新圖）
+  const RP_EMOJI_SPEC = {
+    '😊': 'en:happy', '🚶': 'svg:lt-walking', '🙏': 'svg:lt-praying-hands', '🙅': 'svg:lt-no-gesture',
+    '👍': 'en:thumb', '🆘': 'svg:lt-sos', '🙋': 'svg:lt-raising-hand', '2️⃣': 'svg:lt-number-2',
+    '1️⃣': 'svg:lt-number-1', '3️⃣': 'svg:lt-number-3', '😋': 'svg:lt-yummy-face', '🤔': 'svg:lt-thinking-face',
+    '🔁': 'svg:lt-repeat', '🌤️': 'svg:lt-partly-cloudy', '🍔': 'en:burger', '🗺️': 'en:map', '🩺': 'en:stethoscope',
+    '📚': 'en:bookshelf', '🚌': 'en:bus', '🍞': 'en:bread', '👟': 'en:sneakers', '📞': 'en:phone', '🐼': 'en:panda',
+    '🏊': 'en:swim', '🚂': 'en:train', '🍳': 'en:pan', '🐟': 'en:goldfish', '⚽': 'en:soccer', '🧥': 'en:jacket',
+    '🧭': 'en:compass', '✈️': 'en:airplane', '🏨': 'en:hotel', '🛒': 'en:shopping-cart', '💊': 'svg:lt-pill',
+    '🚲': 'en:bicycle', '🧺': 'en:picnic-basket', '🎬': 'en:clapperboard', '📮': 'en:mailbox',
+    '🦷': 'svg:doctor-tooth', '🏕️': 'en:tent', '🎹': 'en:piano', '🚖': 'en:taxi', '🧪': 'en:test-tube',
+    '🎒': 'en:backpack'
+  };
   function rpEmojiPic(emoji, px) {
+    if (RP_EMOJI_SPEC[emoji]) return pic3dNode(RP_EMOJI_SPEC[emoji], px, emoji);
     if (RP_EMOJI_3D[emoji]) return svg3dNode(RP_EMOJI_3D[emoji], px, emoji);
     return enPicNode(RP_EMOJI_SLUG[emoji], px) || el('span', null, emoji);
   }
@@ -1935,7 +1970,7 @@
             el('div', { class: 'rp-prompt' }, zyText('選你要說的話！')))
         : el('div', { class: 'rp-head' },
             el('div', { class: 'rp-title' },
-              `${sc.emoji} ${sc.titleZh}`,
+              rpEmojiPic(sc.emoji, 34), ` ${sc.titleZh}`,
               el('span', { class: 'rp-title-en' }, ` ${sc.titleEn}`),
               el('span', { class: 'rp-progress' },
                 `情境 ${sIdx + 1}/${selected.length}・第 ${tIdx + 1}/${sc.turns.length} 句`)),

@@ -34,3 +34,4 @@
 
 
 > v244：3D化（現代手遊風素材，svg3d chunk lazy載入，未載入保底原圖/emoji）。
+> v247：情境圖 emoji 長尾全換 3D——情境／選項 87 種 emoji 全覆蓋（補齊原缺 44 種，珊珊／Vic 情境標題圖一併換圖；en-pics 重用＋lt-* 新圖，pic3dHtml lazy 載入、未載入保底 emoji）。

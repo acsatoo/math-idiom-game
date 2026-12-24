@@ -32,3 +32,4 @@
 
 
 > v244：3D化（現代手遊風素材，svg3d chunk lazy載入，未載入保底原圖/emoji）。
+> v247：部位／食物 emoji 長尾全換 3D——Ollie 選項 127 種文字、珊珊食物 65 種、營養紅綠燈光球全覆蓋（依文字／食物名對照，同 emoji 不同意思分圖；en-pics 重用＋lt-* 新圖，pic3dHtml lazy 載入、未載入保底 emoji）。

@@ -2560,30 +2560,74 @@
   function bodyZyMap() {
     return Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, BODY_ZY_EXTRA);
   }
-  // 3D 素材對照：有對照的選項／食物 emoji 換圖（🥦＝珊珊題的花椰菜），無對照保留 emoji
-  const DOCTOR_EMOJI_3D = {
-    '👁️': 'doctor-eye', '👃': 'doctor-nose', '👂': 'doctor-ear', '🧠': 'doctor-brain',
-    '✋': 'doctor-hand', '🧼': 'doctor-soap', '🦷': 'doctor-tooth', '❤️': 'doctor-heart',
-    '🪥': 'doctor-toothbrush', '👄': 'doctor-mouth', '🥦': 'doctor-broccoli'
+  // 3D 素材對照（v247 長尾全換）：Ollie 選項依文字、珊珊食物依食物名對照
+  // （同 emoji 不同意思可分圖，如 🍗 雞胸肉/炸雞/雞排、🍚 白飯/糙米飯），
+  // spec='en:<en-pics slug>' 重用英文圖庫／'svg:<svg3d key>'（含 lt-* 新圖），
+  // pic3dHtml chunk lazy 載入、未載入保底原 emoji。紅綠燈用 lt-light-* 光球。
+  const BODY_K_PIC = {
+    '眼睛': 'svg:doctor-eye', '耳朵': 'svg:doctor-ear', '鼻子': 'svg:doctor-nose', '嘴巴': 'svg:doctor-mouth',
+    '腳': 'en:foot', '手': 'svg:doctor-hand', '牙齒': 'svg:doctor-tooth', '指甲': 'svg:lt-fingernail', '舌頭': 'en:tongue',
+    '腿': 'en:leg', '手臂': 'en:arm', '頭髮': 'en:hair', '臉': 'en:head', '心臟': 'svg:doctor-heart', '骨頭': 'en:bone',
+    '腦': 'svg:doctor-brain', '手指': 'en:finger', '腳趾': 'en:toe', '肺': 'en:lung', '嘴唇': 'svg:lt-lips',
+    '眉毛': 'en:eyebrow', '血液': 'svg:lt-blood-drop', '洗手': 'svg:doctor-soap', '玩泥巴': 'svg:lt-mud-puddle',
+    '摸鞋子': 'en:sneakers', '直接吃餅乾': 'en:cookie', '摸臉': 'en:head', '刷牙': 'svg:doctor-toothbrush', '吃糖果': 'en:candy',
+    '不洗臉': 'en:sleep', '喝可樂': 'en:soda', '吃餅乾': 'en:cookie', '摀住嘴巴': 'en:cough', '對著別人咳': 'en:megaphone',
+    '對著食物咳': 'en:plate', '衛生紙': 'en:tissue-box', '用手亂揮': 'svg:dialog-wave', '對著食物': 'en:plate', '用衛生紙擦': 'en:sneeze',
+    '用袖子擦': 'en:shirt', '用手抹臉': 'en:head', '剪指甲': 'en:scissors', '咬指甲': 'svg:lt-fingernail',
+    '不管它': 'svg:lt-cover-eyes', '洗頭髮': 'en:shower', '戴帽子藏起來': 'en:cap', '抓一抓': 'svg:doctor-hand',
+    '擦汗換衣服': 'en:shirt', '穿濕衣服睡覺': 'en:sleep', '不理它': 'svg:lt-cover-eyes', '喝水休息': 'en:water', '一直跑不休息': 'en:run',
+    '穿厚外套': 'en:jacket', '白開水': 'en:water', '很多汽水': 'en:soda', '不喝水': 'en:stop-sign', '營養早餐': 'svg:lt-breakfast',
+    '只吃糖果': 'en:candy', '不吃早餐': 'en:stop-sign', '看遠的地方休息': 'en:binoculars', '一直看平板': 'en:tablet',
+    '用力揉眼睛': 'svg:doctor-eye', '燈光要夠亮': 'en:lightbulb', '在暗暗的地方看': 'svg:dialog-moon', '把書貼很近': 'en:book',
+    '找大人幫忙': 'svg:dialog-dad', '用東西亂挖': 'svg:lt-chopsticks', '用筆挖': 'en:pencil', '告訴大人看牙醫': 'svg:dialog-pharmacist',
+    '一直吃糖': 'en:candy', '自己拔牙': 'svg:doctor-tooth', '告訴大人清洗傷口': 'en:bandage', '用髒手摸': 'svg:doctor-hand',
+    '熱身動一動': 'svg:lt-stretch', '直接衝刺': 'en:run', '躺著不動': 'en:sleep', '不洗手吃東西': 'en:cookie', '穿濕衣服': 'en:shirt',
+    '早點睡覺': 'en:sleep', '玩平板到半夜': 'en:tablet', '喝咖啡': 'en:coffee', '用肥皂洗身體': 'svg:doctor-soap',
+    '只玩水不洗': 'en:bathtub', '用髒毛巾': 'en:towel', '把水果洗乾淨': 'svg:reading-apple', '直接咬沒洗的': 'svg:lt-green-apple',
+    '在地上滾一滾': 'svg:lt-apple-ground', '丟進垃圾桶': 'en:trash-can', '丟在地上': 'svg:lt-litter', '藏在口袋': 'en:pants',
+    '脖子': 'en:neck', '手腕': 'en:watch', '腳踝': 'en:foot', '肩膀': 'en:shoulder', '膝蓋': 'en:knee', '手肘': 'en:elbow',
+    '額頭': 'en:head', '臉頰': 'en:cheek', '下巴': 'en:chin', '屁股': 'en:sit', '背': 'en:back', '胸口': 'svg:lt-chest-body',
+    '肚子': 'en:belly', '胃': 'en:stomach', '口罩': 'svg:lt-face-mask', '帽子': 'en:cap', '圍巾': 'en:scarf',
+    '漱口': 'en:water', '喝汽水': 'en:soda', '剪頭髮': 'en:scissors', '用手抓一抓': 'svg:doctor-hand', '換乾襪子': 'en:socks',
+    '穿濕襪子睡覺': 'en:sleep', '綁好鞋帶': 'en:sneakers', '把鞋子脫掉': 'en:foot', '繼續跑': 'en:run', '看故事書': 'en:book',
+    '玩平板': 'en:tablet', '坐直、眼睛離書本遠一點': 'en:chair', '趴在桌上': 'en:sleep', '把臉貼在書上': 'en:book', '骨頭和身體更強壯': 'en:muscle',
+    '眼睛變小': 'svg:doctor-eye', '牙齒變長': 'svg:doctor-tooth', '吃一些青菜': 'svg:lt-leafy-greens', '只吃肉': 'en:steak',
+    '把青菜藏起來': 'svg:lt-cover-eyes'
   };
-  // 回傳可直接放進 el() 的節點：有對照回 3D 圖（inline style 定寬高），否則回原 emoji 字串
-  function doctorEmojiNode(emoji, size = '1.6em') {
-    const key = DOCTOR_EMOJI_3D[emoji];
-    if (!key || !window.svg3dImg) return emoji;
-    const html = window.svg3dImg(key, 'doctor-3d').replace('<img ',
-      `<img style="width:${size};height:${size};object-fit:contain;vertical-align:middle;display:inline-block" `);
-    return el('span', { class: 'doctor-3d-wrap', html });
+  const BODY_G12_PIC = {
+    '青江菜': 'svg:lt-bok-choy', '花椰菜': 'svg:doctor-broccoli', '紅蘿蔔': 'svg:reading-carrot', '小黃瓜': 'en:cucumber',
+    '番茄': 'en:tomato', '茄子': 'en:eggplant', '甜椒': 'en:bell-pepper', '洋蔥': 'en:onion', '香菇': 'en:mushroom',
+    '蘋果': 'svg:reading-apple', '香蕉': 'svg:reading-banana', '水梨': 'en:pear', '葡萄': 'en:grape', '柳丁': 'en:orange',
+    '西瓜': 'en:watermelon', '白開水': 'en:water', '白飯': 'en:rice', '糙米飯': 'svg:lt-brown-rice', '麵條': 'en:noodles',
+    '吐司': 'en:bread', '地瓜': 'en:sweet-potato', '馬鈴薯': 'en:potato', '雞蛋': 'en:egg', '雞胸肉': 'svg:lt-chicken-breast',
+    '魚肉': 'en:fish', '牛奶': 'en:milk', '起司': 'en:cheese', '堅果': 'en:peanut', '牛肉': 'en:steak', '蝦子': 'en:shrimp',
+    '燕麥': 'en:oatmeal', '可樂': 'en:soda', '珍珠奶茶': 'svg:lt-bubble-tea', '薯條': 'en:french-fries',
+    '炸雞': 'en:fried-chicken', '餅乾': 'en:cookie', '糖果': 'en:candy', '巧克力': 'en:chocolate', '蛋糕': 'en:cake',
+    '冰淇淋': 'en:ice-cream', '甜甜圈': 'en:donut', '泡麵': 'en:ramen', '香腸': 'en:sausage', '培根': 'en:bacon',
+    '含糖果汁': 'en:juice', '布丁': 'en:pudding', '高麗菜': 'en:cabbage', '菠菜': 'en:spinach', '空心菜': 'svg:lt-water-spinach',
+    '芭樂': 'en:guava', '鳳梨': 'en:pineapple', '芒果': 'en:mango', '海帶': 'en:seaweed', '全麥麵包': 'svg:lt-whole-wheat-bread',
+    '饅頭': 'svg:lt-steamed-bun', '玉米': 'en:corn', '無糖豆漿': 'svg:lt-soy-milk', '無糖優格': 'en:yogurt', '豬肉': 'svg:lt-pork',
+    '洋芋片': 'svg:lt-potato-chips', '雞排': 'svg:lt-chicken-cutlet', '熱狗': 'en:hot-dog', '棒棒糖': 'en:lollipop',
+    '含糖運動飲料': 'en:water-bottle', '奶油爆米花': 'en:popcorn'
+  };
+  const BODY_LIGHT_PIC = {
+    green: 'svg:lt-light-green', yellow: 'svg:lt-light-yellow', red: 'svg:lt-light-red'
+  };
+  // 回傳可直接放進 el() 的節點：3D 圖（未載入保底 emoji）
+  function doctorPicNode(spec, emoji, size = '1.6em') {
+    if (!spec || !window.pic3dHtml) return emoji;
+    return el('span', { class: 'doctor-3d-wrap', html: window.pic3dHtml(spec, size, emoji) });
   }
   function doctorMascotNode() {
-    if (!window.svg3dImg) return el('span', { 'aria-hidden': 'true' }, '🩺');
-    const html = window.svg3dImg('doctor-mascot', 'doctor-mascot-3d').replace('<img ',
-      '<img style="width:3.6em;height:3.6em;object-fit:contain;display:block" ');
-    return el('span', { class: 'doctor-mascot-wrap', style: 'flex:0 0 auto', 'aria-hidden': 'true', html });
+    if (!window.pic3dHtml) return el('span', { 'aria-hidden': 'true' }, '🩺');
+    return el('span', {
+      class: 'doctor-mascot-wrap', style: 'flex:0 0 auto', 'aria-hidden': 'true',
+      html: window.pic3dHtml('svg:doctor-mascot', '3.6em', '🩺')
+    });
   }
 
   function startBodyDoctor() {
-    if (window.svg3dImage) ['doctor-mascot', ...Object.values(DOCTOR_EMOJI_3D)]
-      .forEach(k => window.svg3dImage(k));
+    if (window.pic3dPreload) window.pic3dPreload(['svg:doctor-mascot']);
     const level = App.state.level;
     const isK = level === 'k';
     const battle = App.createBattle({ capBossHp: 8 });
@@ -2675,7 +2719,7 @@
             'data-lens-wrong': light.key !== q.light ? '1' : '0',
             'data-light': light.key
           },
-            el('span', { class: 'opt-emoji' }, light.emoji),
+            el('span', { class: 'opt-emoji' }, doctorPicNode(BODY_LIGHT_PIC[light.key], light.emoji, '1.1em')),
             el('span', { class: 'body-opt-text' }, `${light.name}・${light.sub}`)
           );
           btn.addEventListener('click', () => {
@@ -2691,7 +2735,7 @@
             'data-lens-wrong': opt.text !== q.ans ? '1' : '0',
             'data-ans': opt.text
           },
-            el('span', { class: 'opt-emoji' }, doctorEmojiNode(opt.emoji)),
+            el('span', { class: 'opt-emoji' }, doctorPicNode(BODY_K_PIC[opt.text], opt.emoji)),
             el('span', { class: 'body-opt-text' }, zyText(opt.text))
           );
           btn.addEventListener('click', () => {
@@ -2728,7 +2772,7 @@
           doctorMascotNode(),
           el('span', null, isK ? zyText(roleText()) : roleText())),
         level === 'g12' ? el('div', { class: 'body-food' },
-          el('span', { class: 'body-food-emoji' }, doctorEmojiNode(q.emoji, '1.2em')),
+          el('span', { class: 'body-food-emoji' }, doctorPicNode(BODY_G12_PIC[q.food], q.emoji, '1.2em')),
           el('span', { class: 'body-food-name' }, q.food)
         ) : null,
         el('div', { class: 'prompt body-prompt' + (isK ? ' is-k' : '') }, isK ? zyText(`🦷 ${q.prompt}`) : `🦷 ${q.prompt}`)
