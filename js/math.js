@@ -4232,7 +4232,7 @@
     const ctx = $canvas.getContext('2d');
     const $stage = el('div', { class: 'race-stage' }, $marquee, $canvas);
     // v242 賽車系列 3D 化：預載 3D 素材（lazy chunk，未載入時舊 canvas 保底）
-    if (window.svg3dImage) ['race-bg','race-car-red','race-car-pink','race-car-blue','race-cone','race-tires','race-flag','race-trophy','race-nitro','race-pine','race-palm','race-arch','race-medal'].forEach(k => window.svg3dImage(k));
+    if (window.svg3dImage) ['race-bg','race-car-red','race-car-pink','race-car-blue','race-cone','race-tires','race-flag','race-trophy','race-nitro','race-pine','race-palm','race-medal'].forEach(k => window.svg3dImage(k));
 
     function setLane(nextLane) {
       if (ended) return;
@@ -4477,18 +4477,6 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(String(opt && opt.text != null ? opt.text : opt), gx + gw / 2, gy + gateH * 0.46);
           }
-        }
-      }
-
-      // 4b. 答案閘門上方 3D 紅白拱門
-      if (wave && window.svg3dImage) {
-        const arch = window.svg3dImage('race-arch');
-        if (arch) {
-          const m = roadMetrics(wave.z);
-          const aw = m.w * 1.12, ah = aw * arch.naturalHeight / arch.naturalWidth;
-          ctx.save(); ctx.globalAlpha = Math.min(1, 0.25 + wave.z);
-          ctx.drawImage(arch, CW / 2 - aw / 2, m.y - Math.max(24, 22 + m.persp * 64) - ah * 0.72, aw, ah);
-          ctx.restore();
         }
       }
 
