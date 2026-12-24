@@ -505,7 +505,7 @@
       const options = shuffle(item.opts.slice());
       const parts = item.s.split('____');
       const $blank = el('span', { class: 'sentence-blank' }, '______');
-      const $sentence = el('div', { class: 'sentence-q' },
+      const $sentence = el('div', { class: 'sentence-q cloud-q' },
         parts[0], $blank, parts.slice(1).join('____'));
 
       const speakBtn = window.speechSynthesis ? el('button', {
@@ -513,13 +513,14 @@
         onclick: (e) => { e.stopPropagation(); App.speakEn(item.s.replace('____', 'blank')); }
       }, '🔊') : null;
 
-      $body.appendChild(el('div', { class: 'question-card' },
+      $body.appendChild(el('div', { class: 'text3d-banner en-cloud-banner', html: window.svg3dImg ? window.svg3dImg('en-cloud', 'en-cloud-img') + window.svg3dImg('en-cloud-groove', 'en-cloud-groove-img') : '' }));
+      $body.appendChild(el('div', { class: 'question-card en-blank-card' },
         speakBtn,
         el('div', { class: 'prompt' }, 'Choose the right word to complete the sentence!'),
         $sentence
       ));
 
-      const $opts = el('div', { class: 'options' });
+      const $opts = el('div', { class: 'options en-cloud-opts' });
       options.forEach(w => {
         const btn = el('button', { class: 'opt en-word', 'data-lens-wrong': w !== item.w ? '1' : '0' }, w);
         btn.addEventListener('click', () => {

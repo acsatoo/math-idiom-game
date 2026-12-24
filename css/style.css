@@ -6303,3 +6303,57 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion: reduce){.timed-rocket{transition:none}}
 .connect-arena{position:relative}
 .connect-orb-img{position:absolute;left:50%;top:50%;width:150px;transform:translate(-50%,-50%);opacity:.5;pointer-events:none;filter:drop-shadow(0 0 18px rgba(80,220,255,.8))}
+
+/* v246 最後7款文字題3D化：應用題/猜成語/成語填空/句子填成語/挑錯字/Fill in the Blank/量詞 */
+.text3d-banner{position:relative;height:112px;border-radius:16px;overflow:hidden;margin-bottom:10px;box-shadow:0 10px 24px rgba(0,0,0,.45);background:linear-gradient(180deg,#2b3a6b,#141f45)}
+.text3d-bg-img{width:100%;height:100%;object-fit:cover;display:block}
+.text3d-prop-img{position:absolute;right:12px;bottom:6px;height:82px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));pointer-events:none}
+.text3d-prop-img.wide{height:64px;bottom:10px}
+.text3d-prop-img.left{right:auto;left:12px;height:62px;bottom:12px}
+.word-3d-card,.meaning-3d-card,.blank-3d-card,.context-3d-card,.en-blank-card{overflow:hidden}
+.word-stone-q{background:linear-gradient(160deg,#3d4658,#202938 60%,#161d2b);border:3px solid #c9973f;border-radius:14px;padding:16px 14px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -8px 16px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.4);color:#fff!important;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.word-opts .opt{background:linear-gradient(160deg,#46536b,#232e45)!important;border:2px solid rgba(255,255,255,.4)!important;box-shadow:0 6px 0 #0a1028,0 10px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)!important;color:#fff!important}
+.scroll-q,.book-q{background:linear-gradient(180deg,#fff6dc,#f3dfae);color:#3a2a12!important;border:3px solid #b98a45;border-radius:14px;padding:16px 18px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -8px 14px rgba(150,105,40,.35),0 8px 18px rgba(0,0,0,.4);text-shadow:none}
+.scroll-q rt,.book-q rt,.meaning-opts rt{color:#6b3410!important;text-shadow:none}
+.meaning-opts .opt{background:linear-gradient(180deg,#f0c98d,#d9a45c)!important;color:#3a2410!important;border:2px solid #8a5a2b!important;box-shadow:0 6px 0 #5d3a17,0 10px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.65)!important;text-shadow:none}
+.meaning-opts .opt.correct{background:linear-gradient(180deg,#46b978,#1e7a4c)!important;color:#eafff3!important;border-color:#14532d!important}
+.meaning-opts .opt.wrong{background:linear-gradient(180deg,#c94f5e,#8f2b3a)!important;color:#ffecec!important;border-color:#7f1d2d!important}
+.meaning-opts .opt.correct rt,.meaning-opts .opt.wrong rt{color:#fff3c4!important}
+.context-3d-card .sentence-blank{background:rgba(120,72,20,.16)!important;color:#8a4b08!important;border:3px dashed #a16207!important;box-shadow:inset 0 3px 8px rgba(90,55,20,.45)}
+.context-3d-card .sentence-blank.filled{background:rgba(46,140,96,.2)!important;color:#14532d!important;border:3px solid #1e7a4c!important}
+.blank-banner{background:linear-gradient(120deg,#173d2a,#0f2c3d 65%,#1b2a5e);display:flex;align-items:flex-end;justify-content:center;gap:18px}
+.blank-owl-img{height:104px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.blank-stone-img{height:78px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.blank-3d-card .idiom-line .ch{background:linear-gradient(150deg,#5b6b7d,#33404f 55%,#232e3a)!important;color:#fff!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.45),0 8px 16px rgba(0,0,0,.45)!important;text-shadow:0 2px 3px rgba(0,0,0,.7)}
+.blank-3d-card .idiom-line .ch.blank{background:radial-gradient(circle at 50% 45%,rgba(246,212,136,.4),rgba(60,45,10,.85) 75%)!important;color:#ffd166!important;border:3px dashed #ffd166!important;box-shadow:inset 0 6px 14px rgba(0,0,0,.75),0 0 18px rgba(255,209,102,.65)!important}
+.blank-3d-card .idiom-line .ch.filled{background:linear-gradient(160deg,#46b978,#1e7a4c)!important;color:#eafff3!important;border-color:#7be8ae!important}
+.blank-opts .opt{background:linear-gradient(160deg,#46536b,#232e45)!important;border:2px solid rgba(255,255,255,.4)!important;box-shadow:0 6px 0 #0a1028,0 10px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)!important;color:#fff!important}
+.typo-head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.typo-mascot-img{height:84px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.typo-head .typo-badge{margin-bottom:0}
+.typo-3d-card .typo-sentence{background:linear-gradient(180deg,rgba(30,42,98,.94),rgba(15,22,54,.96))!important;border:2px solid rgba(255,255,255,.25)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 10px 22px rgba(0,0,0,.4)!important}
+.typo-3d-card .typo-char{background:linear-gradient(180deg,#fff6dc,#ecd3a0)!important;color:#3a2a12!important;border:2px solid #b98a45!important;box-shadow:0 5px 0 #7a551f,inset 0 2px 0 #fff!important;text-shadow:none}
+.typo-3d-card .typo-char:hover:not(:disabled){background:linear-gradient(180deg,#fffbe9,#f7e3b5)!important;color:#3a2a12!important}
+.typo-3d-card .typo-char.wrong-tap{background:linear-gradient(180deg,#c94f5e,#8f2b3a)!important;color:#ffecec!important;border-color:#7f1d2d!important}
+.typo-3d-card .typo-char.bad-found{background:linear-gradient(180deg,#e06575,#a52f42)!important;color:#fff!important;border-color:#7f1d2d!important}
+.typo-3d-card .typo-punct{color:#dbe7ff}
+.en-cloud-banner{background:linear-gradient(180deg,#7dd3fc,#38bdf8 55%,#2563eb);display:flex;align-items:center;justify-content:center;gap:16px}
+.en-cloud-img{height:88px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.en-cloud-groove-img{height:78px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.cloud-q{background:linear-gradient(180deg,#ffffff,#d9f2ff);color:#12365e!important;border:3px solid #7dd3fc;border-radius:20px;padding:16px 18px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -8px 14px rgba(56,150,220,.3),0 8px 18px rgba(0,0,0,.35);text-shadow:none}
+.en-blank-card .sentence-blank{background:rgba(125,211,252,.28)!important;color:#075985!important;border:3px dashed #0284c7!important;box-shadow:inset 0 3px 8px rgba(2,90,140,.4)}
+.en-blank-card .sentence-blank.filled{background:rgba(46,140,96,.2)!important;color:#14532d!important;border:3px solid #1e7a4c!important}
+.en-cloud-opts .opt{background:linear-gradient(180deg,#ffffff,#cdefff)!important;color:#12365e!important;border:2px solid #7dd3fc!important;box-shadow:0 6px 0 #2563eb,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 #fff!important;text-shadow:none}
+.en-cloud-opts .opt.correct{background:linear-gradient(180deg,#46b978,#1e7a4c)!important;color:#eafff3!important;border-color:#14532d!important}
+.en-cloud-opts .opt.wrong{background:linear-gradient(180deg,#c94f5e,#8f2b3a)!important;color:#ffecec!important;border-color:#7f1d2d!important}
+.measure-3d-card{background:linear-gradient(180deg,rgba(30,42,98,.94),rgba(15,22,54,.96))!important;border:1px solid var(--ad-line)!important;box-shadow:var(--ad-shadow),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.measure-3d-card .mw-badge{background:linear-gradient(180deg,#f0c98d,#d9a45c);color:#3a2410;border-color:#8a5a2b}
+.measure-3d-card .mw-slot{background:radial-gradient(circle at 50% 45%,rgba(246,212,136,.4),rgba(60,45,10,.85) 78%)!important;color:#ffd166!important;border:3px dashed #ffd166!important;box-shadow:inset 0 5px 12px rgba(0,0,0,.7),0 0 14px rgba(255,209,102,.55)!important}
+.measure-3d-card .mw-slot.filled{background:linear-gradient(160deg,#46b978,#1e7a4c)!important;color:#eafff3!important;border:3px solid #7be8ae!important}
+.mw-opt-btn{background:linear-gradient(180deg,#f0c98d,#d9a45c)!important;color:#3a2410!important;border:2px solid #8a5a2b!important;box-shadow:0 6px 0 #5d3a17,0 10px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.65)!important}
+.mw-opt-btn rt{color:#6b3410!important;text-shadow:none}
+.mw-opt-btn:hover:not(:disabled){background:linear-gradient(180deg,#f7d9a4,#e2b06a)!important;color:#3a2410!important}
+.mw-opt-btn.right{background:linear-gradient(180deg,#46b978,#1e7a4c)!important;color:#eafff3!important;border-color:#14532d!important}
+.mw-opt-btn.wrong{background:linear-gradient(180deg,#c94f5e,#8f2b3a)!important;color:#ffecec!important;border-color:#7f1d2d!important}
+.mw-opt-btn.right rt,.mw-opt-btn.wrong rt{color:#fff3c4!important}
+@media (max-width:520px){.text3d-banner{height:96px}.text3d-prop-img{height:68px}.blank-owl-img{height:90px}.en-cloud-img{height:72px}.en-cloud-groove-img{height:62px}.typo-mascot-img{height:68px}}

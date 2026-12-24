@@ -1260,13 +1260,14 @@
       current = makeWordProblem(level);
       const opts = makeOptions(current.answer, level);
 
-      $body.appendChild(el('div', { class: 'question-card' },
+      $body.appendChild(el('div', { class: 'text3d-banner', html: window.svg3dImg ? window.svg3dImg('word-bg', 'text3d-bg-img') + window.svg3dImg('word-tablet', 'text3d-prop-img right') : '' }));
+      $body.appendChild(el('div', { class: 'question-card word-3d-card' },
         App.speakBtn(() => current.q),
         el('div', { class: 'prompt' }, '仔細讀題目，選出正確答案！'),
-        el('div', { class: 'word-problem-q' }, current.q)
+        el('div', { class: 'word-problem-q word-stone-q' }, current.q)
       ));
 
-      const $opts = el('div', { class: 'options' });
+      const $opts = el('div', { class: 'options word-opts' });
       opts.forEach(v => {
         const btn = el('button', { class: 'opt', 'data-lens-wrong': v !== current.answer ? '1' : '0' }, `${v} ${current.unit}`);
         btn.addEventListener('click', () => {

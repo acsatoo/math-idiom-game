@@ -229,14 +229,15 @@
             ? el('div', { class: 'ch blank' }, '？')
             : el('div', { class: 'ch' }, rubyChar(ch, item.z[i])));
 
-        const card = el('div', { class: 'question-card' },
+        $body.appendChild(el('div', { class: 'text3d-banner blank-banner', html: window.svg3dImg ? window.svg3dImg('blank-owl', 'blank-owl-img') + window.svg3dImg('blank-stone', 'blank-stone-img') : '' }));
+        const card = el('div', { class: 'question-card blank-3d-card' },
           App.speakBtn(() => (level === 'k' ? item.w : '提示：' + item.m)),
           el('div', { class: 'prompt' }, level === 'k' ? '聽一聽 🔊，缺了哪一個字？' : '缺了哪一個字？'),
           el('div', { class: 'idiom-line' }, boxes),
           level === 'g3' ? el('div', { class: 'prompt', style: 'margin-top:14px' }, '💡 ' + item.m) : null);
         $body.appendChild(card);
 
-        const $opts = el('div', { class: 'options' });
+        const $opts = el('div', { class: 'options blank-opts' });
         options.forEach(o => {
           const btn = el('button', { class: 'opt', 'data-lens-wrong': o.ch !== chars[b] ? '1' : '0' },
             o.emo ? el('span', { class: 'opt-emoji' }, o.emo) : null,
@@ -280,15 +281,16 @@
 
         const promptText = askIdiom ? '這個解釋是哪一個成語？' : '這個成語是什麼意思？';
         const mainNode = askIdiom
-          ? el('div', { class: 'meaning-q' }, item.m)
-          : el('div', { class: 'idiom-big' }, rubyWord(item.w, item.z));
+          ? el('div', { class: 'meaning-q scroll-q' }, item.m)
+          : el('div', { class: 'idiom-big scroll-q' }, rubyWord(item.w, item.z));
 
-        $body.appendChild(el('div', { class: 'question-card' },
+        $body.appendChild(el('div', { class: 'text3d-banner', html: window.svg3dImg ? window.svg3dImg('meaning-bg', 'text3d-bg-img') + window.svg3dImg('meaning-plaque', 'text3d-prop-img left') + window.svg3dImg('meaning-scroll', 'text3d-prop-img right wide') : '' }));
+        $body.appendChild(el('div', { class: 'question-card meaning-3d-card' },
           App.speakBtn(() => (askIdiom ? item.m : item.w)),
           el('div', { class: 'prompt' }, promptText),
           mainNode));
 
-        const $opts = el('div', { class: askIdiom ? 'options' : 'options meaning-grid' });
+        const $opts = el('div', { class: askIdiom ? 'options meaning-opts' : 'options meaning-grid meaning-opts' });
         options.forEach(o => {
           const btn = askIdiom
             ? el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z))
@@ -331,15 +333,16 @@
 
         const parts = item.s.split('____');
         const $blank = el('span', { class: 'sentence-blank' }, '＿＿＿＿');
-        const $sentence = el('div', { class: 'sentence-q' },
+        const $sentence = el('div', { class: 'sentence-q book-q' },
           parts[0], $blank, parts.slice(1).join('____'));
 
-        $body.appendChild(el('div', { class: 'question-card' },
+        $body.appendChild(el('div', { class: 'text3d-banner', html: window.svg3dImg ? window.svg3dImg('context-bg', 'text3d-bg-img') : '' }));
+        $body.appendChild(el('div', { class: 'question-card context-3d-card' },
           App.speakBtn(() => item.s.replace('____', '，什麼，')),
           el('div', { class: 'prompt' }, '空格處應該填哪一個成語？'),
           $sentence));
 
-        const $opts = el('div', { class: 'options' });
+        const $opts = el('div', { class: 'options meaning-opts' });
         options.forEach(o => {
           const btn = el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
           btn.addEventListener('click', () => {
@@ -1333,8 +1336,9 @@
       const $sentence = el('div', { class: 'typo-sentence' });
       const $fb = el('div');
 
-      const $card = el('div', { class: 'card typo-card' },
-        el('div', { class: 'typo-badge' }, '🧐 點出句子裡「用錯的字」'),
+      const $card = el('div', { class: 'card typo-card typo-3d-card' },
+        el('div', { class: 'typo-head', html: window.svg3dImg ? window.svg3dImg('typo-mascot', 'typo-mascot-img') : '' },
+          el('div', { class: 'typo-badge' }, '🧐 點出句子裡「用錯的字」')),
         $sentence,
         el('div', { class: 'typo-hint' }, '找到錯字後，旁邊會顯示正確的字喔！')
       );

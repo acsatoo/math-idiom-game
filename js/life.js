@@ -1207,7 +1207,8 @@
         renderTextWithZy(post)
       );
 
-      const $card = el('div', { class: 'mw-card' },
+      const $banner = el('div', { class: 'text3d-banner', html: window.svg3dImg ? window.svg3dImg('measure-bg', 'text3d-bg-img') + window.svg3dImg('measure-basket', 'text3d-prop-img right') : '' });
+      const $card = el('div', { class: 'mw-card measure-3d-card' },
         el('div', { class: 'mw-badge' }, isK ? '📏 請選出正確的量詞（6 選 1）' : '📏 判斷正確的數量用詞（6 選 1）'),
         el('div', { class: 'mw-q-row' },
           $sent,
@@ -1274,7 +1275,7 @@
         $opts.appendChild(isK ? App.withOptSpeak(btn, mw) : btn);
       });
 
-      $body.append($card, $opts, $fb);
+      $body.append($banner, $card, $opts, $fb);
       if (isK && App.speak) App.speak(speakQuestion);
     }
 
