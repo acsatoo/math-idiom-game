@@ -9,6 +9,7 @@
   const $dexBtn = document.getElementById('btn-dex');
   const $hubBtn = document.getElementById('btn-hub');
   const $version = document.getElementById('top-version');
+  const $topbar = document.querySelector('.topbar');
 
   const LEVELS = {
     k:   { name: "Ollie", player: 'Ollie', emoji: '🧒' },
@@ -533,15 +534,28 @@
 
   const DRAGON_SVG = window.svg3dImg('dragon','dragon-3d');
 
-  /* ---------- 隨機抽怪獸（30 種 × 5 等級） ---------- */
+  /* ---------- 隨機抽怪獸（100 種 × 5 等級，依玩家年齡封頂） ----------
+     Ollie（大班）只抽 LV.1–2、珊珊（小一二）LV.1–3、Vic（小三）全階；
+     54088 測試模式全階。無盡模式換怪也走這裡，封頂自動生效。 */
+  const MONSTER_TIER_CAP = { k: 2, g12: 3, g3: 5 };
+  function monsterTierCap() {
+    return state.testMode ? 5 : (MONSTER_TIER_CAP[state.level] || 5);
+  }
   function pickMonster(excludeId) {
     const list = window.MONSTERS || [{ id: 'fire-dragon', zh: '噴火巨龍', en: 'Fire Dragon', tier: 4 }];
     const tiers = window.MONSTER_TIERS || { 4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐', zh: '傳說', en: 'Legend', color: '#f5821f' } };
-    const pool = list.length > 1 && excludeId ? list.filter(x => x.id !== excludeId) : list;
+    const cap = monsterTierCap();
+    let pool = list.filter(x => (Number(x.tier) || 1) <= cap);
+    if (!pool.length) pool = list; // 資料異常保底（下方 tier 再 clamp，徽章/血量不超封頂）
+    if (pool.length > 1 && excludeId) {
+      const rest = pool.filter(x => x.id !== excludeId);
+      if (rest.length) pool = rest;
+    }
     const base = pool[rand(0, pool.length - 1)];
-    const t = tiers[base.tier] || tiers[1];
+    const tier = Math.min(Number(base.tier) || 1, cap);
+    const t = tiers[tier] || tiers[1];
     return {
-      id: base.id, zh: base.zh, en: base.en, tier: base.tier,
+      id: base.id, zh: base.zh, en: base.en, tier,
       hp: t.hp, atk: t.atk, heroHp: t.heroHp,
       stars: t.stars, tierZh: t.zh, tierEn: t.en, color: t.color
     };
@@ -563,8 +577,8 @@
     let slain = 0;
     let combo = 0;
 
-    const $heroHpTxt = el('span', null, `${heroHp} / ${hMax}`);
-    const $bossHpTxt = el('span', null, `${bossHp} / ${bMax}`);
+    const $heroHpTxt = el('span', { class: 'hp-num' }, `${heroHp} / ${hMax}`);
+    const $bossHpTxt = el('span', { class: 'hp-num' }, `${bossHp} / ${bMax}`);
     const $heroTrail = el('div', { class: 'hp-trail' });
     const $bossTrail = el('div', { class: 'hp-trail' });
     const $heroFill = el('div', { class: 'hp-fill hero' });
@@ -855,7 +869,7 @@
       $bossInfo.innerHTML = '';
       $bossInfo.appendChild(el('span', { class: 'boss-title' },
         el('span', { class: 'tier-badge', style: `background:${m.color}` }, `LV.${m.tier}`),
-        ' ', isEn ? m.en : m.zh,
+        el('span', { class: 'boss-name' }, isEn ? m.en : m.zh),
         el('span', { class: 'atk-tag' }, isEn ? `ATK ${bAtk}` : `攻${bAtk}`)
       ));
       $bossInfo.appendChild($bossHpTxt);
@@ -1100,6 +1114,8 @@
     if ($shopBtn) $shopBtn.hidden = !showQuest;
     if ($dexBtn) $dexBtn.hidden = !show;
     if ($hubBtn) $hubBtn.hidden = !show;
+    // 小螢幕：有頂部導覽鈕時 CSS 把它們排到第二列，避免獎勵/音效被擠出畫面
+    if ($topbar) $topbar.classList.toggle('has-top-nav', showQuest);
     if (!window.Rewards) return;
     const player = currentPlayer();
     try {
@@ -1133,6 +1149,18 @@
         $hubBtn.title = `獎勵與兌換中心：金幣 ${st.coins}・卡片 ${ct}・證書 ${st.certs}・兌換券 ${st.vouchers.length}`;
       }
     } catch (e) { /* 頂部標籤更新失敗不影響畫面 */ }
+  }
+  /* 切畫面時關閉所有掛在 body 的 modal（任務/商店/圖鑑卡/獎勵確認/管理員等），
+     避免殘留在新畫面上。有登記 _closeModal 的走它自己的 close（連同移除
+     document keydown 監聽），其餘直接移除。畫面內嵌的 modal（如錯題回顧，
+     在 #app 裡）不在此列，由 setScreen 換內容自然清掉。 */
+  function closeAllModals() {
+    document.querySelectorAll('body > .modal-backdrop').forEach(n => {
+      if (typeof n._closeModal === 'function') {
+        try { n._closeModal(); } catch (_) { /* 關閉失敗不擋切畫面 */ }
+      }
+      if (n.isConnected) n.remove();
+    });
   }
   // 📜 今日冒險任務獨立頁面（v196：由選島頁下方區塊改為頂部 BAR 按鈕開啟）
   function openDailyQuests() {
@@ -1187,6 +1215,7 @@
       el('div', { class: 'modal-box quest-modal-box', onclick: (e) => e.stopPropagation() }, $card)
     );
     backdrop.addEventListener('click', close);
+    backdrop._closeModal = close; // 切畫面時由 closeAllModals 正確關閉（含移除 keydown）
     document.addEventListener('keydown', onKeydown);
     document.body.appendChild(backdrop);
     $closeBtn.focus();
@@ -1210,10 +1239,13 @@
         : '點套裝先試穿，喜歡再買或裝備！');
     let backdrop;
     const rarityName = { default: '預設', common: '普通', rare: '稀有', legend: '傳說' };
-    const close = () => {
+    // silent===true：切畫面時被 closeAllModals 關閉，新畫面會自己渲染，
+    // 不要再 showLevel 回選島蓋掉目標畫面（一般點擊傳入的是 event，不算 silent）
+    const close = (silent) => {
       document.removeEventListener('keydown', onKeydown);
       if (backdrop) backdrop.remove();
       if (synth) synth.cancel();
+      if (silent === true) return;
       if (dirty && currentScreen === 'level' && LEVELS[state.level]) {
         showLevel(state.level, state.currentIsland || null);
       } else updateTopNav();
@@ -1330,6 +1362,7 @@
           'aria-label': '套裝商店'
         });
         backdrop.addEventListener('click', close);
+        backdrop._closeModal = () => close(true); // 切畫面時靜默關閉
         document.addEventListener('keydown', onKeydown);
         document.body.appendChild(backdrop);
       }
@@ -1344,6 +1377,7 @@
   }
   function setScreen(nodes, { title, showHome = true, screen = 'game' } = {}) {
     currentScreen = screen;
+    closeAllModals(); // 圖鑑/任務/商店/管理員等 modal 不殘留到新畫面
     if (cleanupFn) { cleanupFn(); cleanupFn = null; }
     if (synth) synth.cancel();
     $app.innerHTML = '';
@@ -1847,8 +1881,9 @@
     $wrap.addEventListener('pointerup', endDrag);
     $wrap.addEventListener('pointercancel', endDrag);
 
+    // $counter 為 null 時不可直接 append（會被轉成文字 "null" 印在左上角）
     $wrap.append(...slides, $prev, $next,
-      el('div', { class: 'carousel-dots' }, dots), $counter, $live);
+      el('div', { class: 'carousel-dots' }, dots), ...($counter ? [$counter] : []), $live);
     render();
     return { $wrap, go, getIndex: () => cur, slides };
   }
@@ -2044,7 +2079,7 @@
       ].filter(Boolean),
       en: [
         level === 'k'
-          ? { key: 'enPicture', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '1000 Illustrated Words' }
+          ? { key: 'enPicture', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '577 Easy Illustrated Words' }
           : (level === 'g12'
             ? { key: 'enPicture7', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '750 Easy Everyday Words' }
             : { key: 'enPicture8', cls: 'c-blue', emoji: '🖼️', name: 'Look & Choose', sub: '500 Age-8 Words + Definitions' }),
@@ -2071,7 +2106,7 @@
         { key: 'phonicsSpell', cls: 'c-blue', emoji: '🔤', name: '自然發音拼讀', sub: level === 'k' ? '聽單字找第一個聲音的字母！' : (level === 'g12' ? '聽聲音依序點字母，拼出 CVC 短字！' : '雙字母音 sh/ch/ee/ea，依序拼出單字！') },
         { key: 'enRoleplay', cls: 'c-pink', emoji: '🗣️', name: '英文情境對話', sub: level === 'k' ? '在情境裡跟別人說話，聽一聽選你要說的話！' : (level === 'g12' ? '餐廳點餐・買東西・問路，選句把對話講完！' : '完整情境對話 4～6 輪，選正確回應講到底！') },
         (isTest || level === 'k')
-          ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '28 Basic + Tricky Colors Turbo Race!' }
+          ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '11 Basic + 33 Tricky Colors Turbo Race!' }
           : null,
         (isTest || level === 'g3') ? { key: 'enPicture', cls: 'c-orange', emoji: '🖼️', name: 'Look & Choose (Hard)', sub: '1000 Advanced Words (Age 10)' } : null,
         (isTest || level === 'g3') ? { key: 'enSpell', cls: 'c-green', emoji: '✍️', name: 'Complete the Word (Hard)', sub: 'Fill in 1–3 missing letters' } : null,
@@ -2731,6 +2766,7 @@
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
+    pickMonster, monsterTierCap, closeAllModals,
     levelName: () => LEVELS[state.level].name,
     levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
     start: showHome

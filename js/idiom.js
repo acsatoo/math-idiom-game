@@ -3,6 +3,71 @@
   const { el, rand, shuffle, sample, rubyWord, rubyChar } = App;
   const ROUND = 10;
 
+  /* ---------- 部首極速賽車題庫修正（題庫在 data-race-extra.js、引擎在 math.js，
+     本批只改語文檔，故在載入時就地修正 window.RADICAL_DATA；之後可整段搬回題庫檔） ----------
+     原題庫有 22 題把同一部首的變體同時放正解與陷阱（如熱：正解灬／陷阱火、
+     飯：正解食／陷阱飠、神：正解示／陷阱礻），孩子選了字裡實際出現的形反而被判錯；
+     貓、睡還把整個字放進部首門。修正原則：正解一律用字裡實際出現的形
+     （飠／礻／衤／糹／訁…，與既有的氵／扌／忄／亻／犭／灬一致），
+     陷阱不得是正解的同部首變體、不得是題目字本身。 */
+  (function fixRadicalData() {
+    const data = window.RADICAL_DATA;
+    if (!data) return;
+    // [正解（實際形）, 陷阱, 提示]
+    const FIX = {
+      '熱': ['灬', ['日', '土', '木'], '「熱」底下的四點是「灬」（火）。'],
+      '照': ['灬', ['日', '口', '月'], '「照」底下的四點是「灬」（火）。'],
+      '貓': ['犭', ['苗', '草', '牛'], '「貓」是動物，部首是「犭」（犬）。'],
+      '狗': ['犭', ['句', '口', '牛'], '「狗」是動物，部首是「犭」（犬）。'],
+      '狐': ['犭', ['瓜', '牛', '羊'], '「狐」狸的部首是「犭」（犬）。'],
+      '狼': ['犭', ['良', '虎', '羊'], '「狼」的部首是「犭」（犬）。'],
+      '紅': ['糹', ['工', '氵', '巾'], '「紅」左邊是「糹」（糸）。'],
+      '綠': ['糹', ['艹', '木', '水'], '「綠」左邊是「糹」（糸）。'],
+      '紙': ['糹', ['木', '氏', '巾'], '「紙」在教育部標準歸「糸」部，左邊寫作「糹」。'],
+      '飯': ['飠', ['米', '口', '反'], '白「飯」左邊是「飠」（食）。'],
+      '餅': ['飠', ['米', '麥', '并'], '「餅」乾左邊是「飠」（食）。'],
+      '館': ['飠', ['宀', '屋', '官'], '餐「館」左邊是「飠」（食）。'],
+      '話': ['訁', ['口', '舌', '人'], '說「話」左邊是「訁」（言）。'],
+      '說': ['訁', ['口', '兄', '人'], '「說」話左邊是「訁」（言）。'],
+      '讀': ['訁', ['口', '目', '書'], '「讀」書左邊是「訁」（言）。'],
+      '請': ['訁', ['口', '青', '人'], '「請」左邊是「訁」（言）。'],
+      '謝': ['訁', ['口', '射', '身'], '感「謝」左邊是「訁」（言）。'],
+      '悶': ['心', ['門', '口', '目'], '「悶」在心裡，部首是「心」部，不是門部！'],
+      '睡': ['目', ['垂', '毛', '人'], '「睡」覺閉上眼睛，部首是「目」部！'],
+      '禮': ['礻', ['豊', '衤', '口'], '「禮」左邊是「礻」（示），不是「衤」（衣）！'],
+      '神': ['礻', ['申', '衤', '田'], '「神」左邊是「礻」（示）。'],
+      '福': ['礻', ['畐', '衤', '口'], '「福」左邊是「礻」（示），別和「衤」（衣）搞混！'],
+      '祝': ['礻', ['兄', '衤', '口'], '「祝」左邊是「礻」（示）。'],
+      '襯': ['衤', ['親', '礻', '木'], '「襯」衫是衣服，左邊是「衤」（衣）。'],
+      '被': ['衤', ['皮', '礻', '木'], '棉「被」左邊是「衤」（衣）。'],
+      '褲': ['衤', ['庫', '礻', '車'], '「褲」左邊是「衤」（衣）。'],
+      '裙': ['衤', ['君', '礻', '口'], '「裙」左邊是「衤」（衣）。'],
+      '襪': ['衤', ['蔑', '礻', '艹'], '「襪」左邊是「衤」（衣）。'],
+      '初': ['衤', ['刀', '礻', '力'], '最「初」左邊是「衤」（衣）（裁衣服的開始）！'],
+      '辯': ['訁', ['辛', '口', '瓜'], '「辯」論要用語言，左邊是「訁」（言）！'],
+      '辮': ['糹', ['辛', '髮', '巾'], '「辮」子像絲線，左邊是「糹」（糸）！']
+    };
+    // 同部首變體組：陷阱只要與正解同組就剔除（保底，防題庫日後又混入）
+    const VARIANTS = [
+      ['氵', '水'], ['扌', '手'], ['忄', '心'], ['灬', '火'], ['艹', '艸', '草'],
+      ['訁', '言'], ['亻', '人'], ['犭', '犬'], ['糹', '糸'], ['飠', '食'],
+      ['礻', '示'], ['衤', '衣'], ['釒', '金'], ['刂', '刀'], ['疒', '病'], ['辶', '辵']
+    ];
+    const variantOf = (r) => VARIANTS.find(g => g.includes(r)) || [r];
+    ['g12', 'g3'].forEach(lv => {
+      (data[lv] || []).forEach(q => {
+        const fix = FIX[q[0]];
+        if (fix) { q[1] = fix[0]; q[2] = fix[1].slice(); q[3] = fix[2]; }
+        const same = variantOf(q[1]);
+        q[2] = [...new Set((q[2] || []).filter(t => t !== q[0] && !same.includes(t)))];
+      });
+    });
+  })();
+
+  // 6 字成語（如百聞不如一見）放進選項時縮字，避免擠爆按鈕
+  const idiomOptStyle = (item) =>
+    [...item.w].length > 4 ? 'font-size:clamp(1.05rem,4.5vw,1.5rem)' : null;
+
   function pool() {
     const k = window.IDIOMS_K || [];
     const g3 = window.IDIOMS_G3 || [];
@@ -161,7 +226,7 @@
 
         const $opts = el('div', { class: 'options' });
         options.forEach(o => {
-          const btn = el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
+          const btn = el('button', { class: 'opt idiom', style: idiomOptStyle(o), 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
             $opts.dataset.locked = '1';
@@ -208,13 +273,13 @@
           }
           options = shuffle([answer, ...distract]);
         } else {
-          // 三年級：隨機挖一個字，干擾字取自其他成語
-          b = rand(0, 3);
+          // 珊珊／Vic：隨機挖一個字（6 字成語如百聞不如一見也挖得到後兩字），干擾字取自其他成語
+          b = rand(0, chars.length - 1);
           const answer = { ch: chars[b], zy: item.z[b] };
           const seen = new Set(chars); // 避免出現同一成語裡的字
           const distract = [];
           for (const o of shuffle(all)) {
-            const j = rand(0, 3);
+            const j = rand(0, [...o.w].length - 1);
             const ch = o.w[j];
             if (seen.has(ch)) continue;
             seen.add(ch);
@@ -224,10 +289,13 @@
           options = shuffle([answer, ...distract]);
         }
 
+        // 6 字成語格子縮小排成一列，不折成兩排
+        const boxStyle = chars.length > 4
+          ? 'width:min(15vw,84px);height:min(19vw,96px);font-size:clamp(1.35rem,5.5vw,2rem)' : null;
         const boxes = chars.map((ch, i) =>
           i === b
-            ? el('div', { class: 'ch blank' }, '？')
-            : el('div', { class: 'ch' }, rubyChar(ch, item.z[i])));
+            ? el('div', { class: 'ch blank', style: boxStyle }, '？')
+            : el('div', { class: 'ch', style: boxStyle }, rubyChar(ch, item.z[i])));
 
         $body.appendChild(el('div', { class: 'text3d-banner blank-banner', html: window.svg3dImg ? window.svg3dImg('blank-owl', 'blank-owl-img') + window.svg3dImg('blank-stone', 'blank-stone-img') : '' }));
         const card = el('div', { class: 'question-card blank-3d-card' },
@@ -282,7 +350,7 @@
         const promptText = askIdiom ? '這個解釋是哪一個成語？' : '這個成語是什麼意思？';
         const mainNode = askIdiom
           ? el('div', { class: 'meaning-q scroll-q' }, item.m)
-          : el('div', { class: 'idiom-big scroll-q' }, rubyWord(item.w, item.z));
+          : el('div', { class: 'idiom-big scroll-q', style: [...item.w].length > 4 ? 'font-size:clamp(1.7rem,7.5vw,2.6rem)' : null }, rubyWord(item.w, item.z));
 
         $body.appendChild(el('div', { class: 'text3d-banner', html: window.svg3dImg ? window.svg3dImg('meaning-bg', 'text3d-bg-img') + window.svg3dImg('meaning-plaque', 'text3d-prop-img left') + window.svg3dImg('meaning-scroll', 'text3d-prop-img right wide') : '' }));
         $body.appendChild(el('div', { class: 'question-card meaning-3d-card' },
@@ -293,7 +361,7 @@
         const $opts = el('div', { class: askIdiom ? 'options meaning-opts' : 'options meaning-grid meaning-opts' });
         options.forEach(o => {
           const btn = askIdiom
-            ? el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z))
+            ? el('button', { class: 'opt idiom', style: idiomOptStyle(o), 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z))
             : el('button', { class: 'opt meaning-opt', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, o.m);
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
@@ -344,7 +412,7 @@
 
         const $opts = el('div', { class: 'options meaning-opts' });
         options.forEach(o => {
-          const btn = el('button', { class: 'opt idiom', 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
+          const btn = el('button', { class: 'opt idiom', style: idiomOptStyle(o), 'data-lens-wrong': o.w !== item.w ? '1' : '0' }, rubyWord(o.w, o.z));
           btn.addEventListener('click', () => {
             if ($opts.dataset.locked) return;
             $opts.dataset.locked = '1';
@@ -884,8 +952,10 @@
         ? (App.getSpeechRate ? App.getSpeechRate('frogG3', 0.96) : 0.96)
         : (App.getSpeechRate ? App.getSpeechRate('frogG12', 0.88) : 0.88));
     // 難度分級：Ollie 用基礎；珊珊加 50 題進階；Vic 優先使用 IDIOMS_G3 進階成語
-    const kItems = window.IDIOMS_K || [];
-    const g3Items = window.IDIOMS_G3 || [];
+    // 河面固定 4 排，只出 4 字成語（6 字的百聞不如一見不進青蛙池，免得只跳前 4 字）
+    const only4 = (arr) => (arr || []).filter(it => [...it.w].length === 4);
+    const kItems = only4(window.IDIOMS_K);
+    const g3Items = only4(window.IDIOMS_G3);
     const items = isK ? kItems : (isG3 ? g3Items.concat(kItems) : kItems.concat(g3Items.slice(0, 50)));
     const initialPool = isG3 && g3Items.length ? g3Items : items;
     let deck = App.smartShuffle('frogRiver', initialPool);
@@ -894,11 +964,22 @@
 
     const battle = App.createBattle();
     const monster = battle.monster();
-    const $progress = el('div', { class: 'chip' });
-    const $score = el('div', { class: 'chip' });
+    const $progress = el('div', { class: 'chip', style: 'padding:4px 12px;font-size:.95rem' });
+    const $score = el('div', { class: 'chip', style: 'padding:4px 12px;font-size:.95rem' });
     const $body = el('div');
 
-    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
+    // 版面同屏：第一排荷葉＋起點青蛙原本在折線下，整頁壓縮（戰場／聽題卡／河面）
+    // 讓 hud＋戰場＋聽題卡＋整條河在手機一屏內看完，不用捲動才找得到第一排。
+    battle.el.style.cssText += ';margin-bottom:8px;padding-top:6px;padding-bottom:6px';
+    const $field = battle.el.querySelector('.battle-field');
+    if ($field) {
+      $field.style.height = '56px';
+      $field.querySelectorAll('.fighter').forEach(f => { f.style.width = '52px'; f.style.height = '62px'; });
+      const $gp = $field.querySelector('.gp-svg-wrap');
+      if ($gp) { $gp.style.width = '56px'; $gp.style.height = '56px'; }
+    }
+
+    App.setScreen([el('div', { class: 'hud', style: 'margin-bottom:8px' }, $progress, $score), battle.el, $body],
       { title: `${App.levelTitle()}｜青蛙過河` });
 
     function stopSpeech() {
@@ -1044,14 +1125,16 @@
       let missedThisIdiom = false;
       let finishedRound = false;
 
-      const $listenSub = el('div', { class: 'frog-listen-sub' }, '🗣️ 準備唸題目...');
+      // 副標原本棕字（#6e4500）壓在深藍玻璃卡上看不清，改亮黃高對比
+      const $listenSub = el('div', { class: 'frog-listen-sub', style: 'color:#ffe9a8;font-size:.9rem;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6)' }, '🗣️ 準備唸題目...');
       const $listenCard = el('button', {
         class: 'frog-listen-card',
+        style: 'padding:8px 12px;margin-bottom:8px;gap:10px',
         onclick: () => speakPrompt(item.w, $listenCard, $listenSub)
       },
-        el('div', { class: 'frog-listen-ico' }, '🔊'),
+        el('div', { class: 'frog-listen-ico', style: 'font-size:1.9rem' }, '🔊'),
         el('div', { class: 'frog-listen-text' },
-          el('div', { class: 'frog-listen-title' },
+          el('div', { class: 'frog-listen-title', style: 'font-size:1.02rem' },
             isK ? '聽語音，從下往上連跳 4 排荷葉過河！'
               : (isG3 ? '無注音進階！聽 1 次語音，躲開同音陷阱跳過河！' : '無注音挑戰！聽語音，從 4×4 荷葉中跳過河！')),
           $listenSub
@@ -1062,16 +1145,16 @@
 
       const BANK_BOTTOM_SVG = window.svg3dImg('bank-bottom','frog-bank-svg bank-3d');
 
-      const $goal = el('div', { class: 'frog-goal' },
+      const $goal = el('div', { class: 'frog-goal', style: 'height:40px' },
         el('div', { html: BANK_TOP_SVG }),
-        el('span', { class: 'frog-sign' }, '🏁 終點對岸')
+        el('span', { class: 'frog-sign', style: 'margin:6px 0 0 8px;padding:2px 9px;font-size:.82rem' }, '🏁 終點對岸')
       );
-      const $bank = el('div', { class: 'frog-bank' },
+      const $bank = el('div', { class: 'frog-bank', style: 'height:40px' },
         el('div', { html: BANK_BOTTOM_SVG }),
-        el('span', { class: 'frog-sign' }, '🚩 起點岸邊')
+        el('span', { class: 'frog-sign', style: 'margin:0 0 6px 8px;padding:2px 9px;font-size:.82rem' }, '🚩 起點岸邊')
       );
-      const $frog = el('div', { class: 'frog-hero' }, el('img', { class: 'frog-hero-img', src: 'data:image/webp;base64,' + (window.FROG_IMAGE_DATA || {}).frog, alt: '青蛙' }));
-      const $board = el('div', { class: 'frog-board' });
+      const $frog = el('div', { class: 'frog-hero', style: 'width:54px;height:74px' }, el('img', { class: 'frog-hero-img', src: 'data:image/webp;base64,' + (window.FROG_IMAGE_DATA || {}).frog, alt: '青蛙' }));
+      const $board = el('div', { class: 'frog-board', style: 'gap:5px;padding:6px 8px' });
       const $fb = el('div');
 
       const $river = el('div', { class: 'frog-river' },
@@ -1113,10 +1196,16 @@
         const target = { ch: chars[step], zy: zys[step] || '' };
         const distractors = pickDistractors(target);
         const options = shuffle([target, ...distractors]);
-        const $row = el('div', { class: optsPerRow === 4 ? 'frog-row cols-4' : 'frog-row' });
+        const $row = el('div', { class: optsPerRow === 4 ? 'frog-row cols-4' : 'frog-row', style: 'padding:2px 4px;gap:6px' });
 
         options.forEach((opt, colIdx) => {
-          const pad = el('button', { class: 'lily-pad' },
+          const pad = el('button', {
+            class: 'lily-pad',
+            // 同屏壓縮：荷葉高度縮小但保留 ≥56px 點按面，字級維持大而清楚
+            style: optsPerRow === 4
+              ? 'min-height:56px;font-size:1.45rem;padding:4px 2px'
+              : 'min-height:62px;font-size:1.65rem;padding:4px 2px'
+          },
             el('span', { class: 'pad-bg pad-v' + ((step + colIdx) % 4) }, el('img', { class: 'pad-img', src: 'data:image/webp;base64,' + (window.FROG_IMAGE_DATA || {}).lily, alt: '' })),
             el('span', { class: 'pad-label' }, showZhuyin ? rubyChar(opt.ch, opt.zy) : opt.ch)
           );

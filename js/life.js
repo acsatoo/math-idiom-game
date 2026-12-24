@@ -317,6 +317,7 @@
     }
 
     function show() {
+      clearTimeout(nextTimer);
       if (ended) return;
       if (battle.isHeroDead() || battle.isBossDead()) return finish();
       locked = false;
@@ -353,7 +354,13 @@
       }
       updateHud();
 
+      // 手動按「下一題」與自動 timer 共用 goNext：先清 timer 且只准前進一次，
+      // 避免手動跳題後舊 timer 又觸發、再跳過一題
+      let advanced = false;
       const goNext = () => {
+        if (advanced) return;
+        advanced = true;
+        clearTimeout(nextTimer);
         if (battle.isHeroDead() || battle.isBossDead()) return finish();
         show();
       };
@@ -367,6 +374,7 @@
     }
 
     function finish() {
+      clearTimeout(nextTimer);
       ended = true;
       const lost = battle.isHeroDead();
       const c = lost
@@ -552,6 +560,55 @@
     [9,6,3].forEach(dy=>{ counties.forEach(c=>extrudeLayer.appendChild(svgEl('path',{d:c.d,transform:`translate(0,${dy})`,fill:REGION_SIDE[c.r]||'#334155',stroke:REGION_SIDE[c.r]||'#334155','stroke-width':1.6,'stroke-linejoin':'round',opacity:dy===9?0.55:0.85}))); });
     // 小縣市／飛地市永遠在一般縣市圖層之上：鄰縣 hover 抬高只在本層置頂，不遮住它們
     const TW_SMALL_CITIES = new Set(['基隆市','台北市','新竹市','嘉義市']);
+    // 小縣市透明放大熱區：嘉義市實際僅約 16×12、新竹市約 21×21（viewBox 單位，
+    // 地圖顯示寬約 400px 時幾乎等於 px），手指很難點中。以縣市 bbox 中心為圓心
+    // 加透明橢圓熱區（嘉義市 36×30、新竹市 40×40、基隆市 36×30、台北市 40×48），
+    // 只向外擴約 5～10 單位的邊界帶：點鄰縣主體（離小市邊界較遠處）不受影響，
+    // 只有貼著小市邊界、明顯是瞄準小市卻差一點的點擊才歸小市。
+    // 熱區彼此重疊時（台北市／基隆市之間）不看圖層順序，改以橢圓正規化距離
+    // 最近者為準，避免誤觸隔壁小市。
+    const TW_HIT_RADII = {
+      '嘉義市': { rx: 18, ry: 15 },
+      '新竹市': { rx: 20, ry: 20 },
+      '基隆市': { rx: 18, ry: 15 },
+      '台北市': { rx: 20, ry: 24 }
+    };
+    function twHitGeom(c) {
+      const r = TW_HIT_RADII[c.name];
+      if (!r) return null;
+      const nums = (c.d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        if (nums[i] < minX) minX = nums[i];
+        if (nums[i] > maxX) maxX = nums[i];
+        if (nums[i + 1] < minY) minY = nums[i + 1];
+        if (nums[i + 1] > maxY) maxY = nums[i + 1];
+      }
+      return { name: c.name, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, rx: r.rx, ry: r.ry };
+    }
+    const twHitGeoms = counties.map(twHitGeom).filter(Boolean);
+    // 依點擊座標（換算回 viewBox -14 -8 388 556）在所有熱區中挑正規化距離最近者；
+    // 點不在任何熱區內回傳 null（呼叫端 fallback 到被點到的那個熱區）
+    function twPickHit(svg, e) {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const x = -14 + (e.clientX - rect.left) / rect.width * 388;
+      const y = -8 + (e.clientY - rect.top) / rect.height * 556;
+      let best = null, bestScore = Infinity;
+      for (const g of twHitGeoms) {
+        const s = ((x - g.cx) / g.rx) ** 2 + ((y - g.cy) / g.ry) ** 2;
+        if (s <= 1 && s < bestScore) { best = g; bestScore = s; }
+      }
+      return best && best.name;
+    }
+    function twHitEllipse(g) {
+      return svgEl('ellipse', {
+        cx: g.cx, cy: g.cy, rx: g.rx, ry: g.ry,
+        class: 'tw-hit-area', 'data-name': g.name,
+        fill: '#ffffff', 'fill-opacity': '0', stroke: 'none',
+        style: 'pointer-events:all;cursor:pointer'
+      });
+    }
     const countyLayer=svgEl('g',{class:'tw-county-layer'});
     const smallCountyLayer=svgEl('g',{class:'tw-small-county-layer'});
     const layerForCounty=name=>TW_SMALL_CITIES.has(name)?smallCountyLayer:countyLayer;
@@ -593,8 +650,28 @@
     });
     const fxLayer=svgEl('g',{class:'tw-fx','pointer-events':'none'});
     countyPaths.forEach(p=>layerForCounty(p.getAttribute('data-name')).appendChild(p));
+    // 透明熱區層在小縣市之上、特效層之下：hover 抬高對應縣市、click 以最近熱區判定
+    const hitLayer=svgEl('g',{class:'tw-hit-layer'});
+    twHitGeoms.forEach(g=>{
+      const hit=twHitEllipse(g);
+      const pickPath=e=>pathByName.get(twPickHit($mapSvg,e)||g.name);
+      const liftHit=e=>{ const p=pickPath(e); if(p&&hoveredCounty!==p) liftCounty(p); };
+      const unliftHit=()=>{ if(hoveredCounty) unliftCounty(hoveredCounty); };
+      hit.addEventListener('pointerenter',liftHit);
+      hit.addEventListener('pointermove',liftHit);
+      hit.addEventListener('pointerdown',liftHit);
+      hit.addEventListener('pointerleave',unliftHit);
+      hit.addEventListener('pointerup',unliftHit);
+      hit.addEventListener('pointercancel',unliftHit);
+      hit.addEventListener('click',e=>{
+        if (locked || ended || mode !== 'tap') return;
+        const name=twPickHit($mapSvg,e)||g.name;
+        handleAnswer(name,pathByName.get(name));
+      });
+      hitLayer.appendChild(hit);
+    });
     const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556' },
-      twDefs('twG-'), extrudeLayer, countyLayer, smallCountyLayer, fxLayer);
+      twDefs('twG-'), extrudeLayer, countyLayer, smallCountyLayer, hitLayer, fxLayer);
     function twCelebrate(c){
       fxLayer.innerHTML='';
       const cx=c.cx, cy=c.cy;
@@ -634,6 +711,7 @@
     }
 
     function show() {
+      clearTimeout(nextTimer);
       if (ended) return;
       if (battle.isHeroDead() || battle.isBossDead()) return finish();
       if (idx >= deck.length) deck = deck.concat(shuffle(counties));
@@ -720,7 +798,13 @@
       }
       updateHud();
 
+      // 手動按「下一站」與自動 timer 共用 goNext：先清 timer 且只准前進一次，
+      // 避免手動跳題後舊 timer 又觸發、idx 多跳一格跳過一題
+      let advanced = false;
       const goNext = () => {
+        if (advanced) return;
+        advanced = true;
+        clearTimeout(nextTimer);
         if (battle.isHeroDead() || battle.isBossDead()) return finish();
         idx++;
         show();
@@ -781,13 +865,26 @@
           ? '🔊 點地圖上的任何縣市，就會唸出小知識喔！'
           : '👆 點地圖上的任何縣市，可以看小知識喔！');
 
-      // 圖層：一般縣市 < 小縣市／飛地市 < 導引線 < 標籤；hover 只在本層置頂
+      // 圖層：一般縣市 < 小縣市／飛地市 < 透明熱區 < 導引線 < 標籤；hover 只在本層置頂
       const refCountyLayer=document.createElementNS(svgNS,'g'); refCountyLayer.setAttribute('class','tw-ref-county-layer');
       const refSmallLayer=document.createElementNS(svgNS,'g'); refSmallLayer.setAttribute('class','tw-ref-small-county-layer');
+      const refHitLayer=document.createElementNS(svgNS,'g'); refHitLayer.setAttribute('class','tw-ref-hit-layer');
       const refGuideLayer=document.createElementNS(svgNS,'g'); refGuideLayer.setAttribute('class','tw-ref-guide-layer'); refGuideLayer.setAttribute('pointer-events','none');
       const refLabelLayer=document.createElementNS(svgNS,'g'); refLabelLayer.setAttribute('class','tw-ref-label-layer'); refLabelLayer.setAttribute('pointer-events','none');
-      svg.append(refCountyLayer,refSmallLayer,refGuideLayer,refLabelLayer);
+      svg.append(refCountyLayer,refSmallLayer,refHitLayer,refGuideLayer,refLabelLayer);
       const refLayerFor=name=>TW_SMALL_CITIES.has(name)?refSmallLayer:refCountyLayer;
+      const refPathByName=new Map();
+      let refHovered=null;
+      const liftRefPath=p=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); refLayerFor(p.getAttribute('data-name')).appendChild(p); refHovered=p; };
+      const unliftRefPath=p=>{ p.classList.remove('tw-lift'); if(refHovered===p) refHovered=null; };
+      const selectRef=(c,p)=>{
+        svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
+        p.classList.add('active');
+        $tipBox.textContent = `${isOllie ? '🔊 ' : '📍 '}${c.name}（${c.r}）：${c.tip}`;
+        if (isOllie && App.speak) {
+          App.speak(`${c.name}，${c.r}。${c.tip}`);
+        }
+      };
 
       // 1. 縣市色塊
       mapData.counties.forEach(c => {
@@ -799,22 +896,36 @@
         p.setAttribute('stroke-linejoin', 'round');
         p.setAttribute('class', 'tw-ref-county' + (TW_SMALL_CITIES.has(c.name) ? ' tw-small' : ''));
         p.setAttribute('data-name', c.name);
-        const liftRef=()=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); refLayerFor(c.name).appendChild(p); };
-        const unliftRef=()=>p.classList.remove('tw-lift');
+        const liftRef=()=>liftRefPath(p);
+        const unliftRef=()=>unliftRefPath(p);
         p.addEventListener('pointerenter', liftRef);
         p.addEventListener('pointerdown', liftRef);
         p.addEventListener('pointerleave', unliftRef);
         p.addEventListener('pointerup', unliftRef);
         p.addEventListener('pointercancel', unliftRef);
-        p.addEventListener('click', () => {
-          svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
-          p.classList.add('active');
-          $tipBox.textContent = `${isOllie ? '🔊 ' : '📍 '}${c.name}（${c.r}）：${c.tip}`;
-          if (isOllie && App.speak) {
-            App.speak(`${c.name}，${c.r}。${c.tip}`);
-          }
-        });
+        p.addEventListener('click', () => selectRef(c,p));
+        refPathByName.set(c.name,p);
         refLayerFor(c.name).appendChild(p);
+      });
+
+      // 小縣市透明放大熱區（與主地圖同一套尺寸與最近判定，點了看／聽小知識）
+      twHitGeoms.forEach(g=>{
+        const hit=twHitEllipse(g);
+        const pickPath=e=>refPathByName.get(twPickHit(svg,e)||g.name);
+        const liftHit=e=>{ const p=pickPath(e); if(p&&refHovered!==p) liftRefPath(p); };
+        const unliftHit=()=>{ if(refHovered) unliftRefPath(refHovered); };
+        hit.addEventListener('pointerenter',liftHit);
+        hit.addEventListener('pointermove',liftHit);
+        hit.addEventListener('pointerdown',liftHit);
+        hit.addEventListener('pointerleave',unliftHit);
+        hit.addEventListener('pointerup',unliftHit);
+        hit.addEventListener('pointercancel',unliftHit);
+        hit.addEventListener('click',e=>{
+          const name=twPickHit(svg,e)||g.name;
+          const c=mapData.counties.find(x=>x.name===name);
+          if(c) selectRef(c,refPathByName.get(name));
+        });
+        refHitLayer.appendChild(hit);
       });
 
       // 2. 導引線＋圓點
@@ -874,6 +985,7 @@
     }
 
     function finish() {
+      clearTimeout(nextTimer);
       ended = true;
       const lost = battle.isHeroDead();
       const c = lost
@@ -989,7 +1101,9 @@
       const options = shuffle(item.opts.slice());
 
     const isK = level === 'k';
-    const shinZyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, {
+    // 注音字典：量詞 zyK ＋ 小新 lv1 題庫補字（data-shinchan.js）＋ 本遊戲額外字，
+    // 合併後大班題目／選項／解析（tip）出現的字全都有注音，不再有裸字
+    const shinZyMap = Object.assign({}, (window.MEASURE_DATA && window.MEASURE_DATA.zyK) || {}, window.SHINCHAN_ZY_K || {}, {
       '虹':'ㄏㄨㄥˊ','顏':'ㄧㄢˊ','樣':'ㄧㄤˋ','東':'ㄉㄨㄥ','烏':'ㄨ','龜':'ㄍㄨㄟ','鯊':'ㄕㄚ','怎':'ㄗㄣˇ',
       '麼':'ㄇㄜ˙','辦':'ㄅㄢˋ','等':'ㄉㄥˇ','衝':'ㄔㄨㄥ','躺':'ㄊㄤˇ','覺':'ㄐㄧㄠˋ','圈':'ㄑㄩㄢ','什':'ㄕㄣˊ',
       '步':'ㄅㄨˋ','鏡':'ㄐㄧㄥˋ','泳':'ㄩㄥˇ','汪':'ㄨㄤ','羊':'ㄧㄤˊ','慣':'ㄍㄨㄢˋ','先':'ㄒㄧㄢ','半':'ㄅㄢˋ',
@@ -1013,7 +1127,7 @@
     }
 
       const $avatar = el('div', { class: 'shin-avatar', html: shinchanSvg('normal') });
-      const $say = el('div', { class: 'shin-say' }, '動動腦，選一個正確答案吧！');
+      const $say = el('div', { class: 'shin-say' }, renderShinText('動動腦，選一個正確答案吧！'));
       const $qText = el('div', { class: isK ? 'shin-q-text is-k' : 'shin-q-text' }, renderShinText(item.q));
       const $fb = el('div');
 
@@ -1044,7 +1158,8 @@
             $avatar.classList.remove('doubt-anim');
             $avatar.classList.add('smile-anim');
             const cheerTxt = SHIN_GOOD[rand(0, SHIN_GOOD.length - 1)];
-            $say.textContent = cheerTxt;
+            $say.innerHTML = '';
+            $say.appendChild(renderShinText(cheerTxt));
             $say.className = 'shin-say good';
             battle.hitBoss();
             App.confetti(28);
@@ -1059,8 +1174,8 @@
             };
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
-              el('div', { class: 'typo-result-head' }, `😄 ${cheerTxt} 答案是「${rightText}」`),
-              item.tip ? el('div', { class: 'typo-note' }, `💡 ${item.tip}`) : null
+              el('div', { class: 'typo-result-head' }, renderShinText(`😄 ${cheerTxt} 答案是「${rightText}」`)),
+              item.tip ? el('div', { class: 'typo-note' }, renderShinText(`💡 ${item.tip}`)) : null
             ));
             nextTimer = setTimeout(goNext, 1300);
           } else {
@@ -1074,14 +1189,15 @@
             void $avatar.offsetWidth;
             $avatar.classList.add('doubt-anim');
             const doubtTxt = SHIN_BAD[rand(0, SHIN_BAD.length - 1)];
-            $say.textContent = doubtTxt;
+            $say.innerHTML = '';
+            $say.appendChild(renderShinText(doubtTxt));
             $say.className = 'shin-say bad';
             battle.hitHero();
             updateHud();
 
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback bad' },
-              `😒 ${doubtTxt} 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
+              renderShinText(`😒 ${doubtTxt} 被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`)));
 
             if (battle.isHeroDead()) {
               locked = true;

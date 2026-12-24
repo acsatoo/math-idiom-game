@@ -17,7 +17,7 @@ window.monsterImageData=function(id){
     (Array.isArray(n)?n:[n]).forEach(function(c){
       if(loading[c])return; loading[c]=true;
       const s=document.createElement('script');
-      s.src='js/monsters-'+c+'.js?v=238';
+      s.src='js/monsters-'+c+'.js?v=250';
       s.onload=function(){
         document.querySelectorAll('img').forEach(function(img){
           const src=img.getAttribute('src')||'';

@@ -8,7 +8,9 @@
     if (tier === 'age7') return { all: window.ENGLISH_AGE7 || [], imgDir: 'img/en', badge: '👧 English (Easy)', harder: false };
     if (tier === 'age8') return { all: window.ENGLISH_AGE8 || [], imgDir: 'img/en-age8', badge: '🎒 English (Age 8)', harder: true };
     if (tier === 'age10') return { all: window.ENGLISH_G3 || [], imgDir: 'img/en-g3', badge: '🔥 English (Age 10)', harder: true };
-    return { all: window.ENGLISH_K || [], imgDir: 'img/en', badge: '🧸 English', harder: false };
+    // Ollie（k）：ENGLISH_K 原有 1000 字比珊珊 age7 的 750 字還多且含長難字，
+    // 只取 6 個字母內的短字（577 字）當 Ollie 題庫，確保比珊珊小且簡單。
+    return { all: (window.ENGLISH_K || []).filter(x => x.w && x.w.length <= 6), imgDir: 'img/en', badge: '🧸 English', harder: false };
   }
   const enPicChunksLoading = {};
   function loadEnPicChunk(slug) {
@@ -16,7 +18,7 @@
     if (!n || enPicChunksLoading[n]) return;
     enPicChunksLoading[n] = true;
     const s = document.createElement('script');
-    s.src = 'js/en-pics-' + n + '.js?v=249';
+    s.src = 'js/en-pics-' + n + '.js?v=250';
     s.onload = () => {
       document.querySelectorAll('img[src*=".svg"]').forEach(img => {
         const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);
@@ -125,7 +127,8 @@
       $body.appendChild(el('div', { class: 'question-card' },
         window.speechSynthesis ? el('button', {
           class: 'speak-btn', 'aria-label': 'Listen',
-          onclick: () => App.speakEn(item.w)
+          // 只唸題目、不唸答案字（唸 item.w 等於直接洩答）；答案改由選項朗讀鈕逐個聽
+          onclick: () => App.speakEn('Look at the picture. What is this?')
         }, '🔊') : null,
         el('div', { class: 'prompt' }, `${item.cat} · What is this?`),
         el('img', {
@@ -140,11 +143,13 @@
         btn.addEventListener('click', () => {
           if ($opts.dataset.locked) return;
           $opts.dataset.locked = '1';
-          [...$opts.children].forEach(b => (b.disabled = true));
+          // 只 disable 單字選項，朗讀鈕答完還能按
+          const btns = [...$opts.querySelectorAll('.opt')];
+          btns.forEach(b => (b.disabled = true));
           const right = o.w === item.w;
           btn.classList.add(right ? 'correct' : 'wrong');
           if (!right) {
-            $opts.children[options.indexOf(item)].classList.add('correct');
+            btns[options.indexOf(item)].classList.add('correct');
             wrong.push(item);
             battle.hitHero();
           } else {
@@ -168,7 +173,8 @@
                 (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))));
           timeoutId = setTimeout(goNext, item.def ? 3000 : 2200);
         });
-        $opts.appendChild(btn);
+        // 每個選項都加朗讀鈕：聽選項單字再選，題目朗讀不洩答
+        $opts.appendChild(App.withOptSpeak(btn, o.w, 'en'));
       });
       $body.appendChild($opts);
     }
@@ -476,7 +482,7 @@
   /* ==================== English Fill in the Blank (Sentences) ==================== */
   function startEnSentence(tier) {
     const t = tier || (App.state.level === 'g3' ? 'age10' : (App.state.level === 'g12' ? 'age7' : 'k'));
-    const sentKey = t === 'age7' ? 'k' : t;
+    const sentKey = t; // 珊珊 age7 有自己的句庫（EN_SENTENCES.age7），不可再誤用 Ollie 的 k 句庫
     const bank = (window.EN_SENTENCES && window.EN_SENTENCES[sentKey]) || (window.EN_SENTENCES && window.EN_SENTENCES.k) || [];
     const { badge } = getDeck(t);
     let deck = App.smartShuffle('enSent_' + sentKey, bank);
@@ -572,8 +578,8 @@
           ));
           timeoutId = setTimeout(goNext, right ? 2300 : 3800);
         });
-        // Ollie：朗讀選項單字；題目朗讀只唸句子（空格唸 blank），不洩漏答案字
-        $opts.appendChild(t === 'k' ? App.withOptSpeak(btn, w, 'en') : btn);
+        // Ollie／珊珊：朗讀選項單字；題目朗讀只唸句子（空格唸 blank），不洩漏答案字
+        $opts.appendChild((t === 'k' || t === 'age7') ? App.withOptSpeak(btn, w, 'en') : btn);
       });
       $body.appendChild($opts);
     }
@@ -643,14 +649,29 @@
   }
 
   /* ==================== Phonics Match (Pure Listening + 8 Static Sound Blocks) ==================== */
+  // Phonics 分級：data-phonics 的 k 與 age7 原本完全相同（133 字），在此依難度切分——
+  // Ollie：4 字母內短字 2 音塊（95 字）；珊珊：5 字母以上 2 音塊字（138 字，與 Ollie 不重疊）；
+  // Vic age8／Hard age10 用原題庫（2–4／3–5 音塊）。
+  function phonicsBankFor(t) {
+    const PB = window.PHONICS_BANK || {};
+    if (t === 'k') return (PB.k || []).filter(x => x.w.length <= 4);
+    if (t === 'age7') {
+      const seen = new Set();
+      return [...(PB.k || []).filter(x => x.w.length >= 5),
+              ...(PB.age8 || []).filter(x => x.parts.length === 2 && x.w.length >= 5 && x.w.length <= 6)]
+        .filter(x => !seen.has(x.w) && seen.add(x.w));
+    }
+    return PB[t] || PB.k || [];
+  }
+
   function startPhonicsMatch(tier) {
     const t = tier || (App.state.level === 'g3' ? 'age10' : (App.state.level === 'g12' ? 'age7' : 'k'));
-    const bank = (window.PHONICS_BANK && window.PHONICS_BANK[t]) || (window.PHONICS_BANK && window.PHONICS_BANK.k) || [];
+    const bank = phonicsBankFor(t);
     const { badge } = getDeck(t);
     const allChunks = [...new Set(bank.flatMap(x => x.parts))];
 
     let deck = App.smartShuffle('enPhonics_' + t, bank, x => x.w);
-    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, cooling = false, coolTimer = null;
     let current = null, nextPartIdx = 0;
     let nextTimer = null;
     const wrong = [];
@@ -661,8 +682,9 @@
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
     const $visual = el('div');
-    const $slots = el('div', { class: 'phonics-slots' });
-    const $grid = el('div', { class: 'phonics-grid' });
+    const $slots = el('div', { class: 'phonics-slots', style: 'max-width:100%;box-sizing:border-box' });
+    // minmax(0,1fr)：長音塊不可把 grid 欄寬撐出畫面外（Hard 正解被裁切的根源）
+    const $grid = el('div', { class: 'phonics-grid', style: 'grid-template-columns:repeat(4,minmax(0,1fr));width:100%;box-sizing:border-box' });
     const $fb = el('div');
 
     const $listenBtn = el('button', {
@@ -688,7 +710,8 @@
         const done = i < nextPartIdx;
         const active = i === nextPartIdx;
         $slots.appendChild(el('div', {
-          class: 'phonics-slot' + (done ? ' done' : (active ? ' active' : ''))
+          class: 'phonics-slot' + (done ? ' done' : (active ? ' active' : '')),
+          style: `min-width:0;flex:0 1 auto;padding:0 6px;box-sizing:border-box;font-size:clamp(0.95rem,${(30 / Math.max(3, part.length)).toFixed(1)}vw,1.35rem)`
         }, done ? part : '___'));
         if (i < current.parts.length - 1) {
           $slots.appendChild(el('span', { class: 'phonics-plus' }, '＋'));
@@ -702,6 +725,8 @@
       if (idx >= deck.length) deck = deck.concat(shuffle(bank));
 
       locked = false;
+      cooling = false;
+      clearTimeout(coolTimer);
       $fb.innerHTML = '';
       current = deck[idx];
       nextPartIdx = 0;
@@ -728,12 +753,14 @@
       tiles.forEach((tile, i) => {
         const node = el('button', {
           class: 'phonics-tile',
-          style: `background:${TILE_COLORS[i % TILE_COLORS.length]}`
+          'data-text': tile.text,
+          // 字級隨音塊長度縮小＋min-width:0，長音塊完整留在格內不裁切
+          style: `background:${TILE_COLORS[i % TILE_COLORS.length]};min-width:0;box-sizing:border-box;padding:8px 2px;white-space:nowrap;overflow:hidden;font-size:clamp(0.9rem,${(34 / Math.max(3, tile.text.length)).toFixed(1)}vw,1.6rem)`
         }, tile.text);
         let used = false;
 
         node.addEventListener('click', () => {
-          if (locked || ended || used) return;
+          if (locked || ended || used || cooling || node.disabled) return;
           const expect = current.parts[nextPartIdx];
           if (tile.text === expect) {
             used = true;
@@ -776,6 +803,21 @@
             node.classList.remove('wrong-pop');
             void node.offsetWidth;
             node.classList.add('wrong-pop');
+            // 答錯鎖定：全格冷卻 800ms 防連點連扣血；純干擾塊直接 disable 劃掉，
+            // 之後還需要的音塊冷卻後恢復可點（不可永久 disable，否則拼不完）
+            cooling = true;
+            node.disabled = true;
+            node.style.opacity = '0.45';
+            const stillNeeded = current.parts.slice(nextPartIdx).includes(tile.text);
+            if (!stillNeeded) node.style.textDecoration = 'line-through';
+            clearTimeout(coolTimer);
+            coolTimer = setTimeout(() => {
+              cooling = false;
+              if (stillNeeded && !used && !locked && !ended) {
+                node.disabled = false;
+                node.style.opacity = '';
+              }
+            }, 800);
             battle.hitHero();
             updateHud();
             // 答錯時再唸一次單字幫助聽力辨認
@@ -856,7 +898,7 @@
     ], { title: `${badge}｜Phonics Match` });
 
     spawnRound();
-    App.onCleanup(() => clearTimeout(nextTimer));
+    App.onCleanup(() => { clearTimeout(nextTimer); clearTimeout(coolTimer); });
   }
 
   /* ==================== Dialogue Practice（問答對話練習・寶可夢風小精靈發問） ==================== */
@@ -876,7 +918,12 @@
     const isHard = t === 'age8';
     const badge = t === 'age8' ? 'Age 8' : (t === 'age7' ? 'Age 7' : 'Kids');
     const all = window.EN_DIALOGUE || [];
-    const pool = isHard ? all.filter(x => x.lv >= 2) : all.filter(x => x.lv === 1);
+    // 分級：lv1 原本 Ollie／珊珊共用同一池。依問答長度切分——
+    // Ollie 用最短 30 題、珊珊用較長的其餘 40 題、Vic（age8）用 lv2 長對話。
+    const lv1 = all.filter(x => x.lv === 1)
+      .slice().sort((a, b) => (a.q.length + a.a.length) - (b.q.length + b.a.length));
+    const pool = isHard ? all.filter(x => x.lv >= 2)
+      : (t === 'age7' ? lv1.slice(30) : lv1.slice(0, 30));
     const items = pool.length ? pool : all;
     let deck = App.smartShuffle('enDlg_' + t, items);
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
@@ -930,6 +977,9 @@
               el('div', { class: 'dlg-prompt' }, promptText),
               window.speechSynthesis ? el('button', {
                 class: 'speak-btn', 'aria-label': 'Listen',
+                // .speak-btn 預設 absolute 定位，dlg-card 無 positioned 祖先會飛到頁面頂端被鈴鐺遮住；
+                // 改回 static 留在對話泡泡內
+                style: 'position:static;flex:none;width:48px;height:48px',
                 onclick: (e) => { e.stopPropagation(); App.speakEn(promptText); }
               }, '🔊') : null
             )
@@ -979,12 +1029,13 @@
             }
           }
         });
-        // Ollie：朗讀選項句子，聽懂意思再選回應／問句，不直接給答案
-        $opts.appendChild(t === 'k' ? App.withOptSpeak(btn, opt, 'en') : btn);
+        // Ollie／珊珊：朗讀選項句子，聽懂意思再選回應／問句，不直接給答案
+        $opts.appendChild(t !== 'age8' ? App.withOptSpeak(btn, opt, 'en') : btn);
       });
 
       $body.append($card, $opts, $fb);
-      if (window.speechSynthesis && t !== 'age8') App.speakEn(promptText);
+      // 三個分級都自動朗讀題目（Vic age8 原本被排除，聽不到題目）
+      if (window.speechSynthesis) App.speakEn(promptText);
     }
 
     function finish() {
@@ -1331,17 +1382,27 @@
         ));
         nextTimer = setTimeout(goNext, isK ? 2400 : 2600);
       }
+      let cooling = false;
       function onWrong(btn, laterPart) {
         mistakes++;
         hist.wrong = true;
         btn.classList.remove('wrong-pop');
         void btn.offsetWidth;
         btn.classList.add('wrong-pop');
-        // 純干擾鍵劃掉避免重複誤點；之後還需要的字母保留可再點
+        // 全鍵冷卻 700ms 防連點連扣血
+        cooling = true;
+        setTimeout(() => { cooling = false; }, 700);
+        // 純干擾鍵劃掉避免重複誤點；之後還需要的字母先 disable 冷卻、之後恢復可再點
         if (!laterPart) {
           btn.disabled = true;
           btn.style.opacity = '0.35';
           btn.style.textDecoration = 'line-through';
+        } else {
+          btn.disabled = true;
+          btn.style.opacity = '0.45';
+          setTimeout(() => {
+            if (!locked && !ended) { btn.disabled = false; btn.style.opacity = ''; }
+          }, 700);
         }
         battle.hitHero();
         updateHud();
@@ -1367,7 +1428,7 @@
             'data-text': letter
           }, letter.toUpperCase());
           btn.addEventListener('click', () => {
-            if (locked || ended || btn.disabled) return;
+            if (locked || ended || cooling || btn.disabled) return;
             if (letter === current.w[0]) {
               btn.classList.add('correct');
               [...$keys.children].forEach(b => (b.disabled = true));
@@ -1381,17 +1442,20 @@
         });
       } else {
         const tiles = psMakeTiles(current, level);
-        $keys = el('div', { class: 'phonics-grid ps-grid' + (tiles.length > 8 ? ' cols3' : '') });
+        $keys = el('div', {
+          class: 'phonics-grid ps-grid' + (tiles.length > 8 ? ' cols3' : ''),
+          style: `grid-template-columns:repeat(${tiles.length > 8 ? 3 : 4},minmax(0,1fr));width:100%;box-sizing:border-box`
+        });
         const TILE_COLORS = ['#b45309', '#0f766e', '#c2410c', '#7e22ce', '#15803d', '#be123c', '#0369a1', '#a16207', '#166534']; // v233 深飽和色塊配白字高反差
         tiles.forEach((text, i) => {
           const btn = el('button', {
             class: 'phonics-tile ps-tile',
-            style: `background:${TILE_COLORS[i % TILE_COLORS.length]}`,
+            style: `background:${TILE_COLORS[i % TILE_COLORS.length]};min-width:0;box-sizing:border-box;padding:8px 2px;white-space:nowrap;overflow:hidden`,
             'data-lens-wrong': current.parts.includes(text) ? '0' : '1',
             'data-text': text
           }, text);
           btn.addEventListener('click', () => {
-            if (locked || ended || btn.disabled) return;
+            if (locked || ended || cooling || btn.disabled) return;
             if (text === current.parts[cursor]) {
               btn.disabled = true;
               btn.classList.add('used');
@@ -2101,6 +2165,40 @@
     App.onCleanup(() => clearTimeout(nextTimer));
     showTurn();
   }
+
+  /* ==================== Color Race 近似色同場排除＋顏色名重播 ====================
+     賽車本體以 group 排除同場顏色（js/math.js），但原 group 分太細：
+     NAVY(blue) 與 INDIGO(indigo)、BROWN(brown) 與 MAROON(red) 等近似色會同場。
+     在此依色系家族重分 group（同家族不同場），確保三車道肉眼一眼可分。
+     點跑馬燈可重播顏色名（原本唸一次就沒了，聽漏只能猜）。 */
+  const COLOR_FAMILY = {
+    RED: 'redpink', SCARLET: 'redpink', CRIMSON: 'redpink', RUBY: 'redpink',
+    MAROON: 'redpink', BROWN: 'redpink', ROSE: 'redpink', PINK: 'redpink',
+    CORAL: 'redpink', MAGENTA: 'redpink',
+    ORANGE: 'orangeyellow', GOLD: 'orangeyellow', AMBER: 'orangeyellow', YELLOW: 'orangeyellow',
+    GREEN: 'greenteal', EMERALD: 'greenteal', LIME: 'greenteal', OLIVE: 'greenteal',
+    MINT: 'greenteal', TEAL: 'greenteal', JADE: 'greenteal',
+    BLUE: 'bluecyan', AZURE: 'bluecyan', SAPPHIRE: 'bluecyan', NAVY: 'bluecyan',
+    INDIGO: 'bluecyan', CYAN: 'bluecyan', AQUA: 'bluecyan', TURQUOISE: 'bluecyan',
+    CHARCOAL: 'bluecyan',
+    PURPLE: 'purplegray', VIOLET: 'purplegray', PLUM: 'purplegray', GRAY: 'purplegray',
+    WHITE: 'lightneutral', IVORY: 'lightneutral', BEIGE: 'lightneutral', PEACH: 'lightneutral',
+    KHAKI: 'lightneutral', TAN: 'lightneutral', SILVER: 'lightneutral',
+    LAVENDER: 'lightneutral', LILAC: 'lightneutral',
+    BLACK: 'black'
+  };
+  (window.RACE_COLORS || []).forEach(c => {
+    if (COLOR_FAMILY[c.name]) c.group = COLOR_FAMILY[c.name];
+  });
+  document.addEventListener('click', (e) => {
+    const m = e.target && e.target.closest && e.target.closest('.race-marquee');
+    if (!m) return;
+    const hit = (m.textContent || '').match(/🎨\s*([A-Z]+)/);
+    if (hit) {
+      m.style.cursor = 'pointer';
+      App.speakEn(hit[1].toLowerCase());
+    }
+  });
 
   App.games.enPicture = { start: () => startEnPicture() };
   App.games.enSpell = { start: () => startEnSpell() };

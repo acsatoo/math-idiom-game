@@ -6362,3 +6362,40 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .question-card .cloud-q{color:#0b2a4a!important;text-shadow:none}
 .question-card .scroll-q,.question-card .book-q{color:#2e1f0a!important;text-shadow:none}
 .question-card .scroll-q rt,.question-card .book-q rt{color:#5c2d0c!important;text-shadow:none}
+
+/* ===== 系統批修正：頂欄小螢幕溢出／戰鬥區怪獸名與血條 =====
+   1) 412px 頂欄：原本 home＋標題＋版本＋任務/商店/圖鑑/獎勵/音效全擠一列，
+      獎勵與音效被推出畫面、標題被截斷。有導覽鈕（.has-top-nav，app.js
+      updateTopNav 切換）時改兩列：第一列 home＋完整標題＋版本，
+      第二列任務/商店/圖鑑/獎勵均分寬度＋音效，全部在畫面內、好點。
+   2) 戰鬥區：.boss-title 漸層裁字（background-clip:text＋color:transparent）
+      套在 inline-flex 上會讓怪獸名文字消失在深藍底；改純白高對比。
+      HP 數字不換行；戰場高度給足 hero/boss，頭不再被血條列壓住。 */
+.topbar{max-width:100vw}
+.top-right{min-width:0}
+.top-nav-btn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){
+  .topbar.has-top-nav{flex-wrap:wrap;row-gap:6px}
+  .topbar.has-top-nav .title{flex:1 1 auto}
+  .topbar.has-top-nav .top-right{order:3;flex:1 1 100%;margin-left:0;gap:6px}
+  .topbar.has-top-nav .top-nav-btn{flex:1 1 0;padding:0 3px;font-size:.84rem}
+  .topbar.has-top-nav #btn-dex{flex:1.55 1 0} /* 「📖 圖鑑 100/100」最長，多給寬度（412px 約 110px） */
+  .topbar.has-top-nav #btn-sound{flex:none}
+  .topbar.has-top-nav .shop-word{display:inline} /* 第二列有空間，商店字樣顯示回來 */
+}
+/* 戰鬥血條列：深藍底一律白字。HP 數字整組不拆行（空間不足時整組落到
+   第二行靠右，怪獸名保持完整，不再出現「20 /」與「20」分兩行） */
+.battle-stage .hp-label{color:#fff!important;text-shadow:0 2px 0 rgba(6,10,28,.85),0 0 8px rgba(0,0,0,.55);flex-wrap:wrap;row-gap:0}
+.battle-bars{align-items:flex-start}
+.battle-vs{margin-top:12px}
+.hp-box{min-width:0}
+.hp-num{white-space:nowrap;flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.boss-title{flex-wrap:nowrap;min-width:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.boss-name{color:#fff;-webkit-text-fill-color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boss-title .tier-badge,.boss-title .atk-tag{flex:none;-webkit-text-fill-color:#fff}
+/* 戰場高度：hero 118px／boss 98px（含 idle 上浮）完整落在血條列下方 */
+.battle-field{height:126px}
+@media (max-width:560px){
+  .battle-field{height:98px} /* hero 90px 完整入框 */
+  .fighter.boss{width:84px;height:84px} /* 原 98px 在手機高於戰場，頭被血條裁 */
+}

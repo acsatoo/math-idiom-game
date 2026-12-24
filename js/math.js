@@ -4,6 +4,52 @@
 
   const OP_WORD = { '+': '加', '−': '減', '×': '乘以', '÷': '除以' };
 
+  // 算式文字 → 朗讀文字（只念題面算式，不念答案）
+  function eqSpeech(text) {
+    return String(text || '')
+      .replace(/\+/g, ' 加 ').replace(/[−-]/g, ' 減 ')
+      .replace(/×/g, ' 乘以 ').replace(/÷/g, ' 除以 ')
+      .replace(/[＝=]\s*[？?]?/g, '，等於多少？')
+      .replace(/[？?]/g, '多少');
+  }
+
+  // Ollie（level k）指示朗讀鈕：其他程度不顯示；.speak-btn 預設 absolute，
+  // 這裡用 inline 改回 static 才能放進 HUD／提示列跟著排版。
+  function ollieSpeakBtn(level, getText, lang) {
+    if (level !== 'k' || !App.speakBtn) return null;
+    const btn = App.speakBtn(getText, lang);
+    if (!btn) return null;
+    btn.setAttribute('aria-label', '朗讀指示');
+    btn.setAttribute('title', '聽一聽要怎麼做');
+    btn.style.cssText = 'position:static;flex:none;width:44px;height:44px;'
+      + 'display:inline-flex;align-items:center;justify-content:center;vertical-align:middle';
+    return btn;
+  }
+
+  // 同屏版面：壓縮 HUD 與戰鬥列高度（inline style，不動共用 CSS），
+  // 讓深溝石頭／直式鍵盤不用捲動就看得到。只縮尺寸，不藏 HP／道具。
+  function compactHudBattle($hud, battleEl) {
+    if ($hud) {
+      $hud.style.marginBottom = '6px';
+      $hud.querySelectorAll('.chip').forEach(c => {
+        c.style.padding = '4px 10px';
+        c.style.fontSize = '0.95rem';
+      });
+    }
+    if (!battleEl) return;
+    battleEl.style.marginBottom = '6px';
+    battleEl.style.padding = '6px 10px 6px';
+    const field = battleEl.querySelector('.battle-field');
+    if (field) { field.style.height = '62px'; field.style.padding = '0 10px 2px'; }
+    battleEl.querySelectorAll('.fighter').forEach(f => {
+      f.style.width = '56px'; f.style.height = '56px';
+    });
+    const gp = battleEl.querySelector('.gp-wheel-box');
+    if (gp) { gp.style.transform = 'scale(0.72)'; gp.style.marginBottom = '-8px'; }
+    const items = battleEl.querySelector('.battle-items-bar');
+    if (items) { items.style.marginTop = '2px'; items.style.paddingTop = '2px'; }
+  }
+
   // 連續同運算符號出題器：每種運算連續出現 4～5 題再切換下一種，不再加減乘除亂跳！
   const opStreakState = {};
   function nextStreakOp(level) {
@@ -233,7 +279,9 @@
     });
 
     App.setScreen([
-      el('div', { class: 'hud' }, $flips, $pairs), battle.el, $board
+      el('div', { class: 'hud' }, $flips,
+        ollieSpeakBtn(level, () => '翻開兩張牌，找出算式和它的答案，配成一對！'),
+        $pairs), battle.el, $board
     ], { title: `${App.levelTitle()}｜數字配對翻牌` });
 
     function flip(btn, c) {
@@ -296,7 +344,9 @@
     const $stageWrap = el('div');
 
     App.setScreen([
-      el('div', { class: 'hud' }, $roundChip, $scoreChip),
+      el('div', { class: 'hud' }, $roundChip,
+        ollieSpeakBtn(level, () => '把左邊的算式，連到右邊正確的答案！先點算式，再點答案，也可以拖過去喔！'),
+        $scoreChip),
       battle.el,
       $stageWrap
     ], { title: `${App.levelTitle()}｜算式連連看` });
@@ -1955,11 +2005,19 @@
       }
     }, '⏸️ 暫停');
 
-    const $targetNum = el('span', { class: 'catch-target-num' }, '10');
+    const $targetNum = el('span', {
+      class: 'catch-target-num',
+      style: 'color:#ffe066;background:rgba(8,12,36,0.85);border-color:#ffe066;text-shadow:0 2px 3px rgba(0,0,0,0.7)'
+    }, '10');
+    // 指示列底色已被深藍主題覆寫，標籤原深棕字壓在上面看不見：
+    // 用 inline 高對比白／亮黃字（inline 蓋過 .catch-target-label 的深棕色）
+    const catchLabelStyle = 'color:#ffffff;background:rgba(8,12,36,0.55);'
+      + 'padding:2px 10px;border-radius:999px;text-shadow:0 2px 3px rgba(0,0,0,0.65)';
     const $targetBar = el('div', { class: 'catch-target-bar' },
-      el('span', { class: 'catch-target-label', html: `${window.svg3dImg ? window.svg3dImg('pirate-' + hero.id, 'pirate-hero-ico') : hero.icon} ${hero.name}（${hero.skill}）打答案等於` }),
+      el('span', { class: 'catch-target-label', style: catchLabelStyle, html: `${window.svg3dImg ? window.svg3dImg('pirate-' + hero.id, 'pirate-hero-ico') : hero.icon} ${hero.name}（${hero.skill}）打答案等於` }),
       $targetNum,
-      el('span', { class: 'catch-target-label' }, '的算式！')
+      el('span', { class: 'catch-target-label', style: 'color:#ffe066;background:rgba(8,12,36,0.55);padding:2px 10px;border-radius:999px;text-shadow:0 2px 3px rgba(0,0,0,0.65)' }, '的算式！'),
+      ollieSpeakBtn(level, () => `${hero.name}，打答案等於 ${target} 的算式！左右移動瞄準，再按開火！`)
     );
 
     const canvas = el('canvas', { class: 'catch-canvas', width: W, height: H });
@@ -3056,7 +3114,9 @@
     const $score = el('div', { class: 'chip' });
     const $modeTag = el('span', { class: 'whack-mode-tag' });
     const $promptVal = el('div', { class: 'whack-prompt-val' });
-    const $promptBar = el('div', { class: 'whack-prompt-bar' }, $modeTag, $promptVal);
+    const $promptBar = el('div', { class: 'whack-prompt-bar' }, $modeTag, $promptVal,
+      ollieSpeakBtn(level, () => (currentQ && currentQ.speech)
+        || '看上面的算式，敲答案正確的地鼠！'));
     const $fb = el('div');
 
     // 9 個地鼠洞
@@ -3110,7 +3170,8 @@
           ans: q.ans,
           rightLabel: String(q.ans),
           modeLabel: '🔨 看算式・敲「正確答案」的地鼠！（答對才換題）',
-          prompt: `${q.text} ＝ ？`
+          prompt: `${q.text} ＝ ？`,
+          speech: `看算式，敲正確答案的地鼠！${eqSpeech(q.text)}`
         };
       }
       return {
@@ -3118,7 +3179,8 @@
         ans: q.ans,
         rightLabel: makeExprForAnswer(q.ans, level),
         modeLabel: '🔨 看數字・敲「算起來等於它」的地鼠！（答對才換題）',
-        prompt: String(q.ans)
+        prompt: String(q.ans),
+        speech: `看數字 ${q.ans}，敲算起來等於它的地鼠！`
       };
     }
 
@@ -3423,8 +3485,10 @@
         return { label: `${bigVal} ${bigUnit}`, val: valInSmall, kind: 'unit' };
       };
 
+      // 長度最小已知值是 0.5 公尺＝50 公分：步距必須有比 50 小的，
+      // 否則「比較輕」時所有候選都 ≥50 公分、沒有正解（舊 bug）。
       const stepList = cat === 'length'
-        ? [-300, -200, -100, -50, 50, 100, 200, 300, 400]
+        ? [-300, -200, -100, -50, -40, -30, -20, -10, 10, 20, 30, 40, 50, 100, 200, 300, 400]
         : [-2000, -1500, -1000, -500, -200, 200, 500, 1000, 1500, 2000];
       const matches = (v) => {
         if (v <= 0) return false;
@@ -3437,7 +3501,11 @@
       let rightVal = knownVal;
       if (rel !== 'equal') {
         const cands = stepList.map(d => knownVal + d).filter(matches);
-        rightVal = cands.length ? cands[rand(0, cands.length - 1)] : (rel === 'heavier' ? knownVal + factor : Math.max(factor / 2, knownVal - factor / 2));
+        // 保底也必須真的符合關係：比較輕就取已知值的一半（>0 且 <已知值），
+        // 不可取等值，否則會出現「50 公分 ＜ 0.5 公尺」這種假敘述又無正解。
+        rightVal = cands.length ? cands[rand(0, cands.length - 1)]
+          : (rel === 'heavier' ? knownVal + factor / 2
+            : Math.max(1, Math.floor(knownVal / 2)));
       }
       const rightOpt = fmtOpt(rightVal);
 
@@ -3458,12 +3526,17 @@
           wrongOpts.push(fmtOpt(tv));
         }
       }
-      // 保底湊滿 3 個干擾項
-      let extraStep = factor;
-      while (wrongOpts.length < 3) {
-        const fb = rel === 'heavier' ? Math.max(10, knownVal - extraStep) : knownVal + extraStep;
-        if (!used.has(fb) && !matches(fb)) { used.add(fb); wrongOpts.push(fmtOpt(fb)); }
-        extraStep += factor / 2;
+      // 保底湊滿 3 個干擾項：往「不符合關係」的方向逐格走，保證終止。
+      // （舊寫法比較重且已知值很小時 fb 會卡在同一個值無限迴圈。）
+      // 已知值最小 50（長度）／500（重量、容量），unitStep 分別 10／100，
+      // 往下至少有 4 個正值可用；往上則永遠有新值。
+      const unitStep = factor / 10;
+      for (let k = 1; wrongOpts.length < 3 && k <= 40; k++) {
+        const fb = rel === 'heavier' ? knownVal - k * unitStep : knownVal + k * unitStep;
+        if (fb > 0 && !used.has(fb) && !matches(fb)) {
+          used.add(fb);
+          wrongOpts.push(fmtOpt(fb));
+        }
       }
 
       let tiltDeg = 0;
@@ -3493,9 +3566,13 @@
       // 隨機決定已知砝碼在左邊還是右邊，以及天秤關係（< 較輕、> 較重、= 一樣重）
       const knownSide = Math.random() < 0.5 ? 'left' : 'right';
       const rel = ['heavier', 'lighter', 'equal'][rand(0, 2)]; // 未知側相對於已知側的關係
+      // 已知值範圍要保證「正解＋3 個干擾」都湊得滿 4 個選項：
+      // 比較輕時已知值若為 1.25，≥它的不同數值只剩 1.25／1.5，
+      // 干擾項湊不滿 3 個（舊 bug：只剩 3 個選項）；比較重同理下限拉到 0.3。
       const knownPool = SCALE_WEIGHTS.filter(w =>
         rel === 'equal' ? w.alt && SCALE_WEIGHTS.some(x => x.kind !== w.kind && Math.abs(x.val - w.val) < 1e-6)
-                        : (w.val >= 0.2 && w.val <= 1.25)
+          : rel === 'lighter' ? (w.val >= 0.2 && w.val <= 0.9)
+          : (w.val >= 0.3 && w.val <= 1.25)
       );
       const known = knownPool[rand(0, knownPool.length - 1)];
       // 優先跨格式比較（已知分數 → 選項小數；已知小數 → 選項分數），訓練換算！
@@ -3773,9 +3850,22 @@
     const $score = el('div', { class: 'chip' });
     const $canvas = el('canvas', { class: 'trench-canvas', width: CW, height: CH });
     const ctx = $canvas.getContext('2d');
-    const $stage = el('div', { class: 'trench-stage vertical' }, $canvas);
-    const $stones = el('div', { class: 'trench-stones' });
-    const $tip = el('div', { class: 'trench-tip' }, '🪨 選擇印有「正確答案」的石頭丟向最靠近你的害蟲！丟錯害蟲會暴怒加速喔！');
+    // 同屏：舞台高度用 dvh 預算反推寬度（440×600），預留頂欄＋HUD＋壓縮後
+    // 戰鬥列＋一列石頭＋提示的高度，石頭與蟲不用捲動就同屏。
+    // 下限 240px 保蟲身上算式可讀（極矮視窗才會略需捲動）。
+    const $stage = el('div', {
+      class: 'trench-stage vertical',
+      style: 'width:min(440px,100%,max(240px,calc((100dvh - 405px) * 0.7333)));margin:4px auto 6px'
+    }, $canvas);
+    // 石頭固定一列 6 顆（手機原本 3 欄兩列，把石頭推出視窗）
+    const $stones = el('div', {
+      class: 'trench-stones',
+      style: 'grid-template-columns:repeat(6,1fr);gap:6px;max-width:560px;margin:0 auto 4px'
+    });
+    const $tip = el('div', {
+      class: 'trench-tip',
+      style: 'font-size:0.82rem;margin-bottom:2px'
+    }, '🪨 選擇印有「正確答案」的石頭丟向最靠近你的害蟲！丟錯害蟲會暴怒加速喔！');
 
     // 預先產生左右岩壁凹凸點、地面石礫與火把位置
     const leftWallPts = [];
@@ -3862,6 +3952,7 @@
         const btn = el('button', {
           type: 'button',
           class: 'stone-btn',
+          style: 'min-height:54px;padding:6px 2px;font-size:1.35rem',
           onclick: () => throwStone(val, btn)
         }, String(val));
         $stones.appendChild(btn);
@@ -4380,8 +4471,16 @@
 
     updateHud();
     spawnBug();
+    const $hud = el('div', { class: 'hud' }, $progress,
+      ollieSpeakBtn(level, () => {
+        const front = getFrontBug();
+        return '選擇印有正確答案的石頭，丟向最靠近你的害蟲！'
+          + (front ? `最前面的蟲是：${eqSpeech(front.eq)}` : '');
+      }),
+      $score);
+    compactHudBattle($hud, battle.el);
     App.setScreen([
-      el('div', { class: 'hud' }, $progress, $score),
+      $hud,
       battle.el,
       $stage,
       $stones,
@@ -4418,6 +4517,7 @@
     let crashTimer = 0;
     let streak = 0;
     let wave = null; // { eq, ans, opts:[v0,v1,v2], rightLane, z }
+    let currentSpeakText = '衝過正確答案的車道！'; // Ollie 朗讀鈕念目前題目指示（不念答案）
     let nextWaveDelay = 0.25;
     let pops = []; // { x, y, text, color, alpha }
     let sparks = [];
@@ -4477,7 +4577,8 @@
           marquee: `🏁 ${p.text} ＝ ？`,
           ansLabel: String(p.answer),
           opts: vals.map(v => ({ text: String(v) })),
-          rightLane: vals.indexOf(p.answer)
+          rightLane: vals.indexOf(p.answer),
+          speech: `${p.speech}衝過正確答案的車道！`
         };
       }
       wave = {
@@ -4489,6 +4590,9 @@
         z: 0
       };
       if (data.histItem) raceHistory.push(data.histItem);
+      currentSpeakText = data.speech || data.speak || data.speakEn
+        || String(data.marquee || '').replace(/[🏁📖🎨]/g, '').trim()
+        || '衝過正確答案的車道！';
       if (data.speakEn && App.speakEn) App.speakEn(data.speakEn);
       else if (data.speak && App.speak) App.speak(data.speak);
       $marqueeText.textContent = wave.marquee;
@@ -4884,7 +4988,9 @@
     updateHud();
     window.addEventListener('keydown', onKeyDown);
     App.setScreen([
-      el('div', { class: 'hud' }, $progress, $score),
+      el('div', { class: 'hud' }, $progress,
+        ollieSpeakBtn(level, () => currentSpeakText, (opts && opts.isEn) ? 'en' : null),
+        $score),
       battle.el,
       $stage,
       $controls,
@@ -4929,7 +5035,7 @@
     });
   }
 
-  /* ==================== 🏎️ Color Race（Ollie 顏色極速賽車：28 色基本＋進階） ==================== */
+  /* ==================== 🏎️ Color Race（Ollie 顏色極速賽車：11 基本色＋33 進階色） ==================== */
   function startColorRace() {
     const colors = window.RACE_COLORS || [];
     let deck = App.smartShuffle('colorRace', colors, c => c.name);
@@ -4938,7 +5044,7 @@
     startMathRace({
       title: `${App.levelTitle()}｜Color Race`,
       reviewTitle: '🎨 Color Race 顏色複習',
-      tip: '🏎️ Read & listen to the color name, then steer into the matching color lane!',
+      tip: '🏎️ Read & listen to the color name, then steer into the matching color lane! Tap the color name above to hear it again!（點上方顏色名可重聽）',
       isEn: true,
       nextWave() {
         if (idx >= deck.length) { deck = App.smartShuffle('colorRace', colors, c => c.name); idx = 0; }
@@ -5800,7 +5906,10 @@
       }
       let stepIdx = 0;
 
-      const $stepLabel = el('div', { class: 'colmath-step-label' });
+      const $stepLabel = el('div', {
+        class: 'colmath-step-label',
+        style: 'padding:4px 12px;margin:2px auto 6px;font-size:0.98rem'
+      });
       const $fb = el('div');
       const stepCells = [];   // 依步驟順序的填格
       const markCells = {};   // place -> 進位／退位標記格
@@ -5921,11 +6030,16 @@
       }
 
       // 數字鍵盤：7 8 9 / 4 5 6 / 1 2 3 / 0
-      const $keypad = el('div', { class: 'colmath-keypad' });
+      // 同屏：鍵盤縮窄與直式並排（原本寬 300px 在手機會換行掉到視窗外）
+      const $keypad = el('div', {
+        class: 'colmath-keypad',
+        style: 'width:min(40vw,215px);gap:6px;flex:none'
+      });
       const keyBtns = {};
       [7, 8, 9, 4, 5, 6, 1, 2, 3, 0].forEach(d => {
         const btn = el('button', {
           class: 'colmath-key' + (d === 0 ? ' is-zero' : ''),
+          style: 'height:47px;font-size:1.35rem',
           'data-digit': String(d),
           'aria-label': `數字 ${d}`
         }, String(d));
@@ -6052,15 +6166,33 @@
         });
       }
 
-      const $card = el('div', { class: 'question-card colmath-card' },
-        el('div', { class: 'column-banner', html: window.svg3dImg ? window.svg3dImg('column-bg', 'column-bg-img') : '' }),
-        el('div', { class: 'prompt colmath-prompt', html: (window.svg3dImg ? window.svg3dImg('column-glove', 'column-glove-img') : '🥊') + '<span>' + q.prompt + '</span>' }),
+      // 同屏版面（inline，不動共用 CSS）：banner 縮矮、格子縮小、
+      // 直式與鍵盤強制並排不換行，鍵盤不用捲動就看得到。
+      const $card = el('div', {
+        class: 'question-card colmath-card',
+        style: '--colmath-cell:clamp(34px,9.5vw,50px);padding:10px 8px 12px;margin:6px 0 8px'
+      },
+        el('div', {
+          class: 'column-banner',
+          style: 'height:36px;margin-bottom:4px',
+          html: window.svg3dImg ? window.svg3dImg('column-bg', 'column-bg-img') : ''
+        }),
+        el('div', {
+          class: 'prompt colmath-prompt',
+          style: 'font-size:1rem;padding:0 8px;gap:6px',
+          html: (window.svg3dImg ? window.svg3dImg('column-glove', 'column-glove-img') : '🥊') + '<span>' + q.prompt + '</span>'
+        }),
         $stepLabel,
-        el('div', { class: 'colmath-main' },
-          el('div', { class: 'colmath-board-wrap' }, $board),
+        el('div', {
+          class: 'colmath-main',
+          style: 'flex-wrap:nowrap;gap:8px;align-items:center'
+        },
+          el('div', { class: 'colmath-board-wrap', style: 'flex:none' }, $board),
           $keypad
         )
       );
+      const gloveImg = $card.querySelector('.column-glove-img');
+      if (gloveImg) gloveImg.style.height = '34px';
       if (App.speakBtn) {
         const $speak = App.speakBtn(() => q.prompt);
         if ($speak) $card.appendChild($speak);
@@ -6093,8 +6225,10 @@
     document.addEventListener('keydown', onKeyDown);
 
     updateHud();
+    const $hud = el('div', { class: 'hud' }, $progress, $score);
+    compactHudBattle($hud, battle.el);
     App.setScreen([
-      el('div', { class: 'hud' }, $progress, $score),
+      $hud,
       battle.el,
       $body
     ], { title: `${App.levelTitle()}｜直式計算擂台` });
