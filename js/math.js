@@ -1393,7 +1393,8 @@
         const flightTime = (2 * Math.abs(vy)) / GRAVITY;
         const vx = (targetX - startX) / (flightTime * 0.72);
         return {
-          x: startX, y: H + 38, vx, vy, r: 37,
+          // v248：水果放大 15%（37→42.55），中央數字圓牌維持半徑 22 不變
+          x: startX, y: H + 38, vx, vy, r: 42.55,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.4),
           val, style: styles[i % styles.length],
