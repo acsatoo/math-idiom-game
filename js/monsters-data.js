@@ -10,23 +10,40 @@ window.monsterImageData=function(id){
   return null;
 };
 (function(){
-  const loading={};
+  const loading={}; const loaded={};
+  function swapImgs(){
+    document.querySelectorAll('img').forEach(function(img){
+      const src=img.getAttribute('src')||'';
+      const mm=src.match(/#monster:([a-z0-9-]+)/);
+      const d3=mm&&window.monsterImageData(mm[1]);
+      if(d3)img.src='data:image/webp;base64,'+d3;
+    });
+  }
+  /* v252：Promise 化（去重、逾時/失敗 resolve 不 reject，loading 畫面不會卡死；失敗可重試） */
+  window.loadMonsterChunkNum=function(c){
+    if(loaded[c])return Promise.resolve(true);
+    if(loading[c])return loading[c];
+    loading[c]=new Promise(function(resolve){
+      let done=false;
+      const s=document.createElement('script');
+      const timer=setTimeout(()=>finish(false),10000);
+      function finish(ok){if(done)return;done=true;clearTimeout(timer);resolve(ok);}
+      s.src='js/monsters-'+c+'.js?v=252';
+      s.onload=function(){finish(true);};
+      s.onerror=function(){finish(false);};
+      document.head.appendChild(s);
+    }).then(function(ok){
+      delete loading[c];
+      if(ok){loaded[c]=1;swapImgs();}
+      return ok;
+    });
+    return loading[c];
+  };
+  window.monsterChunkLoaded=function(c){return !!loaded[c];};
   window.loadMonsterChunk=function(id){
     const n=window.MONSTER_CHUNK&&window.MONSTER_CHUNK[id];
-    if(!n)return;
-    (Array.isArray(n)?n:[n]).forEach(function(c){
-      if(loading[c])return; loading[c]=true;
-      const s=document.createElement('script');
-      s.src='js/monsters-'+c+'.js?v=250';
-      s.onload=function(){
-        document.querySelectorAll('img').forEach(function(img){
-          const src=img.getAttribute('src')||'';
-          const mm=src.match(/#monster:([a-z0-9-]+)/);
-          const d3=mm&&window.monsterImageData(mm[1]);
-          if(d3)img.src='data:image/webp;base64,'+d3;
-        });
-      };
-      document.head.appendChild(s);
-    });
+    if(!n)return Promise.resolve(false);
+    return Promise.all([].concat(n).map(c=>window.loadMonsterChunkNum(c)))
+      .then(rs=>rs.every(Boolean));
   };
 })();

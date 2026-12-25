@@ -12,21 +12,16 @@
     // 只取 6 個字母內的短字（577 字）當 Ollie 題庫，確保比珊珊小且簡單。
     return { all: (window.ENGLISH_K || []).filter(x => x.w && x.w.length <= 6), imgDir: 'img/en', badge: '🧸 English', harder: false };
   }
-  const enPicChunksLoading = {};
+  /* v253：共用 svg3d-data.js 的 en-pics 載入器（去重/逾時/預載同一套），載入後把舊 SVG 保底換成 3D 圖 */
   function loadEnPicChunk(slug) {
-    const n = window.EN_PIC_CHUNK && window.EN_PIC_CHUNK[slug];
-    if (!n || enPicChunksLoading[n]) return;
-    enPicChunksLoading[n] = true;
-    const s = document.createElement('script');
-    s.src = 'js/en-pics-' + n + '.js?v=251';
-    s.onload = () => {
+    if (!window.loadEnPicSlug) return;
+    window.loadEnPicSlug(slug).then(() => {
       document.querySelectorAll('img[src*=".svg"]').forEach(img => {
         const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);
         const d3 = m && window.EN_PIC_DATA && window.EN_PIC_DATA[m[1]];
         if (d3) img.src = 'data:image/webp;base64,' + d3;
       });
-    };
-    document.head.appendChild(s);
+    });
   }
   function imgSrc(item, imgDir) {
     const slug = item.img || (item.src || '').split('/').pop().replace(/\.svg$/, '');

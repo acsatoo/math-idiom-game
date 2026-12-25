@@ -1694,6 +1694,171 @@
     setScreen([$box], { title: '😴 休息時間到囉', screen: 'level' });
   }
 
+  /* ---------- v252 進遊戲前預載 + loading 畫面 ----------
+     以前 3D 圖 chunk 是進遊戲後才 lazy 載入，開局會先閃舊圖/emoji 再換新圖。
+     現在點遊戲先預載該遊戲用到的 svg3d chunk＋戰鬥共用圖＋依年齡封頂的怪獸池
+     chunk，loading 畫面顯示真實進度，讀完（並解碼圖片）才開局；
+     非計時遊戲開局後再遮一下，等首屏殘餘圖（英文單字圖等題目決定才知道的）
+     換完才揭開。計時遊戲不遮開局後畫面，避免計時在遮罩下跑。
+     全部已載入（玩過/預抓過）就直接開局、不顯示 loading。
+     載入逾時/失敗不卡死：整體最多等 8 秒就照常開局，圖之後到會自動換上。 */
+  const GAME_PRELOAD_PREFIXES = {
+    timed: ['timed-'], cards: ['card-'], connect: ['connect-'], snake: ['snake-'],
+    fruitNinja: ['fruit-'], catchMath: ['pirate-'], whackMath: ['mole-'],
+    trenchBug: ['trench-'], mathRace: ['race-'], radicalRace: ['race-'],
+    colorRace: ['race-'], scaleMath: ['scale-'], wordProblem: ['word-'],
+    columnMath: ['column-'],
+    meaning: ['meaning-'], blank: ['blank-'], frogRiver: ['croc', 'bank-'],
+    context: ['context-'], search: ['search-'], typoHunt: ['typo-'],
+    readingDetective: ['reading-', 'lt-'],
+    enSentence: ['en-cloud'], enPhonics: ['phonics-', 'lt-'],
+    enDialogue: ['dialog-', 'lt-', 'sparky', 'blaze', 'splash', 'sprout', 'puff', 'fluffy', 'shadow', 'snooze'],
+    phonicsSpell: ['phonics-'], enRoleplay: ['dialog-', 'lt-'],
+    sudoku: ['sudoku-'],
+    shinchanQuiz: ['shin-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
+    bodyDoctor: ['doctor-', 'lt-']
+  };
+  const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gp-wheel-', 'guinea-pig', 'gacha'];
+  const LOADING_TIPS = [
+    '小提示：答得越快，天竺鼠跑得越拼命！',
+    '小提示：連續答對可以累積連擊，傷害更高！',
+    '小提示：打贏怪獸可以收集圖鑑，集滿有獎勵！',
+    '小提示：每日任務完成可以開寶箱拿金幣！'
+  ];
+  let launchSeq = 0;
+  let prefetchTimer = null;
+  const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+  function gamePreloadTasks(key) {
+    const base = String(key || '').replace(/\d+$/, '');
+    const prefixes = COMMON_PRELOAD_PREFIXES.concat(GAME_PRELOAD_PREFIXES[key] || GAME_PRELOAD_PREFIXES[base] || []);
+    const keys = window.svg3dKeysForPrefixes ? window.svg3dKeysForPrefixes(prefixes) : [];
+    const svgChunks = [...new Set(keys.map(k => window.SVG3D_CHUNK[k]))];
+    const cap = monsterTierCap();
+    const monsterChunks = new Set();
+    (window.MONSTERS || []).filter(m => (Number(m.tier) || 1) <= cap).forEach(m => {
+      [].concat((window.MONSTER_CHUNK || {})[m.id] || []).forEach(c => monsterChunks.add(c));
+    });
+    try {
+      const ap = window.Rewards && Rewards.getActivePartner && Rewards.getActivePartner(currentPlayer());
+      if (ap && ap.monster) [].concat((window.MONSTER_CHUNK || {})[ap.monster.id] || []).forEach(c => monsterChunks.add(c));
+    } catch (_) { /* 夥伴讀不到就不預載夥伴圖，不擋遊戲 */ }
+    const tasks = [];
+    svgChunks.forEach(n => tasks.push({
+      done: () => !!(window.svg3dChunkLoaded && window.svg3dChunkLoaded(n)),
+      run: () => window.loadSvg3dChunk(n)
+    }));
+    [...monsterChunks].forEach(c => tasks.push({
+      done: () => !!(window.monsterChunkLoaded && window.monsterChunkLoaded(c)),
+      run: () => window.loadMonsterChunkNum(c)
+    }));
+    return { tasks, keys };
+  }
+
+  // 有限併發跑預載任務，回報完成數；單一失敗不中斷整批
+  function runPreloadTasks(tasks, onProgress, concurrency) {
+    const total = tasks.length;
+    let done = 0, idx = 0;
+    if (onProgress) onProgress(0, total);
+    if (!total) return Promise.resolve();
+    return new Promise(resolve => {
+      const workers = Math.max(1, Math.min(concurrency || 6, total));
+      let finished = 0;
+      const next = () => {
+        if (idx >= total) { if (++finished >= workers) resolve(); return; }
+        const t = tasks[idx++];
+        Promise.resolve().then(() => t.run()).catch(() => false).then(() => {
+          done++;
+          if (onProgress) onProgress(done, total);
+          next();
+        });
+      };
+      for (let i = 0; i < workers; i++) next();
+    });
+  }
+
+  function showLoadingOverlay(gameName, onCancel) {
+    const $mascot = el('div', { class: 'loading-mascot', 'aria-hidden': 'true' });
+    $mascot.innerHTML = window.svg3dImg ? window.svg3dImg('guinea-pig', 'loading-mascot-img') : '🐹';
+    const $barFill = el('div', { class: 'loading-bar-fill' });
+    const $pct = el('div', { class: 'loading-pct', 'aria-live': 'polite' }, '載入中… 0%');
+    const $tip = el('div', { class: 'loading-tip' }, LOADING_TIPS[rand(0, LOADING_TIPS.length - 1)]);
+    const $cancel = el('button', {
+      type: 'button', class: 'pill-btn loading-cancel',
+      onclick: () => { if (onCancel) onCancel(); }
+    }, '⬅️ 先不要玩');
+    const $box = el('div', { class: 'loading-box' },
+      el('div', { class: 'loading-logo' }, '🧱 方塊冒險島'),
+      $mascot,
+      el('div', { class: 'loading-game-name' }, gameName || ''),
+      el('div', { class: 'loading-bar', role: 'progressbar', 'aria-label': '遊戲載入進度' }, $barFill),
+      $pct,
+      $tip,
+      $cancel
+    );
+    const $overlay = el('div', { class: 'loading-overlay', role: 'dialog', 'aria-label': '遊戲載入中' }, $box);
+    document.body.appendChild($overlay);
+    let tipIdx = LOADING_TIPS.indexOf($tip.textContent);
+    const tipTimer = setInterval(() => {
+      tipIdx = (tipIdx + 1) % LOADING_TIPS.length;
+      $tip.textContent = LOADING_TIPS[tipIdx];
+    }, 2600);
+    let closed = false;
+    return {
+      setProgress(done, total) {
+        const pct = total ? Math.round(done / total * 100) : 100;
+        $barFill.style.width = pct + '%';
+        $pct.textContent = `載入中… ${pct}%`;
+      },
+      setReady() {
+        $barFill.style.width = '100%';
+        $pct.textContent = '準備好了！';
+        $cancel.hidden = true;
+      },
+      close() {
+        if (closed) return;
+        closed = true;
+        clearInterval(tipTimer);
+        $overlay.classList.add('loading-hide');
+        setTimeout(() => $overlay.remove(), 260);
+      }
+    };
+  }
+
+  // 開局後首屏還有幾張圖沒換完（英文單字圖等題目決定才知道的圖）
+  function pendingFirstScreenImages() {
+    let pending = 0;
+    $app.querySelectorAll('img[data-svg3d], img[data-enpic], img[src*="#monster:"]').forEach(() => { pending++; });
+    $app.querySelectorAll('img[src*=".svg"]').forEach(img => {
+      const m = (img.getAttribute('src') || '').match(/\/([a-z0-9-]+)\.svg/);
+      if (m && window.EN_PIC_CHUNK && window.EN_PIC_CHUNK[m[1]] &&
+          !(window.EN_PIC_DATA && window.EN_PIC_DATA[m[1]])) {
+        pending++;
+        if (window.loadEnPicSlug) window.loadEnPicSlug(m[1]);
+      }
+    });
+    return pending;
+  }
+
+  async function waitFirstScreenImages(maxMs) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < maxMs) {
+      if (pendingFirstScreenImages() === 0) return;
+      await sleepMs(80);
+    }
+  }
+
+  // 選單停在某款遊戲時先偷偷預抓（低併發），點下去通常就不用等
+  function prefetchGame(key) {
+    if (prefetchTimer) clearTimeout(prefetchTimer);
+    prefetchTimer = setTimeout(() => {
+      try {
+        const { tasks } = gamePreloadTasks(key);
+        runPreloadTasks(tasks.filter(t => !t.done()), null, 3);
+      } catch (_) { /* 預抓失敗不影響遊玩 */ }
+    }, 700);
+  }
+
   function launchGame(key, name) {
     if (!state.testMode) {
       if (window.Rewards && Rewards.getTotalPlayStatus) {
@@ -1711,10 +1876,54 @@
         }
       }
     }
-    state.currentGameKey = key;
-    state.currentGameName = name;
-    state.currentIsland = findIslandForKey(key);
-    App.games[key].start();
+    const seq = ++launchSeq;
+    const startNow = () => {
+      if (seq !== launchSeq) return false;
+      state.currentGameKey = key;
+      state.currentGameName = name;
+      state.currentIsland = findIslandForKey(key);
+      App.games[key].start();
+      return true;
+    };
+    let plan;
+    try { plan = gamePreloadTasks(key); } catch (_) { plan = { tasks: [], keys: [] }; }
+    const pending = plan.tasks.filter(t => !t.done());
+    if (!pending.length) { startNow(); return; } // 全載入過，直接開局
+    let started = false;
+    const overlay = showLoadingOverlay(name, () => {
+      if (!started) launchSeq++; // 還沒開局就取消：作廢這次啟動
+      overlay.close();
+    });
+    const t0 = Date.now();
+    (async () => {
+      await Promise.race([
+        runPreloadTasks(pending, (d, t) => overlay.setProgress(d, t), 6),
+        sleepMs(8000) // 網路太慢不無限等，先開局，圖到自動換上
+      ]);
+      if (seq !== launchSeq) return;
+      if (window.decodeSvg3dKeys) {
+        await Promise.race([window.decodeSvg3dKeys(plan.keys), sleepMs(1500)]);
+      }
+      const remain = 450 - (Date.now() - t0); // loading 至少秀一下，不閃爍
+      if (remain > 0) await sleepMs(remain);
+      if (seq !== launchSeq) return;
+      if (TIMED_GAMES.has(key)) {
+        overlay.close();
+        started = true;
+        startNow();
+        return;
+      }
+      overlay.setReady();
+      started = true;
+      try {
+        if (!startNow()) { overlay.close(); return; }
+      } catch (e) {
+        overlay.close();
+        throw e;
+      }
+      await waitFirstScreenImages(2500);
+      if (seq === launchSeq) overlay.close();
+    })();
   }
 
   /* ---------- 🗺️ 五大主題島嶼定義 ---------- */
@@ -1940,6 +2149,7 @@
       onChange: (idx, g) => {
         gameCarouselIndex[memKey] = idx;
         if (level === 'k') speakGameName(g); // Ollie 看不懂遊戲名，切換就唸
+        prefetchGame(g.key); // v252 停在這款就先預抓 3D 圖，點下去不用等
       }
     });
     // 遊玩次數徽章／鎖定狀態（沿用原卡片規則，雲端同步回來後由 cardUpdaters 刷新）
@@ -1972,6 +2182,7 @@
     if (level === 'k' && games.length) {
       setTimeout(() => speakGameName(games[carousel.getIndex()]), 350);
     }
+    if (games.length) prefetchGame(games[carousel.getIndex()].key); // v252 預抓目前選中遊戲的 3D 圖
     return carousel.$wrap;
   }
 

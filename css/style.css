@@ -6399,3 +6399,27 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
   .battle-field{height:98px} /* hero 90px 完整入框 */
   .fighter.boss{width:84px;height:84px} /* 原 98px 在手機高於戰場，頭被血條裁 */
 }
+
+/* ===== v252 進遊戲前預載 loading 畫面 =====
+   深藍底＋白字高對比（沿用全站規則），吉祥物彈跳、進度條金色漸層，
+   讀完淡出。z-index 蓋過頂欄與 modal，取消鈕可中途返回選單。 */
+.loading-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 20%,#1d2c5e 0%,#101a3d 55%,#0a1128 100%);
+  opacity:1;transition:opacity .25s ease;padding:24px;box-sizing:border-box}
+.loading-overlay.loading-hide{opacity:0;pointer-events:none}
+.loading-box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,100%);text-align:center}
+.loading-logo{color:#fff;font-weight:900;font-size:1.35rem;letter-spacing:.06em;text-shadow:0 2px 0 rgba(6,10,28,.85)}
+.loading-mascot{width:128px;height:128px;display:flex;align-items:center;justify-content:center;font-size:72px;
+  animation:loading-bounce 1s ease-in-out infinite}
+.loading-mascot-img{width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@keyframes loading-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.loading-game-name{color:#ffe9a8;font-weight:900;font-size:1.5rem;line-height:1.3;text-shadow:0 2px 0 rgba(6,10,28,.85)}
+.loading-bar{width:100%;height:18px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:2px solid rgba(255,255,255,.35);overflow:hidden;box-sizing:border-box}
+.loading-bar-fill{height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#f6c453,#ff9d3c);transition:width .18s ease}
+.loading-pct{color:#fff;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.loading-tip{color:#c9d6ff;font-size:.92rem;line-height:1.5;min-height:1.5em}
+.loading-cancel{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.loading-mascot{animation:none}}
