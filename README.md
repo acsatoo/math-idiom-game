@@ -81,7 +81,7 @@
 | 38 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
 | 39 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
 
-- v254 新遊戲 DEMO「一筆一筆畫動物」：12 生肖題庫、每隻 6 步簡單線條，示範動畫一筆一筆帶著畫＋虛線描摹＋語音指示，描到自動稱讚進下一步（也可手動），完成可塗色存圖；獨立頁 `demo-draw-zodiac.html`，尚未上架選單，說明見 docs/games/drawZodiac.md。
+- v255 刪除畫生肖 DEMO（demo-draw-zodiac.html 與 docs/games/drawZodiac.md 已移除）。
 - v245 六款3D化：翻牌/連連看/方格尋寶/計時算式/直式擂台/數獨。
 - v242/v243：賽車系列全部改現代 3D 風（極速數學賽車／部首極速賽車／Color Race 共用引擎：3D 夕陽看台場景背景、紅／粉／藍 3D 賽車依玩家塗裝、路邊錐筒／輪胎／松樹／棕櫚／方格旗滾動道具、答案閘門面板光澤（紅白拱門已移除，不擋賽道）、Turbo 氮氣瓶，svg3d chunk 022–025 lazy 載入、舊 canvas 保底，玩法判定不變）。
 - v241：算式海賊王改現代 3D 風（3D 海賊船甲板背景、7 位草帽夥伴 sprites、TNT／飛刀／石頭掉落物與寶藏箱，svg3d chunk 018–021 lazy 載入、舊 canvas 保底，玩法判定不變）。
