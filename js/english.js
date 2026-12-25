@@ -2259,12 +2259,27 @@
       $msg.textContent = '';
       updateHud();
       const lanes = shuffle([275, 385, 495, 605, 715].slice());
-      fish = words.map((w, i) => ({
-        word: w.w, correct: w === target, x: 95 + Math.random() * (W - 190), y: lanes[i],
-        dir: Math.random() < .5 ? 1 : -1, speed: cfg.speed * (0.8 + Math.random() * 0.5),
-        sprite: rand(0, 5), w: 168, h: 126, phase: Math.random() * 6.28,
-        caught: 0, flee: 0, spent: false
-      }));
+      // 魚種表（v269）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
+      const SPECIES = [
+        { key: 'harpoon-fish-0', w: 150, h: 113, sp: 1 }, { key: 'harpoon-fish-1', w: 168, h: 126, sp: 1 },
+        { key: 'harpoon-fish-2', w: 140, h: 105, sp: 1.1 }, { key: 'harpoon-fish-3', w: 178, h: 134, sp: .95 },
+        { key: 'harpoon-fish-4', w: 155, h: 116, sp: 1.05 }, { key: 'harpoon-fish-5', w: 165, h: 124, sp: 1 },
+        { key: 'harpoon-seahorse', w: 95, h: 164, sp: .65 }, { key: 'harpoon-puffer', w: 150, h: 123, sp: .85 },
+        { key: 'harpoon-jellyfish', w: 150, h: 139, sp: .6 }, { key: 'harpoon-octopus', w: 190, h: 150, sp: .8 },
+        { key: 'harpoon-turtle', w: 220, h: 128, sp: .6 }, { key: 'harpoon-tuna', w: 255, h: 136, sp: 1.05 },
+        { key: 'harpoon-manta', w: 275, h: 191, sp: .7 }, { key: 'harpoon-shark', w: 290, h: 179, sp: .75 }
+      ];
+      const species = shuffle(SPECIES.slice());
+      fish = words.map((w, i) => {
+        const s = species[i % species.length];
+        const scale = 0.92 + Math.random() * 0.16;
+        return {
+          word: w.w, correct: w === target, x: 95 + Math.random() * (W - 190), y: lanes[i],
+          dir: Math.random() < .5 ? 1 : -1, speed: cfg.speed * s.sp * (0.85 + Math.random() * 0.4),
+          key: s.key, w: Math.round(s.w * scale), h: Math.round(s.h * scale), phase: Math.random() * 6.28,
+          caught: 0, flee: 0, spent: false
+        };
+      });
       history.push({
         q: `看圖片叉魚：${target.cat || ''}`,
         ans: target.w,
@@ -2329,7 +2344,7 @@
       ctx.save(); ctx.translate(f.x, f.y + bob);
       if (f.caught) ctx.rotate(Math.sin(t * 18) * .25);
       ctx.scale(f.dir < 0 ? 1 : -1, 1); // 圖朝左
-      const img = window.svg3dImage ? window.svg3dImage('harpoon-fish-' + f.sprite) : null;
+      const img = window.svg3dImage ? window.svg3dImage(f.key) : null;
       if (img) ctx.drawImage(img, -f.w / 2, -f.h / 2, f.w, f.h);
       else { ctx.font = '64px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐟', 0, 0); }
       ctx.restore();
@@ -2388,15 +2403,17 @@
         ctx.beginPath(); ctx.arc(b.x + Math.sin(t + b.r) * 4, b.y, b.r, 0, 6.29); ctx.fill();
       });
       fish.forEach(f => {
+        const edge = f.w / 2 + 8;
         if (f.caught) { f.y += (GUN.y - 90 - f.y) * dt * 3.2; f.x += (GUN.x - f.x) * dt * 3.2; }
         else {
           f.x += f.dir * f.speed * (f.flee ? 3.2 : 1) * dt;
-          if (f.x > W - 88) { f.x = W - 88; f.dir = -1; }
-          if (f.x < 88) { f.x = 88; f.dir = 1; }
-          if (f.flee && Math.abs(f.x - (f.dir > 0 ? W - 88 : 88)) < 4) f.flee = 0;
+          if (f.x > W - edge) { f.x = W - edge; f.dir = -1; }
+          if (f.x < edge) { f.x = edge; f.dir = 1; }
+          if (f.flee && Math.abs(f.x - (f.dir > 0 ? W - edge : edge)) < 4) f.flee = 0;
         }
-        drawFish(f, t);
       });
+      // 大隻先畫、小隻後畫蓋在上面，單字牌不被大魚遮住
+      fish.slice().sort((a, b) => b.w - a.w).forEach(f => drawFish(f, t));
       let angle = -Math.PI / 2;
       if (aim) {
         angle = Math.atan2(aim.y - GUN.y, aim.x - GUN.x);
@@ -2409,7 +2426,7 @@
         if (h.state === 'fly') {
           h.x += h.vx * dt; h.y += h.vy * dt;
           let hit = null;
-          for (const f of fish) {
+          for (const f of fish.slice().sort((a, b) => a.w - b.w)) { // 小隻優先判定
             if (!f.caught && Math.abs(h.x - f.x) < f.w / 2 && Math.abs(h.y - f.y) < f.h / 2 + 14) { hit = f; break; }
           }
           if (hit) { h.state = 'back'; hitFish(hit); }
