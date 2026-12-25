@@ -35,3 +35,5 @@
 
 > v244：3D化（現代手遊風素材，svg3d chunk lazy載入，未載入保底原圖/emoji）。
 > v247：情境圖 emoji 長尾全換 3D——情境／選項 87 種 emoji 全覆蓋（補齊原缺 44 種，珊珊／Vic 情境標題圖一併換圖；en-pics 重用＋lt-* 新圖，pic3dHtml lazy 載入、未載入保底 emoji）。
+
+- v271 英文介面：本遊戲介面全英文（選單、loading、戰鬥／道具、提示按鈕、回顧、結算、轉盤、圖鑑彈窗皆無中文與注音；珊珊顯示 Shanshan）。

@@ -2,9 +2,9 @@
 
 純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。40 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），選島與各島遊戲選單皆為現代手遊風輪播（中間最大、左右露出、滑動／點兩邊／箭頭／圓點切換、點中間進入），40 款遊戲皆有專屬 SVG 大圖（無底色，主題圖案直接呈現在聚光燈下）；打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎；頂部 BAR 有任務／商店／圖鑑／獎勵入口，造型商店改賣 3D 整套套裝（每人 6 套，同一人換造型），可試穿、購買與裝備，套用到首頁人物與戰鬥舞台；舊單品已買者全額退幣。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=268
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=271
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=268`
+- **目前版本**：`?v=271`
 
 ## 👥 玩家與角色入口
 
@@ -78,10 +78,11 @@
 | 35 | [🔊 Phonics Match](docs/games/enPhonics.md) | `enPhonics` | 全體 |
 | 36 | [🗣️ Dialogue Practice](docs/games/enDialogue.md) | `enDialogue` | 全體 |
 | 37 | [🏎️ Color Race](docs/games/colorRace.md) | `colorRace` | Ollie / `54088` |
-| 38 | [🔤 自然發音拼讀](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
-| 39 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
-| 40 | [🏹 魚叉小獵人 Harpoon Fish](docs/games/harpoonFish.md) | `harpoonFish` | 全體 |
+| 38 | [🔤 Phonics Spell](docs/games/phonicsSpell.md) | `phonicsSpell` | 全體 |
+| 39 | [🗣️ Roleplay Chat](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
+| 40 | [🏹 Harpoon Fish](docs/games/harpoonFish.md) | `harpoonFish` | 全體 |
 
+- v271 魚叉小獵人比例再調整：畫面改寬1:高0.9（canvas 720×720→720×648，舞台滿版寬、高度依 10/9 等比，背景 cover 裁切），魚道全壓到上 3/4（下 1/4 不出現魚，含單字牌；大隻配上層魚道、依魚數均勻分布），14 種生物與單字牌字體再縮小 10%（海馬寬 66→59～鯊魚寬 203→183、單字牌 32→29px），解決畫面太擠。同版英文遊戲介面全英文：英文島選單、loading、戰鬥／夥伴／道具、題目提示按鈕、回顧、結算、轉盤獎狀、圖鑑彈窗、冷卻／休息畫面與頂部 BAR 皆不出現中文與注音（珊珊顯示 Shanshan、怪獸用英文名；字卡獎勵照常發放，英文畫面以 Prize Card 呈現；Roleplay 情境目標與 Phonics Spell 說明改英文，Dialogue 解析改英文句型提示）。
 - v270 魚叉小獵人畫面改 1:1、魚縮小：canvas 邏輯尺寸 720×960（3:4）→720×720（1:1），舞台維持滿版寬、高度依 1:1 等比；14 種生物整體縮小約 30%（海馬寬 95→66～鯊魚寬 290→203，大小比例與速度係數不變），魚道重新分布（205–545）、魚叉槍上移、背景圖 cover 裁切填滿 1:1 不拉伸。
 - v269 魚叉小獵人魚種擴充：新增鯊魚／海龜／章魚／鮪魚大魚／魟魚／海馬／河豚／水母 8 種 3D 生物（生成圖切格 rembg 去背、逐張目視完整，魟魚翻面統一朝左），加上原 6 色小魚共 14 種；比例有大有小（海馬寬 95～鯊魚寬 290，另 ±8% 隨機縮放），大型生物游得慢、小型游得快，每輪抽不重複物種；大隻先畫小隻蓋上、命中判定小隻優先、左右邊界依體寬。素材拆 svg3d chunk 062–064（各 <75KB）lazy 載入、loading 預載（harpoon- 前綴自動涵蓋）。
 - v268 魚叉小獵人畫面改滿版寬：舞台寬度由 `min(100%,720px,calc((100dvh - 300px)*3/4))` 改為 `width:100%`，與上方對戰視窗同寬（同在 main 容器內）；維持 3:4 比例依寬度等比放大，canvas 邏輯尺寸 720×960 不變、座標判定依比例換算。

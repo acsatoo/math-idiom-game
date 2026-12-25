@@ -28,7 +28,7 @@
       return m ? `v${m[1]}` : '';
     } catch (_) { return ''; }
   })();
-  if ($version && APP_VERSION) { $version.textContent = `版本 ${APP_VERSION}`; $version.hidden = false; }
+  if ($version && APP_VERSION) { $version.textContent = APP_VERSION; $version.hidden = false; }
 
   const state = {
     level: null,          // 'k' | 'g12' | 'g3'
@@ -37,6 +37,21 @@
     currentGameKey: null,
     currentGameName: ''
   };
+
+  // v271 英文遊戲全英文介面：英文島所有入口（含程度變體）共用判定，
+  // 戰鬥／道具／loading／結算／轉盤等共用 UI 依此切換，不出現中文與注音。
+  const EN_GAME_KEYS = new Set([
+    'enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8',
+    'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8',
+    'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay',
+    'colorRace', 'harpoonFish'
+  ]);
+  function isEnglishGameKey(key) { return EN_GAME_KEYS.has(key); }
+  function isEnglishUi() { return isEnglishGameKey(state.currentGameKey); }
+  function isEnglishChrome() { return isEnglishUi() || state.currentIsland === 'en'; }
+  function displayPlayerName(player, en) {
+    return en && player === '珊珊' ? 'Shanshan' : player;
+  }
 
   let cleanupFn = null;
 
@@ -352,7 +367,7 @@
   function speakBtn(getText, lang) {
     if (!synth) return null;
     return el('button', {
-      class: 'speak-btn', 'aria-label': '朗讀',
+      class: 'speak-btn', 'aria-label': lang === 'en' ? 'Listen' : '朗讀',
       onclick: (e) => {
         e.stopPropagation();
         const t = typeof getText === 'function' ? getText() : getText;
@@ -365,7 +380,7 @@
     if (!synth) return null;
     return el('button', {
       type: 'button',
-      class: 'opt-speak-btn', 'aria-label': '朗讀這個選項', title: '聽一聽這個選項',
+      class: 'opt-speak-btn', 'aria-label': lang === 'en' ? 'Listen to this choice' : '朗讀這個選項', title: lang === 'en' ? 'Listen to this choice' : '聽一聽這個選項',
       onclick: (e) => {
         e.stopPropagation(); e.preventDefault();
         const t = typeof getText === 'function' ? getText() : getText;
@@ -567,6 +582,7 @@
 
   /* ---------- 打怪闖關戰場元件 ---------- */
   function createBattle({ heroMaxHp, bossMaxHp, capBossHp, atk, isEn = false, endlessBoss = false } = {}) {
+    const enUi = !!(isEn || isEnglishUi());
     let m = pickMonster();
     const hMax = heroMaxHp || m.heroHp;
     let bMax = bossMaxHp || m.hp;
@@ -584,7 +600,7 @@
     const $heroFill = el('div', { class: 'hp-fill hero' });
     const $bossFill = el('div', { class: 'hp-fill boss' });
     const $heroBox = el('div', { class: 'hp-box' },
-      el('div', { class: 'hp-label' }, el('span', null, isEn ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
+      el('div', { class: 'hp-label' }, el('span', null, enUi ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
       el('div', { class: 'hp-track' }, $heroTrail, $heroFill)
     );
     const $bossInfo = el('div', { class: 'hp-label boss-label' });
@@ -621,14 +637,20 @@
       const initLabel = pSk.id === 'shield' ? '×1'
         : (pSk.id === 'coin' ? `+${activePartner.coinBonus}`
         : (pSk.id === 'time' ? '+5s'
-        : (pSk.id === 'luck' ? '+5%' : '連3')));
+        : (pSk.id === 'luck' ? '+5%' : (enUi ? 'COMBO' : '連3'))));
       $partnerStatus = el('span', { class: 'pc-status' }, initLabel);
       $partnerChip = el('div', {
         class: `partner-chip sk-${pSk.id}`,
         style: `border-color:${pSk.color}`,
-        title: `${activePartner.monster.zh}：${pSk.desc}`
+        title: enUi ? `${activePartner.monster.en}: ${({
+          shield: 'Blocks one wrong answer with no HP loss.',
+          coin: 'Earn bonus coins when you clear the game.',
+          time: 'Start timed games with extra time.',
+          luck: 'Bonus wheel chance +5%.',
+          combo: 'Every 3-hit combo deals double damage.'
+        })[pSk.id] || 'Partner skill'}` : `${activePartner.monster.zh}：${pSk.desc}`
       },
-        el('img', { src: pImg, alt: activePartner.monster.zh }),
+        el('img', { src: pImg, alt: enUi ? activePartner.monster.en : activePartner.monster.zh }),
         el('span', { class: 'pc-icon' }, pSk.icon),
         $partnerStatus
       );
@@ -684,7 +706,7 @@
 
     if (showPig) {
       gpSvgWrap = el('div', { class: 'gp-svg-wrap', html: guineaPigWheelSvg(0) });
-      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap);
+      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: enUi ? 'Answer faster to make the guinea pig run faster!' : '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap);
       gpTimer = setInterval(() => {
         if (!$stage.isConnected) {
           clearInterval(gpTimer); gpTimer = null;
@@ -729,11 +751,19 @@
           type: 'button',
           class: `battle-item-btn r-${meta.rarity}` + (armed ? ' armed' : ''),
           disabled: armed,
-          title: meta.desc,
+          title: enUi ? ({
+            shield: 'Blocks one wrong answer with no HP loss.',
+            lens: 'Removes one wrong choice.',
+            hourglass: 'Adds time or slows the game down.',
+            carrot: 'Double damage for the next 3 correct answers.',
+            magnet: 'Earn 15 bonus coins when you clear the game.',
+            heart: 'Restore 3 HP now.',
+            clover: 'Bonus wheel chance +15%.'
+          })[id] || meta.desc : meta.desc,
           onclick: () => activateItem(id, meta)
         },
           el('span', { class: 'bi-icon' }, meta.icon),
-          el('span', { class: 'bi-cnt' }, armed ? '已啟用' : `×${cnt}`)
+          el('span', { class: 'bi-cnt' }, armed ? (enUi ? 'ON' : '已啟用') : `×${cnt}`)
         );
         $itemBar.appendChild($b);
       });
@@ -743,7 +773,7 @@
     function activateItem(id, meta) {
       if (!window.Rewards || !Rewards.useItem) return;
       if (id === 'heart' && heroHp >= hMax) {
-        showFx('❤️ 血量已經滿囉！', 'shield-block');
+        showFx(enUi ? '❤️ HP is already full!' : '❤️ 血量已經滿囉！', 'shield-block');
         return;
       }
       if (id === 'lens') {
@@ -762,12 +792,12 @@
           }
         }
         if (!eliminated) {
-          showFx('🔍 這題不適用放大鏡喔（未扣除）', 'shield-block');
+          showFx(enUi ? '🔍 The hint lens cannot be used here. (Not used)' : '🔍 這題不適用放大鏡喔（未扣除）', 'shield-block');
           return;
         }
         Rewards.useItem(currentPlayer(), id);
         itemLensUsed = true;
-        showFx('🔍 放大鏡刪掉 1 個錯選項！', 'shield-block');
+        showFx(enUi ? '🔍 One wrong choice removed!' : '🔍 放大鏡刪掉 1 個錯選項！', 'shield-block');
         sfx('good');
         renderItemBar();
         return;
@@ -775,14 +805,14 @@
       if (id === 'hourglass') {
         if (itemHourglassUsed) return;
         if (typeof hourglassFn !== 'function') {
-          showFx('⏳ 本關不適用沙漏喔（未扣除）', 'shield-block');
+          showFx(enUi ? '⏳ The hourglass cannot be used here. (Not used)' : '⏳ 本關不適用沙漏喔（未扣除）', 'shield-block');
           return;
         }
         Rewards.useItem(currentPlayer(), id);
         itemHourglassUsed = true;
         state.battleItemBuffs.hourglass = true;
         hourglassFn(8);
-        showFx('⏳ 沙漏啟動！+8 秒／放慢！', 'shield-block');
+        showFx(enUi ? '⏳ Hourglass on! +8 seconds / slower!' : '⏳ 沙漏啟動！+8 秒／放慢！', 'shield-block');
         sfx('good');
         renderItemBar();
         return;
@@ -791,29 +821,29 @@
       if (!res.ok) return;
       if (id === 'shield') {
         shieldLeft++;
-        showFx('🛡️ 免死金牌已啟動！', 'shield-block');
+        showFx(enUi ? '🛡️ Shield on!' : '🛡️ 免死金牌已啟動！', 'shield-block');
         sfx('good');
       } else if (id === 'carrot') {
         doubleDmgLeft += 3;
         if (showPig && gpLevel < 4) setPigLevel(4);
-        showFx('⚡ 爆氣胡蘿蔔！3 題雙倍傷害！', 'crit');
+        showFx(enUi ? '⚡ Power Carrot! Double damage for 3 hits!' : '⚡ 爆氣胡蘿蔔！3 題雙倍傷害！', 'crit');
         sfx('fever');
       } else if (id === 'magnet') {
         itemMagnet = true;
         state.battleItemBuffs.magnet = true;
-        showFx('🧲 吸金磁鐵已啟動！過關 +15', 'shield-block');
+        showFx(enUi ? '🧲 Coin Magnet on! +15 coins on clear' : '🧲 吸金磁鐵已啟動！過關 +15', 'shield-block');
         sfx('good');
       } else if (id === 'heart') {
         const healed = Math.min(3, hMax - heroHp);
         heroHp = Math.min(hMax, heroHp + 3);
-        showFx(`❤️ 急救愛心果！+${healed} 愛心`, 'slash');
+        showFx(enUi ? `❤️ Healing Heart! +${healed} HP` : `❤️ 急救愛心果！+${healed} 愛心`, 'slash');
         spawnParticles('hero', ['#fb7185', '#f43f5e', '#fde047', '#ffffff'], 12);
         sfx('good');
         sync();
       } else if (id === 'clover') {
         itemClover = true;
         state.battleItemBuffs.clover = true;
-        showFx('🍀 四葉草啟動！BONUS +15%', 'shield-block');
+        showFx(enUi ? '🍀 Lucky Clover on! BONUS +15%' : '🍀 四葉草啟動！BONUS +15%', 'shield-block');
         sfx('good');
       }
       renderItemBar();
@@ -869,8 +899,8 @@
       $bossInfo.innerHTML = '';
       $bossInfo.appendChild(el('span', { class: 'boss-title' },
         el('span', { class: 'tier-badge', style: `background:${m.color}` }, `LV.${m.tier}`),
-        el('span', { class: 'boss-name' }, isEn ? m.en : m.zh),
-        el('span', { class: 'atk-tag' }, isEn ? `ATK ${bAtk}` : `攻${bAtk}`)
+        el('span', { class: 'boss-name' }, enUi ? m.en : m.zh),
+        el('span', { class: 'atk-tag' }, enUi ? `ATK ${bAtk}` : `攻${bAtk}`)
       ));
       $bossInfo.appendChild($bossHpTxt);
       $bossImg.src = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+m.id;
@@ -893,8 +923,8 @@
 
       if (!showPig && combo >= 2) {
         $combo.textContent = combo >= 5
-          ? (isEn ? `⚡ x${combo} ULTRA!` : `⚡ x${combo} 無雙連擊！`)
-          : (isEn ? `🔥 x${combo} COMBO` : `🔥 x${combo} 連擊`);
+          ? (enUi ? `⚡ x${combo} ULTRA!` : `⚡ x${combo} 無雙連擊！`)
+          : (enUi ? `🔥 x${combo} COMBO` : `🔥 x${combo} 連擊`);
         $combo.classList.add('show');
         $combo.classList.toggle('fire', combo >= 4);
       } else {
@@ -985,12 +1015,12 @@
       shakeStage((isPartnerCombo || isCarrot) ? 'shake-lg' : 'shake-sm');
       showFx(
         isCarrot
-          ? (isEn ? `⚡ CARROT x2! -${dmg}` : `⚡ 爆氣胡蘿蔔雙倍！-${dmg}`)
+          ? (enUi ? `⚡ CARROT x2! -${dmg}` : `⚡ 爆氣胡蘿蔔雙倍！-${dmg}`)
           : (isPartnerCombo
-            ? (isEn ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
+            ? (enUi ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
             : (isCrit
-              ? (isEn ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
-              : (isEn ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'))),
+              ? (enUi ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
+              : (enUi ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'))),
         (isCarrot || isPartnerCombo || isCrit) ? 'crit' : 'slash'
       );
       if (bossHp === 0) {
@@ -1004,10 +1034,10 @@
           bAtk = atk || m.atk;
           bossHp = bMax;
           renderBossMeta();
-          showFx(isEn ? `💥 K.O.! Next: LV.${m.tier} ${m.en}` : `💥 K.O.！出現 LV.${m.tier} ${m.zh}`, 'ko-banner');
+          showFx(enUi ? `💥 K.O.! Next: LV.${m.tier} ${m.en}` : `💥 K.O.！出現 LV.${m.tier} ${m.zh}`, 'ko-banner');
         } else {
           $boss.classList.add('ko');
-          showFx(isEn ? '💥 K.O.! VICTORY!' : '💥 K.O.！討伐成功！', 'ko-banner');
+          showFx(enUi ? '💥 K.O.! VICTORY!' : '💥 K.O.！討伐成功！', 'ko-banner');
         }
       } else {
         sfx('slash', combo);
@@ -1022,11 +1052,11 @@
       // 🛡️ 盾牌系夥伴：每局抵擋 1 次答錯不扣血（仍顯示正確答案）
       if (shieldLeft > 0) {
         shieldLeft--;
-        if ($partnerStatus) $partnerStatus.textContent = '已擋';
+        if ($partnerStatus) $partnerStatus.textContent = enUi ? 'BLOCKED' : '已擋';
         if ($partnerChip) $partnerChip.classList.add('used');
         flash($hero, 'attack');
         spawnParticles('hero', ['#38bdf8', '#7dd3fc', '#ffffff', '#0ea5e9'], 14);
-        showFx(isEn ? '🛡️ PARTNER SHIELD!' : '🛡️ 夥伴擋下傷害！', 'shield-block');
+        showFx(enUi ? '🛡️ PARTNER SHIELD!' : '🛡️ 夥伴擋下傷害！', 'shield-block');
         sfx('flip');
         sync();
         return { heroDead: false, dmg: 0, blocked: true };
@@ -1037,7 +1067,7 @@
       spawnBeam();
       spawnParticles('hero', ['#ff3b30', '#ff9500', '#ffe066', '#ffffff'], 10);
       shakeStage('shake-lg hurt-flash');
-      showFx(isEn ? `🔥 HIT! -${dmg} ❤️` : `🔥 怪獸攻擊！-${dmg} ❤️`, 'chomp');
+      showFx(enUi ? `🔥 HIT! -${dmg} ❤️` : `🔥 怪獸攻擊！-${dmg} ❤️`, 'chomp');
       sfx('chomp');
       if (heroHp === 0) $hero.classList.add('ko');
       sync();
@@ -1108,6 +1138,9 @@
   // 頂部 BAR 任務／商店／圖鑑／獎勵入口：選好玩家後（level 畫面，含島嶼子頁）顯示；
   // 圖鑑／獎勵測試模式不顯示，任務與商店保留（54088 可免費試穿／模擬購買，不寫紀錄）
   function updateTopNav() {
+    const enChrome = isEnglishChrome();
+    if ($home) $home.setAttribute('aria-label', enChrome ? 'Back' : '回首頁');
+    if ($sound) $sound.setAttribute('aria-label', enChrome ? 'Sound' : '音效');
     const show = currentScreen === 'level' && !state.testMode && !!LEVELS[state.level];
     const showQuest = currentScreen === 'level' && !!LEVELS[state.level];
     if ($questBtn) $questBtn.hidden = !showQuest;
@@ -1123,30 +1156,35 @@
         const ctx = getDailyQuestContext();
         if (ctx) {
           const dq = ctx.dailyQuests;
-          $questBtn.innerHTML = `📜 <span class="quest-word">任務 </span>${dq.completedCount}/3`;
-          $questBtn.title = dq.claimed
-            ? '今日冒險任務：每日寶箱已領取'
-            : (dq.allDone ? '今日冒險任務：全部完成，點我開每日寶箱！' : `今日冒險任務：已完成 ${dq.completedCount} / 3`);
+          $questBtn.innerHTML = enChrome ? `📜 <span class="quest-word">Quests </span>${dq.completedCount}/3` : `📜 <span class="quest-word">任務 </span>${dq.completedCount}/3`;
+          $questBtn.title = enChrome
+            ? (dq.claimed ? 'Daily quests: chest claimed' : (dq.allDone ? 'Daily quests: all done — open your chest!' : `Daily quests: ${dq.completedCount} / 3 done`))
+            : (dq.claimed
+              ? '今日冒險任務：每日寶箱已領取'
+              : (dq.allDone ? '今日冒險任務：全部完成，點我開每日寶箱！' : `今日冒險任務：已完成 ${dq.completedCount} / 3`));
           $questBtn.classList.toggle('quest-ready', dq.allDone && !dq.claimed);
         }
       }
       if ($shopBtn && showQuest) {
         const coins = Rewards.loadLocal ? Rewards.loadLocal(player).coins : 0;
-        $shopBtn.title = state.testMode
-          ? '造型商店：54088 測試模式免費試穿，不寫入紀錄'
-          : `造型商店：衣服／褲子／鞋子／髮型／眼鏡／武器（目前 ${coins} 金幣）`;
+        $shopBtn.innerHTML = enChrome ? '🛍️ <span class="shop-word">Shop</span>' : '🛍️ <span class="shop-word">商店</span>';
+        $shopBtn.title = enChrome
+          ? (state.testMode ? 'Outfit shop: test mode, free to try' : `Outfit shop (${coins} coins)`)
+          : (state.testMode
+            ? '造型商店：54088 測試模式免費試穿，不寫入紀錄'
+            : `造型商店：衣服／褲子／鞋子／髮型／眼鏡／武器（目前 ${coins} 金幣）`);
       }
       if (!show) return;
       const ds = Rewards.getDexStatus ? Rewards.getDexStatus(player) : null;
       if ($dexBtn && ds) {
-        $dexBtn.textContent = ds.pendingSpins > 0 ? `📖 圖鑑 🎁×${ds.pendingSpins}` : `📖 圖鑑 ${ds.unlockedCount}/${ds.total}`;
-        $dexBtn.title = `怪獸圖鑑：已收服 ${ds.unlockedCount} / ${ds.total} 隻`;
+        $dexBtn.textContent = enChrome ? (ds.pendingSpins > 0 ? `📖 Dex 🎁×${ds.pendingSpins}` : `📖 Dex ${ds.unlockedCount}/${ds.total}`) : (ds.pendingSpins > 0 ? `📖 圖鑑 🎁×${ds.pendingSpins}` : `📖 圖鑑 ${ds.unlockedCount}/${ds.total}`);
+        $dexBtn.title = enChrome ? `Monster Dex: ${ds.unlockedCount} / ${ds.total} caught` : `怪獸圖鑑：已收服 ${ds.unlockedCount} / ${ds.total} 隻`;
       }
       const st = Rewards.loadLocal ? Rewards.loadLocal(player) : null;
       if ($hubBtn && st) {
         const ct = Object.values(st.cards || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-        $hubBtn.textContent = '🎁 獎勵';
-        $hubBtn.title = `獎勵與兌換中心：金幣 ${st.coins}・卡片 ${ct}・證書 ${st.certs}・兌換券 ${st.vouchers.length}`;
+        $hubBtn.textContent = enChrome ? '🎁 Rewards' : '🎁 獎勵';
+        $hubBtn.title = enChrome ? `Rewards: ${st.coins} coins, ${ct} cards, ${st.certs} certificates, ${st.vouchers.length} vouchers` : `獎勵與兌換中心：金幣 ${st.coins}・卡片 ${ct}・證書 ${st.certs}・兌換券 ${st.vouchers.length}`;
       }
     } catch (e) { /* 頂部標籤更新失敗不影響畫面 */ }
   }
@@ -1383,7 +1421,7 @@
     if (synth) synth.cancel();
     $app.innerHTML = '';
     [].concat(nodes).forEach(n => n && $app.appendChild(n));
-    $title.textContent = title || '🧱 方塊冒險島';
+    $title.textContent = title || (isEnglishChrome() ? '🧱 Block Adventure Island' : '🧱 方塊冒險島');
     $home.hidden = !showHome;
     updateTopNav();
     applyZhuyin();
@@ -1393,7 +1431,7 @@
 
   function applyZhuyin() {
     // Ollie／珊珊顯示注音；Vic 不顯示（v195 起移除注音開關）
-    const show = state.level === 'k' || state.level === 'g12';
+    const show = (state.level === 'k' || state.level === 'g12') && !isEnglishChrome();
     document.body.classList.toggle('no-zhuyin', !show);
   }
 
@@ -1656,17 +1694,18 @@
   }
 
   function showCooldownModal(gameName, waitMin) {
+    const enUi = isEnglishUi();
     sfx('bad');
     const backdrop = el('div', { class: 'modal-backdrop' },
       el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
         el('div', { style: 'font-size:3.2rem' }, '⏳'),
-        el('h3', { class: 'modal-title' }, '這個遊戲先休息一下喔！'),
+        el('h3', { class: 'modal-title' }, enUi ? 'Time for this game to rest!' : '這個遊戲先休息一下喔！'),
         el('div', { style: 'font-size:1.05rem;font-weight:800;color:#3a4660;line-height:1.6' },
-          `「${gameName}」這 1 小時已經玩滿 5 次囉！\n大約再等 ${waitMin} 分鐘就可以再玩，先去挑戰別的遊戲吧！`),
+          enUi ? `You played "${gameName}" 5 times in the last hour!\nCome back in about ${waitMin} minutes, or try another game!` : `「${gameName}」這 1 小時已經玩滿 5 次囉！\n大約再等 ${waitMin} 分鐘就可以再玩，先去挑戰別的遊戲吧！`),
         el('button', {
           class: 'action-btn c-blue',
           onclick: () => backdrop.remove()
-        }, '👍 我知道了')
+        }, enUi ? '👍 Got it' : '👍 我知道了')
       )
     );
     backdrop.addEventListener('click', () => backdrop.remove());
@@ -1674,25 +1713,26 @@
   }
 
   function showRestLockScreen(player, waitMin, totalUsed, totalLimit) {
+    const enUi = isEnglishChrome();
     const $tips = el('div', { class: 'rest-tips' },
-      el('div', { class: 'rest-tip-item' }, '💧 喝一杯水'),
-      el('div', { class: 'rest-tip-item' }, '🌳 看看遠方綠葉'),
-      el('div', { class: 'rest-tip-item' }, '🤸 起來伸懶腰'),
-      el('div', { class: 'rest-tip-item' }, '📖 翻翻喜歡的故事書')
+      el('div', { class: 'rest-tip-item' }, enUi ? '💧 Drink some water' : '💧 喝一杯水'),
+      el('div', { class: 'rest-tip-item' }, enUi ? '🌳 Look at the trees' : '🌳 看看遠方綠葉'),
+      el('div', { class: 'rest-tip-item' }, enUi ? '🤸 Stretch your body' : '🤸 起來伸懶腰'),
+      el('div', { class: 'rest-tip-item' }, enUi ? '📖 Read a story book' : '📖 翻翻喜歡的故事書')
     );
     const $box = el('div', { class: 'rest-lock-card' },
       el('div', { class: 'rest-lock-emoji' }, '😴👀🌙'),
-      el('h2', { class: 'rest-lock-title' }, `${player}，你已經玩太久囉！`),
+      el('h2', { class: 'rest-lock-title' }, enUi ? `${displayPlayerName(player, true)}, time for a break!` : `${player}，你已經玩太久囉！`),
       el('p', { class: 'rest-lock-desc' },
-        `1 小時內已經完成 ${totalUsed} / ${totalLimit} 次遊戲，眼睛和小腦袋需要充充電啦！`),
-      el('div', { class: 'rest-lock-timer' }, `⏳ 暫停開放中・約 ${waitMin} 分鐘後再來玩！`),
+        enUi ? `You finished ${totalUsed} / ${totalLimit} games in one hour. Your eyes and brain need a recharge!` : `1 小時內已經完成 ${totalUsed} / ${totalLimit} 次遊戲，眼睛和小腦袋需要充充電啦！`),
+      el('div', { class: 'rest-lock-timer' }, enUi ? `⏳ Paused — come back in about ${waitMin} minutes!` : `⏳ 暫停開放中・約 ${waitMin} 分鐘後再來玩！`),
       $tips,
       el('div', { class: 'rest-lock-actions' },
-        el('button', { class: 'action-btn c-blue', onclick: showHome }, '🏠 回首頁選其他人'),
-        el('button', { class: 'action-btn c-orange', onclick: () => window.Rewards && Rewards.showHub(player) }, '🎁 查看我的獎勵')
+        el('button', { class: 'action-btn c-blue', onclick: showHome }, enUi ? '🏠 Home' : '🏠 回首頁選其他人'),
+        el('button', { class: 'action-btn c-orange', onclick: () => window.Rewards && Rewards.showHub(player) }, enUi ? '🎁 My Rewards' : '🎁 查看我的獎勵')
       )
     );
-    setScreen([$box], { title: '😴 休息時間到囉', screen: 'level' });
+    setScreen([$box], { title: enUi ? '😴 Break Time' : '😴 休息時間到囉', screen: 'level' });
   }
 
   /* ---------- v252 進遊戲前預載 + loading 畫面 ----------
@@ -1721,6 +1761,12 @@
     bodyDoctor: ['doctor-', 'lt-']
   };
   const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gp-wheel-', 'guinea-pig', 'gacha'];
+  const LOADING_TIPS_EN = [
+    'Tip: Answer faster to make the guinea pig run faster!',
+    'Tip: Correct answers in a row build your combo!',
+    'Tip: Beat monsters to fill your Monster Dex!',
+    'Tip: Finish daily quests to open the chest!'
+  ];
   const LOADING_TIPS = [
     '小提示：答得越快，天竺鼠跑得越拼命！',
     '小提示：連續答對可以累積連擊，傷害更高！',
@@ -1780,41 +1826,43 @@
   }
 
   function showLoadingOverlay(gameName, onCancel) {
+    const enUi = isEnglishUi();
+    const tips = enUi ? LOADING_TIPS_EN : LOADING_TIPS;
     const $mascot = el('div', { class: 'loading-mascot', 'aria-hidden': 'true' });
     $mascot.innerHTML = window.svg3dImg ? window.svg3dImg('guinea-pig', 'loading-mascot-img') : '🐹';
     const $barFill = el('div', { class: 'loading-bar-fill' });
-    const $pct = el('div', { class: 'loading-pct', 'aria-live': 'polite' }, '載入中… 0%');
-    const $tip = el('div', { class: 'loading-tip' }, LOADING_TIPS[rand(0, LOADING_TIPS.length - 1)]);
+    const $pct = el('div', { class: 'loading-pct', 'aria-live': 'polite' }, enUi ? 'Loading… 0%' : '載入中… 0%');
+    const $tip = el('div', { class: 'loading-tip' }, tips[rand(0, tips.length - 1)]);
     const $cancel = el('button', {
       type: 'button', class: 'pill-btn loading-cancel',
       onclick: () => { if (onCancel) onCancel(); }
-    }, '⬅️ 先不要玩');
+    }, enUi ? '⬅️ Not now' : '⬅️ 先不要玩');
     const $box = el('div', { class: 'loading-box' },
-      el('div', { class: 'loading-logo' }, '🧱 方塊冒險島'),
+      el('div', { class: 'loading-logo' }, enUi ? '🧱 Block Adventure Island' : '🧱 方塊冒險島'),
       $mascot,
       el('div', { class: 'loading-game-name' }, gameName || ''),
-      el('div', { class: 'loading-bar', role: 'progressbar', 'aria-label': '遊戲載入進度' }, $barFill),
+      el('div', { class: 'loading-bar', role: 'progressbar', 'aria-label': enUi ? 'Loading progress' : '遊戲載入進度' }, $barFill),
       $pct,
       $tip,
       $cancel
     );
-    const $overlay = el('div', { class: 'loading-overlay', role: 'dialog', 'aria-label': '遊戲載入中' }, $box);
+    const $overlay = el('div', { class: 'loading-overlay', role: 'dialog', 'aria-label': enUi ? 'Loading game' : '遊戲載入中' }, $box);
     document.body.appendChild($overlay);
-    let tipIdx = LOADING_TIPS.indexOf($tip.textContent);
+    let tipIdx = tips.indexOf($tip.textContent);
     const tipTimer = setInterval(() => {
-      tipIdx = (tipIdx + 1) % LOADING_TIPS.length;
-      $tip.textContent = LOADING_TIPS[tipIdx];
+      tipIdx = (tipIdx + 1) % tips.length;
+      $tip.textContent = tips[tipIdx];
     }, 2600);
     let closed = false;
     return {
       setProgress(done, total) {
         const pct = total ? Math.round(done / total * 100) : 100;
         $barFill.style.width = pct + '%';
-        $pct.textContent = `載入中… ${pct}%`;
+        $pct.textContent = enUi ? `Loading… ${pct}%` : `載入中… ${pct}%`;
       },
       setReady() {
         $barFill.style.width = '100%';
-        $pct.textContent = '準備好了！';
+        $pct.textContent = enUi ? 'Ready!' : '準備好了！';
         $cancel.hidden = true;
       },
       close() {
@@ -1862,6 +1910,10 @@
   }
 
   function launchGame(key, name) {
+    // 先記下要開的遊戲：冷卻／休息／loading 畫面也要知道用哪種語言（v271 英文遊戲全英文）
+    state.currentGameKey = key;
+    state.currentGameName = name;
+    state.currentIsland = findIslandForKey(key);
     if (!state.testMode) {
       if (window.Rewards && Rewards.getTotalPlayStatus) {
         const ts = Rewards.getTotalPlayStatus(currentPlayer());
@@ -1943,8 +1995,8 @@
       keys: ['meaning', 'blank', 'frogRiver', 'context', 'search', 'typoHunt', 'radicalRace', 'readingDetective']
     },
     {
-      id: 'en', emoji: '☁️', name: '英文天空城',
-      desc: '看圖選字、拼字、自然發音與情境對話，開口說英文。適合想練聽力、勇敢開口的人！',
+      id: 'en', emoji: '☁️', name: 'English Sky City',
+      desc: 'Pictures, spelling, phonics and real-life conversations. Listen, speak and play in English!',
       cls: 'isl-en', accent: '#5a9ec9',
       keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace', 'harpoonFish']
     },
@@ -2014,7 +2066,7 @@
     });
 
     const dots = items.map((item, i) => el('button', {
-      type: 'button', class: 'carousel-dot', 'aria-label': `選${item.name}`,
+      type: 'button', class: 'carousel-dot', 'aria-label': opts.en ? `Choose ${item.name}` : `選${item.name}`,
       onclick: () => go(i)
     }));
     const $prev = el('button', {
@@ -2120,32 +2172,34 @@
   /* ---------- 🎠 各島遊戲選單輪播（v192 共用框架；難度開放沿用 buildGameEntries） ---------- */
   const gameCarouselIndex = {}; // 記住每島選中的遊戲（回選單不跳回第一款）
   function buildGameCarousel(level, isl, games, iSt, player, isTest, cardUpdaters) {
+    const enMenu = isl.id === 'en';
     const memKey = `${level}:${isl.id}`;
     const items = games.map(g => Object.assign({}, g, {
-      aria: `${g.name}，${g.sub}${iSt.wonKeys.includes(g.key) ? '，今日已通關' : ''}`,
+      aria: enMenu ? `${g.name}. ${g.sub}${iSt.wonKeys.includes(g.key) ? '. Cleared today' : ''}` : `${g.name}，${g.sub}${iSt.wonKeys.includes(g.key) ? '，今日已通關' : ''}`,
       data: { key: g.key }
     }));
     const carousel = buildCarousel({
       wrapClass: 'game-carousel-wrap',
       slideClass: 'game-slide',
-      ariaLabel: `${isl.name}遊戲選單，左右滑動或點兩邊的遊戲切換，點中間的遊戲開始玩`,
+      ariaLabel: enMenu ? `${isl.name} games. Swipe or tap a side game to switch, tap the middle game to play` : `${isl.name}遊戲選單，左右滑動或點兩邊的遊戲切換，點中間的遊戲開始玩`,
       items,
       initialIndex: gameCarouselIndex[memKey] || 0,
       spacing: 76,
       sideScale: 0.46,
       showCounter: true,
-      prevLabel: '上一個遊戲',
-      nextLabel: '下一個遊戲',
+      en: enMenu,
+      prevLabel: enMenu ? 'Previous game' : '上一個遊戲',
+      nextLabel: enMenu ? 'Next game' : '下一個遊戲',
       render: g => `
         <div class="menu-slide-stage no-spotlight" aria-hidden="true">
           <div class="game-slide-artwrap">${gameArt(g.key, isl.id, g)}</div>
-          ${iSt.wonKeys.includes(g.key) ? '<span class="done-today-pill">✅ 今日通關</span>' : ''}
+          ${iSt.wonKeys.includes(g.key) ? `<span class="done-today-pill">✅ ${enMenu ? 'Cleared today' : '今日通關'}</span>` : ''}
         </div>
         <div class="game-slide-label" aria-hidden="true">
           <div class="game-slide-name" style="--menu-accent:${isl.accent}">${g.emoji} ${g.name}</div>
           <div class="game-slide-sub">${g.sub}</div>
           <div><span class="play-badge game-play-badge"></span></div>
-          <div class="game-slide-enter">👆 點我開始玩！</div>
+          <div class="game-slide-enter">👆 ${enMenu ? 'Tap to play!' : '點我開始玩！'}</div>
         </div>`,
       onCenter: g => launchGame(g.key, g.name),
       onChange: (idx, g) => {
@@ -2162,7 +2216,7 @@
         if (isTest) {
           $slide.classList.remove('locked');
           $badge.className = 'play-badge game-play-badge';
-          $badge.textContent = '🧪 測試不限次';
+          $badge.textContent = enMenu ? '🧪 Test mode' : '🧪 測試不限次';
           return;
         }
         if (!window.Rewards || !Rewards.getPlayStatus) return;
@@ -2170,11 +2224,11 @@
         if (ps.remaining > 0) {
           $slide.classList.remove('locked');
           $badge.className = 'play-badge game-play-badge';
-          $badge.textContent = `⚡ 剩 ${ps.remaining} / ${ps.limit} 次`;
+          $badge.textContent = enMenu ? `⚡ ${ps.remaining} / ${ps.limit} plays left` : `⚡ 剩 ${ps.remaining} / ${ps.limit} 次`;
         } else {
           $slide.classList.add('locked');
           $badge.className = 'play-badge game-play-badge full';
-          $badge.textContent = `⏳ 約 ${ps.waitMin} 分後開放`;
+          $badge.textContent = enMenu ? `⏳ Back in about ${ps.waitMin} min` : `⏳ 約 ${ps.waitMin} 分後開放`;
         }
       };
       refresh();
@@ -2316,9 +2370,9 @@
           : (level === 'g12'
             ? { key: 'enDialogue7', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Q&A traps: Do/Are/Can!' }
             : { key: 'enDialogue8', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Grammar traps: Do/Does/Did/Will!' }),
-        { key: 'phonicsSpell', cls: 'c-blue', emoji: '🔤', name: '自然發音拼讀', sub: level === 'k' ? '聽單字找第一個聲音的字母！' : (level === 'g12' ? '聽聲音依序點字母，拼出 CVC 短字！' : '雙字母音 sh/ch/ee/ea，依序拼出單字！') },
-        { key: 'enRoleplay', cls: 'c-pink', emoji: '🗣️', name: '英文情境對話', sub: level === 'k' ? '在情境裡跟別人說話，聽一聽選你要說的話！' : (level === 'g12' ? '餐廳點餐・買東西・問路，選句把對話講完！' : '完整情境對話 4～6 輪，選正確回應講到底！') },
-        { key: 'harpoonFish', cls: 'c-blue', emoji: '🏹', name: '魚叉小獵人 Harpoon Fish', sub: level === 'k' ? '看圖片聽單字，拖曳瞄準叉到正確的魚！' : (level === 'g12' ? '看圖聽字，魚叉瞄準叉中正確單字魚！' : '快速魚群挑戰，瞄準叉中正確單字魚！') },
+        { key: 'phonicsSpell', cls: 'c-blue', emoji: '🔤', name: 'Phonics Spell', sub: level === 'k' ? 'Listen and find the first letter!' : (level === 'g12' ? 'Tap the letters in order to spell CVC words!' : 'Spell words with sh, ch, ee and ea!') },
+        { key: 'enRoleplay', cls: 'c-pink', emoji: '🗣️', name: 'Roleplay Chat', sub: level === 'k' ? 'Listen and choose what to say!' : (level === 'g12' ? 'Order food, go shopping and ask for directions!' : 'Finish a 4–6 turn conversation!') },
+        { key: 'harpoonFish', cls: 'c-blue', emoji: '🏹', name: 'Harpoon Fish', sub: level === 'k' ? 'Look, listen and spear the right fish!' : (level === 'g12' ? 'Aim and spear the fish with the right word!' : 'Fast fish challenge — spear the right word!') },
         (isTest || level === 'k')
           ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '11 Basic + 33 Tricky Colors Turbo Race!' }
           : null,
@@ -2374,11 +2428,11 @@
     }
 
     const $testBar = isTest ? el('div', { class: 'test-diff-bar' },
-      el('div', { class: 'test-diff-title' }, '🧪 54088 測試模式：切換難度（抽獎可轉，不寫入任何紀錄）'),
+      el('div', { class: 'test-diff-title' }, islandId === 'en' ? '🧪 54088 Test mode: switch level (nothing is saved)' : '🧪 54088 測試模式：切換難度（抽獎可轉，不寫入任何紀錄）'),
       el('div', { class: 'test-diff-pills' },
-        el('button', { class: 'pill-btn' + (level === 'k' ? ' on' : ''), onclick: () => showLevel('k', islandId) }, '🧒 Ollie（大班）'),
-        el('button', { class: 'pill-btn' + (level === 'g12' ? ' on' : ''), onclick: () => showLevel('g12', islandId) }, '👧 珊珊（低年級）'),
-        el('button', { class: 'pill-btn' + (level === 'g3' ? ' on' : ''), onclick: () => showLevel('g3', islandId) }, '🧑 Vic（三年級）')
+        el('button', { class: 'pill-btn' + (level === 'k' ? ' on' : ''), onclick: () => showLevel('k', islandId) }, islandId === 'en' ? '🧒 Ollie' : '🧒 Ollie（大班）'),
+        el('button', { class: 'pill-btn' + (level === 'g12' ? ' on' : ''), onclick: () => showLevel('g12', islandId) }, islandId === 'en' ? '👧 Shanshan' : '👧 珊珊（低年級）'),
+        el('button', { class: 'pill-btn' + (level === 'g3' ? ' on' : ''), onclick: () => showLevel('g3', islandId) }, islandId === 'en' ? '🧑 Vic' : '🧑 Vic（三年級）')
       )
     ) : null;
 
@@ -2389,22 +2443,25 @@
       const games = byIsland[isl.id] || [];
       const pct = iSt.target > 0 ? Math.min(100, Math.round((iSt.count / iSt.target) * 100)) : 0;
 
+      const enIsl = isl.id === 'en';
       const $islHead = el('div', { class: `island-banner ${isl.cls}` },
         el('div', { class: 'island-banner-left' },
-          el('button', { class: 'action-btn c-blue island-back-btn', onclick: () => showLevel(level, null) }, '⬅️ 返回選島'),
+          el('button', { class: 'action-btn c-blue island-back-btn', onclick: () => showLevel(level, null) }, enIsl ? '⬅️ Back to islands' : '⬅️ 返回選島'),
           el('div', { class: 'island-banner-titles' },
             el('div', { class: 'island-banner-name' }, `${isl.emoji} ${isl.name}`),
             el('div', { class: 'island-banner-sub' },
-              iSt.rescued
-                ? '🏆 今日已成功拯救此島！（本島今日不再提供轉盤，可繼續解任務／刷圖鑑）'
-                : `今日通關 ${iSt.count} / ${iSt.target} 款不同遊戲即可拯救此島！`)
+              enIsl
+                ? (iSt.rescued ? '🏆 Island rescued today! Keep playing quests and catching monsters!' : `Clear ${iSt.count} / ${iSt.target} different games today to rescue this island!`)
+                : (iSt.rescued
+                  ? '🏆 今日已成功拯救此島！（本島今日不再提供轉盤，可繼續解任務／刷圖鑑）'
+                  : `今日通關 ${iSt.count} / ${iSt.target} 款不同遊戲即可拯救此島！`))
           )
         ),
         el('div', { class: 'island-progress-wrap' },
           el('div', { class: 'island-progress-bar' },
             el('div', { class: 'island-progress-fill', style: `width:${pct}%` })
           ),
-          el('span', { class: 'island-progress-txt' }, iSt.rescued ? '✅ 今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`)
+          el('span', { class: 'island-progress-txt' }, enIsl ? (iSt.rescued ? '✅ Rescued today' : `Rescue ${iSt.count}/${iSt.target}`) : (iSt.rescued ? '✅ 今日已拯救' : `今日拯救 ${iSt.count}/${iSt.target}`))
         )
       );
 
@@ -2488,7 +2545,17 @@
     })
   ];
 
+  const THANK_LETTERS_EN = [
+    (m) => ({ from: '👑 King of Block Kingdom', body: `Dear hero, thank you for defeating ${m} and saving the Block World! The block villagers can finally enjoy their square pizza in peace. We will build you a golden statue 100 blocks tall!` }),
+    (m) => ({ from: '🏙️ Mayor of Block City', body: `Thank you for saving the Block World! Since you chased ${m} away, our block houses are safe again. Please accept this Honorary Block Citizen certificate!` }),
+    (m) => ({ from: '🐱 Block Cat Village Chief', body: `Meow! Thank you, superhero, for beating ${m}! Our little block cats had a party and saved you a giant square cheesecake!` }),
+    (m) => ({ from: '⚔️ Captain of the Block Knights', body: `To our bravest knight: thank you for defeating ${m} and protecting the Block World. Your courage is famous across the whole kingdom!` }),
+    (m) => ({ from: '🟢 Slime Peace Society', body: `Boing boing! Thank you for defeating ${m} and saving the Block World. Even our shy green slimes jumped three floors high with joy!` })
+  ];
+
   function buildChest(tier, monsterName, perfect = false) {
+    const enUi = isEnglishUi();
+    const playerName = displayPlayerName(currentPlayer(), enUi);
     const player = currentPlayer();
     const totalSpins = perfect ? 2 : 1;
     let spinsLeft = totalSpins;
@@ -2523,19 +2590,19 @@
       const animStyle = isFever ? `animation-delay:${(idx * 0.06).toFixed(2)}s` : null;
       if (s.type === 'card') {
         return el('div', { class: 'wheel-cell t-card', style: animStyle },
-          el('div', { class: 'wc-main' }, s.ch),
-          el('div', { class: 'wc-sub' }, isFever ? '🌟 必中字卡' : '🃏 大獎字卡')
+          el('div', { class: 'wc-main' }, enUi ? '🃏' : s.ch),
+          el('div', { class: 'wc-sub' }, enUi ? (isFever ? '🌟 Prize Card' : '🃏 Prize Card') : (isFever ? '🌟 必中字卡' : '🃏 大獎字卡'))
         );
       }
       if (s.type === 'coin') {
         return el('div', { class: 'wheel-cell t-coin' },
           el('div', { class: 'wc-main' }, coinIcon(true), String(s.amount)),
-          el('div', { class: 'wc-sub' }, 'ROBLOX 金幣')
+          el('div', { class: 'wc-sub' }, enUi ? 'Coins' : 'ROBLOX 金幣')
         );
       }
       return el('div', { class: 'wheel-cell t-cert' },
         el('div', { class: 'wc-main' }, '📜'),
-        el('div', { class: 'wc-sub' }, '感謝獎狀')
+        el('div', { class: 'wc-sub' }, enUi ? 'Certificate' : '感謝獎狀')
       );
     });
 
@@ -2544,53 +2611,53 @@
 
     function updateLabels() {
       if (spinsLeft > 0) {
-        $spinsBadge.textContent = perfect
-          ? `✨ 滿血獎勵！剩 ${spinsLeft} / ${totalSpins} 次`
-          : `🎰 可抽 ${spinsLeft} 次`;
+        $spinsBadge.textContent = enUi
+          ? (perfect ? `✨ Perfect bonus! ${spinsLeft} / ${totalSpins} spins left` : `🎰 ${spinsLeft} spin${spinsLeft > 1 ? 's' : ''} left`)
+          : (perfect ? `✨ 滿血獎勵！剩 ${spinsLeft} / ${totalSpins} 次` : `🎰 可抽 ${spinsLeft} 次`);
         $spinBtn.disabled = spinning;
-        $spinBtn.textContent = spinning
-          ? '🎰 轉動中...'
-          : (spinsLeft < totalSpins ? `🎰 再轉一次！（剩 ${spinsLeft} 次）` : '🎰 開始抽獎！');
+        $spinBtn.textContent = enUi
+          ? (spinning ? '🎰 Spinning...' : (spinsLeft < totalSpins ? `🎰 Spin again! (${spinsLeft} left)` : '🎰 Spin the wheel!'))
+          : (spinning ? '🎰 轉動中...' : (spinsLeft < totalSpins ? `🎰 再轉一次！（剩 ${spinsLeft} 次）` : '🎰 開始抽獎！'));
       } else {
-        $spinsBadge.textContent = `✅ 已抽完 ${totalSpins} 次`;
+        $spinsBadge.textContent = enUi ? `✅ All ${totalSpins} spins used` : `✅ 已抽完 ${totalSpins} 次`;
         $spinBtn.disabled = false;
-        $spinBtn.textContent = `🎁 前往 ${player} 的獎勵中心`;
+        $spinBtn.textContent = enUi ? `🎁 ${playerName}'s Rewards` : `🎁 前往 ${player} 的獎勵中心`;
       }
     }
 
     function appendRewardCard(drop, roundNum) {
-      const prefix = totalSpins > 1 ? `第 ${roundNum} 抽：` : '';
+      const prefix = totalSpins > 1 ? (enUi ? `Spin ${roundNum}: ` : `第 ${roundNum} 抽：`) : '';
       if (drop.type === 'card') {
         const prizeList = (drop.prizes || []).map(p => `${p.emoji}${p.name}`).join(' ／ ');
         sfx('ko');
         confetti(120);
         $results.appendChild(el('div', { class: 'reward-card jackpot' },
-          el('div', { class: 'reward-badge' }, `🃏 ${prefix}獲得大獎字卡！`),
-          el('div', { class: 'chest-reveal-tile' }, drop.ch),
+          el('div', { class: 'reward-badge' }, enUi ? `🃏 ${prefix}You won a Prize Card!` : `🃏 ${prefix}獲得大獎字卡！`),
+          el('div', { class: 'chest-reveal-tile' }, enUi ? '🃏' : drop.ch),
           el('div', { style: 'font-size:1.1rem;font-weight:900;color:#f4f7ff;margin:4px 0' },
-            `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
+            enUi ? `Prize Card +1 (Total: ${drop.count})` : `「${drop.ch}」字卡 +1（目前共有 ${drop.count} 張）`),
           el('div', { style: 'font-size:0.9rem;font-weight:800;color:#f6d488' },
-            `可用於融合：${prizeList}`)
+            enUi ? 'Collect cards to trade for prizes!' : `可用於融合：${prizeList}`)
         ));
       } else if (drop.type === 'coin') {
         sfx('win');
         confetti(65);
         $results.appendChild(el('div', { class: 'reward-card coin-card' },
-          el('div', { class: 'reward-badge', style: 'background:#0074bd' }, coinIcon(), ` ${prefix}獲得金幣！`),
-          el('div', { class: 'reward-prize' }, coinIcon(true), ` +${drop.amount} 金幣`),
+          el('div', { class: 'reward-badge', style: 'background:#0074bd' }, coinIcon(), enUi ? ` ${prefix}You won coins!` : ` ${prefix}獲得金幣！`),
+          el('div', { class: 'reward-prize' }, coinIcon(true), enUi ? ` +${drop.amount} coins` : ` +${drop.amount} 金幣`),
           el('div', { style: 'font-weight:800;color:#ffe9a8' },
-            `${player} 目前共有 ${drop.totalCoins} 金幣`)
+            enUi ? `${playerName} now has ${drop.totalCoins} coins` : `${player} 目前共有 ${drop.totalCoins} 金幣`)
         ));
       } else {
-        const tpl = THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
+        const tpl = enUi ? THANK_LETTERS_EN[rand(0, THANK_LETTERS_EN.length - 1)](monsterName || 'the monster') : THANK_LETTERS[rand(0, THANK_LETTERS.length - 1)](monsterName || '大怪獸');
         sfx('good');
         $results.appendChild(el('div', { class: 'reward-card letter' },
           el('div', { class: 'letter-head' },
-            el('span', null, `📜 ${prefix}ROBLOX 感謝函（獎狀 +1）`),
-            el('span', { style: 'font-size:0.82rem;color:#92400e' }, `共 ${drop.totalCerts} 張`)
+            el('span', null, enUi ? `📜 ${prefix}Thank-You Certificate (+1)` : `📜 ${prefix}ROBLOX 感謝函（獎狀 +1）`),
+            el('span', { style: 'font-size:0.82rem;color:#92400e' }, enUi ? `Total: ${drop.totalCerts}` : `共 ${drop.totalCerts} 張`)
           ),
           el('div', { class: 'letter-body' }, tpl.body),
-          el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`)
+          el('div', { class: 'letter-sign' }, enUi ? `— ${tpl.from}` : `—— ${tpl.from} 敬上`)
         ));
       }
     }
@@ -2659,9 +2726,9 @@
     const totalBonusPct = luckBonus + cloverBonus;
     return el('div', { class: 'wheel-area' },
       el('div', { class: 'wheel-box' + (isFever ? ' fever-mode' : '') },
-        isFever ? el('div', { class: 'fever-banner' }, '🌟⚡ 超級大爆發 BONUS！全 9 格都是大獎字卡！⚡🌟') : null,
+        isFever ? el('div', { class: 'fever-banner' }, enUi ? '🌟⚡ SUPER BONUS! Every square is a Prize Card! ⚡🌟' : '🌟⚡ 超級大爆發 BONUS！全 9 格都是大獎字卡！⚡🌟') : null,
         el('div', { class: 'wheel-head' },
-          el('span', null, (isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤') + (totalBonusPct > 0 ? `（🍀 +${totalBonusPct}%）` : '')),
+          el('span', null, (enUi ? (isFever ? '🔥 Golden Prize Wheel' : '🎡 Lucky Wheel') : (isFever ? '🔥 黃金全字卡轉盤' : '🎡 幸運九宮格轉盤')) + (totalBonusPct > 0 ? ` (🍀 +${totalBonusPct}%)` : '')),
           $spinsBadge
         ),
         el('div', { class: 'wheel-grid' }, cellNodes),
@@ -2690,6 +2757,7 @@
   }
 
   function showNewDexModal(m, res) {
+    const enUi = isEnglishUi();
     const tiers = window.MONSTER_TIERS || {};
     const t = tiers[m.tier] || { hp: 10, atk: 1, stars: '⭐', zh: '初級', color: '#00b06f' };
     const imgSrc = window.getMonsterImgSrc ? window.getMonsterImgSrc(m) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+m.id;
@@ -2700,31 +2768,33 @@
     const backdrop = el('div', { class: 'modal-backdrop dex-unlock-backdrop' },
       el('div', { class: 'modal-box dex-unlock-modal', onclick: (e) => e.stopPropagation() },
         el('div', { class: 'dex-unlock-ribbon' },
-          res.milestoneReached ? '🎊 新圖鑑解鎖＋獲得免費抽獎！' : '✨ 新怪獸圖鑑解鎖！ ✨'
+          enUi ? (res.milestoneReached ? '🎊 New monster + a free spin!' : '✨ New Monster Unlocked! ✨') : (res.milestoneReached ? '🎊 新圖鑑解鎖＋獲得免費抽獎！' : '✨ 新怪獸圖鑑解鎖！ ✨')
         ),
         el('div', { class: 'dex-modal-head' },
           el('span', { class: 'dex-no-badge' }, numStr),
-          el('span', { class: 'tier-badge', style: `background:${t.color}` }, `LV.${m.tier} ${t.zh}`)
+          el('span', { class: 'tier-badge', style: `background:${t.color}` }, enUi ? `LV.${m.tier}` : `LV.${m.tier} ${t.zh}`)
         ),
         el('div', { class: 'dex-unlock-stage' },
           el('div', { class: 'dex-unlock-glow', style: `background:radial-gradient(circle, ${t.color}66 0%, transparent 70%)` }),
-          el('img', { class: 'dex-unlock-img', src: imgSrc, alt: m.zh })
+          el('img', { class: 'dex-unlock-img', src: imgSrc, alt: enUi ? m.en : m.zh })
         ),
-        el('h3', { class: 'dex-modal-title' }, m.zh),
-        el('div', { class: 'dex-modal-en' }, m.en),
+        el('h3', { class: 'dex-modal-title' }, enUi ? m.en : m.zh),
+        enUi ? null : el('div', { class: 'dex-modal-en' }, m.en),
         el('div', { class: 'dex-modal-stars' }, t.stars),
         el('div', { class: 'dex-modal-desc' },
-          el('div', { class: 'dex-desc-text' }, m.desc || '神秘的方塊冒險島怪獸！'),
+          el('div', { class: 'dex-desc-text' }, enUi ? `A LV.${m.tier} monster from Block Adventure Island!` : (m.desc || '神秘的方塊冒險島怪獸！')),
           window.speechSynthesis ? el('button', {
-            class: 'review-speak', 'aria-label': '朗讀說明',
-            onclick: () => speak(`${m.zh}。${m.desc || ''}`)
+            class: 'review-speak', 'aria-label': enUi ? 'Listen' : '朗讀說明',
+            onclick: () => enUi ? speakEn(m.en) : speak(`${m.zh}。${m.desc || ''}`)
           }, '🔊') : null
         ),
         el('div', { class: 'dex-unlock-prog' },
           el('div', { style: 'font-size:0.86rem;font-weight:900;color:#f4f7ff;margin-bottom:4px' },
-            res.milestoneReached
-              ? `🎁 已達 ${ds.unlockedCount} 隻！可至圖鑑領取免費轉盤！`
-              : `📖 圖鑑進度：${ds.unlockedCount} / ${ds.total} 隻（再 ${ds.toNext} 隻送免費抽獎！）`),
+            enUi
+              ? (res.milestoneReached ? `🎁 ${ds.unlockedCount} monsters! Claim a free spin in the Dex!` : `📖 Dex: ${ds.unlockedCount} / ${ds.total} (${ds.toNext} more for a free spin!)`)
+              : (res.milestoneReached
+                ? `🎁 已達 ${ds.unlockedCount} 隻！可至圖鑑領取免費轉盤！`
+                : `📖 圖鑑進度：${ds.unlockedCount} / ${ds.total} 隻（再 ${ds.toNext} 隻送免費抽獎！）`)),
           el('div', { class: 'dex-progress-bar', style: 'margin:0' },
             el('div', { class: 'dex-progress-fill', style: `width:${pct}%` })
           )
@@ -2733,7 +2803,7 @@
           class: 'action-btn c-green',
           style: 'margin-top:14px;width:100%',
           onclick: () => backdrop.remove()
-        }, '🎉 太棒了！收進圖鑑')
+        }, enUi ? '🎉 Awesome! Add to Dex' : '🎉 太棒了！收進圖鑑')
       )
     );
     backdrop.addEventListener('click', () => backdrop.remove());
@@ -2787,24 +2857,25 @@
   /* ---------- 問答類共用：遊戲結束「查看全部題目與解答（錯題 highlight）」 ---------- */
   function buildQuizReview(history, title) {
     if (!history || !history.length) return { extra: null, modal: null };
+    const enUi = isEnglishUi();
     const wrongCount = history.filter(h => h.wrong).length;
     const list = el('div', { class: 'review-list' },
       history.map((h, i) =>
         el('div', { class: 'review-item ' + (h.wrong ? 'is-wrong' : 'is-ok') },
           el('div', { class: 'review-head' },
-            el('span', { class: 'review-badge ' + (h.wrong ? 'bad' : 'ok') }, h.wrong ? '❌ 曾答錯' : '✅ 答對'),
+            el('span', { class: 'review-badge ' + (h.wrong ? 'bad' : 'ok') }, enUi ? (h.wrong ? '❌ Missed' : '✅ Correct') : (h.wrong ? '❌ 曾答錯' : '✅ 答對')),
             el('span', { class: 'review-word' }, `${i + 1}. ${h.q}`)
           ),
-          el('div', { class: 'review-ans' }, `解答：${h.ans}`),
+          el('div', { class: 'review-ans' }, enUi ? `Answer: ${h.ans}` : `解答：${h.ans}`),
           h.tip ? el('div', { class: 'review-meaning' }, `💡 ${h.tip}`) : null
         )
       )
     );
     const modal = el('div', { class: 'modal-backdrop' },
       el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
-        el('h3', { class: 'modal-title' }, `${title}（共 ${history.length} 題・錯 ${wrongCount} 題）`),
+        el('h3', { class: 'modal-title' }, enUi ? `${title} (${history.length} questions, ${wrongCount} missed)` : `${title}（共 ${history.length} 題・錯 ${wrongCount} 題）`),
         list,
-        el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, '👍 我看完了')
+        el('button', { class: 'action-btn c-green', onclick: () => { modal.hidden = true; } }, enUi ? '👍 Done' : '👍 我看完了')
       )
     );
     modal.hidden = true;
@@ -2813,13 +2884,16 @@
       el('button', {
         class: 'pill-btn on',
         onclick: () => { modal.hidden = false; }
-      }, wrongCount > 0 ? `📋 查看所有題目與解答（錯 ${wrongCount} 題）` : `📋 查看所有題目與解答（共 ${history.length} 題）`)
+      }, enUi ? (wrongCount > 0 ? `📋 Review all questions (${wrongCount} missed)` : `📋 Review all questions (${history.length})`) : (wrongCount > 0 ? `📋 查看所有題目與解答（錯 ${wrongCount} 題）` : `📋 查看所有題目與解答（共 ${history.length} 題）`))
     );
     return { extra, modal };
   }
 
   // 結果畫面
   function showResult({ emoji, title, score, retry, extra, modal, won = false, tier = 1, monsterName = '', perfect = false, retryLabel = '🔁 再玩一次', menuLabel = '🎮 選別的遊戲' }) {
+    const enUi = isEnglishUi();
+    if (enUi && /[\u4e00-\u9fff\u3100-\u312f]/.test(retryLabel)) retryLabel = '🔁 Play Again';
+    if (enUi && /[\u4e00-\u9fff\u3100-\u312f]/.test(menuLabel)) menuLabel = '🎮 More Games';
     // 獲勝時先記錄到該玩家獨立的怪獸圖鑑（54088 測試模式不記錄任何資料）
     let dexNotice = null;
     let newDexReveal = null;
@@ -2832,10 +2906,10 @@
         }
         if (res.milestoneReached) {
           dexNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
-            `🎊 圖鑑解鎖達 ${res.status.unlockedCount} / ${res.status.total} 隻！獲得 1 次免費轉盤抽獎！（可至怪獸圖鑑領取）`);
+            enUi ? `🎊 Dex progress ${res.status.unlockedCount} / ${res.status.total}! You earned a free spin in the Monster Dex!` : `🎊 圖鑑解鎖達 ${res.status.unlockedCount} / ${res.status.total} 隻！獲得 1 次免費轉盤抽獎！（可至怪獸圖鑑領取）`);
         } else if (res.isNew) {
           dexNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
-            `📖 新圖鑑解鎖！#${String(m.no).padStart(3, '0')} ${m.zh}（目前 ${res.status.unlockedCount} / ${res.status.total}）`);
+            enUi ? `📖 New monster unlocked! #${String(m.no).padStart(3, '0')} ${m.en} (${res.status.unlockedCount} / ${res.status.total})` : `📖 新圖鑑解鎖！#${String(m.no).padStart(3, '0')} ${m.zh}（目前 ${res.status.unlockedCount} / ${res.status.total}）`);
         }
       }
     }
@@ -2864,13 +2938,13 @@
       const islName = islMeta ? `${islMeta.emoji} ${islMeta.name}` : gIsland;
       if (dp.justRescued) {
         islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(112,78,18,.95),rgba(66,44,10,.97));border-color:#f6d488;color:#fff3d6' },
-          `🏆 恭喜成功拯救「${islName}」！（今日已拯救 ${dp.rescuedCount} / 5 座島嶼${dp.rescuedCount === 3 ? '，已解鎖額外免費轉盤！' : ''}）`);
+          enUi ? `🏆 You rescued ${islName}! (${dp.rescuedCount} / 5 islands today${dp.rescuedCount === 3 ? ' — bonus free spin unlocked!' : ''})` : `🏆 恭喜成功拯救「${islName}」！（今日已拯救 ${dp.rescuedCount} / 5 座島嶼${dp.rescuedCount === 3 ? '，已解鎖額外免費轉盤！' : ''}）`);
       } else if (won && dp.alreadyRescued) {
         islandNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(14,80,120,.95),rgba(8,48,80,.97));border-color:#7dd3fc;color:#e0f2fe' },
-          `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回選島去拯救其他島嶼吧！`);
+          enUi ? `✅ ${islName} is already rescued today. Go rescue another island!` : `✅ 今日已拯救「${islName}」，本島今日不再提供轉盤囉！快回選島去拯救其他島嶼吧！`);
       } else if (won) {
         islandNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px' },
-          `🗺️ 「${islName}」拯救進度：今日 ${dp.islandCount} / ${dp.islandTarget} 款遊戲`);
+          enUi ? `🗺️ ${islName} rescue progress: ${dp.islandCount} / ${dp.islandTarget} games today` : `🗺️ 「${islName}」拯救進度：今日 ${dp.islandCount} / ${dp.islandTarget} 款遊戲`);
       }
     }
     // 獲勝時若裝備招財系夥伴或吸金磁鐵道具，結算額外加贈金幣
@@ -2884,15 +2958,17 @@
         Rewards.addCoins(currentPlayer(), totalBonusCoins, `${pBonus ? activePartner.monster.zh + ' 招財' : ''}${pBonus && magnetBonus ? '＋' : ''}${magnetBonus ? '吸金磁鐵' : ''}`);
       }
       partnerCoinNotice = el('div', { class: 'feedback good', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(112,78,18,.95),rgba(66,44,10,.97));border-color:#f6d488;color:#fff3d6' },
-        `💰 ${pBonus ? `夥伴「${activePartner.monster.zh}」+${pBonus}` : ''}${pBonus && magnetBonus ? ' ＋ ' : ''}${magnetBonus ? `🧲 吸金磁鐵 +${magnetBonus}` : ''}＝額外獲得 +${totalBonusCoins} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
+        enUi
+          ? `💰 ${pBonus ? `Partner ${activePartner.monster.en} +${pBonus}` : ''}${pBonus && magnetBonus ? ' + ' : ''}${magnetBonus ? `🧲 Coin Magnet +${magnetBonus}` : ''} = +${totalBonusCoins} bonus coins!${state.testMode ? ' (test)' : ''}`
+          : `💰 ${pBonus ? `夥伴「${activePartner.monster.zh}」+${pBonus}` : ''}${pBonus && magnetBonus ? ' ＋ ' : ''}${magnetBonus ? `🧲 吸金磁鐵 +${magnetBonus}` : ''}＝額外獲得 +${totalBonusCoins} 金幣！${state.testMode ? '（測試模擬）' : ''}`);
     }
     const usedTicketHost = el('div', { class: 'wheel-area' });
     const ticketCount = (window.Rewards && Rewards.getItems) ? (Number(Rewards.getItems(currentPlayer()).ticket) || 0) : 0;
     const $rescuedBlock = (won && islandAlreadyRescued)
       ? el('div', { class: 'island-rescued-block' },
           el('div', { style: 'font-size:2.2rem;margin-bottom:6px' }, '🏝️✅'),
-          el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, '此島今日已拯救完成！'),
-          el('div', { style: 'font-size:0.9rem;color:#b9c6e8;margin-bottom:12px' }, '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
+          el('div', { style: 'font-weight:900;font-size:1.1rem;margin-bottom:6px' }, enUi ? 'This island is rescued today!' : '此島今日已拯救完成！'),
+          el('div', { style: 'font-size:0.9rem;color:#b9c6e8;margin-bottom:12px' }, enUi ? 'The wheel is closed here. Go rescue another island!' : '轉盤已關閉，快去挑戰其他尚未拯救的主題島嶼吧！'),
           ticketCount > 0 ? el('button', {
             class: 'action-btn c-orange',
             style: 'margin-bottom:8px;width:100%',
@@ -2904,14 +2980,14 @@
               usedTicketHost.innerHTML = '';
               usedTicketHost.appendChild(buildChest(tier, monsterName, perfect));
             }
-          }, `🎟️ 使用「島嶼再戰券」解鎖轉盤（剩 ${ticketCount} 張）`) : null,
-          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, '🎠 回到選島')
+          }, enUi ? `🎟️ Use a Rematch Ticket to unlock the wheel (${ticketCount} left)` : `🎟️ 使用「島嶼再戰券」解鎖轉盤（剩 ${ticketCount} 張）`) : null,
+          el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, enUi ? '🎠 Back to Islands' : '🎠 回到選島')
         )
       : null;
     if ($rescuedBlock) usedTicketHost.appendChild($rescuedBlock);
     if (state.testMode) {
       dexNotice = el('div', { class: 'feedback', style: 'margin:10px auto;max-width:460px;background:linear-gradient(180deg,rgba(28,96,66,.95),rgba(16,64,44,.97));border-color:#a8e6c3;color:#eafff3' },
-        '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
+        enUi ? '🧪 54088 Test mode: try the wheel freely — nothing is saved.' : '🧪 54088 測試模式：抽獎轉盤可正常體驗，本次遊玩與抽獎結果不會寫入任何紀錄。');
     }
     const safeRetry = () => {
       if (!state.testMode && window.Rewards && Rewards.getTotalPlayStatus) {
@@ -2948,7 +3024,7 @@
         )
       ),
       modal
-    ], { title: `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}` });
+    ], { title: `${LEVELS[state.level].emoji} ${displayPlayerName(LEVELS[state.level].name, enUi)}` });
     if (newDexReveal) {
       showNewDexModal(newDexReveal.m, newDexReveal.res);
     }
@@ -2956,6 +3032,12 @@
 
   // 依分數給一句鼓勵
   function cheer(ratio) {
+    if (isEnglishUi()) {
+      if (ratio >= 0.9) return { emoji: '🏆', title: 'Amazing!' };
+      if (ratio >= 0.7) return { emoji: '🌟', title: 'Great job!' };
+      if (ratio >= 0.4) return { emoji: '👍', title: 'Good try — keep going!' };
+      return { emoji: '💪', title: 'Practice makes perfect!' };
+    }
     if (ratio >= 0.9) return { emoji: '🏆', title: '太厲害了！' };
     if (ratio >= 0.7) return { emoji: '🌟', title: '好棒喔！' };
     if (ratio >= 0.4) return { emoji: '👍', title: '不錯喔，繼續加油！' };
@@ -2981,8 +3063,9 @@
     speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
     pickMonster, monsterTierCap, closeAllModals,
-    levelName: () => LEVELS[state.level].name,
-    levelTitle: () => `${LEVELS[state.level].emoji} ${LEVELS[state.level].name}`,
+    levelName: () => displayPlayerName(LEVELS[state.level].name, isEnglishChrome()),
+    isEnglishGameKey, isEnglishUi, displayPlayerName,
+    levelTitle: () => `${LEVELS[state.level].emoji} ${displayPlayerName(LEVELS[state.level].name, isEnglishChrome())}`,
     start: showHome
   };
 })();

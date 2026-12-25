@@ -19,8 +19,8 @@
     if (level !== 'k' || !App.speakBtn) return null;
     const btn = App.speakBtn(getText, lang);
     if (!btn) return null;
-    btn.setAttribute('aria-label', '朗讀指示');
-    btn.setAttribute('title', '聽一聽要怎麼做');
+    btn.setAttribute('aria-label', lang === 'en' ? 'Listen to the instructions' : '朗讀指示');
+    btn.setAttribute('title', lang === 'en' ? 'Hear what to do' : '聽一聽要怎麼做');
     btn.style.cssText = 'position:static;flex:none;width:44px;height:44px;'
       + 'display:inline-flex;align-items:center;justify-content:center;vertical-align:middle';
     return btn;
@@ -4495,6 +4495,7 @@
 
   /* ==================== 🏎️ 極速數學賽車（三車道偽 3D 競速） ==================== */
   function startMathRace(opts) {
+    const enRace = !!(opts && opts.isEn);
     const level = App.state.level;
     const battle = App.createBattle({ isEn: !!(opts && opts.isEn) });
     const monster = battle.monster();
@@ -4519,7 +4520,7 @@
     let crashTimer = 0;
     let streak = 0;
     let wave = null; // { eq, ans, opts:[v0,v1,v2], rightLane, z }
-    let currentSpeakText = '衝過正確答案的車道！'; // Ollie 朗讀鈕念目前題目指示（不念答案）
+    let currentSpeakText = enRace ? 'Drive through the right lane!' : '衝過正確答案的車道！'; // Ollie 朗讀鈕念目前題目指示（不念答案）
     let nextWaveDelay = 0.25;
     let pops = []; // { x, y, text, color, alpha }
     let sparks = [];
@@ -4528,7 +4529,7 @@
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
-    const $marqueeText = el('span', { class: 'race-marquee-text' }, '🏎️ 準備衝刺！');
+    const $marqueeText = el('span', { class: 'race-marquee-text' }, enRace ? '🏎️ Get ready!' : '🏎️ 準備衝刺！');
     const $marquee = el('div', { class: 'race-marquee' }, $marqueeText);
     const $canvas = el('canvas', { class: 'race-canvas', width: CW, height: CH });
     const ctx = $canvas.getContext('2d');
@@ -4542,14 +4543,14 @@
     }
 
     const $controls = el('div', { class: 'race-controls' },
-      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane - 1) }, '⬅️ 往左'),
-      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane + 1) }, '➡️ 往右')
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane - 1) }, enRace ? '⬅️ Left' : '⬅️ 往左'),
+      el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane + 1) }, enRace ? '➡️ Right' : '➡️ 往右')
     );
     const $tip = el('div', { class: 'trench-tip' }, (opts && opts.tip) || '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
 
     function updateHud() {
-      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $score.textContent = `🏁 通過 ${correct} / ${battle.bossMaxHp()}（失誤 ${mistakes}）`;
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${enRace ? monster.en : monster.zh}`;
+      $score.textContent = enRace ? `🏁 Passed ${correct} / ${battle.bossMaxHp()} (missed ${mistakes})` : `🏁 通過 ${correct} / ${battle.bossMaxHp()}（失誤 ${mistakes}）`;
     }
 
     function makeThreeOptions(ans) {
@@ -4915,7 +4916,7 @@
             App.confetti(20);
             spawnSparks(hx, CAR_Y - 12, '#38bdf8', 16);
             spawnSparks(hx, CAR_Y - 12, '#fde047', 12);
-            pops.push({ x: hx, y: CAR_Y - 40, text: streak >= 3 ? `⚡ TURBO ×${streak}!` : '⚡ 通過！', color: '#fde047', alpha: 1 });
+            pops.push({ x: hx, y: CAR_Y - 40, text: streak >= 3 ? `⚡ TURBO ×${streak}!` : (enRace ? '⚡ Nice!' : '⚡ 通過！'), color: '#fde047', alpha: 1 });
             battle.hitBoss();
           } else {
             mistakes++;
@@ -4924,7 +4925,7 @@
             if (wave.histItem) wave.histItem.wrong = true;
             App.sfx('bad');
             spawnSparks(hx, CAR_Y - 12, '#ef4444', 18);
-            pops.push({ x: hx, y: CAR_Y - 40, text: `💥 正解：${wave.ans}`, color: '#f87171', alpha: 1 });
+            pops.push({ x: hx, y: CAR_Y - 40, text: enRace ? `💥 Answer: ${wave.ans}` : `💥 正解：${wave.ans}`, color: '#f87171', alpha: 1 });
             battle.hitHero();
           }
           updateHud();
@@ -4973,16 +4974,18 @@
       cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', onKeyDown);
       const lost = battle.isHeroDead();
-      const c = lost
-        ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 撞爆了！` }
-        : { emoji: '🏆', title: `極速車神！打倒 LV.${monster.tier} ${monster.zh}！` };
+      const c = enRace
+        ? (lost ? { emoji: '💀', title: `LV.${monster.tier} ${monster.en} crashed you!` }
+                : { emoji: '🏆', title: `Color Race Champion! You beat LV.${monster.tier} ${monster.en}!` })
+        : (lost ? { emoji: '💀', title: `被 LV.${monster.tier} ${monster.zh} 撞爆了！` }
+                : { emoji: '🏆', title: `極速車神！打倒 LV.${monster.tier} ${monster.zh}！` });
       const rev = (opts && opts.reviewTitle && raceHistory.length > 0)
         ? App.buildQuizReview(raceHistory, opts.reviewTitle)
         : { extra: null, modal: null };
       App.showResult({
         emoji: c.emoji, title: c.title,
-        score: `通過 ${correct} / ${battle.bossMaxHp()} 關（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        score: enRace ? `${correct} / ${battle.bossMaxHp()} gates passed (${mistakes} misses, ${battle.heroHp()} ❤️ left)` : `通過 ${correct} / ${battle.bossMaxHp()} 關（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: enRace ? monster.en : monster.zh, perfect: battle.isPerfect(),
         retry: () => startMathRace(opts), extra: rev.extra, modal: rev.modal
       });
     }
@@ -5044,9 +5047,9 @@
     let idx = 0;
 
     startMathRace({
-      title: `${App.levelTitle()}｜Color Race`,
-      reviewTitle: '🎨 Color Race 顏色複習',
-      tip: '🏎️ Read & listen to the color name, then steer into the matching color lane! Tap the color name above to hear it again!（點上方顏色名可重聽）',
+      title: `${App.levelTitle()} | Color Race`,
+      reviewTitle: '🎨 Color Race Review',
+      tip: '🏎️ Read and listen to the color name, then steer into the matching color lane! Tap the color name to hear it again!',
       isEn: true,
       nextWave() {
         if (idx >= deck.length) { deck = App.smartShuffle('colorRace', colors, c => c.name); idx = 0; }
@@ -5064,11 +5067,11 @@
         const opts = shuffle([target, ...wrong]);
         return {
           marquee: `🎨 ${target.name}`,
-          ansLabel: target.zh,
+          ansLabel: target.name,
           opts: opts.map(c => ({ colorHex: c.hex, text: c.name })),
           rightLane: opts.indexOf(target),
           speakEn: target.name.toLowerCase(),
-          histItem: { q: `${target.name}`, ans: `${target.zh}（${target.name}）`, tip: '', wrong: false }
+          histItem: { q: 'Find this color:', ans: target.name, tip: `Drive through the ${target.name} lane.`, wrong: false }
         };
       }
     });

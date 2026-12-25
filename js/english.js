@@ -93,7 +93,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${badge}｜Look & Choose` });
+      { title: `${badge} | Look & Choose` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -233,7 +233,7 @@
         emoji: c.emoji,
         title: c.title,
         score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: () => startEnPicture(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -261,7 +261,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${badge}｜Complete the Word` });
+      { title: `${badge} | Complete the Word` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -463,7 +463,7 @@
         emoji: c.emoji,
         title: c.title,
         score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: () => startEnSpell(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -492,7 +492,7 @@
     const $body = el('div');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${badge}｜Fill in the Blank` });
+      { title: `${badge} | Fill in the Blank` });
     App.onCleanup(() => clearTimeout(timeoutId));
 
     function updateHud() {
@@ -632,7 +632,7 @@
         emoji: c.emoji,
         title: c.title,
         score: `Hits: ${correct} / ${battle.bossMaxHp()} · Hero HP: ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: () => startEnSentence(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -876,7 +876,7 @@
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `Hits: ${correct} / ${battle.bossMaxHp()} · Missed: ${mistakes} · Hero HP: ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: () => startPhonicsMatch(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -890,7 +890,7 @@
       $topCard,
       $grid,
       $fb
-    ], { title: `${badge}｜Phonics Match` });
+    ], { title: `${badge} | Phonics Match` });
 
     spawnRound();
     App.onCleanup(() => { clearTimeout(nextTimer); clearTimeout(coolTimer); });
@@ -956,7 +956,7 @@
       const histEntry = {
         q: `${isQA ? 'Q' : 'A'}: ${promptText}`,
         ans: `${isQA ? 'A' : 'Q'}: ${rightText}`,
-        tip: item.tip || '',
+        tip: `Read them together: "${item.q}" — "${item.a}"`,
         wrong: false
       };
       history.push(histEntry);
@@ -1001,7 +1001,7 @@
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback good typo-result-box' },
               el('div', { class: 'typo-result-head' }, `🎉 Great! "${rightText}"`),
-              item.tip ? el('div', { class: 'typo-note' }, `💡 ${item.tip}`) : null
+              el('div', { class: 'typo-note' }, `💡 Read them together: "${item.q}" — "${item.a}"`)
             ));
             nextTimer = setTimeout(() => {
               clearTimeout(nextTimer);
@@ -1017,7 +1017,7 @@
             updateHud();
             $fb.innerHTML = '';
             $fb.appendChild(el('div', { class: 'feedback bad' },
-              `😅 Watch the grammar trap! ${item.tip || ''}`));
+              `😅 Watch the grammar trap! Read the line again and think about the right match.`));
             if (battle.isHeroDead()) {
               locked = true;
               nextTimer = setTimeout(finish, 1200);
@@ -1043,7 +1043,7 @@
       App.showResult({
         emoji: c.emoji, title: c.title,
         score: `Hits: ${correct} / ${battle.bossMaxHp()} · Missed: ${mistakes} · Hero HP: ${battle.heroHp()} ❤️`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: () => startEnDialogue(t),
         retryLabel: '🔁 Play Again',
         menuLabel: '🎮 Other Games',
@@ -1052,7 +1052,7 @@
     }
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${badge}｜Dialogue Practice` });
+      { title: `${badge} | Dialogue Practice` });
     App.onCleanup(() => clearTimeout(nextTimer));
     show();
   }
@@ -1235,9 +1235,8 @@
     const isK = level === 'k';
     const bank = buildPhonicsSpellBank(level);
     const queue = App.smartShuffle('phonicsSpell_' + level, bank, x => x.id);
-    const battle = App.createBattle({ capBossHp: 8 });
+    const battle = App.createBattle({ capBossHp: 8, isEn: true });
     const monster = battle.monster();
-    const zyMap = psZyMap();
     let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
     let current = null, cursor = 0, tileBtns = [];
     const history = [];
@@ -1247,19 +1246,14 @@
     const $body = el('div');
 
     function updateHud() {
-      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $score.textContent = `🔤 拼好 ${correct} / ${battle.bossMaxHp()} 個`;
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `🔤 Spelled ${correct} / ${battle.bossMaxHp()}`;
     }
-    function zyText(str) {
-      if (!isK) return document.createTextNode(str);
-      const frag = document.createDocumentFragment();
-      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
-      return frag;
-    }
+    function zyText(str) { return document.createTextNode(str); } // v271 英文遊戲不顯示中文/注音
     function roleText() {
-      if (isK) return '你是小小拼字師！聽一聽，找出第一個聲音的字母。';
-      if (level === 'g12') return '你是小小拼字師！聽聲音，依序點字母，把單字拼出來。';
-      return '你是小小拼字師！聽聲音，依序點字母和雙字母組合，把單字拼出來。';
+      if (isK) return 'You are a spelling hero! Listen and find the first letter.';
+      if (level === 'g12') return 'You are a spelling hero! Listen and tap the letters in order.';
+      return 'You are a spelling hero! Listen and tap the letters and letter teams in order.';
     }
     function speakWord() {
       App.speakEn(current.w, App.getSpeechRate ? App.getSpeechRate('phonics', 0.6) : 0.6);
@@ -1303,10 +1297,10 @@
       if (!hist) {
         hist = {
           id: current.id,
-          q: isK ? `聽音選首字母：${current.emoji}（${current.zh}）` : `聽音拼字：${current.emoji}（${current.zh}）`,
-          ans: isK ? `${current.w}，第一個字母是 ${current.w[0].toUpperCase()}`
+          q: isK ? `First letter: ${current.emoji}` : `Spell the word: ${current.emoji}`,
+          ans: isK ? `${current.w} — first letter ${current.w[0].toUpperCase()}`
                    : `${current.parts.join(' + ')} = ${current.w}`,
-          tip: `「${current.w}」的意思是${current.zh}。`,
+          tip: `Say it slowly: ${current.parts.join(' - ')}.`,
           wrong: false
         };
         history.push(hist);
@@ -1322,7 +1316,7 @@
           $slots.appendChild(el('div', {
             class: 'phonics-slot' + (i < cursor ? ' done' : (i === cursor ? ' active' : ''))
           }, i < cursor ? part : '___'));
-          if (i < current.parts.length - 1) $slots.appendChild(el('span', { class: 'phonics-plus' }, '＋'));
+          if (i < current.parts.length - 1) $slots.appendChild(el('span', { class: 'phonics-plus' }, '+'));
         });
       }
       renderSlots();
@@ -1334,14 +1328,14 @@
         }, svg3dNode('phonics-mascot', 48, '🔤'), el('span', null, zyText(roleText()))),
         $pic,
         el('div', { class: 'prompt ps-prompt' },
-          zyText(isK ? '這個單字的第一個聲音，是哪一個字母？'
-                     : (level === 'g12' ? '聽一聽，依序點字母拼出來！' : '聽一聽，依序點字母／雙字母組合拼出來！'))),
+          zyText(isK ? 'Which letter makes the first sound?'
+                     : (level === 'g12' ? 'Listen and tap the letters in order!' : 'Listen and tap the letters and letter teams in order!'))),
         $slots,
         el('button', {
-          class: 'pill-btn on ps-listen', 'aria-label': '聽單字',
+          class: 'pill-btn on ps-listen', 'aria-label': 'Listen to the word',
           style: 'display:inline-flex;align-items:center;justify-content:center;gap:8px',
           onclick: () => speakWord()
-        }, svg3dNode('phonics-speaker', 30, '🔊'), zyText('聽單字'))
+        }, svg3dNode('phonics-speaker', 30, '🔊'), zyText('Listen'))
       );
 
       function goNext() {
@@ -1367,13 +1361,13 @@
           : el('span', { class: 'ps-word' }, current.parts.join(' + ') + ' = ' + current.w);
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback good' },
-          el('div', null, zyText('🎉 答對了！'), ' ', wordNode),
+          el('div', null, zyText('🎉 Correct!'), ' ', wordNode),
           el('span', { class: 'meaning' },
-            zyText(isK ? `第一個聲音是 ${current.w[0].toUpperCase()}，意思是${current.zh}。`
-                       : `意思是${current.zh}。`)),
+            zyText(isK ? `The first sound is ${current.w[0].toUpperCase()}.`
+                       : `You spelled "${current.w}"!`)),
           el('div', { style: 'margin-top:10px' },
             el('button', { class: 'pill-btn on ps-next', onclick: goNext },
-              (battle.isHeroDead() || battle.isBossDead()) ? '看結果 ▶' : '下一題 ▶'))
+              (battle.isHeroDead() || battle.isBossDead()) ? 'See Results ▶' : 'Next ▶'))
         ));
         nextTimer = setTimeout(goNext, isK ? 2400 : 2600);
       }
@@ -1404,9 +1398,9 @@
         speakWord();
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback bad' },
-          zyText(laterPart ? '😅 這個聲音等一下才用到喔！再聽一次，想想下一個聲音。'
-                           : (isK ? `😅 再聽一次，想想第一個聲音！被 ${monster.zh} 咬一口`
-                                  : `😅 再聽一次，想想下一個聲音！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`))));
+          zyText(laterPart ? '😅 That sound comes later! Listen again and think of the next sound.'
+                           : (isK ? `😅 Listen again. Think of the first sound! ${monster.en} bites you!`
+                                  : `😅 Listen again. Think of the next sound! ${monster.en} bites you (-${battle.bossAtk()} ❤️)`))));
         if (battle.isHeroDead()) {
           locked = true;
           nextTimer = setTimeout(finish, 1200);
@@ -1477,20 +1471,20 @@
     function finish() {
       ended = true;
       const lost = battle.isHeroDead();
-      const { extra, modal } = App.buildQuizReview(history, '🔤 自然發音拼讀解析');
+      const { extra, modal } = App.buildQuizReview(history, '🔤 Phonics Spell Review');
       App.showResult({
         emoji: lost ? '💀' : '🏆',
-        title: lost ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
-                    : `拼字大師！打倒 LV.${monster.tier} ${monster.zh}！`,
-        score: `拼好 ${correct} / ${battle.bossMaxHp()} 個（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        title: lost ? `LV.${monster.tier} ${monster.en} beat you!`
+                    : `Spelling Master! You beat LV.${monster.tier} ${monster.en}!`,
+        score: `Spelled ${correct} / ${battle.bossMaxHp()} (${mistakes} mistakes, ${battle.heroHp()} ❤️ left)`,
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: startPhonicsSpell, extra, modal
       });
     }
 
     updateHud();
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${App.levelTitle()}｜🔤 自然發音拼讀` });
+      { title: `${App.levelTitle()} | 🔤 Phonics Spell` });
     App.onCleanup(() => clearTimeout(nextTimer));
     show();
   }
@@ -1862,11 +1856,58 @@
       ['Is this your backpack?', 'Yes, it is! Thank you so much!', ['Backpack is yesterday yours.', 'Yes, I am a star.', 'Thank you, I am blue.'], '找到書包，回答 Yes, it is! 並道謝。']
     ]]
   ];
+
+  // v271 英文遊戲全英文：情境目標英文版（與 RP_K_RAW／RP_G12_RAW／RP_G3_RAW 依序對照）
+  const RP_K_GOALS_EN = [
+    'Your friend waves at you.', 'Your friend gives you a gift.', 'You arrive at school in the morning.',
+    'It is time to sleep.', 'You are going home.', 'You helped your friend.',
+    'You bumped into your friend by accident.', 'You want to eat an apple.', 'You do not want milk.',
+    'You are thirsty. You want water.', 'You want a cookie.', 'You want to play with a teddy bear.',
+    'Your friend asks how you are.', "Today is your friend's birthday.", 'Your friend sneezes.',
+    'Your teacher says to line up.', 'You want to read a book.', 'You want to eat a banana.',
+    'You do not want broccoli.', 'You need help.', 'You want to go to the toilet.',
+    'You want to raise your hand.', 'You show your picture to Mom.', 'Your friend asks you to play on the slide. You want to play.',
+    'You want ice cream.', 'You see a dog. You want to touch it.', 'A new friend asks your name.',
+    'Your teacher points to a red ball.', 'You see two apples.', 'Your teacher asks what a dog says.',
+    'Your teacher points to your nose.', 'You see a rabbit.', 'It is sunny today.',
+    'You are hungry.', 'You are sleepy.', 'You are happy today.',
+    'Someone is in your way. You want to walk past.', "You do not understand your teacher.", 'The story is over. You want to hear it again.',
+    'You are full. You do not want more food.', 'You meet your teacher at school in the afternoon.', 'School is over. You will see your friend tomorrow.',
+    'Your friend comes to your house.', 'Your friend is at the door. Ask your friend to come in.', 'It is raining. You want an umbrella.'
+  ];
+  const RP_G12_GOALS_EN = [
+    'You want a hamburger and some juice.', 'You want to buy a red teddy bear.', 'You want to go to the park, but you do not know the way.',
+    'Your stomach hurts. You are at the doctor.', 'You do not have a pencil. Ask your teacher for one.', 'You want to meet Mia and play with her.',
+    'You want strawberry ice cream.', 'You want a book about animals.', 'You want to go to the zoo. Ask the driver if this bus goes there.',
+    "Today is Tom's birthday. You give him a toy car.", 'You want to know the weather. Take an umbrella if it rains.', 'You want to touch the dog. Ask first.',
+    'You want to buy two bread rolls.', 'Your head hurts. You want to sit down and rest.', 'You want to play on the slide with your friend.',
+    'You come home from school. Say hello to Mom. You are hungry.', 'You want to buy blue shoes.', 'You call Grandma. Tell her you miss her.',
+    'You want to buy three red apples.', 'You want to see the panda. It is cute. You want to take a photo.', 'You can swim and want to play in the water. The water is a little cold, but that is OK. You are not tired and want to swim more.',
+    'You are drawing an orange cat. Show it to your teacher when you finish.', 'You take a train to Grandma\'s house with Dad. The train is here. Get on and sit down.', 'You want to help Mom make breakfast. Wash your hands first, then eat a fried egg.',
+    'There are five fish in the tank. They are hungry. Feed them.', 'You want to play soccer with Ben after school. You have a ball.', 'Buy a bottle of milk for Mom and ask the price.',
+    'You want Dad to tell you a story about a bear. Then say good night.'
+  ];
+  const RP_G3_GOALS_EN = [
+    'There are four people in your family. You want a table by the window, pasta and salad, and no spicy food.', 'You want a blue jacket, size M. Try it on and ask the price.',
+    'You want to go to the museum. Ask for directions and how long it takes.', 'You have a cough and a fever. It started two days ago. Your throat hurts too.',
+    'Your project is due tomorrow, but your computer broke yesterday. Ask your teacher for one more day.', 'Emma is a new classmate. Show her around school and sit with her at lunch.',
+    'You are flying to Tokyo. Find Gate 5 and the boarding time.', 'You want to stay for two nights in a quiet room. Ask about breakfast time.',
+    'You are looking for milk and eggs. Ask where they are.', 'You want to borrow a book about dinosaurs. Ask how long you can keep it.',
+    'You want to take Bus 12 to the zoo. Ask which stop to get off at.', "It is Mom's birthday. Buy roses and a card for her.",
+    'You have a cold. Buy cold medicine and ask how to take it.', 'Invite Ben to play soccer at the park at 3 p.m. on Saturday.',
+    'Your cat is lost. It is orange and wears a red collar. Ask your neighbor to look out for it.', 'Learn to make a fried egg with Mom. Wash your hands, then crack and stir two eggs.',
+    'Your bike tire is flat. Ask how long the repair takes and how much it costs.', 'You and Sara will have a picnic on Sunday. You bring cheese sandwiches. If it rains, eat at your house.',
+    'Buy two tickets for the 3 o\'clock cartoon movie and a small popcorn. No drinks.', 'Send a box to Grandma in Tainan. There is a fragile glass inside. Ask how long it will take.',
+    'Your tooth started hurting yesterday. It hurts more when you eat.', 'You are camping by a lake with Dad. Help put up the tent and look at the stars at night.',
+    'You practice piano for twenty minutes every day. This song is hard. Play it slowly one more time.', 'You want to adopt a brown puppy. You will feed it and walk it every day.',
+    'Take a taxi to the train station. You are in a hurry. Ask how long the ride takes.', 'Your bean plant needs water every day. It grows toward the sunlight. Measure it once a week.',
+    'You are learning to swim. You are afraid of deep water. Practice kicking in the shallow end first.', 'You left your blue backpack on the bus. It has stars on it and your math book inside.'
+  ];
   function buildRoleplayBank(level) {
     if (level === 'k') {
       return RP_K_RAW.map((r, i) => ({
-        id: `enRoleplay_k_${i + 1}`, emoji: r[0], titleZh: r[1], titleEn: '',
-        goalZh: r[1], otherName: r[2], otherEmoji: r[3],
+        id: `enRoleplay_k_${i + 1}`, emoji: r[0], titleZh: r[1], titleEn: 'Roleplay Chat',
+        goalZh: r[1], goalEn: RP_K_GOALS_EN[i] || 'Listen and choose what to say.', otherName: r[2], otherEmoji: r[3],
         turns: [{
           other: r[4], answer: r[5], answerEmoji: r[6],
           wrongs: r[7].map(w => ({ text: w[0], emoji: w[1] })), tip: r[8]
@@ -1876,7 +1917,8 @@
     const raw = level === 'g12' ? RP_G12_RAW : RP_G3_RAW;
     return raw.map((r, i) => ({
       id: `enRoleplay_${level}_${i + 1}`, emoji: r[0], titleZh: r[1], titleEn: r[2],
-      goalZh: r[3], otherName: r[4], otherEmoji: r[5],
+      goalZh: r[3], goalEn: (level === 'g12' ? RP_G12_GOALS_EN : RP_G3_GOALS_EN)[i] || 'Finish the conversation!',
+      otherName: r[4], otherEmoji: r[5],
       turns: r[6].map(t => ({
         other: t[0], answer: t[1], answerEmoji: '',
         wrongs: t[2].map(w => ({ text: w, emoji: '' })), tip: t[3]
@@ -1960,10 +2002,9 @@
       selected.push(queue[i]);
       totalTurns += queue[i].turns.length;
     }
-    const battle = App.createBattle({ bossMaxHp: totalTurns });
+    const battle = App.createBattle({ bossMaxHp: totalTurns, isEn: true });
     const monster = battle.monster();
-    const zyMap = rpZyMap();
-    let sIdx = 0, tIdx = 0, correct = 0, mistakes = 0;
+        let sIdx = 0, tIdx = 0, correct = 0, mistakes = 0;
     let ended = false, locked = false, nextTimer = null;
     let options = [], disabledOpts = new Set(), log = [], hist = null, $fbEl = null;
     const history = [];
@@ -1973,19 +2014,14 @@
     const $body = el('div');
 
     function updateHud() {
-      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.zh}`;
-      $score.textContent = `🗣️ 對話 ${correct} / ${totalTurns} 句`;
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `🗣️ Lines ${correct} / ${totalTurns}`;
     }
-    function zyText(str) {
-      if (!isK) return document.createTextNode(str);
-      const frag = document.createDocumentFragment();
-      for (const ch of [...str]) frag.appendChild(zyMap[ch] ? rubyChar(ch, zyMap[ch]) : document.createTextNode(ch));
-      return frag;
-    }
+    function zyText(str) { return document.createTextNode(str); } // v271 英文遊戲不顯示中文/注音
     function roleText() {
-      if (isK) return '你在跟別人說話，聽一聽，選你要說的話。';
-      if (level === 'g12') return '你是故事裡的主角！對方跟你說話，選你要說的那句話，把對話講完。';
-      return '你是情境裡的主角，跟對方一來一往把完整對話講完，選你要說的那句話。';
+      if (isK) return 'Listen and choose what to say.';
+      if (level === 'g12') return 'You are the hero of the story! Choose what to say and finish the conversation.';
+      return 'You are the hero. Talk back and forth and finish the whole conversation.';
     }
     function scenario() { return selected[sIdx]; }
     function turn() { return scenario().turns[tIdx]; }
@@ -2005,7 +2041,7 @@
           el('div', { class: 'rp-line' },
             el('span', { class: 'rp-text' }, text),
             el('button', {
-              class: 'rp-speak', 'aria-label': '聽這句',
+              class: 'rp-speak', 'aria-label': 'Listen to this line',
               onclick: (e) => { e.preventDefault(); e.stopPropagation(); App.speakEn(text); }
             }, '🔊')
           )
@@ -2025,15 +2061,14 @@
       const head = isK
         ? el('div', { class: 'rp-head' },
             el('div', { class: 'rp-scene-emoji' }, rpEmojiPic(sc.emoji, 64)),
-            el('div', { class: 'rp-goal' }, zyText(sc.goalZh)),
-            el('div', { class: 'rp-prompt' }, zyText('選你要說的話！')))
+            el('div', { class: 'rp-goal' }, zyText(sc.goalEn)),
+            el('div', { class: 'rp-prompt' }, zyText('Choose what to say!')))
         : el('div', { class: 'rp-head' },
             el('div', { class: 'rp-title' },
-              rpEmojiPic(sc.emoji, 34), ` ${sc.titleZh}`,
-              el('span', { class: 'rp-title-en' }, ` ${sc.titleEn}`),
+              rpEmojiPic(sc.emoji, 34), ` ${sc.titleEn}`,
               el('span', { class: 'rp-progress' },
-                `情境 ${sIdx + 1}/${selected.length}・第 ${tIdx + 1}/${sc.turns.length} 句`)),
-            el('div', { class: 'rp-goal' }, `🎯 你的任務：${sc.goalZh}`));
+                `Scene ${sIdx + 1}/${selected.length} · Line ${tIdx + 1}/${sc.turns.length}`)),
+            el('div', { class: 'rp-goal' }, `🎯 Your mission: ${sc.goalEn}`));
 
       const $card = el('div', { class: 'question-card rp-card' },
         el('div', { class: 'rp-role' }, zyText(roleText())),
@@ -2053,7 +2088,7 @@
         btn.addEventListener('click', () => onPick(opt, btn));
         $opts.appendChild(el('div', { class: 'rp-opt-row' },
           el('button', {
-            class: 'rp-speak rp-opt-speak', 'aria-label': '聽這句',
+            class: 'rp-speak rp-opt-speak', 'aria-label': 'Listen to this line',
             onclick: (e) => { e.preventDefault(); e.stopPropagation(); App.speakEn(opt.text); }
           }, '🔊'),
           btn));
@@ -2071,10 +2106,9 @@
       const sc = scenario(), tn = turn();
       options = shuffle([{ text: tn.answer, emoji: tn.answerEmoji }, ...tn.wrongs]);
       hist = {
-        q: isK ? `【${sc.goalZh}】${sc.otherName}: ${tn.other}`
-               : `【${sc.titleZh}】${sc.otherName}: ${tn.other}`,
+        q: `[${sc.goalEn}] ${sc.otherName}: ${tn.other}`,
         ans: `You: ${tn.answer}`,
-        tip: isK ? `「${tn.answer}」的意思是「${tn.tip}」。` : tn.tip,
+        tip: `Mission: ${sc.goalEn}`,
         wrong: false
       };
       history.push(hist);
@@ -2104,16 +2138,14 @@
         log.push({ who: 'you', name: 'You', emoji: '', text: tn.answer });
         render(true);
         App.speakEn(tn.answer);
-        const label = isFinalTurn() ? '看結果 ▶'
-          : (isK ? '下一題 ▶' : (isLastTurn() ? '下一個情境 ▶' : '繼續對話 ▶'));
+        const label = isFinalTurn() ? 'See Results ▶'
+          : (isK ? 'Next ▶' : (isLastTurn() ? 'Next Scene ▶' : 'Keep Talking ▶'));
         $fbEl.appendChild(el('div', { class: 'feedback good' },
-          isK
-            ? el('div', null, zyText('🎉 答對了！'), `「${tn.answer}」`, zyText(`的意思是「${tn.tip}」。`))
-            : el('div', null,
-                el('div', null, `🎉 說得好！「${tn.answer}」`),
-                el('span', { class: 'meaning' }, `💡 ${tn.tip}`),
-                isLastTurn() && !isFinalTurn()
-                  ? el('span', { class: 'meaning' }, '🏁 情境完成！準備下一個情境。') : null),
+          el('div', null,
+            el('div', null, `🎉 Great speaking! "${tn.answer}"`),
+            el('span', { class: 'meaning' }, `💡 Mission: ${sc.goalEn}`),
+            isLastTurn() && !isFinalTurn()
+              ? el('span', { class: 'meaning' }, '🏁 Scene complete! Get ready for the next scene.') : null),
           el('div', { style: 'margin-top:10px' },
             el('button', { class: 'pill-btn on rp-next', onclick: goNext },
               isK ? zyText(label) : label))
@@ -2130,8 +2162,8 @@
         $fbEl.innerHTML = '';
         $fbEl.appendChild(el('div', { class: 'feedback bad' },
           isK
-            ? zyText('😅 再聽一次，想一想喔！')
-            : `😅 這句在這個情境不太對喔！想想你的任務：${sc.goalZh}（被 ${monster.zh} 咬一口 -${battle.bossAtk()} ❤️）`));
+            ? zyText('😅 Listen again and think!')
+            : `😅 That line does not fit here. Remember your mission: ${sc.goalEn} (${monster.en} bites you -${battle.bossAtk()} ❤️)`));
         if (battle.isHeroDead()) {
           locked = true;
           nextTimer = setTimeout(finish, 1200);
@@ -2143,20 +2175,20 @@
       ended = true;
       clearTimeout(nextTimer);
       const lost = battle.isHeroDead();
-      const { extra, modal } = App.buildQuizReview(history, '🗣️ 英文情境對話解析');
+      const { extra, modal } = App.buildQuizReview(history, '🗣️ Roleplay Chat Review');
       App.showResult({
         emoji: lost ? '💀' : '🏆',
-        title: lost ? `被 LV.${monster.tier} ${monster.zh} 打敗了！`
-                    : `情境對話大師！打倒 LV.${monster.tier} ${monster.zh}！`,
-        score: `說對 ${correct} / ${totalTurns} 句（失誤 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        title: lost ? `LV.${monster.tier} ${monster.en} beat you!`
+                    : `Conversation Master! You beat LV.${monster.tier} ${monster.en}!`,
+        score: `${correct} / ${totalTurns} lines correct (${mistakes} mistakes, ${battle.heroHp()} ❤️ left)`,
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: startEnRoleplay, extra, modal
       });
     }
 
     updateHud();
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $body],
-      { title: `${App.levelTitle()}｜🗣️ 英文情境對話` });
+      { title: `${App.levelTitle()} | 🗣️ Roleplay Chat` });
     App.onCleanup(() => clearTimeout(nextTimer));
     showTurn();
   }
@@ -2180,7 +2212,7 @@
     let rafId = null, nextTimer = null, last = 0;
     const history = [];
     const bubbles = [], particles = [];
-    const W = 720, H = 720, GUN = { x: 360, y: 652 }; // 1:1，iPad 大畫面
+    const W = 720, H = 648, GUN = { x: 360, y: 580 }; // 寬1:高0.9，iPad 大畫面；下 1/4（y>486）不出現魚
     for (let i = 0; i < 26; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 6, s: 14 + Math.random() * 30 });
 
     const battle = App.createBattle({ isEn: true, capBossHp: 8 });
@@ -2189,12 +2221,12 @@
     const $score = el('div', { class: 'chip' });
 
     const $promptImg = el('img', {
-      alt: '題目圖片', draggable: 'false',
-      style: 'width:92px;height:92px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px'
+      alt: 'Target picture', draggable: 'false',
+      style: 'width:83px;height:83px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px'
     });
     const $msg = el('div', {
       'aria-live': 'polite',
-      style: 'position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
+      style: 'position:absolute;left:0;right:0;bottom:88px;text-align:center;font-size:31px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:35px;padding:0 10px'
     });
     const $speak = el('button', {
       class: 'speak-btn', 'aria-label': 'Listen again',
@@ -2209,7 +2241,7 @@
       }, $promptImg,
         el('div', { style: 'font-weight:900;font-size:19px;line-height:1.3;color:#fff' },
           'Find it!',
-          el('small', { style: 'display:block;color:#fde047;font-size:15px' }, '叉到正確的魚')),
+          el('small', { style: 'display:block;color:#fde047;font-size:15px' }, 'Spear the right fish')),
         $speak),
       el('div', {
         style: 'background:rgba(4,32,68,.82);border:2px solid rgba(125,211,252,.7);border-radius:16px;padding:8px 12px;font-weight:900;text-align:center;line-height:1.35;color:#fff'
@@ -2217,19 +2249,19 @@
     );
     const $round = $hud.querySelector('#harpoon-round');
     const cv = el('canvas', {
-      width: W, height: H, 'aria-label': '魚叉小獵人遊戲畫面，按住拖曳瞄準、放開射出魚叉',
+      width: W, height: H, 'aria-label': 'Harpoon Fish game. Press and drag to aim, release to shoot.',
       style: 'position:absolute;inset:0;width:100%;height:100%;display:block'
     });
     const ctx = cv.getContext('2d');
     const $stage = el('div', {
-      style: 'position:relative;width:100%;aspect-ratio:1/1;margin:6px 0;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
+      style: 'position:relative;width:100%;aspect-ratio:10/9;margin:6px 0;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
     }, cv, $hud, $msg);
     const $hint = el('div', {
       style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px 0;line-height:1.6;width:100%'
-    }, '👆 按住畫面拖曳瞄準（有虛線預覽），放開就射出魚叉！叉錯魚會逃走，叉對打怪獸！');
+    }, '👆 Press and drag to aim. Release to shoot the harpoon!');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $stage, $hint],
-      { title: `${App.levelTitle()}｜🏹 魚叉小獵人 Harpoon Fish` });
+      { title: `${App.levelTitle()} | 🏹 Harpoon Fish` });
     App.onCleanup(() => {
       ended = true;
       if (rafId) cancelAnimationFrame(rafId);
@@ -2239,7 +2271,7 @@
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
       $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
-      $round.textContent = `第 ${Math.min(correct + 1, battle.bossMaxHp())} / ${battle.bossMaxHp()} 題`;
+      $round.textContent = `Round ${Math.min(correct + 1, battle.bossMaxHp())} / ${battle.bossMaxHp()}`;
     }
     function burst(x, y, color) {
       for (let i = 0; i < 26; i++) {
@@ -2258,32 +2290,37 @@
       $promptImg.src = imgSrc(target, imgDir);
       $msg.textContent = '';
       updateHud();
-      const lanes = shuffle([205, 290, 375, 460, 545].slice());
-      // 魚種表（v269，v270 縮小約 30%）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
+      // 魚道全在上 3/4（下 1/4 y>486 不出現魚，含單字牌）；大隻配上層魚道，間距拉開不擠
+      const lanes = words.map((_, i) => words.length === 1 ? 290
+        : Math.round(182 + (400 - 182) * i / (words.length - 1)));
+      // 魚種表（v269，v270 縮小約 30%，v271 再縮 10%）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
       const SPECIES = [
-        { key: 'harpoon-fish-0', w: 105, h: 79, sp: 1 }, { key: 'harpoon-fish-1', w: 118, h: 88, sp: 1 },
-        { key: 'harpoon-fish-2', w: 98, h: 74, sp: 1.1 }, { key: 'harpoon-fish-3', w: 125, h: 94, sp: .95 },
-        { key: 'harpoon-fish-4', w: 108, h: 81, sp: 1.05 }, { key: 'harpoon-fish-5', w: 115, h: 87, sp: 1 },
-        { key: 'harpoon-seahorse', w: 66, h: 115, sp: .65 }, { key: 'harpoon-puffer', w: 105, h: 86, sp: .85 },
-        { key: 'harpoon-jellyfish', w: 105, h: 97, sp: .6 }, { key: 'harpoon-octopus', w: 133, h: 105, sp: .8 },
-        { key: 'harpoon-turtle', w: 154, h: 90, sp: .6 }, { key: 'harpoon-tuna', w: 178, h: 95, sp: 1.05 },
-        { key: 'harpoon-manta', w: 192, h: 134, sp: .7 }, { key: 'harpoon-shark', w: 203, h: 125, sp: .75 }
+        { key: 'harpoon-fish-0', w: 95, h: 71, sp: 1 }, { key: 'harpoon-fish-1', w: 106, h: 79, sp: 1 },
+        { key: 'harpoon-fish-2', w: 88, h: 67, sp: 1.1 }, { key: 'harpoon-fish-3', w: 113, h: 85, sp: .95 },
+        { key: 'harpoon-fish-4', w: 97, h: 73, sp: 1.05 }, { key: 'harpoon-fish-5', w: 104, h: 78, sp: 1 },
+        { key: 'harpoon-seahorse', w: 59, h: 104, sp: .65 }, { key: 'harpoon-puffer', w: 95, h: 77, sp: .85 },
+        { key: 'harpoon-jellyfish', w: 95, h: 87, sp: .6 }, { key: 'harpoon-octopus', w: 120, h: 95, sp: .8 },
+        { key: 'harpoon-turtle', w: 139, h: 81, sp: .6 }, { key: 'harpoon-tuna', w: 160, h: 86, sp: 1.05 },
+        { key: 'harpoon-manta', w: 173, h: 121, sp: .7 }, { key: 'harpoon-shark', w: 183, h: 113, sp: .75 }
       ];
-      const species = shuffle(SPECIES.slice());
+      const species = shuffle(SPECIES.slice()).slice(0, words.length).sort((a, b) => b.h - a.h);
       fish = words.map((w, i) => {
         const s = species[i % species.length];
         const scale = 0.92 + Math.random() * 0.16;
+        const fh = Math.round(s.h * scale);
+        // 保險夾限：魚身＋單字牌＋上下浮動都不進下 1/4
+        const y = Math.min(lanes[i], H * 0.75 - fh / 2 - 52);
         return {
-          word: w.w, correct: w === target, x: 95 + Math.random() * (W - 190), y: lanes[i],
+          word: w.w, correct: w === target, x: 95 + Math.random() * (W - 190), y,
           dir: Math.random() < .5 ? 1 : -1, speed: cfg.speed * s.sp * (0.85 + Math.random() * 0.4),
-          key: s.key, w: Math.round(s.w * scale), h: Math.round(s.h * scale), phase: Math.random() * 6.28,
+          key: s.key, w: Math.round(s.w * scale), h: fh, phase: Math.random() * 6.28,
           caught: 0, flee: 0, spent: false
         };
       });
       history.push({
-        q: `看圖片叉魚：${target.cat || ''}`,
+        q: 'Look at the picture and spear the fish.',
         ans: target.w,
-        tip: target.def || `「${target.w}」就是圖片裡的東西。`,
+        tip: (target.def && !/[\u4e00-\u9fff\u3100-\u312f]/.test(target.def)) ? target.def : `The picture shows: ${target.w}.`,
         wrong: false
       });
       App.speakEn('Find the ' + target.w + '!');
@@ -2308,7 +2345,7 @@
         history[history.length - 1].wrong = true;
         battle.hitHero();
         if (App.sfx) App.sfx('bad');
-        $msg.textContent = `💨 ${f.word} 逃走了！${monster.en} 打你 -${battle.bossAtk()} ❤️`;
+        $msg.textContent = `💨 ${f.word} got away! ${monster.en} hits you -${battle.bossAtk()} ❤️`;
         updateHud();
         App.speakEn('That is ' + f.word + '. Try again!');
         nextTimer = setTimeout(() => {
@@ -2346,17 +2383,17 @@
       ctx.scale(f.dir < 0 ? 1 : -1, 1); // 圖朝左
       const img = window.svg3dImage ? window.svg3dImage(f.key) : null;
       if (img) ctx.drawImage(img, -f.w / 2, -f.h / 2, f.w, f.h);
-      else { ctx.font = '64px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐟', 0, 0); }
+      else { ctx.font = '58px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐟', 0, 0); }
       ctx.restore();
-      // 單字牌（白底深字高對比）
+      // 單字牌（白底深字高對比，v271 字再縮 10%）
       ctx.save(); ctx.translate(f.x, f.y + bob + f.h / 2 + 4);
-      ctx.font = '900 32px system-ui,sans-serif';
-      const tw = ctx.measureText(f.word).width + 36;
+      ctx.font = '900 29px system-ui,sans-serif';
+      const tw = ctx.measureText(f.word).width + 32;
       ctx.fillStyle = 'rgba(255,255,255,.95)';
       ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(-tw / 2, -5, tw, 46, 23); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-tw / 2, -5, tw, 41, 20); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#0b2a4a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(f.word, 0, 19);
+      ctx.fillText(f.word, 0, 17);
       ctx.restore();
     }
     function drawGun(angle) {
@@ -2391,7 +2428,7 @@
       ctx.save();
       if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .5) shake = 0; }
       const bg = window.svg3dImage ? window.svg3dImage('harpoon-bg') : null;
-      if (bg) { // cover 裁切填滿 1:1，不拉伸變形
+      if (bg) { // cover 裁切填滿寬1:高0.9，不拉伸變形
         const sc = Math.max(W / bg.width, H / bg.height), sw = W / sc, sh = H / sc;
         ctx.drawImage(bg, (bg.width - sw) / 2, (bg.height - sh) / 2, sw, sh, 0, 0, W, H);
       }
@@ -2419,7 +2456,7 @@
         angle = Math.atan2(aim.y - GUN.y, aim.x - GUN.x);
         ctx.save(); ctx.strokeStyle = 'rgba(253,224,71,.95)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
         ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 26);
-        ctx.lineTo(GUN.x + Math.cos(angle) * 640, GUN.y - 26 + Math.sin(angle) * 640); ctx.stroke(); ctx.restore();
+        ctx.lineTo(GUN.x + Math.cos(angle) * 560, GUN.y - 26 + Math.sin(angle) * 560); ctx.stroke(); ctx.restore();
       }
       if (harpoon) {
         const h = harpoon;
@@ -2456,13 +2493,13 @@
       if (rafId) cancelAnimationFrame(rafId);
       clearTimeout(nextTimer);
       const lost = battle.isHeroDead();
-      const { extra, modal } = App.buildQuizReview(history, '🏹 魚叉小獵人解析');
+      const { extra, modal } = App.buildQuizReview(history, '🏹 Harpoon Fish Review');
       App.showResult({
         emoji: lost ? '💀' : '🏆',
         title: lost ? `Defeated by LV.${monster.tier} ${monster.en}!`
                     : `Harpoon Master! LV.${monster.tier} ${monster.en} Defeated!`,
-        score: `叉對 ${correct} / ${battle.bossMaxHp()} 隻（叉錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
-        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        score: `${correct} / ${battle.bossMaxHp()} fish speared (${mistakes} misses, ${battle.heroHp()} ❤️ left)`,
+        won: !lost, tier: monster.tier, monsterName: monster.en, perfect: battle.isPerfect(),
         retry: startHarpoonFish, retryLabel: '🔁 Play Again', menuLabel: '🎮 Other Games',
         extra, modal
       });
