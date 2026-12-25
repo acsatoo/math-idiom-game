@@ -17,12 +17,12 @@ s.src=src;s.onload=function(){finish(true);};s.onerror=function(){finish(false);
 document.head.appendChild(s);});}
 function load(n){if(loaded[n])return Promise.resolve(true);
 if(loading[n])return loading[n];
-loading[n]=loadScript('js/svg3d-'+String(n).padStart(3,'0')+'.js?v=257').then(function(ok){
+loading[n]=loadScript('js/svg3d-'+String(n).padStart(3,'0')+'.js?v=258').then(function(ok){
 delete loading[n];if(ok){loaded[n]=1;refresh();}return ok;});
 return loading[n];}
 function loadEnChunk(n){if(enLoaded[n])return Promise.resolve(true);
 if(enLoading[n])return enLoading[n];
-enLoading[n]=loadScript('js/en-pics-'+n+'.js?v=257').then(function(ok){
+enLoading[n]=loadScript('js/en-pics-'+n+'.js?v=258').then(function(ok){
 delete enLoading[n];if(ok){enLoaded[n]=1;refresh();}return ok;});
 return enLoading[n];}
 function loadEnPic(slug){var n=window.EN_PIC_CHUNK&&window.EN_PIC_CHUNK[slug];
