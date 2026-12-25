@@ -1434,7 +1434,7 @@
       el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
         el('div', { style: 'font-size:2.8rem' }, '🛡️'),
         el('h3', { class: 'modal-title' }, 'administrator'),
-        el('div', { style: 'font-size:0.95rem;font-weight:700;color:#5b6980' }, '管理員專用後台，請輸入密碼進入（密碼由雲端驗證）'),
+        el('div', { style: 'font-size:0.95rem;font-weight:700;color:#b9c6e8' }, '管理員專用後台，請輸入密碼進入（密碼由雲端驗證）'),
         $input,
         $err,
         el('div', { class: 'btn-row' },
@@ -2576,7 +2576,7 @@
         $results.appendChild(el('div', { class: 'reward-card coin-card' },
           el('div', { class: 'reward-badge', style: 'background:#0074bd' }, coinIcon(), ` ${prefix}獲得金幣！`),
           el('div', { class: 'reward-prize' }, coinIcon(true), ` +${drop.amount} 金幣`),
-          el('div', { style: 'font-weight:800;color:#3d2a00' },
+          el('div', { style: 'font-weight:800;color:#ffe9a8' },
             `${player} 目前共有 ${drop.totalCoins} 金幣`)
         ));
       } else {
@@ -2585,7 +2585,7 @@
         $results.appendChild(el('div', { class: 'reward-card letter' },
           el('div', { class: 'letter-head' },
             el('span', null, `📜 ${prefix}ROBLOX 感謝函（獎狀 +1）`),
-            el('span', { style: 'font-size:0.82rem;color:#0074bd' }, `共 ${drop.totalCerts} 張`)
+            el('span', { style: 'font-size:0.82rem;color:#92400e' }, `共 ${drop.totalCerts} 張`)
           ),
           el('div', { class: 'letter-body' }, tpl.body),
           el('div', { class: 'letter-sign' }, `—— ${tpl.from} 敬上`)

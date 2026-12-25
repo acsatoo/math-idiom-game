@@ -1087,7 +1087,7 @@
         el('div', { class: 'modal-box', onclick: (e) => e.stopPropagation() },
           el('h3', { class: 'modal-title' }, '🎟️ 確認核銷兌換券？'),
           el('div', { style: 'font-size:1.8rem;font-weight:900;margin:6px 0' }, `${voucher.emoji} ${voucher.name}`),
-          el('div', { style: 'font-size:0.98rem;font-weight:700;color:#5b6980' },
+          el('div', { style: 'font-size:0.98rem;font-weight:700;color:#b9c6e8' },
             '請由爸媽確認已兌換獎勵後再按下確定，確認後會從系統與 Google Sheet 中扣除喔！'),
           el('div', { class: 'btn-row' },
             el('button', {

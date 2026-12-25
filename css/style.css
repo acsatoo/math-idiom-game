@@ -6430,3 +6430,24 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .loading-tip{color:#c9d6ff;font-size:.92rem;line-height:1.5;min-height:1.5em}
 .loading-cancel{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.loading-mascot{animation:none}}
+
+/* ===== v257 獎狀感謝函高對比：v208 把 .reward-card.letter 改深藍底，
+   但標題 #0074bd／內文 #263142／署名 #5b6980 仍是舊淺底深字，深字壓深藍看不清。
+   感謝函改回淺色獎狀紙（米黃漸層＋金邊），標題深棕、內文深灰藍、署名深棕，
+   全部高對比；標題列可換行，「共 N 張」不被擠成直排。 */
+.reward-card.letter{
+  background:linear-gradient(180deg,#fffdf2 0%,#fff3cf 58%,#ffe9b0 100%)!important;
+  color:#263142!important;border:2px solid #d9a441!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 4px rgba(217,164,65,.25)!important;
+}
+.reward-card.letter .letter-head{
+  color:#7c2d12!important;border-bottom:3px dashed #b45309;
+  flex-wrap:wrap;gap:4px 10px;text-shadow:none;
+}
+.reward-card.letter .letter-head span{color:#7c2d12!important}
+.reward-card.letter .letter-head span:last-child{margin-left:auto;white-space:nowrap;color:#92400e!important}
+.reward-card.letter .letter-body{color:#1f2937!important;text-shadow:none}
+.reward-card.letter .letter-sign{color:#7c2d12!important;text-shadow:none}
+/* 同類殘留：深色卡上的舊深色小字改淺色高對比 */
+.shop-have{color:#8fd3f7!important}
+.clock-readout{color:#8fd3f7!important}
