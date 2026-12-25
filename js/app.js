@@ -1188,10 +1188,11 @@
           el('span', { class: 'dq-icon' }, q.done ? '✅' : q.icon),
           el('span', { class: 'dq-text' }, q.title),
           el('span', { class: 'dq-prog' }, q.progress),
-          q.island ? el('button', {
+          q.gameKey ? el('button', {
             class: 'dq-go', type: 'button',
-            onclick: () => { close(); showLevel(level, q.island); }
-          }, '前往') : null
+            'aria-label': `直接開始玩${q.gameName || ''}`,
+            onclick: () => { close(); launchGame(q.gameKey, q.gameName); }
+          }, q.done ? '再玩一次' : '開始玩') : null
         ))
       ),
       dailyQuests.claimed

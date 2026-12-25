@@ -419,6 +419,28 @@
       changed = true;
     }
 
+    // 合併累計遊玩次數 _playCounts（每款取較大值，雲端舊快照不洗掉統計）
+    const srcCounts = (srcSb._playCounts && typeof srcSb._playCounts === 'object') ? srcSb._playCounts : {};
+    if (Object.keys(srcCounts).length > 0) {
+      if (!targetState.shopBought._playCounts || typeof targetState.shopBought._playCounts !== 'object') {
+        targetState.shopBought._playCounts = {};
+      }
+      Object.keys(srcCounts).forEach(k => {
+        const sv = srcCounts[k] || {};
+        const tv = targetState.shopBought._playCounts[k] || {};
+        const sc2 = Number(sv.count) || 0;
+        const tc2 = Number(tv.count) || 0;
+        if (sc2 > tc2) {
+          targetState.shopBought._playCounts[k] = {
+            count: sc2,
+            name: sv.name || tv.name || k,
+            lastAt: Math.max(Number(sv.lastAt) || 0, Number(tv.lastAt) || 0)
+          };
+          changed = true;
+        }
+      });
+    }
+
     // 合併造型 _outfit（owned 聯集、equipped 依 updatedAt；舊雲端快照不能洗掉已買造型）
     if (mergeOutfitMeta(targetState.shopBought, srcSb, player)) changed = true;
     return changed;
@@ -830,12 +852,14 @@
     const prevDex = st.shopBought._dex;
     const prevDexClaimed = st.shopBought._dexClaimed;
     const prevOutfit = st.shopBought._outfit;
+    const prevPlayCounts = st.shopBought._playCounts;
     st.shopBought = { [shop.date]: [...bought, slotIdx] };
     if (prevLog) st.shopBought._playLog = prevLog;
     if (prevRest) st.shopBought._restUntil = prevRest;
     if (prevDex) st.shopBought._dex = prevDex;
     if (prevDexClaimed) st.shopBought._dexClaimed = prevDexClaimed;
     if (prevOutfit) st.shopBought._outfit = prevOutfit;
+    if (prevPlayCounts) st.shopBought._playCounts = prevPlayCounts;
     pushToSheet(player, st, '賣場買字卡', `花費 ${shopPrice} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
@@ -923,6 +947,35 @@
     };
   }
 
+
+  /* 累計遊玩統計（v256）：shopBought._playCounts[key]={count,name,lastAt}，
+     每完成一局 +1（recordPlay），依玩家分開存、隨存檔同步雲端；
+     後台「遊玩統計」分頁列全部遊戲（含 0 次）供追蹤不受歡迎的遊戲。 */
+  const GAME_CATALOG = [
+    ['timed','計時算式挑戰','數學火山'],['cards','數字配對翻牌','數學火山'],['connect','算式連連看','數學火山'],
+    ['snake','算式貪食蛇','數學火山'],['fruitNinja','忍者切水果','數學火山'],['catchMath','算式海賊王','數學火山'],
+    ['whackMath','算式打地鼠','數學火山'],['trenchBug','深溝打蟲大戰','數學火山'],['mathRace','極速數學賽車','數學火山'],
+    ['scaleMath','天秤比大小','數學火山'],['wordProblem','數學應用題','數學火山'],['fractionPizza','分數披薩店','數學火山'],
+    ['columnMath','直式計算擂台','數學火山'],
+    ['meaning','看說明猜成語','語文竹林'],['blank','成語填空','語文竹林'],['frogRiver','青蛙過河','語文竹林'],
+    ['context','句子填成語','語文竹林'],['search','成語方格尋寶','語文竹林'],['typoHunt','挑錯字達人','語文竹林'],
+    ['radicalRace','部首極速賽車','語文竹林'],['readingDetective','閱讀理解小偵探','語文竹林'],
+    ['enPicture','Look & Choose','英文天空城'],['enPicture7','Look & Choose（珊珊）','英文天空城'],['enPicture8','Look & Choose（Vic）','英文天空城'],
+    ['enSpell','Complete the Word','英文天空城'],['enSpell7','Complete the Word（珊珊）','英文天空城'],['enSpell8','Complete the Word（Vic）','英文天空城'],
+    ['enSentence','Fill in the Blank','英文天空城'],['enSentence7','Fill in the Blank（珊珊）','英文天空城'],['enSentence8','Fill in the Blank（Vic）','英文天空城'],
+    ['enPhonics','Phonics Match','英文天空城'],['enPhonics7','Phonics Match（珊珊）','英文天空城'],['enPhonics8','Phonics Match（Vic）','英文天空城'],
+    ['enDialogue','Dialogue Practice','英文天空城'],['enDialogue7','Dialogue Practice（珊珊）','英文天空城'],['enDialogue8','Dialogue Practice（Vic）','英文天空城'],
+    ['phonicsSpell','自然發音拼讀','英文天空城'],['enRoleplay','英文情境對話','英文天空城'],['colorRace','Color Race','英文天空城'],
+    ['geomDrop','幾何拼圖挑戰','腦力迷宮'],['colorDrop','調色盤挑戰','腦力迷宮'],['logicPuzzle','圖形邏輯推演','腦力迷宮'],['sudoku','數獨','腦力迷宮'],
+    ['clockMaker','小小鐘錶匠','生活小鎮'],['taiwanMap','台灣縣市點點名','生活小鎮'],['shinchanQuiz','小新生活問答','生活小鎮'],
+    ['magnetGame','磁鐵接物大挑戰','生活小鎮'],['measureQuiz','量詞大考驗','生活小鎮'],['bodyDoctor','身體小醫生','生活小鎮']
+  ];
+  function getPlayCounts(player) {
+    const st = loadLocal(player);
+    const raw = (st.shopBought && st.shopBought._playCounts) || {};
+    return (raw && typeof raw === 'object') ? raw : {};
+  }
+
   function recordPlay(player, gameKey, gameName) {
     if (!gameKey) return;
     const now = Date.now();
@@ -940,6 +993,12 @@
         delete st.shopBought._playLog[k];
       }
     }
+    if (!st.shopBought._playCounts || typeof st.shopBought._playCounts !== 'object') st.shopBought._playCounts = {};
+    const pc = st.shopBought._playCounts[gameKey] || { count: 0 };
+    pc.count = (Number(pc.count) || 0) + 1;
+    pc.name = gameName || pc.name || gameKey;
+    pc.lastAt = now;
+    st.shopBought._playCounts[gameKey] = pc;
     const list = st.shopBought._playLog[gameKey] || [];
     list.push(now);
     st.shopBought._playLog[gameKey] = list;
@@ -1053,6 +1112,44 @@
       );
       backdrop.addEventListener('click', () => backdrop.remove());
       document.body.appendChild(backdrop);
+    }
+
+    let statsSortAsc = true; // 預設最少人玩排前面，方便找不受歡迎的遊戲
+    function renderStatsTab() {
+      const perPlayer = {};
+      PLAYERS.forEach(p => { perPlayer[p] = (states[p].shopBought && states[p].shopBought._playCounts) || {}; });
+      const known = new Set(GAME_CATALOG.map(g => g[0]));
+      const rows = GAME_CATALOG.map(([key, name, island]) => ({ key, name, island }));
+      PLAYERS.forEach(p => Object.keys(perPlayer[p]).forEach(k => {
+        if (!known.has(k)) { known.add(k); rows.push({ key: k, name: (perPlayer[p][k] || {}).name || k, island: '其他' }); }
+      }));
+      rows.forEach(r => {
+        r.counts = PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).count) || 0);
+        r.total = r.counts.reduce((a, b) => a + b, 0);
+        r.lastAt = Math.max(0, ...PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).lastAt) || 0));
+      });
+      rows.sort((a, b) => statsSortAsc ? (a.total - b.total || a.name.localeCompare(b.name)) : (b.total - a.total || a.name.localeCompare(b.name)));
+      const grand = rows.reduce((a, r) => a + r.total, 0);
+      const fmtDate = (ts) => ts ? new Date(ts).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '—';
+      const $table = el('table', { class: 'admin-stats-table' },
+        el('thead', null, el('tr', null,
+          el('th', null, '遊戲'), el('th', null, '島嶼'),
+          PLAYERS.map(p => el('th', null, p)),
+          el('th', null, '總計'), el('th', null, '最後遊玩'))),
+        el('tbody', null, rows.map(r => el('tr', { class: r.total === 0 ? 'is-zero' : '' },
+          el('td', { class: 'ast-name' }, r.name),
+          el('td', null, r.island),
+          r.counts.map(c => el('td', null, String(c))),
+          el('td', { class: 'ast-total' }, String(r.total)),
+          el('td', null, fmtDate(r.lastAt))))));
+      return el('div', { class: 'admin-card' },
+        el('h3', { class: 'admin-h3' }, `📊 每個遊戲累計遊玩次數（共 ${grand} 局）`),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:10px' },
+          '每完成一局 +1，依玩家分開記錄（v256 起開始累計，之前的局數不回溯）。0 次的遊戲會標紅，排前面方便追蹤大家不喜歡的遊戲。'),
+        el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px' },
+          el('button', { class: 'pill-btn ' + (statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = true; render(); } }, '⬆ 最少人玩在前'),
+          el('button', { class: 'pill-btn ' + (!statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = false; render(); } }, '⬇ 最多人玩在前')),
+        el('div', { class: 'admin-stats-wrap' }, $table));
     }
 
     function render() {
@@ -1714,7 +1811,8 @@
           el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 遊玩次數'),
           el('button', { class: 'pill-btn ' + (activeTab === 'speech' ? 'on' : ''), onclick: () => { activeTab = 'speech'; render(); } }, '🔊 語速設定'),
           el('button', { class: 'pill-btn ' + (activeTab === 'dex' ? 'on' : ''), onclick: () => { activeTab = 'dex'; render(); } }, '📖 圖鑑管理'),
-          el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理')
+          el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'stats' ? 'on' : ''), onclick: () => { activeTab = 'stats'; render(); } }, '📊 遊玩統計')
         ),
         el('button', { class: 'pill-btn', onclick: refreshAllFromCloud }, '🔄 同步雲端')
       ));
@@ -1727,6 +1825,7 @@
       else if (activeTab === 'limits') $root.appendChild(renderLimitsTab());
       else if (activeTab === 'speech') $root.appendChild(renderSpeechTab());
       else if (activeTab === 'dex') $root.appendChild(renderDexTab());
+      else if (activeTab === 'stats') $root.appendChild(renderStatsTab());
       else $root.appendChild(renderPlayersTab());
     }
 
@@ -2131,7 +2230,9 @@
         title: q1Game ? `挑戰 1 次「${q1Game.name}」` : '挑戰 1 場冒險',
         progress: q1Done ? '1 / 1' : '0 / 1',
         done: q1Done,
-        island: q1Game ? q1Game.island : null
+        island: q1Game ? q1Game.island : null,
+        gameKey: q1Game ? q1Game.key : null,
+        gameName: q1Game ? q1Game.name : null
       },
       {
         id: 'perfect',
@@ -2139,7 +2240,9 @@
         title: q2Game ? `在「${q2Game.name}」滿血通關 1 次` : '滿血通關 1 次',
         progress: q2Done ? '1 / 1' : '0 / 1',
         done: q2Done,
-        island: q2Game ? q2Game.island : null
+        island: q2Game ? q2Game.island : null,
+        gameKey: q2Game ? q2Game.key : null,
+        gameName: q2Game ? q2Game.name : null
       },
       {
         id: 'correct',
@@ -2147,7 +2250,9 @@
         title: `今天累計答對 ${DAILY_CORRECT_GOAL} 題`,
         progress: `${q3Val} / ${DAILY_CORRECT_GOAL}`,
         done: q3Done,
-        island: null
+        island: null,
+        gameKey: null,
+        gameName: null
       }
     ];
     return {
@@ -2529,6 +2634,8 @@
     getPlayStatus,
     getTotalPlayStatus,
     recordPlay,
+    getPlayCounts,
+    GAME_CATALOG,
     resetPlayLimits,
     getDexStatus,
     recordDefeat,
