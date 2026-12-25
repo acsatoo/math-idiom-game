@@ -2180,7 +2180,7 @@
     let rafId = null, nextTimer = null, last = 0;
     const history = [];
     const bubbles = [], particles = [];
-    const W = 720, H = 960, GUN = { x: 360, y: 892 }; // 3:4，iPad 大畫面
+    const W = 720, H = 720, GUN = { x: 360, y: 652 }; // 1:1，iPad 大畫面
     for (let i = 0; i < 26; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 6, s: 14 + Math.random() * 30 });
 
     const battle = App.createBattle({ isEn: true, capBossHp: 8 });
@@ -2194,7 +2194,7 @@
     });
     const $msg = el('div', {
       'aria-live': 'polite',
-      style: 'position:absolute;left:0;right:0;bottom:132px;text-align:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
+      style: 'position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
     });
     const $speak = el('button', {
       class: 'speak-btn', 'aria-label': 'Listen again',
@@ -2222,7 +2222,7 @@
     });
     const ctx = cv.getContext('2d');
     const $stage = el('div', {
-      style: 'position:relative;width:100%;aspect-ratio:3/4;margin:6px 0;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
+      style: 'position:relative;width:100%;aspect-ratio:1/1;margin:6px 0;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
     }, cv, $hud, $msg);
     const $hint = el('div', {
       style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px 0;line-height:1.6;width:100%'
@@ -2258,16 +2258,16 @@
       $promptImg.src = imgSrc(target, imgDir);
       $msg.textContent = '';
       updateHud();
-      const lanes = shuffle([275, 385, 495, 605, 715].slice());
-      // 魚種表（v269）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
+      const lanes = shuffle([205, 290, 375, 460, 545].slice());
+      // 魚種表（v269，v270 縮小約 30%）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
       const SPECIES = [
-        { key: 'harpoon-fish-0', w: 150, h: 113, sp: 1 }, { key: 'harpoon-fish-1', w: 168, h: 126, sp: 1 },
-        { key: 'harpoon-fish-2', w: 140, h: 105, sp: 1.1 }, { key: 'harpoon-fish-3', w: 178, h: 134, sp: .95 },
-        { key: 'harpoon-fish-4', w: 155, h: 116, sp: 1.05 }, { key: 'harpoon-fish-5', w: 165, h: 124, sp: 1 },
-        { key: 'harpoon-seahorse', w: 95, h: 164, sp: .65 }, { key: 'harpoon-puffer', w: 150, h: 123, sp: .85 },
-        { key: 'harpoon-jellyfish', w: 150, h: 139, sp: .6 }, { key: 'harpoon-octopus', w: 190, h: 150, sp: .8 },
-        { key: 'harpoon-turtle', w: 220, h: 128, sp: .6 }, { key: 'harpoon-tuna', w: 255, h: 136, sp: 1.05 },
-        { key: 'harpoon-manta', w: 275, h: 191, sp: .7 }, { key: 'harpoon-shark', w: 290, h: 179, sp: .75 }
+        { key: 'harpoon-fish-0', w: 105, h: 79, sp: 1 }, { key: 'harpoon-fish-1', w: 118, h: 88, sp: 1 },
+        { key: 'harpoon-fish-2', w: 98, h: 74, sp: 1.1 }, { key: 'harpoon-fish-3', w: 125, h: 94, sp: .95 },
+        { key: 'harpoon-fish-4', w: 108, h: 81, sp: 1.05 }, { key: 'harpoon-fish-5', w: 115, h: 87, sp: 1 },
+        { key: 'harpoon-seahorse', w: 66, h: 115, sp: .65 }, { key: 'harpoon-puffer', w: 105, h: 86, sp: .85 },
+        { key: 'harpoon-jellyfish', w: 105, h: 97, sp: .6 }, { key: 'harpoon-octopus', w: 133, h: 105, sp: .8 },
+        { key: 'harpoon-turtle', w: 154, h: 90, sp: .6 }, { key: 'harpoon-tuna', w: 178, h: 95, sp: 1.05 },
+        { key: 'harpoon-manta', w: 192, h: 134, sp: .7 }, { key: 'harpoon-shark', w: 203, h: 125, sp: .75 }
       ];
       const species = shuffle(SPECIES.slice());
       fish = words.map((w, i) => {
@@ -2391,7 +2391,7 @@
       ctx.save();
       if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .5) shake = 0; }
       const bg = window.svg3dImage ? window.svg3dImage('harpoon-bg') : null;
-      if (bg) { // cover 裁切填滿 3:4，不拉伸變形
+      if (bg) { // cover 裁切填滿 1:1，不拉伸變形
         const sc = Math.max(W / bg.width, H / bg.height), sw = W / sc, sh = H / sc;
         ctx.drawImage(bg, (bg.width - sw) / 2, (bg.height - sh) / 2, sw, sh, 0, 0, W, H);
       }
@@ -2419,7 +2419,7 @@
         angle = Math.atan2(aim.y - GUN.y, aim.x - GUN.x);
         ctx.save(); ctx.strokeStyle = 'rgba(253,224,71,.95)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
         ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 26);
-        ctx.lineTo(GUN.x + Math.cos(angle) * 760, GUN.y - 26 + Math.sin(angle) * 760); ctx.stroke(); ctx.restore();
+        ctx.lineTo(GUN.x + Math.cos(angle) * 640, GUN.y - 26 + Math.sin(angle) * 640); ctx.stroke(); ctx.restore();
       }
       if (harpoon) {
         const h = harpoon;
