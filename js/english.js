@@ -2168,8 +2168,8 @@
      魚數與魚速依年齡（3 慢／4 中／5 快）。素材 harpoon-* chunk 進遊戲前 loading 預載。 */
   function startHarpoonFish() {
     const level = App.state.level;
-    const cfg = level === 'k' ? { n: 3, speed: 55 }
-      : (level === 'g12' ? { n: 4, speed: 85 } : { n: 5, speed: 120 });
+    const cfg = level === 'k' ? { n: 3, speed: 80 }
+      : (level === 'g12' ? { n: 4, speed: 125 } : { n: 5, speed: 175 });
     const deckTier = level === 'k' ? 'k' : (level === 'g12' ? 'age7' : 'age8');
     const { all, imgDir } = getDeck(deckTier);
     const slugOf = x => x.img || (x.src || '').split('/').pop().replace(/\.svg$/, '');
@@ -2180,7 +2180,7 @@
     let rafId = null, nextTimer = null, last = 0;
     const history = [];
     const bubbles = [], particles = [];
-    const W = 450, H = 800, GUN = { x: 225, y: 742 };
+    const W = 720, H = 960, GUN = { x: 360, y: 892 }; // 3:4，iPad 大畫面
     for (let i = 0; i < 26; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 6, s: 14 + Math.random() * 30 });
 
     const battle = App.createBattle({ isEn: true, capBossHp: 8 });
@@ -2190,11 +2190,11 @@
 
     const $promptImg = el('img', {
       alt: '題目圖片', draggable: 'false',
-      style: 'width:74px;height:74px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px'
+      style: 'width:92px;height:92px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px'
     });
     const $msg = el('div', {
       'aria-live': 'polite',
-      style: 'position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
+      style: 'position:absolute;left:0;right:0;bottom:132px;text-align:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
     });
     const $speak = el('button', {
       class: 'speak-btn', 'aria-label': 'Listen again',
@@ -2222,10 +2222,10 @@
     });
     const ctx = cv.getContext('2d');
     const $stage = el('div', {
-      style: 'position:relative;width:min(100%,450px);aspect-ratio:9/16;margin:6px auto;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
+      style: 'position:relative;width:min(100%,720px,calc((100dvh - 300px)*3/4));aspect-ratio:3/4;margin:6px auto;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
     }, cv, $hud, $msg);
     const $hint = el('div', {
-      style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px auto;line-height:1.6;max-width:450px'
+      style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px auto;line-height:1.6;max-width:720px'
     }, '👆 按住畫面拖曳瞄準（有虛線預覽），放開就射出魚叉！叉錯魚會逃走，叉對打怪獸！');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $stage, $hint],
@@ -2258,11 +2258,11 @@
       $promptImg.src = imgSrc(target, imgDir);
       $msg.textContent = '';
       updateHud();
-      const lanes = shuffle([215, 300, 385, 470, 555].slice());
+      const lanes = shuffle([275, 385, 495, 605, 715].slice());
       fish = words.map((w, i) => ({
-        word: w.w, correct: w === target, x: 60 + Math.random() * (W - 120), y: lanes[i],
+        word: w.w, correct: w === target, x: 95 + Math.random() * (W - 190), y: lanes[i],
         dir: Math.random() < .5 ? 1 : -1, speed: cfg.speed * (0.8 + Math.random() * 0.5),
-        sprite: rand(0, 5), w: 118, h: 88, phase: Math.random() * 6.28,
+        sprite: rand(0, 5), w: 168, h: 126, phase: Math.random() * 6.28,
         caught: 0, flee: 0, spent: false
       }));
       history.push({
@@ -2320,7 +2320,7 @@
       const p = pos(e), dx = p.x - GUN.x, dy = p.y - GUN.y, len = Math.hypot(dx, dy);
       aim = null;
       if (len < 24 || dy > -30) return; // 只往上射
-      harpoon = { x: GUN.x, y: GUN.y - 26, vx: dx / len * 980, vy: dy / len * 980, angle: Math.atan2(dy, dx), state: 'fly' };
+      harpoon = { x: GUN.x, y: GUN.y - 26, vx: dx / len * 1350, vy: dy / len * 1350, angle: Math.atan2(dy, dx), state: 'fly' };
     });
     cv.addEventListener('pointercancel', () => { aim = null; });
 
@@ -2335,17 +2335,17 @@
       ctx.restore();
       // 單字牌（白底深字高對比）
       ctx.save(); ctx.translate(f.x, f.y + bob + f.h / 2 + 4);
-      ctx.font = '900 24px system-ui,sans-serif';
-      const tw = ctx.measureText(f.word).width + 28;
+      ctx.font = '900 32px system-ui,sans-serif';
+      const tw = ctx.measureText(f.word).width + 36;
       ctx.fillStyle = 'rgba(255,255,255,.95)';
       ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(-tw / 2, -4, tw, 36, 18); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-tw / 2, -5, tw, 46, 23); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#0b2a4a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(f.word, 0, 15);
+      ctx.fillText(f.word, 0, 19);
       ctx.restore();
     }
     function drawGun(angle) {
-      ctx.save(); ctx.translate(GUN.x, GUN.y);
+      ctx.save(); ctx.translate(GUN.x, GUN.y); ctx.scale(1.35, 1.35);
       const g = ctx.createLinearGradient(0, 10, 0, 58); g.addColorStop(0, '#f59e0b'); g.addColorStop(1, '#92400e');
       ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-52, 18, 104, 40, 16); ctx.fill();
       ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 18, 24, 0, 6.29); ctx.fill();
@@ -2361,7 +2361,7 @@
       ctx.save();
       ctx.strokeStyle = 'rgba(254,249,195,.9)'; ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
       ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 10); ctx.lineTo(h.x, h.y); ctx.stroke(); ctx.setLineDash([]);
-      ctx.translate(h.x, h.y); ctx.rotate(h.angle);
+      ctx.translate(h.x, h.y); ctx.rotate(h.angle); ctx.scale(1.3, 1.3);
       const g = ctx.createLinearGradient(0, -5, 0, 5); g.addColorStop(0, '#f8fafc'); g.addColorStop(1, '#64748b');
       ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-46, -4, 58, 8, 4); ctx.fill();
       ctx.fillStyle = '#facc15'; ctx.beginPath();
@@ -2376,7 +2376,10 @@
       ctx.save();
       if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .5) shake = 0; }
       const bg = window.svg3dImage ? window.svg3dImage('harpoon-bg') : null;
-      if (bg) ctx.drawImage(bg, 0, 0, W, H);
+      if (bg) { // cover 裁切填滿 3:4，不拉伸變形
+        const sc = Math.max(W / bg.width, H / bg.height), sw = W / sc, sh = H / sc;
+        ctx.drawImage(bg, (bg.width - sw) / 2, (bg.height - sh) / 2, sw, sh, 0, 0, W, H);
+      }
       else { ctx.fillStyle = '#075985'; ctx.fillRect(0, 0, W, H); }
       ctx.fillStyle = 'rgba(255,255,255,.35)';
       bubbles.forEach(b => {
@@ -2388,9 +2391,9 @@
         if (f.caught) { f.y += (GUN.y - 90 - f.y) * dt * 3.2; f.x += (GUN.x - f.x) * dt * 3.2; }
         else {
           f.x += f.dir * f.speed * (f.flee ? 3.2 : 1) * dt;
-          if (f.x > W - 58) { f.x = W - 58; f.dir = -1; }
-          if (f.x < 58) { f.x = 58; f.dir = 1; }
-          if (f.flee && Math.abs(f.x - (f.dir > 0 ? W - 58 : 58)) < 4) f.flee = 0;
+          if (f.x > W - 88) { f.x = W - 88; f.dir = -1; }
+          if (f.x < 88) { f.x = 88; f.dir = 1; }
+          if (f.flee && Math.abs(f.x - (f.dir > 0 ? W - 88 : 88)) < 4) f.flee = 0;
         }
         drawFish(f, t);
       });
@@ -2399,7 +2402,7 @@
         angle = Math.atan2(aim.y - GUN.y, aim.x - GUN.x);
         ctx.save(); ctx.strokeStyle = 'rgba(253,224,71,.95)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
         ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 26);
-        ctx.lineTo(GUN.x + Math.cos(angle) * 430, GUN.y - 26 + Math.sin(angle) * 430); ctx.stroke(); ctx.restore();
+        ctx.lineTo(GUN.x + Math.cos(angle) * 760, GUN.y - 26 + Math.sin(angle) * 760); ctx.stroke(); ctx.restore();
       }
       if (harpoon) {
         const h = harpoon;
@@ -2414,7 +2417,7 @@
         } else {
           const dx = GUN.x - h.x, dy = (GUN.y - 26) - h.y, len = Math.hypot(dx, dy);
           if (len < 26) harpoon = null;
-          else { h.x += dx / len * 1150 * dt; h.y += dy / len * 1150 * dt; h.angle = Math.atan2(dy, dx); }
+          else { h.x += dx / len * 1500 * dt; h.y += dy / len * 1500 * dt; h.angle = Math.atan2(dy, dx); }
         }
         if (harpoon) drawHarpoon(h);
         angle = h.angle;
