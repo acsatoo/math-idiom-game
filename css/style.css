@@ -6451,3 +6451,11 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* 同類殘留：深色卡上的舊深色小字改淺色高對比 */
 .shop-have{color:#8fd3f7!important}
 .clock-readout{color:#8fd3f7!important}
+
+/* ===== v258 直式計算擂台橫線高對比：原本 .colmath-line 等用 --ink(#1b2230)
+   深色線壓在 v245 深藍格（#2b3a6b→#141f45）上幾乎看不見；改亮金粗線＋微光，
+   除法括號與被除數上線、過程列下線一併改亮色。 */
+.colmath-line{border-top:5px solid #ffd166;border-radius:3px;box-shadow:0 0 8px rgba(255,209,102,.75)}
+.colmath-cell.is-dividend{border-top:5px solid #ffd166;box-shadow:0 -3px 8px rgba(255,209,102,.45)}
+.colmath-cell.is-line-under{border-bottom:4.5px solid #ffd166;box-shadow:0 3px 8px rgba(255,209,102,.45)}
+.colmath-cell.is-bracket{color:#ffd166!important;text-shadow:0 0 8px rgba(255,209,102,.6)}
