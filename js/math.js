@@ -5684,6 +5684,11 @@
           const effText = borrowIn
             ? (da === 0 ? `${da} 被借走 1 後不夠，要再向${COLUMN_PLACES[i + 1]}借 1 變 9` : `${da} 被借走 1，剩 ${eff}`)
             : `${da}`;
+          // 借位徽章直接顯示借完剩下的數字（如 6 被借走顯示 5），
+          // 不再寫「−1」讓孩子再算一次；被借位是 0 的連續借位，
+          // 該位向更高位借 1 後借給低位，剩下 9（與下一步 effText 一致）
+          const borrowFromDigit = columnDigit(a, i + 1);
+          const borrowRemain = borrowFromDigit === 0 ? 9 : borrowFromDigit - 1;
           steps.push({
             key: 'place' + i, place: i, digit,
             label: i === 0
@@ -5698,7 +5703,7 @@
             success: borrowOut
               ? `${place}不夠減，向${COLUMN_PLACES[i + 1]}借 1：${eff + 10} − ${db} ＝ ${digit}，寫 ${digit}！`
               : `${place} ${eff} − ${db} ＝ ${digit}，寫 ${digit}！`,
-            markAfter: borrowOut ? { place: i + 1, text: '−1', kind: 'borrow' } : null,
+            markAfter: borrowOut ? { place: i + 1, text: String(borrowRemain), kind: 'borrow' } : null,
             borrowIntoPlace: borrowOut ? i : null,
             borrowFromPlace: borrowOut ? i + 1 : null
           });
@@ -6065,7 +6070,7 @@
           cell.classList.add('is-shown', 'is-' + step.markAfter.kind);
           cell.setAttribute('aria-label', step.markAfter.kind === 'carry'
             ? `進位 ${step.markAfter.text} 到${COLUMN_PLACES[step.markAfter.place]}`
-            : `${COLUMN_PLACES[step.markAfter.place]}被借走 1`);
+            : `${COLUMN_PLACES[step.markAfter.place]}借位後變 ${step.markAfter.text}`);
         }
         if (step.borrowIntoPlace != null && aCells[step.borrowIntoPlace]) {
           aCells[step.borrowIntoPlace].classList.add('is-borrowed-into');
