@@ -580,7 +580,7 @@
       if (!isPreview) {
         layer.appendChild(svgEl('line', {
           x1, y1, x2, y2,
-          stroke: '#1b2230', 'stroke-width': 84, 'stroke-linecap': 'round', opacity: '0.32'
+          stroke: '#1b2230', 'stroke-width': 88, 'stroke-linecap': 'round', opacity: '0.55'
         }));
       }
       layer.appendChild(svgEl('line', {
@@ -588,7 +588,7 @@
         stroke: color,
         'stroke-width': isPreview ? 72 : 74,
         'stroke-linecap': 'round',
-        opacity: isPreview ? '0.55' : '0.82'
+        opacity: isPreview ? '0.9' : '0.96'
       }));
     }
 

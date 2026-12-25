@@ -6459,3 +6459,29 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .colmath-cell.is-dividend{border-top:5px solid #ffd166;box-shadow:0 -3px 8px rgba(255,209,102,.45)}
 .colmath-cell.is-line-under{border-bottom:4.5px solid #ffd166;box-shadow:0 3px 8px rgba(255,209,102,.45)}
 .colmath-cell.is-bracket{color:#ffd166!important;text-shadow:0 0 8px rgba(255,209,102,.6)}
+
+/* ===== v260 成語方格尋寶選取高亮：v245 石磚格改深底白字後，原本半透明青色
+   selecting／淺黃 start-pick 仍配白字，對比不足；已找到成語的淡色膠囊也配白字。
+   選取中改亮黃實底＋深藍字＋粗橘框＋白外圈與發光，起點改亮橘實底；
+   已找到改深藍字＋粗金框，注音同步深色，確保一眼看出選了哪些字。 */
+.ws-cell.selecting{
+  background:linear-gradient(160deg,#fff59d,#ffd54f)!important;
+  color:#172554!important;border:3px solid #ff6d00!important;
+  box-shadow:0 0 0 3px #fff,0 0 18px rgba(255,213,79,.95),inset 0 2px 0 #fff!important;
+  text-shadow:none!important;transform:scale(1.08);z-index:5;
+}
+.ws-cell.selecting rt{color:#9a3412!important;text-shadow:none!important}
+.ws-cell.start-pick{
+  background:linear-gradient(160deg,#ffb74d,#ff9100)!important;
+  color:#172554!important;border:3px solid #fff!important;
+  box-shadow:0 0 0 4px #ff6d00,0 0 20px rgba(255,145,0,.95),inset 0 2px 0 #fff!important;
+  text-shadow:none!important;transform:scale(1.1);z-index:6;
+}
+.ws-cell.start-pick rt{color:#7c2d12!important;text-shadow:none!important}
+.ws-cell.found-cell{
+  background:transparent!important;
+  color:#172554!important;border:3px solid #ffd54f!important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 12px rgba(255,213,79,.8)!important;
+  text-shadow:none!important;
+}
+.ws-cell.found-cell rt{color:#7c2d12!important;text-shadow:none!important}
