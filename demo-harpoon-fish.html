@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>魚叉小獵人 DEMO｜方塊冒險島 English</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;color:#fff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,#0e4d8f 0,#07294f 55%,#04142e 100%)}
+.wrap{width:min(100%,520px);margin:0 auto;padding:12px 12px 24px}
+.top{display:flex;align-items:center;gap:10px}.badge{background:#facc15;color:#422006;font-weight:900;border-radius:999px;padding:5px 10px;font-size:14px}
+h1{font-size:clamp(24px,6vw,34px);margin:4px 0}.sub{color:#bfdbfe;line-height:1.55;margin:4px 0 10px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer;background:#1d4ed8;color:#fff;box-shadow:0 4px 0 #172554}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #172554}button.on{background:#f59e0b;color:#451a03;box-shadow:0 4px 0 #92400e}
+.stage{position:relative;width:min(100%,450px);aspect-ratio:9/16;margin:6px auto;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.prompt{display:flex;align-items:center;gap:10px;background:rgba(4,32,68,.82);border:2px solid rgba(253,224,71,.85);border-radius:20px;padding:8px 14px 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.prompt img{width:74px;height:74px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px}
+.prompt .q{font-weight:900;font-size:19px;line-height:1.3}.prompt .q small{display:block;color:#fde047;font-size:15px}
+.score{background:rgba(4,32,68,.82);border:2px solid rgba(125,211,252,.7);border-radius:16px;padding:8px 12px;font-weight:900;text-align:center;line-height:1.35}
+.msg{position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:30px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:40px}
+.hint{text-align:center;color:#dbeafe;font-weight:800;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">DEMO</span><h1>🏹 魚叉小獵人 Harpoon Fish</h1></div>
+  <p class="sub">英文天空城新遊戲 DEMO（未正式上架）：看圖片，拖曳瞄準、放開射出魚叉，叉到帶著正確英文單字的魚！</p>
+  <div class="controls" id="levels">
+    <button data-lv="k">Ollie 大班</button>
+    <button data-lv="g12" class="on">珊珊 小一二</button>
+    <button data-lv="g3">Vic 小三</button>
+    <button id="speakBtn">🔊 唸題目</button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" width="450" height="800"></canvas>
+    <div class="hud">
+      <div class="prompt"><img id="promptImg" alt="題目圖片"><div class="q">Find it!<small>叉到正確的魚</small></div></div>
+      <div class="score"><div id="score">⭐ 0</div><div id="round">第 1 / 8 題</div></div>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <p class="hint">👆 按住畫面拖曳瞄準（有虛線預覽），放開就射出魚叉！<br>叉錯魚會逃走，叉對得分並唸出單字。</p>
+</div>
+<script src="js/data-en.js?v=262"></script>
+<script src="js/en-pics-data.js?v=262"></script>
+<script src="js/harpoon-demo-bg.js?v=262"></script>
+<script src="js/harpoon-demo-fish.js?v=262"></script>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var W=450,H=800,GUN={x:225,y:742};
+var LEVELS={k:{n:3,speed:55,rounds:8},g12:{n:4,speed:85,rounds:8},g3:{n:5,speed:120,rounds:10}};
+var lv='g12',score=0,round=1,fish=[],target=null,harpoon=null,aim=null,lock=false,bubbles=[],particles=[],last=0,shake=0;
+var bgImg=new Image();bgImg.src=window.HARPOON_BG;
+var fishImgs=window.HARPOON_FISH.map(function(s){var i=new Image();i.src=s;return i;});
+for(var i=0;i<26;i++)bubbles.push({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*6,s:14+Math.random()*30});
+function pool(){return window.ENGLISH_K.filter(function(e){return window.EN_PIC_CHUNK[e.img];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function loadPic(slug,cb){
+  if(window.EN_PIC_DATA[slug])return cb(window.EN_PIC_DATA[slug]);
+  var s=document.createElement('script');
+  s.src='js/en-pics-'+window.EN_PIC_CHUNK[slug]+'.js?v=262';
+  s.onload=function(){cb(window.EN_PIC_DATA[slug]);};
+  s.onerror=function(){cb('');};
+  document.head.appendChild(s);
+}
+function speak(text){
+  try{var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+function newRound(){
+  lock=false;harpoon=null;aim=null;
+  var cfg=LEVELS[lv],words=shuffle(pool().slice()).slice(0,cfg.n);
+  target=words[0];
+  loadPic(target.img,function(src){document.getElementById('promptImg').src=src;});
+  document.getElementById('round').textContent='第 '+round+' / '+cfg.rounds+' 題';
+  document.getElementById('msg').textContent='';
+  var lanes=shuffle([215,300,385,470,555].slice());
+  fish=words.map(function(w,i){
+    var dir=Math.random()<.5?1:-1;
+    return {word:w.w,correct:w===target,x:60+Math.random()*(W-120),y:lanes[i],dir:dir,
+      speed:cfg.speed*(0.8+Math.random()*0.5),sprite:Math.floor(Math.random()*fishImgs.length),
+      w:118,h:88,phase:Math.random()*6.28,caught:0,flee:0};
+  });
+  speak('Find the '+target.w+'!');
+}
+function burst(x,y,color){
+  for(var i=0;i<26;i++){var a=Math.random()*6.28,v=60+Math.random()*180;
+    particles.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.7,color:color,r:2+Math.random()*4});}
+}
+function hitFish(f){
+  if(f.correct){
+    f.caught=1;score+=10;lock=true;
+    document.getElementById('score').textContent='⭐ '+score;
+    document.getElementById('msg').textContent='🎉 '+target.w+'! +10';
+    burst(f.x,f.y,'#fde047');burst(f.x,f.y,'#7dd3fc');
+    speak(target.w+'! Great job!');
+    setTimeout(function(){
+      round++;
+      if(round>LEVELS[lv].rounds){
+        document.getElementById('msg').textContent='🏆 完成！⭐ '+score;
+        speak('You did it!');
+        setTimeout(function(){round=1;score=0;document.getElementById('score').textContent='⭐ 0';newRound();},2200);
+      }else newRound();
+    },1500);
+  }else{
+    f.flee=1;shake=8;
+    document.getElementById('msg').textContent='💨 '+f.word+' 逃走了，再試一次！';
+    speak('That is '+f.word+'. Try again!');
+    setTimeout(function(){if(!lock)document.getElementById('msg').textContent='';},1300);
+  }
+}
+function pos(e){
+  var r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+}
+cv.addEventListener('pointerdown',function(e){if(lock||harpoon)return;aim=pos(e);cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',function(e){if(aim)aim=pos(e);});
+cv.addEventListener('pointerup',function(e){
+  if(!aim||lock||harpoon){aim=null;return;}
+  var p=pos(e),dx=p.x-GUN.x,dy=p.y-GUN.y,len=Math.hypot(dx,dy);
+  aim=null;
+  if(len<24||dy>-30)return; /* 只往上射 */
+  harpoon={x:GUN.x,y:GUN.y-26,vx:dx/len*980,vy:dy/len*980,angle:Math.atan2(dy,dx),state:'fly',fish:null};
+});
+cv.addEventListener('pointercancel',function(){aim=null;});
+function drawFish(f,t){
+  var bob=Math.sin(t*2.4+f.phase)*7;
+  ctx.save();ctx.translate(f.x,f.y+bob);
+  if(f.caught)ctx.rotate(Math.sin(t*18)*.25);
+  ctx.scale(f.dir<0?1:-1,1); /* 圖朝左 */
+  var img=fishImgs[f.sprite];
+  if(img.complete&&img.naturalWidth)ctx.drawImage(img,-f.w/2,-f.h/2,f.w,f.h);
+  ctx.restore();
+  /* 單字牌 */
+  ctx.save();ctx.translate(f.x,f.y+bob+f.h/2+4);
+  ctx.font='900 24px system-ui,sans-serif';
+  var tw=ctx.measureText(f.word).width+28;
+  ctx.fillStyle='rgba(255,255,255,.95)';
+  ctx.strokeStyle='#0369a1';ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(-tw/2,-4,tw,36,18);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#0b2a4a';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(f.word,0,15);
+  ctx.restore();
+}
+function drawGun(angle){
+  ctx.save();ctx.translate(GUN.x,GUN.y);
+  /* 底座 */
+  var g=ctx.createLinearGradient(0,10,0,58);g.addColorStop(0,'#f59e0b');g.addColorStop(1,'#92400e');
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-52,18,104,40,16);ctx.fill();
+  ctx.fillStyle='#78350f';ctx.beginPath();ctx.arc(0,18,24,0,6.29);ctx.fill();
+  ctx.rotate(angle+Math.PI/2);
+  /* 槍身 */
+  var g2=ctx.createLinearGradient(-14,0,14,0);g2.addColorStop(0,'#475569');g2.addColorStop(.5,'#e2e8f0');g2.addColorStop(1,'#334155');
+  ctx.fillStyle=g2;ctx.beginPath();ctx.roundRect(-13,-64,26,76,10);ctx.fill();
+  ctx.fillStyle='#dc2626';ctx.beginPath();ctx.roundRect(-16,-30,32,16,7);ctx.fill();
+  ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(0,-52,7,0,6.29);ctx.fill();
+  ctx.restore();
+}
+function drawHarpoon(h){
+  /* 繩子 */
+  ctx.save();
+  ctx.strokeStyle='rgba(254,249,195,.9)';ctx.lineWidth=3;ctx.setLineDash([7,6]);
+  ctx.beginPath();ctx.moveTo(GUN.x,GUN.y-10);ctx.lineTo(h.x,h.y);ctx.stroke();ctx.setLineDash([]);
+  ctx.translate(h.x,h.y);ctx.rotate(h.angle);
+  var g=ctx.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#f8fafc');g.addColorStop(1,'#64748b');
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-46,-4,58,8,4);ctx.fill();
+  ctx.fillStyle='#facc15';ctx.beginPath();
+  ctx.moveTo(34,0);ctx.lineTo(8,-13);ctx.lineTo(14,0);ctx.lineTo(8,13);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#b45309';ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
+}
+function frame(ts){
+  var dt=Math.min(.033,(ts-last)/1000||0);last=ts;var t=ts/1000;
+  ctx.save();
+  if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0;}
+  if(bgImg.complete&&bgImg.naturalWidth)ctx.drawImage(bgImg,0,0,W,H);
+  else{ctx.fillStyle='#075985';ctx.fillRect(0,0,W,H);}
+  /* 泡泡 */
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  bubbles.forEach(function(b){b.y-=b.s*dt;if(b.y<-10){b.y=H+10;b.x=Math.random()*W;}
+    ctx.beginPath();ctx.arc(b.x+Math.sin(t+b.r)*4,b.y,b.r,0,6.29);ctx.fill();});
+  /* 魚 */
+  fish.forEach(function(f){
+    if(f.caught){f.y+=(GUN.y-90-f.y)*dt*3.2;f.x+=(GUN.x-f.x)*dt*3.2;}
+    else{
+      var sp=f.speed*(f.flee?3.2:1);
+      f.x+=f.dir*sp*dt;
+      if(f.x>W-58){f.x=W-58;f.dir=-1;}
+      if(f.x<58){f.x=58;f.dir=1;}
+      if(f.flee&&Math.abs(f.x-(f.dir>0?W-58:58))<4)f.flee=0;
+    }
+    drawFish(f,t);
+  });
+  /* 瞄準虛線 */
+  var angle=-Math.PI/2;
+  if(aim){
+    angle=Math.atan2(aim.y-GUN.y,aim.x-GUN.x);
+    ctx.save();ctx.strokeStyle='rgba(253,224,71,.95)';ctx.lineWidth=4;ctx.setLineDash([12,10]);
+    ctx.beginPath();ctx.moveTo(GUN.x,GUN.y-26);
+    ctx.lineTo(GUN.x+Math.cos(angle)*430,GUN.y-26+Math.sin(angle)*430);ctx.stroke();ctx.restore();
+  }
+  if(harpoon){
+    var h=harpoon;
+    if(h.state==='fly'){
+      h.x+=h.vx*dt;h.y+=h.vy*dt;
+      var hit=null;
+      for(var i=0;i<fish.length;i++){var f=fish[i];
+        if(!f.caught&&Math.abs(h.x-f.x)<f.w/2&&Math.abs(h.y-f.y)<f.h/2+14){hit=f;break;}}
+      if(hit){h.state='back';h.fish=hit;hitFish(hit);}
+      else if(h.x<-30||h.x>W+30||h.y<-30)h.state='back';
+    }else{
+      var dx=GUN.x-h.x,dy=(GUN.y-26)-h.y,len=Math.hypot(dx,dy);
+      if(len<26)harpoon=null;
+      else{h.x+=dx/len*1150*dt;h.y+=dy/len*1150*dt;h.angle=Math.atan2(dy,dx);}
+    }
+    if(harpoon)drawHarpoon(h);
+    angle=h.angle;
+  }
+  drawGun(angle);
+  /* 粒子 */
+  particles=particles.filter(function(p){return p.life>0;});
+  particles.forEach(function(p){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;
+    ctx.globalAlpha=Math.max(0,p.life/.7);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();ctx.globalAlpha=1;});
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+document.getElementById('levels').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-lv]');if(!b)return;
+  lv=b.dataset.lv;round=1;score=0;
+  document.getElementById('score').textContent='⭐ 0';
+  document.querySelectorAll('#levels button[data-lv]').forEach(function(x){x.classList.toggle('on',x===b);});
+  newRound();
+});
+document.getElementById('speakBtn').addEventListener('click',function(){
+  if(target)speak('Find the '+target.w+'!');
+});
+newRound();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
