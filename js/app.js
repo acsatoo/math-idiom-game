@@ -1717,7 +1717,7 @@
     phonicsSpell: ['phonics-'], enRoleplay: ['dialog-', 'lt-'],
     harpoonFish: ['harpoon-'],
     sudoku: ['sudoku-'],
-    shinchanQuiz: ['shin-'], taiwanMap: ['taiwan-map-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
+    shinchanQuiz: ['shin-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
     bodyDoctor: ['doctor-', 'lt-']
   };
   const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gp-wheel-', 'guinea-pig', 'gacha'];

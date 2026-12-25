@@ -546,12 +546,17 @@
     const $optsBox = el('div', { class: 'options tw-opts' });
     const $fb = el('div');
 
-    // ===== 台灣縣市地圖（v263 Q版3D 生成圖正式上線，取代舊 SVG 縣市渲染）=====
-    // 只保留地圖圖本身（無 DEMO 裝飾／模式／開關 UI）：底圖走 svg3d chunk 059
-    // （key taiwan-map-q3d，進遊戲前 loading 預載、lazy 載入），上疊透明精確縣市
-    // polygon 只做閃爍／答對／答錯高亮。點擊不用生成圖邊界猜測：pointerdown 座標
-    // 做精確 polygon 判定＋近岸 16 單位容錯＋小縣市放大熱區（核心優先於鄰縣），
-    // 無 hover 抬高位移，手指點下去立刻判定、不會因動畫錯位。
+    // ===== 台灣縣市地圖（v265 平面向量重設計）=====
+    // 不要浮雕、不要裝飾：精確縣市 polygon 直接上色，每縣市一色＋粗白邊，
+    // 劃分一眼看清；外框深藍描邊。點擊：pointerdown 座標精確 polygon 判定
+    // ＋近岸 16 單位容錯＋小縣市放大熱區（核心優先），無 hover 位移。
+    const TW_COLORS = {
+      '基隆市':'#fbbf24','台北市':'#f472b6','新北市':'#60a5fa','桃園市':'#34d399',
+      '新竹市':'#f87171','新竹縣':'#a3e635','苗栗縣':'#fb923c','台中市':'#38bdf8',
+      '彰化縣':'#2dd4bf','南投縣':'#4ade80','雲林縣':'#facc15','嘉義市':'#e879f9',
+      '嘉義縣':'#f59e0b','台南市':'#fb7185','高雄市':'#14b8a6','屏東縣':'#22c55e',
+      '宜蘭縣':'#a78bfa','花蓮縣':'#ec4899','台東縣':'#c084fc'
+    };
     const pathByName = new Map();
     const TW_SMALL = {
       '嘉義市': { rx: 23, ry: 20 }, '新竹市': { rx: 24, ry: 24 },
@@ -641,17 +646,18 @@
       return { x: -14 + (e.clientX - rect.left) / rect.width * 388, y: -8 + (e.clientY - rect.top) / rect.height * 556 };
     }
     // 透明高亮層：大縣市先畫、小縣市後畫，閃爍／答對高亮永遠在最上層
+    const outlineLayer = svgEl('g', { class: 'tw-outline-layer', 'pointer-events': 'none' });
+    counties.forEach(c => outlineLayer.appendChild(svgEl('path', { d: c.d, class: 'tw-outline' })));
     const countyLayer = svgEl('g', { class: 'tw-county-layer', 'pointer-events': 'none' });
     counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
-      const p = svgEl('path', { d: c.d, class: 'tw-county', 'data-name': c.name });
+      const p = svgEl('path', { d: c.d, class: 'tw-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd' });
       pathByName.set(c.name, p);
       countyLayer.appendChild(p);
     });
     const fxLayer = svgEl('g', { class: 'tw-fx', 'pointer-events': 'none' });
-    const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-      countyLayer, fxLayer);
-    const $mapBox = el('div', { class: 'tw-map-box', 'aria-label': 'Q版3D台灣縣市地圖' });
-    $mapBox.innerHTML = window.svg3dImg ? window.svg3dImg('taiwan-map-q3d', 'tw-map-img') : '';
+    const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true' },
+      outlineLayer, countyLayer, fxLayer);
+    const $mapBox = el('div', { class: 'tw-map-box', 'aria-label': '台灣縣市地圖' });
     $mapBox.appendChild($mapSvg);
     $mapBox.addEventListener('pointerdown', e => {
       if (locked || ended || mode !== 'tap') return;
@@ -814,7 +820,7 @@
     }
 
     function buildReferenceMap() {
-      // 結算對照圖與主地圖共用同一張 Q版3D 底圖；縣市名標籤／導引線保留（對照學習用），
+      // 結算對照圖與主地圖共用同一套平面向量縣市圖；縣市名標籤／導引線保留（對照學習用），
       // 點擊判定與主地圖同一套 twPick（精確 polygon＋容錯＋小縣市熱區），pointerdown 立即判定。
       const labelPos = {
         '基隆市': { x: 332, y: 24,  lx: 280, ly: 41 },
@@ -848,8 +854,9 @@
       const refGuideLayer = svgEl('g', { class: 'tw-ref-guide-layer', 'pointer-events': 'none' });
       const refLabelLayer = svgEl('g', { class: 'tw-ref-label-layer', 'pointer-events': 'none' });
       const refPathByName = new Map();
+      counties.forEach(c => refCountyLayer.appendChild(svgEl('path', { d: c.d, class: 'tw-outline' })));
       counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
-        const p = svgEl('path', { d: c.d, class: 'tw-ref-county', 'data-name': c.name });
+        const p = svgEl('path', { d: c.d, class: 'tw-ref-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd' });
         refPathByName.set(c.name, p);
         refCountyLayer.appendChild(p);
       });
@@ -875,10 +882,9 @@
         }, c.name));
       });
 
-      const svg = svgEl('svg', { class: 'tw-ref-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+      const svg = svgEl('svg', { class: 'tw-ref-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true' },
         refCountyLayer, refGuideLayer, refLabelLayer);
-      const $refBox = el('div', { class: 'tw-ref-map-box', 'aria-label': 'Q版3D台灣本島 19 縣市對照圖' });
-      $refBox.innerHTML = window.svg3dImg ? window.svg3dImg('taiwan-map-q3d', 'tw-map-img') : '';
+      const $refBox = el('div', { class: 'tw-ref-map-box', 'aria-label': '台灣本島 19 縣市對照圖' });
       $refBox.appendChild(svg);
       $refBox.addEventListener('pointerdown', e => {
         e.preventDefault();
@@ -894,16 +900,9 @@
         if (isOllie && App.speak) App.speak(`${c.name}，${c.r}。${c.tip}`);
       }, { passive: false });
 
-      const legend = el('div', { class: 'tw-ref-legend' },
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#7dd3fc' }), '北部'),
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#86efac' }), '中部'),
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#fde047' }), '南部'),
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#d8b4fe' }), '東部')
-      );
 
       return el('div', { class: 'tw-ref-box' },
         el('div', { class: 'tw-ref-title' }, '🗺️ 台灣本島 19 縣市對照圖'),
-        legend,
         el('div', { class: 'tw-ref-map-wrap' }, $refBox),
         $tipBox
       );
@@ -947,7 +946,7 @@
           )
         );
       }
-      // 無論勝負，結算畫面都附上標示清楚的完整台灣地圖（與主地圖同一張 Q版3D 底圖）
+      // 無論勝負，結算畫面都附上標示清楚的完整台灣地圖（與主地圖同一套平面向量圖）
       extraChildren.push(buildReferenceMap());
       const extra = el('div', { style: 'margin-bottom:16px' }, ...extraChildren);
       App.showResult({
