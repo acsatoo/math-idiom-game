@@ -2,9 +2,9 @@
 
 純靜態 HTML / CSS / JavaScript 製作的兒童教育打怪闖關網站（ROBLOX 方塊冒險風格），免安裝、支援電腦與 iPad Safari / Chrome，透過 **GitHub Pages** 部署。40 款小遊戲整合進五大主題島嶼（數學火山／語文竹林／英文天空城／腦力迷宮／生活小鎮），選島與各島遊戲選單皆為現代手遊風輪播（中間最大、左右露出、滑動／點兩邊／箭頭／圓點切換、點中間進入），40 款遊戲皆有專屬 SVG 大圖（無底色，主題圖案直接呈現在聚光燈下）；打怪闖關、解鎖 100 隻怪獸圖鑑、轉盤抽獎、收集字卡融合實體大獎；頂部 BAR 有任務／商店／圖鑑／獎勵入口，造型商店改賣 3D 整套套裝（每人 6 套，同一人換造型），可試穿、購買與裝備，套用到首頁人物與戰鬥舞台；舊單品已買者全額退幣。
 
-- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=264
+- **線上網址**：https://acsatoo.github.io/math-idiom-game/?v=266
 - **重要里程碑標籤**：`v112-milestone`（commit `359be01`）、`v154-milestone`（commit `438b7f5`）
-- **目前版本**：`?v=264`
+- **目前版本**：`?v=266`
 
 ## 👥 玩家與角色入口
 
@@ -82,6 +82,7 @@
 | 39 | [🗣️ 英文情境對話](docs/games/enRoleplay.md) | `enRoleplay` | 全體 |
 | 40 | [🏹 魚叉小獵人 Harpoon Fish](docs/games/harpoonFish.md) | `harpoonFish` | 全體 |
 
+- v266 台灣地圖全白修復：v263 Q版3D 透明 overlay 的 CSS `fill:rgba(255,255,255,0)` 殘留，蓋掉 v265 平面地圖縣市的 fill 屬性，縣市全變透明白＋白邊。移除該 fill 殘留，縣市 path 另加 inline style fill 雙保險（主地圖與結算對照圖皆然，閃爍／答對／答錯高亮 !important 不受影響）。jsdom 全站實啟動驗證 19 縣市 19 色 computed fill 全正確。
 - v265 台灣地圖平面重設計正式上線：打掉 Q版3D 浮雕生成圖，不要浮雕、不要裝飾，精確縣市 polygon 直接上色（每縣市一色＋粗白邊＋深藍外框、淺藍海面），縣市劃分清楚；主地圖與結算對照圖共用，移除 svg3d chunk 059 與 loading 預載對照。點擊判定不變：精確 polygon＋近岸 16 單位容錯＋小縣市放大熱區核心優先、pointerdown、海上遠處不扣血。
 - v264 魚叉小獵人 Harpoon Fish 正式上架英文天空城（DEMO 檔移除）：看圖片＋聽「Find the ___!」，拖曳瞄準、放開射魚叉，叉到掛正確英文單字牌的魚；接戰鬥（叉對打怪獸、叉錯被打、同一隻錯魚只罰一次、沒叉到不罰）、金幣／存檔／每日任務／遊玩統計，題庫分齡（Ollie 大班短字庫 3 隻慢魚／珊珊 age7 4 隻／Vic age8 5 隻快魚），素材轉 svg3d chunk 060–061 進遊戲前 loading 預載，選單圖示補齊。
 - v263 Q版3D台灣地圖正式上線（取代台灣縣市點點名舊 SVG 地圖渲染，DEMO 檔 `demo-taiwan-map-q3d.html` 移除）：只保留地圖圖本身（720×1032 WebP，拆 svg3d chunk 059、每檔 <75KB、lazy 載入、進遊戲前 loading 預載），無 DEMO 裝飾／挑戰自由模式／熱區名稱開關 UI；題目、戰鬥、金幣、存檔流程照舊，結算對照圖共用同一張底圖（縣市名標籤保留）。點擊熱區保留 DEMO 判定：精確縣市 polygon＋近岸 16 單位容錯＋嘉義市／新竹市／基隆市／台北市放大熱區核心優先，pointerdown 立即判定、touch-action none、無 hover 抬高位移，海上遠處不扣血。

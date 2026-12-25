@@ -650,7 +650,7 @@
     counties.forEach(c => outlineLayer.appendChild(svgEl('path', { d: c.d, class: 'tw-outline' })));
     const countyLayer = svgEl('g', { class: 'tw-county-layer', 'pointer-events': 'none' });
     counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
-      const p = svgEl('path', { d: c.d, class: 'tw-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd' });
+      const p = svgEl('path', { d: c.d, class: 'tw-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd', style: 'fill:' + (TW_COLORS[c.name] || '#93c5fd') });
       pathByName.set(c.name, p);
       countyLayer.appendChild(p);
     });
@@ -856,7 +856,7 @@
       const refPathByName = new Map();
       counties.forEach(c => refCountyLayer.appendChild(svgEl('path', { d: c.d, class: 'tw-outline' })));
       counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
-        const p = svgEl('path', { d: c.d, class: 'tw-ref-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd' });
+        const p = svgEl('path', { d: c.d, class: 'tw-ref-county', 'data-name': c.name, fill: TW_COLORS[c.name] || '#93c5fd', style: 'fill:' + (TW_COLORS[c.name] || '#93c5fd') });
         refPathByName.set(c.name, p);
         refCountyLayer.appendChild(p);
       });

@@ -6492,7 +6492,8 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .tw-map-box,.tw-ref-map-box{position:relative;width:min(100%,400px);aspect-ratio:388/556;margin:0 auto;border-radius:22px;overflow:hidden;background:#0a2a56;box-shadow:0 18px 38px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .tw-map-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
 .tw-map-box .tw-svg,.tw-ref-map-box .tw-ref-svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;filter:none;border-radius:0}
-.tw-county,.tw-ref-county{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:2;pointer-events:none;transform:none;transition:fill .15s,stroke .15s}
+/* v266: 移除 v263 透明 overlay 的 fill——它會蓋掉縣市 fill 屬性造成地圖全白 */
+.tw-county,.tw-ref-county{stroke:rgba(255,255,255,0);stroke-width:2;pointer-events:none;transform:none;transition:fill .15s,stroke .15s}
 .tw-county:hover,.tw-ref-county:hover{transform:none;filter:none;stroke:rgba(255,255,255,0)}
 .tw-county.tw-flash{fill:rgba(250,204,21,.5)!important;stroke:#fff!important;stroke-width:3.4!important;filter:drop-shadow(0 0 10px rgba(250,204,21,.95)) drop-shadow(0 0 22px rgba(249,115,22,.8));animation:twGlow .55s ease-in-out infinite alternate}
 .tw-county.tw-right{fill:rgba(250,204,21,.48)!important;stroke:#fff!important;stroke-width:3.2!important;filter:drop-shadow(0 0 12px rgba(250,204,21,.95))}
