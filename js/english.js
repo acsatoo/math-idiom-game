@@ -2222,10 +2222,10 @@
     });
     const ctx = cv.getContext('2d');
     const $stage = el('div', {
-      style: 'position:relative;width:min(100%,720px,calc((100dvh - 300px)*3/4));aspect-ratio:3/4;margin:6px auto;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
+      style: 'position:relative;width:100%;aspect-ratio:3/4;margin:6px 0;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
     }, cv, $hud, $msg);
     const $hint = el('div', {
-      style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px auto;line-height:1.6;max-width:720px'
+      style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px 0;line-height:1.6;width:100%'
     }, '👆 按住畫面拖曳瞄準（有虛線預覽），放開就射出魚叉！叉錯魚會逃走，叉對打怪獸！');
 
     App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $stage, $hint],
