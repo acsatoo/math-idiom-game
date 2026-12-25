@@ -1350,7 +1350,7 @@ rt, rt.zy-rt {
 .ninja-stage {
   background: #1b2230; border-radius: var(--radius);
   border: var(--border); box-shadow: var(--shadow);
-  padding: 6px; margin: 0 auto 16px; max-width: 620px;
+  padding: 6px; margin: 0 auto 16px; max-width: 480px;
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .ninja-canvas {
@@ -1583,7 +1583,7 @@ rt, rt.zy-rt {
 .catch-stage {
   background: #1b2230; border-radius: var(--radius);
   border: var(--border); box-shadow: var(--shadow);
-  padding: 6px; margin: 0 auto 10px; max-width: 620px;
+  padding: 6px; margin: 0 auto 10px; max-width: 480px;
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .catch-canvas {

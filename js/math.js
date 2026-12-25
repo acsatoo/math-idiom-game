@@ -1375,7 +1375,7 @@
   /* ==================== 忍者切水果（算式切答案） ==================== */
   function startFruitNinja() {
     const level = App.state.level;
-    const W = 600, H = 510;
+    const W = 450, H = 800; // v251：9:16 直式畫面
     const GRAVITY = level === 'k' ? 320 : (level === 'g12' ? 380 : 440);
     const FRUIT_STYLES = [
       { key: 'fruit-watermelon', rind: '#2f9e44', flesh: '#ff595e', juice: '#ff595e', leaf: '#51cf66' }, // 西瓜
@@ -1436,10 +1436,10 @@
       const lanes = shuffle([0, 1, 2, 3]);
       fruits = opts.map((val, i) => {
         const lane = lanes[i];
-        const startX = 90 + lane * 140 + rand(-22, 22);
+        const startX = W * (lane + 0.5) / 4 + rand(-16, 16);
         const peakY = rand(72, 132);
         const vy = -Math.sqrt(2 * GRAVITY * (H + 34 - peakY));
-        const targetX = W / 2 + (lane - 1.5) * 85 + rand(-30, 30);
+        const targetX = W / 2 + (lane - 1.5) * (W / 4.6) + rand(-22, 22);
         const flightTime = (2 * Math.abs(vy)) / GRAVITY;
         const vx = (targetX - startX) / (flightTime * 0.72);
         return {
@@ -1575,7 +1575,8 @@
       // 3D 忍者道場背景（未載入時深木紋手繪保底）
       const bgImg = window.svg3dImage && window.svg3dImage('fruit-bg');
       if (bgImg) {
-        ctx.drawImage(bgImg, 0, 0, W, H);
+        const bs = Math.max(W / bgImg.naturalWidth, H / bgImg.naturalHeight);
+        ctx.drawImage(bgImg, (W - bgImg.naturalWidth * bs) / 2, (H - bgImg.naturalHeight * bs) / 2, bgImg.naturalWidth * bs, bgImg.naturalHeight * bs);
         const shade = ctx.createLinearGradient(0, 0, 0, H);
         shade.addColorStop(0, 'rgba(16,8,4,0.20)');
         shade.addColorStop(0.4, 'rgba(16,8,4,0)');
@@ -1957,10 +1958,10 @@
 
   function startCatchMath() {
     const level = App.state.level;
-    const W = 600, H = 510;
+    const W = 450, H = 800; // v251：9:16 直式畫面
     const GROUND_Y = H - 36;
     const BLOCK_COLORS = ['#ffe066', '#72efdd', '#ff9f68', '#cfbaf0', '#a7f3d0', '#fda4af'];
-    const BASE_SPD = level === 'k' ? 58 : (level === 'g12' ? 74 : 90);
+    const BASE_SPD = level === 'k' ? 92 : (level === 'g12' ? 118 : 144); // 畫面變高，掉落加速維持節奏
     const SPAWN_INTERVAL = level === 'k' ? 1.45 : (level === 'g12' ? 1.28 : 1.12);
 
     const battle = App.createBattle();
@@ -2194,7 +2195,8 @@
       // v241 3D 海賊船甲板場景（未載入時舊藍天草地保底）
       const pirateBg = window.svg3dImage && window.svg3dImage('pirate-bg');
       if (pirateBg) {
-        ctx.drawImage(pirateBg, 0, 0, W, H);
+        const bs = Math.max(W / pirateBg.naturalWidth, H / pirateBg.naturalHeight);
+        ctx.drawImage(pirateBg, (W - pirateBg.naturalWidth * bs) / 2, (H - pirateBg.naturalHeight * bs) / 2, pirateBg.naturalWidth * bs, pirateBg.naturalHeight * bs);
         const shade = ctx.createLinearGradient(0, 0, 0, H);
         shade.addColorStop(0, 'rgba(5,8,28,0.18)');
         shade.addColorStop(0.35, 'rgba(5,8,28,0)');
