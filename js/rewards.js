@@ -966,6 +966,7 @@
     ['enPhonics','Phonics Match','英文天空城'],['enPhonics7','Phonics Match（珊珊）','英文天空城'],['enPhonics8','Phonics Match（Vic）','英文天空城'],
     ['enDialogue','Dialogue Practice','英文天空城'],['enDialogue7','Dialogue Practice（珊珊）','英文天空城'],['enDialogue8','Dialogue Practice（Vic）','英文天空城'],
     ['phonicsSpell','自然發音拼讀','英文天空城'],['enRoleplay','英文情境對話','英文天空城'],['colorRace','Color Race','英文天空城'],
+    ['harpoonFish','魚叉小獵人 Harpoon Fish','英文天空城'],
     ['geomDrop','幾何拼圖挑戰','腦力迷宮'],['colorDrop','調色盤挑戰','腦力迷宮'],['logicPuzzle','圖形邏輯推演','腦力迷宮'],['sudoku','數獨','腦力迷宮'],
     ['clockMaker','小小鐘錶匠','生活小鎮'],['taiwanMap','台灣縣市點點名','生活小鎮'],['shinchanQuiz','小新生活問答','生活小鎮'],
     ['magnetGame','磁鐵接物大挑戰','生活小鎮'],['measureQuiz','量詞大考驗','生活小鎮'],['bodyDoctor','身體小醫生','生活小鎮']

@@ -1715,8 +1715,9 @@
     enSentence: ['en-cloud'], enPhonics: ['phonics-', 'lt-'],
     enDialogue: ['dialog-', 'lt-', 'sparky', 'blaze', 'splash', 'sprout', 'puff', 'fluffy', 'shadow', 'snooze'],
     phonicsSpell: ['phonics-'], enRoleplay: ['dialog-', 'lt-'],
+    harpoonFish: ['harpoon-'],
     sudoku: ['sudoku-'],
-    shinchanQuiz: ['shin-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
+    shinchanQuiz: ['shin-'], taiwanMap: ['taiwan-map-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
     bodyDoctor: ['doctor-', 'lt-']
   };
   const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gp-wheel-', 'guinea-pig', 'gacha'];
@@ -1945,7 +1946,7 @@
       id: 'en', emoji: '☁️', name: '英文天空城',
       desc: '看圖選字、拼字、自然發音與情境對話，開口說英文。適合想練聽力、勇敢開口的人！',
       cls: 'isl-en', accent: '#5a9ec9',
-      keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace']
+      keys: ['enPicture', 'enPicture7', 'enPicture8', 'enSpell', 'enSpell7', 'enSpell8', 'enSentence', 'enSentence7', 'enSentence8', 'enPhonics', 'enPhonics7', 'enPhonics8', 'enDialogue', 'enDialogue7', 'enDialogue8', 'phonicsSpell', 'enRoleplay', 'colorRace', 'harpoonFish']
     },
     {
       id: 'brain', emoji: '🧩', name: '腦力迷宮',
@@ -2317,6 +2318,7 @@
             : { key: 'enDialogue8', cls: 'c-pink', emoji: '🗣️', name: 'Dialogue Practice', sub: 'Grammar traps: Do/Does/Did/Will!' }),
         { key: 'phonicsSpell', cls: 'c-blue', emoji: '🔤', name: '自然發音拼讀', sub: level === 'k' ? '聽單字找第一個聲音的字母！' : (level === 'g12' ? '聽聲音依序點字母，拼出 CVC 短字！' : '雙字母音 sh/ch/ee/ea，依序拼出單字！') },
         { key: 'enRoleplay', cls: 'c-pink', emoji: '🗣️', name: '英文情境對話', sub: level === 'k' ? '在情境裡跟別人說話，聽一聽選你要說的話！' : (level === 'g12' ? '餐廳點餐・買東西・問路，選句把對話講完！' : '完整情境對話 4～6 輪，選正確回應講到底！') },
+        { key: 'harpoonFish', cls: 'c-blue', emoji: '🏹', name: '魚叉小獵人 Harpoon Fish', sub: level === 'k' ? '看圖片聽單字，拖曳瞄準叉到正確的魚！' : (level === 'g12' ? '看圖聽字，魚叉瞄準叉中正確單字魚！' : '快速魚群挑戰，瞄準叉中正確單字魚！') },
         (isTest || level === 'k')
           ? { key: 'colorRace', cls: 'c-orange', emoji: '🏎️', name: 'Color Race', sub: '11 Basic + 33 Tricky Colors Turbo Race!' }
           : null,

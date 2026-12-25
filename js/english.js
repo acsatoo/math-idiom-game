@@ -2161,6 +2161,298 @@
     showTurn();
   }
 
+  /* ==================== 🏹 魚叉小獵人 Harpoon Fish（v264 正式上架） ====================
+     英文天空城：看圖片＋聽「Find the ___!」，拖曳瞄準、放開射出魚叉，
+     叉到掛著正確英文單字牌的魚。叉對打怪獸、叉錯被怪獸打（同一隻錯魚只罰一次），
+     沒叉到不罰。題庫分齡：Ollie 大班短字庫／珊珊 age7／Vic age8，
+     魚數與魚速依年齡（3 慢／4 中／5 快）。素材 harpoon-* chunk 進遊戲前 loading 預載。 */
+  function startHarpoonFish() {
+    const level = App.state.level;
+    const cfg = level === 'k' ? { n: 3, speed: 55 }
+      : (level === 'g12' ? { n: 4, speed: 85 } : { n: 5, speed: 120 });
+    const deckTier = level === 'k' ? 'k' : (level === 'g12' ? 'age7' : 'age8');
+    const { all, imgDir } = getDeck(deckTier);
+    const slugOf = x => x.img || (x.src || '').split('/').pop().replace(/\.svg$/, '');
+    const pool = all.filter(x => x.w && window.EN_PIC_CHUNK && window.EN_PIC_CHUNK[slugOf(x)]);
+    let deck = App.smartShuffle('harpoon_' + level, pool.length ? pool : all);
+    let idx = 0, correct = 0, mistakes = 0, ended = false, locked = false;
+    let fish = [], target = null, harpoon = null, aim = null, shake = 0;
+    let rafId = null, nextTimer = null, last = 0;
+    const history = [];
+    const bubbles = [], particles = [];
+    const W = 450, H = 800, GUN = { x: 225, y: 742 };
+    for (let i = 0; i < 26; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 6, s: 14 + Math.random() * 30 });
+
+    const battle = App.createBattle({ isEn: true, capBossHp: 8 });
+    const monster = battle.monster();
+    const $progress = el('div', { class: 'chip' });
+    const $score = el('div', { class: 'chip' });
+
+    const $promptImg = el('img', {
+      alt: '題目圖片', draggable: 'false',
+      style: 'width:74px;height:74px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px'
+    });
+    const $msg = el('div', {
+      'aria-live': 'polite',
+      style: 'position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;min-height:38px;padding:0 10px'
+    });
+    const $speak = el('button', {
+      class: 'speak-btn', 'aria-label': 'Listen again',
+      style: 'position:static;flex:none',
+      onclick: () => { if (target) App.speakEn('Find the ' + target.w + '!'); }
+    }, '🔊');
+    const $hud = el('div', {
+      style: 'position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none'
+    },
+      el('div', {
+        style: 'display:flex;align-items:center;gap:10px;background:rgba(4,32,68,.82);border:2px solid rgba(253,224,71,.85);border-radius:20px;padding:8px 14px 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.4);pointer-events:auto'
+      }, $promptImg,
+        el('div', { style: 'font-weight:900;font-size:19px;line-height:1.3;color:#fff' },
+          'Find it!',
+          el('small', { style: 'display:block;color:#fde047;font-size:15px' }, '叉到正確的魚')),
+        $speak),
+      el('div', {
+        style: 'background:rgba(4,32,68,.82);border:2px solid rgba(125,211,252,.7);border-radius:16px;padding:8px 12px;font-weight:900;text-align:center;line-height:1.35;color:#fff'
+      }, el('div', { id: 'harpoon-round' }, ''))
+    );
+    const $round = $hud.querySelector('#harpoon-round');
+    const cv = el('canvas', {
+      width: W, height: H, 'aria-label': '魚叉小獵人遊戲畫面，按住拖曳瞄準、放開射出魚叉',
+      style: 'position:absolute;inset:0;width:100%;height:100%;display:block'
+    });
+    const ctx = cv.getContext('2d');
+    const $stage = el('div', {
+      style: 'position:relative;width:min(100%,450px);aspect-ratio:9/16;margin:6px auto;border-radius:26px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 3px rgba(125,211,252,.5);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:#075985'
+    }, cv, $hud, $msg);
+    const $hint = el('div', {
+      style: 'text-align:center;color:#dbeafe;font-weight:800;margin:10px auto;line-height:1.6;max-width:450px'
+    }, '👆 按住畫面拖曳瞄準（有虛線預覽），放開就射出魚叉！叉錯魚會逃走，叉對打怪獸！');
+
+    App.setScreen([el('div', { class: 'hud' }, $progress, $score), battle.el, $stage, $hint],
+      { title: `${App.levelTitle()}｜🏹 魚叉小獵人 Harpoon Fish` });
+    App.onCleanup(() => {
+      ended = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(nextTimer);
+    });
+
+    function updateHud() {
+      $progress.textContent = `${monster.stars} LV.${monster.tier} ${monster.en}`;
+      $score.textContent = `⚔️ Hits: ${correct} / ${battle.bossMaxHp()}`;
+      $round.textContent = `第 ${Math.min(correct + 1, battle.bossMaxHp())} / ${battle.bossMaxHp()} 題`;
+    }
+    function burst(x, y, color) {
+      for (let i = 0; i < 26; i++) {
+        const a = Math.random() * 6.28, v = 60 + Math.random() * 180;
+        particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: .7, color, r: 2 + Math.random() * 4 });
+      }
+    }
+    function newRound() {
+      if (ended) return;
+      if (battle.isHeroDead() || battle.isBossDead()) return finish();
+      locked = false; harpoon = null; aim = null;
+      if (idx + cfg.n > deck.length) deck = deck.concat(shuffle(pool.length ? pool : all));
+      const words = deck.slice(idx, idx + cfg.n);
+      idx += cfg.n;
+      target = words[rand(0, words.length - 1)];
+      $promptImg.src = imgSrc(target, imgDir);
+      $msg.textContent = '';
+      updateHud();
+      const lanes = shuffle([215, 300, 385, 470, 555].slice());
+      fish = words.map((w, i) => ({
+        word: w.w, correct: w === target, x: 60 + Math.random() * (W - 120), y: lanes[i],
+        dir: Math.random() < .5 ? 1 : -1, speed: cfg.speed * (0.8 + Math.random() * 0.5),
+        sprite: rand(0, 5), w: 118, h: 88, phase: Math.random() * 6.28,
+        caught: 0, flee: 0, spent: false
+      }));
+      history.push({
+        q: `看圖片叉魚：${target.cat || ''}`,
+        ans: target.w,
+        tip: target.def || `「${target.w}」就是圖片裡的東西。`,
+        wrong: false
+      });
+      App.speakEn('Find the ' + target.w + '!');
+    }
+    function hitFish(f) {
+      if (f.correct) {
+        f.caught = 1; locked = true; correct++;
+        battle.hitBoss();
+        if (App.sfx) App.sfx('good');
+        App.confetti(25);
+        $msg.textContent = '🎉 ' + target.w + '!';
+        burst(f.x, f.y, '#fde047'); burst(f.x, f.y, '#7dd3fc');
+        updateHud();
+        App.speakEn(target.w + '! Great job!');
+        nextTimer = setTimeout(() => {
+          if (ended) return;
+          if (battle.isHeroDead() || battle.isBossDead()) return finish();
+          newRound();
+        }, 1500);
+      } else if (!f.spent) {
+        f.spent = true; f.flee = 1; shake = 8; mistakes++;
+        history[history.length - 1].wrong = true;
+        battle.hitHero();
+        if (App.sfx) App.sfx('bad');
+        $msg.textContent = `💨 ${f.word} 逃走了！${monster.en} 打你 -${battle.bossAtk()} ❤️`;
+        updateHud();
+        App.speakEn('That is ' + f.word + '. Try again!');
+        nextTimer = setTimeout(() => {
+          if (ended) return;
+          if (battle.isHeroDead()) return finish();
+          if (!locked) $msg.textContent = '';
+        }, 1300);
+      } else {
+        f.flee = 1;
+      }
+    }
+    function pos(e) {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+    }
+    cv.addEventListener('pointerdown', e => {
+      if (locked || harpoon || ended) return;
+      aim = pos(e);
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* 不支援就略過 */ }
+    });
+    cv.addEventListener('pointermove', e => { if (aim) aim = pos(e); });
+    cv.addEventListener('pointerup', e => {
+      if (!aim || locked || harpoon || ended) { aim = null; return; }
+      const p = pos(e), dx = p.x - GUN.x, dy = p.y - GUN.y, len = Math.hypot(dx, dy);
+      aim = null;
+      if (len < 24 || dy > -30) return; // 只往上射
+      harpoon = { x: GUN.x, y: GUN.y - 26, vx: dx / len * 980, vy: dy / len * 980, angle: Math.atan2(dy, dx), state: 'fly' };
+    });
+    cv.addEventListener('pointercancel', () => { aim = null; });
+
+    function drawFish(f, t) {
+      const bob = Math.sin(t * 2.4 + f.phase) * 7;
+      ctx.save(); ctx.translate(f.x, f.y + bob);
+      if (f.caught) ctx.rotate(Math.sin(t * 18) * .25);
+      ctx.scale(f.dir < 0 ? 1 : -1, 1); // 圖朝左
+      const img = window.svg3dImage ? window.svg3dImage('harpoon-fish-' + f.sprite) : null;
+      if (img) ctx.drawImage(img, -f.w / 2, -f.h / 2, f.w, f.h);
+      else { ctx.font = '64px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐟', 0, 0); }
+      ctx.restore();
+      // 單字牌（白底深字高對比）
+      ctx.save(); ctx.translate(f.x, f.y + bob + f.h / 2 + 4);
+      ctx.font = '900 24px system-ui,sans-serif';
+      const tw = ctx.measureText(f.word).width + 28;
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-tw / 2, -4, tw, 36, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0b2a4a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(f.word, 0, 15);
+      ctx.restore();
+    }
+    function drawGun(angle) {
+      ctx.save(); ctx.translate(GUN.x, GUN.y);
+      const g = ctx.createLinearGradient(0, 10, 0, 58); g.addColorStop(0, '#f59e0b'); g.addColorStop(1, '#92400e');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-52, 18, 104, 40, 16); ctx.fill();
+      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 18, 24, 0, 6.29); ctx.fill();
+      ctx.rotate(angle + Math.PI / 2);
+      const g2 = ctx.createLinearGradient(-14, 0, 14, 0);
+      g2.addColorStop(0, '#475569'); g2.addColorStop(.5, '#e2e8f0'); g2.addColorStop(1, '#334155');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.roundRect(-13, -64, 26, 76, 10); ctx.fill();
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(-16, -30, 32, 16, 7); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -52, 7, 0, 6.29); ctx.fill();
+      ctx.restore();
+    }
+    function drawHarpoon(h) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(254,249,195,.9)'; ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 10); ctx.lineTo(h.x, h.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.translate(h.x, h.y); ctx.rotate(h.angle);
+      const g = ctx.createLinearGradient(0, -5, 0, 5); g.addColorStop(0, '#f8fafc'); g.addColorStop(1, '#64748b');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-46, -4, 58, 8, 4); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.beginPath();
+      ctx.moveTo(34, 0); ctx.lineTo(8, -13); ctx.lineTo(14, 0); ctx.lineTo(8, 13); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    }
+    function frame(ts) {
+      if (ended || !cv.isConnected) return;
+      const dt = Math.min(.033, (ts - last) / 1000 || 0); last = ts;
+      const t = ts / 1000;
+      ctx.save();
+      if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .5) shake = 0; }
+      const bg = window.svg3dImage ? window.svg3dImage('harpoon-bg') : null;
+      if (bg) ctx.drawImage(bg, 0, 0, W, H);
+      else { ctx.fillStyle = '#075985'; ctx.fillRect(0, 0, W, H); }
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      bubbles.forEach(b => {
+        b.y -= b.s * dt;
+        if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(b.x + Math.sin(t + b.r) * 4, b.y, b.r, 0, 6.29); ctx.fill();
+      });
+      fish.forEach(f => {
+        if (f.caught) { f.y += (GUN.y - 90 - f.y) * dt * 3.2; f.x += (GUN.x - f.x) * dt * 3.2; }
+        else {
+          f.x += f.dir * f.speed * (f.flee ? 3.2 : 1) * dt;
+          if (f.x > W - 58) { f.x = W - 58; f.dir = -1; }
+          if (f.x < 58) { f.x = 58; f.dir = 1; }
+          if (f.flee && Math.abs(f.x - (f.dir > 0 ? W - 58 : 58)) < 4) f.flee = 0;
+        }
+        drawFish(f, t);
+      });
+      let angle = -Math.PI / 2;
+      if (aim) {
+        angle = Math.atan2(aim.y - GUN.y, aim.x - GUN.x);
+        ctx.save(); ctx.strokeStyle = 'rgba(253,224,71,.95)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
+        ctx.beginPath(); ctx.moveTo(GUN.x, GUN.y - 26);
+        ctx.lineTo(GUN.x + Math.cos(angle) * 430, GUN.y - 26 + Math.sin(angle) * 430); ctx.stroke(); ctx.restore();
+      }
+      if (harpoon) {
+        const h = harpoon;
+        if (h.state === 'fly') {
+          h.x += h.vx * dt; h.y += h.vy * dt;
+          let hit = null;
+          for (const f of fish) {
+            if (!f.caught && Math.abs(h.x - f.x) < f.w / 2 && Math.abs(h.y - f.y) < f.h / 2 + 14) { hit = f; break; }
+          }
+          if (hit) { h.state = 'back'; hitFish(hit); }
+          else if (h.x < -30 || h.x > W + 30 || h.y < -30) h.state = 'back';
+        } else {
+          const dx = GUN.x - h.x, dy = (GUN.y - 26) - h.y, len = Math.hypot(dx, dy);
+          if (len < 26) harpoon = null;
+          else { h.x += dx / len * 1150 * dt; h.y += dy / len * 1150 * dt; h.angle = Math.atan2(dy, dx); }
+        }
+        if (harpoon) drawHarpoon(h);
+        angle = h.angle;
+      }
+      drawGun(angle);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life / .7); ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill(); ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      rafId = requestAnimationFrame(frame);
+    }
+    function finish() {
+      if (ended) return;
+      ended = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(nextTimer);
+      const lost = battle.isHeroDead();
+      const { extra, modal } = App.buildQuizReview(history, '🏹 魚叉小獵人解析');
+      App.showResult({
+        emoji: lost ? '💀' : '🏆',
+        title: lost ? `Defeated by LV.${monster.tier} ${monster.en}!`
+                    : `Harpoon Master! LV.${monster.tier} ${monster.en} Defeated!`,
+        score: `叉對 ${correct} / ${battle.bossMaxHp()} 隻（叉錯 ${mistakes} 次・剩餘 ${battle.heroHp()} ❤️）`,
+        won: !lost, tier: monster.tier, monsterName: monster.zh, perfect: battle.isPerfect(),
+        retry: startHarpoonFish, retryLabel: '🔁 Play Again', menuLabel: '🎮 Other Games',
+        extra, modal
+      });
+    }
+
+    updateHud();
+    newRound();
+    rafId = requestAnimationFrame(frame);
+  }
+
   /* ==================== Color Race 近似色同場排除＋顏色名重播 ====================
      賽車本體以 group 排除同場顏色（js/math.js），但原 group 分太細：
      NAVY(blue) 與 INDIGO(indigo)、BROWN(brown) 與 MAROON(red) 等近似色會同場。
@@ -2212,4 +2504,5 @@
   App.games.enDialogue8 = { start: () => startEnDialogue('age8') };
   App.games.phonicsSpell = { start: startPhonicsSpell, buildBank: buildPhonicsSpellBank, zyMap: psZyMap, firstLetterOptions: psFirstLetterOptions, makeTiles: psMakeTiles };
   App.games.enRoleplay = { start: startEnRoleplay, buildBank: buildRoleplayBank, zyMap: rpZyMap, kTexts: RP_K_TEXTS };
+  App.games.harpoonFish = { start: startHarpoonFish };
 })();

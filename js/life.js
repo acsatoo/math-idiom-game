@@ -546,160 +546,150 @@
     const $optsBox = el('div', { class: 'options tw-opts' });
     const $fb = el('div');
 
-    // ===== 台灣縣市地圖（純 SVG：只畫縣市，3D 擠出厚度＋分區漸層；無海浪/山/雲/帆船/羅盤等裝飾，點擊用真實縣市 path）=====
+    // ===== 台灣縣市地圖（v263 Q版3D 生成圖正式上線，取代舊 SVG 縣市渲染）=====
+    // 只保留地圖圖本身（無 DEMO 裝飾／模式／開關 UI）：底圖走 svg3d chunk 059
+    // （key taiwan-map-q3d，進遊戲前 loading 預載、lazy 載入），上疊透明精確縣市
+    // polygon 只做閃爍／答對／答錯高亮。點擊不用生成圖邊界猜測：pointerdown 座標
+    // 做精確 polygon 判定＋近岸 16 單位容錯＋小縣市放大熱區（核心優先於鄰縣），
+    // 無 hover 抬高位移，手指點下去立刻判定、不會因動畫錯位。
     const pathByName = new Map();
-    const REGION_GRAD = { '北部':'twG-north','中部':'twG-central','南部':'twG-south','東部':'twG-east','離島':'twG-isle' };
-    const REGION_SIDE = { '北部':'#2563eb','中部':'#059669','南部':'#d97706','東部':'#7c3aed','離島':'#ea580c' };
-    function twDefs(prefix){
-      const grads=[['north','#bae6fd','#38bdf8','#0369a1'],['central','#bbf7d0','#4ade80','#15803d'],['south','#fef08a','#fbbf24','#b45309'],['east','#e9d5ff','#c084fc','#7e22ce'],['isle','#fed7aa','#fb923c','#c2410c'],['gold','#fef9c3','#facc15','#d97706']];
-      return svgEl('defs',null,...grads.map(g=>svgEl('linearGradient',{id:prefix+g[0],x1:'0',y1:'0',x2:'0.35',y2:'1'},
-        svgEl('stop',{offset:'0%','stop-color':g[1]}),svgEl('stop',{offset:'55%','stop-color':g[2]}),svgEl('stop',{offset:'100%','stop-color':g[3]}))));
-    }
-    // 擠出層（厚度）＋主體層；主體 path 才是點擊判定
-    const extrudeLayer=svgEl('g',{class:'tw-extrude','pointer-events':'none'});
-    [9,6,3].forEach(dy=>{ counties.forEach(c=>extrudeLayer.appendChild(svgEl('path',{d:c.d,transform:`translate(0,${dy})`,fill:REGION_SIDE[c.r]||'#334155',stroke:REGION_SIDE[c.r]||'#334155','stroke-width':1.6,'stroke-linejoin':'round',opacity:dy===9?0.55:0.85}))); });
-    // 小縣市／飛地市永遠在一般縣市圖層之上：鄰縣 hover 抬高只在本層置頂，不遮住它們
-    const TW_SMALL_CITIES = new Set(['基隆市','台北市','新竹市','嘉義市']);
-    // 小縣市透明放大熱區：嘉義市實際僅約 16×12、新竹市約 21×21（viewBox 單位，
-    // 地圖顯示寬約 400px 時幾乎等於 px），手指很難點中。以縣市 bbox 中心為圓心
-    // 加透明橢圓熱區（嘉義市 36×30、新竹市 40×40、基隆市 36×30、台北市 40×48），
-    // 只向外擴約 5～10 單位的邊界帶：點鄰縣主體（離小市邊界較遠處）不受影響，
-    // 只有貼著小市邊界、明顯是瞄準小市卻差一點的點擊才歸小市。
-    // 熱區彼此重疊時（台北市／基隆市之間）不看圖層順序，改以橢圓正規化距離
-    // 最近者為準，避免誤觸隔壁小市。
-    const TW_HIT_RADII = {
-      '嘉義市': { rx: 18, ry: 15 },
-      '新竹市': { rx: 20, ry: 20 },
-      '基隆市': { rx: 18, ry: 15 },
-      '台北市': { rx: 20, ry: 24 }
+    const TW_SMALL = {
+      '嘉義市': { rx: 23, ry: 20 }, '新竹市': { rx: 24, ry: 24 },
+      '基隆市': { rx: 25, ry: 20, dx: 4 }, '台北市': { rx: 24, ry: 29, dy: 3 }
     };
-    function twHitGeom(c) {
-      const r = TW_HIT_RADII[c.name];
-      if (!r) return null;
-      const nums = (c.d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      for (let i = 0; i + 1 < nums.length; i += 2) {
-        if (nums[i] < minX) minX = nums[i];
-        if (nums[i] > maxX) maxX = nums[i];
-        if (nums[i + 1] < minY) minY = nums[i + 1];
-        if (nums[i + 1] > maxY) maxY = nums[i + 1];
-      }
-      return { name: c.name, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, rx: r.rx, ry: r.ry };
-    }
-    const twHitGeoms = counties.map(twHitGeom).filter(Boolean);
-    // 依點擊座標（換算回 viewBox -14 -8 388 556）在所有熱區中挑正規化距離最近者；
-    // 點不在任何熱區內回傳 null（呼叫端 fallback 到被點到的那個熱區）
-    function twPickHit(svg, e) {
-      const rect = svg.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const x = -14 + (e.clientX - rect.left) / rect.width * 388;
-      const y = -8 + (e.clientY - rect.top) / rect.height * 556;
-      let best = null, bestScore = Infinity;
-      for (const g of twHitGeoms) {
-        const s = ((x - g.cx) / g.rx) ** 2 + ((y - g.cy) / g.ry) ** 2;
-        if (s <= 1 && s < bestScore) { best = g; bestScore = s; }
-      }
-      return best && best.name;
-    }
-    function twHitEllipse(g) {
-      return svgEl('ellipse', {
-        cx: g.cx, cy: g.cy, rx: g.rx, ry: g.ry,
-        class: 'tw-hit-area', 'data-name': g.name,
-        fill: '#ffffff', 'fill-opacity': '0', stroke: 'none',
-        style: 'pointer-events:all;cursor:pointer'
-      });
-    }
-    const countyLayer=svgEl('g',{class:'tw-county-layer'});
-    const smallCountyLayer=svgEl('g',{class:'tw-small-county-layer'});
-    const layerForCounty=name=>TW_SMALL_CITIES.has(name)?smallCountyLayer:countyLayer;
-    let hoveredCounty = null;
-    function restoreCountyOrder(){
-      counties.forEach(c=>{ const p=pathByName.get(c.name); if(p) layerForCounty(c.name).appendChild(p); });
-    }
-    function raiseCounty(p){
-      if(p) layerForCounty(p.getAttribute('data-name')).appendChild(p);
-    }
-    function liftCounty(p){
-      if(hoveredCounty && hoveredCounty!==p) hoveredCounty.classList.remove('tw-lift');
-      hoveredCounty=p; p.classList.add('tw-lift');
-      raiseCounty(p);
-    }
-    function unliftCounty(p){
-      p.classList.remove('tw-lift');
-      if(hoveredCounty===p){ hoveredCounty=null; restoreCountyOrder(); }
-    }
-    const countyPaths = counties.map(c => {
-      const p = svgEl('path', {
-        d: c.d, class: 'tw-county' + (TW_SMALL_CITIES.has(c.name) ? ' tw-small' : ''),
-        fill: `url(#${REGION_GRAD[c.r]||'twG-north'})`,
-        stroke: 'rgba(255,255,255,.92)',
-        'stroke-width': (c.name === '台北市' || c.name === '基隆市' || c.name === '新竹市' || c.name === '嘉義市') ? 2.2 : 1.7,
-        'data-name': c.name
-      });
-      p.addEventListener('pointerenter', () => liftCounty(p));
-      p.addEventListener('pointerdown', () => liftCounty(p));
-      p.addEventListener('pointerleave', () => unliftCounty(p));
-      p.addEventListener('pointerup', () => unliftCounty(p));
-      p.addEventListener('pointercancel', () => unliftCounty(p));
-      p.addEventListener('click', () => {
-        if (locked || ended || mode !== 'tap') return;
-        handleAnswer(c.name, p);
-      });
-      pathByName.set(c.name, p);
+    const TW_PIN_POS = { '新北市': [288, 72] };
+    function twParsePts(d) {
+      const n = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number), p = [];
+      for (let i = 0; i + 1 < n.length; i += 2) p.push([n[i], n[i + 1]]);
       return p;
+    }
+    counties.forEach(c => {
+      if (c._pts) return;
+      c._pts = twParsePts(c.d);
+      let a = [Infinity, -Infinity, Infinity, -Infinity];
+      c._pts.forEach(q => { a[0] = Math.min(a[0], q[0]); a[1] = Math.max(a[1], q[0]); a[2] = Math.min(a[2], q[1]); a[3] = Math.max(a[3], q[1]); });
+      c._box = a;
+      c._area = Math.max(1, (a[1] - a[0]) * (a[3] - a[2]));
     });
-    const fxLayer=svgEl('g',{class:'tw-fx','pointer-events':'none'});
-    countyPaths.forEach(p=>layerForCounty(p.getAttribute('data-name')).appendChild(p));
-    // 透明熱區層在小縣市之上、特效層之下：hover 抬高對應縣市、click 以最近熱區判定
-    const hitLayer=svgEl('g',{class:'tw-hit-layer'});
-    twHitGeoms.forEach(g=>{
-      const hit=twHitEllipse(g);
-      const pickPath=e=>pathByName.get(twPickHit($mapSvg,e)||g.name);
-      const liftHit=e=>{ const p=pickPath(e); if(p&&hoveredCounty!==p) liftCounty(p); };
-      const unliftHit=()=>{ if(hoveredCounty) unliftCounty(hoveredCounty); };
-      hit.addEventListener('pointerenter',liftHit);
-      hit.addEventListener('pointermove',liftHit);
-      hit.addEventListener('pointerdown',liftHit);
-      hit.addEventListener('pointerleave',unliftHit);
-      hit.addEventListener('pointerup',unliftHit);
-      hit.addEventListener('pointercancel',unliftHit);
-      hit.addEventListener('click',e=>{
-        if (locked || ended || mode !== 'tap') return;
-        const name=twPickHit($mapSvg,e)||g.name;
-        handleAnswer(name,pathByName.get(name));
+    function twInside(c, x, y) {
+      const pts = c._pts; let hit = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) hit = !hit;
+      }
+      return hit;
+    }
+    function twSegDist(x, y, a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      let tt = (dx || dy) ? ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy) : 0;
+      tt = Math.max(0, Math.min(1, tt));
+      return Math.hypot(x - (a[0] + tt * dx), y - (a[1] + tt * dy));
+    }
+    function twEdgeDist(c, x, y) {
+      if (x < c._box[0] - 22 || x > c._box[1] + 22 || y < c._box[2] - 22 || y > c._box[3] + 22) return 999;
+      let best = 999; const pts = c._pts;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) best = Math.min(best, twSegDist(x, y, pts[j], pts[i]));
+      return best;
+    }
+    // 安全中心：離邊界最遠的內部點（避免新北市 cx,cy 落在台北市內這類名牌錯位）
+    counties.forEach(c => {
+      if (c._cx != null) return;
+      let best = -1, bx = c.cx, by = c.cy;
+      for (let x = c._box[0] + 2; x < c._box[1]; x += 2) for (let y = c._box[2] + 2; y < c._box[3]; y += 2) {
+        if (!twInside(c, x, y)) continue;
+        const d = twEdgeDist(c, x, y);
+        if (d > best) { best = d; bx = x; by = y; }
+      }
+      c._cx = bx; c._cy = by;
+    });
+    function twSmallCenter(c) {
+      const r = TW_SMALL[c.name];
+      return [(c._box[0] + c._box[1]) / 2 + (r.dx || 0), (c._box[2] + c._box[3]) / 2 + (r.dy || 0), r];
+    }
+    // 點擊判定：小縣市熱區核心（正規化距離 <=0.82）優先於鄰縣主體 →
+    // 精確 polygon 內部（重疊時小縣市／面積小者優先）→ 小縣市放大橢圓 →
+    // 立體側面／邊界容錯（16 單位內歸最近邊界縣市）；海上遠處回 null 不扣血。
+    function twPick(x, y) {
+      let coreBest = null, coreScore = Infinity;
+      counties.forEach(c => {
+        if (!TW_SMALL[c.name]) return;
+        const [cx, cy, r] = twSmallCenter(c);
+        const s = ((x - cx) / r.rx) ** 2 + ((y - cy) / r.ry) ** 2;
+        if (s <= 0.67 && s < coreScore) { coreBest = c; coreScore = s; }
       });
-      hitLayer.appendChild(hit);
+      if (coreBest) return { county: coreBest, how: 'small-hotspot-core' };
+      const insideHits = counties.filter(c => twInside(c, x, y));
+      if (insideHits.length) {
+        insideHits.sort((a, b) => ((TW_SMALL[a.name] ? 0 : 1) - (TW_SMALL[b.name] ? 0 : 1)) || a._area - b._area);
+        return { county: insideHits[0], how: 'inside' };
+      }
+      let smallBest = null, smallScore = Infinity;
+      counties.forEach(c => {
+        if (!TW_SMALL[c.name]) return;
+        const [cx, cy, r] = twSmallCenter(c);
+        const s = ((x - cx) / r.rx) ** 2 + ((y - cy) / r.ry) ** 2;
+        if (s <= 1 && s < smallScore) { smallBest = c; smallScore = s; }
+      });
+      if (smallBest) return { county: smallBest, how: 'small-hotspot' };
+      let best = null, bestDist = Infinity;
+      counties.forEach(c => { const d = twEdgeDist(c, x, y); if (d < bestDist) { best = c; bestDist = d; } });
+      return bestDist <= 16 ? { county: best, how: 'nearest-edge' } : null;
+    }
+    function twPointFromEvent(box, e) {
+      const rect = box.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      return { x: -14 + (e.clientX - rect.left) / rect.width * 388, y: -8 + (e.clientY - rect.top) / rect.height * 556 };
+    }
+    // 透明高亮層：大縣市先畫、小縣市後畫，閃爍／答對高亮永遠在最上層
+    const countyLayer = svgEl('g', { class: 'tw-county-layer', 'pointer-events': 'none' });
+    counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
+      const p = svgEl('path', { d: c.d, class: 'tw-county', 'data-name': c.name });
+      pathByName.set(c.name, p);
+      countyLayer.appendChild(p);
     });
-    const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556' },
-      twDefs('twG-'), extrudeLayer, countyLayer, smallCountyLayer, hitLayer, fxLayer);
-    function twCelebrate(c){
-      fxLayer.innerHTML='';
-      const cx=c.cx, cy=c.cy;
-      [0,1,2].forEach(i=>fxLayer.appendChild(svgEl('circle',{cx,cy,r:14,class:'tw-ring',style:`animation-delay:${i*0.16}s`})));
-      for(let i=0;i<14;i++){
-        const a=i/14*Math.PI*2, dist=34+((i*37)%26);
-        const st=svgEl('text',{x:cx,y:cy,class:'tw-spark','text-anchor':'middle',
-          style:`--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist-14}px;animation-delay:${(i%5)*0.05}s`}, i%3?'⭐':'✨');
-        fxLayer.appendChild(st);
+    const fxLayer = svgEl('g', { class: 'tw-fx', 'pointer-events': 'none' });
+    const $mapSvg = svgEl('svg', { class: 'tw-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+      countyLayer, fxLayer);
+    const $mapBox = el('div', { class: 'tw-map-box', 'aria-label': 'Q版3D台灣縣市地圖' });
+    $mapBox.innerHTML = window.svg3dImg ? window.svg3dImg('taiwan-map-q3d', 'tw-map-img') : '';
+    $mapBox.appendChild($mapSvg);
+    $mapBox.addEventListener('pointerdown', e => {
+      if (locked || ended || mode !== 'tap') return;
+      e.preventDefault();
+      const pt = twPointFromEvent($mapBox, e);
+      if (!pt) return;
+      const hit = twPick(pt.x, pt.y);
+      if (!hit) return; // 點在海上遠處不判定、不扣血
+      handleAnswer(hit.county.name, pathByName.get(hit.county.name));
+    }, { passive: false });
+    function raiseCounty(p) { if (p) countyLayer.appendChild(p); }
+    function twCelebrate(c) {
+      fxLayer.innerHTML = '';
+      const pp = TW_PIN_POS[c.name] || [c._cx != null ? c._cx : c.cx, c._cy != null ? c._cy : c.cy];
+      const cx = pp[0], cy = pp[1];
+      [0, 1, 2].forEach(i => fxLayer.appendChild(svgEl('circle', { cx, cy, r: 14, class: 'tw-ring', style: `animation-delay:${i * 0.16}s` })));
+      for (let i = 0; i < 14; i++) {
+        const a = i / 14 * Math.PI * 2, dist = 34 + ((i * 37) % 26);
+        fxLayer.appendChild(svgEl('text', { x: cx, y: cy, class: 'tw-spark', 'text-anchor': 'middle',
+          style: `--dx:${Math.cos(a) * dist}px;--dy:${Math.sin(a) * dist - 14}px;animation-delay:${(i % 5) * 0.05}s` }, i % 3 ? '⭐' : '✨'));
       }
       // 縣市名牌
-      const label=c.name, w=label.length*19+22;
-      const lx=Math.max(6,Math.min(360-w,cx-w/2)), ly=Math.max(8,cy-58);
-      const badge=svgEl('g',{class:'tw-badge'});
-      badge.appendChild(svgEl('rect',{x:lx,y:ly,width:w,height:32,rx:16,fill:'url(#twG-gold)',stroke:'#fff','stroke-width':2.4}));
-      badge.appendChild(svgEl('path',{d:`M${cx-7},${ly+31} L${cx+7},${ly+31} L${cx},${ly+42} Z`,fill:'#facc15',stroke:'#fff','stroke-width':1.6,'stroke-linejoin':'round'}));
-      badge.appendChild(svgEl('text',{x:lx+w/2,y:ly+22,'text-anchor':'middle',class:'tw-badge-text'},'📍'+label));
+      const label = c.name, w = label.length * 19 + 24;
+      const lx = Math.max(2, Math.min(360 - w, cx - w / 2)), ly = Math.max(2, cy - 58);
+      const badge = svgEl('g', { class: 'tw-badge' });
+      badge.appendChild(svgEl('rect', { x: lx, y: ly, width: w, height: 34, rx: 17, fill: '#facc15', stroke: '#fff', 'stroke-width': 2.4 }));
+      badge.appendChild(svgEl('path', { d: `M${cx - 8},${ly + 33} L${cx + 8},${ly + 33} L${cx},${ly + 45} Z`, fill: '#facc15', stroke: '#fff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      badge.appendChild(svgEl('text', { x: lx + w / 2, y: ly + 23, 'text-anchor': 'middle', class: 'tw-badge-text' }, '📍' + label));
       fxLayer.appendChild(badge);
     }
 
     function resetMapClasses() {
-      fxLayer.innerHTML='';
-      hoveredCounty=null;
-      pathByName.forEach(p => {
-        p.classList.remove('tw-flash', 'tw-right', 'tw-wrong', 'tw-lift');
+      fxLayer.innerHTML = '';
+      pathByName.forEach(p => p.classList.remove('tw-flash', 'tw-right', 'tw-wrong'));
+      // 恢復大→小圖層順序（小縣市高亮在最上層）
+      counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
+        const p = pathByName.get(c.name); if (p) countyLayer.appendChild(p);
       });
-      // 永遠將所有縣市依原順序排回（確保台北/基隆/新竹市/嘉義市在最上層好點擊）
-      restoreCountyOrder();
     }
 
     function updateHud() {
@@ -778,7 +768,8 @@
         $optsBox.querySelectorAll('.tw-opt').forEach(b => (b.disabled = true));
         if (targetNode && targetNode.classList) targetNode.classList.add(right ? 'correct' : 'wrong');
         if (!right) {
-          const rightBtn = [...$optsBox.querySelectorAll('.tw-opt')].find(b => b.textContent.includes(current.name));
+          // Ollie 選項夾注音，textContent 會變成「南ㄋㄢˊ投…」，比對前先去掉注音符號
+          const rightBtn = [...$optsBox.querySelectorAll('.tw-opt')].find(b => b.textContent.replace(/[ㄅ-ㄩˊˇˋ˙\s]/g, '').includes(current.name));
           if (rightBtn) rightBtn.classList.add('correct');
         }
       } else if (!right && targetNode) {
@@ -823,13 +814,8 @@
     }
 
     function buildReferenceMap() {
-      const regionFill = {
-        '北部': '#93c5fd',
-        '中部': '#86efac',
-        '南部': '#fdba74',
-        '東部': '#d8b4fe'
-      };
-      // 精緻避讓標籤座標（特別拉開台北市/新北市/基隆市/新竹市/嘉義市，完全不重疊）
+      // 結算對照圖與主地圖共用同一張 Q版3D 底圖；縣市名標籤／導引線保留（對照學習用），
+      // 點擊判定與主地圖同一套 twPick（精確 polygon＋容錯＋小縣市熱區），pointerdown 立即判定。
       const labelPos = {
         '基隆市': { x: 332, y: 24,  lx: 280, ly: 41 },
         '台北市': { x: 334, y: 52,  lx: 254, ly: 50 },
@@ -852,134 +838,73 @@
         '台東縣': { x: 266, y: 374, lx: 202, ly: 368 }
       };
 
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '-14 -8 388 556');
-      svg.appendChild(twDefs('twR-'));
-      [8,4].forEach(dy=>{ mapData.counties.forEach(c=>{ const e=document.createElementNS(svgNS,'path'); e.setAttribute('d',c.d); e.setAttribute('transform',`translate(0,${dy})`); e.setAttribute('fill',REGION_SIDE[c.r]||'#334155'); e.setAttribute('stroke',REGION_SIDE[c.r]||'#334155'); e.setAttribute('stroke-width','1.6'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('pointer-events','none'); e.setAttribute('opacity',dy===8?'.5':'.85'); svg.appendChild(e); }); });
-      svg.setAttribute('class', 'tw-ref-svg');
-
       const isOllie = App.state.level === 'k';
       const $tipBox = el('div', { class: 'tw-ref-tip' },
         isOllie
           ? '🔊 點地圖上的任何縣市，就會唸出小知識喔！'
           : '👆 點地圖上的任何縣市，可以看小知識喔！');
 
-      // 圖層：一般縣市 < 小縣市／飛地市 < 透明熱區 < 導引線 < 標籤；hover 只在本層置頂
-      const refCountyLayer=document.createElementNS(svgNS,'g'); refCountyLayer.setAttribute('class','tw-ref-county-layer');
-      const refSmallLayer=document.createElementNS(svgNS,'g'); refSmallLayer.setAttribute('class','tw-ref-small-county-layer');
-      const refHitLayer=document.createElementNS(svgNS,'g'); refHitLayer.setAttribute('class','tw-ref-hit-layer');
-      const refGuideLayer=document.createElementNS(svgNS,'g'); refGuideLayer.setAttribute('class','tw-ref-guide-layer'); refGuideLayer.setAttribute('pointer-events','none');
-      const refLabelLayer=document.createElementNS(svgNS,'g'); refLabelLayer.setAttribute('class','tw-ref-label-layer'); refLabelLayer.setAttribute('pointer-events','none');
-      svg.append(refCountyLayer,refSmallLayer,refHitLayer,refGuideLayer,refLabelLayer);
-      const refLayerFor=name=>TW_SMALL_CITIES.has(name)?refSmallLayer:refCountyLayer;
-      const refPathByName=new Map();
-      let refHovered=null;
-      const liftRefPath=p=>{ svg.querySelectorAll('.tw-ref-county.tw-lift').forEach(n=>{if(n!==p)n.classList.remove('tw-lift')}); p.classList.add('tw-lift'); refLayerFor(p.getAttribute('data-name')).appendChild(p); refHovered=p; };
-      const unliftRefPath=p=>{ p.classList.remove('tw-lift'); if(refHovered===p) refHovered=null; };
-      const selectRef=(c,p)=>{
-        svg.querySelectorAll('.tw-ref-county').forEach(n => n.classList.remove('active'));
-        p.classList.add('active');
-        $tipBox.textContent = `${isOllie ? '🔊 ' : '📍 '}${c.name}（${c.r}）：${c.tip}`;
-        if (isOllie && App.speak) {
-          App.speak(`${c.name}，${c.r}。${c.tip}`);
-        }
-      };
-
-      // 1. 縣市色塊
-      mapData.counties.forEach(c => {
-        const p = document.createElementNS(svgNS, 'path');
-        p.setAttribute('d', c.d);
-        p.setAttribute('fill', `url(#twR-${({ '北部':'north','中部':'central','南部':'south','東部':'east','離島':'isle' })[c.r]||'north'})`);
-        p.setAttribute('stroke', 'rgba(255,255,255,.92)');
-        p.setAttribute('stroke-width', '1.7');
-        p.setAttribute('stroke-linejoin', 'round');
-        p.setAttribute('class', 'tw-ref-county' + (TW_SMALL_CITIES.has(c.name) ? ' tw-small' : ''));
-        p.setAttribute('data-name', c.name);
-        const liftRef=()=>liftRefPath(p);
-        const unliftRef=()=>unliftRefPath(p);
-        p.addEventListener('pointerenter', liftRef);
-        p.addEventListener('pointerdown', liftRef);
-        p.addEventListener('pointerleave', unliftRef);
-        p.addEventListener('pointerup', unliftRef);
-        p.addEventListener('pointercancel', unliftRef);
-        p.addEventListener('click', () => selectRef(c,p));
-        refPathByName.set(c.name,p);
-        refLayerFor(c.name).appendChild(p);
+      const refCountyLayer = svgEl('g', { class: 'tw-ref-county-layer', 'pointer-events': 'none' });
+      const refGuideLayer = svgEl('g', { class: 'tw-ref-guide-layer', 'pointer-events': 'none' });
+      const refLabelLayer = svgEl('g', { class: 'tw-ref-label-layer', 'pointer-events': 'none' });
+      const refPathByName = new Map();
+      counties.slice().sort((a, b) => b._area - a._area).forEach(c => {
+        const p = svgEl('path', { d: c.d, class: 'tw-ref-county', 'data-name': c.name });
+        refPathByName.set(c.name, p);
+        refCountyLayer.appendChild(p);
       });
-
-      // 小縣市透明放大熱區（與主地圖同一套尺寸與最近判定，點了看／聽小知識）
-      twHitGeoms.forEach(g=>{
-        const hit=twHitEllipse(g);
-        const pickPath=e=>refPathByName.get(twPickHit(svg,e)||g.name);
-        const liftHit=e=>{ const p=pickPath(e); if(p&&refHovered!==p) liftRefPath(p); };
-        const unliftHit=()=>{ if(refHovered) unliftRefPath(refHovered); };
-        hit.addEventListener('pointerenter',liftHit);
-        hit.addEventListener('pointermove',liftHit);
-        hit.addEventListener('pointerdown',liftHit);
-        hit.addEventListener('pointerleave',unliftHit);
-        hit.addEventListener('pointerup',unliftHit);
-        hit.addEventListener('pointercancel',unliftHit);
-        hit.addEventListener('click',e=>{
-          const name=twPickHit(svg,e)||g.name;
-          const c=mapData.counties.find(x=>x.name===name);
-          if(c) selectRef(c,refPathByName.get(name));
-        });
-        refHitLayer.appendChild(hit);
-      });
-
-      // 2. 導引線＋圓點
-      mapData.counties.forEach(c => {
+      // 導引線＋圓點
+      counties.forEach(c => {
         const lp = labelPos[c.name];
         if (!lp || lp.inline) return;
-        const line = document.createElementNS(svgNS, 'line');
-        line.setAttribute('x1', lp.lx);
-        line.setAttribute('y1', lp.ly);
-        line.setAttribute('x2', lp.x);
-        line.setAttribute('y2', lp.y);
-        line.setAttribute('stroke', 'rgba(226,232,240,.75)');
-        line.setAttribute('stroke-width', '1.5');
-        line.setAttribute('stroke-dasharray', '3,2');
-        line.setAttribute('pointer-events', 'none');
-        refGuideLayer.appendChild(line);
-
-        const dot = document.createElementNS(svgNS, 'circle');
-        dot.setAttribute('cx', lp.lx);
-        dot.setAttribute('cy', lp.ly);
-        dot.setAttribute('r', '2.8');
-        dot.setAttribute('fill', '#f8fafc');
-        dot.setAttribute('pointer-events', 'none');
-        refGuideLayer.appendChild(dot);
+        refGuideLayer.appendChild(svgEl('line', {
+          x1: lp.lx, y1: lp.ly, x2: lp.x, y2: lp.y,
+          stroke: 'rgba(226,232,240,.75)', 'stroke-width': 1.5, 'stroke-dasharray': '3,2'
+        }));
+        refGuideLayer.appendChild(svgEl('circle', { cx: lp.lx, cy: lp.ly, r: 2.8, fill: '#f8fafc' }));
       });
-
-      // 3. 清楚白邊標籤文字
-      mapData.counties.forEach(c => {
+      // 清楚白邊標籤文字
+      counties.forEach(c => {
         const lp = labelPos[c.name] || { x: c.cx, y: c.cy, inline: true };
-        const pill = document.createElementNS(svgNS, 'rect');
         const pw = c.name.length * 15 + 12;
-        pill.setAttribute('x', lp.x - pw/2); pill.setAttribute('y', lp.y - 10);
-        pill.setAttribute('width', pw); pill.setAttribute('height', 21); pill.setAttribute('rx', 10.5);
-        pill.setAttribute('class','tw-ref-pill'); refLabelLayer.appendChild(pill);
-        const txt = document.createElementNS(svgNS, 'text');
-        txt.setAttribute('x', lp.x);
-        txt.setAttribute('y', lp.y + 4);
-        txt.setAttribute('text-anchor', 'middle');
-        txt.setAttribute('class', 'tw-ref-label');
-        txt.textContent = c.name;
-        refLabelLayer.appendChild(txt);
+        refLabelLayer.appendChild(svgEl('rect', {
+          x: lp.x - pw / 2, y: lp.y - 10, width: pw, height: 21, rx: 10.5, class: 'tw-ref-pill'
+        }));
+        refLabelLayer.appendChild(svgEl('text', {
+          x: lp.x, y: lp.y + 4, 'text-anchor': 'middle', class: 'tw-ref-label'
+        }, c.name));
       });
+
+      const svg = svgEl('svg', { class: 'tw-ref-svg', viewBox: '-14 -8 388 556', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+        refCountyLayer, refGuideLayer, refLabelLayer);
+      const $refBox = el('div', { class: 'tw-ref-map-box', 'aria-label': 'Q版3D台灣本島 19 縣市對照圖' });
+      $refBox.innerHTML = window.svg3dImg ? window.svg3dImg('taiwan-map-q3d', 'tw-map-img') : '';
+      $refBox.appendChild(svg);
+      $refBox.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const pt = twPointFromEvent($refBox, e);
+        if (!pt) return;
+        const hit = twPick(pt.x, pt.y);
+        if (!hit) return;
+        const c = hit.county;
+        refPathByName.forEach(p => p.classList.remove('active'));
+        const p = refPathByName.get(c.name);
+        if (p) { refCountyLayer.appendChild(p); p.classList.add('active'); }
+        $tipBox.textContent = `${isOllie ? '🔊 ' : '📍 '}${c.name}（${c.r}）：${c.tip}`;
+        if (isOllie && App.speak) App.speak(`${c.name}，${c.r}。${c.tip}`);
+      }, { passive: false });
 
       const legend = el('div', { class: 'tw-ref-legend' },
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#93c5fd' }), '北部'),
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#7dd3fc' }), '北部'),
         el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#86efac' }), '中部'),
-        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#fdba74' }), '南部'),
+        el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#fde047' }), '南部'),
         el('span', { class: 'tw-leg-item' }, el('i', { style: 'background:#d8b4fe' }), '東部')
       );
 
       return el('div', { class: 'tw-ref-box' },
         el('div', { class: 'tw-ref-title' }, '🗺️ 台灣本島 19 縣市對照圖'),
         legend,
-        el('div', { class: 'tw-ref-map-wrap' }, svg),
+        el('div', { class: 'tw-ref-map-wrap' }, $refBox),
         $tipBox
       );
     }
@@ -1022,7 +947,7 @@
           )
         );
       }
-      // 無論勝負，結算畫面都附上標示清楚的完整台灣地圖
+      // 無論勝負，結算畫面都附上標示清楚的完整台灣地圖（與主地圖同一張 Q版3D 底圖）
       extraChildren.push(buildReferenceMap());
       const extra = el('div', { style: 'margin-bottom:16px' }, ...extraChildren);
       App.showResult({
@@ -1038,7 +963,7 @@
         ? (currentTrivia ? currentTrivia.q : `請在地圖上找出 ${current.name}`)
         : '地圖上閃爍的縣市是哪一個？'),
       $prompt,
-      el('div', { class: 'tw-map-wrap' }, $mapSvg)
+      el('div', { class: 'tw-map-wrap' }, $mapBox)
     );
 
     App.setScreen([
