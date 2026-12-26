@@ -44,6 +44,7 @@ const LIMITS = {
   voucherRemoved: 10,
   dexEachUp: 20,
   itemEachDelta: 20,
+  playCountEachUp: 50, // 累計遊玩次數單次寫入每款最多 +50（離線累積靠前端補送追上）
   outfitNew: 3         // 套裝 ownedSuits 單次最多新增 3 套，超過截斷並回 clamped，前端自動補送分批追上
 };
 
@@ -271,6 +272,25 @@ function cleanPlayLog_(raw) {
   return out;
 }
 
+// 清洗累計遊玩次數 _playCounts：{ gameKey: {count, name, lastAt} }
+function cleanPlayCounts_(raw) {
+  const out = {};
+  if (!isPlainObject_(raw)) return out;
+  Object.keys(raw).slice(0, 100).forEach(k => {
+    const key = cleanText_(k, 60);
+    const v = raw[k];
+    if (!key || !isPlainObject_(v)) return;
+    const count = clampInt_(v.count, 0, 100000);
+    if (count <= 0) return;
+    out[key] = {
+      count: count,
+      name: cleanText_(v.name, 60) || key,
+      lastAt: clampInt_(v.lastAt, 0, Date.now() + 5 * 60 * 1000)
+    };
+  });
+  return out;
+}
+
 // 清洗套裝 _outfit v2：ownedSuits 必須在白名單內且屬於該玩家（預設免費套不入 ownedSuits）、
 // equippedSuit 必須是預設或已擁有，否則回預設；legacyRefunded/legacyRefundCoins 保留；
 // 未退幣時保留 legacyOwned（或舊格式 owned）供退幣驗證，退幣後清除。
@@ -340,6 +360,7 @@ function cleanShopBought_(raw, isConfig, player) {
   if (raw._gachaPity !== undefined) out._gachaPity = clampInt_(raw._gachaPity, 0, 5);
   if (raw._itemsUpdatedAt !== undefined) out._itemsUpdatedAt = clampInt_(raw._itemsUpdatedAt, 0, Date.now() + 5 * 60 * 1000);
   if (raw._playLog !== undefined) out._playLog = cleanPlayLog_(raw._playLog);
+  if (raw._playCounts !== undefined) out._playCounts = cleanPlayCounts_(raw._playCounts);
   const outfit = cleanOutfit_(raw._outfit, player);
   if (outfit) out._outfit = outfit;
   if (isConfig && isPlainObject_(raw._adminCfg)) out._adminCfg = cleanAdminConfig_(raw._adminCfg);
@@ -592,6 +613,29 @@ function mergeState_(incoming, existing, opts) {
     });
     sb._items = items;
   }
+
+  // 累計遊玩次數：單調合併取較大值，單次增幅截斷（clamped 前端補送追上）
+  const playCounts = {};
+  const pcKeys = {};
+  Object.keys(exSb._playCounts || {}).forEach(k => { pcKeys[k] = true; });
+  Object.keys(inSb._playCounts || {}).forEach(k => { pcKeys[k] = true; });
+  Object.keys(pcKeys).slice(0, 100).forEach(k => {
+    const before = (exSb._playCounts && exSb._playCounts[k]) || {};
+    const after = (inSb._playCounts && inSb._playCounts[k]) || {};
+    let merged = Math.max(before.count || 0, after.count || 0);
+    if (merged > (before.count || 0) + LIMITS.playCountEachUp) {
+      merged = (before.count || 0) + LIMITS.playCountEachUp;
+      clamped.push('playCounts.' + k);
+    }
+    if (merged > 0) {
+      playCounts[k] = {
+        count: merged,
+        name: after.name || before.name || k,
+        lastAt: Math.max(before.lastAt || 0, after.lastAt || 0)
+      };
+    }
+  });
+  if (Object.keys(playCounts).length) sb._playCounts = playCounts; else delete sb._playCounts;
   out.shopBought = sb;
   return { state: out, clamped: clamped };
 }
