@@ -1013,6 +1013,8 @@ rt, rt.zy-rt {
 .snake-canvas {
   display: block; width: 100%; height: auto; border-radius: 8px;
   background: #233044;
+  touch-action: none; /* v277：滑動轉向不被頁面捲動搶走 */
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .dpad {
   display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(2, 58px);

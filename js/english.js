@@ -2293,15 +2293,15 @@
       // 魚道全在上 3/4（下 1/4 y>486 不出現魚，含單字牌）；大隻配上層魚道，間距拉開不擠
       const lanes = words.map((_, i) => words.length === 1 ? 290
         : Math.round(182 + (400 - 182) * i / (words.length - 1)));
-      // 魚種表（v269，v270 縮小約 30%，v271 再縮 10%）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
+      // 魚種表（v269，v270 縮小約 30%，v271 再縮 10%，v277 再縮 25%）：大小有別，大型生物游得慢、小型游得快；每輪抽不重複物種
       const SPECIES = [
-        { key: 'harpoon-fish-0', w: 95, h: 71, sp: 1 }, { key: 'harpoon-fish-1', w: 106, h: 79, sp: 1 },
-        { key: 'harpoon-fish-2', w: 88, h: 67, sp: 1.1 }, { key: 'harpoon-fish-3', w: 113, h: 85, sp: .95 },
-        { key: 'harpoon-fish-4', w: 97, h: 73, sp: 1.05 }, { key: 'harpoon-fish-5', w: 104, h: 78, sp: 1 },
-        { key: 'harpoon-seahorse', w: 59, h: 104, sp: .65 }, { key: 'harpoon-puffer', w: 95, h: 77, sp: .85 },
-        { key: 'harpoon-jellyfish', w: 95, h: 87, sp: .6 }, { key: 'harpoon-octopus', w: 120, h: 95, sp: .8 },
-        { key: 'harpoon-turtle', w: 139, h: 81, sp: .6 }, { key: 'harpoon-tuna', w: 160, h: 86, sp: 1.05 },
-        { key: 'harpoon-manta', w: 173, h: 121, sp: .7 }, { key: 'harpoon-shark', w: 183, h: 113, sp: .75 }
+        { key: 'harpoon-fish-0', w: 71, h: 53, sp: 1 }, { key: 'harpoon-fish-1', w: 80, h: 59, sp: 1 },
+        { key: 'harpoon-fish-2', w: 66, h: 50, sp: 1.1 }, { key: 'harpoon-fish-3', w: 85, h: 64, sp: .95 },
+        { key: 'harpoon-fish-4', w: 73, h: 55, sp: 1.05 }, { key: 'harpoon-fish-5', w: 78, h: 59, sp: 1 },
+        { key: 'harpoon-seahorse', w: 44, h: 78, sp: .65 }, { key: 'harpoon-puffer', w: 71, h: 58, sp: .85 },
+        { key: 'harpoon-jellyfish', w: 71, h: 65, sp: .6 }, { key: 'harpoon-octopus', w: 90, h: 71, sp: .8 },
+        { key: 'harpoon-turtle', w: 104, h: 61, sp: .6 }, { key: 'harpoon-tuna', w: 120, h: 65, sp: 1.05 },
+        { key: 'harpoon-manta', w: 130, h: 91, sp: .7 }, { key: 'harpoon-shark', w: 137, h: 85, sp: .75 }
       ];
       const species = shuffle(SPECIES.slice()).slice(0, words.length).sort((a, b) => b.h - a.h);
       fish = words.map((w, i) => {
@@ -2464,7 +2464,8 @@
           h.x += h.vx * dt; h.y += h.vy * dt;
           let hit = null;
           for (const f of fish.slice().sort((a, b) => a.w - b.w)) { // 小隻優先判定
-            if (!f.caught && Math.abs(h.x - f.x) < f.w / 2 && Math.abs(h.y - f.y) < f.h / 2 + 14) { hit = f; break; }
+            // v277 魚縮小 25% 後判定框給一點寬容，小孩才不會覺得射不中
+            if (!f.caught && Math.abs(h.x - f.x) < f.w / 2 + 12 && Math.abs(h.y - f.y) < f.h / 2 + 18) { hit = f; break; }
           }
           if (hit) { h.state = 'back'; hitFish(hit); }
           else if (h.x < -30 || h.x > W + 30 || h.y < -30) h.state = 'back';

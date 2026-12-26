@@ -24,3 +24,5 @@
 
 
 > v244：3D化（現代手遊風素材，svg3d chunk lazy載入，未載入保底原圖/emoji）。
+
+> v277：跟手修復——方向佇列（快速連轉不被吃掉）、滑動途中即轉向且不放手可連轉、canvas touch-action:none。
