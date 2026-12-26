@@ -1115,44 +1115,6 @@
       document.body.appendChild(backdrop);
     }
 
-    let statsSortAsc = true; // 預設最少人玩排前面，方便找不受歡迎的遊戲
-    function renderStatsTab() {
-      const perPlayer = {};
-      PLAYERS.forEach(p => { perPlayer[p] = (states[p].shopBought && states[p].shopBought._playCounts) || {}; });
-      const known = new Set(GAME_CATALOG.map(g => g[0]));
-      const rows = GAME_CATALOG.map(([key, name, island]) => ({ key, name, island }));
-      PLAYERS.forEach(p => Object.keys(perPlayer[p]).forEach(k => {
-        if (!known.has(k)) { known.add(k); rows.push({ key: k, name: (perPlayer[p][k] || {}).name || k, island: '其他' }); }
-      }));
-      rows.forEach(r => {
-        r.counts = PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).count) || 0);
-        r.total = r.counts.reduce((a, b) => a + b, 0);
-        r.lastAt = Math.max(0, ...PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).lastAt) || 0));
-      });
-      rows.sort((a, b) => statsSortAsc ? (a.total - b.total || a.name.localeCompare(b.name)) : (b.total - a.total || a.name.localeCompare(b.name)));
-      const grand = rows.reduce((a, r) => a + r.total, 0);
-      const fmtDate = (ts) => ts ? new Date(ts).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '—';
-      const $table = el('table', { class: 'admin-stats-table' },
-        el('thead', null, el('tr', null,
-          el('th', null, '遊戲'), el('th', null, '島嶼'),
-          PLAYERS.map(p => el('th', null, p)),
-          el('th', null, '總計'), el('th', null, '最後遊玩'))),
-        el('tbody', null, rows.map(r => el('tr', { class: r.total === 0 ? 'is-zero' : '' },
-          el('td', { class: 'ast-name' }, r.name),
-          el('td', null, r.island),
-          r.counts.map(c => el('td', null, String(c))),
-          el('td', { class: 'ast-total' }, String(r.total)),
-          el('td', null, fmtDate(r.lastAt))))));
-      return el('div', { class: 'admin-card' },
-        el('h3', { class: 'admin-h3' }, `📊 每個遊戲累計遊玩次數（共 ${grand} 局）`),
-        el('div', { class: 'admin-sub', style: 'margin-bottom:10px' },
-          '每完成一局 +1，依玩家分開記錄（v256 起開始累計，之前的局數不回溯）。0 次的遊戲會標紅，排前面方便追蹤大家不喜歡的遊戲。'),
-        el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px' },
-          el('button', { class: 'pill-btn ' + (statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = true; render(); } }, '⬆ 最少人玩在前'),
-          el('button', { class: 'pill-btn ' + (!statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = false; render(); } }, '⬇ 最多人玩在前')),
-        el('div', { class: 'admin-stats-wrap' }, $table));
-    }
-
     function render() {
       $root.innerHTML = '';
       const hasUrl = !!getApiUrl();
@@ -1804,6 +1766,45 @@
       );
     }
 
+    let statsSortAsc = true; // 預設最少人玩排前面，方便找不受歡迎的遊戲
+    function renderStatsTab() {
+      const perPlayer = {};
+      PLAYERS.forEach(p => { perPlayer[p] = (states[p].shopBought && states[p].shopBought._playCounts) || {}; });
+      const known = new Set(GAME_CATALOG.map(g => g[0]));
+      const rows = GAME_CATALOG.map(([key, name, island]) => ({ key, name, island }));
+      PLAYERS.forEach(p => Object.keys(perPlayer[p]).forEach(k => {
+        if (!known.has(k)) { known.add(k); rows.push({ key: k, name: (perPlayer[p][k] || {}).name || k, island: '其他' }); }
+      }));
+      rows.forEach(r => {
+        r.counts = PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).count) || 0);
+        r.total = r.counts.reduce((a, b) => a + b, 0);
+        r.lastAt = Math.max(0, ...PLAYERS.map(p => Number((perPlayer[p][r.key] || {}).lastAt) || 0));
+      });
+      rows.sort((a, b) => statsSortAsc ? (a.total - b.total || a.name.localeCompare(b.name)) : (b.total - a.total || a.name.localeCompare(b.name)));
+      const grand = rows.reduce((a, r) => a + r.total, 0);
+      const fmtDate = (ts) => ts ? new Date(ts).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '—';
+      const $table = el('table', { class: 'admin-stats-table' },
+        el('thead', null, el('tr', null,
+          el('th', null, '遊戲'), el('th', null, '島嶼'),
+          PLAYERS.map(p => el('th', null, p)),
+          el('th', null, '總計'), el('th', null, '最後遊玩'))),
+        el('tbody', null, rows.map(r => el('tr', { class: r.total === 0 ? 'is-zero' : '' },
+          el('td', { class: 'ast-name' }, r.name),
+          el('td', null, r.island),
+          r.counts.map(c => el('td', null, String(c))),
+          el('td', { class: 'ast-total' }, String(r.total)),
+          el('td', null, fmtDate(r.lastAt))))));
+      return el('div', { class: 'admin-card' },
+        el('h3', { class: 'admin-h3' }, `📊 每個遊戲累計遊玩次數（共 ${grand} 局）`),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:10px' },
+          '每完成一局 +1，依玩家分開記錄（v256 起開始累計，之前的局數不回溯）。0 次的遊戲會標紅，排前面方便追蹤大家不喜歡的遊戲。'),
+        el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px' },
+          el('button', { class: 'pill-btn ' + (statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = true; render(); } }, '⬆ 最少人玩在前'),
+          el('button', { class: 'pill-btn ' + (!statsSortAsc ? 'on' : ''), onclick: () => { statsSortAsc = false; render(); } }, '⬇ 最多人玩在前')),
+        el('div', { class: 'admin-stats-wrap' }, $table));
+    }
+
+
     function render() {
       $root.innerHTML = '';
       $root.appendChild(el('div', { class: 'admin-topbar' },
@@ -1813,7 +1814,7 @@
           el('button', { class: 'pill-btn ' + (activeTab === 'speech' ? 'on' : ''), onclick: () => { activeTab = 'speech'; render(); } }, '🔊 語速設定'),
           el('button', { class: 'pill-btn ' + (activeTab === 'dex' ? 'on' : ''), onclick: () => { activeTab = 'dex'; render(); } }, '📖 圖鑑管理'),
           el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理'),
-          el('button', { class: 'pill-btn ' + (activeTab === 'stats' ? 'on' : ''), onclick: () => { activeTab = 'stats'; render(); } }, '📊 遊玩統計')
+          el('button', { class: 'pill-btn ' + (activeTab === 'stats' ? 'on' : ''), onclick: () => { activeTab = 'stats'; render(); refreshAllFromCloud(); } }, '📊 遊玩統計')
         ),
         el('button', { class: 'pill-btn', onclick: refreshAllFromCloud }, '🔄 同步雲端')
       ));
