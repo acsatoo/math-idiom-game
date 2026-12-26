@@ -5842,8 +5842,10 @@ rt, rt.zy-rt {
   --ad-font:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
   --ad-ease:cubic-bezier(.22,.9,.28,1);
 }
-html{scrollbar-color:rgba(159,216,245,.45) transparent}
+/* v276 消除底部斷層：html 舊版點點背景會在 body 內容結束處露出，與新版深藍漸層形成色帶；html 改同色底、body 至少滿版高 */
+html{scrollbar-color:rgba(159,216,245,.45) transparent;background:#080e28}
 body{
+  min-height:100dvh;
   font-family:var(--ad-font); color:var(--ad-ink);
   background:
     radial-gradient(1100px 620px at 50% -8%,rgba(90,120,220,.34),transparent 62%),
