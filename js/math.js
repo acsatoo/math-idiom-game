@@ -1174,7 +1174,7 @@
         explain = `${total} ÷ ${groups} = ${ans}`;
       } else if (t === 2) {
         const price = rand(12, 35), cnt = rand(3, 6), cost = price * cnt;
-        const pay = cost < 100 ? 100 : (cost < 200 ? 200 : 500);
+        const pay = cost < 100 ? 100 : 500;
         ans = pay - cost; unit = '元';
         q = `一本筆記本賣 ${price} 元，${kid}買了 ${cnt} 本，付給老闆 ${pay} 元，應該找回幾元？`;
         explain = `${pay} − (${price} × ${cnt}) = ${ans}`;
@@ -1264,7 +1264,7 @@
       } else if (t === 18) {
         const p1 = rand(15, 40), c1 = rand(2, 5), p2 = rand(10, 35), c2 = rand(2, 4);
         const cost = p1 * c1 + p2 * c2;
-        const pay = cost < 200 ? 200 : 500;
+        const pay = cost < 100 ? 100 : 500;
         ans = pay - cost; unit = '元';
         q = `一枝彩色筆 ${p1} 元、一本貼紙簿 ${p2} 元，${kid}買了 ${c1} 枝彩色筆和 ${c2} 本貼紙簿，付 ${pay} 元，應該找回幾元？`;
         explain = `${pay} − (${p1} × ${c1} + ${p2} × ${c2}) = ${ans}`;
@@ -5493,13 +5493,11 @@
                 renderStage();
                 $fb.innerHTML = '';
                 $fb.appendChild(el('div', { class: 'feedback good' },
-                  level === 'g12'
-                    ? `✅ 切成 ${d} 等份了！第二步：點披薩，拿出客人要的份數放進盒子。`
-                    : `✅ 切成 ${d} 等份了！第二步：點披薩拿出 ${q.take} 份放進盒子。`));
+                  `✅ 切成 ${d} 等份了！第二步：點披薩，拿出客人要的份數放進盒子。`));
               } else {
                 btn.disabled = true;
                 btn.classList.add('is-wrong-btn');
-                wrongFeedback(level === 'g12' ? '不是切這樣喔，想想看要平分成幾份！' : `分母是 ${q.denom}，要切成 ${q.denom} 等份才對喔！`);
+                wrongFeedback('不是切這樣喔，想想看要平分成幾份！');
               }
             });
             row.appendChild(btn);
