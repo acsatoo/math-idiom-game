@@ -3552,7 +3552,7 @@ rt, rt.zy-rt {
   position: relative;
   max-width: 780px;
   height: calc(min(72vw, 380px) + 178px);
-  margin: 0 auto 10px;
+  margin: 36px auto 10px; /* v275 島選單往下挪，頂部留白不侷促 */
   overflow: hidden;
   touch-action: pan-y; /* 垂直捲動放行、水平滑動攔截換島 */
   user-select: none;
