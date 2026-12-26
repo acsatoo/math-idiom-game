@@ -535,7 +535,8 @@
 
   function currentHeroSvg() {
     // 舞台全換 3D 套裝圖（靜態，攻擊/受傷動畫由 .fighter 容器負責）；
-    // 54088 testMode 用目前 level 對應玩家的造型，沒選 level 時用 Ollie 預設。
+    // v273：54088 testMode 對戰舞台與吉祥物直接用 54088 本人形象（與首頁同一張圖）。
+    if (state.testMode) return homeExtraImg('dad54088', 'home-extra-dad battle-dad');
     const player = (LEVELS[state.level] && LEVELS[state.level].player) || 'Ollie';
     const svg = outfitSvg(player, 'Stage', { animated: false });
     if (svg) return svg;
@@ -1487,7 +1488,7 @@
   }
 
   /* v238 首頁人物保底全換 3D 圖（hero-ollie/shan/vic），舊 SVG 人物已移除 */
-  // 54088／administrator 3D 圖（v211：rembg 去背透明圖，取代 SVG）
+  // 54088／administrator 3D 圖（v211 rembg 去背；v273 54088 換約40歲生活化形象，首頁＋對戰舞台共用）
   function homeExtraImg(key, cls) {
     const b64 = (window.HOME_EXTRA_IMAGE_DATA || {})[key] || '';
     return `<span class="suit-figure home-extra-figure ${cls || ''}" aria-hidden="true"><img class="suit-img" src="data:image/webp;base64,${b64}" alt="" draggable="false"></span>`;
