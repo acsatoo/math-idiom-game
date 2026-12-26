@@ -618,7 +618,9 @@
     ];
     let prevSnake = snake.map(s => ({ x: s.x, y: s.y }));
     let dir = { x: 1, y: 0 };
-    let nextDir = { x: 1, y: 0 };
+    // 方向佇列（v277 跟手修復）：一步之內快速連轉（右→上→左）不再被吃掉，
+    // 每步依序消化一個；合法性以佇列最後一個方向為準，不是目前方向
+    const dirQueue = [];
 
     const $progress = el('div', { class: 'chip' });
     const $score = el('div', { class: 'chip' });
@@ -649,9 +651,11 @@
 
     function setDir(dx, dy) {
       if (ended || paused) return;
-      // 禁止直接 180 度反轉撞回自己
-      if (dx === -dir.x && dy === -dir.y) return;
-      nextDir = { x: dx, y: dy };
+      const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+      if (dx === last.x && dy === last.y) return; // 同方向重複輸入（長按連發）忽略
+      // 禁止 180 度反轉撞回自己（對佇列最後方向判斷，連轉才合法）
+      if (dx === -last.x && dy === -last.y) return;
+      if (dirQueue.length < 3) dirQueue.push({ x: dx, y: dy });
     }
 
     function dpadBtn(cls, label, dx, dy) {
@@ -917,7 +921,7 @@
       if (ended || paused) return;
       // 記錄移動前的位置供 60fps 平滑補間
       prevSnake = snake.map(s => ({ x: s.x, y: s.y }));
-      dir = nextDir;
+      if (dirQueue.length) dir = dirQueue.shift();
       // 穿牆環繞（不會撞牆死掉）
       const nx = (snake[0].x + dir.x + COLS) % COLS;
       const ny = (snake[0].y + dir.y + ROWS) % ROWS;
@@ -984,20 +988,25 @@
       else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setDir(1, 0); }
     }
 
-    // 支援在棋盤上直接滑動手勢控制方向
-    let swipeStart = null;
-    canvas.addEventListener('pointerdown', (e) => {
-      swipeStart = { x: e.clientX, y: e.clientY };
-    });
-    canvas.addEventListener('pointerup', (e) => {
-      if (!swipeStart) return;
-      const dx = e.clientX - swipeStart.x;
-      const dy = e.clientY - swipeStart.y;
-      swipeStart = null;
-      if (Math.hypot(dx, dy) < 18) return;
+    // 棋盤滑動控制（v277）：滑動途中就觸發轉向，不必放開手指；
+    // 觸發後錨點重置到目前位置，不放手也能連續轉彎（配合方向佇列）
+    let swipeAnchor = null;
+    function swipeTo(e, threshold) {
+      if (!swipeAnchor) return;
+      const dx = e.clientX - swipeAnchor.x;
+      const dy = e.clientY - swipeAnchor.y;
+      if (Math.hypot(dx, dy) < threshold) return;
       if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
       else setDir(0, dy > 0 ? 1 : -1);
+      swipeAnchor = { x: e.clientX, y: e.clientY };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      swipeAnchor = { x: e.clientX, y: e.clientY };
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* 不支援就略過 */ }
     });
+    canvas.addEventListener('pointermove', (e) => swipeTo(e, 22));
+    canvas.addEventListener('pointerup', (e) => { swipeTo(e, 18); swipeAnchor = null; });
+    canvas.addEventListener('pointercancel', () => { swipeAnchor = null; });
 
     function finish() {
       const lost = battle.isHeroDead();
