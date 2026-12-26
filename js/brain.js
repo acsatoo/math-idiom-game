@@ -790,24 +790,33 @@
     return MIX_LOOKUP.get(`${c1}|${c2}`) || null;
   }
 
+  function hexRgb(hex){const n=parseInt(hex.slice(1),16);return [n>>16&255,n>>8&255,n&255];}
+  function shade(hex,f){const c=hexRgb(hex).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');}
   function orbStyle(name) {
     const hex = COLOR_HEX[name] || '#cbd5e1';
-    const lightNames = new Set(['白', '黃', '淺黃', '淺橘', '淺綠', '黃綠', '粉紅', '淺藍', '淺紫', '金黃', '灰', '淺灰', '淺粉紅', '淺咖啡', '淺青綠', '淺黃綠', '珊瑚色', '天藍', '萊姆綠', '寶寶藍', '淺湖藍', '淺靛藍', '淺金黃', '鼠尾草綠', '丁香紫', '灰橘', '芥末黃', '焦糖色']);
-    const textCol = lightNames.has(name) ? '#1b2230' : '#ffffff';
-    return `background:${hex};color:${textCol}`;
+    const [r,g,b]=hexRgb(hex).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
+    const lum=0.2126*r+0.7152*g+0.0722*b;
+    const textCol = lum>0.22 ? '#141a2e' : '#ffffff';
+    const shadow = lum>0.22 ? 'none' : '0 1px 3px rgba(0,0,0,.55)';
+    return `background:linear-gradient(180deg,${shade(hex,.28)},${hex} 55%,${shade(hex,-.18)});color:${textCol};text-shadow:${shadow}`;
   }
+  function paintChipStyle(name){
+    const hex=COLOR_HEX[name]||'#cbd5e1';
+    return `background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.18) 26%,transparent 42%),radial-gradient(circle at 50% 62%,${shade(hex,.16)} 0%,${hex} 58%,${shade(hex,-.26)} 100%)`;
+  }
+  function colorDist(a,b){const x=hexRgb(COLOR_HEX[a]||'#888'),y=hexRgb(COLOR_HEX[b]||'#888');return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);}
 
   function princessDressSvg(hex) {
-    return `<svg viewBox="0 0 100 100" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 100 100" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex,.34)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex,-.24)}"/></linearGradient></defs>
       <!-- 小皇冠裝飾 -->
       <polygon points="36,16 40,6 46,13 50,4 54,13 60,6 64,16" fill="#facc15" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
       <!-- 蓬蓬袖子 -->
-      <circle cx="32" cy="30" r="10" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
-      <circle cx="68" cy="30" r="10" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
+      <circle cx="32" cy="30" r="10" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3"/>
+      <circle cx="68" cy="30" r="10" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3"/>
       <!-- 上衣 -->
-      <path d="M36,24 L64,24 L61,48 L39,48 Z" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M36,24 L64,24 L61,48 L39,48 Z" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
       <!-- 大裙擺 -->
-      <path d="M39,48 L61,48 L84,90 Q50,96 16,90 Z" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M39,48 L61,48 L84,90 Q50,96 16,90 Z" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
       <!-- 裙襬摺線 -->
       <path d="M44,54 L36,90 M50,54 L50,92 M56,54 L64,90" stroke="#1b2230" stroke-width="2" opacity="0.32" stroke-linecap="round"/>
       <!-- 腰帶 -->
@@ -820,8 +829,8 @@
     {
       label: '球',
       unit: '顆',
-      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="38" fill="${hex}" stroke="#1b2230" stroke-width="3.5"/>
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="94" height="94" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex,.34)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex,-.24)}"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="38" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.5"/>
         <path d="M12,50 Q50,36 88,50" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
         <path d="M50,12 Q34,50 50,88" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
         <path d="M50,12 Q66,50 50,88" fill="none" stroke="#1b2230" stroke-width="2.8" opacity="0.45"/>
@@ -830,11 +839,11 @@
     {
       label: '玩具車',
       unit: '台',
-      svg: (hex) => `<svg viewBox="0 0 100 100" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24,52 L32,32 Q36,26 44,26 L62,26 Q69,26 73,32 L80,52 Z" fill="${hex}" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex,.34)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex,-.24)}"/></linearGradient></defs>
+        <path d="M24,52 L32,32 Q36,26 44,26 L62,26 Q69,26 73,32 L80,52 Z" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
         <path d="M32,50 L37,35 L51,35 L51,50 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.2"/>
         <path d="M55,50 L55,35 L68,35 L73,50 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.2"/>
-        <rect x="10" y="50" width="80" height="24" rx="8" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
+        <rect x="10" y="50" width="80" height="24" rx="8" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.2"/>
         <circle cx="30" cy="74" r="12" fill="#334155" stroke="#1b2230" stroke-width="3"/>
         <circle cx="30" cy="74" r="5" fill="#cbd5e1"/>
         <circle cx="70" cy="74" r="12" fill="#334155" stroke="#1b2230" stroke-width="3"/>
@@ -844,27 +853,27 @@
     {
       label: '機器人',
       unit: '隻',
-      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="94" height="94" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex,.34)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex,-.24)}"/></linearGradient></defs>
         <line x1="50" y1="10" x2="50" y2="20" stroke="#1b2230" stroke-width="3.5" stroke-linecap="round"/>
         <circle cx="50" cy="9" r="4.5" fill="#facc15" stroke="#1b2230" stroke-width="2"/>
-        <rect x="28" y="20" width="44" height="28" rx="7" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
+        <rect x="28" y="20" width="44" height="28" rx="7" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.2"/>
         <circle cx="41" cy="33" r="4.5" fill="#1b2230"/>
         <circle cx="59" cy="33" r="4.5" fill="#1b2230"/>
         <rect x="42" y="41" width="16" height="3.5" rx="1.5" fill="#1b2230"/>
-        <rect x="24" y="52" width="52" height="32" rx="6" fill="${hex}" stroke="#1b2230" stroke-width="3.2"/>
-        <rect x="10" y="55" width="12" height="22" rx="5" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
-        <rect x="78" y="55" width="12" height="22" rx="5" fill="${hex}" stroke="#1b2230" stroke-width="3"/>
-        <rect x="33" y="84" width="13" height="11" rx="3" fill="${hex}" stroke="#1b2230" stroke-width="2.8"/>
-        <rect x="54" y="84" width="13" height="11" rx="3" fill="${hex}" stroke="#1b2230" stroke-width="2.8"/>
+        <rect x="24" y="52" width="52" height="32" rx="6" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.2"/>
+        <rect x="10" y="55" width="12" height="22" rx="5" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3"/>
+        <rect x="78" y="55" width="12" height="22" rx="5" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3"/>
+        <rect x="33" y="84" width="13" height="11" rx="3" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="2.8"/>
+        <rect x="54" y="84" width="13" height="11" rx="3" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="2.8"/>
       </svg>`
     },
     {
       label: '小火箭',
       unit: '艘',
-      svg: (hex) => `<svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="36,66 18,82 36,80" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="64,66 82,82 64,80" fill="${hex}" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M50,10 Q72,30 68,78 L32,78 Q28,30 50,10 Z" fill="${hex}" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
+      svg: (hex) => `<svg viewBox="0 0 100 100" width="94" height="94" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex,.34)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${shade(hex,-.24)}"/></linearGradient></defs>
+        <polygon points="36,66 18,82 36,80" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="64,66 82,82 64,80" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50,10 Q72,30 68,78 L32,78 Q28,30 50,10 Z" fill="url(#paintGrad)" stroke="#1b2230" stroke-width="3.2" stroke-linejoin="round"/>
         <circle cx="50" cy="44" r="10" fill="#e2e8f0" stroke="#1b2230" stroke-width="2.8"/>
         <polygon points="40,78 50,94 60,78" fill="#fb923c" stroke="#1b2230" stroke-width="2.5" stroke-linejoin="round"/>
       </svg>`
@@ -894,13 +903,16 @@
     const $targetName = el('div', { class: 'color-target-name' });
     const $mixSlots = el('div', { class: 'color-mix-slots' });
     const $grid = el('div', { class: 'color-swatch-grid' });
-    const $fb = el('div');
+    const $fb = el('div', { class: 'color-fb' });
+    const $speak = el('button', { class: 'color-speak', 'aria-label': '唸出題目' }, '🔊');
+    $speak.addEventListener('click', () => { if (current) App.speak(`幫我調出${current.res}色，選兩種顏色混在一起`); });
 
     const $topCard = el('div', { class: 'color-top-card' },
       el('div', { class: 'geom-top-info' },
         el('div', { class: 'color-badge' }, isGirl ? '👗 公主換裝調色任務' : '🧸 玩具＆球調色任務'),
-        $targetName,
-        $mixSlots
+        el('div', { class: 'color-name-row' }, $targetName, $speak),
+        $mixSlots,
+        el('div', { class: 'color-hint' }, '點兩顆顏料球混色，點錯了再點一次取消')
       ),
       el('div', { class: 'color-target-wrap' },
         $targetSwatch,
@@ -958,11 +970,16 @@
       // 湊滿 8 顆不重複色卡（含正解 2 色 + 6 個干擾色；排除目標色避免混淆）
       const used = new Set([current.a, current.b, current.res]);
       const dist = [];
+      const farEnough = c => [current.a, current.b, current.res, ...dist].every(o => colorDist(c, o) >= 52);
       for (const c of shuffle(tierBaseColors)) {
         if (dist.length >= 6) break;
-        if (!used.has(c)) { used.add(c); dist.push(c); }
+        if (!used.has(c) && farEnough(c)) { used.add(c); dist.push(c); }
       }
       for (const c of shuffle(allBaseColors)) {
+        if (dist.length >= 6) break;
+        if (!used.has(c) && farEnough(c)) { used.add(c); dist.push(c); }
+      }
+      for (const c of shuffle(allBaseColors)) { // 保底湊滿 8 顆
         if (dist.length >= 6) break;
         if (!used.has(c)) { used.add(c); dist.push(c); }
       }
@@ -971,8 +988,8 @@
       $grid.innerHTML = '';
       ballNames.forEach((name) => {
         const hex = COLOR_HEX[name] || '#cbd5e1';
-        const node = el('button', { class: 'color-tile' },
-          el('span', { class: 'color-tile-chip', style: `background:${hex}` }),
+        const node = el('button', { class: 'color-tile', 'aria-label': name + '色顏料' },
+          el('span', { class: 'color-tile-chip', style: paintChipStyle(name) }),
           el('span', { class: 'color-tile-label' }, name)
         );
         const f = { name, el: node };
@@ -989,6 +1006,8 @@
             node.classList.add('selected');
             App.sfx('flip');
           }
+          $grid.querySelectorAll('.color-tile').forEach(t => t.removeAttribute('data-order'));
+          selected.forEach((f, i) => f.el.setAttribute('data-order', i + 1));
           updateMixSlots();
           if (selected.length === 2) checkMix();
         });
@@ -1009,6 +1028,7 @@
         battle.hitBoss();
         App.confetti(26);
         updateHud();
+        $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback good' },
           `🎉 調色成功！${current.a} ＋ ${current.b} ＝ ${current.res}！`));
 
@@ -1025,6 +1045,7 @@
         battle.hitHero();
         updateHud();
         const gotMsg = mixed ? `調出來的是「${mixed}」，不是「${current.res}」` : `這兩色混在一起調不出「${current.res}」喔！`;
+        $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback bad' },
           `🔥 ${gotMsg}（被 ${monster.zh} 咬一口 -${battle.bossAtk()} ❤️）`));
 
@@ -1518,7 +1539,8 @@
             App.confetti(26);
             updateHud();
             $fb.innerHTML = '';
-            $fb.appendChild(el('div', { class: 'feedback good' },
+            $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
               el('div', null, '🎉 推對了！'),
               el('span', { class: 'meaning' }, `💡 ${item.why}`)
             ));
@@ -1536,7 +1558,8 @@
             battle.hitHero();
             updateHud();
             $fb.innerHTML = '';
-            $fb.appendChild(el('div', { class: 'feedback bad' },
+            $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
               `😅 不是這個喔，再看一次規律！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
             if (battle.isHeroDead()) {
               locked = true;
@@ -1976,7 +1999,8 @@
             if (App.confetti) App.confetti(30);
             if (App.sfx) App.sfx('good');
             $fb.innerHTML = '';
-            $fb.appendChild(el('div', { class: 'feedback good' },
+            $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' },
               el('div', null, zyText('🎉 答對了，你學會這一章了！')),
               el('span', { class: 'meaning' }, zyText(`💡 ${p.why}`))));
             nextButtons();
@@ -1985,7 +2009,8 @@
             btn.disabled = true;
             if (App.sfx) App.sfx('bad');
             $fb.innerHTML = '';
-            $fb.appendChild(el('div', { class: 'feedback bad' },
+            $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback bad' },
               zyText('😅 不是這個喔，想想剛剛學的規律，再試一次！')));
           }
         });
@@ -2241,7 +2266,8 @@
         updateHud();
         $fb.innerHTML = '';
         if (filled >= totalHoles) {
-          $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 整盤完成，太厲害了！'));
+          $fb.innerHTML = '';
+        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 整盤完成，太厲害了！'));
           finishTimer = setTimeout(finish, 1000);
         } else {
           // 自動跳到下一個空格，減少點擊
@@ -2260,6 +2286,7 @@
         node.classList.add('is-wrong');
         battle.hitHero();
         updateHud();
+        $fb.innerHTML = '';
         $fb.innerHTML = '';
         $fb.appendChild(el('div', { class: 'feedback bad' },
           `😅 這格不是${level === 'k' ? '這個圖案' : '這個數字'}喔，檢查同一排／同一行${box ? '／同一宮' : ''}！被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`));
