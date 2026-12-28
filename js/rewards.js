@@ -249,7 +249,9 @@
 
   /* ---------- 3D 套裝商店存檔（v202）：shopBought._outfit v2 ----------
      結構：{ v:2, ownedSuits:[suitId], equippedSuit:suitId,
-             suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}（v293 升星）, legacyRefunded:bool,
+             suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}（v293 升星）,
+             weaponUnlocked:{suitId:0|1}, weaponAt:{suitId:ts}（v295 武器解鎖：付費套裝
+             先擁有才能花套裝價 2/3 取整解鎖武器，未解鎖顯示無武器版）, legacyRefunded:bool,
              legacyRefundCoins:n, legacyOwned?:[舊單品id]（未退幣前暫存）, updatedAt }
      舊單品商店（v197-v201）已買單品一次性全額退幣：legacyOwned 價格總和加回金幣後
      標記 legacyRefunded 並清除 legacyOwned；合併時 refunded 取 OR、絕不重複退。
@@ -271,7 +273,7 @@
     const api = outfitApi();
     const name = canonicalPlayer(player);
     return {
-      v: 2, ownedSuits: [], suitStars: {}, suitStarsAt: {},
+      v: 2, ownedSuits: [], suitStars: {}, suitStarsAt: {}, weaponUnlocked: {}, weaponAt: {},
       equippedSuit: api && name ? api.defaultSuitId(name) : null,
       legacyRefunded: false, legacyRefundCoins: 0
     };
@@ -289,7 +291,7 @@
       const ownedSuits = [];
       (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
         if (typeof id === 'string' && /^(ollie|shan|vic)-[a-z]+$/.test(id) &&
-            ownedSuits.indexOf(id) < 0 && ownedSuits.length < 9) ownedSuits.push(id);
+            ownedSuits.indexOf(id) < 0 && ownedSuits.length < 10) ownedSuits.push(id); // v297 含新年限定共 10 套付費
       });
       base = {
         v: 2, ownedSuits,
@@ -297,6 +299,8 @@
         suitGrantedAt: (raw.suitGrantedAt && typeof raw.suitGrantedAt === 'object') ? raw.suitGrantedAt : {},
         suitStars: (raw.suitStars && typeof raw.suitStars === 'object') ? raw.suitStars : {},
         suitStarsAt: (raw.suitStarsAt && typeof raw.suitStarsAt === 'object') ? raw.suitStarsAt : {},
+        weaponUnlocked: (raw.weaponUnlocked && typeof raw.weaponUnlocked === 'object') ? raw.weaponUnlocked : {},
+        weaponAt: (raw.weaponAt && typeof raw.weaponAt === 'object') ? raw.weaponAt : {},
         equippedSuit: typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null,
         legacyRefunded: !!raw.legacyRefunded,
         legacyRefundCoins: Math.max(0, Math.floor(Number(raw.legacyRefundCoins) || 0))
@@ -327,6 +331,7 @@
     if (!tgt) {
       const hasData = src.ownedSuits.length > 0 || src.updatedAt > 0 || src.legacyRefunded ||
         Object.keys(src.suitStars || {}).length > 0 ||
+        Object.keys(src.weaponUnlocked || {}).length > 0 ||
         (src.legacyOwned && src.legacyOwned.length > 0);
       if (!hasData) return false;
       targetSb._outfit = src;
@@ -357,6 +362,22 @@
       const at = Math.max(tAt, sAt);
       if (at > 0) suitStarsAt[id] = at;
     });
+    // v295 武器合併：逐套以 weaponAt 較新者勝（收回墓碑 0 不被舊快照復活），
+    // 時間相同取已解鎖（1）；舊後端丟棄武器欄位時本機武器保留。
+    const weaponUnlocked = {}, weaponAt = {};
+    const weaponIds = new Set([].concat(
+      Object.keys(tgt.weaponUnlocked || {}), Object.keys(src.weaponUnlocked || {}),
+      Object.keys(tgt.weaponAt || {}), Object.keys(src.weaponAt || {})));
+    weaponIds.forEach(id => {
+      const tAt = Number((tgt.weaponAt || {})[id]) || 0;
+      const sAt = Number((src.weaponAt || {})[id]) || 0;
+      const tN = (tgt.weaponUnlocked || {})[id], sN = (src.weaponUnlocked || {})[id];
+      const pickSrc = sAt > tAt || (sAt === tAt && Number(sN) === 1 && Number(tN) !== 1);
+      const n = pickSrc ? sN : tN;
+      if (n !== undefined) weaponUnlocked[id] = Number(n) === 1 ? 1 : 0;
+      const at = Math.max(tAt, sAt);
+      if (at > 0) weaponAt[id] = at;
+    });
     const refunded = !!(tgt.legacyRefunded || src.legacyRefunded);
     // v291：updatedAt 相同時 src（本機最新）裝備優先。舊後端未重部署時會丟棄
     // 新套裝、把 equippedSuit 清洗回預設，但 updatedAt 照樣保留購買時間；
@@ -366,7 +387,7 @@
         (outfitApi() && outfitApi().defaultSuitId(canonicalPlayer(player)) === src.equippedSuit));
     const merged = {
       v: 2,
-      ownedSuits, revokedSuits, suitGrantedAt, suitStars, suitStarsAt,
+      ownedSuits, revokedSuits, suitGrantedAt, suitStars, suitStarsAt, weaponUnlocked, weaponAt,
       equippedSuit: (src.updatedAt >= tgt.updatedAt && srcEqOwned)
         ? src.equippedSuit : tgt.equippedSuit,
       legacyRefunded: refunded,
@@ -405,6 +426,7 @@
       v: 2, ownedSuits: clean.ownedSuits, equippedSuit: clean.equippedSuit,
       revokedSuits: clean.revokedSuits || {}, suitGrantedAt: clean.suitGrantedAt || {},
       suitStars: clean.suitStars || {}, suitStarsAt: clean.suitStarsAt || {},
+      weaponUnlocked: clean.weaponUnlocked || {}, weaponAt: clean.weaponAt || {},
       legacyRefunded: true, legacyRefundCoins: refund,
       updatedAt: Math.max(Date.now(), (clean.updatedAt || 0) + 1)
     };
@@ -635,6 +657,7 @@
       v: 2, ownedSuits: n.ownedSuits.slice(), equippedSuit: n.equippedSuit,
       revokedSuits: Object.assign({}, n.revokedSuits), suitGrantedAt: Object.assign({}, n.suitGrantedAt),
       suitStars: Object.assign({}, n.suitStars), suitStarsAt: Object.assign({}, n.suitStarsAt),
+      weaponUnlocked: Object.assign({}, n.weaponUnlocked), weaponAt: Object.assign({}, n.weaponAt),
       legacyRefunded: n.legacyRefunded, legacyRefundCoins: n.legacyRefundCoins
     };
   }
@@ -673,6 +696,13 @@
     if (!suit) return fail('NOT_FOUND', '找不到這套造型', loadLocal(name).coins, getOutfit(name, opts));
     if (suit.player !== name) return fail('WRONG_PLAYER', '這套造型是別人的專屬喔', loadLocal(name).coins, getOutfit(name, opts));
     if (suit.price === 0) return equipSuit(name, suit.id, opts); // 預設免費直接裝備
+    // v297 新年限定：過期不可買；已擁有重複購買只裝備、不扣款不升星
+    if (api.suitAvailable && !api.suitAvailable(suit)) {
+      return fail('LIMITED_EXPIRED', '🧧 新年限定套裝已經結束囉', loadLocal(name).coins, getOutfit(name, opts));
+    }
+    if (suit.limited && getOutfit(name, opts).ownedSuits.indexOf(suit.id) >= 0) {
+      return equipSuit(name, suit.id, opts);
+    }
     if (test) {
       const t = getTestOutfit(name);
       const view = outfitView(name, t);
@@ -681,11 +711,12 @@
       if (ownedAlready && curStars >= api.MAX_STARS) {
         return fail('MAX_STARS', `「${suit.name}」已經 ${api.MAX_STARS} 星滿星囉`, loadLocal(name).coins, view);
       }
-      const nextStars = ownedAlready ? curStars + 1 : 1;
+      const nextStars = suit.limited ? 0 : (ownedAlready ? curStars + 1 : 1); // v297 限定不升星
       const nowTs = Math.max(Date.now(), (t.updatedAt || 0) + 1);
       t.ownedSuits = ownedAlready ? view.ownedSuits : view.ownedSuits.concat(suit.id);
       t.suitStars = Object.assign({}, view.suitStars, { [suit.id]: nextStars });
       t.suitStarsAt = Object.assign({}, view.suitStarsAt, { [suit.id]: nowTs });
+      t.weaponUnlocked = view.weaponUnlocked; t.weaponAt = view.weaponAt;
       t.equippedSuit = suit.id;
       t.updatedAt = nowTs;
       notifyOutfitChanged();
@@ -707,7 +738,7 @@
     st.coins -= suit.price;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     const ownedSuits = ownedAlready ? view.ownedSuits : view.ownedSuits.concat(suit.id);
-    const nextStars = ownedAlready ? curStars + 1 : 1;
+    const nextStars = suit.limited ? 0 : (ownedAlready ? curStars + 1 : 1); // v297 限定不升星
     const nowTs = Math.max(Date.now(), prevTs + 1);
     st.shopBought._outfit = {
       v: 2, ownedSuits, equippedSuit: suit.id, // 買完/升星完自動裝備
@@ -715,6 +746,7 @@
       suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: nowTs }),
       suitStars: Object.assign({}, view.suitStars, { [suit.id]: nextStars }),
       suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: nowTs }),
+      weaponUnlocked: view.weaponUnlocked || {}, weaponAt: view.weaponAt || {},
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
       updatedAt: nowTs
     };
@@ -740,12 +772,16 @@
     const suit = api.suitById(suitId);
     if (!suit) return fail('NOT_FOUND', '找不到這套造型', loadLocal(name).coins, getOutfit(name, opts));
     if (suit.player !== name) return fail('WRONG_PLAYER', '這套造型是別人的專屬喔', loadLocal(name).coins, getOutfit(name, opts));
+    if (api.suitAvailable && !api.suitAvailable(suit)) {
+      return fail('LIMITED_EXPIRED', '🧧 新年限定套裝已經結束囉', loadLocal(name).coins, getOutfit(name, opts));
+    }
     if (test) {
       const t = getTestOutfit(name);
       const view = outfitView(name, t);
       if (suit.price > 0 && view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '還沒擁有這套造型喔', loadLocal(name).coins, view);
       t.ownedSuits = view.ownedSuits;
       t.suitStars = view.suitStars; t.suitStarsAt = view.suitStarsAt;
+      t.weaponUnlocked = view.weaponUnlocked; t.weaponAt = view.weaponAt;
       t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
       notifyOutfitChanged();
@@ -764,6 +800,7 @@
       v: 2, ownedSuits: view.ownedSuits, equippedSuit: suit.id,
       revokedSuits: view.revokedSuits || {}, suitGrantedAt: view.suitGrantedAt || {},
       suitStars: view.suitStars || {}, suitStarsAt: view.suitStarsAt || {},
+      weaponUnlocked: view.weaponUnlocked || {}, weaponAt: view.weaponAt || {},
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
       updatedAt: Math.max(Date.now(), prevTs + 1)
     };
@@ -772,6 +809,69 @@
     pushToSheet(name, st, '造型商店', `裝備套裝「${suit.name}」`);
     return {
       ok: true, code: '', reason: '', coins: st.coins, item: suit, suit,
+      outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
+    };
+  }
+  /* v295 武器解鎖：必須先擁有付費套裝，武器價＝套裝價 2/3 取整數；
+     解鎖後該套裝改顯示有武器版（首頁/商店/戰鬥共用 outfit-changed 即時刷新）。
+     預設免費套裝恆有武器、不需也不開放解鎖。 */
+  function buyWeapon(player, suitId, opts) {
+    const name = canonicalPlayer(player);
+    const test = isOutfitTest(opts);
+    const fail = (code, reason, coins, outfit) =>
+      ({ ok: false, code, reason, coins: coins || 0, outfit: outfit || emptyOutfit(player), test });
+    if (!name) return fail('BAD_PLAYER', '未知玩家');
+    const api = outfitApi();
+    if (!api) return fail('NO_CATALOG', '造型目錄尚未載入，請重新整理頁面', loadLocal(name).coins);
+    const suit = api.suitById(suitId);
+    if (!suit) return fail('NOT_FOUND', '找不到這套造型', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.player !== name) return fail('WRONG_PLAYER', '這套造型是別人的專屬喔', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.price === 0) return fail('DEFAULT_SUIT', '預設造型本來就有武器喔', loadLocal(name).coins, getOutfit(name, opts));
+    if (suit.limited) return fail('LIMITED_SUIT', '🧧 新年限定套裝的道具就是本體，不用解鎖武器喔', loadLocal(name).coins, getOutfit(name, opts));
+    const price = api.weaponPriceForSuit(suit);
+    if (test) {
+      const t = getTestOutfit(name);
+      const view = outfitView(name, t);
+      if (view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '要先解鎖這套造型，才能解鎖武器喔', loadLocal(name).coins, view);
+      if (api.weaponUnlockedOf(view, suit.id)) return fail('WEAPON_OWNED', `「${suit.name}」的武器已經解鎖囉`, loadLocal(name).coins, view);
+      const nowTs = Math.max(Date.now(), (t.updatedAt || 0) + 1);
+      t.ownedSuits = view.ownedSuits;
+      t.suitStars = view.suitStars; t.suitStarsAt = view.suitStarsAt;
+      t.weaponUnlocked = Object.assign({}, view.weaponUnlocked, { [suit.id]: 1 });
+      t.weaponAt = Object.assign({}, view.weaponAt, { [suit.id]: nowTs });
+      t.equippedSuit = suit.id; // 解鎖武器自動裝備該套裝，馬上看到武器
+      t.updatedAt = nowTs;
+      notifyOutfitChanged();
+      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit,
+        weapon: true, weaponPrice: price, outfit: outfitView(name, t), test: true };
+    }
+    const st = loadLocal(name);
+    applyLegacyRefund(name, st);
+    const view = outfitView(name, st.shopBought && st.shopBought._outfit);
+    if (view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '要先解鎖這套造型，才能解鎖武器喔', st.coins, view);
+    if (api.weaponUnlockedOf(view, suit.id)) return fail('WEAPON_OWNED', `「${suit.name}」的武器已經解鎖囉`, st.coins, view);
+    if (st.coins < price) {
+      return fail('INSUFFICIENT_COINS', `金幣不夠（解鎖武器需要 ${price} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
+    }
+    const prevTs = Number(st.shopBought && st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
+    st.coins -= price;
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    const nowTs = Math.max(Date.now(), prevTs + 1);
+    st.shopBought._outfit = {
+      v: 2, ownedSuits: view.ownedSuits, equippedSuit: suit.id, // 解鎖武器自動裝備
+      revokedSuits: view.revokedSuits || {}, suitGrantedAt: view.suitGrantedAt || {},
+      suitStars: view.suitStars || {}, suitStarsAt: view.suitStarsAt || {},
+      weaponUnlocked: Object.assign({}, view.weaponUnlocked, { [suit.id]: 1 }),
+      weaponAt: Object.assign({}, view.weaponAt, { [suit.id]: nowTs }),
+      legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
+      updatedAt: nowTs
+    };
+    saveLocal(name, st);
+    notifyOutfitChanged();
+    pushToSheet(name, st, '造型商店', `解鎖套裝「${suit.name}」武器，花費 ${price} 金幣`);
+    return {
+      ok: true, code: '', reason: '', coins: st.coins, price, item: suit, suit,
+      weapon: true, weaponPrice: price,
       outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
     };
   }
@@ -1697,7 +1797,7 @@
               applyOutfit(Object.assign({}, view, {
                 ownedSuits: view.ownedSuits.concat(suit.id),
                 suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: ts }),
-                suitStars: Object.assign({}, view.suitStars, { [suit.id]: 1 }),
+                suitStars: suit.limited ? view.suitStars : Object.assign({}, view.suitStars, { [suit.id]: 1 }),
                 suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: ts })
               }), `分配造型「${suit.name}」給 ${p}（免費）`, `👕 已把「${suit.name}」分配給 ${p}！`);
             }
@@ -1720,30 +1820,46 @@
                   equippedSuit: equipped ? api.defaultSuitId(p) : view.equippedSuit,
                   revokedSuits: Object.assign({}, view.revokedSuits, { [suit.id]: ts }),
                   suitStars: Object.assign({}, view.suitStars, { [suit.id]: 0 }),
-                  suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: ts })
-                }), `收回 ${p} 的造型「${suit.name}」（星等重置）`, `↩️ 已收回 ${p} 的「${suit.name}」`);
+                  suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: ts }),
+                  weaponUnlocked: Object.assign({}, view.weaponUnlocked, { [suit.id]: 0 }),
+                  weaponAt: Object.assign({}, view.weaponAt, { [suit.id]: ts })
+                }), `收回 ${p} 的造型「${suit.name}」（星等與武器重置）`, `↩️ 已收回 ${p} 的「${suit.name}」`);
               }
             }, '↩️ 收回'));
           }
         }
+        if (has && !isDefault && !suit.limited) {
+          const weaponOn = api.weaponUnlockedOf(view, suit.id);
+          btns.push(el('button', {
+            class: 'pill-btn' + (weaponOn ? '' : ' on'),
+            onclick: () => {
+              const ts = Date.now();
+              applyOutfit(Object.assign({}, view, {
+                weaponUnlocked: Object.assign({}, view.weaponUnlocked, { [suit.id]: weaponOn ? 0 : 1 }),
+                weaponAt: Object.assign({}, view.weaponAt, { [suit.id]: ts })
+              }), weaponOn ? `收回 ${p}「${suit.name}」的武器` : `分配「${suit.name}」武器給 ${p}（免費）`,
+              weaponOn ? `↩️ 已收回 ${p}「${suit.name}」的武器` : `⚔️ 已把「${suit.name}」武器分配給 ${p}！`);
+            }
+          }, weaponOn ? '↩️ 收回武器' : '⚔️ 分配武器'));
+        }
         return el('div', { class: 'admin-limit-row', style: 'align-items:center' },
           el('div', {
             class: 'admin-suit-thumb',
-            html: api.renderSuitPreview(suit)
+            html: api.renderSuitPreview(suit, { outfit: view })
           }),
           el('div', { class: 'admin-limit-info' },
             el('div', { class: 'admin-player-name' }, suit.name),
             el('div', { class: 'admin-sub' },
-              `${isDefault ? '預設免費' : `商店價 ${suit.price} 金幣`}・${has ? '✅ 已擁有' : '🔒 未擁有'}${equipped ? '・👕 裝備中' : ''}${has && !isDefault ? `・${api.starText(api.suitStarsOf(view, suit.id))}` : ''}`)
+              `${isDefault ? '預設免費' : suit.limited ? `🧧 新年限定 ${suit.price} 金幣・假期金幣 ×3・2/11 消失` : `商店價 ${suit.price} 金幣・武器 ${api.weaponPriceForSuit(suit)} 金幣`}・${has ? '✅ 已擁有' : '🔒 未擁有'}${equipped ? '・👕 裝備中' : ''}${has && !isDefault && !suit.limited ? `・${api.starText(api.suitStarsOf(view, suit.id))}・${api.weaponUnlockedOf(view, suit.id) ? '⚔️ 武器已解鎖' : '⚔️ 武器未解鎖'}` : ''}`)
           ),
           el('div', { class: 'admin-limit-ctrl' }, btns)
         );
       });
       return el('div', { class: 'admin-card' },
         $tabs,
-        el('h3', { class: 'admin-h3', style: 'margin-top:14px' }, `👕 分配造型給 ${p}（${view.ownedSuits.length + 1} / 10 套）`),
+        el('h3', { class: 'admin-h3', style: 'margin-top:14px' }, `👕 分配造型給 ${p}（${view.ownedSuits.length + 1} / ${api.suitsFor(p).length} 套）`),
         el('div', { class: 'admin-sub', style: 'margin-bottom:12px' },
-          '分配不扣金幣；收回後孩子需重新購買或由管理員再分配。變更會同步雲端，其他裝置重新整理後生效。'),
+          '分配不扣金幣；武器需先擁有造型才能分配/購買（商店價為套裝價 2/3 取整），收回造型會一併重置星等與武器。變更會同步雲端，其他裝置重新整理後生效。'),
         el('div', { class: 'admin-limit-list' }, rows),
         el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
           el('button', {
@@ -1755,13 +1871,13 @@
               const stars = Object.assign({}, view.suitStars);
               const starsAt = Object.assign({}, view.suitStarsAt);
               const all = api.suitsFor(p).filter(s => s.price > 0).map(s => s.id);
-              all.forEach(id => { if (!owned.has(id)) { granted[id] = ts; stars[id] = 1; starsAt[id] = ts; } });
+              all.forEach(id => { if (!owned.has(id)) { granted[id] = ts; if (!api.isLimitedSuit(id)) { stars[id] = 1; starsAt[id] = ts; } } });
               applyOutfit(Object.assign({}, view, {
                 ownedSuits: all, suitGrantedAt: granted, suitStars: stars, suitStarsAt: starsAt
               }),
-                `分配全部 10 套造型給 ${p}`, `👕 已把全部造型分配給 ${p}！`);
+                `分配全部造型給 ${p}`, `👕 已把全部造型分配給 ${p}！`);
             }
-          }, '➕ 全部 10 套分配'),
+          }, '➕ 全部造型分配'),
           el('button', {
             class: 'pill-btn',
             onclick: () => {
@@ -1769,11 +1885,13 @@
               const revoked = Object.assign({}, view.revokedSuits);
               const stars = Object.assign({}, view.suitStars);
               const starsAt = Object.assign({}, view.suitStarsAt);
-              view.ownedSuits.forEach(id => { revoked[id] = ts; stars[id] = 0; starsAt[id] = ts; });
+              const weapons = Object.assign({}, view.weaponUnlocked);
+              const weaponsAt = Object.assign({}, view.weaponAt);
+              view.ownedSuits.forEach(id => { revoked[id] = ts; stars[id] = 0; starsAt[id] = ts; weapons[id] = 0; weaponsAt[id] = ts; });
               applyOutfit(Object.assign({}, view, {
                 ownedSuits: [], equippedSuit: api.defaultSuitId(p), revokedSuits: revoked,
-                suitStars: stars, suitStarsAt: starsAt
-              }), `收回 ${p} 全部付費造型（星等重置）`, `↩️ 已收回 ${p} 全部付費造型`);
+                suitStars: stars, suitStarsAt: starsAt, weaponUnlocked: weapons, weaponAt: weaponsAt
+              }), `收回 ${p} 全部付費造型（星等與武器重置）`, `↩️ 已收回 ${p} 全部付費造型`);
             }
           }, '↩️ 全部收回')
         )
@@ -2925,6 +3043,7 @@
     getOutfit,
     buySuit,
     equipSuit,
+    buyWeapon,
     buyOutfitItem,
     equipOutfitItem,
     resetTestOutfit,

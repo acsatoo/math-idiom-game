@@ -8,6 +8,16 @@
    - v293 升星：付費套裝首次購買 1 星，重複購買同價 +1 星、最高 5 星；
      每多 1 星金幣加成機率 +5%（1 星即 v292 基礎機率）。suitStars 0 為
      管理員收回後的重置墓碑，靠 suitStarsAt 時間戳合併、不被舊快照復活。
+   - v295 武器解鎖：付費套裝預設顯示無武器版圖（js/suits-nw-*.js，key 為
+     suitId+'-nw'），花套裝價 2/3（取整數）解鎖武器後才顯示有武器版；
+     必須先擁有套裝才能解鎖武器。預設免費套裝不改（恆有武器版）。
+     weaponUnlocked 0 為管理員收回武器/收回套裝的墓碑，靠 weaponAt 合併。
+   - v296 攻擊力：答對扣怪血＝裝備套裝攻擊力（稀有度基礎＋武器 +0.5＋
+     每多 1 星 +0.1），怪血扣光提前獲勝結算（createBattle 處理）。
+   - v297 新年限定套裝（每人 1 套 500 金幣）：2027 農曆年假期
+     2/4–2/10（Asia/Taipei）裝備時獲勝結算金幣無條件 ×3；2/11 起套裝
+     消失（商店下架、已擁有移除、穿著中回預設）。限定套裝道具即本體：
+     不需解鎖武器、不能升星、重複購買只裝備不扣款。
    - 本檔不碰儲存/金幣；持久化由 Rewards 負責，normalizeOutfit 提供清洗規則共用。 */
 (function () {
   'use strict';
@@ -15,6 +25,7 @@
   const SUITS = [
     /* Ollie */
     { id: 'ollie-street', player: 'Ollie', name: '街頭潮流', price: 0,    rarity: 'default', desc: '招牌街頭造型，玩具水槍出發！' },
+    { id: 'ollie-cny',    player: 'Ollie', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅金唐裝抱金元寶，農曆年假期金幣 ×3！' },
     { id: 'ollie-ninja',  player: 'Ollie', name: '忍者夜行', price: 300,  rarity: 'common',  desc: '來無影去無蹤的帥氣忍者。' },
     { id: 'ollie-knight', player: 'Ollie', name: '騎士鎧甲', price: 500,  rarity: 'common', desc: '閃亮銀甲，怪獸看了都怕。' },
     { id: 'ollie-dino',   player: 'Ollie', name: '恐龍探險家', price: 800,  rarity: 'rare',   desc: '小恐龍陪你挖化石找恐龍蛋！' },
@@ -26,6 +37,7 @@
     { id: 'ollie-sun',    player: 'Ollie', name: '黃金太陽神', price: 4000, rarity: 'legend', desc: '傳說太陽神金冠，太陽權杖發光！' },
     /* 珊珊 */
     { id: 'shan-princess', player: '珊珊', name: '星空公主', price: 0,    rarity: 'default', desc: '招牌星空公主，魔法棒閃閃發亮。' },
+    { id: 'shan-cny',      player: '珊珊', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅金旗袍洋裝提燈籠，農曆年假期金幣 ×3！' },
     { id: 'shan-ice',      player: '珊珊', name: '冰雪公主', price: 300,  rarity: 'common',      desc: '冰藍長裙，雪花飛舞。' },
     { id: 'shan-mermaid',  player: '珊珊', name: '美人魚',   price: 500,  rarity: 'common',  desc: '海的女兒，魚尾閃亮。' },
     { id: 'shan-flower',   player: '珊珊', name: '花仙子',     price: 800,  rarity: 'rare',      desc: '花瓣裙子，花朵魔法棒！' },
@@ -37,6 +49,7 @@
     { id: 'shan-moon',     player: '珊珊', name: '月光公主',   price: 4000, rarity: 'legend',    desc: '傳說月光公主，彎月魔法棒閃亮！' },
     /* Vic */
     { id: 'vic-street', player: 'Vic', name: '街頭蛇板', price: 0,    rarity: 'default', desc: '招牌 hoodie＋黑橘蛇板。' },
+    { id: 'vic-cny',    player: 'Vic', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅黑唐裝拿紅包春聯，農曆年假期金幣 ×3！' },
     { id: 'vic-racer',  player: 'Vic', name: '賽車手',   price: 300,  rarity: 'common',  desc: '全速衝刺，冠軍就是我！' },
     { id: 'vic-ninja',  player: 'Vic', name: '忍者夜行', price: 500,  rarity: 'common',  desc: '暗夜忍者，神出鬼沒。' },
     { id: 'vic-basket',   player: 'Vic', name: '天空飛行員', price: 800,  rarity: 'rare',   desc: '皮夾克＋護目鏡，模型飛機起飛！' } /* v285 籃球明星換天空飛行員，id 沿用保留已購擁有與雲端相容 */,
@@ -50,6 +63,36 @@
   const BY_ID = {};
   SUITS.forEach(s => { BY_ID[s.id] = s; });
   const DEFAULT_SUIT = { Ollie: 'ollie-street', '珊珊': 'shan-princess', Vic: 'vic-street' };
+
+  /* v297 新年限定：2027 農曆年假期 2/4（小年夜）–2/10（補假）共 7 天，
+     初一 2/6；假期結束次日 2/11 起套裝消失。日期一律 Asia/Taipei 判定，
+     不受裝置時區影響。now 可注入（Date/毫秒）供測試。 */
+  const CNY_HOLIDAY_START = '2027-02-04';
+  const CNY_HOLIDAY_END = '2027-02-10';
+  const CNY_EXPIRE_DATE = '2027-02-11';
+  function taipeiDateStr(now) {
+    const d = now === undefined ? new Date() : new Date(now);
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(d);
+    } catch (e) {
+      const p = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+  }
+  function isLimitedSuit(suit) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    return !!(s && s.limited === 'cny');
+  }
+  function isCnyHoliday(now) {
+    const d = taipeiDateStr(now);
+    return d >= CNY_HOLIDAY_START && d <= CNY_HOLIDAY_END;
+  }
+  function isCnyExpired(now) { return taipeiDateStr(now) >= CNY_EXPIRE_DATE; }
+  function suitAvailable(suit, now) {
+    return !isLimitedSuit(suit) || !isCnyExpired(now);
+  }
 
   /* v292 套裝金幣加成：獲勝結算轉盤抽到金幣時，依裝備中套裝稀有度判定。
      普通 10% ×1.5、稀有 20% ×1.5、傳說 30% ×2；預設套裝無加成。
@@ -71,7 +114,7 @@
      未擁有/預設套裝 0 星。 */
   function suitStarsOf(outfit, suitId) {
     const s = BY_ID[suitId];
-    if (!s || s.price === 0 || !outfit) return 0;
+    if (!s || s.price === 0 || s.limited || !outfit) return 0; // v297 限定套裝不升星
     const owned = Array.isArray(outfit.ownedSuits) && outfit.ownedSuits.indexOf(suitId) >= 0;
     if (!owned) return 0;
     const raw = outfit.suitStars && typeof outfit.suitStars === 'object'
@@ -82,8 +125,53 @@
     const n = clampStars(stars);
     return '★'.repeat(n) + '☆'.repeat(MAX_STARS - n);
   }
-  function coinBonusForSuit(suit, stars) {
+  /* v295 武器解鎖價：套裝價 2/3 取整數（300→200、500→333、800→533、
+     1000→666、1500→1000、1800→1200、3000→2000、3500→2333、4000→2666） */
+  function weaponPriceForSuit(suit) {
     const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    if (!s || s.price === 0 || s.limited) return 0; // v297 限定套裝道具即本體
+    return Math.floor(s.price * 2 / 3);
+  }
+  /* 武器是否已解鎖：預設套裝恆 true；付費套裝必須已擁有且 weaponUnlocked=1 */
+  function weaponUnlockedOf(outfit, suitId) {
+    const s = BY_ID[suitId];
+    if (!s) return false;
+    if (s.price === 0 || s.limited) return true; // v297 限定套裝恆顯示道具版
+    if (!outfit) return false;
+    const owned = Array.isArray(outfit.ownedSuits) && outfit.ownedSuits.indexOf(suitId) >= 0;
+    if (!owned) return false;
+    return !!(outfit.weaponUnlocked && Number(outfit.weaponUnlocked[suitId]) === 1);
+  }
+  /* v296 攻擊力：預設 1／普通 1.25／稀有 1.5／傳說 2；武器解鎖 +0.5；
+     每多 1 星 +0.1（滿星 +0.4）。傳說滿星有武器最高 2.9，LV5 怪血 20
+     約 7 題打倒、LV1 血 8 約 3 題；預設套裝維持 1（原節奏）。
+     新年限定固定 1.75（道具即武器、不升星）。 */
+  const ATTACK_BASE = { default: 1, common: 1.25, rare: 1.5, legend: 2 };
+  const WEAPON_ATTACK_BONUS = 0.5;
+  const STAR_ATTACK_BONUS = 0.1;
+  function attackForSuit(suit, stars, weaponOn) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    if (!s) return 1;
+    if (s.limited) return 1.75;
+    let atk = ATTACK_BASE[s.rarity] || 1;
+    if (s.price > 0 && weaponOn) atk += WEAPON_ATTACK_BONUS;
+    const st = s.price > 0 ? Math.max(1, clampStars(stars === undefined ? 1 : stars)) : 1;
+    atk += (st - 1) * STAR_ATTACK_BONUS;
+    return Math.round(atk * 100) / 100;
+  }
+  function formatAttack(v) {
+    const n = Math.round((Number(v) || 0) * 100) / 100;
+    return String(n).replace(/\.0+$/, '').replace(/(\.\d)0$/, '$1');
+  }
+  function coinBonusForSuit(suit, stars, now) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    /* v297 新年限定：假期內無條件 ×3（取代稀有度機率加成、不疊加）；
+       假期外無金幣加成（規則單純，過年才有感）。 */
+    if (s && s.limited) {
+      return isCnyHoliday(now)
+        ? { chance: 100, multiplier: 3, rarity: 'limited', stars: 0, cny: true }
+        : null;
+    }
     const rule = s ? COIN_BONUS[s.rarity] : null;
     if (!rule) return null;
     const st = Math.max(1, clampStars(stars === undefined ? 1 : stars));
@@ -93,10 +181,10 @@
     };
   }
   /* rollValue 0~1（預設 Math.random）；回傳是否觸發與放大後金額（四捨五入整數金幣） */
-  function rollCoinBonus(suit, baseAmount, rollValue, stars) {
+  function rollCoinBonus(suit, baseAmount, rollValue, stars, now) {
     const s = typeof suit === 'string' ? BY_ID[suit] : suit;
     const base = Math.max(0, Math.round(Number(baseAmount) || 0));
-    const rule = coinBonusForSuit(s, stars);
+    const rule = coinBonusForSuit(s, stars, now);
     const roll = (typeof rollValue === 'number' && isFinite(rollValue))
       ? Math.min(0.999999, Math.max(0, rollValue)) : Math.random();
     const triggered = !!(rule && roll * 100 < rule.chance);
@@ -109,8 +197,9 @@
       amount: Math.round(base * multiplier),
       suitId: s ? s.id : null,
       suitName: s ? s.name : '',
-      rarity: s ? s.rarity : 'default',
-      stars: rule ? rule.stars : 0
+      rarity: rule && rule.cny ? 'limited' : (s ? s.rarity : 'default'),
+      stars: rule ? rule.stars : 0,
+      cny: !!(rule && rule.cny)
     };
   }
 
@@ -145,9 +234,10 @@
     if (p === 'Vic' || p === 'vic' || p === 'g3') return 'Vic';
     return 'Ollie';
   }
-  function suitsFor(player) {
+  function suitsFor(player, now) {
     const name = normPlayer(player);
-    return SUITS.filter(s => s.player === name);
+    // v297 新年套裝過期後商店/後台自動下架
+    return SUITS.filter(s => s.player === name && suitAvailable(s, now));
   }
   function suitById(id) { return BY_ID[id] || null; }
   function defaultSuitId(player) { return DEFAULT_SUIT[normPlayer(player)]; }
@@ -162,6 +252,7 @@
     for (const id of rawOwned) {
       const s = BY_ID[id];
       if (!s || s.player !== name || s.price === 0 || seen.has(id)) continue;
+      if (!suitAvailable(s)) continue; // v297 新年套裝過期消失（穿著中由下方回預設）
       seen.add(id); ownedSuits.push(id);
     }
     // 管理員分配/收回（v290）：revokedSuits/suitGrantedAt 為 id→時間戳，較新者勝，
@@ -192,10 +283,23 @@
     if (raw && raw.suitStars && typeof raw.suitStars === 'object' && !Array.isArray(raw.suitStars)) {
       Object.keys(raw.suitStars).forEach(id => {
         const s = BY_ID[id];
-        if (!s || s.player !== name || s.price === 0) return;
+        if (!s || s.player !== name || s.price === 0 || s.limited) return;
         let n = clampStars(raw.suitStars[id]);
         if (n === 0 && seen.has(id) && (suitGrantedAt[id] || 0) > (suitStarsAt[id] || 0)) n = 1;
         suitStars[id] = n;
+      });
+    }
+    // v295 武器解鎖：只留該玩家付費套裝、值夾 0/1（0=收回墓碑）；
+    // 套裝被收回（revoked 較新）時武器一併視為未解鎖，靠 weaponAt 時間戳合併不復活。
+    const weaponAt = cleanTsMap(raw && raw.weaponAt);
+    const weaponUnlocked = {};
+    if (raw && raw.weaponUnlocked && typeof raw.weaponUnlocked === 'object' && !Array.isArray(raw.weaponUnlocked)) {
+      Object.keys(raw.weaponUnlocked).forEach(id => {
+        const s = BY_ID[id];
+        if (!s || s.player !== name || s.price === 0 || s.limited) return;
+        let n = Number(raw.weaponUnlocked[id]) === 1 ? 1 : 0;
+        if (n === 1 && !seen.has(id)) n = 0; // 未擁有套裝不能有武器
+        weaponUnlocked[id] = n;
       });
     }
     let equippedSuit = raw && typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null;
@@ -207,7 +311,7 @@
       v: 2,
       ownedSuits,
       equippedSuit,
-      revokedSuits, suitGrantedAt, suitStars, suitStarsAt,
+      revokedSuits, suitGrantedAt, suitStars, suitStarsAt, weaponUnlocked, weaponAt,
       legacyRefunded: !!(raw && raw.legacyRefunded),
       legacyRefundCoins: Math.max(0, Math.floor(Number(raw && raw.legacyRefundCoins) || 0))
     };
@@ -233,18 +337,24 @@
 
   /* 套裝圖 data URI：首次用到才組裝並快取（lazy 解析），資料來自 js/suits-data.js */
   const imgCache = {};
-  function suitImgSrc(suit) {
+  /* weapon=true（或預設套裝）→ 有武器版；付費套裝未解鎖武器 → 無武器版
+     （key suitId+'-nw'，js/suits-nw-*.js）；無武器版缺圖時退回有武器版保底不破圖 */
+  function suitImgSrc(suit, weapon) {
     if (!suit) return '';
-    if (!imgCache[suit.id]) {
-      const b64 = (window.SUIT_IMAGE_DATA || {})[suit.id] || '';
-      imgCache[suit.id] = b64 ? 'data:image/webp;base64,' + b64 : '';
+    const wantWeapon = suit.price === 0 || suit.limited || weapon === true;
+    const key = wantWeapon ? suit.id : suit.id + '-nw';
+    if (!imgCache[key]) {
+      const data = window.SUIT_IMAGE_DATA || {};
+      const b64 = data[key] || (wantWeapon ? '' : (data[suit.id] || ''));
+      imgCache[key] = b64 ? 'data:image/webp;base64,' + b64 : '';
     }
-    return imgCache[suit.id];
+    return imgCache[key];
   }
 
   /* 3D 套裝圖 HTML：透明去背圖直接呈現（.suit-img，v203 起無羽化/screen）。
      opts.lazy=true → loading=lazy（商店非預設套裝）；預設/裝備中 eager。
-     opts.suitId 可指定試穿套裝；否則依 outfit.equippedSuit。 */
+     opts.suitId 可指定試穿套裝；否則依 outfit.equippedSuit。
+     武器版依 outfit 武器解鎖狀態（opts.weapon 可覆寫 true/false）。 */
   function renderAvatar(player, outfit, uid, opts) {
     const name = normPlayer(player);
     let suit = null;
@@ -252,19 +362,26 @@
     if (!suit && outfit && outfit.equippedSuit) suit = BY_ID[outfit.equippedSuit];
     if (!suit || suit.player !== name) suit = BY_ID[DEFAULT_SUIT[name]];
     const lazy = opts && opts.lazy;
-    return `<span class="suit-figure" aria-hidden="true"><img class="suit-img" src="${suitImgSrc(suit)}" alt="" draggable="false" ${lazy ? 'loading="lazy" decoding="async"' : 'loading="eager"'}></span>`;
+    const weapon = opts && opts.weapon !== undefined ? !!opts.weapon : weaponUnlockedOf(outfit, suit.id);
+    return `<span class="suit-figure" aria-hidden="true"><img class="suit-img" src="${suitImgSrc(suit, weapon)}" alt="" draggable="false" ${lazy ? 'loading="lazy" decoding="async"' : 'loading="eager"'}></span>`;
   }
   function renderSuitPreview(suit, opts) {
     const s = typeof suit === 'string' ? BY_ID[suit] : suit;
     if (!s) return '';
     const lazy = !opts || opts.lazy !== false;
-    return `<img class="suit-img suit-preview-img" src="${suitImgSrc(s)}" alt="" draggable="false" ${lazy ? 'loading="lazy" decoding="async"' : 'loading="eager"'}>`;
+    const weapon = opts && opts.weapon !== undefined ? !!opts.weapon
+      : (opts && opts.outfit ? weaponUnlockedOf(opts.outfit, s.id) : s.price === 0);
+    return `<img class="suit-img suit-preview-img" src="${suitImgSrc(s, weapon)}" alt="" draggable="false" ${lazy ? 'loading="lazy" decoding="async"' : 'loading="eager"'}>`;
   }
 
   window.Outfit = {
     SUITS, LEGACY_PRICES, COIN_BONUS, MAX_STARS, STAR_CHANCE_BONUS,
+    ATTACK_BASE, WEAPON_ATTACK_BONUS, STAR_ATTACK_BONUS,
+    CNY_HOLIDAY_START, CNY_HOLIDAY_END, CNY_EXPIRE_DATE,
     suitsFor, suitById, defaultSuitId,
     clampStars, suitStarsOf, starText, coinBonusForSuit, rollCoinBonus,
+    weaponPriceForSuit, weaponUnlockedOf, attackForSuit, formatAttack,
+    taipeiDateStr, isLimitedSuit, isCnyHoliday, isCnyExpired, suitAvailable,
     normalizeOutfit, legacyRefundFor, renderAvatar, renderSuitPreview, normPlayer
   };
 })();

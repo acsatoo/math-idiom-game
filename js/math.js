@@ -299,11 +299,13 @@
         setTimeout(() => {
           x.btn.classList.add('done'); y.btn.classList.add('done');
           battle.hitBoss();
+          if (battle.isBossDead() && matched < PAIRS) waitId = setTimeout(finish, 700);
         }, 350);
         matched++;
         battle.setStep(matched, PAIRS);
         $pairs.textContent = `✅ ${matched} / ${PAIRS} 對`;
-        if (matched === PAIRS) waitId = setTimeout(finish, 1000);
+        // v296 攻擊力扣光怪血提前獲勝（不必配完全部對子）
+        if (matched === PAIRS || battle.isBossDead()) waitId = setTimeout(finish, 1000);
       } else {
         busy = true;
         battle.hitHero();
