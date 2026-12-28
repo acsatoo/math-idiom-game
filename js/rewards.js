@@ -2101,12 +2101,12 @@
       );
 
       const $claimedIn = el('input', {
-        class: 'admin-num', type: 'number', min: 0, max: 10,
+        class: 'admin-num', type: 'number', min: 0, max: 20,
         value: Number(st.shopBought._dexClaimed) || 0
       });
 
       const $filters = el('div', { class: 'dex-filters', style: 'margin-top:10px' },
-        [{ t: 0, label: '全部 (100)' }, { t: 1, label: '⭐' }, { t: 2, label: '⭐⭐' },
+        [{ t: 0, label: `全部 (${allMonsters.length})` }, { t: 1, label: '⭐' }, { t: 2, label: '⭐⭐' },
          { t: 3, label: '⭐⭐⭐' }, { t: 4, label: '⭐⭐⭐⭐' }, { t: 5, label: '⭐⭐⭐⭐⭐' }]
           .map(f => el('button', {
             class: 'pill-btn ' + (dexTierFilter === f.t ? 'on' : ''),
@@ -2154,7 +2154,7 @@
               allMonsters.forEach(m => { if (!(Number(dex[m.id]) > 0)) dex[m.id] = 1; });
               render();
             }
-          }, '✅ 全部解鎖 (100)'),
+          }, `✅ 全部解鎖 (${allMonsters.length})`),
           el('button', {
             class: 'pill-btn',
             onclick: () => {
@@ -2169,9 +2169,9 @@
             onclick: async () => {
               st.shopBought._dexClaimed = Math.max(0, Math.floor(Number($claimedIn.value) || 0));
               const cnt = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
-              await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/100 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true, admin: true });
+              await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/${allMonsters.length} 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true, admin: true });
               App.sfx('win');
-              notify(`✅ 已儲存 ${p} 的怪獸圖鑑（${cnt} / 100 隻）並同步至 Google Sheet！`);
+              notify(`✅ 已儲存 ${p} 的怪獸圖鑑（${cnt} / ${allMonsters.length} 隻）並同步至 Google Sheet！`);
             }
           }, `💾 儲存 ${p} 的圖鑑設定`)
         ),
@@ -2260,7 +2260,7 @@
     const sb = (st && st.shopBought) || {};
     const dex = (sb._dex && typeof sb._dex === 'object') ? sb._dex : {};
     const claimed = Math.max(0, Number(sb._dexClaimed) || 0);
-    const total = (window.MONSTERS || []).length || 100;
+    const total = (window.MONSTERS || []).length || 200;
     const unlockedIds = Object.keys(dex).filter(id => (Number(dex[id]) || 0) > 0);
     const unlockedCount = unlockedIds.length;
     const earnedSpins = Math.floor(unlockedCount / 10);
@@ -2284,7 +2284,7 @@
     const m = (window.MONSTERS || []).find(x => x.id === monsterId);
     const label = m ? `#${String(m.no).padStart(3, '0')} ${m.zh}` : monsterId;
     pushToSheet(player, st, isNew ? '圖鑑解鎖' : '擊敗怪獸',
-      `${isNew ? '首次收服' : '再次擊敗'} ${label}（圖鑑 ${afterUnlocked}/100）${milestoneReached ? ' ★獲得免費轉盤 1 次！' : ''}`);
+      `${isNew ? '首次收服' : '再次擊敗'} ${label}（圖鑑 ${afterUnlocked}/${(window.MONSTERS || []).length || 200}）${milestoneReached ? ' ★獲得免費轉盤 1 次！' : ''}`);
     return { isNew, milestoneReached, status: getDexStatus(player), monster: m };
   }
 
@@ -2466,7 +2466,7 @@
           }, `🎰 領取免費轉盤（可抽 ${ds.pendingSpins} 次！）`)
         : el('div', { class: 'dex-next-hint' },
             ds.unlockedCount >= ds.total
-              ? '🎊 恭喜！100 隻怪獸全部收服完成！'
+              ? `🎊 恭喜！${ds.total} 隻怪獸全部收服完成！`
               : `🔒 再解鎖 ${ds.toNext} 隻怪獸，即可獲得 1 次免費轉盤抽獎！`);
 
       $root.appendChild(el('div', { class: 'dex-summary' },
@@ -2483,7 +2483,7 @@
 
       // 等級篩選列
       const $filters = el('div', { class: 'dex-filters' },
-        [{ t: 0, label: '全部 (100)' }, { t: 1, label: '⭐ LV.1' }, { t: 2, label: '⭐⭐ LV.2' },
+        [{ t: 0, label: `全部 (${allMonsters.length})` }, { t: 1, label: '⭐ LV.1' }, { t: 2, label: '⭐⭐ LV.2' },
          { t: 3, label: '⭐⭐⭐ LV.3' }, { t: 4, label: '⭐⭐⭐⭐ LV.4' }, { t: 5, label: '⭐⭐⭐⭐⭐ LV.5' }]
           .map(f => el('button', {
             class: 'pill-btn ' + (filterTier === f.t ? 'on' : ''),
@@ -2492,7 +2492,7 @@
       );
       $root.appendChild($filters);
 
-      // 100 張編號怪獸卡片網格
+      // 200 張編號怪獸卡片網格（101–200 號 weight:0 未公開，顯示鎖定）
       const curPartnerId = getPartnerId(player);
       const shown = filterTier === 0 ? allMonsters : allMonsters.filter(m => m.tier === filterTier);
       const $grid = el('div', { class: 'dex-grid' },
@@ -2504,7 +2504,7 @@
             return el('div', { class: 'dex-card locked' },
               el('div', { class: 'dex-card-no' }, numStr),
               el('div', { class: 'dex-card-q' }, '？？？'),
-              el('div', { class: 'dex-card-sub' }, '尚未擊敗')
+              el('div', { class: 'dex-card-sub' }, m.weight === 0 ? '尚未公開' : '尚未擊敗')
             );
           }
           const t = tiers[m.tier] || { color: '#00b06f', stars: '⭐' };
