@@ -6574,3 +6574,18 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){
   .scale-mystery3d,.scale-weight.placed-win{animation:none!important}
   .scale-beam,.scale-hang{transition:none!important}}
+
+/* v305 天秤簡化：只有橫樑傾斜，吊索垂直、砝碼直立、檯面水平 */
+.scale-simple{background:linear-gradient(180deg,#16235c,#0d173f)!important}
+.scale-arena-simple{position:relative;height:clamp(250px,58cqw,300px);padding-top:0}
+.scale-pillar{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:18px;height:190px;border-radius:9px;background:linear-gradient(90deg,#8a5a12,#f6d488 45%,#8a5a12);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.scale-foot{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:170px;height:22px;border-radius:12px;background:linear-gradient(180deg,#f6d488,#b57f1e);box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.scale-beam-simple{position:absolute;left:50%;top:52px;width:min(92%,470px);height:12px;margin-left:calc(min(92%,470px)/-2);border-radius:7px;background:linear-gradient(180deg,#ffe9b0,#c98f1f);box-shadow:0 4px 8px rgba(0,0,0,.4);transform-origin:50% 50%;transition:transform .5s ease;z-index:2}
+.scale-pivot-simple{position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff3cf,#c98f1f 70%);border:2px solid #8a5a12}
+.scale-end{position:absolute;top:50%;width:0;height:0}
+.scale-end.left{left:3%}.scale-end.right{left:97%}
+.scale-hang-simple{position:absolute;left:0;top:0;width:150px;margin-left:-75px;transform-origin:50% 0;text-align:center;transition:transform .5s ease}
+.scale-strings{width:96px;height:58px;margin:0 auto;background:linear-gradient(63deg,transparent 49.2%,#e8c97a 49.2%,#e8c97a 50.8%,transparent 50.8%),linear-gradient(-63deg,transparent 49.2%,#e8c97a 49.2%,#e8c97a 50.8%,transparent 50.8%)}
+.scale-hang-simple .scale-weight{background:none!important;border:none!important;box-shadow:none!important;padding:0;min-width:0;min-height:0}
+.scale-tray{width:138px;height:16px;margin:-4px auto 0;border-radius:0 0 70px 70px/0 0 16px 16px;background:linear-gradient(180deg,#ffe9b0,#b57f1e);box-shadow:0 6px 10px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.scale-beam-simple,.scale-hang-simple{transition:none!important}}
