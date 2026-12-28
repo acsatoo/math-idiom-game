@@ -3411,22 +3411,18 @@
       SCALE_3D_KEYS.every(k => window.SVG3D_DATA[k]));
     // svg3dImg 只吃 class，尺寸靠注入 inline style
     const sImg = (key, style) => window.svg3dImg(key, 'scale-3d-img').replace('<img ', `<img style="${style}" `);
-    // 砝碼圖＋數值疊加在空白面上（position:relative 容器）
+    // v304 砝碼：同造型鈴形砝碼，數值刻在正面奶油牌面（分數用斜線式才塞得進牌面）
     const weight3dHtml = (w, key, h) => {
-      const gold = key === 'scale-weight-gold';
-      const fs = w.kind === 'frac' ? 15 : (w.kind === 'unit' ? 13 : 17);
-      return `<span style="position:relative;display:inline-block;height:${h}px;line-height:0">`
-        + sImg(key, `height:${h}px;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,0.4))`)
-        + `<span style="position:absolute;left:50%;top:${gold ? 67 : 65}%;transform:translate(-50%,-50%);`
-        + `width:88px;text-align:center;line-height:1.15;font-size:${fs}px;font-weight:900;`
-        + `color:${gold ? '#4a2c00' : '#1b2230'};text-shadow:0 1px 0 rgba(255,255,255,0.6)">${fmtWeightHtml(w)}</span></span>`;
+      const fs = w.kind === 'unit' ? (w.label.length > 7 ? 12.5 : 14.5) : 18;
+      return `<span class="scale-weight3d" style="height:${h}">`
+        + sImg(key, 'height:100%;width:auto;display:block;margin:0 auto')
+        + `<span class="scale-weight-label" style="font-size:${fs}px">${w.label}</span></span>`;
     };
-    // 神秘寶箱＋？
-    const mystery3dHtml = () =>
-      `<span style="position:relative;display:inline-block;width:86px;line-height:0">`
-      + sImg('scale-mystery', 'width:86px;height:auto;display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,0.4))')
-      + `<span style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);`
-      + `font-size:30px;font-weight:900;color:#ffe066;text-shadow:0 2px 0 #1b2230,0 0 8px rgba(0,0,0,0.55)">？</span></span>`;
+    // 神秘砝碼：同造型覆紫絨布，？繡在布面
+    const mystery3dHtml = (h) =>
+      `<span class="scale-weight3d scale-mystery3d" style="height:${h}">`
+      + sImg('scale-mystery', 'height:100%;width:auto;display:block;margin:0 auto')
+      + `<span class="scale-mystery-q">？</span></span>`;
 
     const battle = App.createBattle();
     const monster = battle.monster();
@@ -3668,8 +3664,8 @@
       const panStyle = use3d
         ? 'background:none;border:none;box-shadow:none;padding:0;min-width:0;min-height:0;overflow:visible'
         : null;
-      const knownHtml = use3d ? weight3dHtml(r.known, 'scale-weight-gold', 64) : fmtWeightHtml(r.known);
-      const mysteryHtml = use3d ? mystery3dHtml() : '？';
+      const knownHtml = use3d ? weight3dHtml(r.known, 'scale-weight-gold', 'clamp(68px,18.5cqw,96px)') : fmtWeightHtml(r.known);
+      const mysteryHtml = use3d ? mystery3dHtml('clamp(68px,18.5cqw,96px)') : '？';
       const $leftPanContent = el('div', {
         class: r.knownSide === 'left' ? 'scale-weight known' : 'scale-weight mystery',
         style: panStyle,
@@ -3684,27 +3680,28 @@
       const $unknownWeight = r.knownSide === 'left' ? $rightPanContent : $leftPanContent;
 
       const hideIf3d = use3d ? 'display:none' : null;
-      // 吊盤在圖中位於錨點下方約 62px，傾斜時水平位移 sin(tilt)*62，吊掛內容反向補償對齊盤心
+      // v304：吊掛點＝橫樑兩端鏈條頂，砝碼反向旋轉保持直立、底部落在盤面
+      // 盤面在橫樑圖內傾斜位移 sin(tilt)*盤深，砝碼水平補償對齊盤心
       const hangStyle = `transform:rotate(${-r.tiltDeg}deg)` + (use3d
-        ? `;margin-left:${-46 - Math.round(Math.sin(r.tiltDeg * Math.PI / 180) * 62)}px` : '');
+        ? `;width:120px;margin-left:${-60 - Math.round(Math.sin(r.tiltDeg * Math.PI / 180) * 165)}px;padding-top:clamp(50px,14.2cqw,74px)` : '');
       const $beam = el('div', {
         class: 'scale-beam',
         style: `transform:rotate(${r.tiltDeg}deg)` + (use3d
-          ? ';width:min(88%,340px);height:auto;background:none;border:none;box-shadow:none'
+          ? ';width:min(94%,478px);height:auto;background:none;border:none;box-shadow:none;transform-origin:50% 15.6%'
           : '')
       },
         use3d ? el('div', {
           style: 'line-height:0;pointer-events:none',
           html: sImg('scale-beam', 'display:block;width:100%;height:auto')
         }) : null,
-        el('div', { class: 'scale-arm left', style: use3d ? 'left:17%' : null },
+        el('div', { class: 'scale-arm left', style: use3d ? 'left:18.3%;top:15.6%' : null },
           el('div', { class: 'scale-hang', style: hangStyle },
             el('div', { class: 'scale-rope', style: hideIf3d }),
             $leftPanContent,
             el('div', { class: 'scale-pan', style: hideIf3d })
           )
         ),
-        el('div', { class: 'scale-arm right', style: use3d ? 'right:17.8%' : null },
+        el('div', { class: 'scale-arm right', style: use3d ? 'left:81.7%;right:auto;top:15.6%' : null },
           el('div', { class: 'scale-hang', style: hangStyle },
             el('div', { class: 'scale-rope', style: hideIf3d }),
             $rightPanContent,
@@ -3729,22 +3726,22 @@
       },
         use3d ? el('div', {
           style: 'position:absolute;inset:0;z-index:0;pointer-events:none;line-height:0',
-          html: sImg('scale-bg', 'width:100%;height:100%;object-fit:cover;display:block;opacity:0.5')
-            + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,48,0.30),rgba(10,16,48,0.52))"></div>'
+          html: sImg('scale-bg', 'width:100%;height:100%;object-fit:cover;object-position:center 72%;display:block')
+            + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,38,0.42),rgba(8,12,38,0.08) 42%,rgba(8,12,38,0.28))"></div>'
         }) : null,
         el('div', {
           class: 'scale-theme-tag', style: aboveBg,
-          html: (use3d ? sImg(tm.icon, 'height:26px;width:auto;vertical-align:-7px;margin-right:6px') : '') + tm.tag
+          html: (use3d ? sImg(tm.icon, 'height:30px;width:auto;max-width:64px;object-fit:contain;vertical-align:-9px;margin-right:6px') : '') + tm.tag
         }),
         el('div', { class: 'scale-hint-badge', style: aboveBg }, r.hintTxt),
         el('div', {
           class: 'scale-arena',
-          style: use3d ? 'position:relative;z-index:1;height:240px;padding-top:10px' : null
+          style: use3d ? 'position:relative;z-index:1;height:clamp(238px,55cqw,286px);padding-top:12px' : null
         },
           $beam,
           use3d ? el('div', {
-            style: 'position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:1;pointer-events:none;line-height:0',
-            html: sImg('scale-base', 'height:168px;width:auto;display:block')
+            style: 'position:absolute;left:50%;top:clamp(34px,8.2cqw,43px);transform:translateX(-50%);z-index:1;pointer-events:none;line-height:0',
+            html: sImg('scale-base', 'height:clamp(168px,41cqw,214px);width:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,0.45))')
           }) : el('div', { class: 'scale-base' })
         )
       );
@@ -3754,7 +3751,7 @@
         const btn = el('button', {
           class: 'scale-opt-btn',
           style: use3d ? 'padding:6px 4px' : null,
-          html: use3d ? weight3dHtml(opt, 'scale-weight-iron', 58) : fmtWeightHtml(opt)
+          html: use3d ? weight3dHtml(opt, 'scale-weight-iron', 'clamp(72px,15cqw,88px)') : fmtWeightHtml(opt)
         });
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
@@ -3764,7 +3761,7 @@
             btn.classList.add('right');
             $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
             $unknownWeight.className = 'scale-weight placed-win';
-            $unknownWeight.innerHTML = use3d ? weight3dHtml(opt, 'scale-weight-iron', 64) : fmtWeightHtml(opt);
+            $unknownWeight.innerHTML = use3d ? weight3dHtml(opt, 'scale-weight-iron', 'clamp(68px,18.5cqw,96px)') : fmtWeightHtml(opt);
             battle.hitBoss();
             App.confetti(26);
             updateHud();
