@@ -338,10 +338,17 @@
     const revokedSuits = mergeTsMap(tgt.revokedSuits, src.revokedSuits);
     const suitGrantedAt = mergeTsMap(tgt.suitGrantedAt, src.suitGrantedAt);
     const refunded = !!(tgt.legacyRefunded || src.legacyRefunded);
+    // v291：updatedAt 相同時 src（本機最新）裝備優先。舊後端未重部署時會丟棄
+    // 新套裝、把 equippedSuit 清洗回預設，但 updatedAt 照樣保留購買時間；
+    // 若平手讓雲端（tgt）勝，選單先渲染新造型、同步後戰鬥卻讀回預設造型。
+    const srcEqOwned = src.equippedSuit &&
+      (ownedSuits.indexOf(src.equippedSuit) >= 0 ||
+        (outfitApi() && outfitApi().defaultSuitId(canonicalPlayer(player)) === src.equippedSuit));
     const merged = {
       v: 2,
       ownedSuits, revokedSuits, suitGrantedAt,
-      equippedSuit: src.updatedAt > tgt.updatedAt ? src.equippedSuit : tgt.equippedSuit,
+      equippedSuit: (src.updatedAt >= tgt.updatedAt && srcEqOwned)
+        ? src.equippedSuit : tgt.equippedSuit,
       legacyRefunded: refunded,
       legacyRefundCoins: Math.max(tgt.legacyRefundCoins || 0, src.legacyRefundCoins || 0),
       updatedAt: Math.max(src.updatedAt, tgt.updatedAt)
@@ -608,6 +615,9 @@
       legacyRefunded: n.legacyRefunded, legacyRefundCoins: n.legacyRefundCoins
     };
   }
+  function notifyOutfitChanged() {
+    try { window.dispatchEvent(new Event('outfit-changed')); } catch (e) {}
+  }
   function getOutfit(player, opts) {
     const name = canonicalPlayer(player);
     if (!name || !outfitApi()) return emptyOutfit(player);
@@ -647,6 +657,7 @@
       t.ownedSuits = view.ownedSuits.concat(suit.id);
       t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
+      notifyOutfitChanged();
       return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
@@ -669,6 +680,7 @@
       updatedAt: nowTs
     };
     saveLocal(name, st);
+    notifyOutfitChanged();
     pushToSheet(name, st, '造型商店', `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
     return {
       ok: true, code: '', reason: '', coins: st.coins, price: suit.price, item: suit, suit,
@@ -693,6 +705,7 @@
       t.ownedSuits = view.ownedSuits;
       t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
+      notifyOutfitChanged();
       return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, item: suit, suit, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
@@ -711,6 +724,7 @@
       updatedAt: Math.max(Date.now(), prevTs + 1)
     };
     saveLocal(name, st);
+    notifyOutfitChanged();
     pushToSheet(name, st, '造型商店', `裝備套裝「${suit.name}」`);
     return {
       ok: true, code: '', reason: '', coins: st.coins, item: suit, suit,
@@ -1596,7 +1610,9 @@
         st.shopBought._outfit = Object.assign({}, next, {
           v: 2, updatedAt: Math.max(Date.now(), prevTs + 1)
         });
+        notifyOutfitChanged();
         await pushToSheet(p, st, '管理員分配造型', logDetail, { admin: true });
+        notifyOutfitChanged();
         App.sfx('win');
         notify(msg);
       };
