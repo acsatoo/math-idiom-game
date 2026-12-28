@@ -254,6 +254,71 @@
     } catch (e) {}
   }
 
+  /* ---------- 每日任務／拯救進度雲端同步（v308） ----------
+     每日進度同時存在 shopBought._daily，隨玩家存檔同步 Google Sheet；
+     mi_daily_v1:<player>:<日期> 保留為本機快取與舊版遷移來源。
+     合併規則：日期較新者勝；同一天清單取聯集、計數取較大、領獎取 OR，
+     因此 A 設備完成的遊戲到 B 設備會出現，舊快照也不會把今日進度洗掉。 */
+  const DAILY_ISLAND_IDS = ['math', 'idiom', 'en', 'brain', 'life'];
+  function cleanDailyList(raw) {
+    const out = [];
+    (Array.isArray(raw) ? raw : []).forEach(v => {
+      const key = String(v == null ? '' : v).trim();
+      if (/^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key) && out.indexOf(key) < 0 && out.length < 100) out.push(key);
+    });
+    return out;
+  }
+  function cleanDaily(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const date = String(raw.date || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const won = {};
+    DAILY_ISLAND_IDS.forEach(id => {
+      won[id] = cleanDailyList(raw.wonGamesByIsland && raw.wonGamesByIsland[id]);
+    });
+    const clamp = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
+    return {
+      date,
+      wonGamesByIsland: won,
+      playedGames: cleanDailyList(raw.playedGames),
+      perfectGames: cleanDailyList(raw.perfectGames),
+      totalWins: clamp(raw.totalWins, 1000),
+      totalCorrectEst: clamp(raw.totalCorrectEst, 10000),
+      rescue3Claimed: !!raw.rescue3Claimed,
+      questChestClaimed: !!raw.questChestClaimed,
+      updatedAt: Math.max(0, Math.floor(Number(raw.updatedAt) || 0))
+    };
+  }
+  function mergeDaily(aRaw, bRaw) {
+    const a = cleanDaily(aRaw);
+    const b = cleanDaily(bRaw);
+    if (!a) return b;
+    if (!b) return a;
+    if (a.date !== b.date) return a.date > b.date ? a : b;
+    const union = (x, y) => cleanDailyList([].concat(x || [], y || []));
+    const won = {};
+    DAILY_ISLAND_IDS.forEach(id => { won[id] = union(a.wonGamesByIsland[id], b.wonGamesByIsland[id]); });
+    return {
+      date: a.date,
+      wonGamesByIsland: won,
+      playedGames: union(a.playedGames, b.playedGames),
+      perfectGames: union(a.perfectGames, b.perfectGames),
+      totalWins: Math.max(a.totalWins, b.totalWins),
+      totalCorrectEst: Math.max(a.totalCorrectEst, b.totalCorrectEst),
+      rescue3Claimed: !!(a.rescue3Claimed || b.rescue3Claimed),
+      questChestClaimed: !!(a.questChestClaimed || b.questChestClaimed),
+      updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0)
+    };
+  }
+  function dailyHasProgress(d) {
+    const clean = cleanDaily(d);
+    if (!clean) return false;
+    return clean.playedGames.length > 0 || clean.perfectGames.length > 0 ||
+      clean.totalWins > 0 || clean.totalCorrectEst > 0 ||
+      clean.rescue3Claimed || clean.questChestClaimed ||
+      DAILY_ISLAND_IDS.some(id => clean.wonGamesByIsland[id].length > 0);
+  }
+
   /* ---------- 3D 套裝商店存檔（v202）：shopBought._outfit v2 ----------
      結構：{ v:2, ownedSuits:[suitId], equippedSuit:suitId,
              suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}（v293 升星）,
@@ -530,6 +595,13 @@
       });
     }
 
+    // 合併每日任務／拯救進度 _daily（v308：同日聯集/取大/OR，舊快照不洗掉今日已挑戰）
+    const mergedDaily = mergeDaily(targetState.shopBought._daily, srcSb._daily);
+    if (mergedDaily && JSON.stringify(mergedDaily) !== JSON.stringify(cleanDaily(targetState.shopBought._daily))) {
+      targetState.shopBought._daily = mergedDaily;
+      changed = true;
+    }
+
     // 合併造型 _outfit（owned 聯集、equipped 依 updatedAt；舊雲端快照不能洗掉已買造型）
     if (mergeOutfitMeta(targetState.shopBought, srcSb, player)) changed = true;
     return changed;
@@ -548,6 +620,12 @@
       if (data && data.ok && data.state) {
         const remote = normalizeState(data.state);
         const local = loadLocal(player);
+        // v308：舊版只存在 mi_daily_v1 的今日進度先遷移進玩家存檔，之後才會上雲端
+        const migratedDaily = loadDaily(player);
+        if (dailyHasProgress(migratedDaily)) {
+          if (!local.shopBought || typeof local.shopBought !== 'object') local.shopBought = {};
+          local.shopBought._daily = mergeDaily(local.shopBought._daily, migratedDaily);
+        }
         // 如果雲端從沒寫過資料但本機已有資料，先保留本機並推上去
         const remoteEmpty = !remote.updatedAt && remote.coins === 0 && remote.certs === 0 &&
           Object.keys(remote.cards).length === 0 && remote.vouchers.length === 0;
@@ -556,7 +634,8 @@
           Object.keys((local.shopBought && local.shopBought._dex) || {}).length > 0 ||
           (((local.shopBought && local.shopBought._outfit) || {}).ownedSuits || []).length > 0 ||
           (((local.shopBought && local.shopBought._outfit) || {}).legacyOwned || []).length > 0 ||
-          (((local.shopBought && local.shopBought._outfit) || {}).owned || []).length > 0;
+          (((local.shopBought && local.shopBought._outfit) || {}).owned || []).length > 0 ||
+          dailyHasProgress(local.shopBought && local.shopBought._daily);
         if (remoteEmpty && localHasData) {
           pushToSheet(player, local, '初始化同步', '從本機上傳現有資料');
           syncStatus = { state: 'ok', msg: '已同步至 Google Sheet' };
@@ -586,6 +665,14 @@
       // 寫入前先與目前本機最新圖鑑/休息紀錄合併，防止並發請求互相覆蓋
       const curLocal = loadLocal(player);
       mergeProtectedMeta(state, curLocal, player);
+    }
+    // v308：任何存檔推送都帶上目前每日進度，避免只推圖鑑/金幣時漏掉今日已挑戰
+    if (player !== '__CONFIG__' && !(window.App && App.state && App.state.testMode)) {
+      const daily = loadDaily(player);
+      if (dailyHasProgress(daily)) {
+        if (!state.shopBought || typeof state.shopBought !== 'object') state.shopBought = {};
+        state.shopBought._daily = mergeDaily(state.shopBought._daily, daily);
+      }
     }
     saveLocal(player, state);
     const url = getApiUrl();
@@ -1075,20 +1162,12 @@
 
     st.coins -= shopPrice;
     st.cards[ch] = (Number(st.cards[ch]) || 0) + 1;
-    // 只保留今日賣場購買紀錄，並保留 _playLog / _restUntil / _dex / _dexClaimed
-    const prevLog = st.shopBought._playLog;
-    const prevRest = st.shopBought._restUntil;
-    const prevDex = st.shopBought._dex;
-    const prevDexClaimed = st.shopBought._dexClaimed;
-    const prevOutfit = st.shopBought._outfit;
-    const prevPlayCounts = st.shopBought._playCounts;
-    st.shopBought = { [shop.date]: [...bought, slotIdx] };
-    if (prevLog) st.shopBought._playLog = prevLog;
-    if (prevRest) st.shopBought._restUntil = prevRest;
-    if (prevDex) st.shopBought._dex = prevDex;
-    if (prevDexClaimed) st.shopBought._dexClaimed = prevDexClaimed;
-    if (prevOutfit) st.shopBought._outfit = prevOutfit;
-    if (prevPlayCounts) st.shopBought._playCounts = prevPlayCounts;
+    // 只清掉舊日期賣場紀錄；所有 _ 開頭保護性 meta（含 _daily）全部保留
+    const prevMeta = {};
+    Object.keys(st.shopBought || {}).forEach(k => {
+      if (k.charAt(0) === '_') prevMeta[k] = st.shopBought[k];
+    });
+    st.shopBought = Object.assign({ [shop.date]: [...bought, slotIdx] }, prevMeta);
     pushToSheet(player, st, '賣場買字卡', `花費 ${shopPrice} 金幣購買字卡「${ch}」`);
     return { ok: true, ch, state: st };
   }
@@ -2589,7 +2668,8 @@
       totalWins: 0,
       totalCorrectEst: 0,
       rescue3Claimed: false,
-      questChestClaimed: false
+      questChestClaimed: false,
+      updatedAt: 0
     };
   }
 
@@ -2601,34 +2681,54 @@
       }
       return App.state.testDaily;
     }
+    let cached = null;
     try {
       const raw = localStorage.getItem(DAILY_PREFIX + player + ':' + date);
-      if (raw) {
-        const obj = JSON.parse(raw);
-        if (obj && obj.date === date) {
-          const base = emptyDaily(date);
-          base.wonGamesByIsland = Object.assign(base.wonGamesByIsland, obj.wonGamesByIsland || {});
-          base.playedGames = Array.isArray(obj.playedGames) ? obj.playedGames : [];
-          base.perfectGames = Array.isArray(obj.perfectGames) ? obj.perfectGames : [];
-          base.totalWins = Number(obj.totalWins) || 0;
-          base.totalCorrectEst = Number(obj.totalCorrectEst) || 0;
-          base.rescue3Claimed = !!obj.rescue3Claimed;
-          base.questChestClaimed = !!obj.questChestClaimed;
-          return base;
-        }
+      if (raw) cached = cleanDaily(JSON.parse(raw));
+      if (cached && cached.date !== date) cached = null;
+    } catch (e) {}
+    const st = loadLocal(player);
+    const stored = cleanDaily(st.shopBought && st.shopBought._daily);
+    // 同一天：本機快取與雲端存檔取聯集；存檔若是昨天，快取/空的今天勝出
+    let merged = mergeDaily(cached || emptyDaily(date), stored);
+    if (!merged || merged.date !== date) merged = emptyDaily(date);
+    merged = cleanDaily(merged) || emptyDaily(date);
+    // 遷移/補齊：把合併結果寫回快取與玩家存檔（不直接推送，避免讀取時連環同步；
+    // syncFromSheet/pushToSheet/saveDaily 會負責上傳）
+    try {
+      if (JSON.stringify(cached) !== JSON.stringify(merged)) {
+        localStorage.setItem(DAILY_PREFIX + player + ':' + date, JSON.stringify(merged));
       }
     } catch (e) {}
-    return emptyDaily(date);
+    if (JSON.stringify(stored) !== JSON.stringify(merged) && dailyHasProgress(merged)) {
+      if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+      st.shopBought._daily = merged;
+      saveLocal(player, st);
+    }
+    return merged;
   }
 
-  function saveDaily(player, data) {
+  function saveDaily(player, data, opts) {
+    const clean = cleanDaily(data) || emptyDaily(todayKey());
     if (window.App && App.state && App.state.testMode) {
-      App.state.testDaily = data;
-      return;
+      App.state.testDaily = clean;
+      return clean;
     }
+    clean.updatedAt = Date.now();
     try {
-      localStorage.setItem(DAILY_PREFIX + player + ':' + data.date, JSON.stringify(data));
+      localStorage.setItem(DAILY_PREFIX + player + ':' + clean.date, JSON.stringify(clean));
     } catch (e) {}
+    const st = loadLocal(player);
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    st.shopBought._daily = mergeDaily(st.shopBought._daily, clean);
+    saveLocal(player, st);
+    // 每日進度本身也要上雲端，換裝置才看得到今日已挑戰/拯救/領獎狀態。
+    // claimDailyChest 會緊接著 addCoins 推送同一份存檔，故可傳 push:false 避免重複。
+    if (!opts || opts.push !== false) {
+      pushToSheet(player, st, '每日進度同步',
+        `今日已挑戰 ${st.shopBought._daily.playedGames.length} 款、通關 ${st.shopBought._daily.totalWins} 場`);
+    }
+    return st.shopBought._daily;
   }
 
   function getIslandTarget(islandId, availableByIsland) {
@@ -3037,7 +3137,7 @@
     if (!qs.allDone || qs.claimed) return false;
     const d = loadDaily(player);
     d.questChestClaimed = true;
-    saveDaily(player, d);
+    saveDaily(player, d, { push: false }); // addCoins 緊接著推送同一份存檔（含 _daily）
     if (!(window.App && App.state && App.state.testMode)) {
       addCoins(player, DAILY_CHEST_COINS, '完成每日 3 個冒險任務寶箱');
     }
