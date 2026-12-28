@@ -97,6 +97,27 @@
       if (!s || s.player !== name || s.price === 0 || seen.has(id)) continue;
       seen.add(id); ownedSuits.push(id);
     }
+    // 管理員分配/收回（v290）：revokedSuits/suitGrantedAt 為 id→時間戳，較新者勝，
+    // 讓收回能跨裝置傳播、之後重新分配/購買也能蓋過舊收回紀錄。
+    const cleanTsMap = (m) => {
+      const out = {};
+      if (m && typeof m === 'object' && !Array.isArray(m)) {
+        Object.keys(m).forEach(id => {
+          const s = BY_ID[id];
+          const ts = Math.max(0, Math.floor(Number(m[id]) || 0));
+          if (s && s.player === name && s.price > 0 && ts > 0) out[id] = ts;
+        });
+      }
+      return out;
+    };
+    const revokedSuits = cleanTsMap(raw && raw.revokedSuits);
+    const suitGrantedAt = cleanTsMap(raw && raw.suitGrantedAt);
+    for (let i = ownedSuits.length - 1; i >= 0; i--) {
+      const id = ownedSuits[i];
+      if ((revokedSuits[id] || 0) > (suitGrantedAt[id] || 0)) {
+        ownedSuits.splice(i, 1); seen.delete(id);
+      }
+    }
     let equippedSuit = raw && typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null;
     const eq = equippedSuit ? BY_ID[equippedSuit] : null;
     if (!eq || eq.player !== name || (eq.price > 0 && !seen.has(equippedSuit))) {
@@ -106,6 +127,7 @@
       v: 2,
       ownedSuits,
       equippedSuit,
+      revokedSuits, suitGrantedAt,
       legacyRefunded: !!(raw && raw.legacyRefunded),
       legacyRefundCoins: Math.max(0, Math.floor(Number(raw && raw.legacyRefundCoins) || 0))
     };

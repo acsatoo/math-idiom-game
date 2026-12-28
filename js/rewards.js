@@ -61,6 +61,7 @@
       feverChance: 15, // 滿血過關觸發全 9 格字卡 BONUS 機率（%）
       prices: { shop: CONFIG.SHOP_PRICE, sell: CONFIG.SELL_PRICE, cert: CONFIG.CERT_PRICE },
       limits: { Ollie: CONFIG.HOURLY_LIMIT, '珊珊': CONFIG.HOURLY_LIMIT, Vic: CONFIG.HOURLY_LIMIT },
+      cooldown: { totalLimit: CONFIG.TOTAL_HOURLY_LIMIT, restMinutes: 60, windowMinutes: 60 },
       cardWeights: defaultCardWeights(),
       speech: {
         zhK: 0.80,
@@ -93,6 +94,11 @@
       const v = Number(c.limits[p]);
       c.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : CONFIG.HOURLY_LIMIT;
     });
+    c.cooldown = Object.assign({}, def.cooldown, (raw && raw.cooldown) || {});
+    const cdNum = (v, min, max, d) => { const n = Number(v); return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.floor(n))) : d; };
+    c.cooldown.totalLimit = cdNum(c.cooldown.totalLimit, 0, 99, def.cooldown.totalLimit);
+    c.cooldown.restMinutes = cdNum(c.cooldown.restMinutes, 0, 1440, def.cooldown.restMinutes);
+    c.cooldown.windowMinutes = cdNum(c.cooldown.windowMinutes, 5, 1440, def.cooldown.windowMinutes);
     c.cardWeights = Object.assign({}, def.cardWeights, (raw && raw.cardWeights) || {});
     let totalW = 0;
     ALL_CARDS.forEach(ch => {
@@ -144,6 +150,8 @@
       return defaultAdminConfig();
     }
   }
+
+  function getCooldown() { return getAdminConfig().cooldown; }
 
   function saveAdminConfig(cfg, logDetail) {
     const norm = normalizeAdminConfig(cfg);
@@ -280,10 +288,12 @@
       const ownedSuits = [];
       (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
         if (typeof id === 'string' && /^(ollie|shan|vic)-[a-z]+$/.test(id) &&
-            ownedSuits.indexOf(id) < 0 && ownedSuits.length < 6) ownedSuits.push(id);
+            ownedSuits.indexOf(id) < 0 && ownedSuits.length < 9) ownedSuits.push(id);
       });
       base = {
         v: 2, ownedSuits,
+        revokedSuits: (raw.revokedSuits && typeof raw.revokedSuits === 'object') ? raw.revokedSuits : {},
+        suitGrantedAt: (raw.suitGrantedAt && typeof raw.suitGrantedAt === 'object') ? raw.suitGrantedAt : {},
         equippedSuit: typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null,
         legacyRefunded: !!raw.legacyRefunded,
         legacyRefundCoins: Math.max(0, Math.floor(Number(raw.legacyRefundCoins) || 0))
@@ -320,10 +330,17 @@
     }
     const ownedSuits = tgt.ownedSuits.slice();
     src.ownedSuits.forEach(id => { if (ownedSuits.indexOf(id) < 0) ownedSuits.push(id); });
+    const mergeTsMap = (a, b) => {
+      const out = Object.assign({}, a || {});
+      Object.keys(b || {}).forEach(id => { out[id] = Math.max(Number(out[id]) || 0, Number(b[id]) || 0); });
+      return out;
+    };
+    const revokedSuits = mergeTsMap(tgt.revokedSuits, src.revokedSuits);
+    const suitGrantedAt = mergeTsMap(tgt.suitGrantedAt, src.suitGrantedAt);
     const refunded = !!(tgt.legacyRefunded || src.legacyRefunded);
     const merged = {
       v: 2,
-      ownedSuits,
+      ownedSuits, revokedSuits, suitGrantedAt,
       equippedSuit: src.updatedAt > tgt.updatedAt ? src.equippedSuit : tgt.equippedSuit,
       legacyRefunded: refunded,
       legacyRefundCoins: Math.max(tgt.legacyRefundCoins || 0, src.legacyRefundCoins || 0),
@@ -395,11 +412,25 @@
       changed = true;
     }
 
-    // 合併尚未到期的休息鎖定 _restUntil
+    // 合併休息鎖定 _restUntil；管理員 reset（_cooldownResetAt）之後的舊鎖定不復活
+    const resetAt = Math.max(Number(srcSb._cooldownResetAt) || 0,
+      Number(targetState.shopBought._cooldownResetAt) || 0);
+    if (resetAt > (Number(targetState.shopBought._cooldownResetAt) || 0)) {
+      targetState.shopBought._cooldownResetAt = resetAt;
+      changed = true;
+    }
     const sr = Number(srcSb._restUntil) || 0;
+    const srSet = Number(srcSb._restSetAt) || 0;
     const tr = Number(targetState.shopBought._restUntil) || 0;
-    if (sr > tr && sr > Date.now()) {
+    const trSet = Number(targetState.shopBought._restSetAt) || 0;
+    if (tr && trSet && trSet <= resetAt) {
+      delete targetState.shopBought._restUntil;
+      delete targetState.shopBought._restSetAt;
+      changed = true;
+    }
+    if (sr > tr && sr > Date.now() && !(resetAt && srSet <= resetAt)) {
       targetState.shopBought._restUntil = sr;
+      if (srSet) targetState.shopBought._restSetAt = srSet;
       changed = true;
     }
 
@@ -573,6 +604,7 @@
     const n = api.normalizeOutfit(name, raw);
     return {
       v: 2, ownedSuits: n.ownedSuits.slice(), equippedSuit: n.equippedSuit,
+      revokedSuits: Object.assign({}, n.revokedSuits), suitGrantedAt: Object.assign({}, n.suitGrantedAt),
       legacyRefunded: n.legacyRefunded, legacyRefundCoins: n.legacyRefundCoins
     };
   }
@@ -628,10 +660,13 @@
     st.coins -= suit.price;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     const ownedSuits = view.ownedSuits.concat(suit.id);
+    const nowTs = Math.max(Date.now(), prevTs + 1);
     st.shopBought._outfit = {
       v: 2, ownedSuits, equippedSuit: suit.id, // 買完自動裝備
+      revokedSuits: view.revokedSuits || {},
+      suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: nowTs }),
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
-      updatedAt: Math.max(Date.now(), prevTs + 1)
+      updatedAt: nowTs
     };
     saveLocal(name, st);
     pushToSheet(name, st, '造型商店', `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
@@ -671,6 +706,7 @@
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     st.shopBought._outfit = {
       v: 2, ownedSuits: view.ownedSuits, equippedSuit: suit.id,
+      revokedSuits: view.revokedSuits || {}, suitGrantedAt: view.suitGrantedAt || {},
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
       updatedAt: Math.max(Date.now(), prevTs + 1)
     };
@@ -900,9 +936,10 @@
   }
 
   /* ---------- 每小時遊玩次數限制（每遊戲每小時最多 5 次，隨 Google Sheet 同步） ---------- */
-  function pruneLog(arr, now) {
-    const cutoff = now - CONFIG.HOURLY_WINDOW_MS;
-    return (Array.isArray(arr) ? arr : []).filter(ts => typeof ts === 'number' && ts > cutoff);
+  function pruneLog(arr, now, windowMs, resetAt) {
+    const cutoff = now - (windowMs || getCooldown().windowMinutes * 60000);
+    return (Array.isArray(arr) ? arr : []).filter(ts =>
+      typeof ts === 'number' && ts > cutoff && ts > (resetAt || 0));
   }
 
   function getPlayStatus(player, gameKey) {
@@ -910,40 +947,48 @@
     const st = loadLocal(player);
     const cfg = getAdminConfig();
     const limit = (cfg.limits && typeof cfg.limits[player] === 'number') ? cfg.limits[player] : CONFIG.HOURLY_LIMIT;
+    const cd = cfg.cooldown;
+    const windowMs = cd.windowMinutes * 60000;
     const logMap = (st.shopBought && st.shopBought._playLog) || {};
-    const list = pruneLog(logMap[gameKey], now);
+    const resetAt = Number(st.shopBought && st.shopBought._cooldownResetAt) || 0;
+    const list = pruneLog(logMap[gameKey], now, windowMs, resetAt);
     const used = list.length;
     const remaining = Math.max(0, limit - used);
     let waitMin = 0;
     if (remaining === 0) {
-      if (limit === 0) waitMin = 60;
+      if (limit === 0) waitMin = cd.windowMinutes;
       else if (list.length > 0) {
         const oldest = Math.min(...list);
-        waitMin = Math.max(1, Math.ceil((oldest + CONFIG.HOURLY_WINDOW_MS - now) / 60000));
+        waitMin = Math.max(1, Math.ceil((oldest + windowMs - now) / 60000));
       }
     }
-    return { used, limit, remaining, waitMin };
+    return { used, limit, remaining, waitMin, windowMinutes: cd.windowMinutes };
   }
 
   function getTotalPlayStatus(player) {
     const now = Date.now();
     const st = loadLocal(player);
     const sb = (st && st.shopBought) || {};
+    const cd = getCooldown();
     const logMap = sb._playLog || {};
+    const resetAt = Number(sb._cooldownResetAt) || 0;
     let totalUsed = 0;
     Object.keys(logMap).forEach(k => {
-      totalUsed += pruneLog(logMap[k], now).length;
+      totalUsed += pruneLog(logMap[k], now, cd.windowMinutes * 60000, resetAt).length;
     });
     const restUntil = Number(sb._restUntil) || 0;
-    const locked = restUntil > now;
+    const restSetAt = Number(sb._restSetAt) || 0;
+    const locked = restUntil > now && !(resetAt && restSetAt <= resetAt);
     const waitMin = locked ? Math.max(1, Math.ceil((restUntil - now) / 60000)) : 0;
     return {
       locked,
       totalUsed,
-      totalLimit: CONFIG.TOTAL_HOURLY_LIMIT,
-      remaining: Math.max(0, CONFIG.TOTAL_HOURLY_LIMIT - totalUsed),
+      totalLimit: cd.totalLimit,
+      remaining: cd.totalLimit > 0 ? Math.max(0, cd.totalLimit - totalUsed) : 999,
       waitMin,
-      restUntil
+      restUntil: locked ? restUntil : 0,
+      windowMinutes: cd.windowMinutes,
+      restMinutes: cd.restMinutes
     };
   }
 
@@ -984,9 +1029,11 @@
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     if (!st.shopBought._playLog || typeof st.shopBought._playLog !== 'object') st.shopBought._playLog = {};
     // 清理所有過期紀錄，保持 JSON 精簡
+    const cd = getCooldown();
+    const resetAt = Number(st.shopBought._cooldownResetAt) || 0;
     let totalUsed = 0;
     for (const k of Object.keys(st.shopBought._playLog)) {
-      const cleaned = pruneLog(st.shopBought._playLog[k], now);
+      const cleaned = pruneLog(st.shopBought._playLog[k], now, cd.windowMinutes * 60000, resetAt);
       if (cleaned.length) {
         st.shopBought._playLog[k] = cleaned;
         totalUsed += cleaned.length;
@@ -1005,22 +1052,25 @@
     st.shopBought._playLog[gameKey] = list;
     totalUsed += 1;
 
-    // 1 小時內累計完成 10 次遊戲 → 該玩家全部遊戲暫停開放 1 小時
-    if (totalUsed >= CONFIG.TOTAL_HOURLY_LIMIT) {
-      st.shopBought._restUntil = now + CONFIG.REST_LOCK_MS;
-      pushToSheet(player, st, '休息鎖定', `1 小時內累計 ${totalUsed} 次遊戲，暫停開放 1 小時（最後：${gameName || gameKey}）`);
+    // 統計窗內累計達後台設定次數 → 全部遊戲冷卻休息（後台可調次數/分鐘，0=不觸發）
+    if (cd.totalLimit > 0 && cd.restMinutes > 0 && totalUsed >= cd.totalLimit) {
+      st.shopBought._restUntil = now + cd.restMinutes * 60000;
+      st.shopBought._restSetAt = now;
+      pushToSheet(player, st, '休息鎖定', `${cd.windowMinutes} 分鐘內累計 ${totalUsed} 次遊戲，冷卻休息 ${cd.restMinutes} 分鐘（最後：${gameName || gameKey}）`);
     } else {
-      pushToSheet(player, st, '完成一局', `${gameName || gameKey}（本小時該遊戲第 ${list.length} 次／總計 ${totalUsed} 次）`);
+      pushToSheet(player, st, '完成一局', `${gameName || gameKey}（統計窗內該遊戲第 ${list.length} 次／總計 ${totalUsed} 次）`);
     }
   }
 
   function resetPlayLimits(player) {
     const st = loadLocal(player);
-    if (st.shopBought && (st.shopBought._playLog || st.shopBought._restUntil)) {
-      delete st.shopBought._playLog;
-      delete st.shopBought._restUntil;
-      pushToSheet(player, st, '家長重置次數', `已重置 ${player} 本小時遊玩次數與休息鎖定`, { admin: isAdminSessionValid() });
-    }
+    if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+    delete st.shopBought._playLog;
+    delete st.shopBought._restUntil;
+    delete st.shopBought._restSetAt;
+    // reset 標記：其他裝置/雲端舊紀錄（reset 前的次數與休息鎖）不復活
+    st.shopBought._cooldownResetAt = Date.now();
+    pushToSheet(player, st, '家長重置冷卻', `已重置 ${player} 遊玩次數與冷卻休息`, { admin: isAdminSessionValid() });
     return st;
   }
 
@@ -1428,29 +1478,41 @@
 
     function renderLimitsTab() {
       const inputs = {};
+      const cd = cfg.cooldown || { totalLimit: 10, restMinutes: 60, windowMinutes: 60 };
+      const $totalIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 99, value: cd.totalLimit });
+      const $restIn = el('input', { class: 'admin-num', type: 'number', min: 0, max: 1440, value: cd.restMinutes });
+      const $windowIn = el('input', { class: 'admin-num', type: 'number', min: 5, max: 1440, value: cd.windowMinutes });
       const rows = PLAYERS.map(p => {
         const inp = el('input', {
           class: 'admin-num', type: 'number', min: 0, max: 99,
           value: cfg.limits[p] != null ? cfg.limits[p] : CONFIG.HOURLY_LIMIT
         });
         inputs[p] = inp;
-
         const now = Date.now();
-        const logMap = (states[p].shopBought && states[p].shopBought._playLog) || {};
+        const sb = states[p].shopBought || {};
+        const logMap = sb._playLog || {};
+        const resetAt = Number(sb._cooldownResetAt) || 0;
         const activeGames = Object.entries(logMap)
-          .map(([k, arr]) => [k, pruneLog(arr, now).length])
+          .map(([k, arr]) => [k, pruneLog(arr, now, cd.windowMinutes * 60000, resetAt).length])
           .filter(([, cnt]) => cnt > 0);
+        const totalUsed = activeGames.reduce((a, [, c]) => a + c, 0);
         const summary = activeGames.length
           ? activeGames.map(([k, cnt]) => `${k}: ${cnt}次`).join('、')
-          : '本小時尚未遊玩';
-
+          : '統計窗內尚未遊玩';
+        const restUntil = Number(sb._restUntil) || 0;
+        const restSetAt = Number(sb._restSetAt) || 0;
+        const locked = restUntil > now && !(resetAt && restSetAt <= resetAt);
+        const restText = locked
+          ? `😴 冷卻休息中，約 ${Math.max(1, Math.ceil((restUntil - now) / 60000))} 分鐘後開放`
+          : '✅ 目前沒有冷卻休息';
         return el('div', { class: 'admin-limit-row' },
           el('div', { class: 'admin-limit-info' },
             el('div', { class: 'admin-player-name' }, `👤 ${p}`),
-            el('div', { class: 'admin-sub' }, `本小時紀錄：${summary}`)
+            el('div', { class: 'admin-sub' }, `累計 ${totalUsed} / ${cd.totalLimit || '∞'} 次・${restText}`),
+            el('div', { class: 'admin-sub' }, `紀錄：${summary}`)
           ),
           el('div', { class: 'admin-limit-ctrl' },
-            el('span', { style: 'font-weight:800;font-size:0.9rem' }, '每小時上限'),
+            el('span', { style: 'font-weight:800;font-size:0.9rem' }, '每遊戲上限'),
             inp,
             el('span', { style: 'font-weight:800;font-size:0.9rem' }, '次'),
             el('button', {
@@ -1458,30 +1520,167 @@
               onclick: () => {
                 states[p] = resetPlayLimits(p);
                 App.sfx('good');
-                notify(`🔄 已重置 ${p} 本小時所有遊戲的冷卻次數！`);
+                notify(`🔄 已重置 ${p} 的遊玩次數與冷卻休息！`);
               }
-            }, '🔄 重置次數')
+            }, '🔄 Reset 冷卻')
           )
         );
       });
-
       return el('div', { class: 'admin-card' },
-        el('h3', { class: 'admin-h3' }, '⏳ 控制每人每遊戲「每小時可玩次數」'),
-        el('div', { class: 'admin-sub', style: 'margin-bottom:12px' }, '設為 0 表示暫停該玩家遊玩；設為 99 代表幾乎不限制。'),
+        el('h3', { class: 'admin-h3' }, '⏳ 冷卻時間控制'),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:12px' },
+          '統計窗內累計完成達設定次數，該玩家全部遊戲進入冷卻休息；次數或休息分鐘設 0 表示不觸發冷卻。'),
+        el('div', { class: 'admin-grid-3' },
+          el('label', { class: 'admin-field' }, el('span', null, '🎮 觸發冷卻累計次數'), $totalIn),
+          el('label', { class: 'admin-field' }, el('span', null, '😴 冷卻休息（分鐘）'), $restIn),
+          el('label', { class: 'admin-field' }, el('span', null, '🪟 統計窗（分鐘）'), $windowIn)
+        ),
+        el('h3', { class: 'admin-h3', style: 'margin-top:18px' }, '⏳ 每人每遊戲次數上限（統計窗內）'),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:12px' }, '設為 0 表示暫停該玩家遊玩；設為 99 代表幾乎不限制。Reset 會清掉該玩家次數紀錄並解除冷卻休息。'),
         el('div', { class: 'admin-limit-list' }, rows),
-        el('div', { style: 'margin-top:16px' },
+        el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
           el('button', {
             class: 'action-btn c-green',
+            style: 'flex:1;min-width:200px',
             onclick: async () => {
               PLAYERS.forEach(p => {
                 const v = Number(inputs[p].value);
                 cfg.limits[p] = Number.isFinite(v) && v >= 0 ? Math.floor(v) : 5;
               });
-              await saveAdminConfig(cfg, `調整每小時次數上限 Ollie:${cfg.limits.Ollie} 珊珊:${cfg.limits['珊珊']} Vic:${cfg.limits.Vic}`);
+              const num = (inp, min, max, d) => {
+                const v = Number(inp.value);
+                return Number.isFinite(v) ? Math.max(min, Math.min(max, Math.floor(v))) : d;
+              };
+              cfg.cooldown = {
+                totalLimit: num($totalIn, 0, 99, 10),
+                restMinutes: num($restIn, 0, 1440, 60),
+                windowMinutes: num($windowIn, 5, 1440, 60)
+              };
+              cfg = normalizeAdminConfig(cfg);
+              await saveAdminConfig(cfg, `調整冷卻 累計${cfg.cooldown.totalLimit}次/休息${cfg.cooldown.restMinutes}分/統計窗${cfg.cooldown.windowMinutes}分 每遊戲上限 Ollie:${cfg.limits.Ollie} 珊珊:${cfg.limits['珊珊']} Vic:${cfg.limits.Vic}`);
               App.sfx('win');
-              notify('✅ 每人遊玩次數上限已儲存並同步至 Google Sheet！');
+              notify('✅ 冷卻時間與次數上限已儲存並同步至 Google Sheet！');
             }
-          }, '💾 儲存次數設定')
+          }, '💾 儲存冷卻設定'),
+          el('button', {
+            class: 'pill-btn',
+            onclick: () => {
+              PLAYERS.forEach(p => { states[p] = resetPlayLimits(p); });
+              App.sfx('good');
+              notify('🔄 已 Reset 全部玩家的次數與冷卻休息！');
+            }
+          }, '🔄 全部 Reset')
+        )
+      );
+    }
+
+    function renderSuitsTab() {
+      const p = selectedPlayer;
+      const st = states[p];
+      const api = outfitApi();
+      const $tabs = el('div', { class: 'admin-subtabs' },
+        PLAYERS.map(name => el('button', {
+          class: 'pill-btn ' + (name === p ? 'on' : ''),
+          onclick: () => { selectedPlayer = name; render(); }
+        }, `👤 ${name}`))
+      );
+      if (!api) {
+        return el('div', { class: 'admin-card' }, $tabs,
+          el('div', { class: 'admin-sub', style: 'margin-top:12px' }, '造型目錄尚未載入，請重新整理頁面。'));
+      }
+      const view = outfitView(p, st.shopBought && st.shopBought._outfit);
+      const owned = new Set(view.ownedSuits);
+      const applyOutfit = async (next, logDetail, msg) => {
+        if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
+        const prevTs = Number(st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
+        st.shopBought._outfit = Object.assign({}, next, {
+          v: 2, updatedAt: Math.max(Date.now(), prevTs + 1)
+        });
+        await pushToSheet(p, st, '管理員分配造型', logDetail, { admin: true });
+        App.sfx('win');
+        notify(msg);
+      };
+      const rows = api.suitsFor(p).map(suit => {
+        const isDefault = suit.price === 0;
+        const has = isDefault || owned.has(suit.id);
+        const equipped = view.equippedSuit === suit.id;
+        const btns = [];
+        if (!has) {
+          btns.push(el('button', {
+            class: 'pill-btn on',
+            onclick: () => {
+              const ts = Date.now();
+              applyOutfit(Object.assign({}, view, {
+                ownedSuits: view.ownedSuits.concat(suit.id),
+                suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: ts })
+              }), `分配造型「${suit.name}」給 ${p}（免費）`, `👕 已把「${suit.name}」分配給 ${p}！`);
+            }
+          }, '➕ 分配'));
+        } else {
+          if (!equipped) {
+            btns.push(el('button', {
+              class: 'pill-btn',
+              onclick: () => applyOutfit(Object.assign({}, view, { equippedSuit: suit.id }),
+                `幫 ${p} 裝備造型「${suit.name}」`, `👕 ${p} 已裝備「${suit.name}」！`)
+            }, '👕 裝備'));
+          }
+          if (!isDefault) {
+            btns.push(el('button', {
+              class: 'pill-btn',
+              onclick: () => {
+                const ts = Date.now();
+                applyOutfit(Object.assign({}, view, {
+                  ownedSuits: view.ownedSuits.filter(id => id !== suit.id),
+                  equippedSuit: equipped ? api.defaultSuitId(p) : view.equippedSuit,
+                  revokedSuits: Object.assign({}, view.revokedSuits, { [suit.id]: ts })
+                }), `收回 ${p} 的造型「${suit.name}」`, `↩️ 已收回 ${p} 的「${suit.name}」`);
+              }
+            }, '↩️ 收回'));
+          }
+        }
+        return el('div', { class: 'admin-limit-row', style: 'align-items:center' },
+          el('div', {
+            class: 'admin-suit-thumb',
+            html: api.renderSuitPreview(suit)
+          }),
+          el('div', { class: 'admin-limit-info' },
+            el('div', { class: 'admin-player-name' }, suit.name),
+            el('div', { class: 'admin-sub' },
+              `${isDefault ? '預設免費' : `商店價 ${suit.price} 金幣`}・${has ? '✅ 已擁有' : '🔒 未擁有'}${equipped ? '・👕 裝備中' : ''}`)
+          ),
+          el('div', { class: 'admin-limit-ctrl' }, btns)
+        );
+      });
+      return el('div', { class: 'admin-card' },
+        $tabs,
+        el('h3', { class: 'admin-h3', style: 'margin-top:14px' }, `👕 分配造型給 ${p}（${view.ownedSuits.length + 1} / 10 套）`),
+        el('div', { class: 'admin-sub', style: 'margin-bottom:12px' },
+          '分配不扣金幣；收回後孩子需重新購買或由管理員再分配。變更會同步雲端，其他裝置重新整理後生效。'),
+        el('div', { class: 'admin-limit-list' }, rows),
+        el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
+          el('button', {
+            class: 'action-btn c-green',
+            style: 'flex:1;min-width:180px',
+            onclick: () => {
+              const ts = Date.now();
+              const granted = Object.assign({}, view.suitGrantedAt);
+              const all = api.suitsFor(p).filter(s => s.price > 0).map(s => s.id);
+              all.forEach(id => { if (!owned.has(id)) granted[id] = ts; });
+              applyOutfit(Object.assign({}, view, { ownedSuits: all, suitGrantedAt: granted }),
+                `分配全部 10 套造型給 ${p}`, `👕 已把全部造型分配給 ${p}！`);
+            }
+          }, '➕ 全部 10 套分配'),
+          el('button', {
+            class: 'pill-btn',
+            onclick: () => {
+              const ts = Date.now();
+              const revoked = Object.assign({}, view.revokedSuits);
+              view.ownedSuits.forEach(id => { revoked[id] = ts; });
+              applyOutfit(Object.assign({}, view, {
+                ownedSuits: [], equippedSuit: api.defaultSuitId(p), revokedSuits: revoked
+              }), `收回 ${p} 全部付費造型`, `↩️ 已收回 ${p} 全部付費造型`);
+            }
+          }, '↩️ 全部收回')
         )
       );
     }
@@ -1810,7 +2009,8 @@
       $root.appendChild(el('div', { class: 'admin-topbar' },
         el('div', { class: 'admin-tabs' },
           el('button', { class: 'pill-btn ' + (activeTab === 'odds' ? 'on' : ''), onclick: () => { activeTab = 'odds'; render(); } }, '🎡 獎品機率'),
-          el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 遊玩次數'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'limits' ? 'on' : ''), onclick: () => { activeTab = 'limits'; render(); } }, '⏳ 冷卻時間'),
+          el('button', { class: 'pill-btn ' + (activeTab === 'suits' ? 'on' : ''), onclick: () => { activeTab = 'suits'; render(); } }, '👕 造型分配'),
           el('button', { class: 'pill-btn ' + (activeTab === 'speech' ? 'on' : ''), onclick: () => { activeTab = 'speech'; render(); } }, '🔊 語速設定'),
           el('button', { class: 'pill-btn ' + (activeTab === 'dex' ? 'on' : ''), onclick: () => { activeTab = 'dex'; render(); } }, '📖 圖鑑管理'),
           el('button', { class: 'pill-btn ' + (activeTab === 'players' ? 'on' : ''), onclick: () => { activeTab = 'players'; render(); } }, '🎁 獎勵管理'),
@@ -1825,6 +2025,7 @@
 
       if (activeTab === 'odds') $root.appendChild(renderOddsTab());
       else if (activeTab === 'limits') $root.appendChild(renderLimitsTab());
+      else if (activeTab === 'suits') $root.appendChild(renderSuitsTab());
       else if (activeTab === 'speech') $root.appendChild(renderSpeechTab());
       else if (activeTab === 'dex') $root.appendChild(renderDexTab());
       else if (activeTab === 'stats') $root.appendChild(renderStatsTab());
