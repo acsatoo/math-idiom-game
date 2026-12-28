@@ -6525,3 +6525,52 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* v296 攻擊力顯示：戰鬥英雄攻標籤＋商店攻擊力行（高對比） */
 .hero-atk-tag{margin-left:6px}
 .outfit-shop-selected .outfit-shop-attack{color:#ffb3b3!important;font-weight:900}
+
+/* v304 天秤比大小重做：同一套工坊場景（深藍牆＋木桌）、木樑黃銅吊盤、
+   鈴形砝碼數值刻牌面、神秘砝碼覆絨布；選項改深色托盤 */
+.scale-card,.scale-card.theme-fracDec,.scale-card.theme-length,.scale-card.theme-weight,.scale-card.theme-volume{
+  border:2px solid rgba(246,212,136,.55)!important;border-radius:22px;
+  box-shadow:0 14px 30px rgba(2,10,36,.5),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  padding:14px 12px 8px}
+.scale-arena{container-type:inline-size}
+.scale-theme-tag{
+  background:rgba(10,16,46,.82)!important;color:#ffe9b0!important;
+  border:1.5px solid rgba(246,212,136,.65)!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.4);padding:4px 14px 4px 10px}
+.scale-hint-badge{
+  background:linear-gradient(180deg,#fff3cf,#f6d488);color:#4a2c00;
+  border:2px solid #8a5a12;box-shadow:0 4px 0 rgba(90,55,5,.55),0 8px 16px rgba(0,0,0,.35);
+  margin-bottom:6px}
+.scale-weight3d{position:relative;display:inline-block;line-height:0;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.45))}
+.scale-weight-label{position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);
+  width:82%;text-align:center;line-height:1.1;font-weight:900;color:#3a2403;
+  letter-spacing:.01em;white-space:nowrap}
+.scale-mystery3d{animation:scalePulse 1.15s ease-in-out infinite alternate}
+.scale-mystery-q{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+  font-size:34px;font-weight:900;color:#ffe066;line-height:1;
+  text-shadow:0 2px 0 rgba(40,16,80,.85),0 0 12px rgba(255,210,80,.55)}
+.scale-weight.placed-win{background:none!important;border:none!important;box-shadow:none!important;
+  animation:scaleDrop .45s cubic-bezier(.2,1.5,.4,1)}
+.scale-weight.placed-win .scale-weight3d{
+  filter:drop-shadow(0 0 10px rgba(74,222,128,.9)) drop-shadow(0 5px 5px rgba(0,0,0,.45))}
+@keyframes scaleDrop{from{transform:translateY(-26px) scale(.9)}to{transform:translateY(0) scale(1)}}
+.scale-opts{gap:12px}
+.scale-opt-btn{
+  background:linear-gradient(180deg,rgba(26,36,84,.96),rgba(12,18,48,.97))!important;
+  border:2px solid rgba(246,212,136,.4)!important;border-radius:18px;
+  box-shadow:0 6px 0 rgba(4,8,28,.8),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  min-height:104px;padding:10px 4px 6px}
+.scale-opt-btn:hover:not(:disabled){
+  background:linear-gradient(180deg,rgba(40,54,116,.97),rgba(18,26,64,.97))!important;
+  border-color:rgba(246,212,136,.8)!important;transform:translateY(-3px)}
+.scale-opt-btn.right{
+  background:linear-gradient(180deg,rgba(34,120,72,.97),rgba(16,74,44,.97))!important;
+  border-color:#4ade80!important}
+.scale-opt-btn.right .scale-weight3d{filter:drop-shadow(0 0 10px rgba(74,222,128,.85))}
+.scale-opt-btn.wrong{
+  background:linear-gradient(180deg,rgba(120,40,52,.96),rgba(74,22,34,.97))!important;
+  border-color:#f2a0a0!important;opacity:.75}
+@media (prefers-reduced-motion:reduce){
+  .scale-mystery3d,.scale-weight.placed-win{animation:none!important}
+  .scale-beam,.scale-hang{transition:none!important}}
