@@ -20,6 +20,11 @@
  * 舊單品一次性退幣驗證在本檔，網站上線前必須先依上方「重新部署且保持網址不變」
  * 步驟貼上新版並部署新版本；未重部署時舊後端會丟棄套裝欄位，前端本機仍保留，
  * 但雲端不存套裝、退幣金幣只會以一般增幅分批同步，換裝置不同步。
+ *
+ * 【v290 後台冷卻/造型分配】_adminCfg.cooldown、_cooldownResetAt/_restSetAt、
+ * _outfit.revokedSuits/suitGrantedAt 與 ownedSuits 上限 9 都在本檔清洗/合併；
+ * 未重新部署時舊後端會丟棄這些欄位（冷卻設定與收回造型無法跨裝置同步，
+ * 已擁有付費造型超過 6 套也會被截斷），必須依上方步驟部署新版本。
  */
 
 const SHEET_PLAYERS = 'Players';
@@ -266,7 +271,7 @@ function cleanPlayLog_(raw) {
   Object.keys(raw).slice(0, 100).forEach(k => {
     const key = cleanText_(k, 60);
     if (!key || !Array.isArray(raw[k])) return;
-    const arr = raw[k].map(Number).filter(t => Number.isFinite(t) && t > now - 2 * 60 * 60 * 1000 && t < now + 5 * 60 * 1000).slice(-100);
+    const arr = raw[k].map(Number).filter(t => Number.isFinite(t) && t > now - 25 * 60 * 60 * 1000 && t < now + 5 * 60 * 1000).slice(-100);
     if (arr.length) out[key] = arr;
   });
   return out;
@@ -298,11 +303,24 @@ function cleanPlayCounts_(raw) {
 function cleanOutfit_(raw, player) {
   if (!isPlainObject_(raw)) return null;
   if (!SUIT_DEFAULT[player]) return null;
+  const cleanTsMap_ = (m) => {
+    const out = {};
+    if (isPlainObject_(m)) {
+      Object.keys(m).forEach(id => {
+        const ts = clampInt_(m[id], 0, Date.now() + 5 * 60 * 1000);
+        if (SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 && ts > 0) out[id] = ts;
+      });
+    }
+    return out;
+  };
+  const revokedSuits = cleanTsMap_(raw.revokedSuits);
+  const suitGrantedAt = cleanTsMap_(raw.suitGrantedAt);
   const ownedSuits = [];
   const seen = {};
   (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
     if (typeof id === 'string' && SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 &&
-        !seen[id] && ownedSuits.length < 6) {
+        !seen[id] && ownedSuits.length < 9 &&
+        !((revokedSuits[id] || 0) > (suitGrantedAt[id] || 0))) {
       seen[id] = true;
       ownedSuits.push(id);
     }
@@ -316,6 +334,8 @@ function cleanOutfit_(raw, player) {
     v: 2,
     ownedSuits: ownedSuits,
     equippedSuit: equippedSuit,
+    revokedSuits: revokedSuits,
+    suitGrantedAt: suitGrantedAt,
     legacyRefunded: !!raw.legacyRefunded,
     legacyRefundCoins: clampInt_(raw.legacyRefundCoins, 0, 100000),
     updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
@@ -354,7 +374,9 @@ function cleanShopBought_(raw, isConfig, player) {
   });
   if (raw._dex !== undefined) out._dex = cleanDex_(raw._dex);
   if (raw._dexClaimed !== undefined) out._dexClaimed = clampInt_(raw._dexClaimed, 0, 10);
-  if (raw._restUntil !== undefined) out._restUntil = clampInt_(raw._restUntil, 0, Date.now() + 2 * 60 * 60 * 1000);
+  if (raw._restUntil !== undefined) out._restUntil = clampInt_(raw._restUntil, 0, Date.now() + 25 * 60 * 60 * 1000);
+  if (raw._restSetAt !== undefined) out._restSetAt = clampInt_(raw._restSetAt, 0, Date.now() + 5 * 60 * 1000);
+  if (raw._cooldownResetAt !== undefined) out._cooldownResetAt = clampInt_(raw._cooldownResetAt, 0, Date.now() + 5 * 60 * 1000);
   if (raw._partner !== undefined) out._partner = cleanText_(raw._partner, 80);
   if (raw._items !== undefined) out._items = cleanItems_(raw._items);
   if (raw._gachaPity !== undefined) out._gachaPity = clampInt_(raw._gachaPity, 0, 5);
@@ -377,6 +399,7 @@ function cleanAdminConfig_(raw) {
   const limitsRaw = isPlainObject_(raw.limits) ? raw.limits : {};
   const weightsRaw = isPlainObject_(raw.cardWeights) ? raw.cardWeights : {};
   const speechRaw = isPlainObject_(raw.speech) ? raw.speech : {};
+  const cooldownRaw = isPlainObject_(raw.cooldown) ? raw.cooldown : {};
   const cardWeights = {};
   CARD_CHARS.forEach(ch => { cardWeights[ch] = num(weightsRaw[ch], 0, 100, 10); });
   const speech = {};
@@ -399,6 +422,11 @@ function cleanAdminConfig_(raw) {
       Ollie: clampInt_(limitsRaw.Ollie, 0, 99),
       '珊珊': clampInt_(limitsRaw['珊珊'], 0, 99),
       Vic: clampInt_(limitsRaw.Vic, 0, 99)
+    },
+    cooldown: {
+      totalLimit: clampInt_(cooldownRaw.totalLimit === undefined ? 10 : cooldownRaw.totalLimit, 0, 99),
+      restMinutes: clampInt_(cooldownRaw.restMinutes === undefined ? 60 : cooldownRaw.restMinutes, 0, 1440),
+      windowMinutes: Math.max(5, clampInt_(cooldownRaw.windowMinutes === undefined ? 60 : cooldownRaw.windowMinutes, 0, 1440))
     },
     cardWeights: cardWeights,
     speech: speech
@@ -444,7 +472,15 @@ function mergeState_(incoming, existing, opts) {
   let outfitRequired = 0;
   let refundAllowance = 0;
   if (inOutfit) {
-    const ownedOut = exOutfit ? exOutfit.ownedSuits.slice() : [];
+    const mergeTsMap_ = (a, b) => {
+      const out = Object.assign({}, a || {});
+      Object.keys(b || {}).forEach(id => { out[id] = Math.max(Number(out[id]) || 0, Number(b[id]) || 0); });
+      return out;
+    };
+    const revokedSuits = mergeTsMap_(exOutfit && exOutfit.revokedSuits, inOutfit.revokedSuits);
+    const suitGrantedAt = mergeTsMap_(exOutfit && exOutfit.suitGrantedAt, inOutfit.suitGrantedAt);
+    const isRevoked_ = (id) => (revokedSuits[id] || 0) > (suitGrantedAt[id] || 0);
+    const ownedOut = (exOutfit ? exOutfit.ownedSuits.slice() : []).filter(id => !isRevoked_(id));
     const ownedSet = {};
     ownedOut.forEach(id => { ownedSet[id] = true; });
     const exRefunded = !!(exOutfit && exOutfit.legacyRefunded);
@@ -454,7 +490,7 @@ function mergeState_(incoming, existing, opts) {
     }
     let newCount = 0;
     inOutfit.ownedSuits.forEach(id => {
-      if (ownedSet[id]) return;
+      if (ownedSet[id] || isRevoked_(id)) return;
       const price = SUIT_PRICES[id];
       if (newCount >= LIMITS.outfitNew ||
           outfitRequired + price > existing.coins + refundAllowance + LIMITS.coinsUp) {
@@ -481,6 +517,8 @@ function mergeState_(incoming, existing, opts) {
       v: 2,
       ownedSuits: ownedOut,
       equippedSuit: equippedSuit,
+      revokedSuits: revokedSuits,
+      suitGrantedAt: suitGrantedAt,
       legacyRefunded: refunded,
       legacyRefundCoins: Math.max(
         exOutfit ? exOutfit.legacyRefundCoins : 0, inOutfit.legacyRefundCoins),
@@ -586,11 +624,28 @@ function mergeState_(incoming, existing, opts) {
   sb._dexClaimed = Math.min(claimedCap, Math.max(exSb._dexClaimed || 0, inSb._dexClaimed || 0));
   if ((inSb._dexClaimed || 0) > sb._dexClaimed) clamped.push('dexClaimed');
   const now = Date.now();
-  const rest = Math.max(
-    (exSb._restUntil || 0) > now ? exSb._restUntil : 0,
-    (inSb._restUntil || 0) > now ? inSb._restUntil : 0
-  );
-  if (rest) sb._restUntil = rest; else delete sb._restUntil;
+  const cooldownResetAt = Math.max(Number(exSb._cooldownResetAt) || 0, Number(inSb._cooldownResetAt) || 0);
+  if (cooldownResetAt) sb._cooldownResetAt = cooldownResetAt; else delete sb._cooldownResetAt;
+  // reset 前的遊玩紀錄不復活（舊裝置快照推上來也濾掉）
+  if (sb._playLog && cooldownResetAt) {
+    Object.keys(sb._playLog).forEach(k => {
+      sb._playLog[k] = sb._playLog[k].filter(t => t > cooldownResetAt);
+      if (!sb._playLog[k].length) delete sb._playLog[k];
+    });
+    if (!Object.keys(sb._playLog).length) delete sb._playLog;
+  }
+  const restCandidates = [
+    { until: Number(exSb._restUntil) || 0, setAt: Number(exSb._restSetAt) || 0 },
+    { until: Number(inSb._restUntil) || 0, setAt: Number(inSb._restSetAt) || 0 }
+  ].filter(r => r.until > now && !(cooldownResetAt && r.setAt <= cooldownResetAt));
+  const restPick = restCandidates.sort((a, b) => b.until - a.until)[0];
+  if (restPick) {
+    sb._restUntil = restPick.until;
+    if (restPick.setAt) sb._restSetAt = restPick.setAt; else delete sb._restSetAt;
+  } else {
+    delete sb._restUntil;
+    delete sb._restSetAt;
+  }
   if (!sb._partner && exSb._partner) sb._partner = exSb._partner;
 
   // 道具：時間戳較舊的快照不覆蓋雲端；較新者套每種道具增減幅截斷

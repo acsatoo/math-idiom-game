@@ -1694,7 +1694,7 @@
     ], { showHome: false, screen: 'home' });
   }
 
-  function showCooldownModal(gameName, waitMin) {
+  function showCooldownModal(gameName, waitMin, limit, windowMinutes) {
     const enUi = isEnglishUi();
     sfx('bad');
     const backdrop = el('div', { class: 'modal-backdrop' },
@@ -1702,7 +1702,7 @@
         el('div', { style: 'font-size:3.2rem' }, '⏳'),
         el('h3', { class: 'modal-title' }, enUi ? 'Time for this game to rest!' : '這個遊戲先休息一下喔！'),
         el('div', { style: 'font-size:1.05rem;font-weight:800;color:#3a4660;line-height:1.6' },
-          enUi ? `You played "${gameName}" 5 times in the last hour!\nCome back in about ${waitMin} minutes, or try another game!` : `「${gameName}」這 1 小時已經玩滿 5 次囉！\n大約再等 ${waitMin} 分鐘就可以再玩，先去挑戰別的遊戲吧！`),
+          enUi ? `You played "${gameName}" ${limit || 5} times in the last ${windowMinutes || 60} minutes!\nCome back in about ${waitMin} minutes, or try another game!` : `「${gameName}」這 ${windowMinutes || 60} 分鐘已經玩滿 ${limit || 5} 次囉！\n大約再等 ${waitMin} 分鐘就可以再玩，先去挑戰別的遊戲吧！`),
         el('button', {
           class: 'action-btn c-blue',
           onclick: () => backdrop.remove()
@@ -1713,7 +1713,7 @@
     document.body.appendChild(backdrop);
   }
 
-  function showRestLockScreen(player, waitMin, totalUsed, totalLimit) {
+  function showRestLockScreen(player, waitMin, totalUsed, totalLimit, windowMinutes) {
     const enUi = isEnglishChrome();
     const $tips = el('div', { class: 'rest-tips' },
       el('div', { class: 'rest-tip-item' }, enUi ? '💧 Drink some water' : '💧 喝一杯水'),
@@ -1725,7 +1725,7 @@
       el('div', { class: 'rest-lock-emoji' }, '😴👀🌙'),
       el('h2', { class: 'rest-lock-title' }, enUi ? `${displayPlayerName(player, true)}, time for a break!` : `${player}，你已經玩太久囉！`),
       el('p', { class: 'rest-lock-desc' },
-        enUi ? `You finished ${totalUsed} / ${totalLimit} games in one hour. Your eyes and brain need a recharge!` : `1 小時內已經完成 ${totalUsed} / ${totalLimit} 次遊戲，眼睛和小腦袋需要充充電啦！`),
+        enUi ? `You finished ${totalUsed} / ${totalLimit} games in ${windowMinutes || 60} minutes. Your eyes and brain need a recharge!` : `${windowMinutes || 60} 分鐘內已經完成 ${totalUsed} / ${totalLimit} 次遊戲，眼睛和小腦袋需要充充電啦！`),
       el('div', { class: 'rest-lock-timer' }, enUi ? `⏳ Paused — come back in about ${waitMin} minutes!` : `⏳ 暫停開放中・約 ${waitMin} 分鐘後再來玩！`),
       $tips,
       el('div', { class: 'rest-lock-actions' },
@@ -1919,14 +1919,14 @@
       if (window.Rewards && Rewards.getTotalPlayStatus) {
         const ts = Rewards.getTotalPlayStatus(currentPlayer());
         if (ts.locked) {
-          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
+          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit, ts.windowMinutes);
           return;
         }
       }
       if (window.Rewards && Rewards.getPlayStatus) {
         const st = Rewards.getPlayStatus(currentPlayer(), key);
         if (st.remaining <= 0) {
-          showCooldownModal(name, st.waitMin);
+          showCooldownModal(name, st.waitMin, st.limit, st.windowMinutes);
           return;
         }
       }
@@ -2401,7 +2401,7 @@
     if (!isTest && window.Rewards && Rewards.getTotalPlayStatus) {
       const ts = Rewards.getTotalPlayStatus(L.player);
       if (ts.locked) {
-        showRestLockScreen(L.player, ts.waitMin, ts.totalUsed, ts.totalLimit);
+        showRestLockScreen(L.player, ts.waitMin, ts.totalUsed, ts.totalLimit, ts.windowMinutes);
         return;
       }
     }
@@ -2994,14 +2994,14 @@
       if (!state.testMode && window.Rewards && Rewards.getTotalPlayStatus) {
         const ts = Rewards.getTotalPlayStatus(currentPlayer());
         if (ts.locked) {
-          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit);
+          showRestLockScreen(currentPlayer(), ts.waitMin, ts.totalUsed, ts.totalLimit, ts.windowMinutes);
           return;
         }
       }
       if (!state.testMode && window.Rewards && Rewards.getPlayStatus && gKey) {
         const ps = Rewards.getPlayStatus(currentPlayer(), gKey);
         if (ps.remaining <= 0) {
-          showCooldownModal(gName || gKey, ps.waitMin);
+          showCooldownModal(gName || gKey, ps.waitMin, ps.limit, ps.windowMinutes);
           return;
         }
       }
