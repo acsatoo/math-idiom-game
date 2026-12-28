@@ -1223,7 +1223,6 @@
               stepIdx++;
               syncRows();
 
-              if (stepIdx < 4 && battle.boostPig) battle.boostPig();
 
               if (stepIdx >= 4) {
                 finishedRound = true;

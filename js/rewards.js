@@ -2773,7 +2773,7 @@
     { id: 'shield',    rarity: 'common', weight: 18, icon: '🛡️', name: '免死金牌',   short: '抵擋 1 次答錯不扣血',   desc: '戰鬥中點擊使用，本局可抵擋 1 次答錯不扣血（仍需看正確答案）。', color: '#0ea5e9' },
     { id: 'lens',      rarity: 'common', weight: 16, icon: '🔍', name: '提示放大鏡', short: '幫你刪掉 1 個錯誤選項', desc: '選擇題畫面點擊使用，幫你劃掉 1 個錯誤選項（每局限用 1 次）。', color: '#22c55e' },
     { id: 'hourglass', rarity: 'common', weight: 14, icon: '⏳', name: '沙漏加時器', short: '限時遊戲 +8 秒／放慢', desc: '在限時遊戲點擊使用，立即 +8 秒（賽車／打地鼠會放慢節奏 8 秒）。', color: '#8b5cf6' },
-    { id: 'carrot',    rarity: 'rare',   weight: 10, icon: '⚡', name: '爆氣胡蘿蔔', short: '天竺鼠爆氣＋3 題 2 倍傷', desc: '點擊後天竺鼠立刻狂轉爆氣，接下來 3 題答對都造成 2 倍傷害！', color: '#f97316' },
+    { id: 'carrot',    rarity: 'rare',   weight: 10, icon: '⚡', name: '爆氣胡蘿蔔', short: '爆氣＋3 題 2 倍傷', desc: '點擊後立刻爆氣，接下來 3 題答對都造成 2 倍傷害！', color: '#f97316' },
     { id: 'magnet',    rarity: 'rare',   weight: 10, icon: '🧲', name: '吸金磁鐵',   short: '過關結算額外 +15 金幣', desc: '戰鬥中啟用後，這場過關結算額外獲得 +15 金幣！', color: '#eab308' },
     { id: 'heart',     rarity: 'rare',   weight: 10, icon: '❤️', name: '急救愛心果', short: '立刻恢復 3 顆愛心',     desc: '戰鬥中隨時點擊使用，立刻恢復 3 顆愛心！', color: '#ef4444' },
     { id: 'clover',    rarity: 'legend', weight: 7,  icon: '🍀', name: '黃金四葉草', short: '轉盤 BONUS 機率 +15%',  desc: '啟用後，本局過關的九宮格轉盤，全字卡大獎 BONUS 機率 +15%！', color: '#10b981' },

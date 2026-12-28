@@ -44,8 +44,8 @@
     battleEl.querySelectorAll('.fighter').forEach(f => {
       f.style.width = '56px'; f.style.height = '56px';
     });
-    const gp = battleEl.querySelector('.gp-wheel-box');
-    if (gp) { gp.style.transform = 'scale(0.72)'; gp.style.marginBottom = '-8px'; }
+    const pet = battleEl.querySelector('.battle-pet');
+    if (pet) { pet.style.width = '40px'; pet.style.height = '40px'; }
     const items = battleEl.querySelector('.battle-items-bar');
     if (items) { items.style.marginTop = '2px'; items.style.paddingTop = '2px'; }
   }
@@ -6152,7 +6152,6 @@
         cell.classList.add('is-filled');
         cell.setAttribute('aria-label', `${step.label}，已填 ${d}`);
         revealEffects(step);
-        if (battle.boostPig) battle.boostPig();
         stepIdx++;
         if (stepIdx >= q.steps.length) {
           succeed();
