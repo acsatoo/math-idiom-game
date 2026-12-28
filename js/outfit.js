@@ -35,7 +35,7 @@
     { id: 'vic-street', player: 'Vic', name: '街頭蛇板', price: 0,    rarity: 'default', desc: '招牌 hoodie＋黑橘蛇板。' },
     { id: 'vic-racer',  player: 'Vic', name: '賽車手',   price: 300,  rarity: 'common',  desc: '全速衝刺，冠軍就是我！' },
     { id: 'vic-ninja',  player: 'Vic', name: '忍者夜行', price: 500,  rarity: 'common',  desc: '暗夜忍者，神出鬼沒。' },
-    { id: 'vic-basket',   player: 'Vic', name: '籃球明星',   price: 800,  rarity: 'rare',   desc: '三分球出手，帥氣得分！' },
+    { id: 'vic-basket',   player: 'Vic', name: '天空飛行員', price: 800,  rarity: 'rare',   desc: '皮夾克＋護目鏡，模型飛機起飛！' } /* v285 籃球明星換天空飛行員，id 沿用保留已購擁有與雲端相容 */,
     { id: 'vic-knight', player: 'Vic', name: '騎士鎧甲', price: 1000, rarity: 'rare', desc: '銀甲騎士，守護冒險島。' },
     { id: 'vic-tech',   player: 'Vic', name: '未來科技戰士', price: 1500, rarity: 'rare',   desc: '未來戰甲，霓虹光邊。' },
     { id: 'vic-explorer', player: 'Vic', name: '叢林探險家', price: 1800, rarity: 'rare',   desc: '水晶火把照亮寶藏之路！' },
