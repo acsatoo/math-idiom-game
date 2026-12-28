@@ -3404,8 +3404,7 @@
 
   function startScaleMath() {
     // 3D 素材預載；DOM 無法逐幀切換，未載入的題目先用原手繪天秤，載入後下一題自動換 3D
-    const SCALE_3D_KEYS = ['scale-bg', 'scale-beam', 'scale-base', 'scale-weight-gold',
-      'scale-weight-iron', 'scale-mystery', 'scale-ruler', 'scale-beaker'];
+    const SCALE_3D_KEYS = ['scale-weight-gold', 'scale-weight-iron', 'scale-mystery'];
     if (window.svg3dImage) SCALE_3D_KEYS.forEach(k => window.svg3dImage(k));
     const scale3dReady = () => !!(window.svg3dImg && window.SVG3D_DATA &&
       SCALE_3D_KEYS.every(k => window.SVG3D_DATA[k]));
@@ -3679,70 +3678,40 @@
 
       const $unknownWeight = r.knownSide === 'left' ? $rightPanContent : $leftPanContent;
 
-      const hideIf3d = use3d ? 'display:none' : null;
-      // v304：吊掛點＝橫樑兩端鏈條頂，砝碼反向旋轉保持直立、底部落在盤面
-      // 盤面在橫樑圖內傾斜位移 sin(tilt)*盤深，砝碼水平補償對齊盤心
-      const hangStyle = `transform:rotate(${-r.tiltDeg}deg)` + (use3d
-        ? `;width:120px;margin-left:${-60 - Math.round(Math.sin(r.tiltDeg * Math.PI / 180) * 165)}px;padding-top:clamp(50px,14.2cqw,74px)` : '');
+      // v305 簡化：只有橫樑傾斜；吊索、砝碼、檯面靠重力保持垂直/水平，永遠不歪
+      const hangStyle = `transform:rotate(${-r.tiltDeg}deg)`;
+      const panHtml = '<div class="scale-tray"></div>';
       const $beam = el('div', {
-        class: 'scale-beam',
-        style: `transform:rotate(${r.tiltDeg}deg)` + (use3d
-          ? ';width:min(94%,478px);height:auto;background:none;border:none;box-shadow:none;transform-origin:50% 15.6%'
-          : '')
+        class: 'scale-beam-simple',
+        style: `transform:rotate(${r.tiltDeg}deg)`
       },
-        use3d ? el('div', {
-          style: 'line-height:0;pointer-events:none',
-          html: sImg('scale-beam', 'display:block;width:100%;height:auto')
-        }) : null,
-        el('div', { class: 'scale-arm left', style: use3d ? 'left:18.3%;top:15.6%' : null },
-          el('div', { class: 'scale-hang', style: hangStyle },
-            el('div', { class: 'scale-rope', style: hideIf3d }),
-            $leftPanContent,
-            el('div', { class: 'scale-pan', style: hideIf3d })
-          )
-        ),
-        el('div', { class: 'scale-arm right', style: use3d ? 'left:81.7%;right:auto;top:15.6%' : null },
-          el('div', { class: 'scale-hang', style: hangStyle },
-            el('div', { class: 'scale-rope', style: hideIf3d }),
-            $rightPanContent,
-            el('div', { class: 'scale-pan', style: hideIf3d })
-          )
-        ),
-        el('div', { class: 'scale-pivot', style: hideIf3d })
+        el('div', { class: 'scale-end left' },
+          el('div', { class: 'scale-hang-simple', style: hangStyle },
+            el('div', { class: 'scale-strings' }), $leftPanContent,
+            el('div', { html: panHtml }))),
+        el('div', { class: 'scale-end right' },
+          el('div', { class: 'scale-hang-simple', style: hangStyle },
+            el('div', { class: 'scale-strings' }), $rightPanContent,
+            el('div', { html: panHtml }))),
+        el('div', { class: 'scale-pivot-simple' })
       );
 
       const THEME_META = {
-        fracDec: { cls: 'theme-fracDec', tag: '👑 黃金分數小數天秤', icon: 'scale-weight-gold' },
-        length:  { cls: 'theme-length',  tag: '📏 工匠木尺長度天秤', icon: 'scale-ruler' },
-        weight:  { cls: 'theme-weight',  tag: '⚙️ 重裝鑄鐵重量磅秤', icon: 'scale-weight-iron' },
-        volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤', icon: 'scale-beaker' }
+        fracDec: { cls: 'theme-fracDec', tag: '👑 黃金分數小數天秤', icon: '' },
+        length:  { cls: 'theme-length',  tag: '📏 工匠木尺長度天秤', icon: '' },
+        weight:  { cls: 'theme-weight',  tag: '⚙️ 重裝鑄鐵重量磅秤', icon: '' },
+        volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤', icon: '' }
       };
       const tm = THEME_META[r.cat] || THEME_META.fracDec;
       const aboveBg = use3d ? 'position:relative;z-index:1' : null;
 
-      const $stage = el('div', {
-        class: `scale-card ${tm.cls}`,
-        style: use3d ? 'position:relative;overflow:hidden' : null
-      },
-        use3d ? el('div', {
-          style: 'position:absolute;inset:0;z-index:0;pointer-events:none;line-height:0',
-          html: sImg('scale-bg', 'width:100%;height:100%;object-fit:cover;object-position:center 72%;display:block')
-            + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,38,0.42),rgba(8,12,38,0.08) 42%,rgba(8,12,38,0.28))"></div>'
-        }) : null,
-        el('div', {
-          class: 'scale-theme-tag', style: aboveBg,
-          html: (use3d ? sImg(tm.icon, 'height:30px;width:auto;max-width:64px;object-fit:contain;vertical-align:-9px;margin-right:6px') : '') + tm.tag
-        }),
-        el('div', { class: 'scale-hint-badge', style: aboveBg }, r.hintTxt),
-        el('div', {
-          class: 'scale-arena',
-          style: use3d ? 'position:relative;z-index:1;height:clamp(238px,55cqw,286px);padding-top:12px' : null
-        },
-          $beam,
-          use3d ? el('div', {
-            style: 'position:absolute;left:50%;top:clamp(34px,8.2cqw,43px);transform:translateX(-50%);z-index:1;pointer-events:none;line-height:0',
-            html: sImg('scale-base', 'height:clamp(168px,41cqw,214px);width:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,0.45))')
-          }) : el('div', { class: 'scale-base' })
+      const $stage = el('div', { class: `scale-card scale-simple ${tm.cls}` },
+        el('div', { class: 'scale-theme-tag' }, tm.tag),
+        el('div', { class: 'scale-hint-badge' }, r.hintTxt),
+        el('div', { class: 'scale-arena scale-arena-simple' },
+          el('div', { class: 'scale-pillar' }),
+          el('div', { class: 'scale-foot' }),
+          $beam
         )
       );
 
