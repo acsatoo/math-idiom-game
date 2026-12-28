@@ -3253,7 +3253,6 @@
         hitErrors[hit.index] = hit.errorMs;
         const dot = hitDotEls[hit.index];
         if (dot) { dot.classList.remove('is-missed'); dot.classList.add('is-hit'); }
-        if (battle.boostPig) battle.boostPig();
         const done = usedBeats.filter(Boolean).length;
         $phase.textContent = `🥁 拍對 ${done} / ${pattern.beats.length} 拍，繼續！`;
         return;

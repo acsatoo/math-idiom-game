@@ -617,8 +617,6 @@
 
   const TIMED_GAMES = new Set(['timed', 'snake', 'fruitNinja', 'catchMath', 'whackMath', 'trenchBug', 'mathRace', 'radicalRace', 'colorRace', 'magnetGame']);
 
-  function guineaPigWheelSvg(lv) { return window.svg3dImg('gp-wheel-' + Math.max(0, Math.min(5, lv|0)), 'gp-wheel-3d'); }
-
   /* ---------- 打怪闖關戰場元件 ---------- */
   function createBattle({ heroMaxHp, bossMaxHp, capBossHp, atk, isEn = false, endlessBoss = false } = {}) {
     const enUi = !!(isEn || isEnglishUi());
@@ -691,6 +689,7 @@
     state.battleItemBuffs = { magnet: false, clover: false, hourglass: false };
     let $partnerStatus = null;
     let $partnerChip = null;
+    let $pet = null; // v300 出戰寵物（夥伴怪獸本體，站在英雄旁）
     if (activePartner) {
       const pSk = activePartner.skill;
       const pImg = window.getMonsterImgSrc ? window.getMonsterImgSrc(activePartner.monster) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:'+activePartner.monster.id;
@@ -714,75 +713,15 @@
         el('span', { class: 'pc-icon' }, pSk.icon),
         $partnerStatus
       );
+      // v300 攜帶寵物畫在戰鬥畫面：站在英雄旁邊一起出戰（無底色、去背圖）
+      $pet = el('div', {
+        class: 'battle-pet',
+        title: enUi ? `Partner: ${activePartner.monster.en}` : `出戰夥伴：${activePartner.monster.zh}`
+      }, el('img', { src: pImg, alt: enUi ? activePartner.monster.en : activePartner.monster.zh }));
     }
 
-    // 無時間限制遊戲：在中央加入跑滾輪的天竺鼠（lv3 跟著輪子一起狂轉 3 秒後噴飛，1 秒後重置）
-    const showPig = !TIMED_GAMES.has(state.currentGameKey);
-    let gpLevel = 0;
-    let lastHitAt = Date.now();
-    let gpSvgWrap = null, $gpBox = null, gpTimer = null;
-    let gpSpinTimer = null, gpRespawnTimer = null;
-
-    function clearPigActionTimers() {
-      if (gpSpinTimer) { clearTimeout(gpSpinTimer); gpSpinTimer = null; }
-      if (gpRespawnTimer) { clearTimeout(gpRespawnTimer); gpRespawnTimer = null; }
-    }
-
-    function setPigLevel(lv) {
-      if (!showPig || !$gpBox) return;
-      if (gpLevel === 5 && lv !== 0) return; // 噴飛中鎖定，等 1 秒後自動回到初始狀態
-      const prev = gpLevel;
-      gpLevel = lv;
-      $gpBox.className = `gp-wheel-box lv-${lv}`;
-      gpSvgWrap.innerHTML = guineaPigWheelSvg(lv);
-
-      if (lv === 4 && prev !== 4) {
-        clearPigActionTimers();
-        gpSpinTimer = setTimeout(() => {
-          if (!$stage.isConnected) return;
-          setPigLevel(5);
-          gpRespawnTimer = setTimeout(() => {
-            if (!$stage.isConnected) return;
-            lastHitAt = Date.now();
-            setPigLevel(0);
-          }, 1000);
-        }, 3000);
-      } else if (lv < 4) {
-        clearPigActionTimers();
-      }
-    }
-
-    function stepPigBySpeed() {
-      if (!showPig || gpLevel >= 4) return;
-      const dt = (Date.now() - lastHitAt) / 1000;
-      lastHitAt = Date.now();
-      // 循序漸進（每次最多升 1 級，連續答快才會飆到第 5 級狂轉噴飛！）
-      let next = gpLevel;
-      if (dt < 6.0) next = Math.min(4, gpLevel + 1);
-      else if (dt < 11.0) next = gpLevel === 0 ? 1 : gpLevel;
-      else next = Math.max(0, gpLevel - 1);
-      setPigLevel(next);
-    }
-
-    if (showPig) {
-      gpSvgWrap = el('div', { class: 'gp-svg-wrap', html: guineaPigWheelSvg(0) });
-      $gpBox = el('div', { class: 'gp-wheel-box lv-0', title: enUi ? 'Answer faster to make the guinea pig run faster!' : '答得越快，天竺鼠跑得越拼命！' }, gpSvgWrap);
-      gpTimer = setInterval(() => {
-        if (!$stage.isConnected) {
-          clearInterval(gpTimer); gpTimer = null;
-          clearPigActionTimers();
-          return;
-        }
-        if (bossHp === 0 || heroHp === 0 || gpLevel === 4 || gpLevel === 5) return;
-        const idleSec = (Date.now() - lastHitAt) / 1000;
-        if (idleSec > 12 && gpLevel > 0) {
-          lastHitAt = Date.now() - 4000; // 慢慢一級一級降速
-          setPigLevel(gpLevel - 1);
-        }
-      }, 1000);
-    }
-
-    const $field = el('div', { class: 'battle-field' }, $hero, $gpBox, $boss);
+    const $heroSide = el('div', { class: 'battle-hero-side' }, $hero, $pet);
+    const $field = el('div', { class: 'battle-field' }, $heroSide, $boss);
 
     const stepNodes = [];
     const cap = Math.min(bMax, 15);
@@ -885,7 +824,7 @@
         sfx('good');
       } else if (id === 'carrot') {
         doubleDmgLeft += 3;
-        if (showPig && gpLevel < 4) setPigLevel(4);
+        if ($pet) flash($pet, 'cheer');
         showFx(enUi ? '⚡ Power Carrot! Double damage for 3 hits!' : '⚡ 爆氣胡蘿蔔！3 題雙倍傷害！', 'crit');
         sfx('fever');
       } else if (id === 'magnet') {
@@ -914,7 +853,7 @@
       $bg,
       $vignette,
       $partnerChip,
-      showPig ? null : $combo,
+      $combo,
       el('div', { class: 'battle-bars' }, $heroBox, el('div', { class: 'battle-vs' }, 'VS'), $bossBox),
       $field,
       $track,
@@ -982,7 +921,7 @@
       $bossTrail.style.width = bPct;
       $heroBox.classList.toggle('danger', heroHp > 0 && heroHp / hMax <= 0.35);
 
-      if (!showPig && combo >= 2) {
+      if (combo >= 2) {
         $combo.textContent = combo >= 5
           ? (enUi ? `⚡ x${combo} ULTRA!` : `⚡ x${combo} 無雙連擊！`)
           : (enUi ? `🔥 x${combo} COMBO` : `🔥 x${combo} 連擊`);
@@ -1002,7 +941,7 @@
     }
 
     function flash(node, cls) {
-      node.classList.remove('attack', 'hurt');
+      node.classList.remove('attack', 'hurt', 'cheer');
       void node.offsetWidth;
       node.classList.add(cls);
     }
@@ -1050,12 +989,7 @@
       setTimeout(() => fx.remove(), cls.includes('ko-banner') ? 1100 : 850);
     }
 
-    function boostPig() {
-      stepPigBySpeed();
-    }
-
     function hitBoss() {
-      stepPigBySpeed();
       combo++;
       const isCrit = combo >= 3;
       const isPartnerCombo = !!(activePartner && activePartner.comboBonus && combo > 0 && combo % 3 === 0);
@@ -1063,10 +997,8 @@
       if (isCarrot) doubleDmgLeft--;
       const dmg = Math.round(heroAtk * (isPartnerCombo ? 2 : 1) * (isCarrot ? 2 : 1) * 100) / 100;
       bossHp = Math.max(0, bossHp - dmg);
-      if ((isPartnerCombo || isCarrot) && showPig && gpLevel < 4) {
-        setPigLevel(4); // 爆氣模式：天竺鼠直接進入狂轉爆氣！
-      }
       flash($hero, 'attack');
+      if ($pet) flash($pet, (isPartnerCombo || isCarrot) ? 'cheer' : 'attack'); // 寵物跟著攻擊，爆氣時跳起來歡呼
       flash($boss, 'hurt');
       spawnSlash(isCrit || isPartnerCombo || isCarrot);
       spawnParticles('boss',
@@ -1116,6 +1048,7 @@
         if ($partnerStatus) $partnerStatus.textContent = enUi ? 'BLOCKED' : '已擋';
         if ($partnerChip) $partnerChip.classList.add('used');
         flash($hero, 'attack');
+        if ($pet) flash($pet, 'cheer'); // 寵物擋下傷害，跳起來慶祝
         spawnParticles('hero', ['#38bdf8', '#7dd3fc', '#ffffff', '#0ea5e9'], 14);
         showFx(enUi ? '🛡️ PARTNER SHIELD!' : '🛡️ 夥伴擋下傷害！', 'shield-block');
         sfx('flip');
@@ -1125,6 +1058,7 @@
       heroHp = Math.max(0, heroHp - dmg);
       flash($boss, 'attack');
       flash($hero, 'hurt');
+      if ($pet) flash($pet, 'hurt');
       spawnBeam();
       spawnParticles('hero', ['#ff3b30', '#ff9500', '#ffe066', '#ffffff'], 10);
       shakeStage('shake-lg hurt-flash');
@@ -1138,7 +1072,7 @@
     renderBossMeta();
     sync();
     return {
-      el: $stage, hitBoss, hitHero, boostPig,
+      el: $stage, hitBoss, hitHero,
       setOptionHintFn: (fn) => { optionHintFn = fn; },
       setHourglassFn: (fn) => { hourglassFn = fn; },
       setStep: () => {},
@@ -1983,15 +1917,15 @@
     shinchanQuiz: ['shin-'], magnetGame: ['magnet-'], measureQuiz: ['measure-'],
     bodyDoctor: ['doctor-', 'lt-']
   };
-  const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gp-wheel-', 'guinea-pig', 'gacha'];
+  const COMMON_PRELOAD_PREFIXES = ['coin', 'chest', 'crest', 'dragon', 'slash', 'hero-', 'gacha'];
   const LOADING_TIPS_EN = [
-    'Tip: Answer faster to make the guinea pig run faster!',
+    'Tip: Bring a partner from the Monster Dex to fight beside you!',
     'Tip: Correct answers in a row build your combo!',
     'Tip: Beat monsters to fill your Monster Dex!',
     'Tip: Finish daily quests to open the chest!'
   ];
   const LOADING_TIPS = [
-    '小提示：答得越快，天竺鼠跑得越拼命！',
+    '小提示：在怪獸圖鑑選出戰夥伴，牠會站在你旁邊一起打怪！',
     '小提示：連續答對可以累積連擊，傷害更高！',
     '小提示：打贏怪獸可以收集圖鑑，集滿有獎勵！',
     '小提示：每日任務完成可以開寶箱拿金幣！'
@@ -2052,7 +1986,19 @@
     const enUi = isEnglishUi();
     const tips = enUi ? LOADING_TIPS_EN : LOADING_TIPS;
     const $mascot = el('div', { class: 'loading-mascot', 'aria-hidden': 'true' });
-    $mascot.innerHTML = window.svg3dImg ? window.svg3dImg('guinea-pig', 'loading-mascot-img') : '🐹';
+    // v300 loading 吉祥物：有攜帶寵物就秀寵物，沒有秀島徽章
+    try {
+      const ap = window.Rewards && Rewards.getActivePartner && Rewards.getActivePartner(currentPlayer());
+      if (ap && ap.monster && window.getMonsterImgSrc) {
+        const img = el('img', { class: 'loading-mascot-img', alt: '' });
+        img.src = window.getMonsterImgSrc(ap.monster);
+        $mascot.appendChild(img);
+      } else {
+        $mascot.innerHTML = window.svg3dImg ? window.svg3dImg('crest', 'loading-mascot-img') : '🧱';
+      }
+    } catch (_) {
+      $mascot.innerHTML = window.svg3dImg ? window.svg3dImg('crest', 'loading-mascot-img') : '🧱';
+    }
     const $barFill = el('div', { class: 'loading-bar-fill' });
     const $pct = el('div', { class: 'loading-pct', 'aria-live': 'polite' }, enUi ? 'Loading… 0%' : '載入中… 0%');
     const $tip = el('div', { class: 'loading-tip' }, tips[rand(0, tips.length - 1)]);

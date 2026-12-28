@@ -159,7 +159,7 @@ window.MONSTER_SKILLS = {
   combo: {
     id: 'combo', icon: '🔥', name: '連擊系', color: '#ef4444', badge: '爆氣連擊',
     short: '連對 3 題爆氣＋額外傷害',
-    desc: '連續答對 3 題時，天竺鼠進入爆氣模式並對怪獸造成額外 +1 傷害'
+    desc: '連續答對 3 題時，夥伴爆氣連擊，對怪獸造成 2 倍傷害'
   }
 };
 
