@@ -6589,3 +6589,28 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .scale-hang-simple .scale-weight{background:none!important;border:none!important;box-shadow:none!important;padding:0;min-width:0;min-height:0}
 .scale-tray{width:138px;height:16px;margin:-4px auto 0;border-radius:0 0 70px 70px/0 0 16px 16px;background:linear-gradient(180deg,#ffe9b0,#b57f1e);box-shadow:0 6px 10px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){.scale-beam-simple,.scale-hang-simple{transition:none!important}}
+
+/* v306 天秤放棄砝碼形狀：大數字牌坐在水平檯面上，數字大而清楚 */
+.scale-plaque{display:flex;align-items:center;justify-content:center;width:122px;height:96px;margin:0 auto;
+  border-radius:18px;border:3px solid #8a5a12;background:linear-gradient(180deg,#fff8e1,#ffe9b0);
+  color:#2b1a00;box-shadow:0 6px 0 rgba(90,55,5,.55),0 10px 18px rgba(0,0,0,.4);line-height:1}
+.scale-plaque.is-mystery{background:linear-gradient(180deg,#6d28d9,#4c1d95);border:3px dashed #f6d488;
+  color:#ffe066;font-size:58px;font-weight:900;animation:scalePulse 1.15s ease-in-out infinite alternate}
+.scale-plaque.is-placed{background:linear-gradient(180deg,#bbf7d0,#4ade80);border-color:#14532d;color:#052e16}
+.scale-plaque .dec-text{font-size:42px;font-weight:900;letter-spacing:.01em}
+.scale-plaque .frac-stack{font-size:34px}
+.scale-plaque .frac-bar{height:5px;min-width:44px;margin:4px 0}
+.scale-unit-stack{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+.scale-big-num{font-size:42px;font-weight:900}
+.scale-unit-name{font-size:21px;font-weight:900}
+.scale-opt-btn{background:linear-gradient(180deg,#fff8e1,#ffe9b0)!important;border:3px solid #8a5a12!important;
+  color:#2b1a00!important;min-height:108px;padding:8px 4px;box-shadow:0 6px 0 rgba(90,55,5,.55)!important}
+.scale-opt-btn .dec-text{font-size:40px;font-weight:900}
+.scale-opt-btn .frac-stack{font-size:32px}
+.scale-opt-btn .frac-bar{height:5px;min-width:42px;margin:4px 0}
+.scale-opt-btn .scale-big-num{font-size:40px}
+.scale-opt-btn .scale-unit-name{font-size:20px}
+.scale-opt-btn:hover:not(:disabled){background:linear-gradient(180deg,#ffffff,#fff3cf)!important;border-color:#b57f1e!important}
+.scale-opt-btn.right{background:linear-gradient(180deg,#4ade80,#16a34a)!important;border-color:#14532d!important;color:#fff!important}
+.scale-opt-btn.wrong{background:linear-gradient(180deg,#fecaca,#fca5a5)!important;border-color:#dc2626!important;color:#7f1d1d!important;opacity:.8}
+@media (prefers-reduced-motion:reduce){.scale-plaque.is-mystery{animation:none!important}}
