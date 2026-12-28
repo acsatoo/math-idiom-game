@@ -1,5 +1,5 @@
 /* 3D 角色套裝系統（v202，v203 去背透明化，v211 武器主題化）
-   - 每位玩家 9 套整套造型（同一人換造型，AI 生成 3D 圖，base64 內嵌於 js/suits-data.js＋js/suits-data2-*.js（v280 新增 9 套）（push-files 只支援 UTF-8、二進位推不上去））。
+   - 每位玩家 10 套整套造型（同一人換造型，AI 生成 3D 圖，base64 內嵌於 js/suits-data.js＋js/suits-data2-*.js（v280 新增 9 套、v284 新增 3 套並統一尺寸 480×640、角色高 600、腳底對齊）（push-files 只支援 UTF-8、二進位推不上去））。
    - 商店只賣套裝，不再賣單品；舊單品（v197-v201）已買者由 Rewards 一次性全額退幣遷移，
      LEGACY_PRICES 保留舊價格表供退幣計算（與後端 google-apps-script.gs 同步）。
    - 存檔格式 shopBought._outfit = { v:2, ownedSuits:[suitId], equippedSuit:suitId,
@@ -19,6 +19,7 @@
     { id: 'ollie-fire',   player: 'Ollie', name: '消防小英雄', price: 1800, rarity: 'rare',   desc: '水柱沖沖沖，怪獸火氣全消！' },
     { id: 'ollie-dragon', player: 'Ollie', name: '龍皇戰袍', price: 3000, rarity: 'legend', desc: '傳說龍皇金光戰袍！' },
     { id: 'ollie-mecha',  player: 'Ollie', name: '機甲戰士',   price: 3500, rarity: 'legend', desc: '傳說機甲裝甲，能量砲全開！' },
+    { id: 'ollie-sun',    player: 'Ollie', name: '黃金太陽神', price: 4000, rarity: 'legend', desc: '傳說太陽神金冠，太陽權杖發光！' },
     /* 珊珊 */
     { id: 'shan-princess', player: '珊珊', name: '星空公主', price: 0,    rarity: 'default', desc: '招牌星空公主，魔法棒閃閃發亮。' },
     { id: 'shan-ice',      player: '珊珊', name: '冰雪公主', price: 300,  rarity: 'common',      desc: '冰藍長裙，雪花飛舞。' },
@@ -29,6 +30,7 @@
     { id: 'shan-unicorn',  player: '珊珊', name: '彩虹獨角獸', price: 1800, rarity: 'rare',      desc: '彩虹裙子，星星魔法棒閃亮亮！' },
     { id: 'shan-queen',    player: '珊珊', name: '星空女王', price: 3000, rarity: 'legend',    desc: '傳說星空女王，星辰聽令！' },
     { id: 'shan-phoenix',  player: '珊珊', name: '鳳凰女王',   price: 3500, rarity: 'legend',    desc: '傳說鳳凰羽衣，火焰女王登場！' },
+    { id: 'shan-moon',     player: '珊珊', name: '月光公主',   price: 4000, rarity: 'legend',    desc: '傳說月光公主，彎月魔法棒閃亮！' },
     /* Vic */
     { id: 'vic-street', player: 'Vic', name: '街頭蛇板', price: 0,    rarity: 'default', desc: '招牌 hoodie＋黑橘蛇板。' },
     { id: 'vic-racer',  player: 'Vic', name: '賽車手',   price: 300,  rarity: 'common',  desc: '全速衝刺，冠軍就是我！' },
@@ -38,7 +40,8 @@
     { id: 'vic-tech',   player: 'Vic', name: '未來科技戰士', price: 1500, rarity: 'rare',   desc: '未來戰甲，霓虹光邊。' },
     { id: 'vic-explorer', player: 'Vic', name: '叢林探險家', price: 1800, rarity: 'rare',   desc: '水晶火把照亮寶藏之路！' },
     { id: 'vic-dragon', player: 'Vic', name: '龍皇戰袍', price: 3000, rarity: 'legend', desc: '傳說龍皇金光戰袍！' },
-    { id: 'vic-thunder',  player: 'Vic', name: '雷霆戰神',   price: 3500, rarity: 'legend', desc: '傳說雷霆鎧甲，閃電長槍出擊！' }
+    { id: 'vic-thunder',  player: 'Vic', name: '雷霆戰神',   price: 3500, rarity: 'legend', desc: '傳說雷霆鎧甲，閃電長槍出擊！' },
+    { id: 'vic-samurai',  player: 'Vic', name: '黃金武士',   price: 4000, rarity: 'legend', desc: '傳說黃金武士鎧甲，武士刀出鞘！' }
   ];
   const BY_ID = {};
   SUITS.forEach(s => { BY_ID[s.id] = s; });
