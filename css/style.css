@@ -6593,3 +6593,13 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .outfit-shop-avatar{position:relative}
 .outfit-shop-avatar.locked .suit-img{filter:grayscale(1) brightness(.55) contrast(.9) blur(1.6px) drop-shadow(0 10px 18px rgba(8,12,32,.55));opacity:.85}
 .outfit-shop-lock-badge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(10,16,40,.78);border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:.95rem;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
+
+/* ===== v295 武器解鎖：商店武器按鈕/狀態（未解鎖顯示無武器版圖） ===== */
+.outfit-shop-selected .outfit-shop-weapon-status{color:#a5e8ff!important;font-weight:900}
+.outfit-shop-weapon{background:linear-gradient(180deg,#7dd3fc,#0284c7)!important;color:#fff!important}
+.outfit-shop-weapon-locked{opacity:.75}
+.outfit-shop-weapon-on{color:#a5e8ff!important}
+
+/* v296 攻擊力顯示：戰鬥英雄攻標籤＋商店攻擊力行（高對比） */
+.hero-atk-tag{margin-left:6px}
+.outfit-shop-selected .outfit-shop-attack{color:#ffb3b3!important;font-weight:900}

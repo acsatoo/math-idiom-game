@@ -564,6 +564,10 @@
     try {
       const outfit = window.Rewards && Rewards.getOutfit ? Rewards.getOutfit(player) : null;
       suitId = (outfit && outfit.equippedSuit) || '';
+      // v295 武器解鎖狀態併入 key，解鎖當下戰鬥/吉祥物即時換上有武器版
+      if (suitId && window.Outfit && Outfit.weaponUnlockedOf) {
+        suitId += Outfit.weaponUnlockedOf(outfit, suitId) ? ':w1' : ':w0';
+      }
     } catch (e) { suitId = ''; }
     return player + ':' + suitId;
   }
@@ -625,6 +629,23 @@
     let bAtk = atk || m.atk;
     let heroHp = hMax;
     let bossHp = bMax;
+    /* v296 英雄攻擊力：依裝備套裝稀有度/星等/武器（Outfit.attackForSuit）；
+       答對扣怪血＝攻擊力（夥伴連擊/爆氣胡蘿蔔再 ×2），血扣光提前獲勝。
+       54088 測試模式用目前程度玩家的模擬造型計算。 */
+    const heroAtk = (() => {
+      try {
+        if (!window.Outfit || !Outfit.attackForSuit) return 1;
+        const player = currentPlayer();
+        const outfit = window.Rewards && Rewards.getOutfit
+          ? Rewards.getOutfit(player, state.testMode ? { test: true } : undefined) : null;
+        const suit = outfit && Outfit.suitById(outfit.equippedSuit);
+        if (!suit) return 1;
+        return Outfit.attackForSuit(suit, Outfit.suitStarsOf(outfit, suit.id),
+          Outfit.weaponUnlockedOf(outfit, suit.id));
+      } catch (e) { return 1; }
+    })();
+    const fmtDmg = (v) => window.Outfit && Outfit.formatAttack
+      ? Outfit.formatAttack(v) : String(Math.round(v * 100) / 100);
     let slain = 0;
     let combo = 0;
 
@@ -635,7 +656,10 @@
     const $heroFill = el('div', { class: 'hp-fill hero' });
     const $bossFill = el('div', { class: 'hp-fill boss' });
     const $heroBox = el('div', { class: 'hp-box' },
-      el('div', { class: 'hp-label' }, el('span', null, enUi ? '🧱 HERO' : '🧱 方塊騎士'), $heroHpTxt),
+      el('div', { class: 'hp-label' },
+        el('span', null, enUi ? '🧱 HERO' : '🧱 方塊騎士',
+          el('span', { class: 'atk-tag hero-atk-tag' }, enUi ? `ATK ${fmtDmg(heroAtk)}` : `攻${fmtDmg(heroAtk)}`)),
+        $heroHpTxt),
       el('div', { class: 'hp-track' }, $heroTrail, $heroFill)
     );
     const $bossInfo = el('div', { class: 'hp-label boss-label' });
@@ -949,7 +973,7 @@
     function sync() {
       refreshHeroNode($hero); // v291 造型中途變更（購買/同步）即時換上
       $heroHpTxt.textContent = `${heroHp} / ${hMax}`;
-      $bossHpTxt.textContent = `${bossHp} / ${bMax}`;
+      $bossHpTxt.textContent = `${Math.ceil(bossHp)} / ${bMax}`; // v296 小數血量顯示無條件進位
       const hPct = Math.max(0, (heroHp / hMax) * 100) + '%';
       const bPct = Math.max(0, (bossHp / bMax) * 100) + '%';
       $heroFill.style.width = hPct;
@@ -1037,7 +1061,7 @@
       const isPartnerCombo = !!(activePartner && activePartner.comboBonus && combo > 0 && combo % 3 === 0);
       const isCarrot = doubleDmgLeft > 0;
       if (isCarrot) doubleDmgLeft--;
-      const dmg = (isPartnerCombo ? 2 : 1) * (isCarrot ? 2 : 1);
+      const dmg = Math.round(heroAtk * (isPartnerCombo ? 2 : 1) * (isCarrot ? 2 : 1) * 100) / 100;
       bossHp = Math.max(0, bossHp - dmg);
       if ((isPartnerCombo || isCarrot) && showPig && gpLevel < 4) {
         setPigLevel(4); // 爆氣模式：天竺鼠直接進入狂轉爆氣！
@@ -1052,12 +1076,12 @@
       shakeStage((isPartnerCombo || isCarrot) ? 'shake-lg' : 'shake-sm');
       showFx(
         isCarrot
-          ? (enUi ? `⚡ CARROT x2! -${dmg}` : `⚡ 爆氣胡蘿蔔雙倍！-${dmg}`)
+          ? (enUi ? `⚡ CARROT x2! -${fmtDmg(dmg)}` : `⚡ 爆氣胡蘿蔔雙倍！-${fmtDmg(dmg)}`)
           : (isPartnerCombo
-            ? (enUi ? `🔥 PARTNER BURST! -${dmg}` : `🔥 夥伴爆氣連擊！-${dmg}`)
+            ? (enUi ? `🔥 PARTNER BURST! -${fmtDmg(dmg)}` : `🔥 夥伴爆氣連擊！-${fmtDmg(dmg)}`)
             : (isCrit
-              ? (enUi ? `⚡ CRIT SLASH! -1` : `⚡ 爆擊斬殺！-1`)
-              : (enUi ? '⚔️ SLASH! -1' : '⚔️ 砍中怪獸！-1'))),
+              ? (enUi ? `⚡ CRIT SLASH! -${fmtDmg(dmg)}` : `⚡ 爆擊斬殺！-${fmtDmg(dmg)}`)
+              : (enUi ? `⚔️ SLASH! -${fmtDmg(dmg)}` : `⚔️ 砍中怪獸！-${fmtDmg(dmg)}`))),
         (isCarrot || isPartnerCombo || isCrit) ? 'crit' : 'slash'
       );
       if (bossHp === 0) {
@@ -1123,7 +1147,8 @@
       bossMaxHp: () => bMax,
       bossAtk: () => bAtk,
       heroHp: () => heroHp,
-      bossHp: () => bossHp,
+      bossHp: () => Math.ceil(bossHp), // v296 對外整數（題數/進度語意不被小數血量弄壞）
+      heroAttack: () => heroAtk,
       isPerfect: () => heroHp === hMax,
       slainCount: () => slain,
       isHeroDead: () => heroHp <= 0,
@@ -1148,7 +1173,7 @@
   }
 
   /* ---------- v293 升星全螢幕慶祝：光芒放射＋星星逐顆飛入＋彩帶＋音效 ---------- */
-  function showStarUpCelebration(suit, stars) {
+  function showStarUpCelebration(suit, stars, outfit) {
     if (!suit || !window.Outfit) return;
     document.querySelectorAll('.starup-overlay').forEach(n => n.remove());
     const bonus = Outfit.coinBonusForSuit(suit, stars);
@@ -1165,12 +1190,42 @@
       el('div', { class: 'starup-rays', 'aria-hidden': 'true' }),
       el('div', { class: 'starup-card' },
         el('div', { class: 'starup-title' }, stars >= Outfit.MAX_STARS ? '🌟 滿星啦！🌟' : '⭐ 升星成功！⭐'),
-        el('div', { class: 'starup-figure', html: Outfit.renderSuitPreview(suit, { lazy: false }) }),
+        el('div', { class: 'starup-figure', html: Outfit.renderSuitPreview(suit, { lazy: false, outfit }) }),
         el('div', { class: 'starup-name' }, `「${suit.name}」${stars} 星`),
         starRow,
         bonus ? el('div', { class: 'starup-effect' },
           `🪙 金幣加成機率 ${bonus.chance}% ×${bonus.multiplier}`) : null,
         el('button', { class: 'starup-close', type: 'button' }, '太棒了！🎉')
+      ));
+    const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') close(); };
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    sfx('starup');
+    confetti(200);
+    setTimeout(() => { if (overlay.isConnected) confetti(160); }, 700);
+    setTimeout(() => { if (overlay.isConnected) confetti(120); }, 1500);
+    setTimeout(close, 4200);
+    const btn = overlay.querySelector('.starup-close');
+    if (btn) btn.focus();
+  }
+
+  /* ---------- v295 武器解鎖全螢幕慶祝（比照升星誇張展示） ---------- */
+  function showWeaponCelebration(suit) {
+    if (!suit || !window.Outfit) return;
+    document.querySelectorAll('.starup-overlay').forEach(n => n.remove());
+    const overlay = el('div', {
+      class: 'starup-overlay', role: 'dialog', 'aria-modal': 'true',
+      'aria-label': `${suit.name} 武器解鎖`
+    },
+      el('div', { class: 'starup-rays', 'aria-hidden': 'true' }),
+      el('div', { class: 'starup-card' },
+        el('div', { class: 'starup-title' }, '⚔️ 武器解鎖！⚔️'),
+        el('div', { class: 'starup-figure', html: Outfit.renderSuitPreview(suit, { lazy: false, weapon: true }) }),
+        el('div', { class: 'starup-name' }, `「${suit.name}」拿起武器啦！`),
+        el('div', { class: 'starup-effect' }, '首頁、商店與戰鬥畫面都換上有武器版'),
+        el('button', { class: 'starup-close', type: 'button' }, '太帥了！🎉')
       ));
     const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') close(); };
@@ -1379,7 +1434,8 @@
       message = result && result.ok ? okMsg : ((result && result.reason) || '操作失敗，請再試一次');
       if (result && result.ok) {
         dirty = true; refreshHeroOutfits();
-        if (result.upgraded && result.suit) showStarUpCelebration(result.suit, result.stars);
+        if (result.weapon && result.suit) showWeaponCelebration(result.suit);
+        else if (result.upgraded && result.suit) showStarUpCelebration(result.suit, result.stars, outfit);
         else { confetti(45); sfx('ko'); }
       }
       else sfx('bad');
@@ -1392,8 +1448,12 @@
       const isOwned = suit.price === 0 || owned.has(suit.id);
       const isEquipped = outfit.equippedSuit === suit.id;
       const stars = Outfit.suitStarsOf(outfit, suit.id);
-      const canUpgrade = isOwned && suit.price > 0 && stars < Outfit.MAX_STARS;
+      const canUpgrade = isOwned && suit.price > 0 && !suit.limited && stars < Outfit.MAX_STARS;
       const shortCoins = (!isOwned || canUpgrade) && !state.testMode ? suit.price - coinsNow() : 0;
+      const weaponOn = Outfit.weaponUnlockedOf(outfit, suit.id);
+      const weaponPrice = Outfit.weaponPriceForSuit(suit);
+      const weaponShort = isOwned && suit.price > 0 && !weaponOn && !state.testMode
+        ? weaponPrice - coinsNow() : 0;
       const bonusNow = Outfit.coinBonusForSuit(suit, isOwned ? stars : 1);
       const bonusMax = Outfit.coinBonusForSuit(suit, Outfit.MAX_STARS);
       const $closeBtn = el('button', {
@@ -1424,10 +1484,34 @@
         }, state.testMode
           ? `⭐ ∞ 升到 ${stars + 1} 星`
           : `⭐ 🪙 ${suit.price} 升到 ${stars + 1} 星（機率 +5%）`));
-      } else if (isOwned && suit.price > 0 && stars >= Outfit.MAX_STARS) {
+      } else if (isOwned && suit.price > 0 && !suit.limited && stars >= Outfit.MAX_STARS) {
         actionBtns.push(el('button', {
           class: 'action-btn c-blue outfit-shop-action outfit-shop-maxstar', type: 'button', disabled: true
         }, `🌟 ${Outfit.MAX_STARS} 星滿星！`));
+      }
+      if (suit.limited) {
+        actionBtns.push(el('button', {
+          class: 'action-btn c-blue outfit-shop-action outfit-shop-cny', type: 'button', disabled: true
+        }, Outfit.isCnyHoliday()
+          ? '🧧 新年假期中：獲勝金幣無條件 ×3！（2/11 套裝消失）'
+          : '🧧 農曆年假期 2/4–2/10 金幣 ×3，2/11 套裝消失'));
+      } else if (suit.price > 0 && !isOwned) {
+        actionBtns.push(el('button', {
+          class: 'action-btn c-blue outfit-shop-action outfit-shop-weapon-locked', type: 'button', disabled: true
+        }, `⚔️ 武器 ${weaponPrice} 金幣（先解鎖造型才能解鎖武器）`));
+      } else if (suit.price > 0 && !weaponOn) {
+        actionBtns.push(el('button', {
+          class: 'action-btn c-orange outfit-shop-action outfit-shop-weapon' + (weaponShort > 0 ? ' cant-afford' : ''),
+          type: 'button',
+          onclick: () => refreshAfter(Rewards.buyWeapon(player, suit.id, testOpt),
+            `⚔️「${suit.name}」武器解鎖，已自動裝備！`)
+        }, state.testMode
+          ? `⚔️ ∞ 解鎖「${suit.name}」武器`
+          : `⚔️ 🪙 ${weaponPrice} 解鎖武器（造型價 2/3）`));
+      } else if (suit.price > 0 && weaponOn) {
+        actionBtns.push(el('button', {
+          class: 'action-btn c-blue outfit-shop-action outfit-shop-weapon-on', type: 'button', disabled: true
+        }, `⚔️ 武器已解鎖「${suit.name}」`));
       }
       const $card = el('div', { class: 'outfit-shop-card' },
         el('div', { class: 'outfit-shop-head' },
@@ -1450,15 +1534,31 @@
                 optSpeakBtn(() => `${suit.name}${stars ? `，${stars} 星` : ''}。${suit.desc || ''}`)),
               el('span', null, `${rarityName[suit.rarity] || suit.rarity}・${suit.desc || ''}`),
               el('span', { class: 'outfit-shop-effect' },
-                bonusNow
+                suit.limited
+                  ? (Outfit.isCnyHoliday()
+                    ? '🧧 新年假期效果：獲勝抽到金幣無條件 ×3！'
+                    : '🧧 新年限定：農曆年假期（2/4–2/10）獲勝金幣無條件 ×3，假期結束套裝消失')
+                  : bonusNow
                   ? (isOwned
                     ? `🪙 ${stars} 星效果：獲勝抽到金幣時 ${bonusNow.chance}% 機率 ×${bonusNow.multiplier}` +
                       (canUpgrade ? '（升星再 +5%）' : '（滿星！）')
                     : `🪙 1 星效果：${bonusNow.chance}% 機率 ×${bonusNow.multiplier}，重複購買升星每星 +5%（最高 ${Outfit.MAX_STARS} 星 ${bonusMax.chance}%）`)
                   : '🪙 套裝效果：無金幣加成'),
+              el('span', { class: 'outfit-shop-attack' },
+                `⚔️ 攻擊力 ${Outfit.formatAttack(Outfit.attackForSuit(suit, isOwned ? stars : 1, weaponOn))}` +
+                (suit.price > 0 && !suit.limited && !weaponOn ? '（解鎖武器 +0.5）' : '') +
+                '：答對扣怪獸這麼多血，血扣光提前獲勝！'),
+              suit.price > 0 && !suit.limited
+                ? el('span', { class: 'outfit-shop-weapon-status' },
+                    !isOwned ? `⚔️ 武器：先買造型，再花 ${weaponPrice} 金幣解鎖`
+                      : weaponOn ? '⚔️ 武器：已解鎖（有武器版）'
+                      : `⚔️ 武器：未解鎖（無武器版），${weaponPrice} 金幣解鎖`)
+                : null,
               shortCoins > 0
                 ? el('span', { class: 'outfit-shop-short' }, `🪙 金幣還不夠，還差 ${shortCoins} 金幣（目前 ${coinsNow()}）`)
-                : null
+                : (weaponShort > 0
+                  ? el('span', { class: 'outfit-shop-short' }, `🪙 解鎖武器金幣還不夠，還差 ${weaponShort} 金幣（目前 ${coinsNow()}）`)
+                  : null)
             ),
             actionBtns,
             state.testMode ? el('button', {
@@ -1466,10 +1566,15 @@
               onclick: () => {
                 let last = null;
                 suits.forEach(x => { if (x.price > 0 && !owned.has(x.id)) last = Rewards.buySuit(player, x.id, testOpt); });
+                suits.forEach(x => {
+                  if (x.price > 0 && !x.limited && !Outfit.weaponUnlockedOf(Rewards.getOutfit(player, testOpt), x.id)) {
+                    last = Rewards.buyWeapon(player, x.id, testOpt);
+                  }
+                });
                 refreshAfter(last && last.ok ? last : { ok: true, outfit: Rewards.getOutfit(player, testOpt) },
-                  '🪙 ∞ 全部買下了，隨便換裝！');
+                  '🪙 ∞ 全部買下了（含武器），隨便換裝！');
               }
-            }, '🪙 ∞ 全部買下（54088）') : null
+            }, '🪙 ∞ 全部買下含武器（54088）') : null
           ),
           el('div', { class: 'outfit-shop-main' },
             el('div', { class: 'outfit-shop-grid suit-shop-grid' },
@@ -1486,21 +1591,23 @@
                     selectedId = x.id;
                     trySuitId = x.id;
                     message = wearing ? `目前穿著「${x.name}」`
-                      : has ? `試穿「${x.name}」${xStars} 星中，按裝備就換上`
+                      : has ? `試穿「${x.name}」${xStars} 星中${x.price > 0 ? (Outfit.weaponUnlockedOf(outfit, x.id) ? '（有武器版）' : '（無武器版，可解鎖武器）') : ''}，按裝備就換上`
                       : `🔒 神秘試穿「${x.name}」中，購買後揭曉真面目並自動裝備`;
                     if (state.level === 'k') speak(x.name);
                     render();
                   }
                 },
-                  el('span', { class: 'outfit-shop-rarity rarity-' + x.rarity }, rarityName[x.rarity] || x.rarity),
+                  el('span', { class: 'outfit-shop-rarity rarity-' + x.rarity }, x.limited ? '🧧 限定' : (rarityName[x.rarity] || x.rarity)),
                   el('span', {
                     class: 'outfit-shop-item-art suit-shop-item-art',
-                    html: Outfit.renderSuitPreview(x, { lazy: x.price > 0 })
+                    html: Outfit.renderSuitPreview(x, { lazy: x.price > 0, outfit })
                   }),
                   el('span', { class: 'outfit-shop-item-name' }, x.name),
                   xStars ? el('span', { class: 'outfit-shop-stars' }, Outfit.starText(xStars)) : null,
                   el('span', { class: 'outfit-shop-item-meta' },
-                    wearing ? '✅ 穿著中' : has ? (x.price === 0 ? '免費' : '衣櫃已有')
+                    wearing ? '✅ 穿著中' : has ? (x.price === 0 ? '免費'
+                        : x.limited ? '衣櫃已有・🧧假期金幣×3'
+                        : (Outfit.weaponUnlockedOf(outfit, x.id) ? '衣櫃已有・⚔️武器已解鎖' : '衣櫃已有・⚔️武器未解鎖'))
                       : (state.testMode ? `🔒 🪙 ${x.price}・∞` : `🔒 🪙 ${x.price}`))
                 );
                 return withOptSpeak($btn, () => `${x.name}。${x.desc || ''}`);

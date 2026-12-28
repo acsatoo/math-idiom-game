@@ -2119,9 +2119,10 @@
     function goNext() {
       clearTimeout(nextTimer);
       if (battle.isHeroDead()) return finish();
+      // v296 怪血扣光直接勝利結算（不再把整段對話講完）
+      if (battle.isBossDead()) return finish();
       if (!isLastTurn()) { tIdx++; return showTurn(); }
-      // 情境講完才結算（夥伴／道具爆氣提早打倒怪獸，也先把這段對話講完）
-      if (battle.isBossDead() || sIdx >= selected.length - 1) return finish();
+      if (sIdx >= selected.length - 1) return finish();
       sIdx++; tIdx = 0; log = [];
       showTurn();
     }

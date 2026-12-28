@@ -2265,9 +2265,10 @@
         App.confetti(14);
         updateHud();
         $fb.innerHTML = '';
-        if (filled >= totalHoles) {
+        if (filled >= totalHoles || battle.isBossDead()) {
           $fb.innerHTML = '';
-        $fb.appendChild(el('div', { class: 'feedback good' }, '🎉 整盤完成，太厲害了！'));
+        $fb.appendChild(el('div', { class: 'feedback good' },
+          filled >= totalHoles ? '🎉 整盤完成，太厲害了！' : '💥 怪獸血量扣光，提前獲勝！'));
           finishTimer = setTimeout(finish, 1000);
         } else {
           // 自動跳到下一個空格，減少點擊
@@ -2681,8 +2682,10 @@
       const next = pieces.find(p => !p.placed);
       selectedId = next ? next.id : null;
       renderTray();
-      if (placed >= total) {
-        feedback('good', `🎉 拼好了！${fig.emoji} ${fig.name}完成，太厲害了！`);
+      if (placed >= total || battle.isBossDead()) {
+        feedback('good', placed >= total
+          ? `🎉 拼好了！${fig.emoji} ${fig.name}完成，太厲害了！`
+          : '💥 怪獸血量扣光，提前獲勝！');
         finishTimer = setTimeout(finish, 1000);
       } else {
         feedback('good', `🎉 放對了！還剩 ${total - placed} 片，繼續拼出${fig.emoji} ${fig.name}！`);

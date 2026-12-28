@@ -30,6 +30,12 @@
  * 在本檔清洗/合併；升星比照新套裝綁定扣款額度與購買力 gate（每升 1 星
  * 收該套裝原價），偽造免費升星會被截斷＋強制扣款。未重新部署時舊後端
  * 丟棄星等欄位（本機保留、換裝置不同步），必須依上方步驟部署新版本。
+ *
+ * 【v295 武器解鎖】_outfit.weaponUnlocked（0/1，0=收回墓碑）/weaponAt
+ * 在本檔清洗/合併；武器必須先擁有套裝，解鎖比照升星綁定扣款額度與
+ * 購買力 gate（武器價＝套裝價 2/3 取整數），偽造免費解鎖會被截斷＋
+ * 強制扣款。未重新部署時舊後端丟棄武器欄位（本機保留、換裝置不同步），
+ * 必須依上方步驟部署新版本。
  */
 
 const SHEET_PLAYERS = 'Players';
@@ -62,16 +68,28 @@ const LIMITS = {
 // 後端用它清洗 _outfit v2（套裝必須屬於該玩家），也用價格做購買扣款驗證；
 // 改目錄價格/新增套裝時，這裡必須同步更新並重新部署，否則新套裝會被後端丟棄。
 const SUIT_PRICES = {
-  'ollie-street': 0, 'ollie-ninja': 300, 'ollie-knight': 500, 'ollie-space': 1000, 'ollie-pirate': 1500, 'ollie-dragon': 3000, 'ollie-dino': 800, 'ollie-fire': 1800, 'ollie-mecha': 3500, 'ollie-sun': 4000,
-  'shan-princess': 0, 'shan-ice': 300, 'shan-mermaid': 500, 'shan-ballet': 1000, 'shan-elf': 1500, 'shan-queen': 3000, 'shan-flower': 800, 'shan-unicorn': 1800, 'shan-phoenix': 3500, 'shan-moon': 4000,
-  'vic-street': 0, 'vic-racer': 300, 'vic-ninja': 500, 'vic-knight': 1000, 'vic-tech': 1500, 'vic-dragon': 3000, 'vic-basket': 800, 'vic-explorer': 1800, 'vic-thunder': 3500, 'vic-samurai': 4000
+  'ollie-street': 0, 'ollie-cny': 500, 'ollie-ninja': 300, 'ollie-knight': 500, 'ollie-space': 1000, 'ollie-pirate': 1500, 'ollie-dragon': 3000, 'ollie-dino': 800, 'ollie-fire': 1800, 'ollie-mecha': 3500, 'ollie-sun': 4000,
+  'shan-princess': 0, 'shan-cny': 500, 'shan-ice': 300, 'shan-mermaid': 500, 'shan-ballet': 1000, 'shan-elf': 1500, 'shan-queen': 3000, 'shan-flower': 800, 'shan-unicorn': 1800, 'shan-phoenix': 3500, 'shan-moon': 4000,
+  'vic-street': 0, 'vic-cny': 500, 'vic-racer': 300, 'vic-ninja': 500, 'vic-knight': 1000, 'vic-tech': 1500, 'vic-dragon': 3000, 'vic-basket': 800, 'vic-explorer': 1800, 'vic-thunder': 3500, 'vic-samurai': 4000
 };
 const SUIT_DEFAULT = { Ollie: 'ollie-street', '珊珊': 'shan-princess', Vic: 'vic-street' };
 const SUIT_OWNER = {
-  'ollie-street': 'Ollie', 'ollie-ninja': 'Ollie', 'ollie-knight': 'Ollie', 'ollie-space': 'Ollie', 'ollie-pirate': 'Ollie', 'ollie-dragon': 'Ollie', 'ollie-dino': 'Ollie', 'ollie-fire': 'Ollie', 'ollie-mecha': 'Ollie', 'ollie-sun': 'Ollie',
-  'shan-princess': '珊珊', 'shan-ice': '珊珊', 'shan-mermaid': '珊珊', 'shan-ballet': '珊珊', 'shan-elf': '珊珊', 'shan-queen': '珊珊', 'shan-flower': '珊珊', 'shan-unicorn': '珊珊', 'shan-phoenix': '珊珊', 'shan-moon': '珊珊',
-  'vic-street': 'Vic', 'vic-racer': 'Vic', 'vic-ninja': 'Vic', 'vic-knight': 'Vic', 'vic-tech': 'Vic', 'vic-dragon': 'Vic', 'vic-basket': 'Vic', 'vic-explorer': 'Vic', 'vic-thunder': 'Vic', 'vic-samurai': 'Vic'
+  'ollie-street': 'Ollie', 'ollie-cny': 'Ollie', 'ollie-ninja': 'Ollie', 'ollie-knight': 'Ollie', 'ollie-space': 'Ollie', 'ollie-pirate': 'Ollie', 'ollie-dragon': 'Ollie', 'ollie-dino': 'Ollie', 'ollie-fire': 'Ollie', 'ollie-mecha': 'Ollie', 'ollie-sun': 'Ollie',
+  'shan-princess': '珊珊', 'shan-cny': '珊珊', 'shan-ice': '珊珊', 'shan-mermaid': '珊珊', 'shan-ballet': '珊珊', 'shan-elf': '珊珊', 'shan-queen': '珊珊', 'shan-flower': '珊珊', 'shan-unicorn': '珊珊', 'shan-phoenix': '珊珊', 'shan-moon': '珊珊',
+  'vic-street': 'Vic', 'vic-cny': 'Vic', 'vic-racer': 'Vic', 'vic-ninja': 'Vic', 'vic-knight': 'Vic', 'vic-tech': 'Vic', 'vic-dragon': 'Vic', 'vic-basket': 'Vic', 'vic-explorer': 'Vic', 'vic-thunder': 'Vic', 'vic-samurai': 'Vic'
 };
+// v295 武器解鎖價：套裝價 2/3 取整數（與 js/outfit.js weaponPriceForSuit 一致）
+// v297 新年限定套裝道具即本體：無武器解鎖（價 0、不收費）、不升星；
+// 2027-02-11（Asia/Taipei）起過期消失，cleanOutfit_ 直接丟棄、舊快照不能復活。
+const CNY_SUIT_IDS = { 'ollie-cny': true, 'shan-cny': true, 'vic-cny': true };
+function isCnyExpired_() {
+  return Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd') >= '2027-02-11';
+}
+function weaponPrice_(id) {
+  if (CNY_SUIT_IDS[id]) return 0;
+  const price = SUIT_PRICES[id] || 0;
+  return price > 0 ? Math.floor(price * 2 / 3) : 0;
+}
 // 舊單品價格表（v197-v201 共 84 件）：只供一次性全額退幣驗證，不再販售。
 const LEGACY_PRICES = {
   // boy-top
@@ -324,8 +342,17 @@ function cleanOutfit_(raw, player) {
   const suitStars = {};
   if (isPlainObject_(raw.suitStars)) {
     Object.keys(raw.suitStars).forEach(id => {
-      if (SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0) {
+      if (SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 && !CNY_SUIT_IDS[id]) {
         suitStars[id] = clampInt_(raw.suitStars[id], 0, 5);
+      }
+    });
+  }
+  const weaponAt = cleanTsMap_(raw.weaponAt);
+  const weaponUnlocked = {};
+  if (isPlainObject_(raw.weaponUnlocked)) {
+    Object.keys(raw.weaponUnlocked).forEach(id => {
+      if (SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 && !CNY_SUIT_IDS[id]) {
+        weaponUnlocked[id] = Number(raw.weaponUnlocked[id]) === 1 ? 1 : 0;
       }
     });
   }
@@ -333,11 +360,15 @@ function cleanOutfit_(raw, player) {
   const seen = {};
   (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
     if (typeof id === 'string' && SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0 &&
-        !seen[id] && ownedSuits.length < 9 &&
+        !(CNY_SUIT_IDS[id] && isCnyExpired_()) &&
+        !seen[id] && ownedSuits.length < 10 &&
         !((revokedSuits[id] || 0) > (suitGrantedAt[id] || 0))) {
       seen[id] = true;
       ownedSuits.push(id);
     }
+  });
+  Object.keys(weaponUnlocked).forEach(id => {
+    if (weaponUnlocked[id] === 1 && !seen[id]) weaponUnlocked[id] = 0; // 未擁有套裝不能有武器
   });
   let equippedSuit = typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null;
   if (!equippedSuit || SUIT_OWNER[equippedSuit] !== player ||
@@ -352,6 +383,8 @@ function cleanOutfit_(raw, player) {
     suitGrantedAt: suitGrantedAt,
     suitStars: suitStars,
     suitStarsAt: suitStarsAt,
+    weaponUnlocked: weaponUnlocked,
+    weaponAt: weaponAt,
     legacyRefunded: !!raw.legacyRefunded,
     legacyRefundCoins: clampInt_(raw.legacyRefundCoins, 0, 100000),
     updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
@@ -558,6 +591,39 @@ function mergeState_(incoming, existing, opts) {
       suitStars[id] = desired <= base ? desired : base + granted;
       if (at > 0) suitStarsAt[id] = at;
     });
+    /* v295 武器合併：逐套 weaponAt 較新者勝（同時間取已解鎖），收回墓碑
+       不被舊快照復活。武器必須先擁有套裝（ownedSet 含本次新買）；
+       新解鎖（雲端原本未解鎖）收武器價併入 outfitRequired 綁扣款 gate，
+       買不起截斷＋clamped。管理員寫入走 admin 路徑不經此合併、不扣款。 */
+    const exWeapons = (exOutfit && exOutfit.weaponUnlocked) || {};
+    const exWeaponAt = (exOutfit && exOutfit.weaponAt) || {};
+    const inWeapons = inOutfit.weaponUnlocked || {};
+    const inWeaponAt = inOutfit.weaponAt || {};
+    const weaponUnlocked = {}, weaponAt = {};
+    const weaponIds = {};
+    [exWeapons, inWeapons, exWeaponAt, inWeaponAt].forEach(m =>
+      Object.keys(m).forEach(id => { weaponIds[id] = true; }));
+    Object.keys(weaponIds).forEach(id => {
+      const exAt = Number(exWeaponAt[id]) || 0, inAt = Number(inWeaponAt[id]) || 0;
+      const pickIn = inAt > exAt ||
+        (inAt === exAt && Number(inWeapons[id]) === 1 && Number(exWeapons[id]) !== 1);
+      const cand = pickIn ? inWeapons[id] : exWeapons[id];
+      const at = Math.max(exAt, inAt);
+      if (cand === undefined) { if (at > 0) weaponAt[id] = at; return; }
+      let want = Number(cand) === 1 ? 1 : 0;
+      if (want === 1 && !ownedSet[id]) want = 0;
+      if (want === 1 && Number(exWeapons[id]) !== 1) {
+        const price = weaponPrice_(id);
+        if (outfitRequired + price > existing.coins + refundAllowance + LIMITS.coinsUp) {
+          if (clamped.indexOf('outfit.weaponUnlocked') < 0) clamped.push('outfit.weaponUnlocked');
+          want = 0;
+        } else {
+          outfitRequired += price;
+        }
+      }
+      weaponUnlocked[id] = want;
+      if (at > 0) weaponAt[id] = at;
+    });
     const exTs = exOutfit ? exOutfit.updatedAt : 0;
     const useIncomingEq = inOutfit.updatedAt > exTs ||
       (inOutfit.updatedAt === exTs && inOutfit.updatedAt > 0);
@@ -577,6 +643,8 @@ function mergeState_(incoming, existing, opts) {
       suitGrantedAt: suitGrantedAt,
       suitStars: suitStars,
       suitStarsAt: suitStarsAt,
+      weaponUnlocked: weaponUnlocked,
+      weaponAt: weaponAt,
       legacyRefunded: refunded,
       legacyRefundCoins: Math.max(
         exOutfit ? exOutfit.legacyRefundCoins : 0, inOutfit.legacyRefundCoins),
