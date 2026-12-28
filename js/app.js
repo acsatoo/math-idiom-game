@@ -1449,7 +1449,9 @@
       const isEquipped = outfit.equippedSuit === suit.id;
       const stars = Outfit.suitStarsOf(outfit, suit.id);
       const canUpgrade = isOwned && suit.price > 0 && !suit.limited && stars < Outfit.MAX_STARS;
-      const shortCoins = (!isOwned || canUpgrade) && !state.testMode ? suit.price - coinsNow() : 0;
+      const starPrice = Outfit.starPriceForSuit(suit); // v298 升星半價
+      const shortCoins = canUpgrade && !state.testMode ? starPrice - coinsNow()
+        : (!isOwned && !state.testMode ? suit.price - coinsNow() : 0);
       const weaponOn = Outfit.weaponUnlockedOf(outfit, suit.id);
       const weaponPrice = Outfit.weaponPriceForSuit(suit);
       const weaponShort = isOwned && suit.price > 0 && !weaponOn && !state.testMode
@@ -1483,7 +1485,7 @@
             `「${suit.name}」升到 ${stars + 1} 星！金幣加成機率 +5%`)
         }, state.testMode
           ? `⭐ ∞ 升到 ${stars + 1} 星`
-          : `⭐ 🪙 ${suit.price} 升到 ${stars + 1} 星（機率 +5%）`));
+          : `⭐ 🪙 ${starPrice} 升到 ${stars + 1} 星（半價・機率 +5%）`));
       } else if (isOwned && suit.price > 0 && !suit.limited && stars >= Outfit.MAX_STARS) {
         actionBtns.push(el('button', {
           class: 'action-btn c-blue outfit-shop-action outfit-shop-maxstar', type: 'button', disabled: true
@@ -1542,7 +1544,7 @@
                   ? (isOwned
                     ? `🪙 ${stars} 星效果：獲勝抽到金幣時 ${bonusNow.chance}% 機率 ×${bonusNow.multiplier}` +
                       (canUpgrade ? '（升星再 +5%）' : '（滿星！）')
-                    : `🪙 1 星效果：${bonusNow.chance}% 機率 ×${bonusNow.multiplier}，重複購買升星每星 +5%（最高 ${Outfit.MAX_STARS} 星 ${bonusMax.chance}%）`)
+                    : `🪙 1 星效果：${bonusNow.chance}% 機率 ×${bonusNow.multiplier}，半價升星每星 +5%（最高 ${Outfit.MAX_STARS} 星 ${bonusMax.chance}%）`)
                   : '🪙 套裝效果：無金幣加成'),
               el('span', { class: 'outfit-shop-attack' },
                 `⚔️ 攻擊力 ${Outfit.formatAttack(Outfit.attackForSuit(suit, isOwned ? stars : 1, weaponOn))}` +

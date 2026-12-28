@@ -27,9 +27,10 @@
  * 已擁有付費造型超過 6 套也會被截斷），必須依上方步驟部署新版本。
  *
  * 【v293 套裝升星】_outfit.suitStars（0~5，0=收回重置墓碑）/suitStarsAt
- * 在本檔清洗/合併；升星比照新套裝綁定扣款額度與購買力 gate（每升 1 星
- * 收該套裝原價），偽造免費升星會被截斷＋強制扣款。未重新部署時舊後端
- * 丟棄星等欄位（本機保留、換裝置不同步），必須依上方步驟部署新版本。
+ * 在本檔清洗/合併；升星比照新套裝綁定扣款額度與購買力 gate（v298 起
+ * 每升 1 星收該套裝價一半取整數，首次購買仍收原價），偽造免費升星會
+ * 被截斷＋強制扣款。未重新部署時舊後端仍以原價驗證升星（可能截斷
+ * 半價升星），必須依上方步驟部署新版本。
  *
  * 【v295 武器解鎖】_outfit.weaponUnlocked（0/1，0=收回墓碑）/weaponAt
  * 在本檔清洗/合併；武器必須先擁有套裝，解鎖比照升星綁定扣款額度與
@@ -84,6 +85,12 @@ const SUIT_OWNER = {
 const CNY_SUIT_IDS = { 'ollie-cny': true, 'shan-cny': true, 'vic-cny': true };
 function isCnyExpired_() {
   return Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd') >= '2027-02-11';
+}
+// v298 升星價：套裝價一半取整數（與 js/outfit.js starPriceForSuit 一致）
+function starPrice_(id) {
+  if (CNY_SUIT_IDS[id]) return 0;
+  const price = SUIT_PRICES[id] || 0;
+  return price > 0 ? Math.floor(price / 2) : 0;
 }
 function weaponPrice_(id) {
   if (CNY_SUIT_IDS[id]) return 0;
@@ -553,7 +560,7 @@ function mergeState_(incoming, existing, opts) {
     });
     /* v293 星等合併：逐套 suitStarsAt 較新者勝（同時間取較高星等），
        收回重置墓碑（0 星）不被舊快照復活。升星（星等高於雲端既有）
-       每星收套裝原價，併入 outfitRequired 綁定扣款額度與購買力 gate；
+       每星收套裝價一半（v298 半價取整），併入 outfitRequired 綁定扣款 gate；
        買不起的星等截斷＋clamped。首次購買的第 1 星含在套裝價內不另收。 */
     const exStars = (exOutfit && exOutfit.suitStars) || {};
     const exStarsAt = (exOutfit && exOutfit.suitStarsAt) || {};
@@ -580,7 +587,7 @@ function mergeState_(incoming, existing, opts) {
         ? Math.max(1, Math.min(5, exStars[id] === undefined ? 1 : exStars[id])) : 1;
       let granted = 0;
       while (base + granted < desired) {
-        const price = SUIT_PRICES[id];
+        const price = starPrice_(id); // v298 升星半價
         if (outfitRequired + price > existing.coins + refundAllowance + LIMITS.coinsUp) {
           if (clamped.indexOf('outfit.suitStars') < 0) clamped.push('outfit.suitStars');
           break;
