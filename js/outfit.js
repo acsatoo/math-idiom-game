@@ -5,7 +5,8 @@
    - 存檔格式 shopBought._outfit = { v:2, ownedSuits:[suitId], equippedSuit:suitId,
      suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}, legacyRefunded:true,
      legacyRefundCoins:n, updatedAt }；預設套裝免費、不需 owned。
-   - v293 升星：付費套裝首次購買 1 星，重複購買同價 +1 星、最高 5 星；
+   - v293 升星：付費套裝首次購買 1 星，重複購買 +1 星、最高 5 星；
+     v298 起升星價改為套裝價一半（取整數），首次購買仍收原價；
      每多 1 星金幣加成機率 +5%（1 星即 v292 基礎機率）。suitStars 0 為
      管理員收回後的重置墓碑，靠 suitStarsAt 時間戳合併、不被舊快照復活。
    - v295 武器解鎖：付費套裝預設顯示無武器版圖（js/suits-nw-*.js，key 為
@@ -124,6 +125,14 @@
   function starText(stars) {
     const n = clampStars(stars);
     return '★'.repeat(n) + '☆'.repeat(MAX_STARS - n);
+  }
+  /* v298 升星價：套裝價一半取整數（300→150、500→250、800→400、
+     1000→500、1500→750、1800→900、3000→1500、3500→1750、4000→2000）；
+     首次購買仍收套裝原價，預設/限定套裝不升星回 0。 */
+  function starPriceForSuit(suit) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    if (!s || s.price === 0 || s.limited) return 0;
+    return Math.floor(s.price / 2);
   }
   /* v295 武器解鎖價：套裝價 2/3 取整數（300→200、500→333、800→533、
      1000→666、1500→1000、1800→1200、3000→2000、3500→2333、4000→2666） */
@@ -379,7 +388,7 @@
     ATTACK_BASE, WEAPON_ATTACK_BONUS, STAR_ATTACK_BONUS,
     CNY_HOLIDAY_START, CNY_HOLIDAY_END, CNY_EXPIRE_DATE,
     suitsFor, suitById, defaultSuitId,
-    clampStars, suitStarsOf, starText, coinBonusForSuit, rollCoinBonus,
+    clampStars, suitStarsOf, starText, starPriceForSuit, coinBonusForSuit, rollCoinBonus,
     weaponPriceForSuit, weaponUnlockedOf, attackForSuit, formatAttack,
     taipeiDateStr, isLimitedSuit, isCnyHoliday, isCnyExpired, suitAvailable,
     normalizeOutfit, legacyRefundFor, renderAvatar, renderSuitPreview, normPlayer

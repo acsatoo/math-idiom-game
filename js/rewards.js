@@ -721,6 +721,7 @@
       t.updatedAt = nowTs;
       notifyOutfitChanged();
       return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit,
+        starPrice: ownedAlready ? api.starPriceForSuit(suit) : 0,
         stars: nextStars, upgraded: ownedAlready, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
@@ -731,11 +732,13 @@
     if (ownedAlready && curStars >= api.MAX_STARS) {
       return fail('MAX_STARS', `「${suit.name}」已經 ${api.MAX_STARS} 星滿星囉`, st.coins, view);
     }
-    if (st.coins < suit.price) {
-      return fail('INSUFFICIENT_COINS', `金幣不夠（需要 ${suit.price} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
+    // v298：首次購買收原價，已擁有重購升星收半價（取整數）
+    const chargePrice = ownedAlready ? api.starPriceForSuit(suit) : suit.price;
+    if (st.coins < chargePrice) {
+      return fail('INSUFFICIENT_COINS', `金幣不夠（需要 ${chargePrice} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
     }
     const prevTs = Number(st.shopBought && st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
-    st.coins -= suit.price;
+    st.coins -= chargePrice;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
     const ownedSuits = ownedAlready ? view.ownedSuits : view.ownedSuits.concat(suit.id);
     const nextStars = suit.limited ? 0 : (ownedAlready ? curStars + 1 : 1); // v297 限定不升星
@@ -753,10 +756,11 @@
     saveLocal(name, st);
     notifyOutfitChanged();
     pushToSheet(name, st, '造型商店', ownedAlready
-      ? `套裝「${suit.name}」升到 ${nextStars} 星，花費 ${suit.price} 金幣`
-      : `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
+      ? `套裝「${suit.name}」升到 ${nextStars} 星，花費 ${chargePrice} 金幣（升星半價）`
+      : `購買套裝「${suit.name}」花費 ${chargePrice} 金幣`);
     return {
-      ok: true, code: '', reason: '', coins: st.coins, price: suit.price, item: suit, suit,
+      ok: true, code: '', reason: '', coins: st.coins, price: chargePrice, item: suit, suit,
+      starPrice: ownedAlready ? chargePrice : 0,
       stars: nextStars, upgraded: ownedAlready,
       outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
     };
