@@ -5795,7 +5795,7 @@ rt, rt.zy-rt {
   pointer-events: none; user-select: none;
 }
 /* 首頁輪播：3D 圖直式，置中縮放，聚光燈保留，浮動光效 */
-.player-slide-art .suit-figure { width: 68%; margin: 0 auto; aspect-ratio: 1 / 2; }
+.player-slide-art .suit-figure { width: 92%; margin: 0 auto; aspect-ratio: 3 / 4; } /* v284 統一尺寸畫布 480×640 */
 .player-slide.is-center .suit-figure {
   animation: suitFloat 2.6s ease-in-out infinite alternate;
   filter: drop-shadow(0 0 22px rgba(190,215,250,.45));
@@ -5812,13 +5812,13 @@ rt, rt.zy-rt {
 .owl .suit-figure { width: 64px; height: 86px; }
 /* 套裝商店 */
 .suit-shop-avatar { height: 400px; }
-.suit-shop-avatar .suit-figure { width: 200px; height: 100%; margin: 0 auto; }
-.suit-shop-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-.suit-shop-item-art { width: 118px; height: 190px; }
+.suit-shop-avatar .suit-figure { width: 300px; max-width: 100%; height: 100%; margin: 0 auto; } /* v284 */
+.suit-shop-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } /* v284 */
+.suit-shop-item-art { width: 140px; height: 187px; } /* v284 3:4 */
 .suit-shop-item-art .suit-preview-img { width: 100%; height: 100%; }
 @media (max-width: 720px) {
   .suit-shop-avatar { height: 300px; }
-  .suit-shop-item-art { width: 96px; height: 158px; }
+  .suit-shop-item-art { width: 118px; height: 157px; } /* v284 */
 }
 @media (prefers-reduced-motion: reduce) {
   .player-slide.is-center .suit-figure { animation: none; }
