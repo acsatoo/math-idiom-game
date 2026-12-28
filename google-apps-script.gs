@@ -25,6 +25,11 @@
  * _outfit.revokedSuits/suitGrantedAt 與 ownedSuits 上限 9 都在本檔清洗/合併；
  * 未重新部署時舊後端會丟棄這些欄位（冷卻設定與收回造型無法跨裝置同步，
  * 已擁有付費造型超過 6 套也會被截斷），必須依上方步驟部署新版本。
+ *
+ * 【v293 套裝升星】_outfit.suitStars（0~5，0=收回重置墓碑）/suitStarsAt
+ * 在本檔清洗/合併；升星比照新套裝綁定扣款額度與購買力 gate（每升 1 星
+ * 收該套裝原價），偽造免費升星會被截斷＋強制扣款。未重新部署時舊後端
+ * 丟棄星等欄位（本機保留、換裝置不同步），必須依上方步驟部署新版本。
  */
 
 const SHEET_PLAYERS = 'Players';
@@ -315,6 +320,15 @@ function cleanOutfit_(raw, player) {
   };
   const revokedSuits = cleanTsMap_(raw.revokedSuits);
   const suitGrantedAt = cleanTsMap_(raw.suitGrantedAt);
+  const suitStarsAt = cleanTsMap_(raw.suitStarsAt);
+  const suitStars = {};
+  if (isPlainObject_(raw.suitStars)) {
+    Object.keys(raw.suitStars).forEach(id => {
+      if (SUIT_OWNER[id] === player && SUIT_PRICES[id] > 0) {
+        suitStars[id] = clampInt_(raw.suitStars[id], 0, 5);
+      }
+    });
+  }
   const ownedSuits = [];
   const seen = {};
   (Array.isArray(raw.ownedSuits) ? raw.ownedSuits : []).forEach(id => {
@@ -336,6 +350,8 @@ function cleanOutfit_(raw, player) {
     equippedSuit: equippedSuit,
     revokedSuits: revokedSuits,
     suitGrantedAt: suitGrantedAt,
+    suitStars: suitStars,
+    suitStarsAt: suitStarsAt,
     legacyRefunded: !!raw.legacyRefunded,
     legacyRefundCoins: clampInt_(raw.legacyRefundCoins, 0, 100000),
     updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
@@ -502,6 +518,46 @@ function mergeState_(incoming, existing, opts) {
       newCount++;
       outfitRequired += price;
     });
+    /* v293 星等合併：逐套 suitStarsAt 較新者勝（同時間取較高星等），
+       收回重置墓碑（0 星）不被舊快照復活。升星（星等高於雲端既有）
+       每星收套裝原價，併入 outfitRequired 綁定扣款額度與購買力 gate；
+       買不起的星等截斷＋clamped。首次購買的第 1 星含在套裝價內不另收。 */
+    const exStars = (exOutfit && exOutfit.suitStars) || {};
+    const exStarsAt = (exOutfit && exOutfit.suitStarsAt) || {};
+    const inStars = inOutfit.suitStars || {};
+    const inStarsAt = inOutfit.suitStarsAt || {};
+    const exOwnedSet = {};
+    (exOutfit ? exOutfit.ownedSuits : []).forEach(id => { exOwnedSet[id] = true; });
+    const suitStars = {}, suitStarsAt = {};
+    const starIds = {};
+    [exStars, inStars, exStarsAt, inStarsAt].forEach(m =>
+      Object.keys(m).forEach(id => { starIds[id] = true; }));
+    Object.keys(starIds).forEach(id => {
+      const exAt = Number(exStarsAt[id]) || 0, inAt = Number(inStarsAt[id]) || 0;
+      const pickIn = inAt > exAt ||
+        (inAt === exAt && (Number(inStars[id]) || 0) > (Number(exStars[id]) || 0));
+      const cand = pickIn ? inStars[id] : exStars[id];
+      const at = Math.max(exAt, inAt);
+      if (!ownedSet[id]) {
+        if (cand === 0) { suitStars[id] = 0; if (at > 0) suitStarsAt[id] = at; }
+        return;
+      }
+      const desired = Math.max(1, Math.min(5, cand === undefined ? 1 : cand));
+      const base = exOwnedSet[id]
+        ? Math.max(1, Math.min(5, exStars[id] === undefined ? 1 : exStars[id])) : 1;
+      let granted = 0;
+      while (base + granted < desired) {
+        const price = SUIT_PRICES[id];
+        if (outfitRequired + price > existing.coins + refundAllowance + LIMITS.coinsUp) {
+          if (clamped.indexOf('outfit.suitStars') < 0) clamped.push('outfit.suitStars');
+          break;
+        }
+        outfitRequired += price;
+        granted++;
+      }
+      suitStars[id] = desired <= base ? desired : base + granted;
+      if (at > 0) suitStarsAt[id] = at;
+    });
     const exTs = exOutfit ? exOutfit.updatedAt : 0;
     const useIncomingEq = inOutfit.updatedAt > exTs ||
       (inOutfit.updatedAt === exTs && inOutfit.updatedAt > 0);
@@ -519,6 +575,8 @@ function mergeState_(incoming, existing, opts) {
       equippedSuit: equippedSuit,
       revokedSuits: revokedSuits,
       suitGrantedAt: suitGrantedAt,
+      suitStars: suitStars,
+      suitStarsAt: suitStarsAt,
       legacyRefunded: refunded,
       legacyRefundCoins: Math.max(
         exOutfit ? exOutfit.legacyRefundCoins : 0, inOutfit.legacyRefundCoins),
