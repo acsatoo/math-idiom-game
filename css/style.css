@@ -6586,3 +6586,10 @@ rt,rt.zy-rt{color:#fde68a!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 @keyframes jackpot-pop{0%{transform:scale(.55) rotate(-2deg)}55%{transform:scale(1.12) rotate(1deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes jackpot-banner{from{transform:scale(1);background-position:0 0;box-shadow:0 5px 14px rgba(2,6,24,.45),0 0 18px rgba(255,205,70,.65)}to{transform:scale(1.07);background-position:100% 0;box-shadow:0 5px 14px rgba(2,6,24,.45),0 0 42px rgba(255,205,70,1)}}
 @media (prefers-reduced-motion:reduce){.starup-rays,.starup-title,.starup-figure,.suit-bonus-banner.jackpot{animation:none}.starup-star{animation-duration:.01s!important}}
+
+/* ===== v294 未購買套裝蒙灰神秘感：商店格＋試穿大圖，購買後彩色揭曉 ===== */
+.outfit-shop-item.locked .outfit-shop-item-art .suit-img{filter:grayscale(1) brightness(.52) contrast(.88) blur(1.2px) drop-shadow(0 4px 6px rgba(8,12,32,.45));opacity:.82}
+.outfit-shop-item.locked{background:rgba(120,130,150,.10)}
+.outfit-shop-avatar{position:relative}
+.outfit-shop-avatar.locked .suit-img{filter:grayscale(1) brightness(.55) contrast(.9) blur(1.6px) drop-shadow(0 10px 18px rgba(8,12,32,.55));opacity:.85}
+.outfit-shop-lock-badge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(10,16,40,.78);border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:.95rem;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}

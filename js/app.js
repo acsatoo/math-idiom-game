@@ -1441,9 +1441,9 @@
         el('div', { class: 'outfit-shop-body suit-shop-body' },
           el('div', { class: 'outfit-shop-preview' },
             el('div', {
-              class: 'outfit-shop-avatar suit-shop-avatar',
+              class: 'outfit-shop-avatar suit-shop-avatar' + (isOwned ? '' : ' locked'),
               html: Outfit.renderAvatar(player, outfit, 'Shop', { suitId: trySuitId })
-            }),
+            }, isOwned ? null : el('span', { class: 'outfit-shop-lock-badge' }, '🔒 購買後揭曉')),
             el('div', { class: 'outfit-shop-selected' },
               el('strong', { class: 'outfit-shop-selected-name' },
                 suit.name + (stars ? ` ${Outfit.starText(stars)}` : ''),
@@ -1479,14 +1479,15 @@
                 const xStars = Outfit.suitStarsOf(outfit, x.id);
                 const $btn = el('button', {
                   class: 'outfit-shop-item rarity-' + x.rarity +
-                    (selectedId === x.id ? ' selected' : '') + (wearing ? ' wearing' : ''),
+                    (selectedId === x.id ? ' selected' : '') + (wearing ? ' wearing' : '') +
+                    (has ? '' : ' locked'),
                   type: 'button', 'aria-label': x.name,
                   onclick: () => {
                     selectedId = x.id;
                     trySuitId = x.id;
                     message = wearing ? `目前穿著「${x.name}」`
                       : has ? `試穿「${x.name}」${xStars} 星中，按裝備就換上`
-                      : `試穿「${x.name}」中，購買後自動裝備`;
+                      : `🔒 神秘試穿「${x.name}」中，購買後揭曉真面目並自動裝備`;
                     if (state.level === 'k') speak(x.name);
                     render();
                   }
@@ -1500,7 +1501,7 @@
                   xStars ? el('span', { class: 'outfit-shop-stars' }, Outfit.starText(xStars)) : null,
                   el('span', { class: 'outfit-shop-item-meta' },
                     wearing ? '✅ 穿著中' : has ? (x.price === 0 ? '免費' : '衣櫃已有')
-                      : (state.testMode ? `🪙 ${x.price}・∞` : `🪙 ${x.price}`))
+                      : (state.testMode ? `🔒 🪙 ${x.price}・∞` : `🔒 🪙 ${x.price}`))
                 );
                 return withOptSpeak($btn, () => `${x.name}。${x.desc || ''}`);
               })
