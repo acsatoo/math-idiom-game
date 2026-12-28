@@ -4317,10 +4317,23 @@ rt, rt.zy-rt {
   padding: 10px 14px; margin: 0 44px 12px 0;
 }
 .reading-title { font-size: 1.35rem; font-weight: 900; text-align: center; margin-bottom: 10px; overflow-wrap: anywhere; }
+.reading-scroll-hint {
+  display: flex; justify-content: flex-end; align-items: center; gap: 4px;
+  font-size: .85rem; font-weight: 900; color: #f6d488; margin: -2px 2px 6px;
+}
 .reading-story {
   background: #fffbeb; border: 3px solid #f59e0b; border-radius: 14px;
-  padding: 14px 16px; margin-bottom: 14px;
+  padding: 14px 18px 14px 16px; margin-bottom: 14px;
+  /* 長文獨立捲動：文章區自己的 scroll bar，不把整頁撐長 */
+  max-height: min(42dvh, 430px); overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 14px; scrollbar-width: thin;
+  scrollbar-color: #f59e0b rgba(255,255,255,.14);
 }
+.reading-story::-webkit-scrollbar { width: 10px; }
+.reading-story::-webkit-scrollbar-track { background: rgba(255,255,255,.12); border-radius: 999px; }
+.reading-story::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; border: 2px solid rgba(15,22,54,.9); }
+.reading-para-break { display: block; height: .55em; }
 .reading-sentence {
   display: inline; background: none; border: 0; padding: 2px 1px; margin: 0;
   font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 2;
@@ -4353,7 +4366,7 @@ rt, rt.zy-rt {
   .reading-card { padding: 18px 12px; }
   .reading-role { font-size: .95rem; margin-right: 40px; padding: 8px 10px; }
   .reading-title { font-size: 1.2rem; }
-  .reading-story { padding: 10px 12px; }
+  .reading-story { padding: 10px 14px 10px 12px; max-height: min(38dvh, 360px); }
   .reading-sentence { font-size: 1.18rem; line-height: 2; }
   .reading-q-row { font-size: 1.15rem; }
   .reading-opt { font-size: 1.08rem; min-height: 64px; padding: 10px 6px; }
