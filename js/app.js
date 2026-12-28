@@ -1374,6 +1374,10 @@
               el('strong', { class: 'outfit-shop-selected-name' }, suit.name,
                 optSpeakBtn(() => `${suit.name}。${suit.desc || ''}`)),
               el('span', null, `${rarityName[suit.rarity] || suit.rarity}・${suit.desc || ''}`),
+              el('span', { class: 'outfit-shop-effect' },
+                Outfit.coinBonusForSuit && Outfit.coinBonusForSuit(suit)
+                  ? `🪙 套裝效果：獲勝抽到金幣時 ${Outfit.coinBonusForSuit(suit).chance}% 機率 ×${Outfit.coinBonusForSuit(suit).multiplier}`
+                  : '🪙 套裝效果：無金幣加成'),
               shortCoins > 0
                 ? el('span', { class: 'outfit-shop-short' }, `🪙 金幣還不夠，還差 ${shortCoins} 金幣（目前 ${coinsNow()}）`)
                 : null
@@ -2583,7 +2587,7 @@
     (m) => ({ from: '🟢 Slime Peace Society', body: `Boing boing! Thank you for defeating ${m} and saving the Block World. Even our shy green slimes jumped three floors high with joy!` })
   ];
 
-  function buildChest(tier, monsterName, perfect = false) {
+  function buildChest(tier, monsterName, perfect = false, opts = {}) {
     const enUi = isEnglishUi();
     const playerName = displayPlayerName(currentPlayer(), enUi);
     const player = currentPlayer();
@@ -2671,10 +2675,21 @@
         ));
       } else if (drop.type === 'coin') {
         sfx('win');
-        confetti(65);
-        $results.appendChild(el('div', { class: 'reward-card coin-card' },
+        const sb = drop.suitBonus && drop.suitBonus.triggered ? drop.suitBonus : null;
+        confetti(sb ? 130 : 65);
+        if (sb) sfx('fever');
+        const rarityEn = { common: 'Common', rare: 'Rare', legend: 'Legend' };
+        const rarityZh = { common: '普通', rare: '稀有', legend: '傳說' };
+        $results.appendChild(el('div', { class: 'reward-card coin-card' + (sb ? ' suit-bonus' : '') },
           el('div', { class: 'reward-badge', style: 'background:#0074bd' }, coinIcon(), enUi ? ` ${prefix}You won coins!` : ` ${prefix}獲得金幣！`),
-          el('div', { class: 'reward-prize' }, coinIcon(true), enUi ? ` +${drop.amount} coins` : ` +${drop.amount} 金幣`),
+          sb ? el('div', { class: 'suit-bonus-banner' },
+            enUi
+              ? `👕 ${rarityEn[sb.rarity] || ''} outfit bonus ×${sb.multiplier}!`
+              : `👕 ${rarityZh[sb.rarity] || ''}套裝「${sb.suitName}」金幣 ×${sb.multiplier}！`) : null,
+          el('div', { class: 'reward-prize' }, coinIcon(true),
+            sb
+              ? (enUi ? ` +${drop.baseAmount} ×${sb.multiplier} = +${drop.amount} coins` : ` +${drop.baseAmount} ×${sb.multiplier} = +${drop.amount} 金幣`)
+              : (enUi ? ` +${drop.amount} coins` : ` +${drop.amount} 金幣`)),
           el('div', { style: 'font-weight:800;color:#ffe9a8' },
             enUi ? `${playerName} now has ${drop.totalCoins} coins` : `${player} 目前共有 ${drop.totalCoins} 金幣`)
         ));
@@ -2728,11 +2743,22 @@
           let drop;
           if (state.testMode) {
             if (slot.type === 'card') drop = { type: 'card', ch: slot.ch, count: 1 };
-            else if (slot.type === 'coin') drop = { type: 'coin', amount: slot.amount, totalCoins: slot.amount };
+            else if (slot.type === 'coin') {
+              const bonus = (opts.victory && window.Rewards && Rewards.rollSuitCoinBonus)
+                ? Rewards.rollSuitCoinBonus(player, slot.amount, { test: true })
+                : null;
+              drop = {
+                type: 'coin',
+                amount: bonus ? bonus.amount : slot.amount,
+                baseAmount: slot.amount,
+                totalCoins: bonus ? bonus.amount : slot.amount,
+                suitBonus: bonus && bonus.triggered ? bonus : null
+              };
+            }
             else drop = { type: 'cert', totalCerts: 1 };
           } else {
             drop = window.Rewards
-              ? Rewards.grantReward(player, slot, monsterName)
+              ? Rewards.grantReward(player, slot, monsterName, { victory: !!opts.victory })
               : { type: 'cert', totalCerts: 1 };
           }
           appendRewardCard(drop, roundNum);
@@ -3008,7 +3034,7 @@
               sfx('fever');
               confetti(60);
               usedTicketHost.innerHTML = '';
-              usedTicketHost.appendChild(buildChest(tier, monsterName, perfect));
+              usedTicketHost.appendChild(buildChest(tier, monsterName, perfect, { victory: true }));
             }
           }, enUi ? `🎟️ Use a Rematch Ticket to unlock the wheel (${ticketCount} left)` : `🎟️ 使用「島嶼再戰券」解鎖轉盤（剩 ${ticketCount} 張）`) : null,
           el('button', { class: 'action-btn c-blue', onclick: () => showLevel(state.level, null) }, enUi ? '🎠 Back to Islands' : '🎠 回到選島')
@@ -3046,7 +3072,7 @@
         dexNotice,
         partnerCoinNotice,
         islandNotice,
-        (won && !islandAlreadyRescued) ? buildChest(tier, monsterName, perfect) : (won && islandAlreadyRescued ? usedTicketHost : null),
+        (won && !islandAlreadyRescued) ? buildChest(tier, monsterName, perfect, { victory: true }) : (won && islandAlreadyRescued ? usedTicketHost : null),
         extra,
         el('div', { class: 'btn-row' },
           el('button', { class: 'action-btn c-orange', onclick: safeRetry }, retryLabel),
