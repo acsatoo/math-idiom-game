@@ -3,7 +3,11 @@
    - 商店只賣套裝，不再賣單品；舊單品（v197-v201）已買者由 Rewards 一次性全額退幣遷移，
      LEGACY_PRICES 保留舊價格表供退幣計算（與後端 google-apps-script.gs 同步）。
    - 存檔格式 shopBought._outfit = { v:2, ownedSuits:[suitId], equippedSuit:suitId,
-     legacyRefunded:true, legacyRefundCoins:n, updatedAt }；預設套裝免費、不需 owned。
+     suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}, legacyRefunded:true,
+     legacyRefundCoins:n, updatedAt }；預設套裝免費、不需 owned。
+   - v293 升星：付費套裝首次購買 1 星，重複購買同價 +1 星、最高 5 星；
+     每多 1 星金幣加成機率 +5%（1 星即 v292 基礎機率）。suitStars 0 為
+     管理員收回後的重置墓碑，靠 suitStarsAt 時間戳合併、不被舊快照復活。
    - 本檔不碰儲存/金幣；持久化由 Rewards 負責，normalizeOutfit 提供清洗規則共用。 */
 (function () {
   'use strict';
@@ -49,22 +53,50 @@
 
   /* v292 套裝金幣加成：獲勝結算轉盤抽到金幣時，依裝備中套裝稀有度判定。
      普通 10% ×1.5、稀有 20% ×1.5、傳說 30% ×2；預設套裝無加成。
-     每張金幣卡各自判定（滿血 2 抽可各觸發一次）；免費轉盤不套用。 */
+     每張金幣卡各自判定（滿血 2 抽可各觸發一次）；免費轉盤不套用。
+     v293 升星：1 星為基礎機率，每多 1 星機率 +5%、最高 5 星
+     （普通最高 30%、稀有最高 40%、傳說最高 50%）。 */
   const COIN_BONUS = {
     common: { chance: 10, multiplier: 1.5 },
     rare: { chance: 20, multiplier: 1.5 },
     legend: { chance: 30, multiplier: 2 }
   };
-  function coinBonusForSuit(suit) {
+  const MAX_STARS = 5;
+  const STAR_CHANCE_BONUS = 5;
+  function clampStars(stars) {
+    const n = Math.floor(Number(stars) || 0);
+    return Math.max(0, Math.min(MAX_STARS, n));
+  }
+  /* 有效星等：付費套裝已擁有至少 1 星（舊存檔無 suitStars 視為 1 星）；
+     未擁有/預設套裝 0 星。 */
+  function suitStarsOf(outfit, suitId) {
+    const s = BY_ID[suitId];
+    if (!s || s.price === 0 || !outfit) return 0;
+    const owned = Array.isArray(outfit.ownedSuits) && outfit.ownedSuits.indexOf(suitId) >= 0;
+    if (!owned) return 0;
+    const raw = outfit.suitStars && typeof outfit.suitStars === 'object'
+      ? outfit.suitStars[suitId] : undefined;
+    return Math.max(1, clampStars(raw === undefined ? 1 : raw));
+  }
+  function starText(stars) {
+    const n = clampStars(stars);
+    return '★'.repeat(n) + '☆'.repeat(MAX_STARS - n);
+  }
+  function coinBonusForSuit(suit, stars) {
     const s = typeof suit === 'string' ? BY_ID[suit] : suit;
     const rule = s ? COIN_BONUS[s.rarity] : null;
-    return rule ? { chance: rule.chance, multiplier: rule.multiplier, rarity: s.rarity } : null;
+    if (!rule) return null;
+    const st = Math.max(1, clampStars(stars === undefined ? 1 : stars));
+    return {
+      chance: Math.min(100, rule.chance + (st - 1) * STAR_CHANCE_BONUS),
+      baseChance: rule.chance, multiplier: rule.multiplier, rarity: s.rarity, stars: st
+    };
   }
   /* rollValue 0~1（預設 Math.random）；回傳是否觸發與放大後金額（四捨五入整數金幣） */
-  function rollCoinBonus(suit, baseAmount, rollValue) {
+  function rollCoinBonus(suit, baseAmount, rollValue, stars) {
     const s = typeof suit === 'string' ? BY_ID[suit] : suit;
     const base = Math.max(0, Math.round(Number(baseAmount) || 0));
-    const rule = coinBonusForSuit(s);
+    const rule = coinBonusForSuit(s, stars);
     const roll = (typeof rollValue === 'number' && isFinite(rollValue))
       ? Math.min(0.999999, Math.max(0, rollValue)) : Math.random();
     const triggered = !!(rule && roll * 100 < rule.chance);
@@ -77,7 +109,8 @@
       amount: Math.round(base * multiplier),
       suitId: s ? s.id : null,
       suitName: s ? s.name : '',
-      rarity: s ? s.rarity : 'default'
+      rarity: s ? s.rarity : 'default',
+      stars: rule ? rule.stars : 0
     };
   }
 
@@ -152,6 +185,19 @@
         ownedSuits.splice(i, 1); seen.delete(id);
       }
     }
+    // v293 星等：只留該玩家付費套裝、夾 0~5（0=收回重置墓碑）；
+    // 已擁有但星等被舊墓碑壓成 0、且之後有再分配/購買紀錄時回 1 星。
+    const suitStarsAt = cleanTsMap(raw && raw.suitStarsAt);
+    const suitStars = {};
+    if (raw && raw.suitStars && typeof raw.suitStars === 'object' && !Array.isArray(raw.suitStars)) {
+      Object.keys(raw.suitStars).forEach(id => {
+        const s = BY_ID[id];
+        if (!s || s.player !== name || s.price === 0) return;
+        let n = clampStars(raw.suitStars[id]);
+        if (n === 0 && seen.has(id) && (suitGrantedAt[id] || 0) > (suitStarsAt[id] || 0)) n = 1;
+        suitStars[id] = n;
+      });
+    }
     let equippedSuit = raw && typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null;
     const eq = equippedSuit ? BY_ID[equippedSuit] : null;
     if (!eq || eq.player !== name || (eq.price > 0 && !seen.has(equippedSuit))) {
@@ -161,7 +207,7 @@
       v: 2,
       ownedSuits,
       equippedSuit,
-      revokedSuits, suitGrantedAt,
+      revokedSuits, suitGrantedAt, suitStars, suitStarsAt,
       legacyRefunded: !!(raw && raw.legacyRefunded),
       legacyRefundCoins: Math.max(0, Math.floor(Number(raw && raw.legacyRefundCoins) || 0))
     };
@@ -216,8 +262,9 @@
   }
 
   window.Outfit = {
-    SUITS, LEGACY_PRICES, COIN_BONUS, suitsFor, suitById, defaultSuitId,
-    coinBonusForSuit, rollCoinBonus,
+    SUITS, LEGACY_PRICES, COIN_BONUS, MAX_STARS, STAR_CHANCE_BONUS,
+    suitsFor, suitById, defaultSuitId,
+    clampStars, suitStarsOf, starText, coinBonusForSuit, rollCoinBonus,
     normalizeOutfit, legacyRefundFor, renderAvatar, renderSuitPreview, normPlayer
   };
 })();

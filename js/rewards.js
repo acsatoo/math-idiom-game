@@ -248,7 +248,8 @@
   }
 
   /* ---------- 3D 套裝商店存檔（v202）：shopBought._outfit v2 ----------
-     結構：{ v:2, ownedSuits:[suitId], equippedSuit:suitId, legacyRefunded:bool,
+     結構：{ v:2, ownedSuits:[suitId], equippedSuit:suitId,
+             suitStars:{suitId:0~5}, suitStarsAt:{suitId:ts}（v293 升星）, legacyRefunded:bool,
              legacyRefundCoins:n, legacyOwned?:[舊單品id]（未退幣前暫存）, updatedAt }
      舊單品商店（v197-v201）已買單品一次性全額退幣：legacyOwned 價格總和加回金幣後
      標記 legacyRefunded 並清除 legacyOwned；合併時 refunded 取 OR、絕不重複退。
@@ -270,7 +271,7 @@
     const api = outfitApi();
     const name = canonicalPlayer(player);
     return {
-      v: 2, ownedSuits: [],
+      v: 2, ownedSuits: [], suitStars: {}, suitStarsAt: {},
       equippedSuit: api && name ? api.defaultSuitId(name) : null,
       legacyRefunded: false, legacyRefundCoins: 0
     };
@@ -294,6 +295,8 @@
         v: 2, ownedSuits,
         revokedSuits: (raw.revokedSuits && typeof raw.revokedSuits === 'object') ? raw.revokedSuits : {},
         suitGrantedAt: (raw.suitGrantedAt && typeof raw.suitGrantedAt === 'object') ? raw.suitGrantedAt : {},
+        suitStars: (raw.suitStars && typeof raw.suitStars === 'object') ? raw.suitStars : {},
+        suitStarsAt: (raw.suitStarsAt && typeof raw.suitStarsAt === 'object') ? raw.suitStarsAt : {},
         equippedSuit: typeof raw.equippedSuit === 'string' ? raw.equippedSuit : null,
         legacyRefunded: !!raw.legacyRefunded,
         legacyRefundCoins: Math.max(0, Math.floor(Number(raw.legacyRefundCoins) || 0))
@@ -323,6 +326,7 @@
     const tgt = cleanOutfitRaw(player, targetSb._outfit);
     if (!tgt) {
       const hasData = src.ownedSuits.length > 0 || src.updatedAt > 0 || src.legacyRefunded ||
+        Object.keys(src.suitStars || {}).length > 0 ||
         (src.legacyOwned && src.legacyOwned.length > 0);
       if (!hasData) return false;
       targetSb._outfit = src;
@@ -337,6 +341,22 @@
     };
     const revokedSuits = mergeTsMap(tgt.revokedSuits, src.revokedSuits);
     const suitGrantedAt = mergeTsMap(tgt.suitGrantedAt, src.suitGrantedAt);
+    // v293 星等合併：逐套以 suitStarsAt 較新者勝（收回重置墓碑不被舊快照復活），
+    // 時間相同取較高星等；舊後端丟棄星等時本機星等保留。
+    const suitStars = {}, suitStarsAt = {};
+    const starIds = new Set([].concat(
+      Object.keys(tgt.suitStars || {}), Object.keys(src.suitStars || {}),
+      Object.keys(tgt.suitStarsAt || {}), Object.keys(src.suitStarsAt || {})));
+    starIds.forEach(id => {
+      const tAt = Number((tgt.suitStarsAt || {})[id]) || 0;
+      const sAt = Number((src.suitStarsAt || {})[id]) || 0;
+      const tN = (tgt.suitStars || {})[id], sN = (src.suitStars || {})[id];
+      const pickSrc = sAt > tAt || (sAt === tAt && (Number(sN) || 0) > (Number(tN) || 0));
+      const n = pickSrc ? sN : tN;
+      if (n !== undefined) suitStars[id] = n;
+      const at = Math.max(tAt, sAt);
+      if (at > 0) suitStarsAt[id] = at;
+    });
     const refunded = !!(tgt.legacyRefunded || src.legacyRefunded);
     // v291：updatedAt 相同時 src（本機最新）裝備優先。舊後端未重部署時會丟棄
     // 新套裝、把 equippedSuit 清洗回預設，但 updatedAt 照樣保留購買時間；
@@ -346,7 +366,7 @@
         (outfitApi() && outfitApi().defaultSuitId(canonicalPlayer(player)) === src.equippedSuit));
     const merged = {
       v: 2,
-      ownedSuits, revokedSuits, suitGrantedAt,
+      ownedSuits, revokedSuits, suitGrantedAt, suitStars, suitStarsAt,
       equippedSuit: (src.updatedAt >= tgt.updatedAt && srcEqOwned)
         ? src.equippedSuit : tgt.equippedSuit,
       legacyRefunded: refunded,
@@ -383,6 +403,8 @@
     st.coins = (Number(st.coins) || 0) + refund;
     st.shopBought._outfit = {
       v: 2, ownedSuits: clean.ownedSuits, equippedSuit: clean.equippedSuit,
+      revokedSuits: clean.revokedSuits || {}, suitGrantedAt: clean.suitGrantedAt || {},
+      suitStars: clean.suitStars || {}, suitStarsAt: clean.suitStarsAt || {},
       legacyRefunded: true, legacyRefundCoins: refund,
       updatedAt: Math.max(Date.now(), (clean.updatedAt || 0) + 1)
     };
@@ -612,6 +634,7 @@
     return {
       v: 2, ownedSuits: n.ownedSuits.slice(), equippedSuit: n.equippedSuit,
       revokedSuits: Object.assign({}, n.revokedSuits), suitGrantedAt: Object.assign({}, n.suitGrantedAt),
+      suitStars: Object.assign({}, n.suitStars), suitStarsAt: Object.assign({}, n.suitStarsAt),
       legacyRefunded: n.legacyRefunded, legacyRefundCoins: n.legacyRefundCoins
     };
   }
@@ -653,37 +676,56 @@
     if (test) {
       const t = getTestOutfit(name);
       const view = outfitView(name, t);
-      if (view.ownedSuits.indexOf(suit.id) >= 0) return fail('ALREADY_OWNED', '已經擁有這套造型囉', loadLocal(name).coins, view);
-      t.ownedSuits = view.ownedSuits.concat(suit.id);
+      const ownedAlready = view.ownedSuits.indexOf(suit.id) >= 0;
+      const curStars = api.suitStarsOf(view, suit.id);
+      if (ownedAlready && curStars >= api.MAX_STARS) {
+        return fail('MAX_STARS', `「${suit.name}」已經 ${api.MAX_STARS} 星滿星囉`, loadLocal(name).coins, view);
+      }
+      const nextStars = ownedAlready ? curStars + 1 : 1;
+      const nowTs = Math.max(Date.now(), (t.updatedAt || 0) + 1);
+      t.ownedSuits = ownedAlready ? view.ownedSuits : view.ownedSuits.concat(suit.id);
+      t.suitStars = Object.assign({}, view.suitStars, { [suit.id]: nextStars });
+      t.suitStarsAt = Object.assign({}, view.suitStarsAt, { [suit.id]: nowTs });
       t.equippedSuit = suit.id;
-      t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
+      t.updatedAt = nowTs;
       notifyOutfitChanged();
-      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit, outfit: outfitView(name, t), test: true };
+      return { ok: true, code: '', reason: '', coins: loadLocal(name).coins, price: 0, item: suit, suit,
+        stars: nextStars, upgraded: ownedAlready, outfit: outfitView(name, t), test: true };
     }
     const st = loadLocal(name);
     applyLegacyRefund(name, st);
     const view = outfitView(name, st.shopBought && st.shopBought._outfit);
-    if (view.ownedSuits.indexOf(suit.id) >= 0) return fail('ALREADY_OWNED', '已經擁有這套造型囉', st.coins, view);
+    const ownedAlready = view.ownedSuits.indexOf(suit.id) >= 0;
+    const curStars = api.suitStarsOf(view, suit.id);
+    if (ownedAlready && curStars >= api.MAX_STARS) {
+      return fail('MAX_STARS', `「${suit.name}」已經 ${api.MAX_STARS} 星滿星囉`, st.coins, view);
+    }
     if (st.coins < suit.price) {
       return fail('INSUFFICIENT_COINS', `金幣不夠（需要 ${suit.price} 金幣，目前 ${st.coins} 金幣）`, st.coins, view);
     }
     const prevTs = Number(st.shopBought && st.shopBought._outfit && st.shopBought._outfit.updatedAt) || 0;
     st.coins -= suit.price;
     if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
-    const ownedSuits = view.ownedSuits.concat(suit.id);
+    const ownedSuits = ownedAlready ? view.ownedSuits : view.ownedSuits.concat(suit.id);
+    const nextStars = ownedAlready ? curStars + 1 : 1;
     const nowTs = Math.max(Date.now(), prevTs + 1);
     st.shopBought._outfit = {
-      v: 2, ownedSuits, equippedSuit: suit.id, // 買完自動裝備
+      v: 2, ownedSuits, equippedSuit: suit.id, // 買完/升星完自動裝備
       revokedSuits: view.revokedSuits || {},
       suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: nowTs }),
+      suitStars: Object.assign({}, view.suitStars, { [suit.id]: nextStars }),
+      suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: nowTs }),
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
       updatedAt: nowTs
     };
     saveLocal(name, st);
     notifyOutfitChanged();
-    pushToSheet(name, st, '造型商店', `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
+    pushToSheet(name, st, '造型商店', ownedAlready
+      ? `套裝「${suit.name}」升到 ${nextStars} 星，花費 ${suit.price} 金幣`
+      : `購買套裝「${suit.name}」花費 ${suit.price} 金幣`);
     return {
       ok: true, code: '', reason: '', coins: st.coins, price: suit.price, item: suit, suit,
+      stars: nextStars, upgraded: ownedAlready,
       outfit: outfitView(name, st.shopBought._outfit), state: st, test: false
     };
   }
@@ -703,6 +745,7 @@
       const view = outfitView(name, t);
       if (suit.price > 0 && view.ownedSuits.indexOf(suit.id) < 0) return fail('NOT_OWNED', '還沒擁有這套造型喔', loadLocal(name).coins, view);
       t.ownedSuits = view.ownedSuits;
+      t.suitStars = view.suitStars; t.suitStarsAt = view.suitStarsAt;
       t.equippedSuit = suit.id;
       t.updatedAt = Math.max(Date.now(), (t.updatedAt || 0) + 1);
       notifyOutfitChanged();
@@ -720,6 +763,7 @@
     st.shopBought._outfit = {
       v: 2, ownedSuits: view.ownedSuits, equippedSuit: suit.id,
       revokedSuits: view.revokedSuits || {}, suitGrantedAt: view.suitGrantedAt || {},
+      suitStars: view.suitStars || {}, suitStarsAt: view.suitStarsAt || {},
       legacyRefunded: true, legacyRefundCoins: view.legacyRefundCoins || 0,
       updatedAt: Math.max(Date.now(), prevTs + 1)
     };
@@ -813,16 +857,18 @@
     return slots;
   }
 
-  /* v292 裝備套裝金幣加成判定（獲勝結算專用；opts.test 用 54088 記憶體造型） */
+  /* v292 裝備套裝金幣加成判定（獲勝結算專用；opts.test 用 54088 記憶體造型；
+     v293 依裝備套裝星等加機率，每多 1 星 +5%） */
   function rollSuitCoinBonus(player, baseAmount, opts) {
     const api = outfitApi();
     const base = Math.max(0, Math.round(Number(baseAmount) || 0));
     if (!api || !api.rollCoinBonus) {
-      return { triggered: false, chance: 0, multiplier: 1, baseAmount: base, amount: base, suitId: null, suitName: '', rarity: 'default' };
+      return { triggered: false, chance: 0, multiplier: 1, baseAmount: base, amount: base, suitId: null, suitName: '', rarity: 'default', stars: 0 };
     }
     const outfit = getOutfit(player, opts && opts.test ? { test: true } : undefined);
     const suit = api.suitById(outfit && outfit.equippedSuit);
-    return api.rollCoinBonus(suit, base, opts && opts.rollValue);
+    const stars = suit && api.suitStarsOf ? api.suitStarsOf(outfit, suit.id) : 1;
+    return api.rollCoinBonus(suit, base, opts && opts.rollValue, stars);
   }
 
   function grantReward(player, slot, monsterName, opts) {
@@ -839,12 +885,12 @@
       // 只有獲勝結算（opts.victory）套用套裝加成；每日/圖鑑等免費轉盤不套用
       const bonus = (opts && opts.victory)
         ? rollSuitCoinBonus(player, baseAmt, opts)
-        : { triggered: false, chance: 0, multiplier: 1, baseAmount: baseAmt, amount: baseAmt, suitId: null, suitName: '', rarity: 'default' };
+        : { triggered: false, chance: 0, multiplier: 1, baseAmount: baseAmt, amount: baseAmt, suitId: null, suitName: '', rarity: 'default', stars: 0 };
       const amt = bonus.amount;
       st.coins += amt;
       pushToSheet(player, st, '轉盤-金幣',
         `討伐 ${monsterName || '怪獸'} 轉到 ${baseAmt} 金幣` +
-        (bonus.triggered ? `，${bonus.suitName}套裝加成 ×${bonus.multiplier}，實得 ${amt} 金幣` : ''));
+        (bonus.triggered ? `，${bonus.suitName}（${bonus.stars} 星）套裝加成 ×${bonus.multiplier}，實得 ${amt} 金幣` : ''));
       return {
         type: 'coin', amount: amt, baseAmount: baseAmt, totalCoins: st.coins, state: st,
         suitBonus: bonus.triggered ? bonus : null
@@ -1650,7 +1696,9 @@
               const ts = Date.now();
               applyOutfit(Object.assign({}, view, {
                 ownedSuits: view.ownedSuits.concat(suit.id),
-                suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: ts })
+                suitGrantedAt: Object.assign({}, view.suitGrantedAt, { [suit.id]: ts }),
+                suitStars: Object.assign({}, view.suitStars, { [suit.id]: 1 }),
+                suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: ts })
               }), `分配造型「${suit.name}」給 ${p}（免費）`, `👕 已把「${suit.name}」分配給 ${p}！`);
             }
           }, '➕ 分配'));
@@ -1670,8 +1718,10 @@
                 applyOutfit(Object.assign({}, view, {
                   ownedSuits: view.ownedSuits.filter(id => id !== suit.id),
                   equippedSuit: equipped ? api.defaultSuitId(p) : view.equippedSuit,
-                  revokedSuits: Object.assign({}, view.revokedSuits, { [suit.id]: ts })
-                }), `收回 ${p} 的造型「${suit.name}」`, `↩️ 已收回 ${p} 的「${suit.name}」`);
+                  revokedSuits: Object.assign({}, view.revokedSuits, { [suit.id]: ts }),
+                  suitStars: Object.assign({}, view.suitStars, { [suit.id]: 0 }),
+                  suitStarsAt: Object.assign({}, view.suitStarsAt, { [suit.id]: ts })
+                }), `收回 ${p} 的造型「${suit.name}」（星等重置）`, `↩️ 已收回 ${p} 的「${suit.name}」`);
               }
             }, '↩️ 收回'));
           }
@@ -1684,7 +1734,7 @@
           el('div', { class: 'admin-limit-info' },
             el('div', { class: 'admin-player-name' }, suit.name),
             el('div', { class: 'admin-sub' },
-              `${isDefault ? '預設免費' : `商店價 ${suit.price} 金幣`}・${has ? '✅ 已擁有' : '🔒 未擁有'}${equipped ? '・👕 裝備中' : ''}`)
+              `${isDefault ? '預設免費' : `商店價 ${suit.price} 金幣`}・${has ? '✅ 已擁有' : '🔒 未擁有'}${equipped ? '・👕 裝備中' : ''}${has && !isDefault ? `・${api.starText(api.suitStarsOf(view, suit.id))}` : ''}`)
           ),
           el('div', { class: 'admin-limit-ctrl' }, btns)
         );
@@ -1702,9 +1752,13 @@
             onclick: () => {
               const ts = Date.now();
               const granted = Object.assign({}, view.suitGrantedAt);
+              const stars = Object.assign({}, view.suitStars);
+              const starsAt = Object.assign({}, view.suitStarsAt);
               const all = api.suitsFor(p).filter(s => s.price > 0).map(s => s.id);
-              all.forEach(id => { if (!owned.has(id)) granted[id] = ts; });
-              applyOutfit(Object.assign({}, view, { ownedSuits: all, suitGrantedAt: granted }),
+              all.forEach(id => { if (!owned.has(id)) { granted[id] = ts; stars[id] = 1; starsAt[id] = ts; } });
+              applyOutfit(Object.assign({}, view, {
+                ownedSuits: all, suitGrantedAt: granted, suitStars: stars, suitStarsAt: starsAt
+              }),
                 `分配全部 10 套造型給 ${p}`, `👕 已把全部造型分配給 ${p}！`);
             }
           }, '➕ 全部 10 套分配'),
@@ -1713,10 +1767,13 @@
             onclick: () => {
               const ts = Date.now();
               const revoked = Object.assign({}, view.revokedSuits);
-              view.ownedSuits.forEach(id => { revoked[id] = ts; });
+              const stars = Object.assign({}, view.suitStars);
+              const starsAt = Object.assign({}, view.suitStarsAt);
+              view.ownedSuits.forEach(id => { revoked[id] = ts; stars[id] = 0; starsAt[id] = ts; });
               applyOutfit(Object.assign({}, view, {
-                ownedSuits: [], equippedSuit: api.defaultSuitId(p), revokedSuits: revoked
-              }), `收回 ${p} 全部付費造型`, `↩️ 已收回 ${p} 全部付費造型`);
+                ownedSuits: [], equippedSuit: api.defaultSuitId(p), revokedSuits: revoked,
+                suitStars: stars, suitStarsAt: starsAt
+              }), `收回 ${p} 全部付費造型（星等重置）`, `↩️ 已收回 ${p} 全部付費造型`);
             }
           }, '↩️ 全部收回')
         )
