@@ -48,19 +48,19 @@ const LIMITS = {
   outfitNew: 3         // 套裝 ownedSuits 單次最多新增 3 套，超過截斷並回 clamped，前端自動補送分批追上
 };
 
-// 3D 套裝白名單＋價格（與 js/outfit.js SUITS 一致：每人 6 套，預設免費）。
+// 3D 套裝白名單＋價格（與 js/outfit.js SUITS 一致：每人 9 套，預設免費）。
 // 後端用它清洗 _outfit v2（套裝必須屬於該玩家），也用價格做購買扣款驗證；
 // 改目錄價格/新增套裝時，這裡必須同步更新並重新部署，否則新套裝會被後端丟棄。
 const SUIT_PRICES = {
-  'ollie-street': 0, 'ollie-ninja': 300, 'ollie-knight': 500, 'ollie-space': 1000, 'ollie-pirate': 1500, 'ollie-dragon': 3000,
-  'shan-princess': 0, 'shan-ice': 300, 'shan-mermaid': 500, 'shan-ballet': 1000, 'shan-elf': 1500, 'shan-queen': 3000,
-  'vic-street': 0, 'vic-racer': 300, 'vic-ninja': 500, 'vic-knight': 1000, 'vic-tech': 1500, 'vic-dragon': 3000
+  'ollie-street': 0, 'ollie-ninja': 300, 'ollie-knight': 500, 'ollie-space': 1000, 'ollie-pirate': 1500, 'ollie-dragon': 3000, 'ollie-dino': 800, 'ollie-fire': 1800, 'ollie-mecha': 3500,
+  'shan-princess': 0, 'shan-ice': 300, 'shan-mermaid': 500, 'shan-ballet': 1000, 'shan-elf': 1500, 'shan-queen': 3000, 'shan-flower': 800, 'shan-unicorn': 1800, 'shan-phoenix': 3500,
+  'vic-street': 0, 'vic-racer': 300, 'vic-ninja': 500, 'vic-knight': 1000, 'vic-tech': 1500, 'vic-dragon': 3000, 'vic-basket': 800, 'vic-explorer': 1800, 'vic-thunder': 3500
 };
 const SUIT_DEFAULT = { Ollie: 'ollie-street', '珊珊': 'shan-princess', Vic: 'vic-street' };
 const SUIT_OWNER = {
-  'ollie-street': 'Ollie', 'ollie-ninja': 'Ollie', 'ollie-knight': 'Ollie', 'ollie-space': 'Ollie', 'ollie-pirate': 'Ollie', 'ollie-dragon': 'Ollie',
-  'shan-princess': '珊珊', 'shan-ice': '珊珊', 'shan-mermaid': '珊珊', 'shan-ballet': '珊珊', 'shan-elf': '珊珊', 'shan-queen': '珊珊',
-  'vic-street': 'Vic', 'vic-racer': 'Vic', 'vic-ninja': 'Vic', 'vic-knight': 'Vic', 'vic-tech': 'Vic', 'vic-dragon': 'Vic'
+  'ollie-street': 'Ollie', 'ollie-ninja': 'Ollie', 'ollie-knight': 'Ollie', 'ollie-space': 'Ollie', 'ollie-pirate': 'Ollie', 'ollie-dragon': 'Ollie', 'ollie-dino': 'Ollie', 'ollie-fire': 'Ollie', 'ollie-mecha': 'Ollie',
+  'shan-princess': '珊珊', 'shan-ice': '珊珊', 'shan-mermaid': '珊珊', 'shan-ballet': '珊珊', 'shan-elf': '珊珊', 'shan-queen': '珊珊', 'shan-flower': '珊珊', 'shan-unicorn': '珊珊', 'shan-phoenix': '珊珊',
+  'vic-street': 'Vic', 'vic-racer': 'Vic', 'vic-ninja': 'Vic', 'vic-knight': 'Vic', 'vic-tech': 'Vic', 'vic-dragon': 'Vic', 'vic-basket': 'Vic', 'vic-explorer': 'Vic', 'vic-thunder': 'Vic'
 };
 // 舊單品價格表（v197-v201 共 84 件）：只供一次性全額退幣驗證，不再販售。
 const LEGACY_PRICES = {
