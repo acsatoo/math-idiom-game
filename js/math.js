@@ -3399,30 +3399,18 @@
     if (w.kind === 'frac') {
       return `<span class="frac-stack"><span class="frac-num">${w.num}</span><span class="frac-bar"></span><span class="frac-den">${w.den}</span></span>`;
     }
+    if (w.kind === 'unit') {
+      const m = String(w.label).match(/^([\d.]+)\s*(.+)$/);
+      if (m) return `<span class="scale-unit-stack"><span class="scale-big-num">${m[1]}</span><span class="scale-unit-name">${m[2]}</span></span>`;
+    }
     return `<span class="dec-text">${w.label}</span>`;
+  }
+  // v306 放棄砝碼形狀：數字直接做成大字牌，坐在水平檯面上
+  function scalePlaqueHtml(w, cls) {
+    return `<span class="scale-plaque ${cls || ''}">${fmtWeightHtml(w)}</span>`;
   }
 
   function startScaleMath() {
-    // 3D 素材預載；DOM 無法逐幀切換，未載入的題目先用原手繪天秤，載入後下一題自動換 3D
-    const SCALE_3D_KEYS = ['scale-weight-gold', 'scale-weight-iron', 'scale-mystery'];
-    if (window.svg3dImage) SCALE_3D_KEYS.forEach(k => window.svg3dImage(k));
-    const scale3dReady = () => !!(window.svg3dImg && window.SVG3D_DATA &&
-      SCALE_3D_KEYS.every(k => window.SVG3D_DATA[k]));
-    // svg3dImg 只吃 class，尺寸靠注入 inline style
-    const sImg = (key, style) => window.svg3dImg(key, 'scale-3d-img').replace('<img ', `<img style="${style}" `);
-    // v304 砝碼：同造型鈴形砝碼，數值刻在正面奶油牌面（分數用斜線式才塞得進牌面）
-    const weight3dHtml = (w, key, h) => {
-      const fs = w.kind === 'unit' ? (w.label.length > 7 ? 12.5 : 14.5) : 18;
-      return `<span class="scale-weight3d" style="height:${h}">`
-        + sImg(key, 'height:100%;width:auto;display:block;margin:0 auto')
-        + `<span class="scale-weight-label" style="font-size:${fs}px">${w.label}</span></span>`;
-    };
-    // 神秘砝碼：同造型覆紫絨布，？繡在布面
-    const mystery3dHtml = (h) =>
-      `<span class="scale-weight3d scale-mystery3d" style="height:${h}">`
-      + sImg('scale-mystery', 'height:100%;width:auto;display:block;margin:0 auto')
-      + `<span class="scale-mystery-q">？</span></span>`;
-
     const battle = App.createBattle();
     const monster = battle.monster();
     let correct = 0, mistakes = 0, ended = false, locked = false, nextTimer = null;
@@ -3626,10 +3614,10 @@
 
       const askSideZh = knownSide === 'left' ? '右邊' : '左邊';
       const hintTxt = rel === 'heavier'
-        ? `⚖️ ${askSideZh}比較重！請放「比它重」的砝碼`
+        ? `⚖️ ${askSideZh}比較重！請放「比它大」的數字牌`
         : (rel === 'lighter'
-          ? `⚖️ ${askSideZh}比較輕！請放「比它輕」的砝碼`
-          : `⚖️ 天秤保持平衡！請放「一樣重」的砝碼`);
+          ? `⚖️ ${askSideZh}比較輕！請放「比它小」的數字牌`
+          : `⚖️ 天秤保持平衡！請放「一樣大」的數字牌`);
 
       return {
         cat: 'fracDec',
@@ -3658,24 +3646,16 @@
       scaleHistory.push(histEntry);
       const $fb = el('div');
 
-      const use3d = scale3dReady();
-      // 3D 時吊盤內容只剩圖＋數值，原方塊底/框拿掉（inline 蓋過 class）
-      const panStyle = use3d
-        ? 'background:none;border:none;box-shadow:none;padding:0;min-width:0;min-height:0;overflow:visible'
-        : null;
-      const knownHtml = use3d ? weight3dHtml(r.known, 'scale-weight-gold', 'clamp(68px,18.5cqw,96px)') : fmtWeightHtml(r.known);
-      const mysteryHtml = use3d ? mystery3dHtml('clamp(68px,18.5cqw,96px)') : '？';
+      const knownHtml = scalePlaqueHtml(r.known, 'is-known');
+      const mysteryHtml = '<span class="scale-plaque is-mystery">？</span>';
       const $leftPanContent = el('div', {
         class: r.knownSide === 'left' ? 'scale-weight known' : 'scale-weight mystery',
-        style: panStyle,
         html: r.knownSide === 'left' ? knownHtml : mysteryHtml
       });
       const $rightPanContent = el('div', {
         class: r.knownSide === 'right' ? 'scale-weight known' : 'scale-weight mystery',
-        style: panStyle,
         html: r.knownSide === 'right' ? knownHtml : mysteryHtml
       });
-
       const $unknownWeight = r.knownSide === 'left' ? $rightPanContent : $leftPanContent;
 
       // v305 簡化：只有橫樑傾斜；吊索、砝碼、檯面靠重力保持垂直/水平，永遠不歪
@@ -3703,7 +3683,6 @@
         volume:  { cls: 'theme-volume',  tag: '🧪 實驗室容量燒杯秤', icon: '' }
       };
       const tm = THEME_META[r.cat] || THEME_META.fracDec;
-      const aboveBg = use3d ? 'position:relative;z-index:1' : null;
 
       const $stage = el('div', { class: `scale-card scale-simple ${tm.cls}` },
         el('div', { class: 'scale-theme-tag' }, tm.tag),
@@ -3719,8 +3698,7 @@
       r.opts.forEach(opt => {
         const btn = el('button', {
           class: 'scale-opt-btn',
-          style: use3d ? 'padding:6px 4px' : null,
-          html: use3d ? weight3dHtml(opt, 'scale-weight-iron', 'clamp(72px,15cqw,88px)') : fmtWeightHtml(opt)
+          html: fmtWeightHtml(opt)
         });
         btn.addEventListener('click', () => {
           if (locked || ended || btn.disabled) return;
@@ -3730,7 +3708,7 @@
             btn.classList.add('right');
             $opts.querySelectorAll('button').forEach(b => (b.disabled = true));
             $unknownWeight.className = 'scale-weight placed-win';
-            $unknownWeight.innerHTML = use3d ? weight3dHtml(opt, 'scale-weight-iron', 'clamp(68px,18.5cqw,96px)') : fmtWeightHtml(opt);
+            $unknownWeight.innerHTML = scalePlaqueHtml(opt, 'is-placed');
             battle.hitBoss();
             App.confetti(26);
             updateHud();
@@ -3759,7 +3737,7 @@
             $fb.innerHTML = '';
             const wrongMsg = r.known.kind === 'unit'
               ? `😅 這個不對喔！${opt.label} 不符合題意（${r.note}），被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`
-              : `😅 這個不對喔！${opt.label} ＝ ${opt.val}，已知砝碼 ${r.known.label} ＝ ${r.known.val}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`;
+              : `😅 這個不對喔！${opt.label} ＝ ${opt.val}，已知數字 ${r.known.label} ＝ ${r.known.val}，被 ${monster.zh} 咬一口 (-${battle.bossAtk()} ❤️)`;
             $fb.appendChild(el('div', { class: 'feedback bad' }, wrongMsg));
             if (battle.isHeroDead()) {
               locked = true;
