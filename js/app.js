@@ -1814,7 +1814,8 @@
       el('div', { class: 'home-center-banner' },
         el('div', { class: 'home-crest', html: crestSvg }),
         el('div', { class: 'home-banner-title' }, '方塊冒險島'),
-        el('div', { class: 'home-banner-sub' }, '200 隻怪獸等你來挑戰！'),
+        el('div', { class: 'home-banner-sub' },
+          `${(window.MONSTERS || []).filter(m => m.weight !== 0).length || 100} 隻怪獸等你來挑戰！`),
         el('div', { class: 'home-clash', html: '<i>✦</i><i>💥</i><i>✦</i>' })
       ),
       el('div', { class: 'home-battle-side home-battle-foes' },
