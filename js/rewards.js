@@ -49,6 +49,13 @@
   const LS_ADMIN_KEY = 'block_island_admin_cfg_v1';
   const PLAYERS = ['Ollie', '珊珊', 'Vic'];
 
+  // v303：已公開怪獸（weight!==0，即 1–100 號）才是圖鑑原狀態；
+  // 101–200 號 weight:0 未公開，圖鑑/後台/進度都不顯示不計數，戰鬥也不出現。
+  // _dex 紀錄本身不刪，公開時把 weight 改 1 即自動出現並計入。
+  function publishedMonsters() {
+    return (window.MONSTERS || []).filter(m => m.weight !== 0);
+  }
+
   function defaultCardWeights() {
     const map = {};
     ALL_CARDS.forEach(ch => { map[ch] = 10; });
@@ -2089,9 +2096,11 @@
       if (!st.shopBought || typeof st.shopBought !== 'object') st.shopBought = {};
       if (!st.shopBought._dex || typeof st.shopBought._dex !== 'object') st.shopBought._dex = {};
       const dex = st.shopBought._dex;
-      const allMonsters = window.MONSTERS || [];
+      const allMonsters = publishedMonsters(); // v303 未公開 101–200 不顯示
       const tiers = window.MONSTER_TIERS || {};
-      const unlockedCount = Object.keys(dex).filter(id => (Number(dex[id]) || 0) > 0).length;
+      const publishedIds = new Set(allMonsters.map(m => m.id));
+      const unlockedCount = Object.keys(dex).filter(id =>
+        (Number(dex[id]) || 0) > 0 && publishedIds.has(id)).length;
 
       const $tabs = el('div', { class: 'admin-subtabs' },
         PLAYERS.map(name => el('button', {
@@ -2168,7 +2177,8 @@
             style: 'padding:8px 16px;font-size:0.95rem;min-height:auto',
             onclick: async () => {
               st.shopBought._dexClaimed = Math.max(0, Math.floor(Number($claimedIn.value) || 0));
-              const cnt = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
+              const cnt = Object.keys(st.shopBought._dex).filter(id =>
+                (Number(st.shopBought._dex[id]) || 0) > 0 && publishedIds.has(id)).length;
               await pushToSheet(p, st, '管理員修改圖鑑', `${p} 圖鑑更新為 ${cnt}/${allMonsters.length} 隻，已領抽獎=${st.shopBought._dexClaimed}`, { forceOverwriteDex: true, admin: true });
               App.sfx('win');
               notify(`✅ 已儲存 ${p} 的怪獸圖鑑（${cnt} / ${allMonsters.length} 隻）並同步至 Google Sheet！`);
@@ -2260,8 +2270,11 @@
     const sb = (st && st.shopBought) || {};
     const dex = (sb._dex && typeof sb._dex === 'object') ? sb._dex : {};
     const claimed = Math.max(0, Number(sb._dexClaimed) || 0);
-    const total = (window.MONSTERS || []).length || 200;
-    const unlockedIds = Object.keys(dex).filter(id => (Number(dex[id]) || 0) > 0);
+    const published = publishedMonsters();
+    const total = published.length || 100;
+    const publishedIds = new Set(published.map(m => m.id));
+    const unlockedIds = Object.keys(dex).filter(id =>
+      (Number(dex[id]) || 0) > 0 && (publishedIds.size === 0 || publishedIds.has(id)));
     const unlockedCount = unlockedIds.length;
     const earnedSpins = Math.floor(unlockedCount / 10);
     const pendingSpins = Math.max(0, earnedSpins - claimed);
@@ -2277,14 +2290,16 @@
     if (!st.shopBought._dex || typeof st.shopBought._dex !== 'object') st.shopBought._dex = {};
     const prevCount = Number(st.shopBought._dex[monsterId]) || 0;
     const isNew = prevCount === 0;
-    const beforeUnlocked = Object.keys(st.shopBought._dex).filter(id => (Number(st.shopBought._dex[id]) || 0) > 0).length;
+    const publishedIds = new Set(publishedMonsters().map(m => m.id));
+    const beforeUnlocked = Object.keys(st.shopBought._dex).filter(id =>
+      (Number(st.shopBought._dex[id]) || 0) > 0 && publishedIds.has(id)).length;
     st.shopBought._dex[monsterId] = prevCount + 1;
-    const afterUnlocked = beforeUnlocked + (isNew ? 1 : 0);
+    const afterUnlocked = beforeUnlocked + (isNew && publishedIds.has(monsterId) ? 1 : 0);
     const milestoneReached = isNew && Math.floor(afterUnlocked / 10) > Math.floor(beforeUnlocked / 10);
     const m = (window.MONSTERS || []).find(x => x.id === monsterId);
     const label = m ? `#${String(m.no).padStart(3, '0')} ${m.zh}` : monsterId;
     pushToSheet(player, st, isNew ? '圖鑑解鎖' : '擊敗怪獸',
-      `${isNew ? '首次收服' : '再次擊敗'} ${label}（圖鑑 ${afterUnlocked}/${(window.MONSTERS || []).length || 200}）${milestoneReached ? ' ★獲得免費轉盤 1 次！' : ''}`);
+      `${isNew ? '首次收服' : '再次擊敗'} ${label}（圖鑑 ${afterUnlocked}/${publishedIds.size || 100}）${milestoneReached ? ' ★獲得免費轉盤 1 次！' : ''}`);
     return { isNew, milestoneReached, status: getDexStatus(player), monster: m };
   }
 
@@ -2361,7 +2376,7 @@
   function showDex(player) {
     const { el } = App;
     const isTest = !!(window.App && App.state && App.state.testMode);
-    const allMonsters = window.MONSTERS || [];
+    const allMonsters = publishedMonsters(); // v303 未公開 101–200 不顯示，圖鑑維持 1–100 原狀態
     const tiers = window.MONSTER_TIERS || {};
     let filterTier = 0; // 0 = 全部
     const $root = el('div', { class: 'dex-page' });
@@ -2492,7 +2507,7 @@
       );
       $root.appendChild($filters);
 
-      // 200 張編號怪獸卡片網格（101–200 號 weight:0 未公開，顯示鎖定）
+      // 已公開怪獸編號卡片網格（101–200 號 weight:0 未公開，不顯示）
       const curPartnerId = getPartnerId(player);
       const shown = filterTier === 0 ? allMonsters : allMonsters.filter(m => m.tier === filterTier);
       const $grid = el('div', { class: 'dex-grid' },
@@ -2504,7 +2519,7 @@
             return el('div', { class: 'dex-card locked' },
               el('div', { class: 'dex-card-no' }, numStr),
               el('div', { class: 'dex-card-q' }, '？？？'),
-              el('div', { class: 'dex-card-sub' }, m.weight === 0 ? '尚未公開' : '尚未擊敗')
+              el('div', { class: 'dex-card-sub' }, '尚未擊敗')
             );
           }
           const t = tiers[m.tier] || { color: '#00b06f', stars: '⭐' };
