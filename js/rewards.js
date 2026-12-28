@@ -813,7 +813,19 @@
     return slots;
   }
 
-  function grantReward(player, slot, monsterName) {
+  /* v292 裝備套裝金幣加成判定（獲勝結算專用；opts.test 用 54088 記憶體造型） */
+  function rollSuitCoinBonus(player, baseAmount, opts) {
+    const api = outfitApi();
+    const base = Math.max(0, Math.round(Number(baseAmount) || 0));
+    if (!api || !api.rollCoinBonus) {
+      return { triggered: false, chance: 0, multiplier: 1, baseAmount: base, amount: base, suitId: null, suitName: '', rarity: 'default' };
+    }
+    const outfit = getOutfit(player, opts && opts.test ? { test: true } : undefined);
+    const suit = api.suitById(outfit && outfit.equippedSuit);
+    return api.rollCoinBonus(suit, base, opts && opts.rollValue);
+  }
+
+  function grantReward(player, slot, monsterName, opts) {
     const st = loadLocal(player);
     if (slot.type === 'card') {
       const ch = slot.ch;
@@ -823,10 +835,20 @@
       return { type: 'card', ch, count: st.cards[ch], prizes: related, state: st };
     }
     if (slot.type === 'coin') {
-      const amt = Number(slot.amount) || 10;
+      const baseAmt = Number(slot.amount) || 10;
+      // 只有獲勝結算（opts.victory）套用套裝加成；每日/圖鑑等免費轉盤不套用
+      const bonus = (opts && opts.victory)
+        ? rollSuitCoinBonus(player, baseAmt, opts)
+        : { triggered: false, chance: 0, multiplier: 1, baseAmount: baseAmt, amount: baseAmt, suitId: null, suitName: '', rarity: 'default' };
+      const amt = bonus.amount;
       st.coins += amt;
-      pushToSheet(player, st, '轉盤-金幣', `討伐 ${monsterName || '怪獸'} 轉到 ${amt} 金幣`);
-      return { type: 'coin', amount: amt, totalCoins: st.coins, state: st };
+      pushToSheet(player, st, '轉盤-金幣',
+        `討伐 ${monsterName || '怪獸'} 轉到 ${baseAmt} 金幣` +
+        (bonus.triggered ? `，${bonus.suitName}套裝加成 ×${bonus.multiplier}，實得 ${amt} 金幣` : ''));
+      return {
+        type: 'coin', amount: amt, baseAmount: baseAmt, totalCoins: st.coins, state: st,
+        suitBonus: bonus.triggered ? bonus : null
+      };
     }
     st.certs += 1;
     pushToSheet(player, st, '轉盤-獎狀', `討伐 ${monsterName || '怪獸'} 轉到感謝函獎狀 1 張`);
@@ -2838,6 +2860,7 @@
     syncAdminConfig,
     buildWheelSlots,
     grantReward,
+    rollSuitCoinBonus,
     rollChest,
     exchangeCerts,
     sellCard,

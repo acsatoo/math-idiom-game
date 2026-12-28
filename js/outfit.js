@@ -47,6 +47,40 @@
   SUITS.forEach(s => { BY_ID[s.id] = s; });
   const DEFAULT_SUIT = { Ollie: 'ollie-street', '珊珊': 'shan-princess', Vic: 'vic-street' };
 
+  /* v292 套裝金幣加成：獲勝結算轉盤抽到金幣時，依裝備中套裝稀有度判定。
+     普通 10% ×1.5、稀有 20% ×1.5、傳說 30% ×2；預設套裝無加成。
+     每張金幣卡各自判定（滿血 2 抽可各觸發一次）；免費轉盤不套用。 */
+  const COIN_BONUS = {
+    common: { chance: 10, multiplier: 1.5 },
+    rare: { chance: 20, multiplier: 1.5 },
+    legend: { chance: 30, multiplier: 2 }
+  };
+  function coinBonusForSuit(suit) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    const rule = s ? COIN_BONUS[s.rarity] : null;
+    return rule ? { chance: rule.chance, multiplier: rule.multiplier, rarity: s.rarity } : null;
+  }
+  /* rollValue 0~1（預設 Math.random）；回傳是否觸發與放大後金額（四捨五入整數金幣） */
+  function rollCoinBonus(suit, baseAmount, rollValue) {
+    const s = typeof suit === 'string' ? BY_ID[suit] : suit;
+    const base = Math.max(0, Math.round(Number(baseAmount) || 0));
+    const rule = coinBonusForSuit(s);
+    const roll = (typeof rollValue === 'number' && isFinite(rollValue))
+      ? Math.min(0.999999, Math.max(0, rollValue)) : Math.random();
+    const triggered = !!(rule && roll * 100 < rule.chance);
+    const multiplier = triggered ? rule.multiplier : 1;
+    return {
+      triggered,
+      chance: rule ? rule.chance : 0,
+      multiplier,
+      baseAmount: base,
+      amount: Math.round(base * multiplier),
+      suitId: s ? s.id : null,
+      suitName: s ? s.name : '',
+      rarity: s ? s.rarity : 'default'
+    };
+  }
+
   /* 舊單品價格表（v197-v201 共 84 件）：只供退幣遷移計算，不再販售 */
   const LEGACY_PRICES = {
     'b-top-flame-tee': 150, 'b-top-ocean-hoodie': 220, 'b-top-soccer-jersey': 180, 'b-top-dino-jacket': 300,
@@ -182,7 +216,8 @@
   }
 
   window.Outfit = {
-    SUITS, LEGACY_PRICES, suitsFor, suitById, defaultSuitId,
+    SUITS, LEGACY_PRICES, COIN_BONUS, suitsFor, suitById, defaultSuitId,
+    coinBonusForSuit, rollCoinBonus,
     normalizeOutfit, legacyRefundFor, renderAvatar, renderSuitPreview, normPlayer
   };
 })();
