@@ -275,7 +275,7 @@ function cleanVouchers_(raw) {
 function cleanDex_(raw) {
   const out = {};
   if (!isPlainObject_(raw)) return out;
-  Object.keys(raw).slice(0, 100).forEach(id => {
+  Object.keys(raw).slice(0, 200).forEach(id => {
     const key = cleanText_(id, 80);
     const n = clampInt_(raw[id], 0, 100000);
     if (key && n > 0) out[key] = n;
@@ -429,7 +429,7 @@ function cleanShopBought_(raw, isConfig, player) {
     }
   });
   if (raw._dex !== undefined) out._dex = cleanDex_(raw._dex);
-  if (raw._dexClaimed !== undefined) out._dexClaimed = clampInt_(raw._dexClaimed, 0, 10);
+  if (raw._dexClaimed !== undefined) out._dexClaimed = clampInt_(raw._dexClaimed, 0, 20);
   if (raw._restUntil !== undefined) out._restUntil = clampInt_(raw._restUntil, 0, Date.now() + 25 * 60 * 60 * 1000);
   if (raw._restSetAt !== undefined) out._restSetAt = clampInt_(raw._restSetAt, 0, Date.now() + 5 * 60 * 1000);
   if (raw._cooldownResetAt !== undefined) out._cooldownResetAt = clampInt_(raw._cooldownResetAt, 0, Date.now() + 5 * 60 * 1000);
@@ -744,7 +744,7 @@ function mergeState_(incoming, existing, opts) {
   const dexKeys = {};
   Object.keys(exSb._dex || {}).forEach(k => { dexKeys[k] = true; });
   Object.keys(inSb._dex || {}).forEach(k => { dexKeys[k] = true; });
-  Object.keys(dexKeys).slice(0, 100).forEach(id => {
+  Object.keys(dexKeys).slice(0, 200).forEach(id => {
     const before = (exSb._dex && exSb._dex[id]) || 0;
     const after = (inSb._dex && inSb._dex[id]) || 0;
     let merged = Math.max(before, after);

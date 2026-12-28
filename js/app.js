@@ -588,9 +588,11 @@
 
   const DRAGON_SVG = window.svg3dImg('dragon','dragon-3d');
 
-  /* ---------- 隨機抽怪獸（100 種 × 5 等級，依玩家年齡封頂） ----------
+  /* ---------- 隨機抽怪獸（200 種 × 5 等級，依玩家年齡封頂） ----------
      Ollie（大班）只抽 LV.1–2、珊珊（小一二）LV.1–3、Vic（小三）全階；
-     54088 測試模式全階。無盡模式換怪也走這裡，封頂自動生效。 */
+     54088 測試模式全階。無盡模式換怪也走這裡，封頂自動生效。
+     v302：101–200 號 weight:0 出現機率 0（圖鑑可見、戰鬥不出現），
+     公開時把 data-monsters.js 的 weight 改 1 即可。 */
   const MONSTER_TIER_CAP = { k: 2, g12: 3, g3: 5 };
   function monsterTierCap() {
     return state.testMode ? 5 : (MONSTER_TIER_CAP[state.level] || 5);
@@ -599,7 +601,7 @@
     const list = window.MONSTERS || [{ id: 'fire-dragon', zh: '噴火巨龍', en: 'Fire Dragon', tier: 4 }];
     const tiers = window.MONSTER_TIERS || { 4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐', zh: '傳說', en: 'Legend', color: '#f5821f' } };
     const cap = monsterTierCap();
-    let pool = list.filter(x => (Number(x.tier) || 1) <= cap);
+    let pool = list.filter(x => (Number(x.tier) || 1) <= cap && x.weight !== 0);
     if (!pool.length) pool = list; // 資料異常保底（下方 tier 再 clamp，徽章/血量不超封頂）
     if (pool.length > 1 && excludeId) {
       const rest = pool.filter(x => x.id !== excludeId);
@@ -1780,7 +1782,7 @@
     if (window.Rewards && Rewards.syncAdminConfig) Rewards.syncAdminConfig();
 
     const mons = window.MONSTERS || [];
-    const bossPool = mons.filter(m => m.tier >= 4);
+    const bossPool = mons.filter(m => m.tier >= 4 && m.weight !== 0);
     const featured = (bossPool.length ? bossPool : mons)[rand(0, Math.max(0, (bossPool.length ? bossPool : mons).length - 1))];
     const bossSrc = featured && window.getMonsterImgSrc ? window.getMonsterImgSrc(featured) : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==#monster:fire-dragon';
 
@@ -1812,7 +1814,7 @@
       el('div', { class: 'home-center-banner' },
         el('div', { class: 'home-crest', html: crestSvg }),
         el('div', { class: 'home-banner-title' }, '方塊冒險島'),
-        el('div', { class: 'home-banner-sub' }, '100 隻怪獸等你來挑戰！'),
+        el('div', { class: 'home-banner-sub' }, '200 隻怪獸等你來挑戰！'),
         el('div', { class: 'home-clash', html: '<i>✦</i><i>💥</i><i>✦</i>' })
       ),
       el('div', { class: 'home-battle-side home-battle-foes' },
@@ -1941,7 +1943,7 @@
     const svgChunks = [...new Set(keys.map(k => window.SVG3D_CHUNK[k]))];
     const cap = monsterTierCap();
     const monsterChunks = new Set();
-    (window.MONSTERS || []).filter(m => (Number(m.tier) || 1) <= cap).forEach(m => {
+    (window.MONSTERS || []).filter(m => (Number(m.tier) || 1) <= cap && m.weight !== 0).forEach(m => {
       [].concat((window.MONSTER_CHUNK || {})[m.id] || []).forEach(c => monsterChunks.add(c));
     });
     try {
