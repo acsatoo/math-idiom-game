@@ -32,6 +32,10 @@
  * 被截斷＋強制扣款。未重新部署時舊後端仍以原價驗證升星（可能截斷
  * 半價升星），必須依上方步驟部署新版本。
  *
+ * 【v308 每日進度同步】shopBought._daily（今日已挑戰/通關/拯救/領獎）
+ * 在本檔清洗/合併；未重新部署時舊後端會丟棄 _daily（本機保留、換裝置
+ * 看不到今日已挑戰），必須依上方步驟部署新版本。
+ *
  * 【v295 武器解鎖】_outfit.weaponUnlocked（0/1，0=收回墓碑）/weaponAt
  * 在本檔清洗/合併；武器必須先擁有套裝，解鎖比照升星綁定扣款額度與
  * 購買力 gate（武器價＝套裝價 2/3 取整數），偽造免費解鎖會被截斷＋
@@ -326,6 +330,88 @@ function cleanPlayCounts_(raw) {
   return out;
 }
 
+// 清洗每日任務／拯救進度 _daily（v308）：只接受五島與合法 game key，
+// 日期限制在台北今天前後，避免偽造未來日期把每日進度永久卡住。
+function cleanDailyList_(raw) {
+  const out = [];
+  const seen = {};
+  (Array.isArray(raw) ? raw : []).forEach(v => {
+    const key = cleanText_(v, 40);
+    if (/^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key) && !seen[key] && out.length < 100) {
+      seen[key] = true;
+      out.push(key);
+    }
+  });
+  return out;
+}
+function cleanDaily_(raw) {
+  if (!isPlainObject_(raw)) return null;
+  const date = cleanText_(raw.date, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const today = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
+  const dayMs = 24 * 60 * 60 * 1000;
+  const dateMs = Date.parse(date + 'T12:00:00Z');
+  const todayMs = Date.parse(today + 'T12:00:00Z');
+  if (!Number.isFinite(dateMs) || dateMs < todayMs - 2 * dayMs || dateMs > todayMs + dayMs) return null;
+  const won = {};
+  ['math', 'idiom', 'en', 'brain', 'life'].forEach(id => {
+    won[id] = cleanDailyList_(raw.wonGamesByIsland && raw.wonGamesByIsland[id]);
+  });
+  return {
+    date: date,
+    wonGamesByIsland: won,
+    playedGames: cleanDailyList_(raw.playedGames),
+    perfectGames: cleanDailyList_(raw.perfectGames),
+    totalWins: clampInt_(raw.totalWins, 0, 1000),
+    totalCorrectEst: clampInt_(raw.totalCorrectEst, 0, 10000),
+    rescue3Claimed: !!raw.rescue3Claimed,
+    questChestClaimed: !!raw.questChestClaimed,
+    updatedAt: clampInt_(raw.updatedAt, 0, Date.now() + 5 * 60 * 1000)
+  };
+}
+// 每日進度合併：日期較新者勝；同一天清單聯集、計數取較大、領獎 OR。
+// 計數單次增幅截斷（clamped 前端補送），離線累積可分批追上、偽造不能一次灌滿。
+function mergeDaily_(existingRaw, incomingRaw, clamped) {
+  const ex = cleanDaily_(existingRaw);
+  const inc = cleanDaily_(incomingRaw);
+  if (!ex) return inc;
+  if (!inc) return ex;
+  if (ex.date !== inc.date) {
+    if (inc.date < ex.date) return ex;
+    // 換日：以新日期為準，但計數仍套單次增幅上限
+    const capped = Object.assign({}, inc);
+    if (capped.totalWins > 50) { capped.totalWins = 50; if (clamped) clamped.push('daily.totalWins'); }
+    if (capped.totalCorrectEst > 1000) { capped.totalCorrectEst = 1000; if (clamped) clamped.push('daily.totalCorrectEst'); }
+    return capped;
+  }
+  const union = (a, b) => cleanDailyList_([].concat(a || [], b || []));
+  const won = {};
+  ['math', 'idiom', 'en', 'brain', 'life'].forEach(id => {
+    won[id] = union(ex.wonGamesByIsland[id], inc.wonGamesByIsland[id]);
+  });
+  let totalWins = Math.max(ex.totalWins, inc.totalWins);
+  if (totalWins > ex.totalWins + 50) {
+    totalWins = ex.totalWins + 50;
+    if (clamped) clamped.push('daily.totalWins');
+  }
+  let totalCorrectEst = Math.max(ex.totalCorrectEst, inc.totalCorrectEst);
+  if (totalCorrectEst > ex.totalCorrectEst + 1000) {
+    totalCorrectEst = ex.totalCorrectEst + 1000;
+    if (clamped) clamped.push('daily.totalCorrectEst');
+  }
+  return {
+    date: ex.date,
+    wonGamesByIsland: won,
+    playedGames: union(ex.playedGames, inc.playedGames),
+    perfectGames: union(ex.perfectGames, inc.perfectGames),
+    totalWins: totalWins,
+    totalCorrectEst: totalCorrectEst,
+    rescue3Claimed: !!(ex.rescue3Claimed || inc.rescue3Claimed),
+    questChestClaimed: !!(ex.questChestClaimed || inc.questChestClaimed),
+    updatedAt: Math.max(ex.updatedAt || 0, inc.updatedAt || 0)
+  };
+}
+
 // 清洗套裝 _outfit v2：ownedSuits 必須在白名單內且屬於該玩家（預設免費套不入 ownedSuits）、
 // equippedSuit 必須是預設或已擁有，否則回預設；legacyRefunded/legacyRefundCoins 保留；
 // 未退幣時保留 legacyOwned（或舊格式 owned）供退幣驗證，退幣後清除。
@@ -439,6 +525,10 @@ function cleanShopBought_(raw, isConfig, player) {
   if (raw._itemsUpdatedAt !== undefined) out._itemsUpdatedAt = clampInt_(raw._itemsUpdatedAt, 0, Date.now() + 5 * 60 * 1000);
   if (raw._playLog !== undefined) out._playLog = cleanPlayLog_(raw._playLog);
   if (raw._playCounts !== undefined) out._playCounts = cleanPlayCounts_(raw._playCounts);
+  if (raw._daily !== undefined) {
+    const daily = cleanDaily_(raw._daily);
+    if (daily) out._daily = daily;
+  }
   const outfit = cleanOutfit_(raw._outfit, player);
   if (outfit) out._outfit = outfit;
   if (isConfig && isPlainObject_(raw._adminCfg)) out._adminCfg = cleanAdminConfig_(raw._adminCfg);
@@ -509,6 +599,17 @@ function cleanState_(raw, isConfig, player) {
 function mergeState_(incoming, existing, opts) {
   const clamped = [];
   if (opts.isConfig || opts.admin || opts.initial) {
+    // 管理員/首次寫入也不讓舊裝置快照洗掉今日每日進度（後台沒有重置每日進度功能）
+    if (!opts.isConfig) {
+      const outAdmin = JSON.parse(JSON.stringify(incoming));
+      if (!outAdmin.shopBought || typeof outAdmin.shopBought !== 'object') outAdmin.shopBought = {};
+      const mergedDaily = mergeDaily_(
+        existing.shopBought && existing.shopBought._daily,
+        incoming.shopBought && incoming.shopBought._daily, null);
+      if (mergedDaily) outAdmin.shopBought._daily = mergedDaily;
+      else delete outAdmin.shopBought._daily;
+      return { state: outAdmin, clamped: clamped };
+    }
     return { state: incoming, clamped: clamped };
   }
   const out = JSON.parse(JSON.stringify(incoming));
@@ -801,6 +902,10 @@ function mergeState_(incoming, existing, opts) {
     });
     sb._items = items;
   }
+
+  // 每日任務／拯救進度：同日聯集/取大/OR，舊快照不洗掉今日已挑戰（v308）
+  const mergedDaily = mergeDaily_(exSb._daily, inSb._daily, clamped);
+  if (mergedDaily) sb._daily = mergedDaily; else delete sb._daily;
 
   // 累計遊玩次數：單調合併取較大值，單次增幅截斷（clamped 前端補送追上）
   const playCounts = {};

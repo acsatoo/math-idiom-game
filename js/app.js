@@ -2590,6 +2590,15 @@
 
     // 任務／商店／圖鑑／獎勵入口已移到頂部 BAR（#btn-quest／#btn-shop／#btn-dex／#btn-hub），選島頁不再放任務卡
     if (!isTest && window.Rewards && Rewards.getApiUrl()) {
+      // v308：記下同步前每日進度；B 設備拉到 A 設備今日已挑戰後要重畫選島/遊戲選單，
+      // 否則畫面是在同步完成前畫的，看起來像紀錄沒同步。
+      const dailySig = () => {
+        try {
+          const st = Rewards.loadLocal ? Rewards.loadLocal(L.player) : null;
+          return JSON.stringify((st && st.shopBought && st.shopBought._daily) || null);
+        } catch (_) { return ''; }
+      };
+      const beforeDailySig = dailySig();
       Promise.all([
         Rewards.syncAdminConfig ? Rewards.syncAdminConfig() : Promise.resolve(),
         Rewards.syncFromSheet(L.player)
@@ -2597,6 +2606,12 @@
         updateTopNav();
         refreshHeroOutfits(); // v291 同步後造型與選單/戰鬥一致
         cardUpdaters.forEach(fn => fn());
+        const modalOpen = !!document.querySelector('body > .modal-backdrop');
+        if (!modalOpen && dailySig() !== beforeDailySig &&
+            currentScreen === 'level' && state.level === level &&
+            (state.currentIsland || null) === (islandId || null) && !state.testMode) {
+          showLevel(level, islandId);
+        }
       });
     }
 
