@@ -545,6 +545,30 @@
     if (state.level === 'g12') return SHAN_HERO_SVG;
     return HERO_SVG;
   }
+  // v291：造型即時同步到已存在的戰鬥舞台／選單吉祥物。買造型、裝備、
+  // 管理員分配或雲端同步後呼叫，避免選單已換、戰鬥 DOM 還停在舊造型。
+  function currentHeroKey() {
+    if (state.testMode) return 'dad54088';
+    const player = currentPlayer();
+    let suitId = '';
+    try {
+      const outfit = window.Rewards && Rewards.getOutfit ? Rewards.getOutfit(player) : null;
+      suitId = (outfit && outfit.equippedSuit) || '';
+    } catch (e) { suitId = ''; }
+    return player + ':' + suitId;
+  }
+  function refreshHeroNode(node) {
+    if (!node) return;
+    const key = currentHeroKey();
+    if (node.dataset.heroKey === key) return;
+    node.dataset.heroKey = key;
+    node.innerHTML = currentHeroSvg();
+  }
+  function refreshHeroOutfits() {
+    document.querySelectorAll('.fighter.hero, .mascot .owl').forEach(refreshHeroNode);
+  }
+  window.addEventListener('outfit-changed', refreshHeroOutfits);
+  window.addEventListener('storage', refreshHeroOutfits);
 
   const SLASH_SVG = (crit) => window.svg3dImg('slash','slash-3d'+(crit?' crit':''));
 
@@ -615,6 +639,7 @@
     const $combo = el('div', { class: 'combo-badge' });
 
     const $hero = el('div', { class: 'fighter hero', html: currentHeroSvg() });
+    $hero.dataset.heroKey = currentHeroKey();
     const $bossImg = el('img', { class: 'monster-img', alt: m.en });
     $bossImg.addEventListener('error', () => { $boss.innerHTML = DRAGON_SVG; });
     const $boss = el('div', { class: 'fighter boss' }, $bossImg);
@@ -912,6 +937,7 @@
     }
 
     function sync() {
+      refreshHeroNode($hero); // v291 造型中途變更（購買/同步）即時換上
       $heroHpTxt.textContent = `${heroHp} / ${hMax}`;
       $bossHpTxt.textContent = `${bossHp} / ${bMax}`;
       const hPct = Math.max(0, (heroHp / hMax) * 100) + '%';
@@ -1113,8 +1139,9 @@
 
   /* ---------- 吉祥物（方塊騎士） ---------- */
   function mascot(text) {
-    return el('div', { class: 'mascot' },
-      el('div', { class: 'owl', html: currentHeroSvg() }),
+    const $owl = el('div', { class: 'owl', html: currentHeroSvg() });
+    $owl.dataset.heroKey = currentHeroKey();
+    return el('div', { class: 'mascot' }, $owl,
       el('div', { class: 'bubble' }, text));
   }
 
@@ -1286,6 +1313,7 @@
       if (backdrop) backdrop.remove();
       if (synth) synth.cancel();
       if (silent === true) return;
+      if (dirty) refreshHeroOutfits(); // v291 戰鬥畫面同步新造型
       if (dirty && currentScreen === 'level' && LEVELS[state.level]) {
         showLevel(state.level, state.currentIsland || null);
       } else updateTopNav();
@@ -1300,7 +1328,7 @@
         selectedId = outfit.equippedSuit;
       }
       message = result && result.ok ? okMsg : ((result && result.reason) || '操作失敗，請再試一次');
-      if (result && result.ok) { dirty = true; confetti(45); sfx('ko'); }
+      if (result && result.ok) { dirty = true; refreshHeroOutfits(); confetti(45); sfx('ko'); }
       else sfx('bad');
       render();
       updateTopNav();
@@ -2424,6 +2452,7 @@
         Rewards.syncFromSheet(L.player)
       ]).then(() => {
         updateTopNav();
+        refreshHeroOutfits(); // v291 同步後造型與選單/戰鬥一致
         cardUpdaters.forEach(fn => fn());
       });
     }
@@ -3061,7 +3090,7 @@
   window.App = {
     state, games: {},
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
-    speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle,
+    speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle, refreshHeroOutfits,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
     pickMonster, monsterTierCap, closeAllModals,
     levelName: () => displayPlayerName(LEVELS[state.level].name, isEnglishChrome()),
