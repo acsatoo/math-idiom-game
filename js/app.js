@@ -2776,21 +2776,22 @@
     const $spinsBadge = el('span', { class: 'wheel-spins' + (perfect ? ' perfect' : '') });
     const cellNodes = slots.map((s, idx) => {
       const animStyle = isFever ? `animation-delay:${(idx * 0.06).toFixed(2)}s` : null;
+      // 九宮格卡面維持中文（使用者 2026-12-29 決定：英文遊戲轉盤九張卡不用改英文）
       if (s.type === 'card') {
         return el('div', { class: 'wheel-cell t-card', style: animStyle },
-          el('div', { class: 'wc-main' }, enUi ? '🃏' : s.ch),
-          el('div', { class: 'wc-sub' }, enUi ? (isFever ? '🌟 Prize Card' : '🃏 Prize Card') : (isFever ? '🌟 必中字卡' : '🃏 大獎字卡'))
+          el('div', { class: 'wc-main' }, s.ch),
+          el('div', { class: 'wc-sub' }, isFever ? '🌟 必中字卡' : '🃏 大獎字卡')
         );
       }
       if (s.type === 'coin') {
         return el('div', { class: 'wheel-cell t-coin' },
           el('div', { class: 'wc-main' }, coinIcon(true), String(s.amount)),
-          el('div', { class: 'wc-sub' }, enUi ? 'Coins' : 'ROBLOX 金幣')
+          el('div', { class: 'wc-sub' }, 'ROBLOX 金幣')
         );
       }
       return el('div', { class: 'wheel-cell t-cert' },
         el('div', { class: 'wc-main' }, '📜'),
-        el('div', { class: 'wc-sub' }, enUi ? 'Certificate' : '感謝獎狀')
+        el('div', { class: 'wc-sub' }, '感謝獎狀')
       );
     });
 
