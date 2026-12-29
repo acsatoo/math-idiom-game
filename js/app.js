@@ -588,27 +588,22 @@
 
   const DRAGON_SVG = window.svg3dImg('dragon','dragon-3d');
 
-  /* ---------- 隨機抽怪獸（200 種 × 5 等級，依玩家年齡封頂） ----------
-     Ollie（大班）只抽 LV.1–2、珊珊（小一二）LV.1–3、Vic（小三）全階；
-     54088 測試模式全階。無盡模式換怪也走這裡，封頂自動生效。
-     v302：101–200 號 weight:0 出現機率 0（圖鑑可見、戰鬥不出現），
+  /* ---------- 隨機抽怪獸（200 種 × 5 等級，不分年齡） ----------
+     v312 解除年齡封鎖：所有玩家（Ollie／珊珊／Vic／54088）都從已公開的
+     1–100 號（LV.1–5 全階）平均隨機抽，每隻機率相同；無盡模式換怪也走這裡。
+     v302：101–200 號 weight:0 出現機率 0（完全隱藏、戰鬥不出現），
      公開時把 data-monsters.js 的 weight 改 1 即可。 */
-  const MONSTER_TIER_CAP = { k: 2, g12: 3, g3: 5 };
-  function monsterTierCap() {
-    return state.testMode ? 5 : (MONSTER_TIER_CAP[state.level] || 5);
-  }
   function pickMonster(excludeId) {
     const list = window.MONSTERS || [{ id: 'fire-dragon', zh: '噴火巨龍', en: 'Fire Dragon', tier: 4 }];
     const tiers = window.MONSTER_TIERS || { 4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐', zh: '傳說', en: 'Legend', color: '#f5821f' } };
-    const cap = monsterTierCap();
-    let pool = list.filter(x => (Number(x.tier) || 1) <= cap && x.weight !== 0);
-    if (!pool.length) pool = list; // 資料異常保底（下方 tier 再 clamp，徽章/血量不超封頂）
+    let pool = list.filter(x => x.weight !== 0);
+    if (!pool.length) pool = list; // 資料異常保底
     if (pool.length > 1 && excludeId) {
       const rest = pool.filter(x => x.id !== excludeId);
       if (rest.length) pool = rest;
     }
     const base = pool[rand(0, pool.length - 1)];
-    const tier = Math.min(Number(base.tier) || 1, cap);
+    const tier = Math.min(5, Math.max(1, Number(base.tier) || 1));
     const t = tiers[tier] || tiers[1];
     return {
       id: base.id, zh: base.zh, en: base.en, tier,
@@ -1897,7 +1892,7 @@
 
   /* ---------- v252 進遊戲前預載 + loading 畫面 ----------
      以前 3D 圖 chunk 是進遊戲後才 lazy 載入，開局會先閃舊圖/emoji 再換新圖。
-     現在點遊戲先預載該遊戲用到的 svg3d chunk＋戰鬥共用圖＋依年齡封頂的怪獸池
+     現在點遊戲先預載該遊戲用到的 svg3d chunk＋戰鬥共用圖＋已公開怪獸池（1–100 號）
      chunk，loading 畫面顯示真實進度，讀完（並解碼圖片）才開局；
      非計時遊戲開局後再遮一下，等首屏殘餘圖（英文單字圖等題目決定才知道的）
      換完才揭開。計時遊戲不遮開局後畫面，避免計時在遮罩下跑。
@@ -1942,9 +1937,8 @@
     const prefixes = COMMON_PRELOAD_PREFIXES.concat(GAME_PRELOAD_PREFIXES[key] || GAME_PRELOAD_PREFIXES[base] || []);
     const keys = window.svg3dKeysForPrefixes ? window.svg3dKeysForPrefixes(prefixes) : [];
     const svgChunks = [...new Set(keys.map(k => window.SVG3D_CHUNK[k]))];
-    const cap = monsterTierCap();
     const monsterChunks = new Set();
-    (window.MONSTERS || []).filter(m => (Number(m.tier) || 1) <= cap && m.weight !== 0).forEach(m => {
+    (window.MONSTERS || []).filter(m => m.weight !== 0).forEach(m => {
       [].concat((window.MONSTER_CHUNK || {})[m.id] || []).forEach(c => monsterChunks.add(c));
     });
     try {
@@ -3277,7 +3271,7 @@
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle, refreshHeroOutfits,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
-    pickMonster, monsterTierCap, closeAllModals,
+    pickMonster, closeAllModals,
     levelName: () => displayPlayerName(LEVELS[state.level].name, isEnglishChrome()),
     isEnglishGameKey, isEnglishUi, displayPlayerName,
     levelTitle: () => `${LEVELS[state.level].emoji} ${displayPlayerName(LEVELS[state.level].name, isEnglishChrome())}`,
