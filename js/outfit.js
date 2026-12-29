@@ -26,7 +26,7 @@
   const SUITS = [
     /* Ollie */
     { id: 'ollie-street', player: 'Ollie', name: '街頭潮流', price: 0,    rarity: 'default', desc: '招牌街頭造型，玩具水槍出發！' },
-    { id: 'ollie-cny',    player: 'Ollie', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅金唐裝抱金元寶，農曆年假期金幣 ×3！' },
+    { id: 'ollie-cny',    player: 'Ollie', name: '羊年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🐑 羊年限定！羊毛連帽外套抱小羊，農曆年假期金幣 ×3！' },
     { id: 'ollie-ninja',  player: 'Ollie', name: '忍者夜行', price: 300,  rarity: 'common',  desc: '來無影去無蹤的帥氣忍者。' },
     { id: 'ollie-knight', player: 'Ollie', name: '騎士鎧甲', price: 500,  rarity: 'common', desc: '閃亮銀甲，怪獸看了都怕。' },
     { id: 'ollie-dino',   player: 'Ollie', name: '恐龍探險家', price: 800,  rarity: 'rare',   desc: '小恐龍陪你挖化石找恐龍蛋！' },
@@ -38,7 +38,7 @@
     { id: 'ollie-sun',    player: 'Ollie', name: '黃金太陽神', price: 4000, rarity: 'legend', desc: '傳說太陽神金冠，太陽權杖發光！' },
     /* 珊珊 */
     { id: 'shan-princess', player: '珊珊', name: '星空公主', price: 0,    rarity: 'default', desc: '招牌星空公主，魔法棒閃閃發亮。' },
-    { id: 'shan-cny',      player: '珊珊', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅金旗袍洋裝提燈籠，農曆年假期金幣 ×3！' },
+    { id: 'shan-cny',      player: '珊珊', name: '羊年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🐑 羊年限定！蓬鬆羊毛洋裝提燈籠，農曆年假期金幣 ×3！' },
     { id: 'shan-ice',      player: '珊珊', name: '冰雪公主', price: 300,  rarity: 'common',      desc: '冰藍長裙，雪花飛舞。' },
     { id: 'shan-mermaid',  player: '珊珊', name: '美人魚',   price: 500,  rarity: 'common',  desc: '海的女兒，魚尾閃亮。' },
     { id: 'shan-flower',   player: '珊珊', name: '花仙子',     price: 800,  rarity: 'rare',      desc: '花瓣裙子，花朵魔法棒！' },
@@ -50,7 +50,7 @@
     { id: 'shan-moon',     player: '珊珊', name: '月光公主',   price: 4000, rarity: 'legend',    desc: '傳說月光公主，彎月魔法棒閃亮！' },
     /* Vic */
     { id: 'vic-street', player: 'Vic', name: '街頭蛇板', price: 0,    rarity: 'default', desc: '招牌 hoodie＋黑橘蛇板。' },
-    { id: 'vic-cny',    player: 'Vic', name: '新年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🧧 新年限定！紅黑唐裝拿紅包春聯，農曆年假期金幣 ×3！' },
+    { id: 'vic-cny',    player: 'Vic', name: '羊年快樂', price: 500,  rarity: 'common', limited: 'cny', desc: '🐑 羊年限定！羊角棒球帽拿紅包鞭炮，農曆年假期金幣 ×3！' },
     { id: 'vic-racer',  player: 'Vic', name: '賽車手',   price: 300,  rarity: 'common',  desc: '全速衝刺，冠軍就是我！' },
     { id: 'vic-ninja',  player: 'Vic', name: '忍者夜行', price: 500,  rarity: 'common',  desc: '暗夜忍者，神出鬼沒。' },
     { id: 'vic-basket',   player: 'Vic', name: '天空飛行員', price: 800,  rarity: 'rare',   desc: '皮夾克＋護目鏡，模型飛機起飛！' } /* v285 籃球明星換天空飛行員，id 沿用保留已購擁有與雲端相容 */,
