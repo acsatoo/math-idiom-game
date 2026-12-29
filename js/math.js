@@ -4472,6 +4472,7 @@
       battle.setHourglassFn((sec) => { slowStartTimer += sec; });
     }
     let turboTimer = 0;
+    let boost = false; // v310 上鍵／加速鈕：加速到撞擊答案閘門為止，撞擊後回原本速度
     let crashTimer = 0;
     let streak = 0;
     let wave = null; // { eq, ans, opts:[v0,v1,v2], rightLane, z }
@@ -4497,11 +4498,25 @@
       lane = Math.max(0, Math.min(2, nextLane));
     }
 
+    let $boostBtn = null;
+    function setBoost() {
+      if (ended || boost) return;
+      boost = true;
+      if ($boostBtn) $boostBtn.classList.add('boosting');
+      pops.push({ x: CW / 2, y: CAR_Y - 92, text: enRace ? '🚀 Boost!' : '🚀 加速！', color: '#67e8f9', alpha: 1 });
+    }
+    function clearBoost() {
+      boost = false;
+      if ($boostBtn) $boostBtn.classList.remove('boosting');
+    }
+
+    $boostBtn = el('button', { type: 'button', class: 'race-btn mid', onclick: () => setBoost() }, enRace ? '⬆️ Boost' : '⬆️ 加速');
     const $controls = el('div', { class: 'race-controls' },
       el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane - 1) }, enRace ? '⬅️ Left' : '⬅️ 往左'),
+      $boostBtn,
       el('button', { type: 'button', class: 'race-btn', onclick: () => setLane(lane + 1) }, enRace ? '➡️ Right' : '➡️ 往右')
     );
-    const $tip = el('div', { class: 'trench-tip' }, (opts && opts.tip) || '🏎️ 點擊按鈕、左右滑動或按 ← → 方向鍵切換車道，衝過「正確答案」車道！');
+    const $tip = el('div', { class: 'trench-tip' }, (opts && opts.tip) || '🏎️ 點擊按鈕、左右滑動或按 ← → 切換車道，衝過「正確答案」車道！按 ↑ 可以加速，撞到答案後回到原本速度！');
 
     function updateHud() {
       $progress.textContent = `${monster.stars} LV.${monster.tier} ${enRace ? monster.en : monster.zh}`;
@@ -4576,7 +4591,7 @@
     }
 
     function drawScene(now) {
-      const isTurbo = turboTimer > 0;
+      const isTurbo = turboTimer > 0 || boost; // 加速中同 Turbo 視覺（藍焰＋風切線）
       const isCrash = crashTimer > 0;
       const shakeX = isCrash ? Math.sin(now * 0.055) * 8 : (isTurbo ? Math.sin(now * 0.04) * 2.2 : 0);
       const shakeY = isCrash ? Math.cos(now * 0.047) * 5 : 0;
@@ -4845,7 +4860,7 @@
 
       const slowMul = slowStartTimer > 0 ? 0.78 : 1;
       if (slowStartTimer > 0) slowStartTimer = Math.max(0, slowStartTimer - dt);
-      const curSpeed = speed * slowMul * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1));
+      const curSpeed = speed * slowMul * (turboTimer > 0 ? 1.55 : (crashTimer > 0 ? 0.55 : 1)) * (boost ? 1.9 : 1);
       roadDist += dt * (4.2 + curSpeed * 12);
       if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
       if (crashTimer > 0) crashTimer = Math.max(0, crashTimer - dt);
@@ -4859,6 +4874,7 @@
       if (wave) {
         wave.z += curSpeed * dt;
         if (wave.z >= 0.87) {
+          clearBoost(); // 撞擊答案（對錯都算）後回到原本速度
           const hitRight = lane === wave.rightLane;
           const mHit = roadMetrics(0.86);
           const hx = CW / 2 + (lane - 1) * (mHit.w / 3);
@@ -4905,7 +4921,7 @@
     function onKeyDown(e) {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); setLane(lane - 1); }
       else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setLane(lane + 1); }
-      else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); setLane(1); }
+      else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); setBoost(); }
     }
 
     // 直接點擊或左右滑動畫布切換車道
@@ -4976,7 +4992,7 @@
     startMathRace({
       title: `${App.levelTitle()}｜部首極速賽車`,
       reviewTitle: '🏎️ 部首極速賽車解析',
-      tip: '🏎️ 看上方跑馬燈的國字，用左右鍵衝進「正確部首」車道！',
+      tip: '🏎️ 看上方跑馬燈的國字，用左右鍵衝進「正確部首」車道！按 ↑ 可以加速，撞到答案後回到原本速度！',
       nextWave() {
         if (idx >= deck.length) { deck = App.smartShuffle('radicalRace_' + level, bank, x => x[0]); idx = 0; }
         const [ch, ans, traps = [], note = ''] = deck[idx++];
@@ -5004,7 +5020,7 @@
     startMathRace({
       title: `${App.levelTitle()} | Color Race`,
       reviewTitle: '🎨 Color Race Review',
-      tip: '🏎️ Read and listen to the color name, then steer into the matching color lane! Tap the color name to hear it again!',
+      tip: '🏎️ Read and listen to the color name, then steer into the matching color lane! Press ↑ to boost — speed returns to normal after you hit an answer!',
       isEn: true,
       nextWave() {
         if (idx >= deck.length) { deck = App.smartShuffle('colorRace', colors, c => c.name); idx = 0; }
