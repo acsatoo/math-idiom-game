@@ -2491,7 +2491,7 @@
           el('div', { class: 'dex-modal-stars' }, t.stars),
           el('div', { class: 'dex-modal-stats' },
             el('span', { class: 'chip' }, `❤️ 血量 ${t.hp}`),
-            el('span', { class: 'chip' }, `⚔️ 攻擊 ${t.atk}`),
+            el('span', { class: 'chip' }, `⚔️ 攻擊 ${Math.min(t.atk, (window.App && App.monsterAtkCap) ? App.monsterAtkCap(player) : t.atk)}`),
             el('span', { class: 'chip' }, `🏆 擊敗 ${kills} 次`)
           ),
           sk ? el('div', { class: 'dex-skill-box', style: `border-color:${sk.color}` },
