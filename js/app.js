@@ -592,7 +592,15 @@
      v312 解除年齡封鎖：所有玩家（Ollie／珊珊／Vic／54088）都從已公開的
      1–100 號（LV.1–5 全階）平均隨機抽，每隻機率相同；無盡模式換怪也走這裡。
      v302：101–200 號 weight:0 出現機率 0（完全隱藏、戰鬥不出現），
-     公開時把 data-monsters.js 的 weight 改 1 即可。 */
+     公開時把 data-monsters.js 的 weight 改 1 即可。
+     v313 怪獸攻擊依程度設上限：Ollie 上限 2、珊珊上限 3、Vic／54088 原樣；
+     出現機率與圖鑑不動（LV.4 攻 3／LV.5 攻 4 對 Ollie 都算 2、對珊珊算 3）。 */
+  const MONSTER_ATK_CAP = { k: 2, g12: 3, Ollie: 2, '珊珊': 3 };
+  function monsterAtkCap(levelOrPlayer) {
+    if (state.testMode) return Infinity;
+    const cap = MONSTER_ATK_CAP[levelOrPlayer != null ? levelOrPlayer : state.level];
+    return cap == null ? Infinity : cap;
+  }
   function pickMonster(excludeId) {
     const list = window.MONSTERS || [{ id: 'fire-dragon', zh: '噴火巨龍', en: 'Fire Dragon', tier: 4 }];
     const tiers = window.MONSTER_TIERS || { 4: { hp: 20, atk: 3, heroHp: 12, stars: '⭐⭐⭐⭐', zh: '傳說', en: 'Legend', color: '#f5821f' } };
@@ -607,7 +615,7 @@
     const t = tiers[tier] || tiers[1];
     return {
       id: base.id, zh: base.zh, en: base.en, tier,
-      hp: t.hp, atk: t.atk, heroHp: t.heroHp,
+      hp: t.hp, atk: Math.min(t.atk, monsterAtkCap()), heroHp: t.heroHp,
       stars: t.stars, tierZh: t.zh, tierEn: t.en, color: t.color
     };
   }
@@ -3271,7 +3279,7 @@
     el, rand, shuffle, sample, smartShuffle, rubyWord, rubyChar, coinIcon,
     speak, speakEn, getSpeechRate, speakBtn, optSpeakBtn, withOptSpeak, fixTtsText, addTtsFix, sfx, confetti, mascot, createBattle, refreshHeroOutfits,
     setScreen, onCleanup, showHome, showLevel, showResult, buildQuizReview, openBonusWheel, openOutfitShop, cheer,
-    pickMonster, closeAllModals,
+    pickMonster, monsterAtkCap, closeAllModals,
     levelName: () => displayPlayerName(LEVELS[state.level].name, isEnglishChrome()),
     isEnglishGameKey, isEnglishUi, displayPlayerName,
     levelTitle: () => `${LEVELS[state.level].emoji} ${displayPlayerName(LEVELS[state.level].name, isEnglishChrome())}`,
