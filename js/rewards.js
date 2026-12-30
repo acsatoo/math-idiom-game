@@ -49,9 +49,8 @@
   const LS_ADMIN_KEY = 'block_island_admin_cfg_v1';
   const PLAYERS = ['Ollie', '珊珊', 'Vic'];
 
-  // v303：已公開怪獸（weight!==0，即 1–100 號）才是圖鑑原狀態；
-  // 101–200 號 weight:0 未公開，圖鑑/後台/進度都不顯示不計數，戰鬥也不出現。
-  // _dex 紀錄本身不刪，公開時把 weight 改 1 即自動出現並計入。
+  // v314：200 隻全數公開（weight:1），圖鑑/後台/進度/戰鬥皆以 200 隻計；
+  // 既有 _dex 紀錄保留，已收集數不變，完成率分母改為 200。
   function publishedMonsters() {
     return (window.MONSTERS || []).filter(m => m.weight !== 0);
   }
@@ -2455,7 +2454,7 @@
   function showDex(player) {
     const { el } = App;
     const isTest = !!(window.App && App.state && App.state.testMode);
-    const allMonsters = publishedMonsters(); // v303 未公開 101–200 不顯示，圖鑑維持 1–100 原狀態
+    const allMonsters = publishedMonsters(); // v314 200 隻全數公開
     const tiers = window.MONSTER_TIERS || {};
     let filterTier = 0; // 0 = 全部
     const $root = el('div', { class: 'dex-page' });
